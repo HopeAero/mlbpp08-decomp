@@ -30,15 +30,36 @@
 
 /* Head To Head Menu: 0x4820 bytes. */
 typedef struct HeadToHeadMenu {
-    u8 pad0[0x2BAC];
+    /* 0000 */ u8 pad0[0x2B98];
+    /* 2B98 */ u8 obj2B98[0x14];
     /* 2BAC */ s32 unk2BAC;
     /* 2BB0 */ s32 unk2BB0;
     /* 2BB4 */ s32 unk2BB4;
     /* 2BB8 */ s32 unk2BB8;
     /* 2BBC */ s32 unk2BBC;
-    u8 pad2BC0[0xC0];
+    /* 2BC0 */ s32 unk2BC0;
+    /* 2BC4 */ u8 pad2BC4[0xC];
+    /* 2BD0 */ u8 obj2BD0[0x40];
+    /* 2C10 */ u8 obj2C10[0x10];
+    /* 2C20 */ u8 obj2C20[0x10];
+    /* 2C30 */ u8 obj2C30[0x10];
+    /* 2C40 */ u8 obj2C40[0x40];
     /* 2C80 */ void *unk2C80;
-    u8 pad2C84[0x1B9C];
+    /* 2C84 */ u8 pad2C84[0x8];
+    /* 2C8C */ u8 obj2C8C[0x5E8];
+    /* 3274 */ u8 obj3274[0x5E8];
+    /* 385C */ u8 obj385C[0x5E8];
+    /* 3E44 */ u8 obj3E44[0xA8];
+    /* 3EEC */ u8 obj3EEC[0x150];
+    /* 403C */ u8 obj403C[0x1C];
+    /* 4058 */ u8 obj4058[0x1C];
+    /* 4074 */ void *unk4074;
+    /* 4078 */ u8 obj4078[0xA8];
+    /* 4120 */ u8 obj4120[0x30];
+    /* 4150 */ u8 obj4150[0x5E8];
+    /* 4738 */ u8 obj4738[0xA8];
+    /* 47E0 */ u8 obj47E0[0x4];
+    /* 47E4 */ u8 pad47E4[0x3C];
 } HeadToHeadMenu;
 extern void *PlayerTable_GetById(u16);
 
@@ -499,35 +520,35 @@ void *HeadToHeadMenu_Create(void *arg0) {
     u8 *q;
     SeasonScreen_Create(arg0);
     *(void **)p = ((u8 *)lbl_1_data_146B68);
-    *(s32 *)(p + 0x2BAC) = 0;
-    *(s32 *)(p + 0x2BB0) = 0x22;
-    *(s32 *)(p + 0x2BB4) = 0;
-    *(s32 *)(p + 0x2BB8) = 0;
-    *(s32 *)(p + 0x2BBC) = -1;
-    *(s32 *)(p + 0x2BC0) = -1;
-    q = p + 0x2BD0;
+    ((HeadToHeadMenu *)p)->unk2BAC = 0;
+    ((HeadToHeadMenu *)p)->unk2BB0 = 0x22;
+    ((HeadToHeadMenu *)p)->unk2BB4 = 0;
+    ((HeadToHeadMenu *)p)->unk2BB8 = 0;
+    ((HeadToHeadMenu *)p)->unk2BBC = -1;
+    ((HeadToHeadMenu *)p)->unk2BC0 = -1;
+    q = ((HeadToHeadMenu *)p)->obj2BD0;
     do {
         Math_ClearVec4(q);
         q += 0x10;
-    } while (q < p + 0x2C10);
-    Math_ClearVec4(p + 0x2C10);
-    Math_ClearVec4(p + 0x2C20);
-    Math_ClearVec4(p + 0x2C30);
-    Math_ClearVec4(p + 0x2C40);
-    *(s32 *)(p + 0x2C80) = 0;
-    *(s32 *)(p + 0x4074) = 0;
-    memset(p + 0x2C8C, 0, 0x5E8);
-    memset(p + 0x3274, 0, 0x5E8);
-    memset(p + 0x385C, 0, 0x5E8);
-    memset(p + 0x3EEC, 0, 0x150);
-    memset(p + 0x3E44, 0, 0xA8);
-    memset(p + 0x403C, 0, 0x1C);
-    memset(p + 0x4058, 0, 0x1C);
-    memset(p + 0x4078, 0, 0xA8);
-    memset(p + 0x4120, 0, 0x30);
-    memset(p + 0x4150, 0, 0x5E8);
-    memset(p + 0x4738, 0, 0xA8);
-    memset(p + 0x47E0, 0, 0x38);
+    } while (q < ((HeadToHeadMenu *)p)->obj2C10);
+    Math_ClearVec4(((HeadToHeadMenu *)p)->obj2C10);
+    Math_ClearVec4(((HeadToHeadMenu *)p)->obj2C20);
+    Math_ClearVec4(((HeadToHeadMenu *)p)->obj2C30);
+    Math_ClearVec4(((HeadToHeadMenu *)p)->obj2C40);
+    *(s32 *)((u8 *)&((HeadToHeadMenu *)p)->unk2C80) = 0;
+    *(s32 *)((u8 *)&((HeadToHeadMenu *)p)->unk4074) = 0;
+    memset(((HeadToHeadMenu *)p)->obj2C8C, 0, 0x5E8);
+    memset(((HeadToHeadMenu *)p)->obj3274, 0, 0x5E8);
+    memset(((HeadToHeadMenu *)p)->obj385C, 0, 0x5E8);
+    memset(((HeadToHeadMenu *)p)->obj3EEC, 0, 0x150);
+    memset(((HeadToHeadMenu *)p)->obj3E44, 0, 0xA8);
+    memset(((HeadToHeadMenu *)p)->obj403C, 0, 0x1C);
+    memset(((HeadToHeadMenu *)p)->obj4058, 0, 0x1C);
+    memset(((HeadToHeadMenu *)p)->obj4078, 0, 0xA8);
+    memset(((HeadToHeadMenu *)p)->obj4120, 0, 0x30);
+    memset(((HeadToHeadMenu *)p)->obj4150, 0, 0x5E8);
+    memset(((HeadToHeadMenu *)p)->obj4738, 0, 0xA8);
+    memset(((HeadToHeadMenu *)p)->obj47E0, 0, 0x38);
     return arg0;
 }
 /* Cleans up the head-to-head standings screen when it closes. */
@@ -601,9 +622,9 @@ extern "C" void HeadToHeadMenu_Release(u8 *self)
             }
         }
     }
-    if (*(V54E810 **)(self + 0x4074)) {
-        delete *(V54E810 **)(self + 0x4074);
-        *(V54E810 **)(self + 0x4074) = 0;
+    if (((V54E810 *)((HeadToHeadMenu *)self)->unk4074)) {
+        delete ((V54E810 *)((HeadToHeadMenu *)self)->unk4074);
+        *(V54E810 **)((u8 *)&((HeadToHeadMenu *)self)->unk4074) = 0;
     }
     for (j = 0; j < 21; j++) {
         u8 *p = self + j * 4;
@@ -741,9 +762,9 @@ void HeadToHeadMenu_SetTableStep(void *arg0, s32 arg1) {
 
 /* Installs the behavior for the chosen standings step. */
 void HeadToHeadMenu_InstallTableStepMethod(void *__restrict arg0, void *__restrict arg1) {
-    ((Unk54CB10 *)((u8 *)arg0 + 0x2B98))->v[0] = ((Unk54CB10 *)arg1)->v[0];
-    ((Unk54CB10 *)((u8 *)arg0 + 0x2B98))->v[1] = ((Unk54CB10 *)arg1)->v[1];
-    ((Unk54CB10 *)((u8 *)arg0 + 0x2B98))->v[2] = ((Unk54CB10 *)arg1)->v[2];
+    ((Unk54CB10 *)(((HeadToHeadMenu *)arg0)->obj2B98))->v[0] = ((Unk54CB10 *)arg1)->v[0];
+    ((Unk54CB10 *)(((HeadToHeadMenu *)arg0)->obj2B98))->v[1] = ((Unk54CB10 *)arg1)->v[1];
+    ((Unk54CB10 *)(((HeadToHeadMenu *)arg0)->obj2B98))->v[2] = ((Unk54CB10 *)arg1)->v[2];
 }
 
 /* Handles the team selector and the buttons for leaving the table. */

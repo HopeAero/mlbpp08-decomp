@@ -942,12 +942,12 @@ void SceneMan_Create(SceneMan *self) {
 /* Frees a man of the scenes between plays, with his model. */
 extern "C" void *SceneMan_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Vt317D4C *p = *(Vt317D4C **)((u8 *)arg0 + 0x18);
+        Vt317D4C *p = ((Vt317D4C *)((SceneMan *)arg0)->unk18);
         if (p != 0) {
             if (p != 0) {
                 p->vf08(1);
             }
-            *(s32 *)((u8 *)arg0 + 0x18) = 0;
+            *(s32 *)((u8 *)&((SceneMan *)arg0)->unk18) = 0;
         }
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -981,7 +981,7 @@ extern "C" void SceneMan_Dress(SceneMan *, s32 arg1, s32 arg2, s32 arg3);
 extern "C" void SceneMan_Dress(SceneMan *self, s32 arg1, s32 arg2, s32 arg3) {
     self->unk8 = arg1;
     self->unkC = arg3;
-    Vt317E60 *p = *(Vt317E60 **)((u8 *)self + 0x18);
+    Vt317E60 *p = ((Vt317E60 *)((SceneMan *)self)->unk18);
     if (p != 0) {
         p->vf58();
     }
@@ -1227,7 +1227,7 @@ extern "C" s32 SceneMan_IsWayToDugoutClear(void *arg0, s32 index) {
 /* Shows or hides the man of a scene. */
 extern "C" void SceneMan_SetVisible(SceneMan *self, s32 arg1) {
     self->unk10 = arg1;
-    (*(V3186A8 **)((u8 *)self + 0x18))->vf10(arg1 & 0xFF);
+    (((V3186A8 *)((SceneMan *)self)->unk18))->vf10(arg1 & 0xFF);
 }
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -1397,7 +1397,7 @@ extern "C" void SceneMan_UpdateWalk(void *arg0) {
 extern "C" void SceneMan_StartMotion(SceneMan *self, s32 arg1, s32 arg2, f32 arg3) {
     DressedFieldModel_SetMotion(self->unk18);
     Anim_SetFrame((u8 *)self->unk18 + 0x250, 0, 2, 0.0f);
-    (*(V318EC0 **)((u8 *)self + 0x18))->v5C(1);
+    (((V318EC0 *)((SceneMan *)self)->unk18))->v5C(1);
     self->unk50 = arg3;
     if (arg2 != 0) {
         self->unk58 = 1;
@@ -1427,10 +1427,10 @@ extern "C" void SceneMan_SetPosition(SceneMan *self, void *arg1, s32 arg2) {
     if (arg2 != 0) {
         ((void (*)(void *, s32))DressedFieldModel_SetMotion)(self->unk18, 0x13);
         Anim_SetFrame((u8 *)self->unk18 + 0x250, 0, 2, 0.0f);
-        (*(V318EC0 **)((u8 *)self + 0x18))->v5C(1);
+        (((V318EC0 *)((SceneMan *)self)->unk18))->v5C(1);
         self->unk50 = 1.0f;
         self->unk58 = 0;
-        (*(V318EC0 **)((u8 *)self + 0x18))->v5C(1);
+        (((V318EC0 *)((SceneMan *)self)->unk18))->v5C(1);
     }
 }
 
@@ -1470,7 +1470,7 @@ extern "C" void SceneMan_FacePlace(SceneMan *self, void *arg1) {
     o[2] = 0.0f;
     o[3] = 1.0f;
     Model_SetRotation(self->unk18, o);
-    (*(V318EC0 **)((u8 *)self + 0x18))->v5C(1);
+    (((V318EC0 *)((SceneMan *)self)->unk18))->v5C(1);
 }
 #pragma cplusplus reset
 

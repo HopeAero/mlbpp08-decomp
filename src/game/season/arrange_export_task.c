@@ -64,7 +64,12 @@ typedef struct ArrangeExportTask {
     /* 0035 */ u8 unk35;
     u8 pad36[0x2];
     /* 0038 */ s32 unk38;
-    u8 pad3C[0x4A8C];
+    /* 003C */ s32 unk3C;
+    /* 0040 */ u8 obj40[0x7C];
+    /* 00BC */ u8 objBC[0x23CC];
+    /* 2488 */ u8 obj2488[0x10];
+    /* 2498 */ u8 obj2498[0x2580];
+    /* 4A18 */ u8 obj4A18[0xB0];
     /* 4AC8 */ u8 unk4AC8;
     u8 pad4AC9[0x3];
 } ArrangeExportTask;
@@ -414,27 +419,45 @@ extern "C" void *SeasonTeamDetails_New(void *arg0) {
 }
 #pragma cplusplus reset
 
+typedef struct SeasonTeamDetails {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ u8 objDC[0x4];
+    /* 00E0 */ u8 objE0[0x10];
+    /* 00F0 */ u8 objF0[0x4];
+    /* 00F4 */ u8 objF4[0x4];
+    /* 00F8 */ u8 objF8[0x4];
+    /* 00FC */ u8 objFC[0x4];
+    /* 0100 */ u8 obj100[0x4];
+    /* 0104 */ u8 obj104[0x4];
+    /* 0108 */ u8 obj108[0x4];
+    /* 010C */ u8 obj10C[0x4];
+    /* 0110 */ u8 obj110[0x4];
+    /* 0114 */ u8 obj114[0x4];
+    /* 0118 */ u8 obj118[0x4];
+    /* 011C */ u8 obj11C[0x4];
+    /* 0120 */ u8 obj120[0x4];
+} SeasonTeamDetails;
 void *SeasonTeamDetails_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_162BF8);
-    PictureHolder_Init((u8 *)arg0 + 0xDC, 0);
-    __construct_array((u8 *)arg0 + 0xE0, PictureHolder_InitNull, PictureHolder_Destroy, 4, 5);
-    PictureHolder_Init((u8 *)arg0 + 0xF4, 0);
-    __construct_array((u8 *)arg0 + 0xF8, NumberTextHolder_InitNull, NumberTextHolder_Destroy, 4, 9);
-    SeasonTeamCellHolder_Init((u8 *)arg0 + 0x11C, 0);
-    TeamNameHolder_Init((s32 *)((u8 *)arg0 + 0x120), 0);
+    PictureHolder_Init(((SeasonTeamDetails *)arg0)->objDC, 0);
+    __construct_array(((SeasonTeamDetails *)arg0)->objE0, PictureHolder_InitNull, PictureHolder_Destroy, 4, 5);
+    PictureHolder_Init(((SeasonTeamDetails *)arg0)->objF4, 0);
+    __construct_array(((SeasonTeamDetails *)arg0)->objF8, NumberTextHolder_InitNull, NumberTextHolder_Destroy, 4, 9);
+    SeasonTeamCellHolder_Init(((SeasonTeamDetails *)arg0)->obj11C, 0);
+    TeamNameHolder_Init((s32 *)(((SeasonTeamDetails *)arg0)->obj120), 0);
     return arg0;
 }
 
 extern s32 PlayerTable_GetById();
 void *SeasonTeamDetails_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        TeamNameHolder_Destroy((u8 *)arg0 + 0x120, -1);
-        SeasonTeamCellHolder_Destroy((u8 *)arg0 + 0x11C, -1);
-        __destroy_arr((u8 *)arg0 + 0xF8, NumberTextHolder_Destroy, 4, 9);
-        PictureHolder_Destroy((u8 *)arg0 + 0xF4, -1);
-        __destroy_arr((u8 *)arg0 + 0xE0, PictureHolder_Destroy, 4, 5);
-        PictureHolder_Destroy((u8 *)arg0 + 0xDC, -1);
+        TeamNameHolder_Destroy(((SeasonTeamDetails *)arg0)->obj120, -1);
+        SeasonTeamCellHolder_Destroy(((SeasonTeamDetails *)arg0)->obj11C, -1);
+        __destroy_arr(((SeasonTeamDetails *)arg0)->objF8, NumberTextHolder_Destroy, 4, 9);
+        PictureHolder_Destroy(((SeasonTeamDetails *)arg0)->objF4, -1);
+        __destroy_arr(((SeasonTeamDetails *)arg0)->objE0, PictureHolder_Destroy, 4, 5);
+        PictureHolder_Destroy(((SeasonTeamDetails *)arg0)->objDC, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -460,17 +483,17 @@ void SeasonTeamDetails_Build(u8 *self) {
     s32 w;
     V6CC8D8 v50;
     V6CC8D8 v40;
-    PictureHolder_Set(self + 0xDC, Picture_AddFromFile(self, FILE_season_opening_teamselect, (void *)card6CC8D8[0], 0));
+    PictureHolder_Set(((SeasonTeamDetails *)self)->objDC, Picture_AddFromFile(self, FILE_season_opening_teamselect, (void *)card6CC8D8[0], 0));
     Pane_SetRoot(PictureHolder_Access(self + 0xDC), 0);
-    TeamNameHolder_Set(self + 0x120, TeamName_Create(self, 1, 1));
+    TeamNameHolder_Set(((SeasonTeamDetails *)self)->obj120, TeamName_Create(self, 1, 1));
     Pane_SetRoot(TeamNameHolder_Access(self + 0x120), 0);
     SeasonLayout_GetPicturePosition(&v50, FILE_season_opening_teamselect, (void *)partPos6CC8D8[0]);
     Pane_SetPos(TeamNameHolder_Access(self + 0x120), &v50);
-    SeasonTeamCellHolder_Set(self + 0x11C, SeasonTeamCell_New(self, 0, 0));
+    SeasonTeamCellHolder_Set(((SeasonTeamDetails *)self)->obj11C, SeasonTeamCell_New(self, 0, 0));
     Pane_SetRoot(SeasonTeamCellHolder_Access(self + 0x11C), 0);
     SeasonLayout_GetPicturePosition(&v40, FILE_season_opening_teamselect, (void *)partPos6CC8D8[1]);
     Pane_SetPos(SeasonTeamCellHolder_Access(self + 0x11C), &v40);
-    PictureHolder_Set(self + 0xF4, Picture_AddEmpty(self));
+    PictureHolder_Set(((SeasonTeamDetails *)self)->objF4, Picture_AddEmpty(self));
     Pane_SetRoot(PictureHolder_Access(self + 0xF4), 0);
     for (j = 0; j < 5; j++) {
         PictureHolder_Set(self + 0xE0 + j * 4, Picture_AddEmpty(self));
@@ -496,7 +519,7 @@ void SeasonTeamDetails_Build(u8 *self) {
             Pane_SetPos(NumberTextHolder_Access(slot), &v10);
         }
     }
-    NumberText_SetColor(NumberTextHolder_Access(self + 0xF8), 4);
+    NumberText_SetColor(NumberTextHolder_Access(((SeasonTeamDetails *)self)->objF8), 4);
 }
 typedef struct { f32 a[4] __attribute__((aligned(16))); } V6CCB80;
 typedef struct { u8 b0; u8 b1; u8 b2; u8 pad[5]; f32 f8; u8 pad2[4]; } Info6CCB80;
@@ -517,35 +540,35 @@ void SeasonTeamDetails_ShowTeam(u8 *self, s32 a, s32 id, s32 b, s32 c, s32 d) {
     for (i = 0; i < 4; i++) {
         arr[i] = (u16)fns[i](id);
     }
-    SeasonTeamCell_ShowTeamWithNumber(SeasonTeamCellHolder_Access(self + 0x11C), a, b, d, 0);
-    TeamName_Show(TeamNameHolder_Access(self + 0x120), (void *)a, b, d);
-    Picture_Load(PictureHolder_Access(self + 0xF4), FILE_season_opening_teamselect, frames6CC8D8[b][c]);
+    SeasonTeamCell_ShowTeamWithNumber(SeasonTeamCellHolder_Access(((SeasonTeamDetails *)self)->obj11C), a, b, d, 0);
+    TeamName_Show(TeamNameHolder_Access(((SeasonTeamDetails *)self)->obj120), (void *)a, b, d);
+    Picture_Load(PictureHolder_Access(((SeasonTeamDetails *)self)->objF4), FILE_season_opening_teamselect, frames6CC8D8[b][c]);
     SeasonLayout_GetPicturePosition(&v40, FILE_season_opening_teamselect, (void *)framePos6CC8D8[0]);
     Pane_SetPos(PictureHolder_Access(self + 0xF4), &v40);
     if ((u32)(id - 1) <= 0x1D) {
         P6CCB80 *p;
         CardTeamMenu_ReadTeamData(id, &info);
         p = SeasonSetup_FindTeamEntryByCode(SeasonSetup_Get(), id);
-        NumberText_SetValue(NumberTextHolder_Access(self + 0xF8), p->x20, 1, 0);
-        NumberText_SetValue(NumberTextHolder_Access(self + 0xFC), arr[0], 1, 0);
-        NumberText_SetValue(NumberTextHolder_Access(self + 0x100), arr[1], 1, 0);
-        NumberText_SetValue(NumberTextHolder_Access(self + 0x104), arr[2], 1, 0);
-        NumberText_SetValue(NumberTextHolder_Access(self + 0x108), arr[3], 1, 0);
-        NumberText_SetValue(NumberTextHolder_Access(self + 0x10C), info.b2, 1, 0);
-        NumberText_SetValue(NumberTextHolder_Access(self + 0x110), info.b0, 1, 0);
-        NumberText_SetValue(NumberTextHolder_Access(self + 0x114), info.b1, 1, 0);
-        NumberText_SetFloat(NumberTextHolder_Access(self + 0x118), 3, 0, 0, info.f8);
+        NumberText_SetValue(NumberTextHolder_Access(((SeasonTeamDetails *)self)->objF8), p->x20, 1, 0);
+        NumberText_SetValue(NumberTextHolder_Access(((SeasonTeamDetails *)self)->objFC), arr[0], 1, 0);
+        NumberText_SetValue(NumberTextHolder_Access(((SeasonTeamDetails *)self)->obj100), arr[1], 1, 0);
+        NumberText_SetValue(NumberTextHolder_Access(((SeasonTeamDetails *)self)->obj104), arr[2], 1, 0);
+        NumberText_SetValue(NumberTextHolder_Access(((SeasonTeamDetails *)self)->obj108), arr[3], 1, 0);
+        NumberText_SetValue(NumberTextHolder_Access(((SeasonTeamDetails *)self)->obj10C), info.b2, 1, 0);
+        NumberText_SetValue(NumberTextHolder_Access(((SeasonTeamDetails *)self)->obj110), info.b0, 1, 0);
+        NumberText_SetValue(NumberTextHolder_Access(((SeasonTeamDetails *)self)->obj114), info.b1, 1, 0);
+        NumberText_SetFloat(NumberTextHolder_Access(((SeasonTeamDetails *)self)->obj118), 3, 0, 0, info.f8);
         i = info.b2;
     } else {
-        NumberText_SetValue(NumberTextHolder_Access(self + 0xF8), 0, 6, 1);
-        NumberText_SetValue(NumberTextHolder_Access(self + 0xFC), 0, 2, 1);
-        NumberText_SetValue(NumberTextHolder_Access(self + 0x100), 0, 2, 1);
-        NumberText_SetValue(NumberTextHolder_Access(self + 0x104), 0, 2, 1);
-        NumberText_SetValue(NumberTextHolder_Access(self + 0x108), 0, 2, 1);
-        NumberText_SetValue(NumberTextHolder_Access(self + 0x10C), 0, 1, 1);
-        NumberText_SetValue(NumberTextHolder_Access(self + 0x110), 0, 2, 1);
-        NumberText_SetValue(NumberTextHolder_Access(self + 0x114), 0, 2, 1);
-        NumberText_SetValue(NumberTextHolder_Access(self + 0x118), 0, 4, 1);
+        NumberText_SetValue(NumberTextHolder_Access(((SeasonTeamDetails *)self)->objF8), 0, 6, 1);
+        NumberText_SetValue(NumberTextHolder_Access(((SeasonTeamDetails *)self)->objFC), 0, 2, 1);
+        NumberText_SetValue(NumberTextHolder_Access(((SeasonTeamDetails *)self)->obj100), 0, 2, 1);
+        NumberText_SetValue(NumberTextHolder_Access(((SeasonTeamDetails *)self)->obj104), 0, 2, 1);
+        NumberText_SetValue(NumberTextHolder_Access(((SeasonTeamDetails *)self)->obj108), 0, 2, 1);
+        NumberText_SetValue(NumberTextHolder_Access(((SeasonTeamDetails *)self)->obj10C), 0, 1, 1);
+        NumberText_SetValue(NumberTextHolder_Access(((SeasonTeamDetails *)self)->obj110), 0, 2, 1);
+        NumberText_SetValue(NumberTextHolder_Access(((SeasonTeamDetails *)self)->obj114), 0, 2, 1);
+        NumberText_SetValue(NumberTextHolder_Access(((SeasonTeamDetails *)self)->obj118), 0, 4, 1);
         i = 0;
     }
     for (j = 0; j < 4; j++) {
@@ -561,7 +584,7 @@ void SeasonTeamDetails_ShowTeam(u8 *self, s32 a, s32 id, s32 b, s32 c, s32 d) {
     }
     {
         V6CCB80 v10;
-        Picture_Load(PictureHolder_Access(self + 0xF0), FILE_season_opening_teamselect,
+        Picture_Load(PictureHolder_Access(((SeasonTeamDetails *)self)->objF0), FILE_season_opening_teamselect,
             marks6CC8D8[SeasonTeamDetails_GetRankMark(self, i)]);
         SeasonLayout_GetPicturePosition(&v10, FILE_season_opening_teamselect, (void *)markPos6CC8D8[2]);
         Pane_SetPos(PictureHolder_Access(self + 0xF0), &v10);
@@ -601,11 +624,11 @@ void *ArrangeExportTask_Create(void *arg0) {
     UpdateTask_Create(p);
     *(void **)p = ((char *)lbl_1_data_162C38);
     p[0x35] = 0;
-    *(s32 *)(p + 0x38) = 0;
-    ArrangeTeam_CreatePlayers(p + 0x40);
-    ArrangeExportMap_Create(p + 0x2488);
-    __construct_array(p + 0x2498, ArrangeExportEntry_Create, ArrangeExportEntry_Destroy, 0xF0, 0x28);
-    __construct_array(p + 0x4A18, ArrangeExportMap_Create, ArrangeExportMap_Destroy, 0x10, 0xB);
+    ((ArrangeExportTask *)p)->unk38 = 0;
+    ArrangeTeam_CreatePlayers(((ArrangeExportTask *)p)->obj40);
+    ArrangeExportMap_Create(((ArrangeExportTask *)p)->obj2488);
+    __construct_array(((ArrangeExportTask *)p)->obj2498, ArrangeExportEntry_Create, ArrangeExportEntry_Destroy, 0xF0, 0x28);
+    __construct_array(((ArrangeExportTask *)p)->obj4A18, ArrangeExportMap_Create, ArrangeExportMap_Destroy, 0x10, 0xB);
     p[0x4AC8] = 0;
     ArrangeExportMap_Clear(p + 0x2488);
     return arg0;
@@ -630,11 +653,11 @@ void *ArrangeExportTask_Destroy(void *arg0, int arg1) {
     u8 *p = arg0;
     if (arg0 != 0) {
         *(void **)p = ((char *)lbl_1_data_162C38);
-        ArrangeExportMap_Clear(p + 0x2488);
-        __destroy_arr(p + 0x4A18, ArrangeExportMap_Destroy, 0x10, 0xB);
-        __destroy_arr(p + 0x2498, ArrangeExportEntry_Destroy, 0xF0, 0x28);
+        ArrangeExportMap_Clear(((ArrangeExportTask *)p)->obj2488);
+        __destroy_arr(((ArrangeExportTask *)p)->obj4A18, ArrangeExportMap_Destroy, 0x10, 0xB);
+        __destroy_arr(((ArrangeExportTask *)p)->obj2498, ArrangeExportEntry_Destroy, 0xF0, 0x28);
         ArrangeExportMap_Destroy(p + 0x2488, -1);
-        fn_1_2CF18(p + 0x40, -1);
+        fn_1_2CF18(((ArrangeExportTask *)p)->obj40, -1);
         UpdateTask_Destroy(p, 0);
         if (arg1 > 0) {
             Memory_Delete(p);
@@ -671,14 +694,14 @@ extern "C" void ArrangeExportTask_Update(ArrangeExportTask *self) {
 
 void ArrangeExportTask_End(u8 *arg0) {
     ArrangeSave_Stop();
-    ArrangeExportMap_Clear(arg0 + 0x2488);
+    ArrangeExportMap_Clear(((ArrangeExportTask *)arg0)->obj2488);
 }
 
 void ArrangeExportTask_Reset(u8 *arg0) {
-    memset(arg0 + 0x40, 0, 0x2448);
-    ArrangeExportMap_Clear(arg0 + 0x2488);
-    memset(arg0 + 0x2498, 0, 0x2580);
-    *(s32 *)(arg0 + 0x3c) = (s32)Season_GetUserTeam();
+    memset(((ArrangeExportTask *)arg0)->obj40, 0, 0x2448);
+    ArrangeExportMap_Clear(((ArrangeExportTask *)arg0)->obj2488);
+    memset(((ArrangeExportTask *)arg0)->obj2498, 0, 0x2580);
+    ((ArrangeExportTask *)arg0)->unk3C = (s32)Season_GetUserTeam();
 }
 extern void ArrangeExportMap_Insert(void *arg0, void *arg1, void *arg2, void *arg3);
 #pragma use_lmw_stmw on
@@ -764,7 +787,7 @@ int ArrangeExport_BuildTeam(void *arg0, void *arg1) {
 extern u16 Player_GetSavedNameLetter(void *, s32);
 void ArrangeExportTask_LimitMinors(u8 *arg0) {
     u8 *p;
-    u8 *base = arg0 + 0xBC;
+    u8 *base = ((ArrangeExportTask *)arg0)->objBC;
     s32 cnt;
     s32 i;
     p = base;
@@ -956,7 +979,7 @@ void ArrangeExportTask_CopyPlayers(u8 *arg0) {
     int end;
     Pair16 tmp;
     int idx;
-    for (ArrangeExportMap_Begin(&it, arg0 + 0x2488);
+    for (ArrangeExportMap_Begin(&it, ((ArrangeExportTask *)arg0)->obj2488);
          ArrangeExportMap_End(&end, arg0 + 0x2488), ArrangeExportMapIter_NotEqual(&it, &end);
          ArrangeExportMapIter_Next(&it)) {
         u8 *p = (u8 *)*(int *)(ArrangeExportMapIter_Get(&it) + 4) + 0xC;
@@ -1089,7 +1112,7 @@ void ArrangeExport_CopyIdentity(u8 *self, s32 x) {
     else ((ArrangeExport *)self)->unk2485 = 1;
 }
 
-void ArrangeExportTask_SaveTeam(u8 *arg0) { ArrangeExportTask_StartSave(arg0, arg0 + 0x40); }
+void ArrangeExportTask_SaveTeam(u8 *arg0) { ArrangeExportTask_StartSave(arg0, ((ArrangeExportTask *)arg0)->obj40); }
 
 #pragma cplusplus on
 extern "C" void ArrangeExportTask_StartSave(u8 *arg0, u8 *arg1) {

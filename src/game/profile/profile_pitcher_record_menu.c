@@ -30,9 +30,24 @@ inline void operator delete(void *p) { Memory_Delete(p); }
 
 /* Profile Pitcher Record Menu: 0x7F30 bytes. */
 typedef struct ProfilePitcherRecordMenu {
-    u8 pad0[0x2FF0];
+    /* 0000 */ s32 unk0;
+    /* 0004 */ u16 unk4;
+    /* 0006 */ u16 unk6;
+    /* 0008 */ u16 unk8;
+    /* 000A */ u16 unkA;
+    /* 000C */ u16 unkC;
+    /* 000E */ u16 unkE;
+    /* 0010 */ u16 unk10;
+    /* 0012 */ u16 unk12;
+    /* 0014 */ u16 unk14;
+    /* 0016 */ u16 unk16;
+    /* 0018 */ u16 unk18;
+    /* 001A */ u8 pad1A[0x2FD6];
     /* 2FF0 */ s16 unk2FF0;
-    u8 pad2FF2[0x4F3E];
+    /* 2FF2 */ u8 pad2FF2[0xCFE];
+    /* 3CF0 */ u8 obj3CF0[0x1F20];
+    /* 5C10 */ u8 obj5C10[0x4];
+    /* 5C14 */ u8 pad5C14[0x231C];
 } ProfilePitcherRecordMenu;
 static u32 cellTexts[9] = { 0x4010BF8C, 0x4010BFD4, 0x4010C01C, 0x4010C37C, 0x4010C2EC, 0x4010C334, 0x4010C49C, 0x4010C40C, 0x4010C454 };
 u32 cellFrames_144E1C[3] = { 0x400C1D7C, 0x400C1E80, 0x400C1F84 };
@@ -372,18 +387,18 @@ void ProfilePitcherRecordMenu_Build(void *self_) {
 #pragma use_lmw_stmw reset
 
 void ProfilePitcherRecordMenu_CopyStats(u8 *arg0, u8 *__restrict arg1) {
-    *(s32 *)(arg0 + 0x0) = *(s32 *)(arg1 + 0x0);
-    *(u16 *)(arg0 + 0x4) = *(u16 *)(arg1 + 0x4);
-    *(u16 *)(arg0 + 0x6) = *(u16 *)(arg1 + 0x6);
-    *(u16 *)(arg0 + 0x8) = *(u16 *)(arg1 + 0x8);
-    *(u16 *)(arg0 + 0xA) = *(u16 *)(arg1 + 0xA);
-    *(u16 *)(arg0 + 0xC) = *(u16 *)(arg1 + 0xC);
-    *(u16 *)(arg0 + 0xE) = *(u16 *)(arg1 + 0xE);
-    *(u16 *)(arg0 + 0x10) = *(u16 *)(arg1 + 0x10);
-    *(u16 *)(arg0 + 0x12) = *(u16 *)(arg1 + 0x12);
-    *(u16 *)(arg0 + 0x14) = *(u16 *)(arg1 + 0x14);
-    *(u16 *)(arg0 + 0x16) = *(u16 *)(arg1 + 0x16);
-    *(u16 *)(arg0 + 0x18) = *(u16 *)(arg1 + 0x18);
+    ((ProfilePitcherRecordMenu *)arg0)->unk0 = *(s32 *)(arg1 + 0x0);
+    ((ProfilePitcherRecordMenu *)arg0)->unk4 = *(u16 *)(arg1 + 0x4);
+    ((ProfilePitcherRecordMenu *)arg0)->unk6 = *(u16 *)(arg1 + 0x6);
+    ((ProfilePitcherRecordMenu *)arg0)->unk8 = *(u16 *)(arg1 + 0x8);
+    ((ProfilePitcherRecordMenu *)arg0)->unkA = *(u16 *)(arg1 + 0xA);
+    ((ProfilePitcherRecordMenu *)arg0)->unkC = *(u16 *)(arg1 + 0xC);
+    ((ProfilePitcherRecordMenu *)arg0)->unkE = *(u16 *)(arg1 + 0xE);
+    ((ProfilePitcherRecordMenu *)arg0)->unk10 = *(u16 *)(arg1 + 0x10);
+    ((ProfilePitcherRecordMenu *)arg0)->unk12 = *(u16 *)(arg1 + 0x12);
+    ((ProfilePitcherRecordMenu *)arg0)->unk14 = *(u16 *)(arg1 + 0x14);
+    ((ProfilePitcherRecordMenu *)arg0)->unk16 = *(u16 *)(arg1 + 0x16);
+    ((ProfilePitcherRecordMenu *)arg0)->unk18 = *(u16 *)(arg1 + 0x18);
 }
 
 void ProfilePitcherRecordMenu_Refresh(void *arg0) {
@@ -792,8 +807,8 @@ void ProfilePitcherRecordMenu_SetBar(void *arg0, void *arg1, s32 arg2, f32 arg3)
 #pragma cplusplus on
 extern "C" void ProfilePitcherRecordMenu_ShowVisibleRows(u8 *arg0) {
     ProfilePitcherRecordMenu *self = (ProfilePitcherRecordMenu *)arg0;
-    V522EF0 *a = (V522EF0 *)((u8 *)self + 0x5C10);
-    V522EF0 *b = (V522EF0 *)((u8 *)self + 0x3CF0);
+    V522EF0 *a = (V522EF0 *)(((ProfilePitcherRecordMenu *)self)->obj5C10);
+    V522EF0 *b = (V522EF0 *)(((ProfilePitcherRecordMenu *)self)->obj3CF0);
     s32 i;
     for (i = 0; i < 0x20; i++) {
         if (i >= self->unk2FF0 && i <= self->unk2FF0 + 10) {

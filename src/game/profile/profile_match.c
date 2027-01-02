@@ -1249,34 +1249,46 @@ void *ProfileCard_Create(s32 arg0) {
     return p;
 }
 
+typedef struct ProfileCard {
+    /* 0000 */ u8 pad0[0xE0];
+    /* 00E0 */ u8 objE0[0x100];
+    /* 01E0 */ u8 obj1E0[0x100];
+    /* 02E0 */ u8 obj2E0[0x100];
+    /* 03E0 */ u8 obj3E0[0x100];
+    /* 04E0 */ u8 obj4E0[0x100];
+    /* 05E0 */ u8 obj5E0[0x100];
+    /* 06E0 */ void *unk6E0;
+    /* 06E4 */ void *unk6E4;
+    /* 06E8 */ void *unk6E8;
+} ProfileCard;
 #pragma cplusplus on
 extern void *lbl_1_data_1A1F0[];
 /* Puts away the card of a profile. */
 extern "C" void *ProfileCard_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         u8 *p = (u8 *)arg0;
-        VObjFDA2C *a = *(VObjFDA2C **)(p + 0x6E4);
+        VObjFDA2C *a = ((VObjFDA2C *)((ProfileCard *)p)->unk6E4);
         *(void **)arg0 = ((u8 *)lbl_1_data_1A1F0);
         if (a != 0) {
             if (a != 0) a->vf08(1);
-            *(void **)(p + 0x6E4) = 0;
+            ((ProfileCard *)p)->unk6E4 = 0;
         }
-        VObjFDA2C *b = *(VObjFDA2C **)(p + 0x6E0);
+        VObjFDA2C *b = ((VObjFDA2C *)((ProfileCard *)p)->unk6E0);
         if (b != 0) {
             if (b != 0) b->vf08(1);
-            *(void **)(p + 0x6E0) = 0;
+            ((ProfileCard *)p)->unk6E0 = 0;
         }
-        VObjFDA2C *c = *(VObjFDA2C **)(p + 0x6E8);
+        VObjFDA2C *c = ((VObjFDA2C *)((ProfileCard *)p)->unk6E8);
         if (c != 0) {
             if (c != 0) c->vf08(1);
-            *(void **)(p + 0x6E8) = 0;
+            ((ProfileCard *)p)->unk6E8 = 0;
         }
-        Picture_Destroy(p + 0x5E0, -1);
-        Picture_Destroy(p + 0x4E0, -1);
-        Picture_Destroy(p + 0x3E0, -1);
-        Picture_Destroy(p + 0x2E0, -1);
-        Picture_Destroy(p + 0x1E0, -1);
-        Picture_Destroy(p + 0xE0, -1);
+        Picture_Destroy(((ProfileCard *)p)->obj5E0, -1);
+        Picture_Destroy(((ProfileCard *)p)->obj4E0, -1);
+        Picture_Destroy(((ProfileCard *)p)->obj3E0, -1);
+        Picture_Destroy(((ProfileCard *)p)->obj2E0, -1);
+        Picture_Destroy(((ProfileCard *)p)->obj1E0, -1);
+        Picture_Destroy(((ProfileCard *)p)->objE0, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1324,9 +1336,9 @@ extern "C" void ProfileCard_Show(u8 *self, s32 idx) {
             p = ProfileRecord_GetName(p);
             O(0xE0)->vf10(1);
             O(0x3E0)->vf10(1);
-            Picture_Load(self + 0x3E0, FILE_env_profile_plate, idTitle);
+            Picture_Load(((ProfileCard *)self)->obj3E0, FILE_env_profile_plate, idTitle);
             O(0x4E0)->vf10(1);
-            Picture_SetAutoPos(self + 0x4E0, 0);
+            Picture_SetAutoPos(((ProfileCard *)self)->obj4E0, 0);
             Picture_Load(self + 0x4E0, FILE_env_profile_plate, idRow[(u8)idx]);
             P(0x6E8)->vf10(1);
             P(0x6E8)->vf40(p);
@@ -1334,9 +1346,9 @@ extern "C" void ProfileCard_Show(u8 *self, s32 idx) {
             p = Profile_GetText(2);
             O(0xE0)->vf10(1);
             O(0x3E0)->vf10(1);
-            Picture_Load(self + 0x3E0, FILE_env_profile_plate, idTitle);
+            Picture_Load(((ProfileCard *)self)->obj3E0, FILE_env_profile_plate, idTitle);
             O(0x4E0)->vf10(1);
-            Picture_SetAutoPos(self + 0x4E0, 0);
+            Picture_SetAutoPos(((ProfileCard *)self)->obj4E0, 0);
             Picture_Load(self + 0x4E0, FILE_env_profile_plate, idRow[(u8)idx]);
             P(0x6E8)->vf10(1);
             P(0x6E8)->vf40(p);
@@ -1347,7 +1359,7 @@ extern "C" void ProfileCard_Show(u8 *self, s32 idx) {
         O(0x4E0)->vf10(0);
         O(0xE0)->vf10(0);
         O(0x1E0)->vf10(1);
-        Picture_Load(self + 0x3E0, FILE_env_profile_plate, idTitleEmpty);
+        Picture_Load(((ProfileCard *)self)->obj3E0, FILE_env_profile_plate, idTitleEmpty);
     }
 }
 #undef O
@@ -1360,18 +1372,18 @@ extern const s32 lbl_1_rodata_F430[][720];
 /* Writes a name on the card of a profile. */
 extern "C" void ProfileCard_SetName(u8 *arg0, void *arg1_) {
     s32 arg1 = (s32)arg1_;
-    (*(VObj1140B8 **)(arg0 + 0x6E8))->vf10(1);
-    (*(VObj1140B8 **)(arg0 + 0x6E8))->vf40(arg1);
+    (((VObj1140B8 *)((ProfileCard *)arg0)->unk6E8))->vf10(1);
+    (((VObj1140B8 *)((ProfileCard *)arg0)->unk6E8))->vf40(arg1);
 }
 
 /* Shows or hides the mark of an empty profile on its card. */
 extern "C" void ProfileCard_SetEmptyMark(u8 *arg0, s32 arg1) {
-    ((VObj11411C *)(arg0 + 0x2E0))->vf10();
+    ((VObj11411C *)(((ProfileCard *)arg0)->obj2E0))->vf10();
 }
 
 /* Shows or hides the small picture under the card of a profile. */
 extern "C" void ProfileCard_SetPrompt(u8 *arg0, s32 arg1, u8 arg2) {
-    ((VObj11412C *)(arg0 + 0x5E0))->vf10(0);
+    ((VObj11412C *)(((ProfileCard *)arg0)->obj5E0))->vf10(0);
     if (arg1 != 0) {
         ((VObj11412C *)(arg0 + 0x5E0))->vf10(1);
         Picture_SetAutoPos(arg0 + 0x5E0, 0);
@@ -1395,38 +1407,38 @@ extern "C" void ProfileCard_Build(void *arg0) {
     F1141CC v;
     v.x = v.y = v.z = 0.0f;
     v.w = 1.0f;
-    Screen_AttachNode(self + 0xE0, (void *)self);
+    Screen_AttachNode(((ProfileCard *)self)->objE0, (void *)self);
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0xE0, 0);
     Picture_Load(self + 0xE0, FILE_env_profile_plate, idPane);
-    *(void **)(self + 0x6E0) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(self + 0x6E0), FILE_env_profile_plate, idFrameAnim);
-    Screen_AttachNode(self + 0x1E0, (void *)self);
+    ((ProfileCard *)self)->unk6E0 = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup(((ProfileCard *)self)->unk6E0, FILE_env_profile_plate, idFrameAnim);
+    Screen_AttachNode(((ProfileCard *)self)->obj1E0, (void *)self);
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0x1E0, 0);
-    Picture_SetData(self + 0x1E0, (void *)((s32)SurfBuilder_Build(*(void **)(self + 0x6E0), 1)));
+    Picture_SetData(self + 0x1E0, (void *)((s32)SurfBuilder_Build(((ProfileCard *)self)->unk6E0, 1)));
     ((V1141CC *)(self + 0x1E0))->vf10(0);
     Layout_LoadPoint(&v, FILE_env_profile_plate, idCursorPos);
-    *(void **)(self + 0x6E8) = Label_Add(self, 0x20, (u16)lbl_1_rodata_14CE8);
-    ((void (*)(void *, s32))Pane_SetRoot)(*(void **)(self + 0x6E8), 0);
-    ((void (*)(void *, f32, f32))Pane_SetPosXY)(*(void **)(self + 0x6E8), v.x, v.y);
-    Screen_AttachNode(self + 0x3E0, (void *)self);
+    ((ProfileCard *)self)->unk6E8 = Label_Add(self, 0x20, (u16)lbl_1_rodata_14CE8);
+    ((void (*)(void *, s32))Pane_SetRoot)(((ProfileCard *)self)->unk6E8, 0);
+    ((void (*)(void *, f32, f32))Pane_SetPosXY)(((ProfileCard *)self)->unk6E8, v.x, v.y);
+    Screen_AttachNode(((ProfileCard *)self)->obj3E0, (void *)self);
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0x3E0, 0);
     Picture_Load(self + 0x3E0, FILE_env_profile_plate, idTitle);
     Layout_LoadPoint(&v, FILE_env_profile_plate, idTitlePos);
-    Screen_AttachNode(self + 0x4E0, (void *)self);
+    Screen_AttachNode(((ProfileCard *)self)->obj4E0, (void *)self);
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0x4E0, 0);
     Picture_Load(self + 0x4E0, FILE_env_profile_plate, idRow[0]);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(self + 0x4E0, v.x, v.y);
     Layout_LoadPoint(&v, FILE_env_profile_plate, idPromptPos);
-    Screen_AttachNode(self + 0x5E0, (void *)self);
+    Screen_AttachNode(((ProfileCard *)self)->obj5E0, (void *)self);
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0x5E0, 0);
     Picture_Load(self + 0x5E0, FILE_env_menu_common, idPrompt[0]);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(self + 0x5E0, v.x, v.y);
     ((V1141CC *)(self + 0x5E0))->vf10(0);
-    *(void **)(self + 0x6E4) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(self + 0x6E4), FILE_env_profile_plate, idMarkAnim);
-    Screen_AttachNode(self + 0x2E0, (void *)self);
+    ((ProfileCard *)self)->unk6E4 = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup(((ProfileCard *)self)->unk6E4, FILE_env_profile_plate, idMarkAnim);
+    Screen_AttachNode(((ProfileCard *)self)->obj2E0, (void *)self);
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0x2E0, 0);
-    Picture_SetData(self + 0x2E0, (void *)((s32)SurfBuilder_Build(*(void **)(self + 0x6E4), 1)));
+    Picture_SetData(self + 0x2E0, (void *)((s32)SurfBuilder_Build(((ProfileCard *)self)->unk6E4, 1)));
     ((V1141CC *)(self + 0x2E0))->vf10(0);
 }
 #pragma cplusplus reset

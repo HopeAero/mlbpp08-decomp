@@ -33,12 +33,20 @@ typedef struct ProfileMainMenu {
     /* 2938 */ void *helpBox;
     /* 293C */ void *unk293C;
     /* 2940 */ s32 unk2940;
-    u8 pad2944[0x1CC];
+    /* 2944 */ void *unk2944;
+    /* 2948 */ void *unk2948;
+    /* 294C */ void *unk294C;
+    /* 2950 */ u8 obj2950[0xE0];
+    /* 2A30 */ u8 obj2A30[0xE0];
     /* 2B10 */ s32 unk2B10;
-    u8 pad2B14[0xEC];
+    /* 2B14 */ u8 obj2B14[0x6C];
+    /* 2B80 */ u8 obj2B80[0x80];
     /* 2C00 */ s32 unk2C00;
     /* 2C04 */ s32 unk2C04;
-    u8 pad2C08[0xC68];
+    /* 2C08 */ u8 pad2C08[0x8];
+    /* 2C10 */ u8 obj2C10[0xC40];
+    /* 3850 */ u8 obj3850[0x4];
+    /* 3854 */ u8 pad3854[0x1C];
 } ProfileMainMenu;
 #pragma cplusplus on
 struct Obj2 {
@@ -232,26 +240,34 @@ extern u8 lbl_1_data_144470[224];
 void *ProfileMainMenu_Create(void *arg0) {
     MenuScreen_Create(arg0);
     *(void **)arg0 = lbl_1_data_144470;
-    *(s32 *)((u8 *)arg0 + 0x2938) = 0;
-    *(s32 *)((u8 *)arg0 + 0x293C) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2940) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2944) = 0;
-    Pane_Create((u8 *)arg0 + 0x2950);
-    Pane_Create((u8 *)arg0 + 0x2A30);
-    *(s32 *)((u8 *)arg0 + 0x2B10) = 0;
-    ListCursor_Create((u8 *)arg0 + 0x2B14);
-    Slide_Create((u8 *)arg0 + 0x2B80);
-    *(s32 *)((u8 *)arg0 + 0x2C00) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2C04) = 0;
-    __construct_array((u8 *)arg0 + 0x2C10, ProfileMainTab_Create, ProfileMainTab_Destroy, 0x310, 4);
-    ProfileCardList_Create((u8 *)arg0 + 0x3850);
+    *(s32 *)((u8 *)&((ProfileMainMenu *)arg0)->helpBox) = 0;
+    *(s32 *)((u8 *)&((ProfileMainMenu *)arg0)->unk293C) = 0;
+    ((ProfileMainMenu *)arg0)->unk2940 = 0;
+    *(s32 *)((u8 *)&((ProfileMainMenu *)arg0)->unk2944) = 0;
+    Pane_Create(((ProfileMainMenu *)arg0)->obj2950);
+    Pane_Create(((ProfileMainMenu *)arg0)->obj2A30);
+    ((ProfileMainMenu *)arg0)->unk2B10 = 0;
+    ListCursor_Create(((ProfileMainMenu *)arg0)->obj2B14);
+    Slide_Create(((ProfileMainMenu *)arg0)->obj2B80);
+    ((ProfileMainMenu *)arg0)->unk2C00 = 0;
+    ((ProfileMainMenu *)arg0)->unk2C04 = 0;
+    __construct_array(((ProfileMainMenu *)arg0)->obj2C10, ProfileMainTab_Create, ProfileMainTab_Destroy, 0x310, 4);
+    ProfileCardList_Create(((ProfileMainMenu *)arg0)->obj3850);
     return arg0;
 }
 
+typedef struct ProfileMainTab {
+    /* 0000 */ u8 pad0[0x100];
+    /* 0100 */ u8 obj100[0x100];
+    /* 0200 */ u8 obj200[0x100];
+    /* 0300 */ void *unk300;
+    /* 0304 */ void *unk304;
+    /* 0308 */ void *unk308;
+} ProfileMainTab;
 void *ProfileMainTab_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        Picture_Destroy((u8 *)arg0 + 0x200, -1);
-        Picture_Destroy((u8 *)arg0 + 0x100, -1);
+        Picture_Destroy(((ProfileMainTab *)arg0)->obj200, -1);
+        Picture_Destroy(((ProfileMainTab *)arg0)->obj100, -1);
         Picture_Destroy(arg0, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -260,25 +276,34 @@ void *ProfileMainTab_Destroy(void *arg0, int arg1) {
     return arg0;
 }
 
+typedef struct ProfileCardList {
+    /* 0000 */ u8 pad0[0x1];
+    /* 0001 */ u8 obj1[0x3];
+    /* 0004 */ void *unk4;
+    /* 0008 */ void *unk8;
+    /* 000C */ int unkC;
+    /* 0010 */ u8 pad10[0x4];
+    /* 0014 */ int unk14;
+} ProfileCardList;
 void *ProfileCardList_Create(void *arg0) {
     *(void **)arg0 = lbl_1_data_144550;
-    ProfileCardList_CreateItems((char *)arg0 + 4);
+    ProfileCardList_CreateItems((u8 *)&((ProfileCardList *)arg0)->unk4);
     return arg0;
 }
 
 extern u8 lbl_1_data_144570[16];
 void *ProfileCardList_CreateItems(void *arg0) {
     *(void **)arg0 = lbl_1_data_144570;
-    ProfileCardList_CreateEnd((char *)arg0 + 4);
-    *(int *)((char *)arg0 + 0x14) = 0;
+    ProfileCardList_CreateEnd((u8 *)&((ProfileCardList *)arg0)->unk4);
+    ((ProfileCardList *)arg0)->unk14 = 0;
     return arg0;
 }
 
 void *ProfileCardList_CreateEnd(void *arg0) {
     ProfileCardList_InitLink(arg0);
     *(void **)arg0 = lbl_1_data_144580;
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    ((ProfileCardList *)arg0)->unk8 = arg0;
+    ((ProfileCardList *)arg0)->unk4 = arg0;
     return arg0;
 }
 
@@ -305,9 +330,9 @@ void *ProfileCardList_DestroyItems(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = lbl_1_data_144570;
         ProfileCardList_ClearLinks(arg0);
-        *(int *)((char *)arg0 + 8) = 0;
-        *(int *)((char *)arg0 + 0xc) = 0;
-        ProfileCardList_DestroyEnd((s32)((char *)arg0 + 4), -1);
+        *(int *)((u8 *)&((ProfileCardList *)arg0)->unk8) = 0;
+        ((ProfileCardList *)arg0)->unkC = 0;
+        ProfileCardList_DestroyEnd((s32)((u8 *)&((ProfileCardList *)arg0)->unk4), -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -358,7 +383,7 @@ extern "C" void *ProfileCardList_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = lbl_1_data_144550;
         ((V516A38 *)arg0)->vf10();
-        ProfileCardList_DestroyItems((char *)arg0 + 4, -1);
+        ProfileCardList_DestroyItems((u8 *)&((ProfileCardList *)arg0)->unk4, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -383,7 +408,7 @@ extern "C" void ProfileCardList_Clear(s32 arg0) {
     s32 end;
 
     ProfileCardList_ClearPlace(&it);
-    for (ProfileCardList_GetFirst(&begin, (void *)(arg0 + 4)), ProfileCardList_SetPlace(&it, &begin);
+    for (ProfileCardList_GetFirst(&begin, (void *)((s32)&((ProfileCardList *)arg0)->unk4)), ProfileCardList_SetPlace(&it, &begin);
          ProfileCardList_GetEnd(&end, (void *)(arg0 + 4)), ProfileCardList_AreDifferent(&it, &end);
          ProfileCardList_MoveNext(&next, &it, 0)) {
         Obj516AAC *obj = *(Obj516AAC **)ProfileCardList_GetEntry(&it);
@@ -427,12 +452,12 @@ void *ProfileCardList_Destroy(void *, s32);
 void __destroy_arr(void *, void *(*)(void *, int), s32, s32);
 void *ProfileMainMenu_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        ProfileCardList_Destroy((u8 *)arg0 + 0x3850, -1);
-        __destroy_arr((u8 *)arg0 + 0x2C10, ProfileMainTab_Destroy, 0x310, 4);
-        Slide_Destroy((u8 *)arg0 + 0x2B80, -1);
-        ListCursor_Destroy((u8 *)arg0 + 0x2B14, -1);
-        Pane_Destroy((u8 *)arg0 + 0x2A30, -1);
-        Pane_Destroy((u8 *)arg0 + 0x2950, -1);
+        ProfileCardList_Destroy(((ProfileMainMenu *)arg0)->obj3850, -1);
+        __destroy_arr(((ProfileMainMenu *)arg0)->obj2C10, ProfileMainTab_Destroy, 0x310, 4);
+        Slide_Destroy(((ProfileMainMenu *)arg0)->obj2B80, -1);
+        ListCursor_Destroy(((ProfileMainMenu *)arg0)->obj2B14, -1);
+        Pane_Destroy(((ProfileMainMenu *)arg0)->obj2A30, -1);
+        Pane_Destroy(((ProfileMainMenu *)arg0)->obj2950, -1);
         MenuScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -451,28 +476,28 @@ extern "C" void ProfileMainMenu_Release(u8 *arg0) {
     s32 i;
     s32 j;
     ProfileSaveJob_Stop();
-    if (*(Obj516AAC **)(arg0 + 0x293C) != 0) {
-        delete *(Obj516AAC **)(arg0 + 0x293C);
-        *(Obj516AAC **)(arg0 + 0x293C) = 0;
+    if (((Obj516AAC *)((ProfileMainMenu *)arg0)->unk293C) != 0) {
+        delete ((Obj516AAC *)((ProfileMainMenu *)arg0)->unk293C);
+        *(Obj516AAC **)((u8 *)&((ProfileMainMenu *)arg0)->unk293C) = 0;
     }
-    if (*(Obj516AAC **)(arg0 + 0x2940) != 0) {
-        delete *(Obj516AAC **)(arg0 + 0x2940);
-        *(Obj516AAC **)(arg0 + 0x2940) = 0;
+    if (*(Obj516AAC **)((u8 *)&((ProfileMainMenu *)arg0)->unk2940) != 0) {
+        delete *(Obj516AAC **)((u8 *)&((ProfileMainMenu *)arg0)->unk2940);
+        *(Obj516AAC **)((u8 *)&((ProfileMainMenu *)arg0)->unk2940) = 0;
     }
-    if (*(Obj516AAC **)(arg0 + 0x2938) != 0) {
-        delete *(Obj516AAC **)(arg0 + 0x2938);
-        *(Obj516AAC **)(arg0 + 0x2938) = 0;
+    if (((Obj516AAC *)((ProfileMainMenu *)arg0)->helpBox) != 0) {
+        delete ((Obj516AAC *)((ProfileMainMenu *)arg0)->helpBox);
+        *(Obj516AAC **)((u8 *)&((ProfileMainMenu *)arg0)->helpBox) = 0;
     }
-    p = arg0 + 0x2C10;
+    p = ((ProfileMainMenu *)arg0)->obj2C10;
     for (i = 0; i < 4; i++) {
         ProfileMainTab_Release(p);
         p += 0x310;
     }
     p = arg0;
     for (j = 0; j < 2; j++) {
-        if (*(Obj516AAC **)(p + 0x2948) != 0) {
-            delete *(Obj516AAC **)(p + 0x2948);
-            *(Obj516AAC **)(p + 0x2948) = 0;
+        if (((Obj516AAC *)((ProfileMainMenu *)p)->unk2948) != 0) {
+            delete ((Obj516AAC *)((ProfileMainMenu *)p)->unk2948);
+            *(Obj516AAC **)((u8 *)&((ProfileMainMenu *)p)->unk2948) = 0;
         }
         p += 4;
     }
@@ -567,10 +592,10 @@ extern "C" void ProfileMainMenu_MoveUp(fn_1_5185DC_obj *);
 extern "C" void ProfileMainMenu_MoveDown(fn_1_5185DC_obj *);
 extern "C" void ProfileMainMenu_UpdateInput(void *arg0) {
     if (Input_IsPreviousTabPressed(0) != 0) {
-        ListCursor_MoveLeft((u8 *)arg0 + 0x2B14);
+        ListCursor_MoveLeft(((ProfileMainMenu *)arg0)->obj2B14);
         ProfileMainMenu_ChangeTab(arg0, 0);
     } else if (Input_IsNextTabPressed(0) != 0) {
-        ListCursor_MoveRight((u8 *)arg0 + 0x2B14);
+        ListCursor_MoveRight(((ProfileMainMenu *)arg0)->obj2B14);
         ProfileMainMenu_ChangeTab(arg0, 0);
     } else if ((u32)ProfileMainMenu_GetTab(arg0) <= 3) {
         if (Input_IsAcceptPressed(0) != 0) {
@@ -596,7 +621,7 @@ extern "C" void ProfileMainMenu_WaitDeleteAnswer(void *arg0) {
         if (YesNoWindow_ReadAnswer((void *)((ProfileMainMenu *)arg0)->unk2940) != 0) {
             s32 n = ProfileMainMenu_GetSlot((u8 *)arg0);
             ProfileTable_ClearSlot();
-            ProfileCard_Show(((Obj517078 *)((u8 *)arg0 + 0x3850))->vf14(n), n);
+            ProfileCard_Show(((Obj517078 *)(((ProfileMainMenu *)arg0)->obj3850))->vf14(n), n);
             ProfileTable_SetDirty(1);
             ProfileMainMenu_RefreshPrompts(arg0);
         }
@@ -616,7 +641,7 @@ s32 ProfileCardList_GetAt(s32 arg0, int arg1) {
     s32 end;
 
     ProfileCardList_ClearPlace(&it);
-    for (ProfileCardList_GetFirst(&begin, (void *)(arg0 + 4)), ProfileCardList_SetPlace(&it, &begin);
+    for (ProfileCardList_GetFirst(&begin, (void *)((s32)&((ProfileCardList *)arg0)->unk4)), ProfileCardList_SetPlace(&it, &begin);
          ProfileCardList_GetEnd(&end, (void *)(arg0 + 4)), ProfileCardList_AreDifferent(&it, &end);
          ProfileCardList_MoveNext(&next, &it, 0)) {
         s32 value = *(s32 *)ProfileCardList_GetEntry(&it);
@@ -728,8 +753,8 @@ extern "C" void ProfileMainMenu_SelectProfile(void *arg0) {
         }
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
         ((ProfileMainMenu *)arg0)->unk2B10 = 2;
-        YesNoWindow_SetText(*(void **)((u8 *)arg0 + 0x2940), (void *)Profile_GetText(1), 1, 1, 0x19);
-        YesNoWindow_Open(*(void **)((u8 *)arg0 + 0x2940), 1, 1);
+        YesNoWindow_SetText(*(void **)((u8 *)&((ProfileMainMenu *)arg0)->unk2940), (void *)Profile_GetText(1), 1, 1, 0x19);
+        YesNoWindow_Open(*(void **)((u8 *)&((ProfileMainMenu *)arg0)->unk2940), 1, 1);
         break;
     }
     if (mode == 1 || mode == 2) {
@@ -751,7 +776,7 @@ extern "C" void ProfileMainMenu_Cancel(Obj5174AC *arg0) {
 extern "C" void ProfileMainMenu_ScrollUp(fn_1_5185DC_obj *);
 extern "C" void ProfileMainMenu_ScrollDown(fn_1_5185DC_obj *);
 extern "C" void ProfileMainMenu_MoveUp(fn_1_5185DC_obj *arg0) {
-    s32 *p = (s32 *)((u8 *)arg0 + 0x2C04);
+    s32 *p = (s32 *)((u8 *)&((ProfileMainMenu *)arg0)->unk2C04);
     if (ProfileMainMenu_GetTab(arg0) == 0) {
         if (((ProfileMainMenu *)arg0)->unk2C00 > 0 && *p == 1) {
             ProfileMainMenu_ScrollUp(arg0);
@@ -776,7 +801,7 @@ extern "C" void ProfileMainMenu_MoveUp(fn_1_5185DC_obj *arg0) {
 }
 
 extern "C" void ProfileMainMenu_MoveDown(fn_1_5185DC_obj *arg0) {
-    s32 *p = (s32 *)((u8 *)arg0 + 0x2C04);
+    s32 *p = (s32 *)((u8 *)&((ProfileMainMenu *)arg0)->unk2C04);
     if (ProfileMainMenu_GetTab(arg0) == 0) {
         if (((ProfileMainMenu *)arg0)->unk2C00 + 5 < 6 && *p == 3) {
             ProfileMainMenu_ScrollDown(arg0);
@@ -826,14 +851,14 @@ extern "C" void ProfileMainMenu_BuildParts(void *page) {
     ProfileMainMenu_BuildHelpBox(self);
     ProfileMainMenu_BuildTabs(self);
     ProfileMainMenu_BuildCards(self);
-    ListCursor_InitLine(self + 0x2b14, 4, 1, 0);
+    ListCursor_InitLine(((ProfileMainMenu *)self)->obj2B14, 4, 1, 0);
     Math_ClearVec4((f32 *)&a);
     Math_ClearVec4((f32 *)&b);
     Layout_LoadPoint((f32 *)&a, FILE_env_profile_main, 0x40000100);
     Layout_LoadPoint((f32 *)&b, FILE_env_profile_main, 0x40000104);
-    *(void **)(self + 0x2944) = ScrollBar_Add(self, (void *)Screen_GetLayer(self, 0xb), 6, 5, 4, (s32)(b.y - a.y), 0, 0, 0.125f);
-    Pane_SetRoot(fn_1_10D1C(*(void **)(self + 0x2944)), 0);
-    ScrollBar_SetPos(*(void **)(self + 0x2944), a.x, a.y);
+    ((ProfileMainMenu *)self)->unk2944 = ScrollBar_Add(self, (void *)Screen_GetLayer(self, 0xb), 6, 5, 4, (s32)(b.y - a.y), 0, 0, 0.125f);
+    Pane_SetRoot(fn_1_10D1C(((ProfileMainMenu *)self)->unk2944), 0);
+    ScrollBar_SetPos(((ProfileMainMenu *)self)->unk2944, a.x, a.y);
     Math_ClearVec4((f32 *)&c);
     Math_ClearVec4((f32 *)&d);
     Math_ClearVec4((f32 *)&e);
@@ -851,18 +876,18 @@ extern "C" void ProfileMainMenu_BuildParts(void *page) {
     }
     Screen_AddPictureAt(self, FILE_env_common, (s32)Input_GetButtonPicture(4, 0), 0xb, c.x, c.y);
     Screen_AddPictureAt(self, FILE_env_common, (s32)Input_GetButtonPicture(5, 0), 0xb, d.x, d.y);
-    *(void **)(self + 0x2948) = Screen_CreateButtonIcon((void *)Screen_GetLayer(self, 0xb), 0);
-    *(void **)(self + 0x294c) = Screen_CreateButtonIcon((void *)Screen_GetLayer(self, 0xb), 1);
-    Pane_SetRoot(*(void **)(self + 0x2948), 0);
-    Pane_SetRoot(*(void **)(self + 0x294c), 0);
-    Pane_SetPosXY(*(void **)(self + 0x2948), e.x, e.y);
-    Pane_SetPosXY(*(void **)(self + 0x294c), f.x, f.y);
-    *(void **)(self + 0x293c) = CursorFrame_New((void *)Screen_GetLayer(self, 0xb), 6);
-    Pane_SetRoot(*(void **)(self + 0x293c), 0);
-    CursorFrame_SetSize(*(void **)(self + 0x293c), 429.0f, 41.0f);
-    ((O5176BC *)*(void **)(self + 0x293c))->v2(0);
-    *(void **)(self + 0x2940) = YesNoWindow_Add((void *)Screen_GetLayer(self, 0xd), 1, 5, 0, 0);
-    YesNoWindow_SetText(*(void **)(self + 0x2940), (void *)Profile_GetText(1), 1, 1, 0x19);
+    ((ProfileMainMenu *)self)->unk2948 = Screen_CreateButtonIcon((void *)Screen_GetLayer(self, 0xb), 0);
+    ((ProfileMainMenu *)self)->unk294C = Screen_CreateButtonIcon((void *)Screen_GetLayer(self, 0xb), 1);
+    Pane_SetRoot(((ProfileMainMenu *)self)->unk2948, 0);
+    Pane_SetRoot(((ProfileMainMenu *)self)->unk294C, 0);
+    Pane_SetPosXY(((ProfileMainMenu *)self)->unk2948, e.x, e.y);
+    Pane_SetPosXY(((ProfileMainMenu *)self)->unk294C, f.x, f.y);
+    ((ProfileMainMenu *)self)->unk293C = CursorFrame_New((void *)Screen_GetLayer(self, 0xb), 6);
+    Pane_SetRoot(((ProfileMainMenu *)self)->unk293C, 0);
+    CursorFrame_SetSize(((ProfileMainMenu *)self)->unk293C, 429.0f, 41.0f);
+    ((O5176BC *)((ProfileMainMenu *)self)->unk293C)->v2(0);
+    *(void **)((u8 *)&((ProfileMainMenu *)self)->unk2940) = YesNoWindow_Add((void *)Screen_GetLayer(self, 0xd), 1, 5, 0, 0);
+    YesNoWindow_SetText(*(void **)((u8 *)&((ProfileMainMenu *)self)->unk2940), (void *)Profile_GetText(1), 1, 1, 0x19);
 }
 #pragma ppc_iro_level reset
 #pragma dont_inline reset
@@ -882,7 +907,7 @@ extern "C" void ProfileMainMenu_InitCursor(void *p) {
     Scene_GetManager();
     a = Scene_GetCurrent();
     if (Scene_HasCursor(Scene_GetManager(), a) != 0) {
-        ListCursor_SetIndex(arg0 + 0x2B14, Scene_LoadCursor(Scene_GetManager(), a, 1));
+        ListCursor_SetIndex(((ProfileMainMenu *)arg0)->obj2B14, Scene_LoadCursor(Scene_GetManager(), a, 1));
     } else {
         a = 1;
         for (i = 0; i < 5; i++) {
@@ -892,7 +917,7 @@ extern "C" void ProfileMainMenu_InitCursor(void *p) {
             }
         }
         if (a != 0) {
-            ListCursor_SetIndex(arg0 + 0x2B14, 1);
+            ListCursor_SetIndex(((ProfileMainMenu *)arg0)->obj2B14, 1);
         }
     }
     ProfileMainMenu_RefreshTab(arg0);
@@ -902,7 +927,7 @@ extern "C" void ProfileMainMenu_InitCursor(void *p) {
     } else if (ProfileTable_GetSideRecord(0) != 0) {
         b = ProfileRecord_GetSlot();
     }
-    *(s32 *)(arg0 + 0x2C04) = b;
+    ((ProfileMainMenu *)arg0)->unk2C04 = b;
     ProfileMainMenu_RefreshPrompts(arg0);
 }
 
@@ -934,7 +959,7 @@ void Screen_AddHelpButton(void *, s32, s32);
 extern "C" void ProfileMainMenu_PlaceCursor(void *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
     ((fn_1_516448_cls *)((ProfileMainMenu *)arg0)->unk293C)->vf10(1);
-    Pane_GetWorldPos(pos, ((Obj517078 *)((u8 *)arg0 + 0x3850))->vf14(ProfileMainMenu_GetSlot((u8 *)arg0)));
+    Pane_GetWorldPos(pos, ((Obj517078 *)(((ProfileMainMenu *)arg0)->obj3850))->vf14(ProfileMainMenu_GetSlot((u8 *)arg0)));
     Pane_SetPosXY(((ProfileMainMenu *)arg0)->unk293C, pos[0], pos[1]);
 }
 #pragma dont_inline reset
@@ -980,7 +1005,7 @@ void ProfileMainMenu_BuildTabs(u8 *self) {
     s32 j;
     Table517D98_1 t = lbl_1_rodata_35F68;
 
-    base = self + 0x2C10;
+    base = ((ProfileMainMenu *)self)->obj2C10;
     for (i = 0; i < 4; i++) {
         p = base + i * 0x310;
         *(void **)(p + 0x304) = SurfBuilder_Create(0x40);
@@ -1025,33 +1050,33 @@ extern "C" void ProfileMainMenu_RefreshTab(void *page) {
     s32 state;
     s32 i;
     state = ProfileMainMenu_GetTab(self);
-    ScrollBar_Show(*(void **)(self + 0x2944), 0);
+    ScrollBar_Show(((ProfileMainMenu *)self)->unk2944, 0);
     for (i = 0; i < 4; i++) {
         ProfileMainTab_SetSelected((fn_1_518790_obj *)(self + 0x2c10 + i * 0x310), i == state);
     }
     if (state == 0) {
-        ScrollBar_Show(*(void **)(self + 0x2944), 1);
+        ScrollBar_Show(((ProfileMainMenu *)self)->unk2944, 1);
         if (ProfileTable_GetSideRecord(0) != 0) {
-            *(s32 *)(self + 0x2c04) = ProfileRecord_GetSlot();
-            if (*(s32 *)(self + 0x2c04) >= 4) {
-                *(s32 *)(self + 0x2c04) = 3;
-                *(s32 *)(self + 0x2c00) = 1;
-                ScrollBar_SetPosition(*(void **)(self + 0x2944), 5, 0);
-                Pane_SetY(self + 0x2a30, -42.0f);
+            ((ProfileMainMenu *)self)->unk2C04 = ProfileRecord_GetSlot();
+            if (((ProfileMainMenu *)self)->unk2C04 >= 4) {
+                ((ProfileMainMenu *)self)->unk2C04 = 3;
+                ((ProfileMainMenu *)self)->unk2C00 = 1;
+                ScrollBar_SetPosition(((ProfileMainMenu *)self)->unk2944, 5, 0);
+                Pane_SetY(((ProfileMainMenu *)self)->obj2A30, -42.0f);
             }
         } else {
-            *(s32 *)(self + 0x2c04) = 4;
-            *(s32 *)(self + 0x2c00) = 1;
-            ScrollBar_SetPosition(*(void **)(self + 0x2944), 5, 0);
-            Pane_SetY(self + 0x2a30, -42.0f);
+            ((ProfileMainMenu *)self)->unk2C04 = 4;
+            ((ProfileMainMenu *)self)->unk2C00 = 1;
+            ScrollBar_SetPosition(((ProfileMainMenu *)self)->unk2944, 5, 0);
+            Pane_SetY(((ProfileMainMenu *)self)->obj2A30, -42.0f);
         }
     } else {
-        if (*(s32 *)(self + 0x2c04) > 4) {
-            *(s32 *)(self + 0x2c04) = 4;
+        if (((ProfileMainMenu *)self)->unk2C04 > 4) {
+            ((ProfileMainMenu *)self)->unk2C04 = 4;
         }
-        Pane_SetY(self + 0x2a30, 0.0f);
-        *(s32 *)(self + 0x2c00) = 0;
-        ScrollBar_SetPosition(*(void **)(self + 0x2944), 4, 0);
+        Pane_SetY(((ProfileMainMenu *)self)->obj2A30, 0.0f);
+        ((ProfileMainMenu *)self)->unk2C00 = 0;
+        ScrollBar_SetPosition(((ProfileMainMenu *)self)->unk2944, 4, 0);
     }
     R517F90 t = lbl_1_rodata_35FA8;
     for (s32 j = 0; j < 5; j++) {
@@ -1084,12 +1109,12 @@ extern "C" void ProfileMainMenu_BuildCards(u8 *self) {
     s32 i;
     void *p;
 
-    ((void (*)(void *, void *))Screen_AttachNode)(self + 0x2950, (void *)Screen_GetLayer(self, 0xb));
+    ((void (*)(void *, void *))Screen_AttachNode)(((ProfileMainMenu *)self)->obj2950, (void *)Screen_GetLayer(self, 0xb));
     Pane_SetRoot(self + 0x2950, 0);
     ((void (*)(void *, void *))Pane_SetRect)(self + 0x2950, lbl_1_bss_1E778);
     ((void (*)(void *, s32))Pane_SetRectTransformed)(self + 0x2950, 1);
     ((void (*)(void *, s32))Pane_SetClipping)(self + 0x2950, 1);
-    ((void (*)(void *, void *))Screen_AttachNode)(self + 0x2a30, self + 0x2950);
+    ((void (*)(void *, void *))Screen_AttachNode)(((ProfileMainMenu *)self)->obj2A30, self + 0x2950);
     Pane_SetRoot(self + 0x2a30, 0);
     Math_ClearVec4((f32 *)&a);
     Math_ClearVec4((f32 *)&b);
@@ -1105,7 +1130,7 @@ extern "C" void ProfileMainMenu_BuildCards(u8 *self) {
             Pane_SetRoot(p, 0);
             Pane_SetPosXY(p, x, y);
             ProfileCard_Show(p, tab.v[i]);
-            ((O518180 *)(self + 0x3850))->add(p);
+            ((O518180 *)(((ProfileMainMenu *)self)->obj3850))->add(p);
         }
     }
 }
@@ -1116,7 +1141,7 @@ extern "C" void ProfileMainMenu_BuildCards(u8 *self) {
 void ProfileCardList_AddLink(void *, void *);
 void ProfileCardList_Add(void *arg0, void *arg1) {
     void *local = arg1;
-    ProfileCardList_AddLink((char *)arg0 + 4, &local);
+    ProfileCardList_AddLink((u8 *)&((ProfileCardList *)arg0)->unk4, &local);
 }
 
 void *ProfileCardList_CreateLink(void *, void *);
@@ -1125,26 +1150,26 @@ void ProfileCardList_AddLink(void *arg0, void *arg1) {
     if (node != 0) {
         node = ProfileCardList_CreateLink(node, *(void **)arg1);
     }
-    *(void **)((char *)node + 4) = *(void **)((char *)arg0 + 8);
-    *(void **)((char *)node + 8) = (char *)arg0 + 4;
-    *(void **)((char *)*(void **)((char *)arg0 + 8) + 8) = node;
-    *(void **)((char *)arg0 + 8) = node;
-    *(unsigned int *)((char *)arg0 + 0x14) += 1;
+    *(void **)((char *)node + 4) = ((ProfileCardList *)arg0)->unk8;
+    *(void **)((char *)node + 8) = (u8 *)&((ProfileCardList *)arg0)->unk4;
+    *(void **)((char *)((ProfileCardList *)arg0)->unk8 + 8) = node;
+    ((ProfileCardList *)arg0)->unk8 = node;
+    *(unsigned int *)((u8 *)&((ProfileCardList *)arg0)->unk14) += 1;
 }
 
 void *ProfileCardList_CreateLink(void *arg0, void *arg1) {
     ProfileCardList_InitLink(arg0);
-    *(void **)((char *)arg0 + 0xc) = arg1;
+    *(void **)((u8 *)&((ProfileCardList *)arg0)->unkC) = arg1;
     *(void **)arg0 = (void *)lbl_1_data_144580;
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    ((ProfileCardList *)arg0)->unk8 = arg0;
+    ((ProfileCardList *)arg0)->unk4 = arg0;
     return arg0;
 }
 
 #pragma cplusplus on
 #pragma dont_inline on
 extern "C" int ProfileMainMenu_GetTab(void *arg0) {
-    return ListCursor_GetIndex((u8 *)arg0 + 0x2B14);
+    return ListCursor_GetIndex(((ProfileMainMenu *)arg0)->obj2B14);
 }
 #pragma dont_inline reset
 extern "C" int ProfileMainMenu_GetSlot(u8 *arg0) {
@@ -1197,31 +1222,31 @@ extern "C" void ProfileMainMenu_ScrollDown(fn_1_5185DC_obj *arg0) {
 
 extern "C" void *ProfileMainTab_Create(void *arg0, int arg1) {
     Picture_Create(arg0);
-    Picture_Create((char *)arg0 + 0x100);
-    Picture_Create((char *)arg0 + 0x200);
-    *(int *)((char *)arg0 + 0x308) = 0;
-    *(int *)((char *)arg0 + 0x300) = 0;
-    *(int *)((char *)arg0 + 0x304) = 0;
+    Picture_Create(((ProfileMainTab *)arg0)->obj100);
+    Picture_Create(((ProfileMainTab *)arg0)->obj200);
+    *(int *)((u8 *)&((ProfileMainTab *)arg0)->unk308) = 0;
+    *(int *)((u8 *)&((ProfileMainTab *)arg0)->unk300) = 0;
+    *(int *)((u8 *)&((ProfileMainTab *)arg0)->unk304) = 0;
     return arg0;
 }
 
 #pragma cplusplus on
 extern "C" void ProfileMainTab_Release(void *arg0) {
     Obj516AAC *p;
-    p = *(Obj516AAC **)((char *)arg0 + 0x308);
+    p = ((Obj516AAC *)((ProfileMainTab *)arg0)->unk308);
     if (p != 0) {
         delete p;
-        *(Obj516AAC **)((char *)arg0 + 0x308) = 0;
+        *(Obj516AAC **)((u8 *)&((ProfileMainTab *)arg0)->unk308) = 0;
     }
-    p = *(Obj516AAC **)((char *)arg0 + 0x300);
+    p = ((Obj516AAC *)((ProfileMainTab *)arg0)->unk300);
     if (p != 0) {
         delete p;
-        *(Obj516AAC **)((char *)arg0 + 0x300) = 0;
+        *(Obj516AAC **)((u8 *)&((ProfileMainTab *)arg0)->unk300) = 0;
     }
-    p = *(Obj516AAC **)((char *)arg0 + 0x304);
+    p = ((Obj516AAC *)((ProfileMainTab *)arg0)->unk304);
     if (p != 0) {
         delete p;
-        *(Obj516AAC **)((char *)arg0 + 0x304) = 0;
+        *(Obj516AAC **)((u8 *)&((ProfileMainTab *)arg0)->unk304) = 0;
     }
 }
 #pragma cplusplus reset
@@ -1235,7 +1260,7 @@ extern "C" void ProfileMainTab_SetSelected(fn_1_518790_obj *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 s32 ProfileCardList_GetCount(void *arg0) {
-    return ProfileCardList_CountLinks((char *)arg0 + 4);
+    return ProfileCardList_CountLinks((u8 *)&((ProfileCardList *)arg0)->unk4);
 }
 
 #pragma dont_inline on
@@ -1247,7 +1272,7 @@ extern "C" void ProfileCardList_ShowAll(s32 arg0, s32 arg1) {
     s32 end;
 
     ProfileCardList_ClearPlace(&it);
-    for (ProfileCardList_GetFirst(&begin, (void *)(arg0 + 4)), ProfileCardList_SetPlace(&it, &begin);
+    for (ProfileCardList_GetFirst(&begin, (void *)((s32)&((ProfileCardList *)arg0)->unk4)), ProfileCardList_SetPlace(&it, &begin);
          ProfileCardList_GetEnd(&end, (void *)(arg0 + 4)), ProfileCardList_AreDifferent(&it, &end);
          ProfileCardList_MoveNext(&next, &it, 0)) {
         (*(Obj2 **)ProfileCardList_GetEntry(&it))->vf10(arg1);
@@ -1263,11 +1288,11 @@ s32 ProfileCardList_GetNextLink(void *arg0) {
 }
 
 void *ProfileCardList_GetLinkValue(void *arg0) {
-    return (char *)arg0 + 0xC;
+    return (u8 *)&((ProfileCardList *)arg0)->unkC;
 }
 
 s32 ProfileCardList_CountLinks(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x14);
+    return ((s32)((ProfileCardList *)arg0)->unk14);
 }
 
 void *ProfileCardList_DestroyLink(void *arg0, int arg1) {

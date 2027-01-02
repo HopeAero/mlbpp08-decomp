@@ -592,6 +592,31 @@ struct B8310Obj {
     char *unk4DC;
     s32 unk4E0;
 };
+typedef struct GameRoot {
+    /* 0000 */ u8 pad0[0x40];
+    /* 0040 */ u8 obj40[0x40];
+    /* 0080 */ u8 obj80[0x40];
+    /* 00C0 */ u8 objC0[0x40];
+    /* 0100 */ u8 obj100[0x40];
+    /* 0140 */ u8 obj140[0x40];
+    /* 0180 */ u8 obj180[0x40];
+    /* 01C0 */ u8 obj1C0[0x40];
+    /* 0200 */ s32 unk200;
+    /* 0204 */ s32 unk204;
+    /* 0208 */ u8 pad208[0x8];
+    /* 0210 */ u8 obj210[0x2A0];
+    /* 04B0 */ void *unk4B0;
+    /* 04B4 */ s32 unk4B4;
+    /* 04B8 */ s32 unk4B8;
+    /* 04BC */ s32 unk4BC;
+    /* 04C0 */ s32 unk4C0;
+    /* 04C4 */ s32 unk4C4;
+    /* 04C8 */ s32 unk4C8;
+    /* 04CC */ u8 pad4CC[0x14];
+    /* 04E0 */ s32 unk4E0;
+    /* 04E4 */ u8 obj4E4[0x47C];
+    /* 0960 */ u8 obj960[0x4];
+} GameRoot;
 extern "C" void GameRoot_SetState(B8310Obj *self, const B8310Pmf &next, char *label);
 /* Prepares the root of the game with its seven layers and the lists of model and motion files. */
 extern "C" void *GameRoot_Create(void *arg0) {
@@ -599,28 +624,28 @@ extern "C" void *GameRoot_Create(void *arg0) {
     u8 *p = (u8 *)arg0;
     UpdateTask_Create(p);
     *(void **)p = ((char *)lbl_1_data_F6A8);
-    Node_Init(p + 0x40);
-    Node_Init(p + 0x80);
-    Node_Init(p + 0xC0);
-    Node_Init(p + 0x100);
-    Node_Init(p + 0x140);
-    Node_Init(p + 0x180);
-    Node_Init(p + 0x1C0);
-    fn_1_ABDCC(p + 0x210);
-    ModelFiles_Create(p + 0x4E4);
-    MotionFiles_Create(p + 0x960);
+    Node_Init(((GameRoot *)p)->obj40);
+    Node_Init(((GameRoot *)p)->obj80);
+    Node_Init(((GameRoot *)p)->objC0);
+    Node_Init(((GameRoot *)p)->obj100);
+    Node_Init(((GameRoot *)p)->obj140);
+    Node_Init(((GameRoot *)p)->obj180);
+    Node_Init(((GameRoot *)p)->obj1C0);
+    fn_1_ABDCC(((GameRoot *)p)->obj210);
+    ModelFiles_Create(((GameRoot *)p)->obj4E4);
+    MotionFiles_Create(((GameRoot *)p)->obj960);
     gGameRoot[0] = p;
     p[0x35] = 0;
-    *(s32 *)(p + 0x200) = 0;
-    *(s32 *)(p + 0x204) = 0;
+    ((GameRoot *)p)->unk200 = 0;
+    ((GameRoot *)p)->unk204 = 0;
     p[0x4CC] = 0;
-    *(s32 *)(p + 0x4B0) = 0;
-    *(s32 *)(p + 0x4B4) = 0;
-    *(s32 *)(p + 0x4B8) = 0;
-    *(s32 *)(p + 0x4BC) = 0;
-    *(s32 *)(p + 0x4C0) = 0;
-    *(s32 *)(p + 0x4C4) = 0;
-    *(s32 *)(p + 0x4C8) = 0;
+    *(s32 *)((u8 *)&((GameRoot *)p)->unk4B0) = 0;
+    ((GameRoot *)p)->unk4B4 = 0;
+    ((GameRoot *)p)->unk4B8 = 0;
+    ((GameRoot *)p)->unk4BC = 0;
+    ((GameRoot *)p)->unk4C0 = 0;
+    ((GameRoot *)p)->unk4C4 = 0;
+    ((GameRoot *)p)->unk4C8 = 0;
     *(PmfB81F4 *)(p + 0x4D0) = lbl_1_data_F628;
     s = lbl_1_data_F634;
     GameRoot_SetState((B8310Obj *)p, *(B8310Pmf *)&s, lbl_1_data_F640);
@@ -658,16 +683,16 @@ extern "C" void GameRoot_SetState(B8310Obj *self, const B8310Pmf &next, char *la
 extern "C" void *GameRoot_Destroy(u8 *arg0, int arg1) {
     if (arg0 != 0) {
         gGameRoot[0] = 0;
-        MotionFiles_Destroy(arg0 + 0x960, -1);
-        ModelFiles_Destroy(arg0 + 0x4E4, -1);
-        fn_1_ABE4C(arg0 + 0x210, -1);
-        Node_Destroy(arg0 + 0x1C0, -1);
-        Node_Destroy(arg0 + 0x180, -1);
-        Node_Destroy(arg0 + 0x140, -1);
-        Node_Destroy(arg0 + 0x100, -1);
-        Node_Destroy(arg0 + 0xC0, -1);
-        Node_Destroy(arg0 + 0x80, -1);
-        Node_Destroy(arg0 + 0x40, -1);
+        MotionFiles_Destroy(((GameRoot *)arg0)->obj960, -1);
+        ModelFiles_Destroy(((GameRoot *)arg0)->obj4E4, -1);
+        fn_1_ABE4C(((GameRoot *)arg0)->obj210, -1);
+        Node_Destroy(((GameRoot *)arg0)->obj1C0, -1);
+        Node_Destroy(((GameRoot *)arg0)->obj180, -1);
+        Node_Destroy(((GameRoot *)arg0)->obj140, -1);
+        Node_Destroy(((GameRoot *)arg0)->obj100, -1);
+        Node_Destroy(((GameRoot *)arg0)->objC0, -1);
+        Node_Destroy(((GameRoot *)arg0)->obj80, -1);
+        Node_Destroy(((GameRoot *)arg0)->obj40, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -721,7 +746,7 @@ extern "C" void GameRoot_Update(PmfB857 *self) {
 
 /* First state of the game: hangs the layers and shows the loading sign. */
 void GameRoot_RunStart(u8 *arg0, s32 arg1) {
-    if (arg1 == 0 && *(s32 *)(arg0 + 0x4E0) == 0 && GameRoot_AttachLayers(arg0) != 0 && fn_1_B8AC8(arg0) != 0) {
+    if (arg1 == 0 && ((GameRoot *)arg0)->unk4E0 == 0 && GameRoot_AttachLayers(arg0) != 0 && fn_1_B8AC8(arg0) != 0) {
         UnkB8DB0 s;
         LoadingSign_Show(1);
         s = (*(UnkB8DB0 *)lbl_1_data_F650);
@@ -759,7 +784,7 @@ void GameRoot_RunLoading(u8 *self, s32 msg) {
     extern u32 gGameDataSize;
     s32 state;
     if (msg == 0) {
-        state = *(s32 *)(self + 0x4E0);
+        state = ((GameRoot *)self)->unk4E0;
         if (state == 0) goto s0;
         if (state == 1) goto s1;
         if (state == 2) goto s2;
@@ -777,7 +802,7 @@ void GameRoot_RunLoading(u8 *self, s32 msg) {
             self[0x4CC] = 1;
         }
         ((void (*)(s32))HomeMenu_SetBlocked)(1);
-        *(s32 *)(self + 0x4E0) = 1;
+        ((GameRoot *)self)->unk4E0 = 1;
         goto done;
     s1:
         if (FileLoader_AreLoaded(Engine_GetFiles(),
@@ -786,48 +811,48 @@ void GameRoot_RunLoading(u8 *self, s32 msg) {
             memcpy(gGameData, ((void *(*)(void *, s32))FileLoader_GetBuffer)(Engine_GetFiles(), FILE_game_data), gGameDataSize);
             FileLoader_Release(Engine_GetFiles(), FILE_game_data);
             ((void (*)(void *, s32))FileLoader_Request)(Engine_GetFiles(), FILE_env_nowloading);
-            *(s32 *)(self + 0x4E0) = 2;
+            ((GameRoot *)self)->unk4E0 = 2;
         }
         goto done;
     s2:
         if (GameRoot_AllocateGameData(self) != 0) {
-            if (*(s32 *)(self + 0x4C0) == 0) {
-                if ((*(s32 *)(self + 0x4C0) = ((s32 (*)(void *))fn_1_A3CB8)(self)) == 0) goto done;
+            if (((GameRoot *)self)->unk4C0 == 0) {
+                if ((((GameRoot *)self)->unk4C0 = ((s32 (*)(void *))fn_1_A3CB8)(self)) == 0) goto done;
             }
-            if (*(s32 *)(self + 0x4C4) == 0) {
-                if ((*(s32 *)(self + 0x4C4) = ((s32 (*)(void *))MainFlowTask_New)(self)) == 0) goto done;
+            if (((GameRoot *)self)->unk4C4 == 0) {
+                if ((((GameRoot *)self)->unk4C4 = ((s32 (*)(void *))MainFlowTask_New)(self)) == 0) goto done;
             }
-            if (*(s32 *)(self + 0x4C8) == 0) {
-                if ((*(s32 *)(self + 0x4C8) = ((s32 (*)(void *))FrontLayer_New)(self)) == 0) goto done;
+            if (((GameRoot *)self)->unk4C8 == 0) {
+                if ((((GameRoot *)self)->unk4C8 = ((s32 (*)(void *))FrontLayer_New)(self)) == 0) goto done;
             }
-            Screen_MoveNode(self + 0x180, ((void *(*)(void))fn_1_85C30)(), -1);
+            Screen_MoveNode(((GameRoot *)self)->obj180, ((void *(*)(void))fn_1_85C30)(), -1);
             ((void (*)(void *))ModeLoader_New)(self);
-            ((void (*)(s32))Mii_CreateManager)(*(s32 *)(self + 0x4C8));
+            ((void (*)(s32))Mii_CreateManager)(((GameRoot *)self)->unk4C8);
             ((void (*)(void *))MiiTeams_Create)(((void *(*)(void))Mii_GetManager)());
             ((void (*)(void *))ModelFiles_ReserveBasics)(((void *(*)(void))ModelFiles_Get)());
-            ((void (*)(s32))PieceLoader_Create)(*(s32 *)(self + 0x4C8));
-            *(s32 *)(self + 0x4E0) = 3;
+            ((void (*)(s32))PieceLoader_Create)(((GameRoot *)self)->unk4C8);
+            ((GameRoot *)self)->unk4E0 = 3;
         }
         goto done;
     s3:
         if (((void *(*)(u8 *))fn_1_B8D70)(self) == 0 || ((s32 (*)(void *))fn_1_B8908)(((void *(*)(u8 *))fn_1_B8D70)(self)) == 0) {
             if (((s32 (*)(void *))fn_1_DBB80)(((void *(*)(void))Mii_GetManager)()) != 0) {
                 LoadingSign_Show(0);
-                *(s32 *)(self + 0x4E0) = 4;
+                ((GameRoot *)self)->unk4E0 = 4;
             }
         }
         goto done;
     s4:
         if (((s32 (*)(void *))fn_1_DBB88)(((void *(*)(void))Mii_GetManager)()) != 0) {
             Popup_Open(Popup_Get(), 0xAE, 0, 0, 1);
-            *(s32 *)(self + 0x4E0) = 5;
+            ((GameRoot *)self)->unk4E0 = 5;
         } else {
-            *(s32 *)(self + 0x4E0) = 6;
+            ((GameRoot *)self)->unk4E0 = 6;
         }
         goto done;
     s5:
         if (((s32 (*)(void *))fn_1_B8908)(Popup_Get()) == 0) {
-            *(s32 *)(self + 0x4E0) = 6;
+            ((GameRoot *)self)->unk4E0 = 6;
         }
         goto done;
     s6:
@@ -850,7 +875,7 @@ void GameRoot_RunGame(u8 *arg0, s32 arg1) {
     fn_1_B8970(arg0, arg1);
     if (arg1 == 0) {
         if (UpdateTask_AreChildrenStopped(arg0) == 0) {
-            M2C_FIELD(arg0, s32 *, 0x204) = M2C_FIELD(arg0, s32 *, 0x204) + 1;
+            ((GameRoot *)arg0)->unk204 = ((GameRoot *)arg0)->unk204 + 1;
         }
         Input_UpdatePads();
     }
@@ -866,27 +891,27 @@ void fn_1_B8970(u8 *arg0, s32 arg1) {
 
 /* Hangs the seven layers of the game from the program, in the order in which they are drawn. */
 s32 GameRoot_AttachLayers(u8 *arg0) {
-    Screen_AttachNode(arg0 + 0x40, (void *)Engine_GetRootNode());
-    Screen_AttachNode(arg0 + 0x80, (void *)Engine_GetRootNode());
-    Screen_AttachNode(arg0 + 0xC0, (void *)Engine_GetRootNode());
-    Screen_AttachNode(arg0 + 0x100, (void *)Engine_GetRootNode());
-    Screen_AttachNode(arg0 + 0x140, (void *)Engine_GetRootNode());
-    Screen_AttachNode(arg0 + 0x180, (void *)Engine_GetRootNode());
-    Screen_AttachNode(arg0 + 0x1C0, (void *)Engine_GetRootNode());
-    fn_1_ABD7C(arg0 + 0x210, arg0 + 0xC0);
+    Screen_AttachNode(((GameRoot *)arg0)->obj40, (void *)Engine_GetRootNode());
+    Screen_AttachNode(((GameRoot *)arg0)->obj80, (void *)Engine_GetRootNode());
+    Screen_AttachNode(((GameRoot *)arg0)->objC0, (void *)Engine_GetRootNode());
+    Screen_AttachNode(((GameRoot *)arg0)->obj100, (void *)Engine_GetRootNode());
+    Screen_AttachNode(((GameRoot *)arg0)->obj140, (void *)Engine_GetRootNode());
+    Screen_AttachNode(((GameRoot *)arg0)->obj180, (void *)Engine_GetRootNode());
+    Screen_AttachNode(((GameRoot *)arg0)->obj1C0, (void *)Engine_GetRootNode());
+    fn_1_ABD7C(((GameRoot *)arg0)->obj210, arg0 + 0xC0);
     fn_1_ABD08(arg0 + 0x210);
     return 1;
 }
 
 /* Takes the seven layers of the game off the program. */
 void GameRoot_DetachLayers(u8 *arg0) {
-    Screen_DetachNode(arg0 + 0x40);
-    Screen_DetachNode(arg0 + 0x80);
-    Screen_DetachNode(arg0 + 0xC0);
-    Screen_DetachNode(arg0 + 0x100);
-    Screen_DetachNode(arg0 + 0x140);
-    Screen_DetachNode(arg0 + 0x180);
-    Screen_DetachNode(arg0 + 0x1C0);
+    Screen_DetachNode(((GameRoot *)arg0)->obj40);
+    Screen_DetachNode(((GameRoot *)arg0)->obj80);
+    Screen_DetachNode(((GameRoot *)arg0)->objC0);
+    Screen_DetachNode(((GameRoot *)arg0)->obj100);
+    Screen_DetachNode(((GameRoot *)arg0)->obj140);
+    Screen_DetachNode(((GameRoot *)arg0)->obj180);
+    Screen_DetachNode(((GameRoot *)arg0)->obj1C0);
 }
 
 s32 fn_1_B8AC8(u8 *arg0) {
@@ -982,9 +1007,9 @@ void GameRoot_FreeGameData(u8 *arg0) {
     lbl_1_bss_12064 = 0;
     lbl_1_bss_12068 = 0;
     lbl_1_bss_2311C = 0;
-    if (*(void **)(arg0 + 0x4B0) != 0) {
-        Task_Kill(*(void **)(arg0 + 0x4B0));
-        *(void **)(arg0 + 0x4B0) = 0;
+    if (((GameRoot *)arg0)->unk4B0 != 0) {
+        Task_Kill(((GameRoot *)arg0)->unk4B0);
+        ((GameRoot *)arg0)->unk4B0 = 0;
     }
 }
 

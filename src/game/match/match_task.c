@@ -656,9 +656,15 @@ void *MatchTask_Create(s32 *arg0, s32 arg1) {
 #pragma dont_inline reset
 
 void *MatchTask_DestroySteps(void *, s32);
+typedef struct MatchTask {
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ s32 unk38;
+    /* 003C */ s32 unk3C;
+    /* 0040 */ u8 obj40[0x4];
+} MatchTask;
 void *MatchTask_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        MatchTask_DestroySteps((u8 *)arg0 + 0x40, -1);
+        MatchTask_DestroySteps(((MatchTask *)arg0)->obj40, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -703,7 +709,7 @@ void MatchTask_RunSteps(u8 *arg0) {
         lbl_1_data_16AD28[4].v = lbl_1_data_16ADA8;
         lbl_1_bss_25A48 = 1;
     }
-    MatchTask_RunLevel(arg0 + 0x40, lbl_1_data_16AD28, 5);
+    MatchTask_RunLevel(((MatchTask *)arg0)->obj40, lbl_1_data_16AD28, 5);
     if (MatchTask_IsInnerOver(arg0 + 0x40, 5)) {
         UpdateTask_SetFinished(arg0, 1);
     }
@@ -713,7 +719,7 @@ void MatchTask_RunSteps(u8 *arg0) {
 
 void MatchTask_NextStep(void *);
 void MatchTask_StepStart(u8 *arg0) {
-    MatchTask_NextStep(arg0 + 0x40);
+    MatchTask_NextStep(((MatchTask *)arg0)->obj40);
 }
 
 #pragma cplusplus on
@@ -734,30 +740,30 @@ extern "C" void MatchTask_StepMatch(u8 *arg0) {
         lbl_1_data_16ADC0[2].v = lbl_1_data_16AE08;
         lbl_1_bss_25A49 = 1;
     }
-    MatchTask_RunLevel(arg0 + 0x40, lbl_1_data_16ADC0, 3);
+    MatchTask_RunLevel(((MatchTask *)arg0)->obj40, lbl_1_data_16ADC0, 3);
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 void MatchTask_OpenMatch(u8 *arg0) {
-    *(s32 *)(arg0 + 0x38) = (s32)MatchLoad_Open((void *)(*(s32 *)(arg0 + 0x3C)), arg0, -1);
-    MatchTask_NextStep(arg0 + 0x40);
+    ((MatchTask *)arg0)->unk38 = (s32)MatchLoad_Open((void *)(((MatchTask *)arg0)->unk3C), arg0, -1);
+    MatchTask_NextStep(((MatchTask *)arg0)->obj40);
 }
 
 void MatchTask_WaitMatch(u8 *arg0) {
-    switch (MatchLoad_GetEnd((void *)(*(s32 *)(arg0 + 0x38)))) {
+    switch (MatchLoad_GetEnd((void *)(((MatchTask *)arg0)->unk38))) {
     case 1:
-        if (*(s32 *)(arg0 + 0x38) != 0) {
-            Task_Kill((void *)(*(s32 *)(arg0 + 0x38)));
-            *(s32 *)(arg0 + 0x38) = 0;
+        if (((MatchTask *)arg0)->unk38 != 0) {
+            Task_Kill((void *)(((MatchTask *)arg0)->unk38));
+            ((MatchTask *)arg0)->unk38 = 0;
         }
-        MatchTask_SetLevelStep((s32 *)(arg0 + 0x40), 0, 2);
+        MatchTask_SetLevelStep((s32 *)(((MatchTask *)arg0)->obj40), 0, 2);
         break;
     case 2:
-        if (*(s32 *)(arg0 + 0x38) != 0) {
-            Task_Kill((void *)(*(s32 *)(arg0 + 0x38)));
-            *(s32 *)(arg0 + 0x38) = 0;
+        if (((MatchTask *)arg0)->unk38 != 0) {
+            Task_Kill((void *)(((MatchTask *)arg0)->unk38));
+            ((MatchTask *)arg0)->unk38 = 0;
         }
-        MatchTask_SetLevelStep((s32 *)(arg0 + 0x40), 0, 3);
+        MatchTask_SetLevelStep((s32 *)(((MatchTask *)arg0)->obj40), 0, 3);
         break;
     }
 }
@@ -779,10 +785,10 @@ extern u8 *gGameState;
 #pragma dont_inline on
 #pragma opt_optimizecontrolflow off
 void MatchTask_StepStoreResult(u8 *self) {
-    if (*(s32 *)(self + 0x3C) == 0) goto s0;
-    if (*(s32 *)(self + 0x3C) == 1) goto s1;
-    if (*(s32 *)(self + 0x3C) == 2) goto s2;
-    if (*(s32 *)(self + 0x3C) == 3) goto s3;
+    if (((MatchTask *)self)->unk3C == 0) goto s0;
+    if (((MatchTask *)self)->unk3C == 1) goto s1;
+    if (((MatchTask *)self)->unk3C == 2) goto s2;
+    if (((MatchTask *)self)->unk3C == 3) goto s3;
     goto end;
 s0:
     if (((MatchState *)gMatch)->inning >= 1 && gGameState[0xE] != 2) {
@@ -835,7 +841,7 @@ s3:
     Scene_RequestChange(Scene_GetManager(), 0x192);
 end:
     Fade_SetOpacity(0.0f);
-    MatchTask_SetStep((s32 *)(self + 0x40), 4);
+    MatchTask_SetStep((s32 *)(((MatchTask *)self)->obj40), 4);
 }
 #pragma opt_optimizecontrolflow reset
 #pragma dont_inline reset
@@ -849,11 +855,11 @@ int fn_1_775068(void) {
 }
 
 void MatchTask_StepQuit(u8 *arg0) {
-    if (*(s32 *)(arg0 + 0x3C) == 0) {
+    if (((MatchTask *)arg0)->unk3C == 0) {
         Scene_RequestChange(Scene_GetManager(), 5);
     }
     Fade_SetOpacity(0.0f);
-    MatchTask_SetStep((s32 *)(arg0 + 0x40), 4);
+    MatchTask_SetStep((s32 *)(((MatchTask *)arg0)->obj40), 4);
 }
 
 void fn_1_7750CC(void) {

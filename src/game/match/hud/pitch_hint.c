@@ -157,31 +157,58 @@ void *PitchHint_New(void *arg0, void *arg1) {
     return p;
 }
 
+typedef struct PitchHint {
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ s32 unk38;
+    /* 003C */ s16 unk3C;
+    /* 003E */ s16 unk3E;
+    /* 0040 */ u8 unk40;
+    /* 0041 */ u8 unk41;
+    /* 0042 */ u8 pad42[0x2];
+    /* 0044 */ s32 unk44;
+    /* 0048 */ u8 pad48[0x8];
+    /* 0050 */ u8 obj50[0xE0];
+    /* 0130 */ s32 unk130;
+    /* 0134 */ s32 unk134;
+    /* 0138 */ s32 unk138;
+    /* 013C */ s32 unk13C;
+    /* 0140 */ s32 unk140;
+    /* 0144 */ void *unk144;
+    /* 0148 */ u8 pad148[0x8];
+    /* 0150 */ u8 obj150[0x100];
+    /* 0250 */ u8 obj250[0xE0];
+    /* 0330 */ u8 obj330[0x100];
+    /* 0430 */ u8 obj430[0xE0];
+    /* 0510 */ u8 obj510[0x100];
+    /* 0610 */ s32 unk610;
+    /* 0614 */ u8 pad614[0xC];
+    /* 0620 */ u8 obj620[0x4];
+} PitchHint;
 /* Prepares the empty hint of the next pitch. */
 void *PitchHint_Create(u8 *arg0, void *arg1) {
     extern void *lbl_1_data_138F0[];
     UpdateTask_Create(arg0);
     *(void ***)arg0 = lbl_1_data_138F0;
-    *(s32 *)(arg0 + 0x38) = 0;
-    *(s16 *)(arg0 + 0x3c) = 0x15;
-    *(s16 *)(arg0 + 0x3e) = 0x17;
-    *(u8 *)(arg0 + 0x40) = 0;
-    *(u8 *)(arg0 + 0x41) = 0;
-    *(s32 *)(arg0 + 0x44) = -1;
-    Pane_Create(arg0 + 0x50);
-    *(s32 *)(arg0 + 0x138) = 0;
-    *(s32 *)(arg0 + 0x13c) = 0;
-    *(s32 *)(arg0 + 0x140) = 0;
-    *(s32 *)(arg0 + 0x144) = 0;
-    Picture_Create(arg0 + 0x150);
-    Pane_Create(arg0 + 0x250);
-    Picture_Create(arg0 + 0x330);
-    Pane_Create(arg0 + 0x430);
-    Picture_Create(arg0 + 0x510);
-    *(s32 *)(arg0 + 0x610) = 0;
-    Picture_Create(arg0 + 0x620);
-    *(s32 *)(arg0 + 0x130) = 0;
-    *(s32 *)(arg0 + 0x134) = 0;
+    ((PitchHint *)arg0)->unk38 = 0;
+    ((PitchHint *)arg0)->unk3C = 0x15;
+    ((PitchHint *)arg0)->unk3E = 0x17;
+    ((PitchHint *)arg0)->unk40 = 0;
+    ((PitchHint *)arg0)->unk41 = 0;
+    ((PitchHint *)arg0)->unk44 = -1;
+    Pane_Create(((PitchHint *)arg0)->obj50);
+    ((PitchHint *)arg0)->unk138 = 0;
+    ((PitchHint *)arg0)->unk13C = 0;
+    ((PitchHint *)arg0)->unk140 = 0;
+    *(s32 *)((u8 *)&((PitchHint *)arg0)->unk144) = 0;
+    Picture_Create(((PitchHint *)arg0)->obj150);
+    Pane_Create(((PitchHint *)arg0)->obj250);
+    Picture_Create(((PitchHint *)arg0)->obj330);
+    Pane_Create(((PitchHint *)arg0)->obj430);
+    Picture_Create(((PitchHint *)arg0)->obj510);
+    ((PitchHint *)arg0)->unk610 = 0;
+    Picture_Create(((PitchHint *)arg0)->obj620);
+    ((PitchHint *)arg0)->unk130 = 0;
+    ((PitchHint *)arg0)->unk134 = 0;
     return arg0;
 }
 
@@ -545,40 +572,40 @@ extern "C" void PitchHint_Build(void *arg0, void *arg1) {
     s32 j;
     s32 i;
 
-    Screen_AttachNode(self + 0x50, (void *)arg1);
+    Screen_AttachNode(((PitchHint *)self)->obj50, (void *)arg1);
     Pane_SetPosXY(self + 0x50, 230.0f, 100.0f);
-    *(void **)(self + 0x13C) = FileData_LoadTexture(FILE_env_thought_reading, 0x400045A0);
-    *(void **)(self + 0x140) = FileData_LoadPalette(FILE_env_thought_reading, 0x40004E00);
-    *(void **)(self + 0x144) = Surf_Create(1, (void **)(self + 0x13C), 1, (void **)(self + 0x140), 3);
+    *(void **)((u8 *)&((PitchHint *)self)->unk13C) = FileData_LoadTexture(FILE_env_thought_reading, 0x400045A0);
+    *(void **)((u8 *)&((PitchHint *)self)->unk140) = FileData_LoadPalette(FILE_env_thought_reading, 0x40004E00);
+    ((PitchHint *)self)->unk144 = Surf_Create(1, (void **)(self + 0x13C), 1, (void **)(self + 0x140), 3);
     for (i = 0; i < 3; i++) {
-        Surf_SetQuad(*(void **)(self + 0x144), i, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+        Surf_SetQuad(((PitchHint *)self)->unk144, i, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     }
     for (j = 0; j < 3; j++) {
-        Surf_SetQuadCount(*(void **)(self + 0x144), 3);
+        Surf_SetQuadCount(((PitchHint *)self)->unk144, 3);
     }
     Screen_AttachNode(self + 0x150, (void *)(self + 0x50));
     Pane_SetRoot(self + 0x150, 0);
-    Picture_SetData(self + 0x150, *(u8 **)(self + 0x144) + 0x1C);
+    Picture_SetData(self + 0x150, ((u8 *)((PitchHint *)self)->unk144) + 0x1C);
     Picture_SetLinearFilter(self + 0x150, 1);
     ((ObjC6084 *)self)->backNode.vf10(0);
-    Screen_AttachNode(self + 0x250, (void *)(self + 0x50));
+    Screen_AttachNode(((PitchHint *)self)->obj250, (void *)(self + 0x50));
     Pane_SetRoot(self + 0x250, 0);
     Screen_AttachNode(self + 0x330, (void *)(self + 0x250));
     Pane_SetRoot(self + 0x330, 0);
     Picture_Load(self + 0x330, FILE_env_thought_reading, 0x4000048C);
     Pane_SetPosXY(self + 0x330, -12.0f, -12.0f);
     ((ObjC6084 *)self)->leftIcon.vf10(0);
-    Screen_AttachNode(self + 0x430, (void *)(self + 0x50));
+    Screen_AttachNode(((PitchHint *)self)->obj430, (void *)(self + 0x50));
     Pane_SetRoot(self + 0x430, 0);
     Screen_AttachNode(self + 0x510, (void *)(self + 0x430));
     Pane_SetRoot(self + 0x510, 0);
     Picture_Load(self + 0x510, FILE_env_thought_reading, 0x400004D4);
     Pane_SetPosXY(self + 0x510, -12.0f, -12.0f);
     ((ObjC6084 *)self)->rightIcon.vf10(0);
-    *(void **)(self + 0x130) = FileData_LoadTexture(FILE_env_thought_reading, 0x40004E60);
-    *(void **)(self + 0x134) = FileData_LoadTexture(FILE_env_thought_reading, 0x40000540);
-    *(void **)(self + 0x138) = FileData_LoadPalette(FILE_env_thought_reading, 0x40004E40);
-    *(void **)(self + 0x610) = Surf_Create(2, (void **)(self + 0x130), 1, (void **)(self + 0x138), 0x20);
+    *(void **)((u8 *)&((PitchHint *)self)->unk130) = FileData_LoadTexture(FILE_env_thought_reading, 0x40004E60);
+    *(void **)((u8 *)&((PitchHint *)self)->unk134) = FileData_LoadTexture(FILE_env_thought_reading, 0x40000540);
+    *(void **)((u8 *)&((PitchHint *)self)->unk138) = FileData_LoadPalette(FILE_env_thought_reading, 0x40004E40);
+    *(void **)((u8 *)&((PitchHint *)self)->unk610) = Surf_Create(2, (void **)(self + 0x130), 1, (void **)(self + 0x138), 0x20);
     Screen_AttachNode(self + 0x620, (void *)(self + 0x50));
     Pane_SetRoot(self + 0x620, 0);
     Picture_SetData(self + 0x620, *(u8 **)(self + 0x610) + 0x1C);
@@ -599,24 +626,24 @@ extern "C" void PitchHint_SetVisible(VHolder *arg0, s32 arg1) {
 
 /* Lets the hint of the next pitch appear little by little. */
 void PitchHint_FadeIn(void *arg0) {
-    *((u8 *)arg0 + 0x40) = 1;
+    *((u8 *)&((PitchHint *)arg0)->unk40) = 1;
 }
 
 /* Lets the hint of the next pitch go away little by little. */
 void PitchHint_FadeOut(void *arg0) {
-    *((u8 *)arg0 + 0x40) = 0;
+    *((u8 *)&((PitchHint *)arg0)->unk40) = 0;
 }
 
 /* Frees the hint of the next pitch. */
 void *PitchHint_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        Picture_Destroy((u8 *)arg0 + 0x620, -1);
-        Picture_Destroy((u8 *)arg0 + 0x510, -1);
-        Pane_Destroy((u8 *)arg0 + 0x430, -1);
-        Picture_Destroy((u8 *)arg0 + 0x330, -1);
-        Pane_Destroy((u8 *)arg0 + 0x250, -1);
-        Picture_Destroy((u8 *)arg0 + 0x150, -1);
-        Pane_Destroy((u8 *)arg0 + 0x50, -1);
+        Picture_Destroy(((PitchHint *)arg0)->obj620, -1);
+        Picture_Destroy(((PitchHint *)arg0)->obj510, -1);
+        Pane_Destroy(((PitchHint *)arg0)->obj430, -1);
+        Picture_Destroy(((PitchHint *)arg0)->obj330, -1);
+        Pane_Destroy(((PitchHint *)arg0)->obj250, -1);
+        Picture_Destroy(((PitchHint *)arg0)->obj150, -1);
+        Pane_Destroy(((PitchHint *)arg0)->obj50, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }

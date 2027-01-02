@@ -51,11 +51,38 @@ typedef struct LifePanelChunk {
 
 /* Life Player Sheet Menu: 0xA190 bytes. */
 typedef struct LifePlayerSheetMenu {
-    u8 pad0[0x9D20];
+    /* 0000 */ u8 pad0[0x2BA0];
+    /* 2BA0 */ u8 obj2BA0[0x100];
+    /* 2CA0 */ u8 obj2CA0[0x2C0];
+    /* 2F60 */ u8 obj2F60[0x40];
+    /* 2FA0 */ u8 obj2FA0[0x40];
+    /* 2FE0 */ u8 obj2FE0[0x20];
+    /* 3000 */ u8 obj3000[0x40];
+    /* 3040 */ u8 obj3040[0x20];
+    /* 3060 */ u8 obj3060[0x40];
+    /* 30A0 */ u8 obj30A0[0x1990];
+    /* 4A30 */ u8 obj4A30[0x2290];
+    /* 6CC0 */ u8 obj6CC0[0x2290];
+    /* 8F50 */ u8 obj8F50[0x68];
+    /* 8FB8 */ u8 obj8FB8[0x78];
+    /* 9030 */ u8 obj9030[0xE0];
+    /* 9110 */ void *unk9110;
+    /* 9114 */ void *unk9114;
+    /* 9118 */ void *unk9118;
+    /* 911C */ void *unk911C;
+    /* 9120 */ u8 obj9120[0xB00];
+    /* 9C20 */ u8 obj9C20[0x100];
     /* 9D20 */ s32 unk9D20;
-    u8 pad9D24[0x31C];
+    /* 9D24 */ u8 pad9D24[0xC];
+    /* 9D30 */ u8 obj9D30[0x218];
+    /* 9F48 */ void *unk9F48;
+    /* 9F4C */ void *unk9F4C;
+    /* 9F50 */ u8 obj9F50[0xE0];
+    /* A030 */ u8 objA030[0x10];
     /* A040 */ u8 unkA040;
-    u8 padA041[0x13F];
+    /* A041 */ u8 padA041[0x3];
+    /* A044 */ u8 objA044[0x120];
+    /* A164 */ u8 objA164[0x1C];
     /* A180 */ u8 unkA180;
     u8 padA181[0x3];
     /* A184 */ s32 unkA184;
@@ -451,10 +478,21 @@ void *LifePlayerSheetMenu_Create(void *arg0) {
 }
 
 void *LifePanelList_Init(void *);
+typedef struct LifePanelList {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ u8 obj10[0x4];
+    /* 0014 */ void *unk14;
+    /* 0018 */ void *unk18;
+    /* 001C */ u8 pad1C[0x100];
+    /* 011C */ u32 unk11C;
+} LifePanelList;
 extern void *lbl_1_data_137480[];
 /* Starts the list of the panels that ask about the new player. */
 void *LifePanelList_Create(void *arg0) {
-    M2C_FIELD(arg0, u32 *, 0x11C) = (u32)((u8 *)lbl_1_data_137480);
+    ((LifePanelList *)arg0)->unk11C = (u32)((u8 *)lbl_1_data_137480);
     LifePanelList_Init(arg0);
     return arg0;
 }
@@ -480,23 +518,23 @@ extern void Camera_Destroy(void *, s32);
 /* Deletes the sheet where the new player of MLB Life is made, question by question. */
 void *LifePlayerSheetMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        SlideGroup_Destroy((u8 *)arg0 + 0xA164, -1);
-        LifePanelList_Destroy((u8 *)arg0 + 0xA044, -1);
-        Pane_Destroy((u8 *)arg0 + 0x9F50, -1);
-        __destroy_arr((u8 *)arg0 + 0x9D30, Picture_Destroy, 0x100, 2);
-        Picture_Destroy((u8 *)arg0 + 0x9C20, -1);
-        __destroy_arr((u8 *)arg0 + 0x9120, Picture_Destroy, 0x100, 11);
-        Pane_Destroy((u8 *)arg0 + 0x9030, -1);
-        MenuPitcherAnim_Destroy((u8 *)arg0 + 0x8FB8, -1);
-        MenuBatterAnim_Destroy((u8 *)arg0 + 0x8F50, -1);
-        MenuBatterModel_Destroy((u8 *)arg0 + 0x6CC0, -1);
-        MenuBatterModel_Destroy((u8 *)arg0 + 0x4A30, -1);
-        ModelSet_Destroy((u8 *)arg0 + 0x30A0, -1);
-        Node_Destroy((u8 *)arg0 + 0x3060, -1);
-        __destroy_arr((u8 *)arg0 + 0x2FA0, DirectionalLight_Destroy, 0x60, 2);
-        AmbientLight_Destroy((u8 *)arg0 + 0x2F60, -1);
-        Camera_Destroy((u8 *)arg0 + 0x2CA0, -1);
-        Scene_Destroy((u8 *)arg0 + 0x2BA0, -1);
+        SlideGroup_Destroy(((LifePlayerSheetMenu *)arg0)->objA164, -1);
+        LifePanelList_Destroy(((LifePlayerSheetMenu *)arg0)->objA044, -1);
+        Pane_Destroy(((LifePlayerSheetMenu *)arg0)->obj9F50, -1);
+        __destroy_arr(((LifePlayerSheetMenu *)arg0)->obj9D30, Picture_Destroy, 0x100, 2);
+        Picture_Destroy(((LifePlayerSheetMenu *)arg0)->obj9C20, -1);
+        __destroy_arr(((LifePlayerSheetMenu *)arg0)->obj9120, Picture_Destroy, 0x100, 11);
+        Pane_Destroy(((LifePlayerSheetMenu *)arg0)->obj9030, -1);
+        MenuPitcherAnim_Destroy(((LifePlayerSheetMenu *)arg0)->obj8FB8, -1);
+        MenuBatterAnim_Destroy(((LifePlayerSheetMenu *)arg0)->obj8F50, -1);
+        MenuBatterModel_Destroy(((LifePlayerSheetMenu *)arg0)->obj6CC0, -1);
+        MenuBatterModel_Destroy(((LifePlayerSheetMenu *)arg0)->obj4A30, -1);
+        ModelSet_Destroy(((LifePlayerSheetMenu *)arg0)->obj30A0, -1);
+        Node_Destroy(((LifePlayerSheetMenu *)arg0)->obj3060, -1);
+        __destroy_arr(((LifePlayerSheetMenu *)arg0)->obj2FA0, DirectionalLight_Destroy, 0x60, 2);
+        AmbientLight_Destroy(((LifePlayerSheetMenu *)arg0)->obj2F60, -1);
+        Camera_Destroy(((LifePlayerSheetMenu *)arg0)->obj2CA0, -1);
+        Scene_Destroy(((LifePlayerSheetMenu *)arg0)->obj2BA0, -1);
         SeasonScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -518,28 +556,28 @@ class D43E8F4 { public: virtual ~D43E8F4(); };
 extern "C" void LifePlayerSheetMenu_Release(u8 *self) {
     u32 off;
     u32 i;
-    if (*(D43E8F4 **)(self + 0x9110)) {
-        delete *(D43E8F4 **)(self + 0x9110);
+    if (((D43E8F4 *)((LifePlayerSheetMenu *)self)->unk9110)) {
+        delete ((D43E8F4 *)((LifePlayerSheetMenu *)self)->unk9110);
         *(D43E8F4 **)(self + 0x9110) = 0;
     }
-    if (*(D43E8F4 **)(self + 0x9114)) {
-        delete *(D43E8F4 **)(self + 0x9114);
+    if (((D43E8F4 *)((LifePlayerSheetMenu *)self)->unk9114)) {
+        delete ((D43E8F4 *)((LifePlayerSheetMenu *)self)->unk9114);
         *(D43E8F4 **)(self + 0x9114) = 0;
     }
-    if (*(D43E8F4 **)(self + 0x9118)) {
-        delete *(D43E8F4 **)(self + 0x9118);
+    if (((D43E8F4 *)((LifePlayerSheetMenu *)self)->unk9118)) {
+        delete ((D43E8F4 *)((LifePlayerSheetMenu *)self)->unk9118);
         *(D43E8F4 **)(self + 0x9118) = 0;
     }
-    if (*(D43E8F4 **)(self + 0x911C)) {
-        delete *(D43E8F4 **)(self + 0x911C);
+    if (((D43E8F4 *)((LifePlayerSheetMenu *)self)->unk911C)) {
+        delete ((D43E8F4 *)((LifePlayerSheetMenu *)self)->unk911C);
         *(D43E8F4 **)(self + 0x911C) = 0;
     }
-    if (*(D43E8F4 **)(self + 0x9F48)) {
-        delete *(D43E8F4 **)(self + 0x9F48);
+    if (((D43E8F4 *)((LifePlayerSheetMenu *)self)->unk9F48)) {
+        delete ((D43E8F4 *)((LifePlayerSheetMenu *)self)->unk9F48);
         *(D43E8F4 **)(self + 0x9F48) = 0;
     }
-    if (*(D43E8F4 **)(self + 0x9F4C)) {
-        delete *(D43E8F4 **)(self + 0x9F4C);
+    if (((D43E8F4 *)((LifePlayerSheetMenu *)self)->unk9F4C)) {
+        delete ((D43E8F4 *)((LifePlayerSheetMenu *)self)->unk9F4C);
         *(D43E8F4 **)(self + 0x9F4C) = 0;
     }
     for (i = 0; i < 5; i++) {
@@ -569,7 +607,7 @@ extern "C" void LifePlayerSheetMenu_Release(u8 *self) {
 /* Gives the buttons to the present question when the sheet is in. */
 extern "C" void LifePlayerSheetMenu_EndEnter(u8 *arg0) {
     SeasonScreen_Refresh(arg0);
-    (*(V43F95C **)LifePanelList_At(arg0 + 0xA044, ((LifePlayerSheetMenu *)arg0)->unkA180))->vf3c(1);
+    (*(V43F95C **)LifePanelList_At(((LifePlayerSheetMenu *)arg0)->objA044, ((LifePlayerSheetMenu *)arg0)->unkA180))->vf3c(1);
     LifeInputPanel_SetPaused(*(void **)LifePanelList_At(arg0 + 0xA044, *(u8 *)(arg0 + 0xA180)), 0);
 }
 
@@ -581,7 +619,7 @@ extern "C" void *LifePanelList_At(void *arg0, s32 arg1) {
 /* Stops the present question when the sheet leaves. */
 extern "C" void LifePlayerSheetMenu_OnLeave(u8 *arg0) {
     fn_1_17308(arg0);
-    (*(V43F95C **)LifePanelList_At(arg0 + 0xA044, ((LifePlayerSheetMenu *)arg0)->unkA180))->vf3c(0);
+    (*(V43F95C **)LifePanelList_At(((LifePlayerSheetMenu *)arg0)->objA044, ((LifePlayerSheetMenu *)arg0)->unkA180))->vf3c(0);
     LifeInputPanel_SetPaused(*(void **)LifePanelList_At(arg0 + 0xA044, *(u8 *)(arg0 + 0xA180)), 1);
 }
 #pragma cplusplus reset
@@ -764,7 +802,7 @@ void *LifePanelList_Append(void *arg0, s32 arg1) {
 void LifePlayerSheetMenu_Update(u8 *arg0) {
     Screen_Update(arg0);
     LifePlayerSheetMenu_RunQuestion(arg0);
-    SlideGroup_Update(arg0 + 0xA164);
+    SlideGroup_Update(((LifePlayerSheetMenu *)arg0)->objA164);
     LifePlayerSheetMenu_PlaceCursor(arg0);
     LifePlayerSheetMenu_RunFigures(arg0);
 }
@@ -835,7 +873,7 @@ extern "C" void LifePlayerSheetMenu_UpdateQuestion(u8 *arg0) {
 
 /* Waits until the old question has slid out. */
 void LifePlayerSheetMenu_WaitPanelOut(u8 *arg0) {
-    if (SlideGroup_IsOver(arg0 + 0xA164) != 0) {
+    if (SlideGroup_IsOver(((LifePlayerSheetMenu *)arg0)->objA164) != 0) {
         ((LifePlayerSheetMenu *)arg0)->unkA184 = 3;
     }
 }
@@ -843,9 +881,9 @@ void LifePlayerSheetMenu_WaitPanelOut(u8 *arg0) {
 #pragma cplusplus on
 /* Waits until the new question has slid in and gives it the buttons. */
 extern "C" void LifePlayerSheetMenu_WaitPanelIn(u8 *arg0) {
-    if (SlideGroup_IsOver(arg0 + 0xA164) != 0) {
+    if (SlideGroup_IsOver(((LifePlayerSheetMenu *)arg0)->objA164) != 0) {
         ((LifePlayerSheetMenu *)arg0)->unkA184 = 0;
-        LifeInputPanel_SetPaused(*(void **)LifePanelList_At(arg0 + 0xA044, ((LifePlayerSheetMenu *)arg0)->unkA180), 0);
+        LifeInputPanel_SetPaused(*(void **)LifePanelList_At(((LifePlayerSheetMenu *)arg0)->objA044, ((LifePlayerSheetMenu *)arg0)->unkA180), 0);
         (*(V43F95C **)LifePanelList_At(arg0 + 0xA044, *(u8 *)(arg0 + 0xA180)))->vf3c(1);
     }
 }
@@ -860,7 +898,7 @@ extern void SlideGroup_StartAll(void *, s32, s32, s32, s32);
 extern "C" void LifePlayerSheetMenu_ChangeQuestion(u8 *self) {
     O43F9E4->v6(0);
     LifeInputPanel_SetState(O43F9E4, 3);
-    SlideGroup_Reset(self + 0xA164);
+    SlideGroup_Reset(((LifePlayerSheetMenu *)self)->objA164);
     if (O43F9E4->v14()) {
         O43F9E4->v15(0);
         (((LifePlayerSheetMenu *)self)->unk9D20)++;
@@ -1416,48 +1454,48 @@ void LifePlayerSheetMenu_BuildFigures(u8 *self) {
     f32 b;
     f32 r;
     void *info;
-    CP(Screen_AttachNode, self + 0x2BA0, self + 0x9F50);
-    CP(Screen_AttachNode, self + 0x2CA0, self + 0x2BA0);
-    C2(Camera_SetMode, self + 0x2CA0, 1);
-    CP(Camera_SetEye, self + 0x2CA0, V4(Math_SetVec4, &v80, 0.0f, 7.0f, 200.0f));
-    CP(Camera_SetTarget, self + 0x2CA0, V4(Math_SetVec4, &v70, 0.0f, 7.0f, 0.0f));
-    CP(Camera_SetUp, self + 0x2CA0, V4(Math_SetVec4, &v60, 0.0f, 1.0f, 0.0f));
-    ((void (*)(void *, f32))Camera_SetFov)(self + 0x2CA0, 0.38397247f);
-    CP(Math_CopyRect, &q, ((void *(*)(void *))Pane_GetRect)(self + 0x9F50));
+    CP(Screen_AttachNode, ((LifePlayerSheetMenu *)self)->obj2BA0, ((LifePlayerSheetMenu *)self)->obj9F50);
+    CP(Screen_AttachNode, ((LifePlayerSheetMenu *)self)->obj2CA0, ((LifePlayerSheetMenu *)self)->obj2BA0);
+    C2(Camera_SetMode, ((LifePlayerSheetMenu *)self)->obj2CA0, 1);
+    CP(Camera_SetEye, ((LifePlayerSheetMenu *)self)->obj2CA0, V4(Math_SetVec4, &v80, 0.0f, 7.0f, 200.0f));
+    CP(Camera_SetTarget, ((LifePlayerSheetMenu *)self)->obj2CA0, V4(Math_SetVec4, &v70, 0.0f, 7.0f, 0.0f));
+    CP(Camera_SetUp, ((LifePlayerSheetMenu *)self)->obj2CA0, V4(Math_SetVec4, &v60, 0.0f, 1.0f, 0.0f));
+    ((void (*)(void *, f32))Camera_SetFov)(((LifePlayerSheetMenu *)self)->obj2CA0, 0.38397247f);
+    CP(Math_CopyRect, &q, ((void *(*)(void *))Pane_GetRect)(((LifePlayerSheetMenu *)self)->obj9F50));
     a = 2.0f * q.x - q.z;
     b = 2.0f * q.y - q.w;
     w = (f32)((s32 (*)(void *))Screen_GetPixelWidth)(((void *(*)(void))Engine_GetGraphics)());
     r = (f32)((s32 (*)(void))Layout_GetWidth)() / w;
     w = (f32)((s32 (*)(void *))Screen_GetPixelHeight)(((void *(*)(void))Engine_GetGraphics)());
-    ((void (*)(void *, f32, f32))Camera_SetOffset)(self + 0x2CA0, a * r, b * ((f32)((s32 (*)(void))Layout_GetHeight)() / w));
-    CP(Screen_AttachNode, self + 0x2F60, self + 0x2BA0);
-    CP(Node_SetColor, self + 0x2F60, V5(Math_SetFourFloats, &v50, 0.63f, 0.63f, 0.63f, 1.0f));
-    CP(Screen_AttachNode, self + 0x2FA0, self + 0x2BA0);
-    CP(Node_SetColor, self + 0x2FA0, V5(Math_SetFourFloats, &v40, 0.4f, 0.4f, 0.4f, 1.0f));
-    ((void (*)(void *, f32, f32, f32, f32))Vec4_Set)(self + 0x2FE0, -0.37f, -0.81f, -0.46f, 1.0f);
-    C1(Vec_NormalizeSelf, self + 0x2FE0);
-    CP(Screen_AttachNode, self + 0x3000, self + 0x2BA0);
-    CP(Node_SetColor, self + 0x3000, V5(Math_SetFourFloats, &v30, 0.35f, 0.35f, 0.35f, 1.0f));
-    ((void (*)(void *, f32, f32, f32, f32))Vec4_Set)(self + 0x3040, -0.23f, -0.4f, -0.89f, 1.0f);
-    C1(Vec_NormalizeSelf, self + 0x3040);
-    CP(Screen_AttachNode, self + 0x3060, self + 0x2BA0);
-    ((void (*)(void *, void *, s32))ModelSet_Init)(self + 0x30A0, self + 0x3060, 0);
+    ((void (*)(void *, f32, f32))Camera_SetOffset)(((LifePlayerSheetMenu *)self)->obj2CA0, a * r, b * ((f32)((s32 (*)(void))Layout_GetHeight)() / w));
+    CP(Screen_AttachNode, ((LifePlayerSheetMenu *)self)->obj2F60, ((LifePlayerSheetMenu *)self)->obj2BA0);
+    CP(Node_SetColor, ((LifePlayerSheetMenu *)self)->obj2F60, V5(Math_SetFourFloats, &v50, 0.63f, 0.63f, 0.63f, 1.0f));
+    CP(Screen_AttachNode, ((LifePlayerSheetMenu *)self)->obj2FA0, ((LifePlayerSheetMenu *)self)->obj2BA0);
+    CP(Node_SetColor, ((LifePlayerSheetMenu *)self)->obj2FA0, V5(Math_SetFourFloats, &v40, 0.4f, 0.4f, 0.4f, 1.0f));
+    ((void (*)(void *, f32, f32, f32, f32))Vec4_Set)(((LifePlayerSheetMenu *)self)->obj2FE0, -0.37f, -0.81f, -0.46f, 1.0f);
+    C1(Vec_NormalizeSelf, ((LifePlayerSheetMenu *)self)->obj2FE0);
+    CP(Screen_AttachNode, ((LifePlayerSheetMenu *)self)->obj3000, ((LifePlayerSheetMenu *)self)->obj2BA0);
+    CP(Node_SetColor, ((LifePlayerSheetMenu *)self)->obj3000, V5(Math_SetFourFloats, &v30, 0.35f, 0.35f, 0.35f, 1.0f));
+    ((void (*)(void *, f32, f32, f32, f32))Vec4_Set)(((LifePlayerSheetMenu *)self)->obj3040, -0.23f, -0.4f, -0.89f, 1.0f);
+    C1(Vec_NormalizeSelf, ((LifePlayerSheetMenu *)self)->obj3040);
+    CP(Screen_AttachNode, ((LifePlayerSheetMenu *)self)->obj3060, ((LifePlayerSheetMenu *)self)->obj2BA0);
+    ((void (*)(void *, void *, s32))ModelSet_Init)(((LifePlayerSheetMenu *)self)->obj30A0, ((LifePlayerSheetMenu *)self)->obj3060, 0);
     info = ((void *(*)(void))Life_GetNewPlayer)();
     if ((u8)G(PackedPlayer_GetRecordTeam) < 1 || (u8)G(PackedPlayer_GetRecordTeam) > 30) {
         C2(PackedPlayer_SetRecordTeam, info, 2);
     }
-    Init441090(self, self + 0x4A30, 1, info);
-    Init441090(self, self + 0x6CC0, 2, info);
-    CP(MenuBatterAnim_SetModel, self + 0x8F50, self + 0x4A30);
-    CP(MenuPitcherAnim_SetModel, self + 0x8FB8, self + 0x6CC0);
-    C2(Anim_SetMoverMirrored, self + 0x8F50, (u8)G(PackedPlayer_GetBattingSide) != 0);
-    C2(MenuBatterModel_SetSide, self + 0x4A30, (u8)G(PackedPlayer_GetBattingSide) != 0);
-    ((void (*)(void *, s32, s32))MenuBatterAnim_SetForm)(self + 0x8F50, 0, 0);
-    C1(MenuBatterAnim_StartDemo, self + 0x8F50);
-    C2(Anim_SetMoverMirrored, self + 0x8FB8, (u8)G(PackedPlayer_GetThrowingHand) != 0);
-    C2(MenuBatterModel_SetSide, self + 0x6CC0, (u8)G(PackedPlayer_GetThrowingHand) != 0);
-    ((void (*)(void *, s32, s32))MenuPitcherAnim_SetForm)(self + 0x8FB8, 0, 0);
-    C1(MenuPitcherAnim_StartDemo, self + 0x8FB8);
+    Init441090(self, ((LifePlayerSheetMenu *)self)->obj4A30, 1, info);
+    Init441090(self, ((LifePlayerSheetMenu *)self)->obj6CC0, 2, info);
+    CP(MenuBatterAnim_SetModel, ((LifePlayerSheetMenu *)self)->obj8F50, ((LifePlayerSheetMenu *)self)->obj4A30);
+    CP(MenuPitcherAnim_SetModel, ((LifePlayerSheetMenu *)self)->obj8FB8, ((LifePlayerSheetMenu *)self)->obj6CC0);
+    C2(Anim_SetMoverMirrored, ((LifePlayerSheetMenu *)self)->obj8F50, (u8)G(PackedPlayer_GetBattingSide) != 0);
+    C2(MenuBatterModel_SetSide, ((LifePlayerSheetMenu *)self)->obj4A30, (u8)G(PackedPlayer_GetBattingSide) != 0);
+    ((void (*)(void *, s32, s32))MenuBatterAnim_SetForm)(((LifePlayerSheetMenu *)self)->obj8F50, 0, 0);
+    C1(MenuBatterAnim_StartDemo, ((LifePlayerSheetMenu *)self)->obj8F50);
+    C2(Anim_SetMoverMirrored, ((LifePlayerSheetMenu *)self)->obj8FB8, (u8)G(PackedPlayer_GetThrowingHand) != 0);
+    C2(MenuBatterModel_SetSide, ((LifePlayerSheetMenu *)self)->obj6CC0, (u8)G(PackedPlayer_GetThrowingHand) != 0);
+    ((void (*)(void *, s32, s32))MenuPitcherAnim_SetForm)(((LifePlayerSheetMenu *)self)->obj8FB8, 0, 0);
+    C1(MenuPitcherAnim_StartDemo, ((LifePlayerSheetMenu *)self)->obj8FB8);
     ((LifePlayerSheetMenu *)self)->unkA188 = 5;
 }
 #pragma inline_depth reset
@@ -1466,10 +1504,10 @@ void LifePlayerSheetMenu_BuildFigures(u8 *self) {
 
 /* Waits until both figures have face, uniform and movement. */
 void LifePlayerSheetMenu_WaitFigures(u8 *arg0) {
-    MenuBatterAnim_Update(arg0 + 0x8F50);
-    MenuPitcherAnim_Update(arg0 + 0x8FB8);
-    if (Model_IsFaceSet(arg0 + 0x4A30) != 0 && Model_IsUniformSet(arg0 + 0x4A30) != 0
-        && Model_IsFaceSet(arg0 + 0x6CC0) != 0 && Model_IsUniformSet(arg0 + 0x6CC0) != 0
+    MenuBatterAnim_Update(((LifePlayerSheetMenu *)arg0)->obj8F50);
+    MenuPitcherAnim_Update(((LifePlayerSheetMenu *)arg0)->obj8FB8);
+    if (Model_IsFaceSet(((LifePlayerSheetMenu *)arg0)->obj4A30) != 0 && Model_IsUniformSet(arg0 + 0x4A30) != 0
+        && Model_IsFaceSet(((LifePlayerSheetMenu *)arg0)->obj6CC0) != 0 && Model_IsUniformSet(arg0 + 0x6CC0) != 0
         && MenuBatterAnim_IsLoaded(arg0 + 0x8F50) != 0 && MenuPitcherAnim_IsLoaded(arg0 + 0x8FB8) != 0) {
         ((LifePlayerSheetMenu *)arg0)->unkA040 = 1;
         ((LifePlayerSheetMenu *)arg0)->unkA188 = 6;
@@ -1484,15 +1522,15 @@ extern "C" void LifePlayerSheetMenu_ShowFigure(u8 *arg0) {
     if (self->unkA040 != 0) {
         void *p = Life_GetNewPlayer();
         if (PackedPlayer_GetMainPosition(p) == 1 || PackedPlayer_GetMainPosition(p) == 0) {
-            ((VBase658 *)((u8 *)self + 0x6CC0))->vf10(1);
-            ((VBase658 *)((u8 *)self + 0x4A30))->vf10(0);
+            ((VBase658 *)(((LifePlayerSheetMenu *)self)->obj6CC0))->vf10(1);
+            ((VBase658 *)(((LifePlayerSheetMenu *)self)->obj4A30))->vf10(0);
         } else {
-            ((VBase658 *)((u8 *)self + 0x6CC0))->vf10(0);
-            ((VBase658 *)((u8 *)self + 0x4A30))->vf10(1);
+            ((VBase658 *)(((LifePlayerSheetMenu *)self)->obj6CC0))->vf10(0);
+            ((VBase658 *)(((LifePlayerSheetMenu *)self)->obj4A30))->vf10(1);
         }
     }
-    MenuBatterAnim_Update((u8 *)self + 0x8F50);
-    MenuPitcherAnim_Update((u8 *)self + 0x8FB8);
+    MenuBatterAnim_Update(((LifePlayerSheetMenu *)self)->obj8F50);
+    MenuPitcherAnim_Update(((LifePlayerSheetMenu *)self)->obj8FB8);
     self->unkA188 = 7;
 }
 #pragma cplusplus reset
@@ -1505,7 +1543,7 @@ void LifePlayerSheetMenu_MoveFigures(u8 *self) {
     void MenuBatterAnim_RepeatFromStance(void *);
     s32 MenuBatterAnim_IsDemoOver(void *);
     s32 n = ((s32 (*)(void *))PackedPlayer_GetBattingSide)(Life_GetNewPlayer());
-    MenuBatterAnim_Update(self + 0x8F50);
+    MenuBatterAnim_Update(((LifePlayerSheetMenu *)self)->obj8F50);
     if ((u8)n < 2) {
         if (((s32 (*)(void *))MenuBatterAnim_IsDemoOver)(self + 0x8F50))
             ((F1441A08)MenuBatterAnim_RepeatFromStance)(self + 0x8F50);
@@ -1513,19 +1551,19 @@ void LifePlayerSheetMenu_MoveFigures(u8 *self) {
         if (((s32 (*)(void *))MenuBatterAnim_IsDemoOver)(self + 0x8F50)) {
             if (!((s32 (*)(void *))Anim_IsMoverMirrored)(self + 0x8F50)) {
                 ((void (*)(void *, s32))Anim_SetMoverMirrored)(self + 0x8F50, 1);
-                ((void (*)(void *, s32))MenuBatterModel_SetSide)(self + 0x4A30, 1);
+                ((void (*)(void *, s32))MenuBatterModel_SetSide)(((LifePlayerSheetMenu *)self)->obj4A30, 1);
             } else {
                 ((void (*)(void *, s32))Anim_SetMoverMirrored)(self + 0x8F50, 0);
-                ((void (*)(void *, s32))MenuBatterModel_SetSide)(self + 0x4A30, 0);
+                ((void (*)(void *, s32))MenuBatterModel_SetSide)(((LifePlayerSheetMenu *)self)->obj4A30, 0);
             }
             ((F1441A08)MenuBatterAnim_RepeatOtherSide)(self + 0x8F50);
         }
     }
-    MenuPitcherAnim_Update(self + 0x8FB8);
+    MenuPitcherAnim_Update(((LifePlayerSheetMenu *)self)->obj8FB8);
     if (((s32 (*)(void *))MenuPitcherAnim_IsDemoOver)(self + 0x8FB8))
         ((F1441A08)MenuPitcherAnim_StartDemo)(self + 0x8FB8);
-    ((void (*)(void *, void *))Model_SetPosition)(self + 0x4A30, self + 0xA030);
-    ((void (*)(void *, void *))Model_SetPosition)(self + 0x6CC0, self + 0xA030);
+    ((void (*)(void *, void *))Model_SetPosition)(((LifePlayerSheetMenu *)self)->obj4A30, ((LifePlayerSheetMenu *)self)->objA030);
+    ((void (*)(void *, void *))Model_SetPosition)(((LifePlayerSheetMenu *)self)->obj6CC0, self + 0xA030);
 }
 
 void fn_1_441B3C(void) {
@@ -1538,7 +1576,7 @@ void *LifePanelList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    LifePanelChunk_Create((char *)arg0 + 0x10);
+    LifePanelChunk_Create(((LifePanelList *)arg0)->obj10);
     return arg0;
 }
 
@@ -1549,9 +1587,9 @@ void *LifePanelList_Release(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_1374D4);
         LifePanelList_Clear(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        LifePanelChunk_Destroy((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((LifePanelList *)arg0)->unk18) + 4) = 0;
+        *(int *)((u8 *)&((LifePanelList *)arg0)->unk18) = 0;
+        LifePanelChunk_Destroy(((LifePanelList *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -1590,17 +1628,17 @@ s32 *LifePanelList_GetAt(void *arg0, u32 arg1) {
 extern "C" int LifePanelList_Clear(void *arg) {
     char *arg0 = (char *)arg;
     VObj441CF0 *p;
-    *(s32 *)(*(char **)(arg0 + 0x18) + 4) = 0;
-    *(s32 *)(arg0 + 0x18) = 0;
-    p = *(VObj441CF0 **)(arg0 + 0x14);
+    *(s32 *)(((char *)((LifePanelList *)arg0)->unk18) + 4) = 0;
+    *(s32 *)((u8 *)&((LifePanelList *)arg0)->unk18) = 0;
+    p = ((VObj441CF0 *)((LifePanelList *)arg0)->unk14);
     if (p != 0) {
         p->v08(1);
     }
-    *(void **)(arg0 + 0x18) = arg0 + 0x10;
-    *(void **)(arg0 + 0x14) = arg0 + 0x10;
-    *(s32 *)(arg0 + 4) = 0;
-    *(s32 *)(arg0 + 8) = 1;
-    *(s32 *)(arg0 + 0xc) = 0;
+    ((LifePanelList *)arg0)->unk18 = ((LifePanelList *)arg0)->obj10;
+    ((LifePanelList *)arg0)->unk14 = ((LifePanelList *)arg0)->obj10;
+    ((LifePanelList *)arg0)->unk4 = 0;
+    ((LifePanelList *)arg0)->unk8 = 1;
+    ((LifePanelList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -1614,12 +1652,12 @@ int LifePanelList_AddChunk(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)node + 8) = ((LifePanelList *)arg0)->unk18;
+    *(void **)((char *)node + 4) = ((LifePanelList *)arg0)->obj10;
+    *(void **)((char *)((LifePanelList *)arg0)->unk18 + 4) = node;
+    ((LifePanelList *)arg0)->unk18 = node;
+    ((LifePanelList *)arg0)->unk8 += 1;
+    ((LifePanelList *)arg0)->unkC = 0;
     return 1;
 }
 

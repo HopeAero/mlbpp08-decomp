@@ -188,26 +188,26 @@ void *SeasonSaveCard_Create(void *arg0) {
     u8 *p = (u8 *)arg0;
     Pane_Create(arg0);
     *(void **)p = ((u8 *)lbl_1_data_15E320);
-    *(s32 *)(p + 0xE4) = 0;
-    *(s32 *)(p + 0xE8) = 0;
-    *(s32 *)(p + 0xEC) = 0;
-    *(s32 *)(p + 0xF0) = 0;
-    *(s32 *)(p + 0xF4) = 0;
-    *(s32 *)(p + 0xF8) = 0;
-    *(s32 *)(p + 0xFC) = 0;
-    *(s32 *)(p + 0x100) = 0;
-    *(s32 *)(p + 0x104) = 0;
-    *(s32 *)(p + 0x108) = 0;
-    *(s32 *)(p + 0x10C) = 0;
-    *(s32 *)(p + 0x110) = 0;
-    *(s32 *)(p + 0x114) = 0;
-    *(s32 *)(p + 0x118) = 0;
-    *(s32 *)(p + 0x11C) = 0;
-    *(s32 *)(p + 0x120) = 0;
-    *(s32 *)(p + 0x124) = 0;
-    *(s32 *)(p + 0x128) = 0;
-    *(s32 *)(p + 0x12C) = 0;
-    memset(p + 0xDC, 0, 8);
+    *(s32 *)((u8 *)&((SeasonSaveCard *)p)->unkE4) = 0;
+    *(s32 *)((u8 *)&((SeasonSaveCard *)p)->unkE8) = 0;
+    *(s32 *)((u8 *)&((SeasonSaveCard *)p)->unkEC) = 0;
+    *(s32 *)((u8 *)&((SeasonSaveCard *)p)->unkF0) = 0;
+    *(s32 *)((u8 *)&((SeasonSaveCard *)p)->unkF4) = 0;
+    *(s32 *)((u8 *)&((SeasonSaveCard *)p)->unkF8) = 0;
+    *(s32 *)((u8 *)&((SeasonSaveCard *)p)->unkFC) = 0;
+    *(s32 *)((u8 *)&((SeasonSaveCard *)p)->unk100) = 0;
+    *(s32 *)((u8 *)&((SeasonSaveCard *)p)->unk104) = 0;
+    *(s32 *)((u8 *)&((SeasonSaveCard *)p)->unk108) = 0;
+    *(s32 *)((u8 *)&((SeasonSaveCard *)p)->unk10C) = 0;
+    *(s32 *)((u8 *)&((SeasonSaveCard *)p)->unk110) = 0;
+    *(s32 *)((u8 *)&((SeasonSaveCard *)p)->unk114) = 0;
+    *(s32 *)((u8 *)&((SeasonSaveCard *)p)->unk118) = 0;
+    *(s32 *)((u8 *)&((SeasonSaveCard *)p)->unk11C) = 0;
+    *(s32 *)((u8 *)&((SeasonSaveCard *)p)->unk120) = 0;
+    *(s32 *)((u8 *)&((SeasonSaveCard *)p)->unk124) = 0;
+    *(s32 *)((u8 *)&((SeasonSaveCard *)p)->unk128) = 0;
+    *(s32 *)((u8 *)&((SeasonSaveCard *)p)->unk12C) = 0;
+    memset((u8 *)&((SeasonSaveCard *)p)->unkDC, 0, 8);
     return arg0;
 }
 
@@ -227,81 +227,81 @@ extern "C" void *SeasonSaveCard_Destroy(u8 *self, s32 flag) {
                 *(D68684C **)((u32)self + i * 4 + 0xdc) = 0;
             }
         }
-        if (*(D68684C **)(self + 0x12c) != 0) {
-            delete *(D68684C **)(self + 0x12c);
-            *(D68684C **)(self + 0x12c) = 0;
+        if (((D68684C *)((SeasonSaveCard *)self)->unk12C) != 0) {
+            delete ((D68684C *)((SeasonSaveCard *)self)->unk12C);
+            *(D68684C **)((u8 *)&((SeasonSaveCard *)self)->unk12C) = 0;
         }
-        if (*(D68684C **)(self + 0xe4) != 0) {
-            delete *(D68684C **)(self + 0xe4);
-            *(D68684C **)(self + 0xe4) = 0;
+        if (((D68684C *)((SeasonSaveCard *)self)->unkE4) != 0) {
+            delete ((D68684C *)((SeasonSaveCard *)self)->unkE4);
+            *(D68684C **)((u8 *)&((SeasonSaveCard *)self)->unkE4) = 0;
         }
-        if (*(D68684C **)(self + 0xe8) != 0) {
-            delete *(D68684C **)(self + 0xe8);
-            *(D68684C **)(self + 0xe8) = 0;
+        if (((D68684C *)((SeasonSaveCard *)self)->unkE8) != 0) {
+            delete ((D68684C *)((SeasonSaveCard *)self)->unkE8);
+            *(D68684C **)((u8 *)&((SeasonSaveCard *)self)->unkE8) = 0;
         }
-        if (*(D68684C **)(self + 0xec) != 0) {
-            delete *(D68684C **)(self + 0xec);
-            *(D68684C **)(self + 0xec) = 0;
+        if (((D68684C *)((SeasonSaveCard *)self)->unkEC) != 0) {
+            delete ((D68684C *)((SeasonSaveCard *)self)->unkEC);
+            *(D68684C **)((u8 *)&((SeasonSaveCard *)self)->unkEC) = 0;
         }
-        if (*(D68684C **)(self + 0xf0) != 0) {
-            delete *(D68684C **)(self + 0xf0);
-            *(D68684C **)(self + 0xf0) = 0;
+        if (((D68684C *)((SeasonSaveCard *)self)->unkF0) != 0) {
+            delete ((D68684C *)((SeasonSaveCard *)self)->unkF0);
+            *(D68684C **)((u8 *)&((SeasonSaveCard *)self)->unkF0) = 0;
         }
-        if (*(D68684C **)(self + 0xf4) != 0) {
-            delete *(D68684C **)(self + 0xf4);
-            *(D68684C **)(self + 0xf4) = 0;
+        if (((D68684C *)((SeasonSaveCard *)self)->unkF4) != 0) {
+            delete ((D68684C *)((SeasonSaveCard *)self)->unkF4);
+            *(D68684C **)((u8 *)&((SeasonSaveCard *)self)->unkF4) = 0;
         }
-        if (*(D68684C **)(self + 0xf8) != 0) {
-            delete *(D68684C **)(self + 0xf8);
-            *(D68684C **)(self + 0xf8) = 0;
+        if (((D68684C *)((SeasonSaveCard *)self)->unkF8) != 0) {
+            delete ((D68684C *)((SeasonSaveCard *)self)->unkF8);
+            *(D68684C **)((u8 *)&((SeasonSaveCard *)self)->unkF8) = 0;
         }
-        if (*(D68684C **)(self + 0xfc) != 0) {
-            delete *(D68684C **)(self + 0xfc);
-            *(D68684C **)(self + 0xfc) = 0;
+        if (((D68684C *)((SeasonSaveCard *)self)->unkFC) != 0) {
+            delete ((D68684C *)((SeasonSaveCard *)self)->unkFC);
+            *(D68684C **)((u8 *)&((SeasonSaveCard *)self)->unkFC) = 0;
         }
-        if (*(D68684C **)(self + 0x100) != 0) {
-            delete *(D68684C **)(self + 0x100);
-            *(D68684C **)(self + 0x100) = 0;
+        if (((D68684C *)((SeasonSaveCard *)self)->unk100) != 0) {
+            delete ((D68684C *)((SeasonSaveCard *)self)->unk100);
+            *(D68684C **)((u8 *)&((SeasonSaveCard *)self)->unk100) = 0;
         }
-        if (*(D68684C **)(self + 0x104) != 0) {
-            delete *(D68684C **)(self + 0x104);
-            *(D68684C **)(self + 0x104) = 0;
+        if (((D68684C *)((SeasonSaveCard *)self)->unk104) != 0) {
+            delete ((D68684C *)((SeasonSaveCard *)self)->unk104);
+            *(D68684C **)((u8 *)&((SeasonSaveCard *)self)->unk104) = 0;
         }
-        if (*(D68684C **)(self + 0x108) != 0) {
-            delete *(D68684C **)(self + 0x108);
-            *(D68684C **)(self + 0x108) = 0;
+        if (((D68684C *)((SeasonSaveCard *)self)->unk108) != 0) {
+            delete ((D68684C *)((SeasonSaveCard *)self)->unk108);
+            *(D68684C **)((u8 *)&((SeasonSaveCard *)self)->unk108) = 0;
         }
-        if (*(D68684C **)(self + 0x10c) != 0) {
-            delete *(D68684C **)(self + 0x10c);
-            *(D68684C **)(self + 0x10c) = 0;
+        if (((D68684C *)((SeasonSaveCard *)self)->unk10C) != 0) {
+            delete ((D68684C *)((SeasonSaveCard *)self)->unk10C);
+            *(D68684C **)((u8 *)&((SeasonSaveCard *)self)->unk10C) = 0;
         }
-        if (*(D68684C **)(self + 0x110) != 0) {
-            delete *(D68684C **)(self + 0x110);
-            *(D68684C **)(self + 0x110) = 0;
+        if (((D68684C *)((SeasonSaveCard *)self)->unk110) != 0) {
+            delete ((D68684C *)((SeasonSaveCard *)self)->unk110);
+            *(D68684C **)((u8 *)&((SeasonSaveCard *)self)->unk110) = 0;
         }
-        if (*(D68684C **)(self + 0x114) != 0) {
-            delete *(D68684C **)(self + 0x114);
-            *(D68684C **)(self + 0x114) = 0;
+        if (((D68684C *)((SeasonSaveCard *)self)->unk114) != 0) {
+            delete ((D68684C *)((SeasonSaveCard *)self)->unk114);
+            *(D68684C **)((u8 *)&((SeasonSaveCard *)self)->unk114) = 0;
         }
-        if (*(D68684C **)(self + 0x118) != 0) {
-            delete *(D68684C **)(self + 0x118);
-            *(D68684C **)(self + 0x118) = 0;
+        if (((D68684C *)((SeasonSaveCard *)self)->unk118) != 0) {
+            delete ((D68684C *)((SeasonSaveCard *)self)->unk118);
+            *(D68684C **)((u8 *)&((SeasonSaveCard *)self)->unk118) = 0;
         }
-        if (*(D68684C **)(self + 0x11c) != 0) {
-            delete *(D68684C **)(self + 0x11c);
-            *(D68684C **)(self + 0x11c) = 0;
+        if (((D68684C *)((SeasonSaveCard *)self)->unk11C) != 0) {
+            delete ((D68684C *)((SeasonSaveCard *)self)->unk11C);
+            *(D68684C **)((u8 *)&((SeasonSaveCard *)self)->unk11C) = 0;
         }
-        if (*(D68684C **)(self + 0x120) != 0) {
-            delete *(D68684C **)(self + 0x120);
-            *(D68684C **)(self + 0x120) = 0;
+        if (((D68684C *)((SeasonSaveCard *)self)->unk120) != 0) {
+            delete ((D68684C *)((SeasonSaveCard *)self)->unk120);
+            *(D68684C **)((u8 *)&((SeasonSaveCard *)self)->unk120) = 0;
         }
-        if (*(D68684C **)(self + 0x124) != 0) {
-            delete *(D68684C **)(self + 0x124);
-            *(D68684C **)(self + 0x124) = 0;
+        if (((D68684C *)((SeasonSaveCard *)self)->unk124) != 0) {
+            delete ((D68684C *)((SeasonSaveCard *)self)->unk124);
+            *(D68684C **)((u8 *)&((SeasonSaveCard *)self)->unk124) = 0;
         }
-        if (*(D68684C **)(self + 0x128) != 0) {
-            delete *(D68684C **)(self + 0x128);
-            *(D68684C **)(self + 0x128) = 0;
+        if (((D68684C *)((SeasonSaveCard *)self)->unk128) != 0) {
+            delete ((D68684C *)((SeasonSaveCard *)self)->unk128);
+            *(D68684C **)((u8 *)&((SeasonSaveCard *)self)->unk128) = 0;
         }
         Pane_Destroy(self, 0);
         if (flag > 0) {
@@ -606,12 +606,19 @@ s32 SeasonSaveCard_HasData(void *arg0) {
     return Node_IsVisible(((SeasonSaveCard *)arg0)->unkE4);
 }
 
+typedef struct MatchGrowth {
+    /* 0000 */ u8 pad0[0x14];
+    /* 0014 */ u16 unk14;
+    /* 0016 */ u8 pad16[0x2];
+    /* 0018 */ s32 unk18;
+    /* 001C */ u8 obj1C[0x4];
+} MatchGrowth;
 #pragma dont_inline on
 void *MatchGrowth_Create(void *arg0) {
     GrowthSource_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_15E3A8);
-    *(u16 *)((u8 *)arg0 + 0x14) = 0;
-    GrowthValues_Clear((u8 *)arg0 + 0x1c);
+    ((MatchGrowth *)arg0)->unk14 = 0;
+    GrowthValues_Clear(((MatchGrowth *)arg0)->obj1C);
     return arg0;
 }
 #pragma dont_inline reset
@@ -652,11 +659,11 @@ void MatchGrowth_AddMatch(u8 *arg0, void *arg1) {
     for (i = 0; i < 0x19; i++) {
         GrowthValues_Reset(arg0 + 0x1c);
         id = MatchTeam_GetPlayerId(arg1, i);
-        *(u16 *)(arg0 + 0x14) = id;
+        ((MatchGrowth *)arg0)->unk14 = id;
         if (id != 0) {
-            *(s32 *)(arg0 + 0x18) = (s32)MatchTeam_GetPlayer(arg1, i);
+            ((MatchGrowth *)arg0)->unk18 = (s32)MatchTeam_GetPlayer(arg1, i);
             MatchGrowth_CalcPoints(arg0);
-            GrowthSource_AddPlayer(arg0, *(u16 *)(arg0 + 0x14), arg0 + 0x1c);
+            GrowthSource_AddPlayer(arg0, ((MatchGrowth *)arg0)->unk14, arg0 + 0x1c);
         }
     }
 }
@@ -696,7 +703,7 @@ void MatchGrowth_CalcPoints(void *arg0)
       {
         u8 pad[0x1C];
         s32 total[22];
-      } *) self)->total[j] = PitchResults_GetPoints((char *) TeamGrowth_GetPitchResults(TeamGrowth_Get()), (u8) (j - 9), *((u16 **) (self + 0x18)), 0);
+      } *) self)->total[j] = PitchResults_GetPoints((char *) TeamGrowth_GetPitchResults(TeamGrowth_Get()), (u8) (j - 9), *((u16 **) ((u8 *)&((MatchGrowth *)self)->unk18)), 0);
     }
   }
 
@@ -707,7 +714,7 @@ s32 MatchGrowth_CalcStatPoints(u8 *arg0, s32 *arg1) {
     s32 n;
     void *obj;
     n = arg1[0];
-    obj = *(void **)(arg0 + 0x18);
+    obj = *(void **)((u8 *)&((MatchGrowth *)arg0)->unk18);
     return arg1[1] * MatchStat_GetExtended(obj, n);
 }
 #pragma opt_propagation reset
@@ -823,45 +830,54 @@ u8 *fn_1_687D90(void *arg0, s32 arg1) {
     return fn_1_5F9FC8(arg0) + arg1 * 0x84;
 }
 
+typedef struct TeamGrowthBase {
+    /* 0000 */ u8 pad0[0x14];
+    /* 0014 */ u8 obj14[0x10];
+    /* 0024 */ u8 obj24[0x2C30];
+    /* 2C54 */ void *unk2C54;
+    /* 2C58 */ s32 unk2C58;
+    /* 2C5C */ void *unk2C5C;
+    /* 2C60 */ s32 unk2C60;
+} TeamGrowthBase;
 void *TeamGrowthBase_Create(u8 *arg0) {
     GrowthSource_Create(arg0);
     *(void **)arg0 = ((char *)lbl_1_data_15E414);
-    OldPlayerMap_Create(arg0 + 0x14);
-    SeasonPracticeData_Create(arg0 + 0x24);
-    *(s32 *)(arg0 + 0x2C54) = 0;
-    *(s32 *)(arg0 + 0x2C58) = 0;
-    *(s32 *)(arg0 + 0x2C5C) = 0;
-    *(s32 *)(arg0 + 0x2C60) = 0;
+    OldPlayerMap_Create(((TeamGrowthBase *)arg0)->obj14);
+    SeasonPracticeData_Create(((TeamGrowthBase *)arg0)->obj24);
+    *(s32 *)((u8 *)&((TeamGrowthBase *)arg0)->unk2C54) = 0;
+    ((TeamGrowthBase *)arg0)->unk2C58 = 0;
+    *(s32 *)((u8 *)&((TeamGrowthBase *)arg0)->unk2C5C) = 0;
+    ((TeamGrowthBase *)arg0)->unk2C60 = 0;
     return arg0;
 }
 
 #pragma cplusplus on
 extern "C" void *TeamGrowthBase_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VObj08 *a = *(VObj08 **)(arg0 + 0x2C58);
+        VObj08 *a = *(VObj08 **)((u8 *)&((TeamGrowthBase *)arg0)->unk2C58);
         *(void **)arg0 = ((char *)lbl_1_data_15E414);
         if (a != 0) {
             if (a != 0) {
                 a->vf08(1);
             }
-            *(void **)(arg0 + 0x2C58) = 0;
+            *(void **)((u8 *)&((TeamGrowthBase *)arg0)->unk2C58) = 0;
         }
-        VObj08 *b = *(VObj08 **)(arg0 + 0x2C5C);
+        VObj08 *b = ((VObj08 *)((TeamGrowthBase *)arg0)->unk2C5C);
         if (b != 0) {
             if (b != 0) {
                 b->vf08(1);
             }
-            *(void **)(arg0 + 0x2C5C) = 0;
+            ((TeamGrowthBase *)arg0)->unk2C5C = 0;
         }
-        VObj08 *c = *(VObj08 **)(arg0 + 0x2C54);
+        VObj08 *c = ((VObj08 *)((TeamGrowthBase *)arg0)->unk2C54);
         if (c != 0) {
             if (c != 0) {
                 c->vf08(1);
             }
-            *(void **)(arg0 + 0x2C54) = 0;
+            ((TeamGrowthBase *)arg0)->unk2C54 = 0;
         }
-        SeasonPracticeData_Destroy(arg0 + 0x24, -1);
-        OldPlayerMap_Destroy(arg0 + 0x14, -1);
+        SeasonPracticeData_Destroy(((TeamGrowthBase *)arg0)->obj24, -1);
+        OldPlayerMap_Destroy(((TeamGrowthBase *)arg0)->obj14, -1);
         GrowthSource_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -895,14 +911,14 @@ extern "C" void TeamGrowthBase_Init(u8 *arg0) {
             Growth_SetValue(list, j, Math_LimitTop(base, Growth_GetLevelCost(o, Player_GetValueByKey((s32)o, id))));
         }
     }
-    memcpy(arg0 + 0x24, fn_1_6CC6CC(), 0x2c30);
-    *(s32 *)(arg0 + 0x2c58) = (s32)PracticeGrowth_New();
-    *(void **)(arg0 + 0x2c5c) = MatchGrowth_New();
+    memcpy(((TeamGrowthBase *)arg0)->obj24, fn_1_6CC6CC(), 0x2c30);
+    ((TeamGrowthBase *)arg0)->unk2C58 = (s32)PracticeGrowth_New();
+    ((TeamGrowthBase *)arg0)->unk2C5C = MatchGrowth_New();
     p = Memory_New(0xd4);
     if (p != 0) {
         p = PitchResults_Create(p);
     }
-    *(void **)(arg0 + 0x2c54) = p;
+    ((TeamGrowthBase *)arg0)->unk2C54 = p;
 }
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
@@ -1034,8 +1050,19 @@ extern "C" void TeamGrowth_RollStarBonus(u8 *self, s32 lvl, u16 id, Points6817E4
 
 extern void *lbl_1_data_15E408[];
 void *GrowthIndexList_Init(void *);
+typedef struct GrowthIndexList {
+    /* 0000 */ void *unk0;
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ u8 obj10[0x4];
+    /* 0014 */ void *unk14;
+    /* 0018 */ void *unk18;
+    /* 001C */ u8 pad1C[0x100];
+    /* 011C */ u32 unk11C;
+} GrowthIndexList;
 void *GrowthIndexList_Create(void *arg0) {
-    M2C_FIELD(arg0, u32 *, 0x11C) = (u32)((u8 *)lbl_1_data_15E408);
+    ((GrowthIndexList *)arg0)->unk11C = (u32)((u8 *)lbl_1_data_15E408);
     GrowthIndexList_Init(arg0);
     return arg0;
 }
@@ -1129,7 +1156,7 @@ void *GrowthIndexList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    GrowthIndexList_InitBlock((char *)arg0 + 0x10);
+    GrowthIndexList_InitBlock(((GrowthIndexList *)arg0)->obj10);
     return arg0;
 }
 
@@ -1139,9 +1166,9 @@ void *GrowthIndexList_Free(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_15E428);
         GrowthIndexList_FreeBlocks(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        GrowthIndexList_DestroyBlock((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((GrowthIndexList *)arg0)->unk18) + 4) = 0;
+        *(int *)((u8 *)&((GrowthIndexList *)arg0)->unk18) = 0;
+        GrowthIndexList_DestroyBlock(((GrowthIndexList *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -1171,17 +1198,17 @@ int GrowthIndexList_GetCount(int* arg0) { return arg0[1]; }
 #pragma cplusplus on
 extern "C" int GrowthIndexList_FreeBlocks(void *arg0) {
     fn_1_4071D8_cls *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(fn_1_4071D8_cls **)((char *)arg0 + 0x14);
+    *(s32 *)(((char *)((GrowthIndexList *)arg0)->unk18) + 4) = 0;
+    *(s32 *)((u8 *)&((GrowthIndexList *)arg0)->unk18) = 0;
+    p = ((fn_1_4071D8_cls *)((GrowthIndexList *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((GrowthIndexList *)arg0)->unk18 = ((GrowthIndexList *)arg0)->obj10;
+    ((GrowthIndexList *)arg0)->unk14 = ((GrowthIndexList *)arg0)->obj10;
+    ((GrowthIndexList *)arg0)->unk4 = 0;
+    ((GrowthIndexList *)arg0)->unk8 = 1;
+    ((GrowthIndexList *)arg0)->unkC = 0;
     return 1;
 }
 
@@ -1195,32 +1222,32 @@ int GrowthIndexList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)node + 8) = ((GrowthIndexList *)arg0)->unk18;
+    *(void **)((char *)node + 4) = ((GrowthIndexList *)arg0)->obj10;
+    *(void **)((char *)((GrowthIndexList *)arg0)->unk18 + 4) = node;
+    ((GrowthIndexList *)arg0)->unk18 = node;
+    ((GrowthIndexList *)arg0)->unk8 += 1;
+    ((GrowthIndexList *)arg0)->unkC = 0;
     return 1;
 }
 
 extern void *lbl_1_data_15E434[];
 void GrowthIndexList_InitBlock(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_15E434);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((GrowthIndexList *)arg0)->unk0 = ((u32 *)lbl_1_data_15E434);
+    ((GrowthIndexList *)arg0)->unk8 = (s32)arg0;
+    ((GrowthIndexList *)arg0)->unk4 = (s32)arg0;
 }
 
 #pragma cplusplus on
 extern "C" void *GrowthIndexList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        fn_1_4071D8_cls *obj = *(fn_1_4071D8_cls **)((char *)arg0 + 4);
+        fn_1_4071D8_cls *obj = *(fn_1_4071D8_cls **)((u8 *)&((GrowthIndexList *)arg0)->unk4);
         *(void **)arg0 = ((u32 *)lbl_1_data_15E434);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(fn_1_4071D8_cls **)((char *)arg0 + 4) = 0;
+            *(fn_1_4071D8_cls **)((u8 *)&((GrowthIndexList *)arg0)->unk4) = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }

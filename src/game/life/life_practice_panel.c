@@ -34,7 +34,39 @@
 typedef struct LifePracticePanel {
     u8 pad0[0xDC];
     /* 0DC */ void *unkDC;
-    u8 padE0[0x3F0];
+    /* 00E0 */ u8 padE0[0x10];
+    /* 00F0 */ u8 objF0[0x10];
+    /* 0100 */ u8 obj100[0x24];
+    /* 0124 */ u8 obj124[0x4];
+    /* 0128 */ u8 obj128[0x4];
+    /* 012C */ u8 obj12C[0x4];
+    /* 0130 */ u8 obj130[0x4];
+    /* 0134 */ u8 obj134[0x4];
+    /* 0138 */ u8 obj138[0x4];
+    /* 013C */ u8 obj13C[0x4];
+    /* 0140 */ u8 obj140[0x4];
+    /* 0144 */ u8 obj144[0x4];
+    /* 0148 */ u8 obj148[0x4];
+    /* 014C */ u8 obj14C[0x4];
+    /* 0150 */ u8 obj150[0x4];
+    /* 0154 */ u8 obj154[0x4];
+    /* 0158 */ u8 obj158[0x4];
+    /* 015C */ u8 obj15C[0x4];
+    /* 0160 */ u8 obj160[0x4];
+    /* 0164 */ u8 obj164[0x4];
+    /* 0168 */ u8 obj168[0x4];
+    /* 016C */ u8 obj16C[0x4];
+    /* 0170 */ u8 obj170[0x4];
+    /* 0174 */ u8 obj174[0x4];
+    /* 0178 */ u8 obj178[0x8];
+    /* 0180 */ u8 obj180[0x4];
+    /* 0184 */ u8 obj184[0xC];
+    /* 0190 */ u8 obj190[0x300];
+    /* 0490 */ u8 obj490[0x30];
+    /* 04C0 */ s32 unk4C0;
+    /* 04C4 */ void *unk4C4;
+    /* 04C8 */ void *unk4C8;
+    /* 04CC */ u8 pad4CC[0x4];
 } LifePracticePanel;
 #pragma cplusplus on
 struct D890C_Holder {
@@ -207,13 +239,13 @@ extern "C" void *LifePracticePanel_New(void *arg0, void *arg1) {
 void *LifePracticePanel_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_1331F8);
-    Math_ClearVec4((u8 *)arg0 + 0xF0);
-    __construct_array((u8 *)arg0 + 0x100, (void *)AbilityRow_Create, (void *)AbilityRow_Destroy, 0xC, 3);
-    __construct_array((u8 *)arg0 + 0x124, (void *)AbilityRow_Create, (void *)AbilityRow_Destroy, 0xC, 7);
-    __construct_array((u8 *)arg0 + 0x178, (void *)PanelHolder_InitNull, (void *)PanelHolder_Destroy, 4, 3);
-    __construct_array((u8 *)arg0 + 0x184, (void *)ComposedPictureHolder_InitNull, (void *)ComposedPictureHolder_Destroy, 4, 3);
-    __construct_array((u8 *)arg0 + 0x190, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 3);
-    __construct_array((u8 *)arg0 + 0x490, (void *)PitchBarHolder_InitNull, (void *)PitchBarHolder_Destroy, 4, 0xC);
+    Math_ClearVec4(((LifePracticePanel *)arg0)->objF0);
+    __construct_array(((LifePracticePanel *)arg0)->obj100, (void *)AbilityRow_Create, (void *)AbilityRow_Destroy, 0xC, 3);
+    __construct_array(((LifePracticePanel *)arg0)->obj124, (void *)AbilityRow_Create, (void *)AbilityRow_Destroy, 0xC, 7);
+    __construct_array(((LifePracticePanel *)arg0)->obj178, (void *)PanelHolder_InitNull, (void *)PanelHolder_Destroy, 4, 3);
+    __construct_array(((LifePracticePanel *)arg0)->obj184, (void *)ComposedPictureHolder_InitNull, (void *)ComposedPictureHolder_Destroy, 4, 3);
+    __construct_array(((LifePracticePanel *)arg0)->obj190, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 3);
+    __construct_array(((LifePracticePanel *)arg0)->obj490, (void *)PitchBarHolder_InitNull, (void *)PitchBarHolder_Destroy, 4, 0xC);
     return arg0;
 }
 
@@ -255,12 +287,12 @@ extern void *PitchBarHolder_Destroy(void *, int);
 /* Deletes the card with the player's abilities. */
 void *LifePracticePanel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        __destroy_arr((u8 *)arg0 + 0x490, (void *)PitchBarHolder_Destroy, 4, 0xC);
-        __destroy_arr((u8 *)arg0 + 0x190, (void *)Picture_Destroy, 0x100, 3);
-        __destroy_arr((u8 *)arg0 + 0x184, (void *)ComposedPictureHolder_Destroy, 4, 3);
-        __destroy_arr((u8 *)arg0 + 0x178, (void *)PanelHolder_Destroy, 4, 3);
-        __destroy_arr((u8 *)arg0 + 0x124, (void *)AbilityRow_Destroy, 0xC, 7);
-        __destroy_arr((u8 *)arg0 + 0x100, (void *)AbilityRow_Destroy, 0xC, 3);
+        __destroy_arr(((LifePracticePanel *)arg0)->obj490, (void *)PitchBarHolder_Destroy, 4, 0xC);
+        __destroy_arr(((LifePracticePanel *)arg0)->obj190, (void *)Picture_Destroy, 0x100, 3);
+        __destroy_arr(((LifePracticePanel *)arg0)->obj184, (void *)ComposedPictureHolder_Destroy, 4, 3);
+        __destroy_arr(((LifePracticePanel *)arg0)->obj178, (void *)PanelHolder_Destroy, 4, 3);
+        __destroy_arr(((LifePracticePanel *)arg0)->obj124, (void *)AbilityRow_Destroy, 0xC, 7);
+        __destroy_arr(((LifePracticePanel *)arg0)->obj100, (void *)AbilityRow_Destroy, 0xC, 3);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -538,34 +570,34 @@ void LifePracticePanel_ShowBatting(u8 *self) {
     void GradeIcon_ShowPackedValue(void *, void *, s32);
     void *d = Life_GetAbilityExp();
         f32 r;
-    NumberText_SetValue(NumberTextHolder_Access(self + 0x124), PackedPlayer_GetTrajectory(((LifePracticePanel *)self)->unkDC) + 1, 1, 0);
-    ((s32 (*)())GradeIcon_ShowPackedValue)(((s32 (*)())GradeIconHolder_Get)((void **)(self + 0x128)), ((LifePracticePanel *)self)->unkDC, 0xc);
+    NumberText_SetValue(NumberTextHolder_Access(((LifePracticePanel *)self)->obj124), PackedPlayer_GetTrajectory(((LifePracticePanel *)self)->unkDC) + 1, 1, 0);
+    ((s32 (*)())GradeIcon_ShowPackedValue)(((s32 (*)())GradeIconHolder_Get)((void **)(((LifePracticePanel *)self)->obj128)), ((LifePracticePanel *)self)->unkDC, 0xc);
     r = AbilityExp_GetAbility(d, 0) / 9999.0f;
-    SeasonGauge_SetValue(fn_1_246094(self + 0x12c), r);
-    NumberText_SetValue(NumberTextHolder_Access(self + 0x130), PackedPlayer_GetContact(((LifePracticePanel *)self)->unkDC), 1, 0);
-    ((s32 (*)())GradeIcon_ShowPackedValue)(((s32 (*)())GradeIconHolder_Get)((void **)(self + 0x134)), ((LifePracticePanel *)self)->unkDC, 0);
+    SeasonGauge_SetValue(fn_1_246094(((LifePracticePanel *)self)->obj12C), r);
+    NumberText_SetValue(NumberTextHolder_Access(((LifePracticePanel *)self)->obj130), PackedPlayer_GetContact(((LifePracticePanel *)self)->unkDC), 1, 0);
+    ((s32 (*)())GradeIcon_ShowPackedValue)(((s32 (*)())GradeIconHolder_Get)((void **)(((LifePracticePanel *)self)->obj134)), ((LifePracticePanel *)self)->unkDC, 0);
     r = AbilityExp_GetAbility(d, 1) / 9999.0f;
-    SeasonGauge_SetValue(fn_1_246094(self + 0x138), r);
-    NumberText_SetValue(NumberTextHolder_Access(self + 0x13c), PackedPlayer_GetPower(((LifePracticePanel *)self)->unkDC), 1, 0);
-    ((s32 (*)())GradeIcon_ShowPackedValue)(((s32 (*)())GradeIconHolder_Get)((void **)(self + 0x140)), ((LifePracticePanel *)self)->unkDC, 1);
+    SeasonGauge_SetValue(fn_1_246094(((LifePracticePanel *)self)->obj138), r);
+    NumberText_SetValue(NumberTextHolder_Access(((LifePracticePanel *)self)->obj13C), PackedPlayer_GetPower(((LifePracticePanel *)self)->unkDC), 1, 0);
+    ((s32 (*)())GradeIcon_ShowPackedValue)(((s32 (*)())GradeIconHolder_Get)((void **)(((LifePracticePanel *)self)->obj140)), ((LifePracticePanel *)self)->unkDC, 1);
     r = AbilityExp_GetAbility(d, 2) / 9999.0f;
-    SeasonGauge_SetValue(fn_1_246094(self + 0x144), r);
-    NumberText_SetValue(NumberTextHolder_Access(self + 0x148), PackedPlayer_GetRunSpeed(((LifePracticePanel *)self)->unkDC), 1, 0);
-    ((s32 (*)())GradeIcon_ShowPackedValue)(((s32 (*)())GradeIconHolder_Get)((void **)(self + 0x14c)), ((LifePracticePanel *)self)->unkDC, 2);
+    SeasonGauge_SetValue(fn_1_246094(((LifePracticePanel *)self)->obj144), r);
+    NumberText_SetValue(NumberTextHolder_Access(((LifePracticePanel *)self)->obj148), PackedPlayer_GetRunSpeed(((LifePracticePanel *)self)->unkDC), 1, 0);
+    ((s32 (*)())GradeIcon_ShowPackedValue)(((s32 (*)())GradeIconHolder_Get)((void **)(((LifePracticePanel *)self)->obj14C)), ((LifePracticePanel *)self)->unkDC, 2);
     r = AbilityExp_GetAbility(d, 3) / 9999.0f;
-    SeasonGauge_SetValue(fn_1_246094(self + 0x150), r);
-    NumberText_SetValue(NumberTextHolder_Access(self + 0x154), PackedPlayer_GetArmStrength(((LifePracticePanel *)self)->unkDC), 1, 0);
-    ((s32 (*)())GradeIcon_ShowPackedValue)(((s32 (*)())GradeIconHolder_Get)((void **)(self + 0x158)), ((LifePracticePanel *)self)->unkDC, 3);
+    SeasonGauge_SetValue(fn_1_246094(((LifePracticePanel *)self)->obj150), r);
+    NumberText_SetValue(NumberTextHolder_Access(((LifePracticePanel *)self)->obj154), PackedPlayer_GetArmStrength(((LifePracticePanel *)self)->unkDC), 1, 0);
+    ((s32 (*)())GradeIcon_ShowPackedValue)(((s32 (*)())GradeIconHolder_Get)((void **)(((LifePracticePanel *)self)->obj158)), ((LifePracticePanel *)self)->unkDC, 3);
     r = AbilityExp_GetAbility(d, 4) / 9999.0f;
-    SeasonGauge_SetValue(fn_1_246094(self + 0x15c), r);
-    NumberText_SetValue(NumberTextHolder_Access(self + 0x160), PackedPlayer_GetFielding(((LifePracticePanel *)self)->unkDC), 1, 0);
-    ((s32 (*)())GradeIcon_ShowPackedValue)(((s32 (*)())GradeIconHolder_Get)((void **)(self + 0x164)), ((LifePracticePanel *)self)->unkDC, 4);
+    SeasonGauge_SetValue(fn_1_246094(((LifePracticePanel *)self)->obj15C), r);
+    NumberText_SetValue(NumberTextHolder_Access(((LifePracticePanel *)self)->obj160), PackedPlayer_GetFielding(((LifePracticePanel *)self)->unkDC), 1, 0);
+    ((s32 (*)())GradeIcon_ShowPackedValue)(((s32 (*)())GradeIconHolder_Get)((void **)(((LifePracticePanel *)self)->obj164)), ((LifePracticePanel *)self)->unkDC, 4);
     r = AbilityExp_GetAbility(d, 5) / 9999.0f;
-    SeasonGauge_SetValue(fn_1_246094(self + 0x168), r);
-    NumberText_SetValue(NumberTextHolder_Access(self + 0x16c), PackedPlayer_GetErrorResistance(((LifePracticePanel *)self)->unkDC), 1, 0);
-    ((s32 (*)())GradeIcon_ShowPackedValue)(((s32 (*)())GradeIconHolder_Get)((void **)(self + 0x170)), ((LifePracticePanel *)self)->unkDC, 5);
+    SeasonGauge_SetValue(fn_1_246094(((LifePracticePanel *)self)->obj168), r);
+    NumberText_SetValue(NumberTextHolder_Access(((LifePracticePanel *)self)->obj16C), PackedPlayer_GetErrorResistance(((LifePracticePanel *)self)->unkDC), 1, 0);
+    ((s32 (*)())GradeIcon_ShowPackedValue)(((s32 (*)())GradeIconHolder_Get)((void **)(((LifePracticePanel *)self)->obj170)), ((LifePracticePanel *)self)->unkDC, 5);
     r = AbilityExp_GetAbility(d, 6) / 9999.0f;
-    SeasonGauge_SetValue(fn_1_246094(self + 0x174), r);
+    SeasonGauge_SetValue(fn_1_246094(((LifePracticePanel *)self)->obj174), r);
 }
 #pragma dont_inline reset
 #pragma cplusplus on
@@ -619,9 +651,9 @@ void LifePracticePanel_ShowPitches(void *self_) {
                 (f32)SeasonLayout_GetMarkerHeightByPair(FILE_mylife_camp_info, pitchBarStep4077));
         }
         c = tbl.t[(u8)i];
-        a = ((Bits408588 *)fn_1_40888C(*(s32 *)(self + 0x4c0), (u8)(c - 1)))->a;
-        b = ((Bits408588 *)fn_1_40888C(*(s32 *)(self + 0x4c0), (u8)(c - 1)))->b;
-        if ((u8)PackedPlayer_GetThrowingHand((void *)(*(s32 *)(self + 0xdc))) == 1) {
+        a = ((Bits408588 *)fn_1_40888C(((LifePracticePanel *)self)->unk4C0, (u8)(c - 1)))->a;
+        b = ((Bits408588 *)fn_1_40888C(((LifePracticePanel *)self)->unk4C0, (u8)(c - 1)))->b;
+        if ((u8)PackedPlayer_GetThrowingHand((void *)(*(s32 *)((u8 *)&((LifePracticePanel *)self)->unkDC))) == 1) {
             u8 k;
             switch (c) {
             case 6: k = 2; break;
@@ -664,7 +696,7 @@ u16 AbilityExp_GetPitch(u8 *arg0, u8 arg1) {
 #pragma cplusplus on
 /* Shows the panel of pitching or of batting abilities in the practice menu. */
 extern "C" void LifePracticePanel_ShowAbilities(u8 *arg0, s32 arg1) {
-    u8 *p = arg0 + 0x178;
+    u8 *p = ((LifePracticePanel *)arg0)->obj178;
     s32 i;
     for (i = 0; i < 3; i++) {
         ((VObj4088A8b *)PanelHolder_Access(p))->vf10(i == arg1);
@@ -677,16 +709,16 @@ void LifePracticePanel_SetConditionTravel(u8 *arg0, s32 arg1) {
     f32 *t = lbl_1_bss_136A0;
     switch (arg1) {
     case 0:
-        LifeConditionGauge_SetTravel(*(void **)(arg0 + 0x4C4), t[0]);
-        LifeConditionGauge_SetTravel(*(void **)(arg0 + 0x4C8), t[0]);
+        LifeConditionGauge_SetTravel(((LifePracticePanel *)arg0)->unk4C4, t[0]);
+        LifeConditionGauge_SetTravel(((LifePracticePanel *)arg0)->unk4C8, t[0]);
         break;
     case 1:
-        LifeConditionGauge_SetTravel(*(void **)(arg0 + 0x4C4), t[1]);
-        LifeConditionGauge_SetTravel(*(void **)(arg0 + 0x4C8), t[1]);
+        LifeConditionGauge_SetTravel(((LifePracticePanel *)arg0)->unk4C4, t[1]);
+        LifeConditionGauge_SetTravel(((LifePracticePanel *)arg0)->unk4C8, t[1]);
         break;
     case 2:
-        LifeConditionGauge_SetTravel(*(void **)(arg0 + 0x4C4), t[2]);
-        LifeConditionGauge_SetTravel(*(void **)(arg0 + 0x4C8), t[2]);
+        LifeConditionGauge_SetTravel(((LifePracticePanel *)arg0)->unk4C4, t[2]);
+        LifeConditionGauge_SetTravel(((LifePracticePanel *)arg0)->unk4C8, t[2]);
         break;
     }
 }

@@ -209,12 +209,28 @@ s32 KauffmanStadium_Open(s32 arg0, s32 arg1, s32 arg2) {
     return result;
 }
 
+typedef struct KauffmanStadium {
+    /* 0000 */ u8 pad0[0x6B4];
+    /* 06B4 */ void *unk6B4;
+    /* 06B8 */ u8 *unk6B8;
+    /* 06BC */ u8 pad6BC[0x11F];
+    /* 07DB */ u8 unk7DB;
+    /* 07DC */ u8 pad7DC[0x5C];
+    /* 0838 */ s32 *unk838;
+    /* 083C */ void *unk83C;
+    /* 0840 */ u8 unk840;
+    /* 0841 */ u8 pad841[0x3];
+    /* 0844 */ s32 unk844;
+    /* 0848 */ u8 pad848[0x8];
+    /* 0850 */ u8 obj850[0x40];
+    /* 0890 */ u8 obj890[0x4];
+} KauffmanStadium;
 #pragma dont_inline off
 /* Frees Kauffman Stadium (Kansas City) and its fountains. */
 void KauffmanStadium_Release(s32 arg0) {
     Stadium_Release((void *)arg0);
-    if (*(void **)(arg0 + 0x83C) != 0) {
-        fn_1_6FBB60_release((s32 *)(arg0 + 0x83C));
+    if (((KauffmanStadium *)arg0)->unk83C != 0) {
+        fn_1_6FBB60_release((s32 *)((s32)&((KauffmanStadium *)arg0)->unk83C));
     }
 }
 #pragma dont_inline reset
@@ -274,11 +290,11 @@ extern "C" void KauffmanStadium_Build(S6FEE94 *self) {
 void KauffmanStadium_Update(void *arg0) {
     s32 p;
     Stadium_Update(arg0);
-    TextureScroll_Update((u8 *)arg0 + 0x850);
-    TextureScroll_Update((u8 *)arg0 + 0x890);
-    p = *(s32 *)((u8 *)arg0 + 0x83C);
+    TextureScroll_Update(((KauffmanStadium *)arg0)->obj850);
+    TextureScroll_Update(((KauffmanStadium *)arg0)->obj890);
+    p = *(s32 *)((u8 *)&((KauffmanStadium *)arg0)->unk83C);
     if (p != 0) {
-        if (*(u8 *)((u8 *)arg0 + 0x840) != 0) Fountains_UpdateRun(p);
+        if (((KauffmanStadium *)arg0)->unk840 != 0) Fountains_UpdateRun(p);
         else Fountains_UpdateStop(p);
     }
 }
@@ -290,16 +306,16 @@ void KauffmanStadium_StartSideChange(void *arg0) {
     s32 i;
     s32 idx;
     Stadium_StartSideChange(arg0);
-    idx = *(s32 *)((u8 *)arg0 + 0x844);
-    if (idx != 0 && *(u8 *)((u8 *)arg0 + 0x7DB) != 0) {
-        (*(u8 **)((u8 *)arg0 + 0x6B8))[idx] = 1;
+    idx = ((KauffmanStadium *)arg0)->unk844;
+    if (idx != 0 && ((KauffmanStadium *)arg0)->unk7DB != 0) {
+        (((KauffmanStadium *)arg0)->unk6B8)[idx] = 1;
     }
-    for (i = 0; i < **(s32 **)((u8 *)arg0 + 0x838); i++) {
-        if ((*(E **)((u8 *)arg0 + 0x6B4))[i].kind == 0x18) {
-            (*(u8 **)((u8 *)arg0 + 0x6B8))[i] = 1;
+    for (i = 0; i < *((KauffmanStadium *)arg0)->unk838; i++) {
+        if ((((E *)((KauffmanStadium *)arg0)->unk6B4))[i].kind == 0x18) {
+            (((KauffmanStadium *)arg0)->unk6B8)[i] = 1;
         }
     }
-    *(u8 *)((u8 *)arg0 + 0x840) = 1;
+    ((KauffmanStadium *)arg0)->unk840 = 1;
 }
 #pragma function_align reset
 
@@ -309,26 +325,26 @@ void KauffmanStadium_EndSideChange(void *arg0) {
     s32 i;
     s32 idx;
     Stadium_EndSideChange(arg0);
-    idx = *(s32 *)((u8 *)arg0 + 0x844);
+    idx = ((KauffmanStadium *)arg0)->unk844;
     if (idx != 0) {
-        (*(u8 **)((u8 *)arg0 + 0x6B8))[idx] = 0;
+        (((KauffmanStadium *)arg0)->unk6B8)[idx] = 0;
     }
-    idx = *(s32 *)((u8 *)arg0 + 0x844);
+    idx = ((KauffmanStadium *)arg0)->unk844;
     if (idx != 0) {
-        (*(u8 **)((u8 *)arg0 + 0x6B8))[idx] = 0;
+        (((KauffmanStadium *)arg0)->unk6B8)[idx] = 0;
     }
-    for (i = 0; i < **(s32 **)((u8 *)arg0 + 0x838); i++) {
-        if ((*(E **)((u8 *)arg0 + 0x6B4))[i].kind == 0x18) {
-            (*(u8 **)((u8 *)arg0 + 0x6B8))[i] = 0;
+    for (i = 0; i < *((KauffmanStadium *)arg0)->unk838; i++) {
+        if ((((E *)((KauffmanStadium *)arg0)->unk6B4))[i].kind == 0x18) {
+            (((KauffmanStadium *)arg0)->unk6B8)[i] = 0;
         }
     }
-    *(u8 *)((u8 *)arg0 + 0x840) = 0;
+    ((KauffmanStadium *)arg0)->unk840 = 0;
 }
 
 /* Removes Kauffman Stadium (Kansas City) from memory. */
 void *KauffmanStadium_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        __destroy_arr((u8 *)arg0 + 0x850, TextureScroll_Destroy, 0x40, 2);
+        __destroy_arr(((KauffmanStadium *)arg0)->obj850, TextureScroll_Destroy, 0x40, 2);
         Stadium_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }

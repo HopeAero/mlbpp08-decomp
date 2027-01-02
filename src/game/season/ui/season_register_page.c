@@ -365,33 +365,54 @@ public:
 };
 #pragma cplusplus reset
 
+typedef struct SeasonRegisterPage {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ void *unkDC;
+    /* 00E0 */ u16 unkE0;
+    /* 00E2 */ u16 unkE2;
+    /* 00E4 */ u16 unkE4;
+    /* 00E6 */ u16 unkE6;
+    /* 00E8 */ u16 unkE8;
+    /* 00EA */ u16 unkEA;
+    /* 00EC */ u16 unkEC;
+    /* 00EE */ u16 unkEE;
+    /* 00F0 */ u16 unkF0;
+    /* 00F2 */ u8 padF2[0x2];
+    /* 00F4 */ u8 objF4[0x48C];
+    /* 0580 */ u8 obj580[0x18];
+    /* 0598 */ u16 unk598;
+    /* 059A */ u8 unk59A;
+    /* 059B */ u8 pad59B[0x1];
+    /* 059C */ u16 unk59C;
+    /* 059E */ u16 unk59E;
+} SeasonRegisterPage;
 void *SeasonRegisterPage_Create(void *arg0) {
     int i, j;
     char *p = arg0;
     Pane_Create(p);
     fn_1_6BF854((void **)(p + 0xDC));
     *(void **)p = ((u8 *)lbl_1_data_161E88);
-    *(void **)(p + 0xDC) = ((u8 *)lbl_1_data_161E88) + 0x3C;
-    Math_ClearVec4(p + 0x580);
-    *(u16 *)(p + 0x598) = 0;
-    *(u8 *)(p + 0x59A) = 0;
-    *(u16 *)(p + 0x59C) = 0;
-    *(u16 *)(p + 0x59E) = 0;
+    ((SeasonRegisterPage *)p)->unkDC = ((u8 *)lbl_1_data_161E88) + 0x3C;
+    Math_ClearVec4(((SeasonRegisterPage *)p)->obj580);
+    ((SeasonRegisterPage *)p)->unk598 = 0;
+    ((SeasonRegisterPage *)p)->unk59A = 0;
+    ((SeasonRegisterPage *)p)->unk59C = 0;
+    ((SeasonRegisterPage *)p)->unk59E = 0;
     for (i = 0; i < 3; i++) {
         for (j = 0; j < 6; j++) {
             *(s32 *)(p + (u16)i * 0x18 + (u16)j * 4 + 0xF4) = 0;
             memset(p + 0x13C + (u16)i * 0x168 + (u16)j * 0x3C, 0, 0x3C);
         }
     }
-    *(u16 *)(p + 0xE0) = 0;
-    *(u16 *)(p + 0xE2) = 0;
-    *(u16 *)(p + 0xE4) = 0;
-    *(u16 *)(p + 0xE6) = 0;
-    *(u16 *)(p + 0xE8) = 0;
-    *(u16 *)(p + 0xEA) = 0;
-    *(u16 *)(p + 0xEC) = 0;
-    *(u16 *)(p + 0xEE) = 0;
-    *(u16 *)(p + 0xF0) = 0;
+    ((SeasonRegisterPage *)p)->unkE0 = 0;
+    ((SeasonRegisterPage *)p)->unkE2 = 0;
+    ((SeasonRegisterPage *)p)->unkE4 = 0;
+    ((SeasonRegisterPage *)p)->unkE6 = 0;
+    ((SeasonRegisterPage *)p)->unkE8 = 0;
+    ((SeasonRegisterPage *)p)->unkEA = 0;
+    ((SeasonRegisterPage *)p)->unkEC = 0;
+    ((SeasonRegisterPage *)p)->unkEE = 0;
+    ((SeasonRegisterPage *)p)->unkF0 = 0;
     return p;
 }
 
@@ -432,7 +453,7 @@ extern "C" void SeasonRegisterPage_Build(void *arg0) {
     s32 j;
     S6C0A40 *self = (S6C0A40 *)arg0;
 
-    Layout_LoadPoint((u8 *)self + 0x580, FILE_season_register, iconSprite6C0A40);
+    Layout_LoadPoint(((SeasonRegisterPage *)self)->obj580, FILE_season_register, iconSprite6C0A40);
     SeasonLayout_GetPictureSpan(&b, FILE_season_register, iconSprite6C0A40, rowSprite6C0A40);
     self->dy = b.y;
     SeasonLayout_GetPictureSpan(&a, FILE_season_register, iconSprite6C0A40, columnSprite6C0A40);
@@ -481,7 +502,7 @@ extern "C" void SeasonRegisterPage_DestroyNames(u8 *arg0) {
 extern "C" void SeasonRegisterPage_SetPlayer(u8 *arg0, u16 arg1, s32 arg2, s32 arg3) {
     u32 i = ((u32 (*)(void *, u16))SeasonRegisterPage_GetColumn)(arg0, arg1);
     u32 j = ((u32 (*)(void *, u16))SeasonRegisterPage_GetRow)(arg0, arg1);
-    VObj6C0C24 **slot = &((VObj6C0C24 *(*)[6])(arg0 + 0xF4))[i][j];
+    VObj6C0C24 **slot = &((VObj6C0C24 *(*)[6])(((SeasonRegisterPage *)arg0)->objF4))[i][j];
     (*slot)->v44(arg2);
     ((void (*)(void *, s32))PlayerPlate_SetMarkVisible)(*slot, arg3);
     PlayerPlate_SetNumberVisible(*slot, 0);
@@ -492,7 +513,7 @@ extern "C" void SeasonRegisterPage_ShowRoom(void *arg0, u16 arg1, s32 arg2, s32 
     u16 idx = arg1;
     u32 i = ((u32 (*)(void *, u16))SeasonRegisterPage_GetColumn)(self, idx);
     u32 j = ((u32 (*)(void *, u16))SeasonRegisterPage_GetRow)(self, idx);
-    VObj6C0C24 **slot = &((VObj6C0C24 *(*)[6])((u8 *)self + 0xF4))[i][j];
+    VObj6C0C24 **slot = &((VObj6C0C24 *(*)[6])(((SeasonRegisterPage *)self)->objF4))[i][j];
     (*slot)->v4C(arg2, arg3, 6);
     ((void (*)(void *, s32))PlayerPlate_SetMarkVisible)(*slot, arg4);
     ((void (*)(void *, s32))PlayerPlate_SetNumberVisible)(*slot, 1);
@@ -502,14 +523,14 @@ extern "C" void SeasonRegisterPage_ShowRoom(void *arg0, u16 arg1, s32 arg2, s32 
 extern "C" void SeasonRegisterPage_SetNameVisible(void *arg0, u32 arg1, void *arg2) {
     u32 i = SeasonRegisterPage_GetColumn(arg0, arg1);
     u32 j = SeasonRegisterPage_GetRow(arg0, arg1);
-    VObj6C0C24 **slot = &((VObj6C0C24 *(*)[6])((u8 *)arg0 + 0xF4))[i][j];
+    VObj6C0C24 **slot = &((VObj6C0C24 *(*)[6])(((SeasonRegisterPage *)arg0)->objF4))[i][j];
     (*slot)->v10(arg2);
 }
 
 extern "C" void *SeasonRegisterPage_GetName(void *arg0, u32 arg1) {
     u32 i = SeasonRegisterPage_GetColumn(arg0, arg1);
     u32 j = SeasonRegisterPage_GetRow(arg0, arg1);
-    return ((void *(*)[6])((u8 *)arg0 + 0xF4))[i][j];
+    return ((void *(*)[6])(((SeasonRegisterPage *)arg0)->objF4))[i][j];
 }
 
 #pragma cplusplus reset

@@ -58,7 +58,18 @@
 typedef struct PositionBoard {
     u8 pad0[0xDC];
     /* 0DC */ void *unkDC;
-    u8 padE0[0x130];
+    /* 00E0 */ s32 unkE0;
+    /* 00E4 */ s32 unkE4;
+    /* 00E8 */ s32 unkE8;
+    /* 00EC */ s32 unkEC;
+    /* 00F0 */ s32 unkF0;
+    /* 00F4 */ s32 unkF4;
+    /* 00F8 */ s32 unkF8;
+    /* 00FC */ s32 unkFC;
+    /* 0100 */ s32 unk100;
+    /* 0104 */ u8 pad104[0xC];
+    /* 0110 */ u8 obj110[0x4];
+    /* 0114 */ u8 pad114[0xFC];
 } PositionBoard;
 s32 TeamCounts_GetAll(void *);
 s32 TeamCounts_GetMinors(void *);
@@ -209,16 +220,27 @@ void *Arrange_GetHelpText(s32 arg0) {
 }
 #pragma dont_inline reset
 
+typedef struct UniformView {
+    /* 0000 */ u8 pad0[0x40];
+    /* 0040 */ u8 obj40[0x100];
+    /* 0140 */ u8 obj140[0x2C0];
+    /* 0400 */ u8 obj400[0x40];
+    /* 0440 */ u8 obj440[0xC0];
+    /* 0500 */ u8 obj500[0x40];
+    /* 0540 */ u8 obj540[0x1990];
+    /* 1ED0 */ u8 obj1ED0[0x250];
+    /* 2120 */ u8 obj2120[0x4];
+} UniformView;
 /* Frees the window with the figure that wears the team's uniform. */
 s32 UniformView_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
-        UniformDoll_Destroy((u8 *)arg0 + 0x1ED0, -1);
-        ModelSet_Destroy((u8 *)arg0 + 0x540, -1);
-        Node_Destroy((u8 *)arg0 + 0x500, -1);
-        __destroy_arr((u8 *)arg0 + 0x440, DirectionalLight_Destroy, 0x60, 2);
-        AmbientLight_Destroy((u8 *)arg0 + 0x400, -1);
-        Camera_Destroy((u8 *)arg0 + 0x140, -1);
-        Scene_Destroy((u8 *)arg0 + 0x40, -1);
+        UniformDoll_Destroy(((UniformView *)arg0)->obj1ED0, -1);
+        ModelSet_Destroy(((UniformView *)arg0)->obj540, -1);
+        Node_Destroy(((UniformView *)arg0)->obj500, -1);
+        __destroy_arr(((UniformView *)arg0)->obj440, DirectionalLight_Destroy, 0x60, 2);
+        AmbientLight_Destroy(((UniformView *)arg0)->obj400, -1);
+        Camera_Destroy(((UniformView *)arg0)->obj140, -1);
+        Scene_Destroy(((UniformView *)arg0)->obj40, -1);
         UpdateTask_Destroy((void *)arg0, 0);
         if (arg1 > 0) Memory_Delete((void *)arg0);
     }
@@ -254,32 +276,32 @@ s32 UniformView_Init(void * self_, void * arg1) {
     u8 *m;
     s32 i;
     u8 *q;
-    ((s32 (*)())Screen_AttachNode)(self + 0x40, arg1);
-    ((s32 (*)())Screen_AttachNode)(self + 0x140, self + 0x40);
-    ((void (*)(void *, s32))Camera_SetMode)(self + 0x140, 1);
-    ((void (*)(void *, void *))Camera_SetEye)(self + 0x140, set32A40(&a, 0.0f, 10.0f, 115.0f, 1.0f));
-    ((void (*)(void *, void *))Camera_SetTarget)(self + 0x140, set32A40(&b, 0.0f, 0.0f, 0.0f, 1.0f));
-    ((void (*)(void *, void *))Camera_SetUp)(self + 0x140, set32A40(&c, 0.0f, 1.0f, 0.0f, 1.0f));
-    ((void (*)(void *, f32))Camera_SetFov)(self + 0x140, 0.38397247f);
+    ((s32 (*)())Screen_AttachNode)(((UniformView *)self)->obj40, arg1);
+    ((s32 (*)())Screen_AttachNode)(((UniformView *)self)->obj140, ((UniformView *)self)->obj40);
+    ((void (*)(void *, s32))Camera_SetMode)(((UniformView *)self)->obj140, 1);
+    ((void (*)(void *, void *))Camera_SetEye)(((UniformView *)self)->obj140, set32A40(&a, 0.0f, 10.0f, 115.0f, 1.0f));
+    ((void (*)(void *, void *))Camera_SetTarget)(((UniformView *)self)->obj140, set32A40(&b, 0.0f, 0.0f, 0.0f, 1.0f));
+    ((void (*)(void *, void *))Camera_SetUp)(((UniformView *)self)->obj140, set32A40(&c, 0.0f, 1.0f, 0.0f, 1.0f));
+    ((void (*)(void *, f32))Camera_SetFov)(((UniformView *)self)->obj140, 0.38397247f);
     t = ((u8 *(*)(s32, s32))FileData_GetAddress)(FILE_PWM_light_desc, 0x40000020);
-    ((s32 (*)())Screen_AttachNode)(self + 0x400, self + 0x40);
-    ((void (*)(void *, void *))Node_SetColor)(self + 0x400, set32A40(&d, *(f32 *)(t + 0xc34), *(f32 *)(t + 0xc38), *(f32 *)(t + 0xc3c), 1.0f));
+    ((s32 (*)())Screen_AttachNode)(((UniformView *)self)->obj400, ((UniformView *)self)->obj40);
+    ((void (*)(void *, void *))Node_SetColor)(((UniformView *)self)->obj400, set32A40(&d, *(f32 *)(t + 0xc34), *(f32 *)(t + 0xc38), *(f32 *)(t + 0xc3c), 1.0f));
     for (i = 0; i < 2; i++) {
-        ((s32 (*)())Screen_AttachNode)(&((S32A40 *)self)->e[i], self + 0x40);
+        ((s32 (*)())Screen_AttachNode)(&((S32A40 *)self)->e[i], ((UniformView *)self)->obj40);
             ((void (*)(void *, void *))Node_SetColor)(&((S32A40 *)self)->e[i], set32A40(&e, *(f32 *)(t + 0xc40), *(f32 *)(t + 0xc44), *(f32 *)(t + 0xc48), 1.0f));
         ((void (*)(void *, f32, f32, f32, f32))Vec4_Set)(((S32A40 *)self)->e[i].r, *(f32 *)(t + 0xc4c), *(f32 *)(t + 0xc50), *(f32 *)(t + 0xc54), 1.0f);
         ((void (*)(void *))Vec_NormalizeSelf)(((S32A40 *)self)->e[i].r);
     }
-    ((s32 (*)())Screen_AttachNode)(self + 0x500, self + 0x40);
-    ((void (*)(void *, void *, s32))ModelSet_Init)(self + 0x540, self + 0x500, 0);
-    ((void (*)(void *, void *))UniformDoll_Init)(self + 0x1ed0, self + 0x540);
-    ((void (*)(void *, s32))Model_SetLoadsOwnFiles)(self + 0x1ed0, 1);
-    ((void (*)(void *, void *))Model_SetPosition)(self + 0x1ed0, set32A40(&f, 0.0f, 0.0f, 0.0f, 1.0f));
-    ((void (*)(void *, s32))Model_SetDrawStyle)(self + 0x1ed0, 1);
-    ((void (*)(void *, s32))Model_SetSkinColor)(self + 0x1ed0, 0);
-    ((void (*)(void *, s32))Model_SetFace)(self + 0x1ed0, 0xf6);
-    ((void (*)(void *, s32))Model_SetExpression)(self + 0x1ed0, 0);
-    q = self + 0x2120;
+    ((s32 (*)())Screen_AttachNode)(((UniformView *)self)->obj500, ((UniformView *)self)->obj40);
+    ((void (*)(void *, void *, s32))ModelSet_Init)(((UniformView *)self)->obj540, ((UniformView *)self)->obj500, 0);
+    ((void (*)(void *, void *))UniformDoll_Init)(((UniformView *)self)->obj1ED0, ((UniformView *)self)->obj540);
+    ((void (*)(void *, s32))Model_SetLoadsOwnFiles)(((UniformView *)self)->obj1ED0, 1);
+    ((void (*)(void *, void *))Model_SetPosition)(((UniformView *)self)->obj1ED0, set32A40(&f, 0.0f, 0.0f, 0.0f, 1.0f));
+    ((void (*)(void *, s32))Model_SetDrawStyle)(((UniformView *)self)->obj1ED0, 1);
+    ((void (*)(void *, s32))Model_SetSkinColor)(((UniformView *)self)->obj1ED0, 0);
+    ((void (*)(void *, s32))Model_SetFace)(((UniformView *)self)->obj1ED0, 0xf6);
+    ((void (*)(void *, s32))Model_SetExpression)(((UniformView *)self)->obj1ED0, 0);
+    q = ((UniformView *)self)->obj2120;
     ((void (*)(void *, s32, s32, s32, s32))Anim_SetMotion)(q, FILE_PWM_arrange_uniform, 0x40021da4, 0, 2);
     ((void (*)(void *, s32))Anim_UpdateBlend)(q, 0);
     return 1;
@@ -291,7 +313,7 @@ s32 UniformView_Init(void * self_, void * arg1) {
 #pragma cplusplus on
 /* Shows or hides the window with the figure in uniform. */
 extern "C" void UniformView_Show(void *arg0, s32 arg1) {
-    ((VCallObj32CC0 *)((u8 *)arg0 + 0x40))->vf10(arg1);
+    ((VCallObj32CC0 *)(((UniformView *)arg0)->obj40))->vf10(arg1);
 }
 #pragma cplusplus reset
 
@@ -415,10 +437,25 @@ int TeamCounts_GetPitchers(int *arg0);
 struct Obj33064 {
     virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void *vf14(s32);
 };
+typedef struct PitcherSelectMenu {
+    /* 0000 */ u8 pad0[0x2B34];
+    /* 2B34 */ s32 unk2B34;
+    /* 2B38 */ u8 pad2B38[0x4];
+    /* 2B3C */ s32 unk2B3C;
+    /* 2B40 */ s32 unk2B40;
+    /* 2B44 */ u8 pad2B44[0x8];
+    /* 2B4C */ u8 obj2B4C[0x1D8];
+    /* 2D24 */ u8 obj2D24[0x28];
+    /* 2D4C */ void *unk2D4C;
+    /* 2D50 */ void *unk2D50;
+    /* 2D54 */ u8 pad2D54[0x8];
+    /* 2D5C */ u8 obj2D5C[0x7C74];
+    /* A9D0 */ u8 objA9D0[0x4];
+} PitcherSelectMenu;
 /* Creates the options of Pitcher Select, the second one to go to the fielders. */
 extern "C" void PitcherSelectMenu_BuildOptions(u8 *arg0) {
     PlayerPickMenu_BuildOptions(arg0);
-    Picture_Load(((Obj33064 *)(arg0 + 0x2D24))->vf14(1), FILE_env_arrange_player, 0x400005F4);
+    Picture_Load(((Obj33064 *)(((PitcherSelectMenu *)arg0)->obj2D24))->vf14(1), FILE_env_arrange_player, 0x400005F4);
 }
 extern "C" s32 PitcherSelectMenu_AddMinorsPlace(void *arg0, void *arg1);
 extern "C" s32 PitcherSelectMenu_AddMajorsPlace(void *arg0, u8 *arg1);
@@ -443,7 +480,7 @@ extern "C" void PitcherSelectMenu_FillOwnTeam(u8 *self, s32 arg1, u8 *list, s32 
     cnt = 0;
     PlayerList_Empty(p + 0x504);
     PickPage_Clear(list);
-    n = (s32)EditTeam_GetPlayerCount(self + 0xa9d0);
+    n = (s32)EditTeam_GetPlayerCount(((PitcherSelectMenu *)self)->objA9D0);
     for (i = 0; i < n; i++) {
         Player_CreateCopy(tmp, EditTeam_GetPlayerAt(self + 0xa9d0, i));
         if (Player_GetMainPosition((s32)tmp) != 1) {
@@ -661,14 +698,14 @@ extern "C" void PitcherSelectMenu_FillClub(u8 *self, s32 unused, u8 *list, s32 t
 /* Tells whether the pitcher held and the one under the cursor can be exchanged: one must stay in the majors. */
 s32 PitcherSelectMenu_CanExchange(u8 *arg0) {
     void *batter = PickSide_GetPlayer(PlayerPickMenu_GetCursorSide(arg0), PlayerPickMenu_GetCursorIndex(arg0));
-    void *pitcher = PickSide_GetPlayer(arg0 + PickHold_GetSide(arg0 + 0x2D5C) * 0x3E30 + 0x2D70, PickHold_GetIndex((int *)(arg0 + 0x2D5C)));
-    if (*(s32 *)(arg0 + 0x2B34) == 1 && PickHold_GetSide(arg0 + 0x2D5C) == 1) {
+    void *pitcher = PickSide_GetPlayer(arg0 + PickHold_GetSide(((PitcherSelectMenu *)arg0)->obj2D5C) * 0x3E30 + 0x2D70, PickHold_GetIndex((int *)(arg0 + 0x2D5C)));
+    if (((PitcherSelectMenu *)arg0)->unk2B34 == 1 && PickHold_GetSide(arg0 + 0x2D5C) == 1) {
         return 0;
     }
     if (PlayerPickMenu_IsPlaceFree(arg0, batter) != 0 && PlayerPickMenu_IsPlaceFree(arg0, pitcher) != 0) {
         return 0;
     }
-    if (TeamCounts_GetPitchers((int *)EditTeam_CountGroups(arg0 + 0x10000 - 0x5630)) <= 1 && *(s32 *)(arg0 + 0x2B34) == PickHold_GetSide(arg0 + 0x2D5C)) {
+    if (TeamCounts_GetPitchers((int *)EditTeam_CountGroups(arg0 + 0x10000 - 0x5630)) <= 1 && ((PitcherSelectMenu *)arg0)->unk2B34 == PickHold_GetSide(arg0 + 0x2D5C)) {
         if ((PlayerPickMenu_IsPlaceFree(arg0, batter) != 0 && fn_1_16EA4(batter) == 2 && fn_1_16EA4(pitcher) == 1) ||
             (PlayerPickMenu_IsPlaceFree(arg0, pitcher) != 0 && fn_1_16EA4(pitcher) == 2 && fn_1_16EA4(batter) == 1)) {
             return 0;
@@ -694,7 +731,7 @@ extern "C" void PitcherSelectMenu_ReplacePlayer(u8 *arg0, s32 arg1, void *arg2, 
     Traits_Copy(d, b);
     Player_SetTraits(a, d);
     Traits_Destroy(d, -1);
-    EditTeam_SetPlayer(arg0 + 0xA9D0, arg1, a);
+    EditTeam_SetPlayer(((PitcherSelectMenu *)arg0)->objA9D0, arg1, a);
     Traits_Destroy(b, -1);
     Player_Destroy(a, -1);
 }
@@ -703,21 +740,21 @@ extern "C" void PitcherSelectMenu_ReplacePlayer(u8 *arg0, s32 arg1, void *arg2, 
 #pragma cplusplus on
 /* Runs the option chosen at the left of Pitcher Select: OK, fielders, remove a player or search. */
 extern "C" void PitcherSelectMenu_AcceptOption(void *arg0) {
-    if (ListCursor_GetIndex((char *)arg0 + 0x2B4C) == 2) {
+    if (ListCursor_GetIndex(((PitcherSelectMenu *)arg0)->obj2B4C) == 2) {
         if (((VObj33BC4 *)arg0)->vf15C() == 0 && TeamCounts_GetMinorPitchers((s32 *)(EditTeam_CountGroups((char *)arg0 + 0x10000 - 0x5630))) == 0) {
             ((VObj33BC4 *)arg0)->vf160();
             Sound_PlayEffect(Engine_GetSound(), 0x1003);
-            M2C_FIELD(arg0, s32 *, 0x2B40) = M2C_FIELD(arg0, s32 *, 0x2B3C);
-            M2C_FIELD(arg0, s32 *, 0x2B3C) = 5;
+            ((PitcherSelectMenu *)arg0)->unk2B40 = ((PitcherSelectMenu *)arg0)->unk2B3C;
+            ((PitcherSelectMenu *)arg0)->unk2B3C = 5;
         } else {
             PlayerPickMenu_StartRemoving(arg0);
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
         }
-    } else if (ListCursor_GetIndex((char *)arg0 + 0x2B4C) == 3) {
+    } else if (ListCursor_GetIndex(((PitcherSelectMenu *)arg0)->obj2B4C) == 3) {
         ((VObj33BC4 *)arg0)->vf17C();
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
         Screen_SetState(arg0, 7);
-    } else if (((VObj33BC4 *)arg0)->vfB8(ListCursor_GetIndex((char *)arg0 + 0x2B4C)) != 0) {
+    } else if (((VObj33BC4 *)arg0)->vfB8(ListCursor_GetIndex(((PitcherSelectMenu *)arg0)->obj2B4C)) != 0) {
         ((VObj33BC4 *)arg0)->vf14C();
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
         Screen_SetState(arg0, 7);
@@ -749,10 +786,10 @@ extern "C" void PitcherSelectMenu_ShowLimitNotice(u8 *arg0) {
     Table33D9C buf = lbl_1_rodata_2888;
     Text_Copy(&buf, Arrange_GetHelpText(8));
     Text_SetColor(&buf, 0x2000);
-    MessageWindow_SetText(*(void **)(arg0 + 0x2D50), &buf, 1);
-    MessageWindow_Open(*(void **)(arg0 + 0x2D50), 0, 0);
-    Window_SetFixed(*(void **)(arg0 + 0x2D50), 1);
-    (*(Obj33D9C **)(arg0 + 0x2D50))->vf10(1);
+    MessageWindow_SetText(((PitcherSelectMenu *)arg0)->unk2D50, &buf, 1);
+    MessageWindow_Open(((PitcherSelectMenu *)arg0)->unk2D50, 0, 0);
+    Window_SetFixed(((PitcherSelectMenu *)arg0)->unk2D50, 1);
+    (((Obj33D9C *)((PitcherSelectMenu *)arg0)->unk2D50))->vf10(1);
 }
 #pragma function_align reset
 #pragma legacy_struct_alignment reset
@@ -796,7 +833,7 @@ extern "C" s32 PitcherSelectMenu_AddMajorsPlace(void *arg0, u8 *arg1) {
 /* Adds a free place of the minors to the table while the team has room: 40 players, 15 in the minors, 31 pitchers. */
 extern "C" s32 PitcherSelectMenu_AddMinorsPlace(void *arg0, void *arg1) {
     u8 temp[0xE4];
-    void *p = EditTeam_CountGroups((u8 *)arg0 + 0xA9D0);
+    void *p = EditTeam_CountGroups(((PitcherSelectMenu *)arg0)->objA9D0);
     if (TeamCounts_GetAll(p) < 40 && TeamCounts_GetMinors(p) < 15 && TeamCounts_GetAllPitchers((s32 *)p) < 31) {
         Player_CreateCopy(temp, PlayerPickMenu_GetEmptyPlayer(arg0));
         Player_SetLevel(temp, 2);
@@ -892,7 +929,7 @@ void PitcherSelectMenu_AddFreePages(void *arg0) {
         pages = 4;
     }
     for (j = 0; j < pages; j++) {
-        TeamPicker_AddToLeague(M2C_FIELD(arg0, void **, 0x2D4C), 2, j + 0x9C);
+        TeamPicker_AddToLeague(((PitcherSelectMenu *)arg0)->unk2D4C, 2, j + 0x9C);
     }
     }
 }
@@ -1189,17 +1226,17 @@ void *PositionBoard_Create(void *arg0) {
     u8 *p = arg0;
     Pane_Create(arg0);
     *(void **)p = ((u8 *)lbl_1_data_3848);
-    Picture_Create(p + 0x110);
-    *(s32 *)(p + 0xDC) = 0;
-    *(s32 *)(p + 0xE0) = 0;
-    *(s32 *)(p + 0xE4) = 0;
-    *(s32 *)(p + 0xE8) = 0;
-    *(s32 *)(p + 0xEC) = 0;
-    *(s32 *)(p + 0xF0) = 0;
-    *(s32 *)(p + 0xF4) = 0;
-    *(s32 *)(p + 0xF8) = 0;
-    *(s32 *)(p + 0xFC) = 0;
-    *(s32 *)(p + 0x100) = 0;
+    Picture_Create(((PositionBoard *)p)->obj110);
+    *(s32 *)((u8 *)&((PositionBoard *)p)->unkDC) = 0;
+    ((PositionBoard *)p)->unkE0 = 0;
+    ((PositionBoard *)p)->unkE4 = 0;
+    ((PositionBoard *)p)->unkE8 = 0;
+    ((PositionBoard *)p)->unkEC = 0;
+    ((PositionBoard *)p)->unkF0 = 0;
+    ((PositionBoard *)p)->unkF4 = 0;
+    ((PositionBoard *)p)->unkF8 = 0;
+    ((PositionBoard *)p)->unkFC = 0;
+    ((PositionBoard *)p)->unk100 = 0;
     return arg0;
 }
 
@@ -1215,12 +1252,12 @@ extern "C" void *PositionBoard_Destroy(void *arg0, s32 arg1) {
     u8 *self = (u8 *)arg0;
     if (arg0 != 0) {
         *(void **)self = ((u8 *)lbl_1_data_3848);
-        Obj3979C4_34BB8 *p = *(Obj3979C4_34BB8 **)(self + 0xDC);
+        Obj3979C4_34BB8 *p = ((Obj3979C4_34BB8 *)((PositionBoard *)self)->unkDC);
         if (p != 0) {
             if (p != 0) {
                 p->v08(1);
             }
-            *(void **)(self + 0xDC) = 0;
+            ((PositionBoard *)self)->unkDC = 0;
         }
         for (i = 0, off = 0; i < 0x9; i++, off += 4) {
             Obj3979C4_34BB8 *q = *(Obj3979C4_34BB8 **)(self + off + 0xE0);
@@ -1231,7 +1268,7 @@ extern "C" void *PositionBoard_Destroy(void *arg0, s32 arg1) {
                 *(Obj3979C4_34BB8 **)(self + off + 0xE0) = 0;
             }
         }
-        Picture_Destroy(self + 0x110, -1);
+        Picture_Destroy(((PositionBoard *)self)->obj110, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1260,21 +1297,21 @@ void PositionBoard_Build(u8 *self) {
     ((PositionBoard *)self)->unkDC = ((void *(*)(void *, s32))Screen_CreatePanel)(self, 1);
     Pane_SetRoot(((PositionBoard *)self)->unkDC, 0);
     v3C_34CA0(((PositionBoard *)self)->unkDC, 71.0f, 124.0f);
-    Screen_AttachNode(self + 0x110, self);
-    Pane_SetRoot(self + 0x110, 0);
-    Picture_Load(self + 0x110, FILE_env_arrange_position_number, 0x400000CC);
+    Screen_AttachNode(((PositionBoard *)self)->obj110, self);
+    Pane_SetRoot(((PositionBoard *)self)->obj110, 0);
+    Picture_Load(((PositionBoard *)self)->obj110, FILE_env_arrange_position_number, 0x400000CC);
     Math_ClearVec4(&a);
     Math_ClearVec4(&b);
     Layout_LoadPoint(&a, FILE_env_arrange_position_number, 0x40000044);
     Layout_LoadPoint(&b, FILE_env_arrange_position_number, 0x40000048);
     d = b.y - a.y;
     for (i = 0; i < 9; i++) {
-        ((void **)(self + 0xE0))[i] = ((void *(*)(void *, s32, s32))NumberText_Create)(self, 1, 0x10);
-        Pane_SetRoot(((void **)(self + 0xE0))[i], 0);
-        ((void (*)(void *, s32, s32, s32))NumberText_SetValue)(((void **)(self + 0xE0))[i], 0, 1, 0);
-        ((void (*)(void *, s32))NumberText_SetAlign)(((void **)(self + 0xE0))[i], 1);
-        ((void (*)(void *, s32))NumberText_SetColor)(((void **)(self + 0xE0))[i], 3);
-        Pane_SetPosXY(((void **)(self + 0xE0))[i], a.x, a.y + (f32)i * d);
+        ((void **)((u8 *)&((PositionBoard *)self)->unkE0))[i] = ((void *(*)(void *, s32, s32))NumberText_Create)(self, 1, 0x10);
+        Pane_SetRoot(((void **)((u8 *)&((PositionBoard *)self)->unkE0))[i], 0);
+        ((void (*)(void *, s32, s32, s32))NumberText_SetValue)(((void **)((u8 *)&((PositionBoard *)self)->unkE0))[i], 0, 1, 0);
+        ((void (*)(void *, s32))NumberText_SetAlign)(((void **)((u8 *)&((PositionBoard *)self)->unkE0))[i], 1);
+        ((void (*)(void *, s32))NumberText_SetColor)(((void **)((u8 *)&((PositionBoard *)self)->unkE0))[i], 3);
+        Pane_SetPosXY(((void **)((u8 *)&((PositionBoard *)self)->unkE0))[i], a.x, a.y + (f32)i * d);
     }
 }
 #pragma dont_inline reset

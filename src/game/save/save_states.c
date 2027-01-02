@@ -328,12 +328,19 @@ Unk65AD8 *SaveStates_Create(Unk65AD8 *arg0) {
     return arg0;
 }
 
+typedef struct SaveStates {
+    /* 0000 */ u8 pad0[0x10];
+    /* 0010 */ u8 obj10[0x4];
+    /* 0014 */ u8 obj14[0x4];
+    /* 0018 */ u8 obj18[0x4];
+    /* 001C */ u8 obj1C[0x4];
+} SaveStates;
 void *SaveStates_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        RemoteFileState_Destroy((s32)((u8 *)arg0 + 0x1c), -1);
-        LifeFileStates_Destroy((s32)((u8 *)arg0 + 0x18), -1);
-        SeasonFileStates_Destroy((s32)((u8 *)arg0 + 0x14), -1);
-        MainFileState_Destroy((u8 *)arg0 + 0x10, -1);
+        RemoteFileState_Destroy((s32)(((SaveStates *)arg0)->obj1C), -1);
+        LifeFileStates_Destroy((s32)(((SaveStates *)arg0)->obj18), -1);
+        SeasonFileStates_Destroy((s32)(((SaveStates *)arg0)->obj14), -1);
+        MainFileState_Destroy(((SaveStates *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -455,6 +462,11 @@ void * const lbl_1_rodata_3C08[3] = { 0, (void *)0x20080121, (void *)0x20080121 
 const s32 lbl_1_rodata_3C14[9] = { 0, 0, 0, 80, 3000, 0, 80, 3400, 0 };
 const s32 lbl_1_rodata_3C38[3][2] = { { 0, 0 }, { 5, 1 }, { 5, 1 } };
 
+typedef struct WindowCloseStep {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ u8 pad4[0xC];
+    /* 0010 */ s32 unk10;
+} WindowCloseStep;
 void WindowCloseStep_SetPart(void *arg0, s32 arg1) {
     void WindowCloseStep_AskClose(void *);
     void WindowCloseStep_WaitClosed(void *);
@@ -463,15 +475,15 @@ void WindowCloseStep_SetPart(void *arg0, s32 arg1) {
         { 0, -1, (s32)WindowCloseStep_WaitClosed },
     };
     struct E65E90 *e = &tbl[arg1];
-    M2C_FIELD(arg0, s32 *, 0x10) = arg1;
+    ((WindowCloseStep *)arg0)->unk10 = arg1;
     *(struct E65E90 *)((u8 *)arg0 + 0x14) = *e;
-    M2C_FIELD(arg0, s32 *, 0) = 0;
+    ((WindowCloseStep *)arg0)->unk0 = 0;
 }
 
 #pragma cplusplus on
 extern "C" void WindowCloseStep_AskClose(void *arg0) {
     SaveWindow_AskClose(((void **)((B69AC8 *)arg0)->p8)[1]);
-    switch (*(s32 *)((u8 *)arg0 + 0x10)) {
+    switch (((WindowCloseStep *)arg0)->unk10) {
     case 0:
         ((V65E54 *)arg0)->v44(1);
         break;
@@ -485,7 +497,7 @@ extern "C" void WindowCloseStep_AskClose(void *arg0) {
 #pragma cplusplus on
 extern "C" void WindowCloseStep_WaitClosed(void *arg0) {
     if (SaveWindow_IsClosed(((void **)((B69AC8 *)arg0)->p8)[1]) != 0) {
-        switch (*(s32 *)((u8 *)arg0 + 0x10)) {
+        switch (((WindowCloseStep *)arg0)->unk10) {
         case 0:
             ((V65E54 *)arg0)->v44(1);
             break;

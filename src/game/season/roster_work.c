@@ -472,16 +472,29 @@ Step5D3C next5D48C4_1 = { 0, -1, (void (*)())RosterWork_StepFinish };
 Step5D3C next5D48C4_2 = { 0, -1, (void (*)())RosterWork_StepCheckRoster };
 Step5D3C next5D4974_1 = { 0, -1, (void (*)())fn_1_5D3E34 };
 Step5D3C next5D49F4_1 = { 0, -1, (void (*)())RosterWork_StepBegin };
+typedef struct RosterWork {
+    /* 0000 */ u8 pad0[0x44];
+    /* 0044 */ u8 obj44[0x120];
+    /* 0164 */ u8 obj164[0x8];
+    /* 016C */ u8 obj16C[0x10];
+    /* 017C */ u8 obj17C[0x1AE0];
+    /* 1C5C */ u32 unk1C5C;
+    /* 1C60 */ u32 unk1C60;
+    /* 1C64 */ f32 unk1C64;
+    /* 1C68 */ u8 unk1C68;
+    /* 1C69 */ u8 unk1C69;
+    /* 1C6A */ u8 unk1C6A;
+} RosterWork;
 void *RosterWork_Create(void *arg0) {
     T5D3C20 *t;
     UpdateTask_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_1509F0);
     *(V5D3C20 *)((u8 *)arg0 + 0x38) = *(V5D3C20 *)&next5D3C20_1;
-    TeamIdList_Create((u8 *)arg0 + 0x44);
-    TeamIdListIter_Init((u8 *)arg0 + 0x164);
-    FrameBudget_Create((u32 *)((u8 *)arg0 + 0x16c));
-    fn_1_5D98F8((u8 *)arg0 + 0x17c);
-    t = (T5D3C20 *)((u8 *)arg0 + 0x1c5c);
+    TeamIdList_Create(((RosterWork *)arg0)->obj44);
+    TeamIdListIter_Init(((RosterWork *)arg0)->obj164);
+    FrameBudget_Create((u32 *)(((RosterWork *)arg0)->obj16C));
+    fn_1_5D98F8(((RosterWork *)arg0)->obj17C);
+    t = (T5D3C20 *)((u8 *)&((RosterWork *)arg0)->unk1C5C);
     t->b = t->a = 0;
     t->c = 0.0f;
     t->f = t->e = t->d = 0;
@@ -493,9 +506,9 @@ extern void *fn_1_5D9930(void *, int);
 extern int FrameBudget_Destroy(int, int);
 u8 *RosterWork_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
-        fn_1_5D9930(arg0 + 0x17C, -1);
-        FrameBudget_Destroy((int)(arg0 + 0x16C), -1);
-        TeamIdList_Destroy(arg0 + 0x44, -1);
+        fn_1_5D9930(((RosterWork *)arg0)->obj17C, -1);
+        FrameBudget_Destroy((int)(((RosterWork *)arg0)->obj16C), -1);
+        TeamIdList_Destroy(((RosterWork *)arg0)->obj44, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -537,12 +550,12 @@ void fn_1_5D3E34(void) {
 
 #pragma dont_inline on
 void RosterWork_MarkTeam(u8 *arg0, s32 arg1) {
-    *(u32 *)(arg0 + 0x1C60) |= 1 << arg1;
+    ((RosterWork *)arg0)->unk1C60 |= 1 << arg1;
 }
 #pragma dont_inline reset
 
 s32 RosterWork_IsTeamMarked(u8 *arg0, s32 arg1) {
-    return (*(u32 *)(arg0 + 0x1C60) & (1 << arg1)) != 0;
+    return (((RosterWork *)arg0)->unk1C60 & (1 << arg1)) != 0;
 }
 
 void Roster_ReplanTeam(void *arg0_) {
@@ -559,7 +572,7 @@ void Roster_ReplanTeam(void *arg0_) {
 
 #pragma dont_inline on
 void RosterWork_StepBegin(void *arg0) {
-    *(s32 *)((u8 *)arg0 + 0x1c60) = 0;
+    *(s32 *)((u8 *)&((RosterWork *)arg0)->unk1C60) = 0;
     if (Season_IsRegularSeason((void *)Season_GetCalendar()) != 0) {
         RosterWork_ListShuffled(arg0);
     } else if (Season_IsPostseason((void *)Season_GetCalendar()) != 0 || Season_IsTiebreakerTime((void *)Season_GetCalendar()) != 0) {
@@ -631,9 +644,9 @@ void RosterWork_ListByDraftOrder(Obj5C7114 *arg0) {
     u32 i;
     s32 tmp[2];
     TeamIdList_Empty(arg0->list44);
-    *(u32 *)((u8 *)arg0 + 0x1C5C) = Season_CountTeams();
+    ((RosterWork *)arg0)->unk1C5C = Season_CountTeams();
     p = Draft_GetOrder();
-    for (i = 0; i < *(u32 *)((u8 *)arg0 + 0x1C5C); i++) {
+    for (i = 0; i < ((RosterWork *)arg0)->unk1C5C; i++) {
         TeamIdList_Add(arg0->list44, p);
         p++;
     }
@@ -649,8 +662,8 @@ void RosterWork_ListShuffled(Obj5C7114 *arg0) {
     s32 tmp[2];
     TeamIdList_Empty(arg0->list44);
     Season_CollectTeams(arg0->list44, 0);
-    *(u32 *)((u8 *)arg0 + 0x1C5C) = TeamIdList_GetCount(arg0->list44);
-    for (i = 1; i < *(u32 *)((u8 *)arg0 + 0x1C5C); i++) {
+    ((RosterWork *)arg0)->unk1C5C = TeamIdList_GetCount(arg0->list44);
+    for (i = 1; i < ((RosterWork *)arg0)->unk1C5C; i++) {
         TeamIdList_Swap(arg0->list44, i, Random_GetRange(0, i));
     }
     TeamIdList_Begin(tmp, arg0->list44);
@@ -676,7 +689,7 @@ extern "C" void RosterWork_StepTeam(Obj5C7114 *arg0) {
     if (((CObj634520 *)CpuTrade_Get())->vf24() == 0) {
         arg0->vec38 = *(fn_1_1B812C_vec *)&next5D42C0_1;
     } else if (((struct CObj53EA30 *)PlayerFilter_Get())->vf10(id) != 0) {
-        M2C_FIELD(arg0, u8 *, 0x1C69) = 0;
+        ((RosterWork *)arg0)->unk1C69 = 0;
         RosterPlan_LoadTeam(RosterPlan_GetShared(), (void *)id, 0);
         arg0->vec38 = *(fn_1_1B812C_vec *)&next5D42C0_2;
     } else {
@@ -700,7 +713,7 @@ public:
 extern "C" void RosterWork_StepTrade(Obj5C7114 *arg0) {
     Loaded5D43C4 r = ((Src5D43C4 *)CpuTrade_Get())->get();
     u8 c = r.c;
-    M2C_FIELD(arg0, u8 *, 0x1C69) = c;
+    ((RosterWork *)arg0)->unk1C69 = c;
     if (c == 0) {
         arg0->vec38 = *(fn_1_1B812C_vec *)&next5D43C4_1;
     } else {
@@ -712,7 +725,7 @@ extern "C" void RosterWork_StepTrade(Obj5C7114 *arg0) {
 
 void RosterWork_PlanTeam(void *arg0, int arg1);
 extern "C" void RosterWork_StepReleaseExtra(u8 *arg0) {
-    CpuTeam_ReleaseExtra(arg0 + 0x17C);
+    CpuTeam_ReleaseExtra(((RosterWork *)arg0)->obj17C);
     if (arg0[0x1C69] == 0) {
         *(fn_1_1B812C_vec *)(arg0 + 0x38) = *(fn_1_1B812C_vec *)&next5D446C_1;
     } else {
@@ -820,9 +833,9 @@ void RosterWork_StepNextRoster(Obj5C7114 *arg0) {
 }
 
 void RosterWork_StepFinish(Obj5C7114 *arg0) {
-    M2C_FIELD(arg0, u8 *, 0x1C68) = 0;
+    ((RosterWork *)arg0)->unk1C68 = 0;
     arg0->vec38 = *(fn_1_1B812C_vec *)&next5D4974_1;
-    M2C_FIELD(arg0, f32 *, 0x1C64) = 1.0f;
+    ((RosterWork *)arg0)->unk1C64 = 1.0f;
 }
 
 #pragma dont_inline on
@@ -830,8 +843,8 @@ void RosterWork_GoToFirstTeam(Obj5C7114 *arg0) {
     s32 tmp[4];
     TeamIdList_Begin(tmp, arg0->list44);
     TeamIdListIter_Assign(arg0->teamIter, tmp);
-    M2C_FIELD(arg0, u8 *, 0x1C69) = 0;
-    M2C_FIELD(arg0, u8 *, 0x1C6A) = 0;
+    ((RosterWork *)arg0)->unk1C69 = 0;
+    ((RosterWork *)arg0)->unk1C6A = 0;
 }
 #pragma dont_inline reset
 
@@ -840,27 +853,27 @@ void RosterWork_GoToFirstTeam(Obj5C7114 *arg0) {
 void RosterWork_StartDay(Obj5C7114 *arg0) {
     TeamIdList_Empty(arg0->list44);
     RosterWork_GoToFirstTeam(arg0);
-    *(u8 *)((u8 *)arg0 + 0x1C68) = 1;
-    arg0->vec38 = *(fn_1_1B812C_vec *)&next5D49F4_1; *(f32 *)((u8 *)arg0 + 0x1C64) = 0.0f;
+    ((RosterWork *)arg0)->unk1C68 = 1;
+    arg0->vec38 = *(fn_1_1B812C_vec *)&next5D49F4_1; ((RosterWork *)arg0)->unk1C64 = 0.0f;
 }
 #pragma opt_propagation reset
 #pragma dont_inline reset
 
 int RosterWork_IsBusy(void *arg0) {
-    return *(u8 *)((u8 *)arg0 + 0x1C68);
+    return ((RosterWork *)arg0)->unk1C68;
 }
 
 f32 RosterWork_GetProgress(u8 *arg0) {
-    return *(f32 *)(arg0 + 0x1C64);
+    return ((RosterWork *)arg0)->unk1C64;
 }
 
 void RosterWork_ResetProgress(u8 *arg0) {
-    *(f32 *)(arg0 + 0x1C64) = 0.0f;
+    ((RosterWork *)arg0)->unk1C64 = 0.0f;
 }
 
 void RosterWork_AddProgress(u8 *arg0) {
-    f32 *p = (f32 *)(arg0 + 0x1C64);
-    *p += 0.5f / (f32)TeamIdList_GetCount(arg0 + 0x44);
+    f32 *p = (f32 *)((u8 *)&((RosterWork *)arg0)->unk1C64);
+    *p += 0.5f / (f32)TeamIdList_GetCount(((RosterWork *)arg0)->obj44);
     *p = fn_1_5D4A7C_min(*p, 1.0f);
 }
 

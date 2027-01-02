@@ -291,6 +291,44 @@ void SeasonTeamHistoryMenu_New(void *arg0) {
     }
 }
 
+typedef struct SeasonTeamHistoryMenu {
+    /* 0000 */ u8 pad0[0x2BA4];
+    /* 2BA4 */ s32 unk2BA4;
+    /* 2BA8 */ void *unk2BA8;
+    /* 2BAC */ s32 unk2BAC;
+    /* 2BB0 */ u8 pad2BB0[0x10];
+    /* 2BC0 */ u8 obj2BC0[0x10];
+    /* 2BD0 */ void *unk2BD0;
+    /* 2BD4 */ s32 unk2BD4;
+    /* 2BD8 */ s32 unk2BD8;
+    /* 2BDC */ s32 unk2BDC;
+    /* 2BE0 */ s32 unk2BE0;
+    /* 2BE4 */ void *unk2BE4;
+    /* 2BE8 */ void *unk2BE8;
+    /* 2BEC */ void *unk2BEC;
+    /* 2BF0 */ void *unk2BF0;
+    /* 2BF4 */ void *unk2BF4;
+    /* 2BF8 */ void *unk2BF8;
+    /* 2BFC */ void *unk2BFC;
+    /* 2C00 */ void *unk2C00;
+    /* 2C04 */ void *unk2C04;
+    /* 2C08 */ void *unk2C08;
+    /* 2C0C */ void *unk2C0C;
+    /* 2C10 */ void *unk2C10;
+    /* 2C14 */ void *unk2C14;
+    /* 2C18 */ void *unk2C18;
+    /* 2C1C */ void *unk2C1C;
+    /* 2C20 */ void *unk2C20;
+    /* 2C24 */ void *unk2C24;
+    /* 2C28 */ void *unk2C28;
+    /* 2C2C */ void *unk2C2C;
+    /* 2C30 */ void *unk2C30;
+    /* 2C34 */ void *unk2C34;
+    /* 2C38 */ void *unk2C38;
+    /* 2C3C */ u8 obj2C3C[0x8];
+    /* 2C44 */ u8 obj2C44[0x8];
+    /* 2C4C */ u8 obj2C4C[0x4];
+} SeasonTeamHistoryMenu;
 /* Prepares the team history display. */
 void *SeasonTeamHistoryMenu_Create(void *arg0) {
     s32 *p = (s32 *)arg0;
@@ -298,7 +336,7 @@ void *SeasonTeamHistoryMenu_Create(void *arg0) {
     *(void **)arg0 = ((u8 *)lbl_1_data_1499E0);
     p[0x2BA4 / 4] = 0;
     p[0x2BA8 / 4] = 0;
-    Math_ClearVec4((u8 *)arg0 + 0x2BC0);
+    Math_ClearVec4(((SeasonTeamHistoryMenu *)arg0)->obj2BC0);
     p[0x2BD0 / 4] = 0;
     p[0x2BD4 / 4] = 0;
     p[0x2BD8 / 4] = -1;
@@ -308,11 +346,11 @@ void *SeasonTeamHistoryMenu_Create(void *arg0) {
     p[0x2C30 / 4] = 0;
     p[0x2C34 / 4] = 0;
     p[0x2C38 / 4] = 0;
-    memset((u8 *)arg0 + 0x2C44, 0, 8);
-    memset((u8 *)arg0 + 0x2C4C, 0, 8);
-    memset((u8 *)arg0 + 0x2C3C, 0, 8);
-    memset((u8 *)arg0 + 0x2BE8, 0, 0x28);
-    memset((u8 *)arg0 + 0x2C10, 0, 0x20);
+    memset(((SeasonTeamHistoryMenu *)arg0)->obj2C44, 0, 8);
+    memset(((SeasonTeamHistoryMenu *)arg0)->obj2C4C, 0, 8);
+    memset(((SeasonTeamHistoryMenu *)arg0)->obj2C3C, 0, 8);
+    memset((u8 *)&((SeasonTeamHistoryMenu *)arg0)->unk2BE8, 0, 0x28);
+    memset((u8 *)&((SeasonTeamHistoryMenu *)arg0)->unk2C10, 0, 0x20);
     return arg0;
 }
 
@@ -379,26 +417,26 @@ extern "C" void SeasonTeamHistoryMenu_Release(Unk56D3FC *self) {
 /* Starts the entrance to the team history display. */
 extern "C" void SeasonTeamHistoryMenu_StartEnter(void *arg0) {
     fn_1_14348(arg0);
-    (*(Unk56093C **)((u8 *)arg0 + 0x2BE4))->vf10(0);
+    (((Unk56093C *)((SeasonTeamHistoryMenu *)arg0)->unk2BE4))->vf10(0);
 }
 
 #pragma cplusplus on
 extern "C" void SeasonTeamHistoryMenu_Refresh(void *arg0) {
     SeasonScreen_Refresh(arg0);
-    (*(Unk56093C **)((u8 *)arg0 + 0x2BE4))->vf10(1);
+    (((Unk56093C *)((SeasonTeamHistoryMenu *)arg0)->unk2BE4))->vf10(1);
 }
 
 #pragma cplusplus on
 /* Starts leaving the team history display. */
 extern "C" void SeasonTeamHistoryMenu_StartLeave(void *arg0) {
     fn_1_17308(arg0);
-    (*(Unk56093C **)((u8 *)arg0 + 0x2BE4))->vf10(0);
+    (((Unk56093C *)((SeasonTeamHistoryMenu *)arg0)->unk2BE4))->vf10(0);
 }
 
 extern "C" const s32 lbl_1_rodata_39E88[];
 /* Loads the resources for the team history screen. */
 extern "C" void SeasonTeamHistoryMenu_RequestFiles(void *arg0) {
-    *(void **)((u8 *)arg0 + 0x2BD0) = Season_GetUserTeam();
+    ((SeasonTeamHistoryMenu *)arg0)->unk2BD0 = Season_GetUserTeam();
     fn_1_230268(arg0);
     Scene_SetFiles(Scene_GetManager(), ((u8 *)lbl_1_rodata_39E88), 1);
     SeasonScreen_RequestCommonFiles(arg0);
@@ -413,9 +451,9 @@ typedef struct Unk56D7AC {
 extern "C" void SeasonTeamHistoryMenu_Build(void *arg0) {
     SeasonScreen_Build(arg0);
     Screen_AddTitle(arg0, FILE_season_team_stats, title56D284);
-    *(void **)((u8 *)arg0 + 0x2BA8) = (void *)Season_CountTeams();
+    ((SeasonTeamHistoryMenu *)arg0)->unk2BA8 = (void *)Season_CountTeams();
     SeasonTeamHistoryMenu_BuildHistoryViews((Screen_56D284 *)arg0);
-    *(s32 *)((u8 *)arg0 + 0x2BD4) = *(s32 *)((u8 *)arg0 + 0x2BD0);
+    ((SeasonTeamHistoryMenu *)arg0)->unk2BD4 = *(s32 *)((u8 *)&((SeasonTeamHistoryMenu *)arg0)->unk2BD0);
     SeasonTeamHistoryMenu_FillHistorySummary(arg0);
     SeasonTeamHistoryMenu_FillHistoryWinRate(arg0);
     SeasonTeamHistoryMenu_SetStep(arg0, 0);
@@ -433,9 +471,9 @@ extern "C" void SeasonTeamHistoryMenu_Update(Ptmf444AF4 *arg0) {
 void SeasonTeamHistoryMenu_SetStep(void *arg0, s32 arg1) {
     Unk56D7AC tbl;
     Unk55CDA8 sel;
-    *(s32 *)((u8 *)arg0 + 0x2BD8) = arg1;
+    ((SeasonTeamHistoryMenu *)arg0)->unk2BD8 = arg1;
     tbl = *(Unk56D7AC *)&(*(Unk5609EC *)lbl_1_rodata_39F20);
-    sel = tbl.e[*(s32 *)((u8 *)arg0 + 0x2BD8)];
+    sel = tbl.e[((SeasonTeamHistoryMenu *)arg0)->unk2BD8];
     SeasonTeamHistoryMenu_InstallStepMethod(arg0, &sel);
 }
 
@@ -564,18 +602,18 @@ void *const  lbl_1_rodata_39F20[18] = {
 extern "C" void SeasonTeamHistoryMenu_UpdatePageSlide(u8 *self) {
     S56D9CC buf;
     s32 i;
-    *(s32 *)(self + 0x2bac) += 0x30;
-    ((void (*)(void *, void *))Math_CopyPoint)(&buf, self + 0x2bc0);
-    if (*(s32 *)(self + 0x2bac) < 0x3c0) {
-        if ((u32)(*(s32 *)(self + 0x2bac) - 0x1e0) > 0x1df) {
-            buf.y += *(s32 *)(self + 0x2bac);
+    ((SeasonTeamHistoryMenu *)self)->unk2BAC += 0x30;
+    ((void (*)(void *, void *))Math_CopyPoint)(&buf, ((SeasonTeamHistoryMenu *)self)->obj2BC0);
+    if (((SeasonTeamHistoryMenu *)self)->unk2BAC < 0x3c0) {
+        if ((u32)(((SeasonTeamHistoryMenu *)self)->unk2BAC - 0x1e0) > 0x1df) {
+            buf.y += ((SeasonTeamHistoryMenu *)self)->unk2BAC;
         } else {
-            buf.y += 0x3c0 - *(s32 *)(self + 0x2bac);
+            buf.y += 0x3c0 - ((SeasonTeamHistoryMenu *)self)->unk2BAC;
             if (self[0x2bb0] == 0) {
                 self[0x2bb0] = 1;
-                *(s32 *)(self + 0x2be0) = *(s32 *)(self + 0x2ba4);
+                ((SeasonTeamHistoryMenu *)self)->unk2BE0 = ((SeasonTeamHistoryMenu *)self)->unk2BA4;
                 for (i = 0; i < 2; i++) {
-                    if (i == *(s32 *)(self + 0x2be0)) {
+                    if (i == ((SeasonTeamHistoryMenu *)self)->unk2BE0) {
                         ((T56D9CC *)self)->o[i]->v10(1);
                     } else {
                         ((T56D9CC *)self)->o[i]->v10(0);
@@ -584,7 +622,7 @@ extern "C" void SeasonTeamHistoryMenu_UpdatePageSlide(u8 *self) {
             }
         }
     } else {
-        SeasonTeamHistoryMenu_SetStep(self, *(s32 *)(self + 0x2be0));
+        SeasonTeamHistoryMenu_SetStep(self, ((SeasonTeamHistoryMenu *)self)->unk2BE0);
     }
     for (i = 0; i < 2; i++) {
         Pane_SetPos(((T56D9CC *)self)->o[i], &buf);
@@ -600,21 +638,21 @@ struct O56DB48 { virtual void v08(); virtual void v0C(); virtual void v10(s32); 
 void SeasonTeamHistoryMenu_FillHistorySummary(void * self_) {
     u8 * self = (u8 *)self_;
     s32 v;
-    NumberText_SetValue(*(void **)(self + 0x2be8), ((s32 (*)(void *))TeamHistory_GetWildCards)(*(void **)(self + 0x2bd4)), 1, 0);
-    NumberText_SetValue(*(void **)(self + 0x2bec), ((s32 (*)(void *))TeamHistory_GetDivisionTitles)(*(void **)(self + 0x2bd4)), 1, 0);
-    NumberText_SetValue(*(void **)(self + 0x2bf0), ((s32 (*)(void *))TeamHistory_GetPennants)(*(void **)(self + 0x2bd4)), 1, 0);
-    NumberText_SetValue(*(void **)(self + 0x2bf4), ((s32 (*)(void *))TeamHistory_GetWorldSeries)(*(void **)(self + 0x2bd4)), 1, 0);
-    NumberText_SetValue(*(void **)(self + 0x2bf8), ((s32 (*)(void *))TeamHistory_GetWins)(*(void **)(self + 0x2bd4)), 1, 0);
-    NumberText_SetValue(*(void **)(self + 0x2bfc), ((s32 (*)(void *))TeamHistory_GetLosses)(*(void **)(self + 0x2bd4)), 1, 0);
-    NumberText_SetValue(*(void **)(self + 0x2c00), ((s32 (*)(void *))TeamHistory_GetHomeRuns)(*(void **)(self + 0x2bd4)), 1, 0);
-    v = ((s32 (*)(void *))TeamHistory_GetWinStreak)(*(void **)(self + 0x2bd4));
-    (*(O56DB48 **)(self + 0x2c04))->v10(v > 1);
-    NumberText_SetValue(*(void **)(self + 0x2c04), v, 1, 0);
-    v = ((s32 (*)(void *))TeamHistory_GetLossStreak)(*(void **)(self + 0x2bd4));
-    (*(O56DB48 **)(self + 0x2c08))->v10(v > 1);
-    NumberText_SetValue(*(void **)(self + 0x2c08), v, 1, 0);
-    NumberText_SetValue(*(void **)(self + 0x2c0c), ((s32 (*)(void *))Season_GetLastSeasonYear)(Season_GetCalendar()) - 0x7d7, 1, 0);
-    *(s32 *)(self + 0x2bdc) = 0;
+    NumberText_SetValue(((SeasonTeamHistoryMenu *)self)->unk2BE8, ((s32 (*)(void *))TeamHistory_GetWildCards)(*(void **)((u8 *)&((SeasonTeamHistoryMenu *)self)->unk2BD4)), 1, 0);
+    NumberText_SetValue(((SeasonTeamHistoryMenu *)self)->unk2BEC, ((s32 (*)(void *))TeamHistory_GetDivisionTitles)(*(void **)((u8 *)&((SeasonTeamHistoryMenu *)self)->unk2BD4)), 1, 0);
+    NumberText_SetValue(((SeasonTeamHistoryMenu *)self)->unk2BF0, ((s32 (*)(void *))TeamHistory_GetPennants)(*(void **)((u8 *)&((SeasonTeamHistoryMenu *)self)->unk2BD4)), 1, 0);
+    NumberText_SetValue(((SeasonTeamHistoryMenu *)self)->unk2BF4, ((s32 (*)(void *))TeamHistory_GetWorldSeries)(*(void **)((u8 *)&((SeasonTeamHistoryMenu *)self)->unk2BD4)), 1, 0);
+    NumberText_SetValue(((SeasonTeamHistoryMenu *)self)->unk2BF8, ((s32 (*)(void *))TeamHistory_GetWins)(*(void **)((u8 *)&((SeasonTeamHistoryMenu *)self)->unk2BD4)), 1, 0);
+    NumberText_SetValue(((SeasonTeamHistoryMenu *)self)->unk2BFC, ((s32 (*)(void *))TeamHistory_GetLosses)(*(void **)((u8 *)&((SeasonTeamHistoryMenu *)self)->unk2BD4)), 1, 0);
+    NumberText_SetValue(((SeasonTeamHistoryMenu *)self)->unk2C00, ((s32 (*)(void *))TeamHistory_GetHomeRuns)(*(void **)((u8 *)&((SeasonTeamHistoryMenu *)self)->unk2BD4)), 1, 0);
+    v = ((s32 (*)(void *))TeamHistory_GetWinStreak)(*(void **)((u8 *)&((SeasonTeamHistoryMenu *)self)->unk2BD4));
+    (((O56DB48 *)((SeasonTeamHistoryMenu *)self)->unk2C04))->v10(v > 1);
+    NumberText_SetValue(((SeasonTeamHistoryMenu *)self)->unk2C04, v, 1, 0);
+    v = ((s32 (*)(void *))TeamHistory_GetLossStreak)(*(void **)((u8 *)&((SeasonTeamHistoryMenu *)self)->unk2BD4));
+    (((O56DB48 *)((SeasonTeamHistoryMenu *)self)->unk2C08))->v10(v > 1);
+    NumberText_SetValue(((SeasonTeamHistoryMenu *)self)->unk2C08, v, 1, 0);
+    NumberText_SetValue(((SeasonTeamHistoryMenu *)self)->unk2C0C, ((s32 (*)(void *))Season_GetLastSeasonYear)(Season_GetCalendar()) - 0x7d7, 1, 0);
+    ((SeasonTeamHistoryMenu *)self)->unk2BDC = 0;
     SeasonTeamHistoryMenu_SetStep(self, 2);
 }
 #pragma dont_inline reset
@@ -625,16 +663,16 @@ extern "C" void NumberText_SetFloat(void *, s32, s32, s32);
 /* Shows the club's historical win rate and related totals. */
 void SeasonTeamHistoryMenu_FillHistoryWinRate(void *self) {
     u8 *arg0 = (u8 *)self;
-    NumberText_SetValue(*(void **)(arg0 + 0x2C10), TeamHistory_GetTotalWildCards(*(s32 *)(arg0 + 0x2BD4)), 1, 0);
-    NumberText_SetValue(*(void **)(arg0 + 0x2C14), TeamHistory_GetTotalDivisionTitles(*(s32 *)(arg0 + 0x2BD4)), 1, 0);
-    NumberText_SetValue(*(void **)(arg0 + 0x2C18), TeamHistory_GetTotalPennants(*(s32 *)(arg0 + 0x2BD4)), 1, 0);
-    NumberText_SetValue(*(void **)(arg0 + 0x2C1C), TeamHistory_GetTotalWorldSeries(*(s32 *)(arg0 + 0x2BD4)), 1, 0);
-    NumberText_SetValue(*(void **)(arg0 + 0x2C20), TeamHistory_GetTotalWins(*(s32 *)(arg0 + 0x2BD4)), 1, 0);
-    NumberText_SetValue(*(void **)(arg0 + 0x2C24), TeamHistory_GetTotalLosses(*(s32 *)(arg0 + 0x2BD4)), 1, 0);
-    TeamHistory_GetWinRate(*(s32 *)(arg0 + 0x2BD4));
-    NumberText_SetFloat(*(void **)(arg0 + 0x2C28), 3, 0, 0);
-    NumberText_SetValue(*(void **)(arg0 + 0x2C2C), ((s32 (*)(void *))Season_GetLastSeasonYear)(Season_GetCalendar()) - 0x7D7, 1, 0);
-    *(s32 *)(arg0 + 0x2BDC) = 1;
+    NumberText_SetValue(((SeasonTeamHistoryMenu *)arg0)->unk2C10, TeamHistory_GetTotalWildCards(((SeasonTeamHistoryMenu *)arg0)->unk2BD4), 1, 0);
+    NumberText_SetValue(((SeasonTeamHistoryMenu *)arg0)->unk2C14, TeamHistory_GetTotalDivisionTitles(((SeasonTeamHistoryMenu *)arg0)->unk2BD4), 1, 0);
+    NumberText_SetValue(((SeasonTeamHistoryMenu *)arg0)->unk2C18, TeamHistory_GetTotalPennants(((SeasonTeamHistoryMenu *)arg0)->unk2BD4), 1, 0);
+    NumberText_SetValue(((SeasonTeamHistoryMenu *)arg0)->unk2C1C, TeamHistory_GetTotalWorldSeries(((SeasonTeamHistoryMenu *)arg0)->unk2BD4), 1, 0);
+    NumberText_SetValue(((SeasonTeamHistoryMenu *)arg0)->unk2C20, TeamHistory_GetTotalWins(((SeasonTeamHistoryMenu *)arg0)->unk2BD4), 1, 0);
+    NumberText_SetValue(((SeasonTeamHistoryMenu *)arg0)->unk2C24, TeamHistory_GetTotalLosses(((SeasonTeamHistoryMenu *)arg0)->unk2BD4), 1, 0);
+    TeamHistory_GetWinRate(((SeasonTeamHistoryMenu *)arg0)->unk2BD4);
+    NumberText_SetFloat(((SeasonTeamHistoryMenu *)arg0)->unk2C28, 3, 0, 0);
+    NumberText_SetValue(((SeasonTeamHistoryMenu *)arg0)->unk2C2C, ((s32 (*)(void *))Season_GetLastSeasonYear)(Season_GetCalendar()) - 0x7D7, 1, 0);
+    ((SeasonTeamHistoryMenu *)arg0)->unk2BDC = 1;
     ((void (*)(void *, s32))SeasonTeamHistoryMenu_SetStep)(arg0, 2);
 }
 
@@ -642,14 +680,14 @@ void SeasonTeamHistoryMenu_FillHistoryWinRate(void *self) {
 /* Displays the newly selected team's history once the selector stops. */
 extern "C" void SeasonTeamHistoryMenu_RefreshAfterTeamChange(void *arg0) {
     s32 n;
-    if (TeamPicker_IsMoving(*(void **)((u8 *)arg0 + 0x2C38)) == 0) {
-        n = SeasonTeamPicker_GetTeam(*(void **)((u8 *)arg0 + 0x2C38));
-        if (n < *(s32 *)((u8 *)arg0 + 0x2BA8)) {
-            *(s32 *)((u8 *)arg0 + 0x2BD4) = n;
+    if (TeamPicker_IsMoving(((SeasonTeamHistoryMenu *)arg0)->unk2C38) == 0) {
+        n = SeasonTeamPicker_GetTeam(((SeasonTeamHistoryMenu *)arg0)->unk2C38);
+        if (n < *(s32 *)((u8 *)&((SeasonTeamHistoryMenu *)arg0)->unk2BA8)) {
+            ((SeasonTeamHistoryMenu *)arg0)->unk2BD4 = n;
         }
-        SeasonTeamWordmark_SetTeam(*(void **)((u8 *)arg0 + 0x2C30), *(s32 *)((u8 *)arg0 + 0x2BD4), 0);
-        SeasonTeamWordmark_SetTeam(*(void **)((u8 *)arg0 + 0x2C34), *(s32 *)((u8 *)arg0 + 0x2BD4), 0);
-        ((void (*)(void *, s32))SeasonTeamHistoryMenu_SetStep)(arg0, *(s32 *)((u8 *)arg0 + 0x2BDC));
+        SeasonTeamWordmark_SetTeam(((SeasonTeamHistoryMenu *)arg0)->unk2C30, ((SeasonTeamHistoryMenu *)arg0)->unk2BD4, 0);
+        SeasonTeamWordmark_SetTeam(((SeasonTeamHistoryMenu *)arg0)->unk2C34, ((SeasonTeamHistoryMenu *)arg0)->unk2BD4, 0);
+        ((void (*)(void *, s32))SeasonTeamHistoryMenu_SetStep)(arg0, ((SeasonTeamHistoryMenu *)arg0)->unk2BDC);
     }
 }
 #pragma auto_inline reset

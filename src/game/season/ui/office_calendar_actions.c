@@ -19,7 +19,7 @@ typedef struct OfficeCalendarActionIcons {
     /* 0DC */ void *unkDC;
     /* 0E0 */ void *unkE0;
     /* 0E4 */ void *surfBuilder;
-    u8 padE8[0x10];
+    /* 00E8 */ u8 objE8[0x10];
     /* 0F8 */ s32 unkF8;
     u8 padFC[0x4];
 } OfficeCalendarActionIcons;
@@ -130,11 +130,11 @@ extern void Pane_UpdateMatrix(void *);
 void *OfficeCalendarActionIcons_Init(u8 *arg0, void *arg1) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_15F308);
-    *(s32 *)(arg0 + 0xDC) = 0;
-    *(s32 *)(arg0 + 0xE0) = 0;
-    *(s32 *)(arg0 + 0xE4) = 0;
-    OfficeCalendarActionMap_Init(arg0 + 0xE8);
-    *(void **)(arg0 + 0xF8) = arg1;
+    *(s32 *)((u8 *)&((OfficeCalendarActionIcons *)arg0)->unkDC) = 0;
+    *(s32 *)((u8 *)&((OfficeCalendarActionIcons *)arg0)->unkE0) = 0;
+    *(s32 *)((u8 *)&((OfficeCalendarActionIcons *)arg0)->surfBuilder) = 0;
+    OfficeCalendarActionMap_Init(((OfficeCalendarActionIcons *)arg0)->objE8);
+    *(void **)((u8 *)&((OfficeCalendarActionIcons *)arg0)->unkF8) = arg1;
     OfficeCalendarActionMap_RemoveAll(arg0 + 0xE8);
     return arg0;
 }
@@ -144,29 +144,29 @@ void *OfficeCalendarActionIcons_Init(u8 *arg0, void *arg1) {
 extern "C" void *OfficeCalendarActionIcons_Destroy(u8 *arg0, s32 arg1) {
     extern void *OfficeCalendarActionMap_Destroy(void *, int);
     if (arg0 != 0) {
-        VObj08 *a = *(VObj08 **)(arg0 + 0xE0);
+        VObj08 *a = ((VObj08 *)((OfficeCalendarActionIcons *)arg0)->unkE0);
         *(void **)arg0 = ((u8 *)lbl_1_data_15F308);
         if (a != 0) {
             if (a != 0) {
                 a->vf08(1);
             }
-            *(void **)(arg0 + 0xE0) = 0;
+            ((OfficeCalendarActionIcons *)arg0)->unkE0 = 0;
         }
-        VObj08 *b = *(VObj08 **)(arg0 + 0xDC);
+        VObj08 *b = ((VObj08 *)((OfficeCalendarActionIcons *)arg0)->unkDC);
         if (b != 0) {
             if (b != 0) {
                 b->vf08(1);
             }
-            *(void **)(arg0 + 0xDC) = 0;
+            ((OfficeCalendarActionIcons *)arg0)->unkDC = 0;
         }
-        VObj08 *c = *(VObj08 **)(arg0 + 0xE4);
+        VObj08 *c = ((VObj08 *)((OfficeCalendarActionIcons *)arg0)->surfBuilder);
         if (c != 0) {
             if (c != 0) {
                 c->vf08(1);
             }
-            *(void **)(arg0 + 0xE4) = 0;
+            ((OfficeCalendarActionIcons *)arg0)->surfBuilder = 0;
         }
-        OfficeCalendarActionMap_RemoveAll(arg0 + 0xE8);
+        OfficeCalendarActionMap_RemoveAll(((OfficeCalendarActionIcons *)arg0)->objE8);
         OfficeCalendarActionMap_Destroy(arg0 + 0xE8, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -203,7 +203,7 @@ int OfficeCalendarActionIcons_Build(OfficeCalendarActionIcons *self, void *arg1)
 void OfficeCalendarActionIcons_AddAction(u8 *arg0, s32 arg1) {
     s32 out;
     s32 tmp = arg1;
-    OfficeCalendarActionMap_InsertCursor(&out, arg0 + 0xE8, &tmp, &lbl_1_data_15F304);
+    OfficeCalendarActionMap_InsertCursor(&out, ((OfficeCalendarActionIcons *)arg0)->objE8, &tmp, &lbl_1_data_15F304);
     OfficeCalendarActionIcons_RefreshArtwork(arg0);
 }
 
@@ -241,7 +241,7 @@ extern "C" int OfficeCalendarActionIcons_BuildIconArtwork(u8 *arg0) {
         ((OfficeCalendarActionIcons *)arg0)->surfBuilder = SurfBuilder_Create(0x40);
     }
     i = 0;
-    for (OfficeCalendarActionMap_CursorBegin(&it, arg0 + 0xE8);
+    for (OfficeCalendarActionMap_CursorBegin(&it, ((OfficeCalendarActionIcons *)arg0)->objE8);
          ((void (*)(void *, void *))OfficeCalendarActionMap_CursorEnd)(&end, arg0 + 0xE8), ((int (*)(void *, void *))OfficeCalendarActionMap_CursorNotEqual)(&it, &end);
          OfficeCalendarActionMap_CursorAdvance(&it)) {
         if (((OfficeCalendarActionIcons *)arg0)->unkF8 <= i) {

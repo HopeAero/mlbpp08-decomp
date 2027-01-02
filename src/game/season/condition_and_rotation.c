@@ -318,15 +318,21 @@ s32 PaletteWindow_Destroy(s32 arg0, int arg1) {
     return arg0;
 }
 
+typedef struct PaletteWindow {
+    /* 0000 */ u8 pad0[0x440];
+    /* 0440 */ s32 unk440;
+    /* 0444 */ u8 *unk444;
+    /* 0448 */ s32 unk448;
+} PaletteWindow;
 void PaletteWindow_OnAttach(void *arg0) {
-    *(s32 *)((u8 *)arg0 + 0x440) = 1;
+    ((PaletteWindow *)arg0)->unk440 = 1;
 }
 
 void PaletteWindow_SetPalette(u8 *self, s32 file, s32 offset) {
     Q57C96C_It it;
     u8 *cont;
-    *(s32 *)(self + 0x448) = (s32)FileData_LoadPalette(file, offset);
-    *(u8 **)(self + 0x444) = self + 0x448;
+    ((PaletteWindow *)self)->unk448 = (s32)FileData_LoadPalette(file, offset);
+    ((PaletteWindow *)self)->unk444 = self + 0x448;
     cont = (u8 *)Window_GetPictureList(self);
     it.idx = 0;
     it.cont = cont;
@@ -343,15 +349,20 @@ void Text_GetSeasonText(s32 arg0, s32 arg1) {
     FileData_GetAddress(FILE_season_pawa_code, (s32)p[arg1]);
 }
 
+typedef struct ModeMatch {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ u8 obj4[0x14];
+    /* 0018 */ s32 unk18;
+} ModeMatch;
 void *ModeMatch_Create(u8 *arg0) {
     extern void *lbl_1_data_14B6A0[];
     ModeMatch_InitBase((void **)arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_14B6A0);
-    NumberMap_Create(arg0 + 4);
+    NumberMap_Create(((ModeMatch *)arg0)->obj4);
     arg0[0x14] = 1;
     arg0[0x15] = 1;
     arg0[0x16] = 1;
-    *(s32 *)(arg0 + 0x18) = 0;
+    ((ModeMatch *)arg0)->unk18 = 0;
     return arg0;
 }
 
@@ -375,7 +386,7 @@ int ModeMatch_DestroyBase(int arg0, int arg1) {
 extern void *lbl_1_data_14B6A0[];
 void *ModeMatch_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        NumberMap_Destroy((u8 *)arg0 + 4, -1);
+        NumberMap_Destroy(((ModeMatch *)arg0)->obj4, -1);
         ModeMatch_DestroyBase((int)arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -436,7 +447,7 @@ void ModeMatch_StoreMatchResult(u8 *arg0) {
 }
 #pragma opt_common_subs reset
 void ModeMatch_SetSeasonStatsOff(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x18) = arg1;
+    ((ModeMatch *)arg0)->unk18 = arg1;
 }
 
 int ModeMatch_UsesSeasonStats(s32 *arg0) {
@@ -444,14 +455,14 @@ int ModeMatch_UsesSeasonStats(s32 *arg0) {
 }
 
 void ModeMatch_ClearPlayerFlags(void *arg0) {
-    NumberMap_Clear((u8 *)arg0 + 4);
+    NumberMap_Clear(((ModeMatch *)arg0)->obj4);
     ((u8 *)arg0)[0x16] = 1;
 }
 
 u16 ModeMatch_GetPlayerFlags(u8 *arg0, u16 arg1) {
     s32 it;
     s32 end;
-    NumberMap_Find(&it, arg0 + 4, &arg1);
+    NumberMap_Find(&it, ((ModeMatch *)arg0)->obj4, &arg1);
     NumberMap_End(&end, arg0 + 4);
     if (NumberMap_AreDifferent(&it, &end)) {
         return *(u16 *)((u8 *)NumberMapIter_GetNode(&it) + 2);
@@ -465,7 +476,7 @@ int NumberMapIter_GetNode(int* arg0) { return *arg0; }
 void ModeMatch_AddPlayerFlags(u8 *arg0, u16 arg1, u16 arg2) {
     s32 it;
     s32 end;
-    NumberMap_Find(&it, arg0 + 4, &arg1);
+    NumberMap_Find(&it, ((ModeMatch *)arg0)->obj4, &arg1);
     NumberMap_End(&end, arg0 + 4);
     if (NumberMap_AreDifferent(&it, &end)) {
         *(u16 *)((u8 *)NumberMapIter_GetNode((int *)&it) + 2) |= arg2;

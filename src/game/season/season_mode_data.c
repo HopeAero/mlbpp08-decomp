@@ -2315,13 +2315,16 @@ s32 DayWork_DestroySeasonDayWork(s32 arg0, int arg1) {
     return arg0;
 }
 
+typedef struct SeasonModeData {
+    /* 0000 */ u8 *unk0;
+} SeasonModeData;
 /* Season mode data: ModeData base with the Season table (CopyToGame, CopyArrangeClubDefaults...). */
 void* SeasonModeData_Create(void* arg0) {
     u8* vtable;
     void* result = arg0;
     ModeData_Create(result);
     vtable = ((u8 *)lbl_1_data_156AD0);
-    M2C_FIELD(result, u8**, 0) = vtable;
+    ((SeasonModeData *)result)->unk0 = vtable;
     return result;
 }
 

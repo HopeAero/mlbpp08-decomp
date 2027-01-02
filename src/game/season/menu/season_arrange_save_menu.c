@@ -1697,19 +1697,31 @@ extern s32 Arrange_GetTeam(s32);
 
 const u32 resources63F[4] = { FILE_season_arrange_team_save, FILE_env_arrange_teamflag, 0, 0 };
 
+typedef struct SeasonArrangeSaveMenu {
+    /* 0000 */ u8 pad0[0x2BA4];
+    /* 2BA4 */ void *unk2BA4;
+    /* 2BA8 */ u8 obj2BA8[0x4];
+    /* 2BAC */ u8 obj2BAC[0x4];
+    /* 2BB0 */ u8 obj2BB0[0x4];
+    /* 2BB4 */ u8 obj2BB4[0x4];
+    /* 2BB8 */ u8 obj2BB8[0x8];
+    /* 2BC0 */ s32 unk2BC0;
+    /* 2BC4 */ s32 unk2BC4;
+    /* 2BC8 */ u8 obj2BC8[0x4];
+} SeasonArrangeSaveMenu;
 /* Prepares the screen for saving a team to Arrange. */
 void *SeasonArrangeSaveMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_156B40);
     *(L63F_Trip *)((u8 *)arg0 + 0x2B98) = *(L63F_Trip *)((u8 *)lbl_1_data_156AF8);
-    CursorFrameHolder_Init((u8 *)arg0 + 0x2BA8, 0);
-    MenuButtonHolder_Init((s32 *)((u8 *)arg0 + 0x2BAC), 0);
-    WindowHolder_Init((u8 *)arg0 + 0x2BB0, 0);
-    SeasonTeamCellHolder_Init((u8 *)arg0 + 0x2BB4, 0);
-    __construct_array((u8 *)arg0 + 0x2BB8, YesNoWindowHolder_InitNull, YesNoWindowHolder_Destroy, 4, 2);
-    *(s32 *)((u8 *)arg0 + 0x2BC0) = 0xBD;
-    *(s32 *)((u8 *)arg0 + 0x2BC4) = 0x92;
-    ArrangeTeam_CreatePlayers((u8 *)arg0 + 0x2BC8);
+    CursorFrameHolder_Init(((SeasonArrangeSaveMenu *)arg0)->obj2BA8, 0);
+    MenuButtonHolder_Init((s32 *)(((SeasonArrangeSaveMenu *)arg0)->obj2BAC), 0);
+    WindowHolder_Init(((SeasonArrangeSaveMenu *)arg0)->obj2BB0, 0);
+    SeasonTeamCellHolder_Init(((SeasonArrangeSaveMenu *)arg0)->obj2BB4, 0);
+    __construct_array(((SeasonArrangeSaveMenu *)arg0)->obj2BB8, YesNoWindowHolder_InitNull, YesNoWindowHolder_Destroy, 4, 2);
+    ((SeasonArrangeSaveMenu *)arg0)->unk2BC0 = 0xBD;
+    ((SeasonArrangeSaveMenu *)arg0)->unk2BC4 = 0x92;
+    ArrangeTeam_CreatePlayers(((SeasonArrangeSaveMenu *)arg0)->obj2BC8);
     return arg0;
 }
 
@@ -1721,12 +1733,12 @@ void YesNoWindowHolder_InitNull(void *arg0) {
 /* Cleans up the Arrange team save screen. */
 void *SeasonArrangeSaveMenu_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        fn_1_2CF18((u8 *)arg0 + 0x2BC8, -1);
-        __destroy_arr((u8 *)arg0 + 0x2BB8, YesNoWindowHolder_Destroy, 4, 2);
-        SeasonTeamCellHolder_Destroy((u8 *)arg0 + 0x2BB4, -1);
-        WindowHolder_Destroy((u8 *)arg0 + 0x2BB0, -1);
-        MenuButtonHolder_Destroy((u8 *)arg0 + 0x2BAC, -1);
-        CursorFrameHolder_Destroy((u8 *)arg0 + 0x2BA8, -1);
+        fn_1_2CF18(((SeasonArrangeSaveMenu *)arg0)->obj2BC8, -1);
+        __destroy_arr(((SeasonArrangeSaveMenu *)arg0)->obj2BB8, YesNoWindowHolder_Destroy, 4, 2);
+        SeasonTeamCellHolder_Destroy(((SeasonArrangeSaveMenu *)arg0)->obj2BB4, -1);
+        WindowHolder_Destroy(((SeasonArrangeSaveMenu *)arg0)->obj2BB0, -1);
+        MenuButtonHolder_Destroy(((SeasonArrangeSaveMenu *)arg0)->obj2BAC, -1);
+        CursorFrameHolder_Destroy(((SeasonArrangeSaveMenu *)arg0)->obj2BA8, -1);
         SeasonScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1843,9 +1855,9 @@ extern "C" void SeasonScreen_GoToScene(void *, s32, s32);
 extern void *lbl_1_data_156B10[];
 /* Shows the save controls and prepares the next input step. */
 extern "C" void SeasonArrangeSaveMenu_ShowSaveControls(u8 *arg0) {
-    L640_Virt *o = (L640_Virt *)CursorFrameHolder_Access(arg0 + 0x2BA8);
+    L640_Virt *o = (L640_Virt *)CursorFrameHolder_Access(((SeasonArrangeSaveMenu *)arg0)->obj2BA8);
     o->v2(1);
-    fn_1_244AE8(*(void **)(arg0 + 0x2BA4), 0);
+    fn_1_244AE8(((SeasonArrangeSaveMenu *)arg0)->unk2BA4, 0);
     *(L640_Tri *)(arg0 + 0x2B98) = *(L640_Tri *)((u8 *)lbl_1_data_156B04);
 }
 
@@ -1858,9 +1870,9 @@ extern "C" void SeasonArrangeSaveMenu_HandleSaveMenuInput(u8 *arg0) {
             SeasonModeTask_Get();
             p = ((void *(*)(void))SeasonModeTask_GetSceneQueue)();
             SeasonSceneQueue_QueuePointsThenTarget(p, 0x134);
-            *(s32 *)(arg0 + 0x2BC0) = SeasonSceneQueue_PopScene(p);
+            ((SeasonArrangeSaveMenu *)arg0)->unk2BC0 = SeasonSceneQueue_PopScene(p);
         } else {
-            *(s32 *)(arg0 + 0x2BC0) = 0xD4;
+            ((SeasonArrangeSaveMenu *)arg0)->unk2BC0 = 0xD4;
         }
         SeasonScreen_GoToScene(arg0, *(s32 *)(arg0 + 0x2BC0), 1);
     } else if (Input_IsCancelPressed(0) != 0) {
@@ -1870,7 +1882,7 @@ extern "C" void SeasonArrangeSaveMenu_HandleSaveMenuInput(u8 *arg0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
         o = (L640_Virt *)CursorFrameHolder_Access(arg0 + 0x2BA8);
         o->v2(0);
-        fn_1_244AE8(*(void **)(arg0 + 0x2BA4), 1);
+        fn_1_244AE8(((SeasonArrangeSaveMenu *)arg0)->unk2BA4, 1);
         *(L640_Tri *)(arg0 + 0x2B98) = *(L640_Tri *)((u8 *)lbl_1_data_156B10);
     } else if (Input_IsHelpPressed() != 0) {
         SeasonScreen_OpenHelpOverlay(arg0);
@@ -1895,24 +1907,24 @@ extern void *lbl_1_data_156B1C[];
 extern "C" void SeasonArrangeSaveMenu_ChooseSaveSlot(u8 *arg0) {
     if (Input_IsUpPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        if (TeamGrid_IsAtTop(*(void **)(arg0 + 0x2BA4)) != 0) {
+        if (TeamGrid_IsAtTop(((SeasonArrangeSaveMenu *)arg0)->unk2BA4) != 0) {
             SeasonArrangeSaveMenu_ShowSaveControls(arg0);
         } else {
-            TeamGrid_MoveUp(*(void **)(arg0 + 0x2BA4));
+            TeamGrid_MoveUp(((SeasonArrangeSaveMenu *)arg0)->unk2BA4);
         }
     } else if (Input_IsDownPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        TeamGrid_MoveDown(*(void **)(arg0 + 0x2BA4));
+        TeamGrid_MoveDown(((SeasonArrangeSaveMenu *)arg0)->unk2BA4);
     } else if (Input_IsRightPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        TeamGrid_MoveRight(*(void **)(arg0 + 0x2BA4));
+        TeamGrid_MoveRight(((SeasonArrangeSaveMenu *)arg0)->unk2BA4);
     } else if (Input_IsLeftPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        TeamGrid_MoveLeft(*(void **)(arg0 + 0x2BA4));
+        TeamGrid_MoveLeft(((SeasonArrangeSaveMenu *)arg0)->unk2BA4);
     } else if (Input_IsAcceptPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
-        TeamGrid_SetCursorInUse(*(void **)(arg0 + 0x2BA4), 2);
-        *(s32 *)(arg0 + 0x2BC4) = TeamGrid_GetTeam(*(void **)(arg0 + 0x2BA4), 0);
+        TeamGrid_SetCursorInUse(((SeasonArrangeSaveMenu *)arg0)->unk2BA4, 2);
+        ((SeasonArrangeSaveMenu *)arg0)->unk2BC4 = TeamGrid_GetTeam(((SeasonArrangeSaveMenu *)arg0)->unk2BA4, 0);
         *(L640_Tri *)(arg0 + 0x2B98) = *(L640_Tri *)((u8 *)lbl_1_data_156B1C);
         SeasonArrangeSaveMenu_PrepareTeamExport(arg0);
     } else if (Input_IsCancelPressed(0) != 0) {
@@ -1931,12 +1943,12 @@ extern "C" void SeasonArrangeSaveMenu_FinishSavePrompt(u8 *arg0) {
     if (fn_1_64071C((u8 *)p)) {
         if (ArrangeExportTask_WasSaved(p) == 0) {
             *(L640_Tri *)(arg0 + 0x2B98) = *(L640_Tri *)((u8 *)lbl_1_data_156B28);
-            TeamGrid_SetCursorInUse(*(void **)(arg0 + 0x2BA4), 0);
-            Arrange_SaveTeamAs(*(s32 *)(arg0 + 0x2BC4), arg0 + 0x2BC8);
+            TeamGrid_SetCursorInUse(((SeasonArrangeSaveMenu *)arg0)->unk2BA4, 0);
+            Arrange_SaveTeamAs(((SeasonArrangeSaveMenu *)arg0)->unk2BC4, ((SeasonArrangeSaveMenu *)arg0)->obj2BC8);
         }
-        TeamGrid_RefreshArrangeTeams(*(void **)(arg0 + 0x2BA4));
+        TeamGrid_RefreshArrangeTeams(((SeasonArrangeSaveMenu *)arg0)->unk2BA4);
         *(L640_Tri *)(arg0 + 0x2B98) = *(L640_Tri *)((u8 *)lbl_1_data_156B34);
-        TeamGrid_SetCursorInUse(*(void **)(arg0 + 0x2BA4), 0);
+        TeamGrid_SetCursorInUse(((SeasonArrangeSaveMenu *)arg0)->unk2BA4, 0);
     }
 }
 
@@ -1957,16 +1969,16 @@ extern "C" int fn_1_64071C(u8 *arg0) {
 /* Shows the current Season club on the Arrange save screen. */
 extern "C" void SeasonArrangeSaveMenu_ShowUserTeam(u8 *arg0) {
     void *p = Season_GetUserTeam();
-    SeasonTeamCell_SetTeam(SeasonTeamCellHolder_Access(arg0 + 0x2BB4), (s32)p, 2, 0);
+    SeasonTeamCell_SetTeam(SeasonTeamCellHolder_Access(((SeasonArrangeSaveMenu *)arg0)->obj2BB4), (s32)p, 2, 0);
 }
 
 /* Prepares the selected team slot for saving the Season club. */
 extern "C" void SeasonArrangeSaveMenu_PrepareTeamExport(u8 *arg0) {
     void *q;
-    SeasonArrangeSaveMenu_CopyTeamForExport(arg0 + 0x2BC8, Arrange_GetTeam(*(s32 *)(arg0 + 0x2BC4)));
+    SeasonArrangeSaveMenu_CopyTeamForExport(((SeasonArrangeSaveMenu *)arg0)->obj2BC8, Arrange_GetTeam(((SeasonArrangeSaveMenu *)arg0)->unk2BC4));
     SeasonModeTask_Get();
     q = SeasonModeTask_GetArrangeExport();
-    ArrangeExport_BuildTeam(q, (void *)(*(s32 *)(arg0 + 0x2BC4) - 0x21));
+    ArrangeExport_BuildTeam(q, (void *)(((SeasonArrangeSaveMenu *)arg0)->unk2BC4 - 0x21));
     ArrangeExportTask_SaveTeam(q);
 }
 #pragma cplusplus off

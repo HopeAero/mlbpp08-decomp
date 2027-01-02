@@ -329,17 +329,24 @@ void SeasonPracticeCamera_UseView(u8 *arg0, void *arg1) {
     }
 }
 
+typedef struct SeasonPracticeScrollList {
+    /* 0000 */ u8 pad0[0x8B0];
+    /* 08B0 */ u8 obj8B0[0x120];
+    /* 09D0 */ s32 unk9D0;
+    /* 09D4 */ s32 unk9D4;
+    /* 09D8 */ s32 unk9D8;
+} SeasonPracticeScrollList;
 void *SeasonPracticeScrollList_Create(void *arg0) {
     ScrollList_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_161BF8);
-    CardEntryList_Create((u8 *)arg0 + 0x8B0);
+    CardEntryList_Create(((SeasonPracticeScrollList *)arg0)->obj8B0);
     return arg0;
 }
 
 extern void *ScrollList_Destroy(void *, s32);
 void *SeasonPracticeScrollList_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        CardEntryList_Destroy((u8 *)arg0 + 0x8B0, -1);
+        CardEntryList_Destroy(((SeasonPracticeScrollList *)arg0)->obj8B0, -1);
         ScrollList_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -357,7 +364,7 @@ void SeasonPracticeScrollList_Update(void *arg0) { ScrollList_Update(arg0); }
 
 void SeasonPracticeScrollList_Release(void *arg0) { fn_1_547984(arg0); }
 
-void SeasonPracticeScrollList_ClearHeaders(void *arg0) { CardEntryList_Clear((u8 *)arg0 + 0x8b0); }
+void SeasonPracticeScrollList_ClearHeaders(void *arg0) { CardEntryList_Clear(((SeasonPracticeScrollList *)arg0)->obj8B0); }
 
 void SeasonPracticeHeaderList_Begin(void *, s32);
 void *SeasonPracticeHeaderIter_Get();
@@ -366,7 +373,7 @@ void SeasonPracticeHeaderList_End(void *, void *);
 int SeasonPracticeHeaderIter_NotEqual();
 void SeasonPracticeScrollList_AddHeader(void *arg0, int arg1) {
     int local = arg1;
-    CardEntryList_Add((u8 *)arg0 + 0x8B0, (u32)&local);
+    CardEntryList_Add(((SeasonPracticeScrollList *)arg0)->obj8B0, (u32)&local);
 }
 
 void SeasonPracticeScrollList_LocateCursor(void *self) {
@@ -374,18 +381,18 @@ void SeasonPracticeScrollList_LocateCursor(void *self) {
     s32 target = (s32)ScrollListBase_GetIndex(arg0);
     s32 it[2];
     s32 end[2];
-    *(s32 *)(arg0 + 0x9D4) = 0;
-    *(s32 *)(arg0 + 0x9D8) = 0;
-    for (SeasonPracticeHeaderList_Begin(it, (s32)(arg0 + 0x8B0)); SeasonPracticeHeaderList_End(end, arg0 + 0x8B0), SeasonPracticeHeaderIter_NotEqual(it, end); SeasonPracticeHeaderIter_Next(it)) {
+    ((SeasonPracticeScrollList *)arg0)->unk9D4 = 0;
+    ((SeasonPracticeScrollList *)arg0)->unk9D8 = 0;
+    for (SeasonPracticeHeaderList_Begin(it, (s32)(((SeasonPracticeScrollList *)arg0)->obj8B0)); SeasonPracticeHeaderList_End(end, arg0 + 0x8B0), SeasonPracticeHeaderIter_NotEqual(it, end); SeasonPracticeHeaderIter_Next(it)) {
         if (target == *(s32 *)SeasonPracticeHeaderIter_Get(it)) {
-            *(s32 *)(arg0 + 0x9D8) = 1;
+            ((SeasonPracticeScrollList *)arg0)->unk9D8 = 1;
         }
         if (*(s32 *)SeasonPracticeHeaderIter_Get(it) > target) break;
         if (*(s32 *)SeasonPracticeHeaderIter_Get(it) < target) {
-            *(s32 *)(arg0 + 0x9D4) += 1;
+            ((SeasonPracticeScrollList *)arg0)->unk9D4 += 1;
         }
     }
-    *(s32 *)(arg0 + 0x9D0) = target - *(s32 *)(arg0 + 0x9D4);
+    ((SeasonPracticeScrollList *)arg0)->unk9D0 = target - ((SeasonPracticeScrollList *)arg0)->unk9D4;
 }
 
 int SeasonPracticeHeaderIter_NotEqual(void) {
@@ -432,7 +439,7 @@ void SeasonPracticeHeaderList_End(void *arg0, void *arg1) {
 extern void SeasonPracticeScrollList_LocateCursor(void *);
 s32 SeasonPracticeScrollList_GetOnHeader(void *arg0) {
     SeasonPracticeScrollList_LocateCursor(arg0);
-    return *(s32 *)((u8 *)arg0 + 0x9D8);
+    return ((SeasonPracticeScrollList *)arg0)->unk9D8;
 }
 int SeasonPracticeScrollList_IsOnHeader(void *arg0, s32 arg1) {
     return SeasonPracticeScrollList_GetOnHeader(arg0) == arg1;
@@ -440,12 +447,12 @@ int SeasonPracticeScrollList_IsOnHeader(void *arg0, s32 arg1) {
 
 s32 SeasonPracticeScrollList_GetPlayerIndex(u8 *arg0) {
     SeasonPracticeScrollList_LocateCursor(arg0);
-    return *(s32 *)(arg0 + 0x9D0);
+    return ((SeasonPracticeScrollList *)arg0)->unk9D0;
 }
 
 s32 SeasonPracticeScrollList_GetSelected(u8 *arg0) {
     SeasonPracticeScrollList_LocateCursor(arg0);
-    return (s32)ScrollListBase_GetIndex(arg0) - *(s32 *)(arg0 + 0x9D4);
+    return (s32)ScrollListBase_GetIndex(arg0) - ((SeasonPracticeScrollList *)arg0)->unk9D4;
 }
 
 s32 *SeasonPracticeBallpark_Destroy(s32 *arg0, s32 arg1) {

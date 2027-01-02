@@ -31,12 +31,13 @@
 /* Ability Choice List: 0x970 bytes. */
 typedef struct AbilityChoiceList {
     /* 000 */ void *vtable;
-    u8 pad4[0x8B8];
+    /* 0004 */ u8 pad4[0x8AC];
+    /* 08B0 */ u8 obj8B0[0xC];
     /* 8BC */ s32 unk8BC;
-    u8 pad8C0[0x6C];
+    /* 08C0 */ u8 obj8C0[0x6C];
     /* 92C */ s32 unk92C;
     /* 930 */ s32 unk930;
-    u8 pad934[0x30];
+    /* 0934 */ u8 obj934[0x30];
     /* 964 */ s32 unk964;
     u8 pad968[0x8];
 } AbilityChoiceList;
@@ -273,13 +274,20 @@ extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 
 #pragma use_lmw_stmw reset
 
+typedef struct BattedBallTab {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ s32 unkDC;
+    /* 00E0 */ u8 objE0[0x100];
+    /* 01E0 */ void *unk1E0;
+    /* 01E4 */ void *unk1E4;
+} BattedBallTab;
 void *BattedBallTab_Create(void *p, s32 arg1) {
     Pane_Create(p);
     *(void ***)p = lbl_1_data_1459A0;
-    *(s32 *)((u8 *)p + 0xDC) = arg1;
-    Picture_Create((u8 *)p + 0xE0);
-    *(s32 *)((u8 *)p + 0x1E0) = 0;
-    *(s32 *)((u8 *)p + 0x1E4) = 0;
+    ((BattedBallTab *)p)->unkDC = arg1;
+    Picture_Create(((BattedBallTab *)p)->objE0);
+    *(s32 *)((u8 *)&((BattedBallTab *)p)->unk1E0) = 0;
+    *(s32 *)((u8 *)&((BattedBallTab *)p)->unk1E4) = 0;
     return p;
 }
 #pragma dont_inline reset
@@ -287,18 +295,18 @@ void *BattedBallTab_Create(void *p, s32 arg1) {
 #pragma cplusplus on
 extern "C" void *BattedBallTab_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Dtor53F298 *obj = *(Dtor53F298 **)((char *)arg0 + 0x1E0);
+        Dtor53F298 *obj = ((Dtor53F298 *)((BattedBallTab *)arg0)->unk1E0);
         *(void **)arg0 = lbl_1_data_1459A0;
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((char *)arg0 + 0x1E0) = 0;
+            ((BattedBallTab *)arg0)->unk1E0 = 0;
         }
-        obj = *(Dtor53F298 **)((char *)arg0 + 0x1E4);
+        obj = ((Dtor53F298 *)((BattedBallTab *)arg0)->unk1E4);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((char *)arg0 + 0x1E4) = 0;
+            ((BattedBallTab *)arg0)->unk1E4 = 0;
         }
-        Picture_Destroy((u8 *)arg0 + 0xE0, -1);
+        Picture_Destroy(((BattedBallTab *)arg0)->objE0, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -331,7 +339,7 @@ extern void NumberText_SetValue(void *, s32, s32, s32);
 extern void NumberText_SetAlign(void *, s32);
 extern void *BattedBallTab_Create(void *, s32);
 void BattedBallTab_SetCount(u8 *arg0, s32 arg1) {
-    NumberText_SetValue(*(void **)(arg0 + 0x1E4), arg1, 1, 0);
+    NumberText_SetValue(((BattedBallTab *)arg0)->unk1E4, arg1, 1, 0);
 }
 #pragma use_lmw_stmw on
 extern s32 BattedBallTab_GetKind(void *);
@@ -339,8 +347,8 @@ extern void SurfBuilder_AddSurfAt(void *, void *, int, int);
 void BattedBallTab_BuildPicture(void *self_) {
     struct R53AB10 *p;
     u8 *self = (u8 *)self_;
-    *(void **)(self + 0x1E0) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile(*(void **)(self + 0x1E0), FILE_env_result_dakyu, 0x40081D80);
+    ((BattedBallTab *)self)->unk1E0 = SurfBuilder_Create(0x40);
+    SurfBuilder_AddFromFile(((BattedBallTab *)self)->unk1E0, FILE_env_result_dakyu, 0x40081D80);
     {
         s32 t1[6] = { 0x40081A94, 0x40081ADC, 0x40081B24, 0x40081B6C, 0x40081BB4, 0x40081BFC };
         p = Picture_ResolveData(FILE_env_result_dakyu, t1[BattedBallTab_GetKind(self)]);
@@ -349,11 +357,11 @@ void BattedBallTab_BuildPicture(void *self_) {
         s32 t2[6] = { 15, 16, 14, 7, 1, 3 };
         s32 t3[6] = { 10, 10, 10, 10, 10, 1 };
         s32 i = BattedBallTab_GetKind(self);
-        SurfBuilder_AddSurfAt(*(void **)(self + 0x1E0), p, (s16)(t2[i] - p->x), (s16)(t3[i] - p->y));
+        SurfBuilder_AddSurfAt(((BattedBallTab *)self)->unk1E0, p, (s16)(t2[i] - p->x), (s16)(t3[i] - p->y));
     }
-    Screen_AttachNode(self + 0xE0, self);
+    Screen_AttachNode(((BattedBallTab *)self)->objE0, self);
     Pane_SetRoot(self + 0xE0, 0);
-    Picture_SetData(self + 0xE0, SurfBuilder_Build(*(void **)(self + 0x1E0), 1));
+    Picture_SetData(self + 0xE0, SurfBuilder_Build(((BattedBallTab *)self)->unk1E0, 1));
 }
 #pragma use_lmw_stmw reset
 
@@ -383,7 +391,7 @@ extern void Pane_UpdateMatrix(void *);
 #pragma dont_inline reset
 
 s32 BattedBallTab_GetKind(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xDC);
+    return ((BattedBallTab *)arg0)->unkDC;
 }
 
 #pragma cplusplus on
@@ -393,12 +401,12 @@ extern "C" void BattedBallTab_BuildNumber(void *self) {
     f32 pos[2] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
     Layout_LoadPoint(pos, FILE_env_result_dakyu, 0x40081800);
-    *(void **)(arg0 + 0x1E4) = NumberText_Create(arg0, 0, 0x10);
-    Pane_SetRoot(*(void **)(arg0 + 0x1E4), 0);
-    Pane_SetPosXY(*(void **)(arg0 + 0x1E4), pos[0], pos[1]);
-    NumberText_SetAlign(*(void **)(arg0 + 0x1E4), 1);
-    NumberText_SetSpacing(*(void **)(arg0 + 0x1E4), -1);
-    Pane_SetRoot(*(void **)(arg0 + 0x1E4), 0);
+    ((BattedBallTab *)arg0)->unk1E4 = NumberText_Create(arg0, 0, 0x10);
+    Pane_SetRoot(((BattedBallTab *)arg0)->unk1E4, 0);
+    Pane_SetPosXY(((BattedBallTab *)arg0)->unk1E4, pos[0], pos[1]);
+    NumberText_SetAlign(((BattedBallTab *)arg0)->unk1E4, 1);
+    NumberText_SetSpacing(((BattedBallTab *)arg0)->unk1E4, -1);
+    Pane_SetRoot(((BattedBallTab *)arg0)->unk1E4, 0);
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -472,6 +480,10 @@ extern "C" void *SeasonPlayerCard_New(void *arg0, s32 arg1, s32 arg2, s32 arg3, 
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
+typedef struct SeasonPlayerCard {
+    /* 0000 */ u8 pad0[0xD40];
+    /* 0D40 */ u8 objD40[0x4];
+} SeasonPlayerCard;
 extern void *lbl_1_data_1459E0[];
 extern void PlayerCard_Create(void *);
 extern void CursorFrameHolder_Init(void *, s32);
@@ -479,7 +491,7 @@ void *SeasonPlayerCard_Create(void *arg0) {
     u8 *p = (u8 *)arg0;
     PlayerCard_Create(p);
     *(void **)p = lbl_1_data_1459E0;
-    CursorFrameHolder_Init(p + 0xD40, 0);
+    CursorFrameHolder_Init(((SeasonPlayerCard *)p)->objD40, 0);
     return p;
 }
 
@@ -487,7 +499,7 @@ extern void *CursorFrameHolder_Destroy(void *, s32);
 extern void *PlayerCard_Destroy(void *, s32);
 void *SeasonPlayerCard_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        CursorFrameHolder_Destroy((u8 *)arg0 + 0xD40, -1);
+        CursorFrameHolder_Destroy(((SeasonPlayerCard *)arg0)->objD40, -1);
         PlayerCard_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -502,7 +514,7 @@ extern void CursorFrameHolder_Set(void *, void *);
 extern void CursorFrame_SetSizeKind(void *, s32);
 void SeasonPlayerCard_Build(u8 *arg0) {
     PlayerCard_Build(arg0);
-    CursorFrameHolder_Set(arg0 + 0xD40, CursorFrame_New((void *)PlayerCard_GetNode(arg0), 0));
+    CursorFrameHolder_Set(((SeasonPlayerCard *)arg0)->objD40, CursorFrame_New((void *)PlayerCard_GetNode(arg0), 0));
     Pane_SetRoot(CursorFrameHolder_Access(arg0 + 0xD40), 0);
     CursorFrame_SetSizeKind(CursorFrameHolder_Access(arg0 + 0xD40), 7);
 }
@@ -549,7 +561,7 @@ void SeasonPlayerCard_ShowById(void *arg0, u16 arg1) {
 }
 
 void SeasonPlayerCard_SetFrameStill(u8 *arg0, s32 arg1) {
-    CursorFrame_SetStill(CursorFrameHolder_Access(arg0 + 0xD40), arg1);
+    CursorFrame_SetStill(CursorFrameHolder_Access(((SeasonPlayerCard *)arg0)->objD40), arg1);
 }
 
 extern void *lbl_1_data_145A00[];
@@ -734,11 +746,11 @@ void *AbilityChoiceList_Create(void *arg0, s32 arg1) {
     ScrollList_Create(arg0, 0);
     ((AbilityChoiceList *)arg0)->vtable = ((u8 *)lbl_1_data_145A5C);
     ((AbilityChoiceList *)arg0)->unk8BC = 1;
-    ListCursor_Create((u8 *)arg0 + 0x8C0);
+    ListCursor_Create(((AbilityChoiceList *)arg0)->obj8C0);
     ((AbilityChoiceList *)arg0)->unk92C = arg1;
     ((AbilityChoiceList *)arg0)->unk930 = 0;
     ((AbilityChoiceList *)arg0)->unk964 = 0;
-    memset((u8 *)arg0 + 0x934, 0, 0x30);
+    memset(((AbilityChoiceList *)arg0)->obj934, 0, 0x30);
     return arg0;
 }
 
@@ -764,7 +776,7 @@ extern "C" void *AbilityChoiceList_Destroy(Obj53BF98 *self, s32 flags) {
             delete self->a;
             self->a = 0;
         }
-        ListCursor_Destroy((char *)self + 0x8C0, -1);
+        ListCursor_Destroy(((AbilityChoiceList *)self)->obj8C0, -1);
         ScrollList_Destroy(self, 0);
         if (flags > 0) {
             Memory_Delete(self);
@@ -794,7 +806,7 @@ void AbilityChoiceList_SetStep(AbilityChoiceList *self, s32 arg1) {
 #pragma dont_inline reset
 
 void AbilityChoiceList_InstallStepMethod(void *__restrict arg0, s32 *__restrict arg1) {
-    s32 *__restrict dst = (s32 *)((u8 *)arg0 + 0x8B0);
+    s32 *__restrict dst = (s32 *)(((AbilityChoiceList *)arg0)->obj8B0);
     dst[0] = arg1[0];
     dst[1] = arg1[1];
     dst[2] = arg1[2];

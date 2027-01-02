@@ -219,6 +219,47 @@ extern "C" void *PauseStats_Create(void *arg0) {
 #pragma cplusplus reset
 #pragma function_align reset
 
+typedef struct PauseStats {
+    /* 0000 */ u8 pad0[0x3C];
+    /* 003C */ u8 obj3C[0xC];
+    /* 0048 */ s32 unk48;
+    /* 004C */ u8 pad4C[0x14];
+    /* 0060 */ u8 obj60[0xE0];
+    /* 0140 */ void *unk140;
+    /* 0144 */ u8 pad144[0xC];
+    /* 0150 */ u8 obj150[0x100];
+    /* 0250 */ void *unk250;
+    /* 0254 */ void *unk254;
+    /* 0258 */ void *unk258;
+    /* 025C */ u8 pad25C[0x4];
+    /* 0260 */ u8 obj260[0xE0];
+    /* 0340 */ void *unk340;
+    /* 0344 */ u8 pad344[0xC];
+    /* 0350 */ u8 obj350[0x100];
+    /* 0450 */ void *unk450;
+    /* 0454 */ u8 pad454[0xC];
+    /* 0460 */ u8 obj460[0x120];
+    /* 0580 */ u8 obj580[0x100];
+    /* 0680 */ u8 obj680[0x100];
+    /* 0780 */ u8 obj780[0xE0];
+    /* 0860 */ u8 obj860[0x100];
+    /* 0960 */ u8 obj960[0x100];
+    /* 0A60 */ void *unkA60;
+    /* 0A64 */ void *unkA64;
+    /* 0A68 */ void *unkA68;
+    /* 0A6C */ u8 padA6C[0x4];
+    /* 0A70 */ u8 objA70[0x110];
+    /* 0B80 */ u8 objB80[0xE0];
+    /* 0C60 */ void *unkC60;
+    /* 0C64 */ u8 padC64[0xC];
+    /* 0C70 */ u8 objC70[0x100];
+    /* 0D70 */ f32 unkD70;
+    /* 0D74 */ f32 unkD74;
+    /* 0D78 */ f32 unkD78;
+    /* 0D7C */ f32 unkD7C;
+    /* 0D80 */ f32 unkD80;
+    /* 0D84 */ f32 unkD84;
+} PauseStats;
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 #pragma opt_common_subs off
@@ -230,36 +271,36 @@ extern "C" void *PauseStats_Destroy(void *arg0, s32 arg1) {
     s32 i;
     u8 *self = (u8 *)arg0;
     if (arg0 != 0) {
-        DtorBAD98 *obj = *(DtorBAD98 **)(self + 0x140);
+        DtorBAD98 *obj = ((DtorBAD98 *)((PauseStats *)self)->unk140);
         *(void **)self = lbl_1_data_10AF8;
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x140) = 0;
+            ((PauseStats *)self)->unk140 = 0;
         }
-        obj = *(DtorBAD98 **)(self + 0x250);
+        obj = ((DtorBAD98 *)((PauseStats *)self)->unk250);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x250) = 0;
+            ((PauseStats *)self)->unk250 = 0;
         }
-        obj = *(DtorBAD98 **)(self + 0x254);
+        obj = ((DtorBAD98 *)((PauseStats *)self)->unk254);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x254) = 0;
+            ((PauseStats *)self)->unk254 = 0;
         }
-        obj = *(DtorBAD98 **)(self + 0x258);
+        obj = ((DtorBAD98 *)((PauseStats *)self)->unk258);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x258) = 0;
+            ((PauseStats *)self)->unk258 = 0;
         }
-        obj = *(DtorBAD98 **)(self + 0x340);
+        obj = ((DtorBAD98 *)((PauseStats *)self)->unk340);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x340) = 0;
+            ((PauseStats *)self)->unk340 = 0;
         }
-        obj = *(DtorBAD98 **)(self + 0x450);
+        obj = ((DtorBAD98 *)((PauseStats *)self)->unk450);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x450) = 0;
+            ((PauseStats *)self)->unk450 = 0;
         }
         for (i = 0, off = 0; i < 5; i++, off += 4) {
             DtorBAD98 *q = *(DtorBAD98 **)(self + off + 0x560);
@@ -268,40 +309,40 @@ extern "C" void *PauseStats_Destroy(void *arg0, s32 arg1) {
                 *(void **)(self + off + 0x560) = 0;
             }
         }
-        obj = *(DtorBAD98 **)(self + 0xA60);
+        obj = ((DtorBAD98 *)((PauseStats *)self)->unkA60);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0xA60) = 0;
+            ((PauseStats *)self)->unkA60 = 0;
         }
-        obj = *(DtorBAD98 **)(self + 0xA64);
+        obj = ((DtorBAD98 *)((PauseStats *)self)->unkA64);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0xA64) = 0;
+            ((PauseStats *)self)->unkA64 = 0;
         }
-        obj = *(DtorBAD98 **)(self + 0xA68);
+        obj = ((DtorBAD98 *)((PauseStats *)self)->unkA68);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0xA68) = 0;
+            ((PauseStats *)self)->unkA68 = 0;
         }
-        obj = *(DtorBAD98 **)(self + 0xC60);
+        obj = ((DtorBAD98 *)((PauseStats *)self)->unkC60);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0xC60) = 0;
+            ((PauseStats *)self)->unkC60 = 0;
         }
-        Picture_Destroy(self + 0xC70, -1);
-        Pane_Destroy(self + 0xB80, -1);
-        Picture_Destroy(self + 0xA70, -1);
-        Picture_Destroy(self + 0x960, -1);
-        Picture_Destroy(self + 0x860, -1);
-        Pane_Destroy(self + 0x780, -1);
-        Picture_Destroy(self + 0x680, -1);
-        Picture_Destroy(self + 0x580, -1);
-        Picture_Destroy(self + 0x460, -1);
-        Picture_Destroy(self + 0x350, -1);
-        Pane_Destroy(self + 0x260, -1);
-        Picture_Destroy(self + 0x150, -1);
-        Pane_Destroy(self + 0x60, -1);
-        StepState_Destroy(self + 0x3C, -1);
+        Picture_Destroy(((PauseStats *)self)->objC70, -1);
+        Pane_Destroy(((PauseStats *)self)->objB80, -1);
+        Picture_Destroy(((PauseStats *)self)->objA70, -1);
+        Picture_Destroy(((PauseStats *)self)->obj960, -1);
+        Picture_Destroy(((PauseStats *)self)->obj860, -1);
+        Pane_Destroy(((PauseStats *)self)->obj780, -1);
+        Picture_Destroy(((PauseStats *)self)->obj680, -1);
+        Picture_Destroy(((PauseStats *)self)->obj580, -1);
+        Picture_Destroy(((PauseStats *)self)->obj460, -1);
+        Picture_Destroy(((PauseStats *)self)->obj350, -1);
+        Pane_Destroy(((PauseStats *)self)->obj260, -1);
+        Picture_Destroy(((PauseStats *)self)->obj150, -1);
+        Pane_Destroy(((PauseStats *)self)->obj60, -1);
+        StepState_Destroy(((PauseStats *)self)->obj3C, -1);
         UpdateTask_Destroy(self, 0);
         if (arg1 > 0) Memory_Delete(self);
     }
@@ -320,7 +361,7 @@ void PauseStats_Update(u8 *arg0) {
     if (MatchLoad_IsInQuickPlay() != 0) {
         return;
     }
-    switch (fn_1_8B374(arg0 + 0x3c)) {
+    switch (fn_1_8B374(((PauseStats *)arg0)->obj3C)) {
     case 0:
         PauseStats_UpdateHidden(arg0);
         break;
@@ -368,38 +409,38 @@ void PauseStats_UpdateHidden(void * self_) {
     u8 * self = (u8 *)self_;
     s32 v;
     if (gMatch->unk22 == 1 && (*(u8 **)gGameState)[0xE] != 2 && gMatch->cpuSubKind == 0) {
-        ((ABD28C *)(self + 0xB80))->v2(1);
+        ((ABD28C *)(((PauseStats *)self)->objB80))->v2(1);
         PauseStats_UpdatePlace(self);
         if (gMatch->unk25 == 1) {
             if (self[0x35] == 0) {
-                NumberText_SetValue((void *)(*(s32 *)(self + 0x250)), (*(u8 **)(((u8 *)gMatch) + 0x20000 - 0x6110))[5] + 1, 1, 0);
-                (*(BBD28C **)(self + 0x254))->v15(*(s32 *)(((u8 *)gMatch) + 0x20000 - 0x60F0));
-                FormIcon_SetPicture(*(void **)(self + 0x258), *(u8 *)(((u8 *)gMatch) + 0x20000 - 0x60F5));
+                NumberText_SetValue((void *)(*(s32 *)((u8 *)&((PauseStats *)self)->unk250)), (*(u8 **)(((u8 *)gMatch) + 0x20000 - 0x6110))[5] + 1, 1, 0);
+                (((BBD28C *)((PauseStats *)self)->unk254))->v15(*(s32 *)(((u8 *)gMatch) + 0x20000 - 0x60F0));
+                FormIcon_SetPicture(((PauseStats *)self)->unk258, *(u8 *)(((u8 *)gMatch) + 0x20000 - 0x60F5));
                 v = 2;
                 if (gMatch->leftBatter == 1) {
                     v = 1;
                 }
-                *(s32 *)(self + 0x48) = v;
+                ((PauseStats *)self)->unk48 = v;
             } else {
-                NumberText_SetSymbol(*(void **)(self + 0x250), 10);
-                (*(BBD28C **)(self + 0x254))->v15(*(s32 *)(((u8 *)gMatch) + 0x20000 - 0x6060));
-                FormIcon_SetPicture(*(void **)(self + 0x258), *(u8 *)(((u8 *)gMatch) + 0x20000 - 0x6065));
+                NumberText_SetSymbol(((PauseStats *)self)->unk250, 10);
+                (((BBD28C *)((PauseStats *)self)->unk254))->v15(*(s32 *)(((u8 *)gMatch) + 0x20000 - 0x6060));
+                FormIcon_SetPicture(((PauseStats *)self)->unk258, *(u8 *)(((u8 *)gMatch) + 0x20000 - 0x6065));
                 v = 2;
                 if ((*(u8 **)gAtBat)[0x375D8] == 1) {
                     v = 1;
                 }
-                *(s32 *)(self + 0x48) = v;
+                ((PauseStats *)self)->unk48 = v;
             }
             if (self[0x35] == 0) {
                 PauseStats_RefreshBatter(self);
             } else {
                 PauseStats_RefreshPitcher(self);
             }
-            ((ABD28C *)(self + 0x260))->v2(1);
-            StepState_Set(self + 0x3C, 1);
+            ((ABD28C *)(((PauseStats *)self)->obj260))->v2(1);
+            StepState_Set(((PauseStats *)self)->obj3C, 1);
         }
     } else {
-        ((ABD28C *)(self + 0xB80))->v2(0);
+        ((ABD28C *)(((PauseStats *)self)->objB80))->v2(0);
     }
 }
 #pragma cplusplus reset
@@ -1005,7 +1046,7 @@ void PauseStats_UpdatePlace(void * self_) {
         if ((*(u8 **)gAtBat)[0x375D8] == 1) p = Layout_GetPlace(FILE_env_game_season_info, 0x40000194);
         else p = Layout_GetPlace(FILE_env_game, 0x40006574);
     }
-    Pane_SetPosXY(self + 0x60, p[0], p[1]);
+    Pane_SetPosXY(((PauseStats *)self)->obj60, p[0], p[1]);
     if (self[0x35] == 0) {
         if (gMatch->leftBatter == 1) p = Layout_GetPlace(FILE_env_game_season_info, 0x4000018C);
         else p = Layout_GetPlace(FILE_env_game_season_info, 0x4000017C);
@@ -1013,7 +1054,7 @@ void PauseStats_UpdatePlace(void * self_) {
         if ((*(u8 **)gAtBat)[0x375D8] == 1) p = Layout_GetPlace(FILE_env_game_season_info, 0x40000198);
         else p = Layout_GetPlace(FILE_env_game_season_info, 0x40000170);
     }
-    Pane_SetPosXY(self + 0x350, p[0], p[1]);
+    Pane_SetPosXY(((PauseStats *)self)->obj350, p[0], p[1]);
     if (self[0x35] == 0) {
         if (gMatch->leftBatter == 1) p = Layout_GetPlace(FILE_env_game_season_info, 0x40000188);
         else p = Layout_GetPlace(FILE_env_game_season_info, 0x40000178);
@@ -1021,25 +1062,25 @@ void PauseStats_UpdatePlace(void * self_) {
         if ((*(u8 **)gAtBat)[0x375D8] == 1) p = Layout_GetPlace(FILE_env_game_season_info, 0x4000019C);
         else p = Layout_GetPlace(FILE_env_game_season_info, 0x4000016C);
     }
-    Pane_SetPosXY(self + 0x460, p[0], p[1]);
+    Pane_SetPosXY(((PauseStats *)self)->obj460, p[0], p[1]);
     p = Layout_GetArea(FILE_env_game_season_info, 0x400001A4);
     x = p[0] + Pane_GetWorldX(self + 0x460);
     y = p[1] + Pane_GetWorldY(self + 0x460);
     {
         f32 x2 = p[2] + (p[0] + Pane_GetWorldX(self + 0x460));
         f32 y2 = p[3] + (p[1] + Pane_GetWorldY(self + 0x460));
-        Pane_SetTreeRect(self + 0x780, Math_SetRect(buf, x, y, x2, y2));
+        Pane_SetTreeRect(((PauseStats *)self)->obj780, Math_SetRect(buf, x, y, x2, y2));
     }
     Pane_SetRectTransformed(self + 0x780, 1);
     if ((*(u8 **)gAtBat)[0x375D8] == 1) {
-        Pane_SetX(self + 0xB80, *(f32 *)(self + 0xD78));
-        Pane_SetY(self + 0xB80, *(f32 *)(self + 0xD84));
+        Pane_SetX(((PauseStats *)self)->objB80, ((PauseStats *)self)->unkD78);
+        Pane_SetY(self + 0xB80, ((PauseStats *)self)->unkD84);
     } else if (gMatch->leftBatter == 1) {
-        Pane_SetX(self + 0xB80, *(f32 *)(self + 0xD70));
-        Pane_SetY(self + 0xB80, *(f32 *)(self + 0xD7C));
+        Pane_SetX(((PauseStats *)self)->objB80, ((PauseStats *)self)->unkD70);
+        Pane_SetY(self + 0xB80, ((PauseStats *)self)->unkD7C);
     } else if (gMatch->leftBatter == 0) {
-        Pane_SetX(self + 0xB80, *(f32 *)(self + 0xD74));
-        Pane_SetY(self + 0xB80, *(f32 *)(self + 0xD80));
+        Pane_SetX(((PauseStats *)self)->objB80, ((PauseStats *)self)->unkD74);
+        Pane_SetY(self + 0xB80, ((PauseStats *)self)->unkD80);
     }
     for (i = 0; i < 5; i++) {
         s16 *q = (s16 *)((s32 (*)(void *, s32, s32, s32))PauseStats_GetNumberPlace)(self, self[0x35], i, 0);

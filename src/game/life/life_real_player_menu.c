@@ -41,11 +41,62 @@ typedef struct LifeRealPlayerMenu {
     u8 pad0[0x2B98];
     /* 2B98 */ s32 unk2B98;
     /* 2B9C */ s32 unk2B9C;
-    u8 pad2BA0[0xC];
+    /* 2BA0 */ s32 unk2BA0;
+    /* 2BA4 */ s32 unk2BA4;
+    /* 2BA8 */ u8 pad2BA8[0x4];
     /* 2BAC */ s32 unk2BAC;
-    u8 pad2BB0[0x2B0];
+    /* 2BB0 */ s32 unk2BB0;
+    /* 2BB4 */ u8 obj2BB4[0xEC];
+    /* 2CA0 */ u8 obj2CA0[0xE0];
+    /* 2D80 */ u8 obj2D80[0xE0];
     /* 2E60 */ s32 seasonTeamPicker;
-    u8 pad2E64[0xBC];
+    /* 2E64 */ void *unk2E64;
+    /* 2E68 */ void *unk2E68;
+    /* 2E6C */ void *unk2E6C;
+    /* 2E70 */ s32 unk2E70;
+    /* 2E74 */ s32 unk2E74;
+    /* 2E78 */ s32 unk2E78;
+    /* 2E7C */ s32 unk2E7C;
+    /* 2E80 */ s32 unk2E80;
+    /* 2E84 */ s32 unk2E84;
+    /* 2E88 */ s32 unk2E88;
+    /* 2E8C */ s32 unk2E8C;
+    /* 2E90 */ s32 unk2E90;
+    /* 2E94 */ s32 unk2E94;
+    /* 2E98 */ s32 unk2E98;
+    /* 2E9C */ s32 unk2E9C;
+    /* 2EA0 */ s32 unk2EA0;
+    /* 2EA4 */ s32 unk2EA4;
+    /* 2EA8 */ s32 unk2EA8;
+    /* 2EAC */ s32 unk2EAC;
+    /* 2EB0 */ s32 unk2EB0;
+    /* 2EB4 */ s32 unk2EB4;
+    /* 2EB8 */ s32 unk2EB8;
+    /* 2EBC */ s32 unk2EBC;
+    /* 2EC0 */ s32 unk2EC0;
+    /* 2EC4 */ s32 unk2EC4;
+    /* 2EC8 */ s32 unk2EC8;
+    /* 2ECC */ s32 unk2ECC;
+    /* 2ED0 */ s32 unk2ED0;
+    /* 2ED4 */ s32 unk2ED4;
+    /* 2ED8 */ s32 unk2ED8;
+    /* 2EDC */ s32 unk2EDC;
+    /* 2EE0 */ s32 unk2EE0;
+    /* 2EE4 */ s32 unk2EE4;
+    /* 2EE8 */ s32 unk2EE8;
+    /* 2EEC */ s32 unk2EEC;
+    /* 2EF0 */ s32 unk2EF0;
+    /* 2EF4 */ s32 unk2EF4;
+    /* 2EF8 */ s32 unk2EF8;
+    /* 2EFC */ s32 unk2EFC;
+    /* 2F00 */ s32 unk2F00;
+    /* 2F04 */ s32 unk2F04;
+    /* 2F08 */ s32 unk2F08;
+    /* 2F0C */ s32 unk2F0C;
+    /* 2F10 */ void *unk2F10;
+    /* 2F14 */ void *unk2F14;
+    /* 2F18 */ s32 unk2F18;
+    /* 2F1C */ u8 pad2F1C[0x4];
 } LifeRealPlayerMenu;
 typedef struct { u8 a; u8 b; } Pair29E20;
 extern void *lbl_1_data_134328[];
@@ -156,57 +207,57 @@ void *LifeRealPlayerMenu_Create(void *arg0) {
     u8 *p = (u8 *)arg0;
     SeasonScreen_Create(arg0);
     *(void **)arg0 = lbl_1_data_134328;
-    *(s32 *)(p + 0x2BAC) = 0;
-    *(s32 *)(p + 0x2BB0) = 2;
-    Player_Create(p + 0x2BB4);
-    Pane_Create(p + 0x2CA0);
-    Pane_Create(p + 0x2D80);
-    *(s32 *)(p + 0x2E60) = 0;
-    *(s32 *)(p + 0x2E64) = 0;
-    *(s32 *)(p + 0x2E68) = 0;
-    *(s32 *)(p + 0x2E6C) = 0;
-    *(s32 *)(p + 0x2F10) = 0;
-    *(s32 *)(p + 0x2F14) = 0;
-    *(s32 *)(p + 0x2E70) = 0;
-    *(s32 *)(p + 0x2E74) = 0;
-    *(s32 *)(p + 0x2E78) = 0;
-    *(s32 *)(p + 0x2E7C) = 0;
-    *(s32 *)(p + 0x2E80) = 0;
-    *(s32 *)(p + 0x2E84) = 0;
-    *(s32 *)(p + 0x2E88) = 0;
-    *(s32 *)(p + 0x2E8C) = 0;
-    *(s32 *)(p + 0x2E90) = 0;
-    *(s32 *)(p + 0x2E94) = 0;
-    *(s32 *)(p + 0x2E98) = 0;
-    *(s32 *)(p + 0x2E9C) = 0;
-    *(s32 *)(p + 0x2EA0) = 0;
-    *(s32 *)(p + 0x2EA4) = 0;
-    *(s32 *)(p + 0x2EA8) = 0;
-    *(s32 *)(p + 0x2EAC) = 0;
-    *(s32 *)(p + 0x2EB0) = 0;
-    *(s32 *)(p + 0x2EB4) = 0;
-    *(s32 *)(p + 0x2EB8) = 0;
-    *(s32 *)(p + 0x2EBC) = 0;
-    *(s32 *)(p + 0x2EC0) = 0;
-    *(s32 *)(p + 0x2EC4) = 0;
-    *(s32 *)(p + 0x2EC8) = 0;
-    *(s32 *)(p + 0x2ECC) = 0;
-    *(s32 *)(p + 0x2ED0) = 0;
-    *(s32 *)(p + 0x2ED4) = 0;
-    *(s32 *)(p + 0x2ED8) = 0;
-    *(s32 *)(p + 0x2EDC) = 0;
-    *(s32 *)(p + 0x2EE0) = 0;
-    *(s32 *)(p + 0x2EE4) = 0;
-    *(s32 *)(p + 0x2EE8) = 0;
-    *(s32 *)(p + 0x2EEC) = 0;
-    *(s32 *)(p + 0x2EF0) = 0;
-    *(s32 *)(p + 0x2EF4) = 0;
-    *(s32 *)(p + 0x2EF8) = 0;
-    *(s32 *)(p + 0x2EFC) = 0;
-    *(s32 *)(p + 0x2F00) = 0;
-    *(s32 *)(p + 0x2F04) = 0;
-    *(s32 *)(p + 0x2F08) = 0;
-    *(s32 *)(p + 0x2F0C) = 0;
+    ((LifeRealPlayerMenu *)p)->unk2BAC = 0;
+    ((LifeRealPlayerMenu *)p)->unk2BB0 = 2;
+    Player_Create(((LifeRealPlayerMenu *)p)->obj2BB4);
+    Pane_Create(((LifeRealPlayerMenu *)p)->obj2CA0);
+    Pane_Create(((LifeRealPlayerMenu *)p)->obj2D80);
+    ((LifeRealPlayerMenu *)p)->seasonTeamPicker = 0;
+    *(s32 *)((u8 *)&((LifeRealPlayerMenu *)p)->unk2E64) = 0;
+    *(s32 *)((u8 *)&((LifeRealPlayerMenu *)p)->unk2E68) = 0;
+    *(s32 *)((u8 *)&((LifeRealPlayerMenu *)p)->unk2E6C) = 0;
+    *(s32 *)((u8 *)&((LifeRealPlayerMenu *)p)->unk2F10) = 0;
+    *(s32 *)((u8 *)&((LifeRealPlayerMenu *)p)->unk2F14) = 0;
+    ((LifeRealPlayerMenu *)p)->unk2E70 = 0;
+    ((LifeRealPlayerMenu *)p)->unk2E74 = 0;
+    ((LifeRealPlayerMenu *)p)->unk2E78 = 0;
+    ((LifeRealPlayerMenu *)p)->unk2E7C = 0;
+    ((LifeRealPlayerMenu *)p)->unk2E80 = 0;
+    ((LifeRealPlayerMenu *)p)->unk2E84 = 0;
+    ((LifeRealPlayerMenu *)p)->unk2E88 = 0;
+    ((LifeRealPlayerMenu *)p)->unk2E8C = 0;
+    ((LifeRealPlayerMenu *)p)->unk2E90 = 0;
+    ((LifeRealPlayerMenu *)p)->unk2E94 = 0;
+    ((LifeRealPlayerMenu *)p)->unk2E98 = 0;
+    ((LifeRealPlayerMenu *)p)->unk2E9C = 0;
+    ((LifeRealPlayerMenu *)p)->unk2EA0 = 0;
+    ((LifeRealPlayerMenu *)p)->unk2EA4 = 0;
+    ((LifeRealPlayerMenu *)p)->unk2EA8 = 0;
+    ((LifeRealPlayerMenu *)p)->unk2EAC = 0;
+    ((LifeRealPlayerMenu *)p)->unk2EB0 = 0;
+    ((LifeRealPlayerMenu *)p)->unk2EB4 = 0;
+    ((LifeRealPlayerMenu *)p)->unk2EB8 = 0;
+    ((LifeRealPlayerMenu *)p)->unk2EBC = 0;
+    ((LifeRealPlayerMenu *)p)->unk2EC0 = 0;
+    ((LifeRealPlayerMenu *)p)->unk2EC4 = 0;
+    ((LifeRealPlayerMenu *)p)->unk2EC8 = 0;
+    ((LifeRealPlayerMenu *)p)->unk2ECC = 0;
+    ((LifeRealPlayerMenu *)p)->unk2ED0 = 0;
+    ((LifeRealPlayerMenu *)p)->unk2ED4 = 0;
+    ((LifeRealPlayerMenu *)p)->unk2ED8 = 0;
+    ((LifeRealPlayerMenu *)p)->unk2EDC = 0;
+    ((LifeRealPlayerMenu *)p)->unk2EE0 = 0;
+    ((LifeRealPlayerMenu *)p)->unk2EE4 = 0;
+    ((LifeRealPlayerMenu *)p)->unk2EE8 = 0;
+    ((LifeRealPlayerMenu *)p)->unk2EEC = 0;
+    ((LifeRealPlayerMenu *)p)->unk2EF0 = 0;
+    ((LifeRealPlayerMenu *)p)->unk2EF4 = 0;
+    ((LifeRealPlayerMenu *)p)->unk2EF8 = 0;
+    ((LifeRealPlayerMenu *)p)->unk2EFC = 0;
+    ((LifeRealPlayerMenu *)p)->unk2F00 = 0;
+    ((LifeRealPlayerMenu *)p)->unk2F04 = 0;
+    ((LifeRealPlayerMenu *)p)->unk2F08 = 0;
+    ((LifeRealPlayerMenu *)p)->unk2F0C = 0;
     return arg0;
 }
 
@@ -220,21 +271,21 @@ extern "C" void *LifeRealPlayerMenu_Destroy(void *arg0, s32 arg1) {
         s32 off;
         s32 i;
         *(void **)arg0 = lbl_1_data_134328;
-        if (*(VObjDel44E4D4 **)((u8 *)arg0 + 0x2E64) != 0) {
-            delete *(VObjDel44E4D4 **)((u8 *)arg0 + 0x2E64);
-            *(VObjDel44E4D4 **)((u8 *)arg0 + 0x2E64) = 0;
+        if (((VObjDel44E4D4 *)((LifeRealPlayerMenu *)arg0)->unk2E64) != 0) {
+            delete ((VObjDel44E4D4 *)((LifeRealPlayerMenu *)arg0)->unk2E64);
+            *(VObjDel44E4D4 **)((u8 *)&((LifeRealPlayerMenu *)arg0)->unk2E64) = 0;
         }
-        if (*(VObjDel44E4D4 **)((u8 *)arg0 + 0x2E68) != 0) {
-            delete *(VObjDel44E4D4 **)((u8 *)arg0 + 0x2E68);
-            *(VObjDel44E4D4 **)((u8 *)arg0 + 0x2E68) = 0;
+        if (((VObjDel44E4D4 *)((LifeRealPlayerMenu *)arg0)->unk2E68) != 0) {
+            delete ((VObjDel44E4D4 *)((LifeRealPlayerMenu *)arg0)->unk2E68);
+            *(VObjDel44E4D4 **)((u8 *)&((LifeRealPlayerMenu *)arg0)->unk2E68) = 0;
         }
-        if (*(VObjDel44E4D4 **)((u8 *)arg0 + 0x2E6C) != 0) {
-            delete *(VObjDel44E4D4 **)((u8 *)arg0 + 0x2E6C);
-            *(VObjDel44E4D4 **)((u8 *)arg0 + 0x2E6C) = 0;
+        if (((VObjDel44E4D4 *)((LifeRealPlayerMenu *)arg0)->unk2E6C) != 0) {
+            delete ((VObjDel44E4D4 *)((LifeRealPlayerMenu *)arg0)->unk2E6C);
+            *(VObjDel44E4D4 **)((u8 *)&((LifeRealPlayerMenu *)arg0)->unk2E6C) = 0;
         }
-        if (*(VObjDel44E4D4 **)((u8 *)arg0 + 0x2F10) != 0) {
-            delete *(VObjDel44E4D4 **)((u8 *)arg0 + 0x2F10);
-            *(VObjDel44E4D4 **)((u8 *)arg0 + 0x2F10) = 0;
+        if (((VObjDel44E4D4 *)((LifeRealPlayerMenu *)arg0)->unk2F10) != 0) {
+            delete ((VObjDel44E4D4 *)((LifeRealPlayerMenu *)arg0)->unk2F10);
+            *(VObjDel44E4D4 **)((u8 *)&((LifeRealPlayerMenu *)arg0)->unk2F10) = 0;
         }
         for (i = 0, off = 0; i < 0x28; i++, off += 4) {
             if (*(VObjDel44E4D4 **)((u8 *)arg0 + off + 0x2E70) != 0) {
@@ -242,9 +293,9 @@ extern "C" void *LifeRealPlayerMenu_Destroy(void *arg0, s32 arg1) {
                 *(VObjDel44E4D4 **)((u8 *)arg0 + off + 0x2E70) = 0;
             }
         }
-        Pane_Destroy((u8 *)arg0 + 0x2D80, -1);
-        Pane_Destroy((u8 *)arg0 + 0x2CA0, -1);
-        Player_Destroy((u8 *)arg0 + 0x2BB4, -1);
+        Pane_Destroy(((LifeRealPlayerMenu *)arg0)->obj2D80, -1);
+        Pane_Destroy(((LifeRealPlayerMenu *)arg0)->obj2CA0, -1);
+        Player_Destroy(((LifeRealPlayerMenu *)arg0)->obj2BB4, -1);
         SeasonScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -352,18 +403,18 @@ extern "C" void LifeRealPlayerMenu_Update(void *selfv) {
     u8 *p = (u8 *)selfv;
     Screen_Update(self);
     if (LifeRealPlayerMenu_ReadTeamButtons((char *)self) != 0) {
-        PlayerCard_SetInputLocked(*(void **)(p + 0x2F14), 1);
-        PlayerCard_SetVisible(*(void **)(p + 0x2F14), 0);
+        PlayerCard_SetInputLocked(((LifeRealPlayerMenu *)p)->unk2F14, 1);
+        PlayerCard_SetVisible(((LifeRealPlayerMenu *)p)->unk2F14, 0);
         Sound_PlayEffect(Engine_GetSound(), 0x100E);
-        *(s32 *)(p + 0x2BB0) = 0;
+        ((LifeRealPlayerMenu *)p)->unk2BB0 = 0;
         Screen_SetState(self, 0xF);
     } else if (self->vfF0() != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        *(s32 *)(p + 0x2B9C) = lbl_1_rodata_29E70[*(s32 *)(p + 0x2BA4)][*(s32 *)(p + 0x2BA0)];
-        (*(Obj2C44 **)(p + 0x2F10))->vf10(1);
-        s16 *pos = Layout_GetPlace(FILE_mylife_active_player_select, *(s32 *)(p + 0x2F18));
-        Pane_SetPosXY(*(void **)(p + 0x2F10), (f32)pos[0] + 100.0f * (f32)*(s32 *)(p + 0x2BA0) - 5.0f,
-                    (f32)pos[1] + 30.0f * (f32)*(s32 *)(p + 0x2BA4) - 5.0f);
+        ((LifeRealPlayerMenu *)p)->unk2B9C = lbl_1_rodata_29E70[((LifeRealPlayerMenu *)p)->unk2BA4][((LifeRealPlayerMenu *)p)->unk2BA0];
+        (((Obj2C44 *)((LifeRealPlayerMenu *)p)->unk2F10))->vf10(1);
+        s16 *pos = Layout_GetPlace(FILE_mylife_active_player_select, ((LifeRealPlayerMenu *)p)->unk2F18);
+        Pane_SetPosXY(((LifeRealPlayerMenu *)p)->unk2F10, (f32)pos[0] + 100.0f * (f32)((LifeRealPlayerMenu *)p)->unk2BA0 - 5.0f,
+                    (f32)pos[1] + 30.0f * (f32)((LifeRealPlayerMenu *)p)->unk2BA4 - 5.0f);
         self->vfF4();
     } else if (Input_IsCancelPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
@@ -374,7 +425,7 @@ extern "C" void LifeRealPlayerMenu_Update(void *selfv) {
         Player_Create(&a);
         Memory_Clear(&a, 0xE4);
         {
-            const Ret4141E0 &tmp = self->vfFC(*(s32 *)(p + 0x2B98), *(s32 *)(p + 0x2B9C));
+            const Ret4141E0 &tmp = self->vfFC(((LifeRealPlayerMenu *)p)->unk2B98, ((LifeRealPlayerMenu *)p)->unk2B9C);
             Player_Copy(&a, (void *)&tmp);
             Player_Destroy((void *)&tmp, -1);
         }
@@ -387,7 +438,7 @@ extern "C" void LifeRealPlayerMenu_Update(void *selfv) {
         self->vfC0(0x144, 0);
         Player_Destroy(&a, -1);
     } else if (Input_IsDataPressed(0) != 0) {
-        if (lbl_1_rodata_14CF4 != (lbl_1_rodata_14CF4 & Player_GetSavedNameLetter(p + 0x2BB4, 0))) {
+        if (lbl_1_rodata_14CF4 != (lbl_1_rodata_14CF4 & Player_GetSavedNameLetter(((LifeRealPlayerMenu *)p)->obj2BB4, 0))) {
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             self->vf64();
         }
@@ -399,7 +450,7 @@ extern "C" void LifeRealPlayerMenu_Update(void *selfv) {
 /* Takes the chosen player and his team for MLB Life. */
 void LifeRealPlayerMenu_KeepChoice(void *arg0) {
     void *p = Life_GetNewPlayer();
-    Player_Pack(p, (u8 *)arg0 + 0x2BB4);
+    Player_Pack(p, ((LifeRealPlayerMenu *)arg0)->obj2BB4);
     Life_SetPlayerId(Player_GetId((void *)((s32)arg0 + 0x2BB4)));
     Player_GetTeam((void *)Life_GetPlayerId());
     Season_SetUserTeam();
@@ -495,19 +546,19 @@ void PlayerCard_SetSideByPosition(void *);
 /* Shows the card of the player under the cursor. */
 extern "C" void LifeRealPlayerMenu_ShowPlayer(VObj4141E0 *arg0) {
     u8 *p = (u8 *)arg0;
-    memset(p + 0x2BB4, 0, 0xE4);
+    memset(((LifeRealPlayerMenu *)p)->obj2BB4, 0, 0xE4);
     {
-        const Ret4141E0 &tmp = arg0->vfFC(*(s32 *)(p + 0x2B98), *(s32 *)(p + 0x2B9C));
+        const Ret4141E0 &tmp = arg0->vfFC(((LifeRealPlayerMenu *)p)->unk2B98, ((LifeRealPlayerMenu *)p)->unk2B9C);
         Player_Copy(p + 0x2BB4, (void *)&tmp);
         Player_Destroy((void *)&tmp, -1);
     }
     if (lbl_1_rodata_14CF4 == (lbl_1_rodata_14CF4 & Player_GetSavedNameLetter(p + 0x2BB4, 0))) {
-        PlayerCard_SetVisible(*(void **)(p + 0x2F14), 0);
-        PlayerCard_SetInputLocked(*(void **)(p + 0x2F14), 1);
+        PlayerCard_SetVisible(((LifeRealPlayerMenu *)p)->unk2F14, 0);
+        PlayerCard_SetInputLocked(((LifeRealPlayerMenu *)p)->unk2F14, 1);
     } else {
-        PlayerCard_SetPlayer(*(void **)(p + 0x2F14), p + 0x2BB4);
-        PlayerCard_SetVisible(*(void **)(p + 0x2F14), 1);
-        PlayerCard_SetInputLocked(*(void **)(p + 0x2F14), 0);
+        PlayerCard_SetPlayer(((LifeRealPlayerMenu *)p)->unk2F14, p + 0x2BB4);
+        PlayerCard_SetVisible(((LifeRealPlayerMenu *)p)->unk2F14, 1);
+        PlayerCard_SetInputLocked(((LifeRealPlayerMenu *)p)->unk2F14, 0);
         PlayerSheet_ShowPlayer(fn_1_E4E08(arg0), p + 0x2BB4);
     }
     if (Player_IsUsed(p + 0x2BB4) != 0) {
@@ -519,8 +570,8 @@ extern "C" void LifeRealPlayerMenu_ShowPlayer(VObj4141E0 *arg0) {
 #pragma use_lmw_stmw on
 /* Moves the cursor over the players and jumps the empty places. */
 extern "C" s32 LifeRealPlayerMenu_MoveCursor(void *arg0) {
-    s32 row = *(s32 *)((u8 *)arg0 + 0x2BA0);
-    s32 col = *(s32 *)((u8 *)arg0 + 0x2BA4);
+    s32 row = ((LifeRealPlayerMenu *)arg0)->unk2BA0;
+    s32 col = ((LifeRealPlayerMenu *)arg0)->unk2BA4;
     s32 dir;
     s32 count;
     s32 moved = 0;
@@ -579,8 +630,8 @@ extern "C" s32 LifeRealPlayerMenu_MoveCursor(void *arg0) {
             }
         }
     }
-    *(s32 *)((u8 *)arg0 + 0x2BA0) = row;
-    *(s32 *)((u8 *)arg0 + 0x2BA4) = col;
+    ((LifeRealPlayerMenu *)arg0)->unk2BA0 = row;
+    ((LifeRealPlayerMenu *)arg0)->unk2BA4 = col;
     return moved;
 }
 #pragma use_lmw_stmw reset
@@ -684,7 +735,7 @@ extern "C" void LifeRealPlayerMenu_ShowTeam(void *selfv) {
     s32 j;
     Player_Create(&a);
     Memory_Clear(&a, 0xE4);
-    if (*(const s32 *)((u8 *)self + 0x2B98) <= 0x1D) {
+    if (*(const s32 *)((u8 *)&((LifeRealPlayerMenu *)self)->unk2B98) <= 0x1D) {
         self->count = Roster_CountPlayers(self->mode);
         Match_LoadClubPlayers(0, (u8)Season_GetClubId(self->mode));
         for (i = 0; i < self->count; i++) {
@@ -726,19 +777,19 @@ extern "C" void LifeRealPlayerMenu_ShowTeam(void *selfv) {
 /* Shows the cursor when the screen is in. */
 extern "C" void LifeRealPlayerMenu_EndEnter(u8 *self) {
     s16 *p;
-    (*(VObj415024 **)(self + 0x2F10))->vf10(1);
-    p = Layout_GetPlace(FILE_mylife_active_player_select, *(s32 *)(self + 0x2F18));
-    Pane_SetPosXY(*(void **)(self + 0x2F10),
-                (f32)p[0] + 100.0f * (f32)*(s32 *)(self + 0x2BA0) - 5.0f,
-                (f32)p[1] + 30.0f * (f32)*(s32 *)(self + 0x2BA4) - 5.0f);
-    PlayerCard_SetInputLocked(*(void **)(self + 0x2F14), 0);
+    (((VObj415024 *)((LifeRealPlayerMenu *)self)->unk2F10))->vf10(1);
+    p = Layout_GetPlace(FILE_mylife_active_player_select, ((LifeRealPlayerMenu *)self)->unk2F18);
+    Pane_SetPosXY(((LifeRealPlayerMenu *)self)->unk2F10,
+                (f32)p[0] + 100.0f * (f32)((LifeRealPlayerMenu *)self)->unk2BA0 - 5.0f,
+                (f32)p[1] + 30.0f * (f32)((LifeRealPlayerMenu *)self)->unk2BA4 - 5.0f);
+    PlayerCard_SetInputLocked(((LifeRealPlayerMenu *)self)->unk2F14, 0);
 }
 #pragma fp_contract on
 #pragma cplusplus reset
 
 /* Stops the player's card when the screen starts to leave. */
 void LifeRealPlayerMenu_OnLeave(void *arg0) {
-    PlayerCard_SetInputLocked(*(void **)((u8 *)arg0 + 0x2F14), 1);
+    PlayerCard_SetInputLocked(((LifeRealPlayerMenu *)arg0)->unk2F14, 1);
 }
 /* constant of LifeRealPlayerMenu_UpdateTeamSlide, which uses the same pool before this function */
 static const f32 kZero414710[1] = { 0.0f };
@@ -852,7 +903,7 @@ void LifeRealPlayerMenu_BuildParts(void * self_) {
 
 /* Builds the list of teams at the top. */
 void LifeRealPlayerMenu_BuildTeamPicker(void *arg0) {
-    *(void **)((char *)arg0 + 0x2E60) = SeasonTeamPicker_New(arg0, (void *)Screen_GetLayer(arg0, 3), 7);
+    *(void **)((u8 *)&((LifeRealPlayerMenu *)arg0)->seasonTeamPicker) = SeasonTeamPicker_New(arg0, (void *)Screen_GetLayer(arg0, 3), 7);
     SeasonTeamPicker_AddAllTeams();
 }
 #pragma cplusplus on

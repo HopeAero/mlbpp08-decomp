@@ -38,7 +38,7 @@
 typedef struct SeasonModeTask {
     u8 pad0[0x38];
     /* 38 */ s32 unk38;
-    u8 pad3C[0x4];
+    /* 003C */ void *unk3C;
 } SeasonModeTask;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
@@ -206,51 +206,61 @@ extern "C" void *OfficeGameWeather_Create(void *arg0, void *arg1, void *arg2) {
     return arg0;
 }
 
+typedef struct OfficeGameWeather {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ void *unkDC;
+    /* 00E0 */ void *unkE0;
+    /* 00E4 */ void *unkE4;
+    /* 00E8 */ void *unkE8;
+    /* 00EC */ void *unkEC;
+    /* 00F0 */ void *unkF0;
+    /* 00F4 */ void *unkF4;
+} OfficeGameWeather;
 extern "C" void *OfficeGameWeather_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_15F3F0);
         VObj08 *o;
-        o = *(VObj08 **)((char *)arg0 + 0xDC);
+        o = ((VObj08 *)((OfficeGameWeather *)arg0)->unkDC);
         if (o != 0) {
             if (o != 0) {
                 o->vf08(1);
             }
-            *(VObj08 **)((char *)arg0 + 0xDC) = 0;
+            *(VObj08 **)((u8 *)&((OfficeGameWeather *)arg0)->unkDC) = 0;
         }
-        o = *(VObj08 **)((char *)arg0 + 0xE8);
+        o = ((VObj08 *)((OfficeGameWeather *)arg0)->unkE8);
         if (o != 0) {
             if (o != 0) {
                 o->vf08(1);
             }
-            *(VObj08 **)((char *)arg0 + 0xE8) = 0;
+            *(VObj08 **)((u8 *)&((OfficeGameWeather *)arg0)->unkE8) = 0;
         }
-        o = *(VObj08 **)((char *)arg0 + 0xF0);
+        o = ((VObj08 *)((OfficeGameWeather *)arg0)->unkF0);
         if (o != 0) {
             if (o != 0) {
                 o->vf08(1);
             }
-            *(VObj08 **)((char *)arg0 + 0xF0) = 0;
+            *(VObj08 **)((u8 *)&((OfficeGameWeather *)arg0)->unkF0) = 0;
         }
-        o = *(VObj08 **)((char *)arg0 + 0xEC);
+        o = ((VObj08 *)((OfficeGameWeather *)arg0)->unkEC);
         if (o != 0) {
             if (o != 0) {
                 o->vf08(1);
             }
-            *(VObj08 **)((char *)arg0 + 0xEC) = 0;
+            *(VObj08 **)((u8 *)&((OfficeGameWeather *)arg0)->unkEC) = 0;
         }
-        o = *(VObj08 **)((char *)arg0 + 0xE0);
+        o = ((VObj08 *)((OfficeGameWeather *)arg0)->unkE0);
         if (o != 0) {
             if (o != 0) {
                 o->vf08(1);
             }
-            *(VObj08 **)((char *)arg0 + 0xE0) = 0;
+            *(VObj08 **)((u8 *)&((OfficeGameWeather *)arg0)->unkE0) = 0;
         }
-        o = *(VObj08 **)((char *)arg0 + 0xE4);
+        o = ((VObj08 *)((OfficeGameWeather *)arg0)->unkE4);
         if (o != 0) {
             if (o != 0) {
                 o->vf08(1);
             }
-            *(VObj08 **)((char *)arg0 + 0xE4) = 0;
+            *(VObj08 **)((u8 *)&((OfficeGameWeather *)arg0)->unkE4) = 0;
         }
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -275,62 +285,62 @@ extern "C" s32 OfficeGameWeather_Build(void *self_) {
     u32 num;
     u8 *self = (u8 *)self_;
     B696928 v1;
-    num = (*(P696928 **)(self + 0xf4))->x8;
-    *(void **)(self + 0xdc) = ((void *(*)(void *, s32))Screen_CreatePanel)(self, 0);
+    num = (((P696928 *)((OfficeGameWeather *)self)->unkF4))->x8;
+    ((OfficeGameWeather *)self)->unkDC = ((void *(*)(void *, s32))Screen_CreatePanel)(self, 0);
     OfficeGameWeather_GetPanelSize(&v1);
-    (*(D696928 **)(self + 0xdc))->f3c(v1.v[0], v1.v[1]);
-    Pane_SetRoot(*(void **)(self + 0xdc), 0);
-    Panel_SetOpacity(*(void **)(self + 0xdc), 0.75f);
+    (((D696928 *)((OfficeGameWeather *)self)->unkDC))->f3c(v1.v[0], v1.v[1]);
+    Pane_SetRoot(((OfficeGameWeather *)self)->unkDC, 0);
+    Panel_SetOpacity(((OfficeGameWeather *)self)->unkDC, 0.75f);
     B696928 v2;
     Math_ClearVec4(v2.v);
     Layout_LoadPoint(&v2, FILE_season_main, 0x4004f530);
-    *(void **)(self + 0xf0) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile(*(void **)(self + 0xf0), FILE_season_main, 0x4004f700);
-    SurfBuilder_AddFromFile(*(void **)(self + 0xf0), FILE_season_main, 0x4004f870);
-    SurfBuilder_AddFromFileAt(*(void **)(self + 0xf0), FILE_season_main,
-        monthTex696928[(*(P696928 **)(self + 0xf4))->x4], (s16)v2.v[0], (s16)v2.v[1]);
-    SurfBuilder_AddFromFile(*(void **)(self + 0xf0), FILE_season_main, halfDayTex696928[num / 1200]);
+    ((OfficeGameWeather *)self)->unkF0 = SurfBuilder_Create(0x40);
+    SurfBuilder_AddFromFile(((OfficeGameWeather *)self)->unkF0, FILE_season_main, 0x4004f700);
+    SurfBuilder_AddFromFile(((OfficeGameWeather *)self)->unkF0, FILE_season_main, 0x4004f870);
+    SurfBuilder_AddFromFileAt(((OfficeGameWeather *)self)->unkF0, FILE_season_main,
+        monthTex696928[(((P696928 *)((OfficeGameWeather *)self)->unkF4))->x4], (s16)v2.v[0], (s16)v2.v[1]);
+    SurfBuilder_AddFromFile(((OfficeGameWeather *)self)->unkF0, FILE_season_main, halfDayTex696928[num / 1200]);
     void *p = Memory_New(0x100);
     if (p != 0) p = Picture_Create(p);
-    *(void **)(self + 0xec) = p;
+    ((OfficeGameWeather *)self)->unkEC = p;
     Screen_AttachNode(p, self);
-    Pane_SetRoot(*(void **)(self + 0xec), 0);
+    Pane_SetRoot(((OfficeGameWeather *)self)->unkEC, 0);
     {
-        s32 x = (s32)SurfBuilder_Build(*(void **)(self + 0xf0), 1);
-        Picture_Load(*(void **)(self + 0xec), FILE_season_main, x);
+        s32 x = (s32)SurfBuilder_Build(((OfficeGameWeather *)self)->unkF0, 1);
+        Picture_Load(((OfficeGameWeather *)self)->unkEC, FILE_season_main, x);
     }
     Layout_LoadPoint(&v2, FILE_season_main, 0x4004f54c);
-    *(void **)(self + 0xe0) = NumberText_Create(self, 2, 0x10);
-    NumberText_SetAlign(*(void **)(self + 0xe0), 1);
-    Pane_SetRoot(*(void **)(self + 0xe0), 0);
+    ((OfficeGameWeather *)self)->unkE0 = NumberText_Create(self, 2, 0x10);
+    NumberText_SetAlign(((OfficeGameWeather *)self)->unkE0, 1);
+    Pane_SetRoot(((OfficeGameWeather *)self)->unkE0, 0);
     if (num % 1200 == 0) {
-        NumberText_SetValue(*(void **)(self + 0xe0), 0xc, 1, 0);
+        NumberText_SetValue(((OfficeGameWeather *)self)->unkE0, 0xc, 1, 0);
     } else {
-        NumberText_SetValue(*(void **)(self + 0xe0), num % 1200 / 100, 1, 0);
+        NumberText_SetValue(((OfficeGameWeather *)self)->unkE0, num % 1200 / 100, 1, 0);
     }
-    ((void (*)(void *, void *))Pane_SetPos)(*(void **)(self + 0xe0), &v2);
-    NumberText_SetColor(*(void **)(self + 0xe0), 3);
+    ((void (*)(void *, void *))Pane_SetPos)(((OfficeGameWeather *)self)->unkE0, &v2);
+    NumberText_SetColor(((OfficeGameWeather *)self)->unkE0, 3);
     Layout_LoadPoint(&v2, FILE_season_main, 0x4004f544);
-    *(void **)(self + 0xe4) = NumberText_Create(self, 2, 2);
-    NumberText_SetAlign(*(void **)(self + 0xe4), 1);
-    Pane_SetRoot(*(void **)(self + 0xe4), 0);
-    NumberText_SetValue(*(void **)(self + 0xe4), num % 100, 2, 0);
-    ((void (*)(void *, void *))Pane_SetPos)(*(void **)(self + 0xe4), &v2);
-    NumberText_SetColor(*(void **)(self + 0xe4), 3);
-    *(void **)(self + 0xe8) = SeasonTeamCell_New(self, 1, 0);
-    Pane_SetRoot(*(void **)(self + 0xe8), 0);
+    ((OfficeGameWeather *)self)->unkE4 = NumberText_Create(self, 2, 2);
+    NumberText_SetAlign(((OfficeGameWeather *)self)->unkE4, 1);
+    Pane_SetRoot(((OfficeGameWeather *)self)->unkE4, 0);
+    NumberText_SetValue(((OfficeGameWeather *)self)->unkE4, num % 100, 2, 0);
+    ((void (*)(void *, void *))Pane_SetPos)(((OfficeGameWeather *)self)->unkE4, &v2);
+    NumberText_SetColor(((OfficeGameWeather *)self)->unkE4, 3);
+    ((OfficeGameWeather *)self)->unkE8 = SeasonTeamCell_New(self, 1, 0);
+    Pane_SetRoot(((OfficeGameWeather *)self)->unkE8, 0);
     {
         B696928 v3;
         OfficeGameWeather_GetLogoPosition(&v3);
-        ((void (*)(void *, void *))Pane_SetPos)(*(void **)(self + 0xe8), &v3);
+        ((void (*)(void *, void *))Pane_SetPos)(((OfficeGameWeather *)self)->unkE8, &v3);
     }
     {
-        s32 q = (*(P696928 **)(self + 0xf4))->x0;
+        s32 q = (((P696928 *)((OfficeGameWeather *)self)->unkF4))->x0;
         s32 on;
         if (q == 0x2c) {
             on = 0;
         } else {
-            SeasonTeamCell_SetTeam(*(void **)(self + 0xe8), q, 2, 0);
+            SeasonTeamCell_SetTeam(((OfficeGameWeather *)self)->unkE8, q, 2, 0);
             on = 1;
         }
         ((V696928 *)self)->f10(on);
@@ -392,7 +402,7 @@ extern void *lbl_1_data_15F430[];
 void *SeasonModeTask_Create(void *arg0) {
     UpdateTask_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_15F430);
-    *(s32 *)((u8 *)arg0 + 0x3C) = 0;
+    *(s32 *)((u8 *)&((SeasonModeTask *)arg0)->unk3C) = 0;
     return arg0;
 }
 
@@ -455,7 +465,7 @@ void SeasonModeTask_Release(u8 *arg0) {
     Season_ClearTeamsPlayed();
     ModeMatch_Get();
     ModeMatch_Reset();
-    *(s32 *)(arg0 + 0x3C) = 0;
+    *(s32 *)((u8 *)&((SeasonModeTask *)arg0)->unk3C) = 0;
     Draft_Kill();
     DraftScoutingText_Close();
     RosterPlan_DestroyShared();
@@ -476,19 +486,19 @@ void fn_1_696FDC(void *arg0) {
 }
 
 void *SeasonModeTask_OpenArrangeExport(u8 *arg0) {
-    if (*(void **)(arg0 + 0x3C) != NULL) {
-        return *(void **)(arg0 + 0x3C);
+    if (((SeasonModeTask *)arg0)->unk3C != NULL) {
+        return ((SeasonModeTask *)arg0)->unk3C;
     }
-    *(void **)(arg0 + 0x3C) = ArrangeExportTask_New();
-    return *(void **)(arg0 + 0x3C);
+    ((SeasonModeTask *)arg0)->unk3C = ArrangeExportTask_New();
+    return ((SeasonModeTask *)arg0)->unk3C;
 }
 
 #pragma optimize_for_size on
 void SeasonModeTask_CloseArrangeExport(void *arg0) {
-    if (*(void **)((char *)arg0 + 0x3C) != 0) {
-        Task_Kill(*(void **)((char *)arg0 + 0x3C));
+    if (((SeasonModeTask *)arg0)->unk3C != 0) {
+        Task_Kill(((SeasonModeTask *)arg0)->unk3C);
     }
-    *(void **)((char *)arg0 + 0x3C) = 0;
+    ((SeasonModeTask *)arg0)->unk3C = 0;
 }
 #pragma optimize_for_size reset
 s32 SeasonModeTask_GetArrangeExport(void *arg0) {

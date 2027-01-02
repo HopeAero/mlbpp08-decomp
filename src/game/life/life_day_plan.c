@@ -22,11 +22,18 @@
 
 /* Life Money Box: 0x100 bytes. */
 typedef struct LifeMoneyBox {
-    u8 pad0[0xEC];
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ u8 objDC[0x4];
+    /* 00E0 */ u8 objE0[0x4];
+    /* 00E4 */ u8 objE4[0x4];
+    /* 00E8 */ u8 objE8[0x4];
     /* 0EC */ s32 unkEC;
     /* 0F0 */ u8 unkF0;
     /* 0F1 */ u8 unkF1;
-    u8 padF2[0xE];
+    /* 00F2 */ u8 padF2[0x2];
+    /* 00F4 */ u8 objF4[0x4];
+    /* 00F8 */ u8 objF8[0x4];
+    /* 00FC */ u8 padFC[0x4];
 } LifeMoneyBox;
 extern s32 LifeSeason_GetStartKind(void);
 static inline s32 GetMode499BA8(void) { return ((s32 (*)(void))LifeSeason_GetStartKind)(); }
@@ -147,12 +154,19 @@ extern "C" void *LifeDayPlan_New(void *arg0) {
     return p;
 }
 
+typedef struct LifeDayPlan {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ void *unkDC;
+    /* 00E0 */ u8 objE0[0x100];
+    /* 01E0 */ u8 obj1E0[0x100];
+    /* 02E0 */ void *unk2E0;
+} LifeDayPlan;
 /* Deletes the box with the plan of the day and what it holds. */
 extern "C" void *LifeDayPlan_Destroy(Unk499360 *p, s32 arg1) {
     if (p != 0) {
         p->m_2E0.~Ptr499360();
-        Picture_Destroy((u8 *)p + 0x1E0, -1);
-        Picture_Destroy((u8 *)p + 0xE0, -1);
+        Picture_Destroy(((LifeDayPlan *)p)->obj1E0, -1);
+        Picture_Destroy(((LifeDayPlan *)p)->objE0, -1);
         p->m_DC.~Ptr499360();
         Pane_Destroy(p, 0);
         if (arg1 > 0) {
@@ -170,23 +184,23 @@ extern "C" void LifeDayPlan_Build(void *arg0) {
     fn_1_49E8A0_child *old;
     s16 *pos;
     Pane_SetRoot(arg0, 0);
-    Screen_AttachNode(p + 0xE0, arg0);
+    Screen_AttachNode(((LifeDayPlan *)p)->objE0, arg0);
     Pane_SetRoot(p + 0xE0, 0);
     n = (fn_1_49E8A0_child *)SurfBuilder_Create(0x40);
-    old = *(fn_1_49E8A0_child **)(p + 0xDC);
+    old = ((fn_1_49E8A0_child *)((LifeDayPlan *)p)->unkDC);
     if (old != 0 && old != n && old != 0) {
         old->vf08(1);
     }
-    *(fn_1_49E8A0_child **)(p + 0xDC) = n;
+    *(fn_1_49E8A0_child **)((u8 *)&((LifeDayPlan *)p)->unkDC) = n;
     n = (fn_1_49E8A0_child *)SeasonTeamCell_New(arg0, 0, 0);
-    old = *(fn_1_49E8A0_child **)(p + 0x2E0);
+    old = ((fn_1_49E8A0_child *)((LifeDayPlan *)p)->unk2E0);
     if (old != 0 && old != n && old != 0) {
         old->vf08(1);
     }
-    *(fn_1_49E8A0_child **)(p + 0x2E0) = n;
+    *(fn_1_49E8A0_child **)((u8 *)&((LifeDayPlan *)p)->unk2E0) = n;
     Pane_SetRoot(n, 0);
-    (*(VObj49D7B0 **)(p + 0x2E0))->vf10(0);
-    Screen_AttachNode(p + 0x1E0, arg0);
+    (((VObj49D7B0 *)((LifeDayPlan *)p)->unk2E0))->vf10(0);
+    Screen_AttachNode(((LifeDayPlan *)p)->obj1E0, arg0);
     Pane_SetRoot(p + 0x1E0, 0);
     pos = Layout_GetPlace(FILE_mylife_mini_schedule, 0x400000E4);
     Picture_Load(p + 0x1E0, FILE_mylife_mini_schedule, 0x40001FD8);
@@ -211,42 +225,42 @@ extern "C" void LifeDayPlan_SetPlan(u8 *self, P4995C8 *p)
     if (p->x0 != p->x4) {
         flag = 1;
     }
-    SurfBuilder_AddGroup(*(void **)(self + 0xDC), FILE_mylife_mini_schedule, lbl_1_data_13CAA0[flag]);
+    SurfBuilder_AddGroup(((LifeDayPlan *)self)->unkDC, FILE_mylife_mini_schedule, lbl_1_data_13CAA0[flag]);
     pos = Layout_GetPlace(FILE_mylife_mini_schedule, 0x400000DC);
-    SurfBuilder_AddFromFileAt(*(void **)(self + 0xDC), FILE_mylife_mini_schedule, lbl_1_data_13CAE0[p->x8], pos[0], pos[1]);
+    SurfBuilder_AddFromFileAt(((LifeDayPlan *)self)->unkDC, FILE_mylife_mini_schedule, lbl_1_data_13CAE0[p->x8], pos[0], pos[1]);
     pos = Layout_GetPlace(FILE_mylife_mini_schedule, 0x400000E0);
-    SurfBuilder_AddFromFileAt(*(void **)(self + 0xDC), FILE_mylife_mini_schedule, lbl_1_data_13CAEC[p->x18], pos[0], pos[1]);
+    SurfBuilder_AddFromFileAt(((LifeDayPlan *)self)->unkDC, FILE_mylife_mini_schedule, lbl_1_data_13CAEC[p->x18], pos[0], pos[1]);
     if (flag == 0) {
         pos = Layout_GetPlace(FILE_mylife_mini_schedule, 0x400000C4);
-        SurfBuilder_AddFromFileAt(*(void **)(self + 0xDC), FILE_mylife_mini_schedule, 0x40001EF8, pos[0], pos[1]);
+        SurfBuilder_AddFromFileAt(((LifeDayPlan *)self)->unkDC, FILE_mylife_mini_schedule, 0x40001EF8, pos[0], pos[1]);
         pos = Layout_GetPlace(FILE_mylife_mini_schedule, 0x400000D0);
-        SurfBuilder_AddFromFileAt(*(void **)(self + 0xDC), FILE_mylife_mini_schedule, lbl_1_data_13CAA8[p->x0], pos[0], pos[1]);
+        SurfBuilder_AddFromFileAt(((LifeDayPlan *)self)->unkDC, FILE_mylife_mini_schedule, lbl_1_data_13CAA8[p->x0], pos[0], pos[1]);
         pos = Layout_GetPlace(FILE_mylife_mini_schedule, 0x400000B8);
-        SurfBuilder_AddFromFileAt(*(void **)(self + 0xDC), FILE_mylife_mini_schedule, 0x40001F6C, pos[0], pos[1]);
+        SurfBuilder_AddFromFileAt(((LifeDayPlan *)self)->unkDC, FILE_mylife_mini_schedule, 0x40001F6C, pos[0], pos[1]);
     } else {
         pos = Layout_GetPlace(FILE_mylife_mini_schedule, 0x400000BC);
-        SurfBuilder_AddFromFileAt(*(void **)(self + 0xDC), FILE_mylife_mini_schedule, 0x40001E68, pos[0], pos[1]);
+        SurfBuilder_AddFromFileAt(((LifeDayPlan *)self)->unkDC, FILE_mylife_mini_schedule, 0x40001E68, pos[0], pos[1]);
         pos = Layout_GetPlace(FILE_mylife_mini_schedule, 0x400000C8);
-        SurfBuilder_AddFromFileAt(*(void **)(self + 0xDC), FILE_mylife_mini_schedule, lbl_1_data_13CAA8[p->x0], pos[0], pos[1]);
+        SurfBuilder_AddFromFileAt(((LifeDayPlan *)self)->unkDC, FILE_mylife_mini_schedule, lbl_1_data_13CAA8[p->x0], pos[0], pos[1]);
         if (*(u32 *)&p->x0 <= 1) {
             if (p->x14 == 0) {
-                SeasonTeamCell_SetTeam(*(void **)(self + 0x2E0), p->x10, 2, 0);
+                SeasonTeamCell_SetTeam(((LifeDayPlan *)self)->unk2E0, p->x10, 2, 0);
             } else {
-                SeasonTeamCell_SetTeam(*(void **)(self + 0x2E0), p->x10, 2, 1);
+                SeasonTeamCell_SetTeam(((LifeDayPlan *)self)->unk2E0, p->x10, 2, 1);
             }
             pos = Layout_GetPlace(FILE_mylife_mini_schedule, 0x400000D4);
             ((void (*)(void *, f32, f32))Pane_SetPosXY)(*(void **)(self + 0x2E0), (f32)pos[0], (f32)pos[1]);
             (*(O4995C8 **)(self + 0x2E0))->v10(1);
         }
         pos = Layout_GetPlace(FILE_mylife_mini_schedule, 0x400000C0);
-        SurfBuilder_AddFromFileAt(*(void **)(self + 0xDC), FILE_mylife_mini_schedule, 0x40001EB0, pos[0], pos[1]);
+        SurfBuilder_AddFromFileAt(((LifeDayPlan *)self)->unkDC, FILE_mylife_mini_schedule, 0x40001EB0, pos[0], pos[1]);
         pos = Layout_GetPlace(FILE_mylife_mini_schedule, 0x400000CC);
-        SurfBuilder_AddFromFileAt(*(void **)(self + 0xDC), FILE_mylife_mini_schedule, lbl_1_data_13CAA8[p->x4], pos[0], pos[1]);
+        SurfBuilder_AddFromFileAt(((LifeDayPlan *)self)->unkDC, FILE_mylife_mini_schedule, lbl_1_data_13CAA8[p->x4], pos[0], pos[1]);
         if (*(u32 *)&p->x4 <= 1) {
             if (p->x14 == 0) {
-                SeasonTeamCell_SetTeam(*(void **)(self + 0x2E0), p->x10, 2, 0);
+                SeasonTeamCell_SetTeam(((LifeDayPlan *)self)->unk2E0, p->x10, 2, 0);
             } else {
-                SeasonTeamCell_SetTeam(*(void **)(self + 0x2E0), p->x10, 2, 1);
+                SeasonTeamCell_SetTeam(((LifeDayPlan *)self)->unk2E0, p->x10, 2, 1);
             }
             pos = Layout_GetPlace(FILE_mylife_mini_schedule, 0x400000D8);
             ((void (*)(void *, f32, f32))Pane_SetPosXY)(*(void **)(self + 0x2E0), (f32)pos[0], (f32)pos[1]);
@@ -257,13 +271,13 @@ extern "C" void LifeDayPlan_SetPlan(u8 *self, P4995C8 *p)
         }
         if (p->xc == 0) {
         pos = Layout_GetPlace(FILE_mylife_mini_schedule, 0x400000B0);
-        SurfBuilder_AddFromFileAt(*(void **)(self + 0xDC), FILE_mylife_mini_schedule, 0x40001F6C, pos[0], pos[1]);
+        SurfBuilder_AddFromFileAt(((LifeDayPlan *)self)->unkDC, FILE_mylife_mini_schedule, 0x40001F6C, pos[0], pos[1]);
         } else {
         pos = Layout_GetPlace(FILE_mylife_mini_schedule, 0x400000B4);
-        SurfBuilder_AddFromFileAt(*(void **)(self + 0xDC), FILE_mylife_mini_schedule, 0x40001F6C, pos[0], pos[1]);
+        SurfBuilder_AddFromFileAt(((LifeDayPlan *)self)->unkDC, FILE_mylife_mini_schedule, 0x40001F6C, pos[0], pos[1]);
         }
     }
-    Picture_SetData(self + 0xE0, SurfBuilder_Build(*(void **)(self + 0xDC), 1));
+    Picture_SetData(self + 0xE0, SurfBuilder_Build(((LifeDayPlan *)self)->unkDC, 1));
 }
 #pragma cplusplus reset
 
@@ -363,27 +377,27 @@ void *LifeMoneyBox_Create(void *arg0) {
     u8 *p = arg0;
     Pane_Create(p);
     *(void **)p = ((u8 *)lbl_1_data_13CC38);
-    PictureHolder_Init(p + 0xDC, 0);
-    ComposedPictureHolder_Init(p + 0xE0, 0);
-    NumberRollHolder_Init((int *)(p + 0xE4), 0);
-    NumberTextHolder_Init(p + 0xE8, 0);
-    *(s32 *)(p + 0xEC) = 0;
+    PictureHolder_Init(((LifeMoneyBox *)p)->objDC, 0);
+    ComposedPictureHolder_Init(((LifeMoneyBox *)p)->objE0, 0);
+    NumberRollHolder_Init((int *)(((LifeMoneyBox *)p)->objE4), 0);
+    NumberTextHolder_Init(((LifeMoneyBox *)p)->objE8, 0);
+    ((LifeMoneyBox *)p)->unkEC = 0;
     p[0xF0] = 0;
     p[0xF1] = 0;
-    PictureHolder_Init(p + 0xF4, 0);
-    ComposedPictureHolder_Init(p + 0xF8, 0);
+    PictureHolder_Init(((LifeMoneyBox *)p)->objF4, 0);
+    ComposedPictureHolder_Init(((LifeMoneyBox *)p)->objF8, 0);
     return p;
 }
 
 /* Deletes the box with the money in the shop and what it holds. */
 void *LifeMoneyBox_Destroy(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        ComposedPictureHolder_Destroy((u8 *)arg0 + 0xF8, -1);
-        PictureHolder_Destroy((u8 *)arg0 + 0xF4, -1);
-        NumberTextHolder_Destroy((u8 *)arg0 + 0xE8, -1);
-        NumberRollHolder_Destroy((u8 *)arg0 + 0xE4, -1);
-        ComposedPictureHolder_Destroy((u8 *)arg0 + 0xE0, -1);
-        PictureHolder_Destroy((u8 *)arg0 + 0xDC, -1);
+        ComposedPictureHolder_Destroy(((LifeMoneyBox *)arg0)->objF8, -1);
+        PictureHolder_Destroy(((LifeMoneyBox *)arg0)->objF4, -1);
+        NumberTextHolder_Destroy(((LifeMoneyBox *)arg0)->objE8, -1);
+        NumberRollHolder_Destroy(((LifeMoneyBox *)arg0)->objE4, -1);
+        ComposedPictureHolder_Destroy(((LifeMoneyBox *)arg0)->objE0, -1);
+        PictureHolder_Destroy(((LifeMoneyBox *)arg0)->objDC, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -412,15 +426,15 @@ extern "C" void *LifeMoneyBox_New(void *arg0) {
 extern "C" void LifeMoneyBox_Build(void *arg0) {
     u8 *p = (u8 *)arg0;
     Pane_SetRoot(arg0, 0);
-    ComposedPictureHolder_Set(p + 0xE0, SurfBuilder_Create(0x40));
-    PictureHolder_Set(p + 0xDC, Picture_AddEmpty(arg0));
-    ComposedPictureHolder_Set(p + 0xF8, SurfBuilder_Create(0x40));
-    PictureHolder_Set(p + 0xF4, Picture_AddEmpty(arg0));
-    NumberTextHolder_Set(p + 0xE8, NumberText_Create(arg0, 2, 0x10));
+    ComposedPictureHolder_Set(((LifeMoneyBox *)p)->objE0, SurfBuilder_Create(0x40));
+    PictureHolder_Set(((LifeMoneyBox *)p)->objDC, Picture_AddEmpty(arg0));
+    ComposedPictureHolder_Set(((LifeMoneyBox *)p)->objF8, SurfBuilder_Create(0x40));
+    PictureHolder_Set(((LifeMoneyBox *)p)->objF4, Picture_AddEmpty(arg0));
+    NumberTextHolder_Set(((LifeMoneyBox *)p)->objE8, NumberText_Create(arg0, 2, 0x10));
     Pane_SetRoot(NumberTextHolder_Access(p + 0xE8), 0);
     NumberText_SetAlign(NumberTextHolder_Access(p + 0xE8), 1);
     NumberText_SetColor(NumberTextHolder_Access(p + 0xE8), 4);
-    NumberRollHolder_Set(p + 0xE4, MatchDisplayCounter_Create());
+    NumberRollHolder_Set(((LifeMoneyBox *)p)->objE4, MatchDisplayCounter_Create());
     MatchDisplayCounter_SetNumberText(NumberRollHolder_Access(p + 0xE4), NumberTextHolder_Get(p + 0xE8));
     MatchDisplayCounter_SetColors(NumberRollHolder_Access(p + 0xE4), 4, 4);
     MatchDisplayCounter_SetUsesCommas(NumberRollHolder_Access(p + 0xE4), 1);
@@ -432,16 +446,16 @@ extern "C" void LifeMoneyBox_Build(void *arg0) {
 extern "C" void LifeMoneyBox_SetPictures(u8 *arg0, s32 file, s32 *arg2, s32 *arg3) {
     u8 buf[16] __attribute__((aligned(16)));
     void *r;
-    SurfBuilder_Clear(ComposedPictureHolder_Get(arg0 + 0xE0));
-    SurfBuilder_AddFromFile(ComposedPictureHolder_Get(arg0 + 0xE0), file, arg2[0]);
-    r = SurfBuilder_Build(ComposedPictureHolder_Get(arg0 + 0xE0), 1);
-    Picture_SetData(PictureHolder_Access(arg0 + 0xDC), r);
-    SurfBuilder_Clear(ComposedPictureHolder_Get(arg0 + 0xF8));
-    SurfBuilder_AddFromFileAtPlace(ComposedPictureHolder_Get(arg0 + 0xF8), file, arg2[1], file, arg3[1]);
-    r = SurfBuilder_Build(ComposedPictureHolder_Get(arg0 + 0xF8), 1);
-    Picture_SetData(PictureHolder_Access(arg0 + 0xF4), r);
+    SurfBuilder_Clear(ComposedPictureHolder_Get(((LifeMoneyBox *)arg0)->objE0));
+    SurfBuilder_AddFromFile(ComposedPictureHolder_Get(((LifeMoneyBox *)arg0)->objE0), file, arg2[0]);
+    r = SurfBuilder_Build(ComposedPictureHolder_Get(((LifeMoneyBox *)arg0)->objE0), 1);
+    Picture_SetData(PictureHolder_Access(((LifeMoneyBox *)arg0)->objDC), r);
+    SurfBuilder_Clear(ComposedPictureHolder_Get(((LifeMoneyBox *)arg0)->objF8));
+    SurfBuilder_AddFromFileAtPlace(ComposedPictureHolder_Get(((LifeMoneyBox *)arg0)->objF8), file, arg2[1], file, arg3[1]);
+    r = SurfBuilder_Build(ComposedPictureHolder_Get(((LifeMoneyBox *)arg0)->objF8), 1);
+    Picture_SetData(PictureHolder_Access(((LifeMoneyBox *)arg0)->objF4), r);
     SeasonLayout_GetPicturePosition(buf, file, arg3[0]);
-    Pane_SetPos(NumberTextHolder_Access(arg0 + 0xE8), buf);
+    Pane_SetPos(NumberTextHolder_Access(((LifeMoneyBox *)arg0)->objE8), buf);
 }
 
 class A49A39C {
@@ -484,38 +498,38 @@ extern "C" void LifeMoneyBox_SetValue(u8 *self, s32 value, s32 res, u8 *r, s32 *
             }
         }
     }
-    *(s8 *)(self + 0xf1) = n;
+    *(s8 *)((u8 *)&((LifeMoneyBox *)self)->unkF1) = n;
     x = (2 - (n - 1) / 3) * 9 + w * (9 - n);
     if (value < 0) {
         x -= w;
     }
-    SurfBuilder_Clear(ComposedPictureHolder_Get(self + 0xf8));
+    SurfBuilder_Clear(ComposedPictureHolder_Get(((LifeMoneyBox *)self)->objF8));
     ((void (*)(void *, s32, s32, s16, s16))SurfBuilder_AddFromFileAt)(ComposedPictureHolder_Get(self + 0xf8), res, *(s32 *)(r + 4), a[0] + x, a[1]);
     res = (s32)SurfBuilder_Build(ComposedPictureHolder_Get(self + 0xf8), 1);
-    Picture_SetData(PictureHolder_Access(self + 0xf4), (void *)res);
+    Picture_SetData(PictureHolder_Access(((LifeMoneyBox *)self)->objF4), (void *)res);
     if (anim != 0) {
-        ((void (*)(void *, s32, s32, s32))MatchDisplayCounter_StartCount)(NumberRollHolder_Access(self + 0xe4), ((LifeMoneyBox *)self)->unkEC, value, 1);
+        ((void (*)(void *, s32, s32, s32))MatchDisplayCounter_StartCount)(NumberRollHolder_Access(((LifeMoneyBox *)self)->objE4), ((LifeMoneyBox *)self)->unkEC, value, 1);
         ((LifeMoneyBox *)self)->unkEC = value;
-        ((void (*)(void *, s32, s32))NumberText_SetWithCommas)(NumberTextHolder_Access(self + 0xe8), ((LifeMoneyBox *)self)->unkEC, 0);
+        ((void (*)(void *, s32, s32))NumberText_SetWithCommas)(NumberTextHolder_Access(((LifeMoneyBox *)self)->objE8), ((LifeMoneyBox *)self)->unkEC, 0);
     } else {
         ((LifeMoneyBox *)self)->unkEC = value;
-        ((void (*)(void *, s32, s32, s32))MatchDisplayCounter_StartCount)(NumberRollHolder_Access(self + 0xe4), value, value, 1);
-        ((void (*)(void *, s32, s32))NumberText_SetWithCommas)(NumberTextHolder_Access(self + 0xe8), ((LifeMoneyBox *)self)->unkEC, 0);
+        ((void (*)(void *, s32, s32, s32))MatchDisplayCounter_StartCount)(NumberRollHolder_Access(((LifeMoneyBox *)self)->objE4), value, value, 1);
+        ((void (*)(void *, s32, s32))NumberText_SetWithCommas)(NumberTextHolder_Access(((LifeMoneyBox *)self)->objE8), ((LifeMoneyBox *)self)->unkEC, 0);
     }
 }
 
 /* Rolls the number of the money and hides the sign until the count ends. */
 extern "C" void LifeMoneyBox_Update(u8 *arg0) {
     Pane_Draw(arg0);
-    ((A49A39C *)NumberRollHolder_Access(arg0 + 0xE4))->v4();
+    ((A49A39C *)NumberRollHolder_Access(((LifeMoneyBox *)arg0)->objE4))->v4();
     if (((A49A39C *)NumberRollHolder_Access(arg0 + 0xE4))->v5() != 0) {
         if (((LifeMoneyBox *)arg0)->unkF0 > ((LifeMoneyBox *)arg0)->unkF1) {
             s32 r = ((A49A39C *)NumberRollHolder_Access(arg0 + 0xE4))->v5() == 0;
-            ((B49A39C *)PictureHolder_Access(arg0 + 0xF4))->v4(r);
+            ((B49A39C *)PictureHolder_Access(((LifeMoneyBox *)arg0)->objF4))->v4(r);
         }
     } else {
         ((LifeMoneyBox *)arg0)->unkF0 = ((LifeMoneyBox *)arg0)->unkF1;
-        ((B49A39C *)PictureHolder_Access(arg0 + 0xF4))->v4(1);
+        ((B49A39C *)PictureHolder_Access(((LifeMoneyBox *)arg0)->objF4))->v4(1);
     }
 }
 

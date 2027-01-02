@@ -207,24 +207,34 @@ static s32 id2C9B6C = 0x400065E4;
 
 #pragma scheduling reset
 
+typedef struct KeyboardScreen {
+    /* 0000 */ u8 pad0[0x2938];
+    /* 2938 */ void *unk2938;
+    /* 293C */ void *unk293C;
+    /* 2940 */ void *unk2940;
+    /* 2944 */ s32 unk2944;
+    /* 2948 */ s32 unk2948;
+    /* 294C */ s32 unk294C;
+    /* 2950 */ u8 obj2950[0x4];
+} KeyboardScreen;
 /* Starts a screen with an on-screen keyboard. */
 void *KeyboardScreen_Create(void *arg0) {
     MenuScreen_Create(arg0);
     *(void ***)arg0 = lbl_1_data_14058;
-    __construct_array((u8 *)arg0 + 0x2950, Picture_Create, Picture_Destroy, 0x100, 2);
-    *(s32 *)((u8 *)arg0 + 0x2938) = 0;
-    *(s32 *)((u8 *)arg0 + 0x293C) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2940) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2944) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2948) = 0;
-    *(s32 *)((u8 *)arg0 + 0x294C) = 0;
+    __construct_array(((KeyboardScreen *)arg0)->obj2950, Picture_Create, Picture_Destroy, 0x100, 2);
+    *(s32 *)((u8 *)&((KeyboardScreen *)arg0)->unk2938) = 0;
+    *(s32 *)((u8 *)&((KeyboardScreen *)arg0)->unk293C) = 0;
+    *(s32 *)((u8 *)&((KeyboardScreen *)arg0)->unk2940) = 0;
+    ((KeyboardScreen *)arg0)->unk2944 = 0;
+    ((KeyboardScreen *)arg0)->unk2948 = 0;
+    ((KeyboardScreen *)arg0)->unk294C = 0;
     return arg0;
 }
 
 /* Puts away a screen with a keyboard. */
 void *KeyboardScreen_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        __destroy_arr((u8 *)arg0 + 0x2950, Picture_Destroy, 0x100, 2);
+        __destroy_arr(((KeyboardScreen *)arg0)->obj2950, Picture_Destroy, 0x100, 2);
         MenuScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -244,25 +254,25 @@ extern "C" void KeyboardScreen_Init(VObjD0 *arg0) {
 extern "C" void KeyboardScreen_Release(u8 *arg0) {
     DtorC1370 *p;
     s32 i;
-    p = *(DtorC1370 **)(arg0 + 0x2938);
+    p = ((DtorC1370 *)((KeyboardScreen *)arg0)->unk2938);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        *(void **)(arg0 + 0x2938) = 0;
+        ((KeyboardScreen *)arg0)->unk2938 = 0;
     }
-    p = *(DtorC1370 **)(arg0 + 0x293C);
+    p = ((DtorC1370 *)((KeyboardScreen *)arg0)->unk293C);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        *(void **)(arg0 + 0x293C) = 0;
+        ((KeyboardScreen *)arg0)->unk293C = 0;
     }
-    p = *(DtorC1370 **)(arg0 + 0x2940);
+    p = ((DtorC1370 *)((KeyboardScreen *)arg0)->unk2940);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        *(void **)(arg0 + 0x2940) = 0;
+        ((KeyboardScreen *)arg0)->unk2940 = 0;
     }
-    p = *(DtorC1370 **)(arg0 + 0x2944);
+    p = *(DtorC1370 **)((u8 *)&((KeyboardScreen *)arg0)->unk2944);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        *(void **)(arg0 + 0x2944) = 0;
+        *(void **)((u8 *)&((KeyboardScreen *)arg0)->unk2944) = 0;
     }
     for (i = 0; i < 2; i++) {
         p = *(DtorC1370 **)(arg0 + i * 4 + 0x2948);
@@ -319,31 +329,31 @@ s32 KeyboardScreen_UpdateKeyboard(void *arg0, s32 arg1) {
     s32 ret = 0;
     s32 old;
     if (Input_IsUpPressed(arg1)) {
-        if (Keyboard_MoveCursor(M2C_FIELD(arg0, u8 **, 0x2938), 0, -1)) {
+        if (Keyboard_MoveCursor(((u8 *)((KeyboardScreen *)arg0)->unk2938), 0, -1)) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsDownPressed(arg1)) {
-        if (Keyboard_MoveCursor(M2C_FIELD(arg0, u8 **, 0x2938), 0, 1)) {
+        if (Keyboard_MoveCursor(((u8 *)((KeyboardScreen *)arg0)->unk2938), 0, 1)) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsLeftPressed(arg1)) {
-        old = fn_1_CA608(M2C_FIELD(arg0, void **, 0x2938));
-        Keyboard_MoveCursor(M2C_FIELD(arg0, u8 **, 0x2938), -1, 0);
-        if (old < fn_1_CA608(M2C_FIELD(arg0, void **, 0x2938))) {
+        old = fn_1_CA608(((KeyboardScreen *)arg0)->unk2938);
+        Keyboard_MoveCursor(((u8 *)((KeyboardScreen *)arg0)->unk2938), -1, 0);
+        if (old < fn_1_CA608(((KeyboardScreen *)arg0)->unk2938)) {
             ret = 1;
         }
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsRightPressed(arg1)) {
-        Keyboard_MoveCursor(M2C_FIELD(arg0, u8 **, 0x2938), 1, 0);
-        if (fn_1_CA608(M2C_FIELD(arg0, void **, 0x2938)) == 0) {
+        Keyboard_MoveCursor(((u8 *)((KeyboardScreen *)arg0)->unk2938), 1, 0);
+        if (fn_1_CA608(((KeyboardScreen *)arg0)->unk2938) == 0) {
             ret = 1;
         }
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsAcceptPressed(arg1)) {
-        Keyboard_Press(M2C_FIELD(arg0, void **, 0x2938));
+        Keyboard_Press(((KeyboardScreen *)arg0)->unk2938);
         Sound_PlayEffect(Engine_GetSound(), 0x100A);
     } else if (Input_IsCancelPressed(arg1)) {
-        Keyboard_Cancel(M2C_FIELD(arg0, void **, 0x2938));
+        Keyboard_Cancel(((KeyboardScreen *)arg0)->unk2938);
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
     }
     return ret;
@@ -368,14 +378,14 @@ void KeyboardScreen_Build(void *arg0) {
 void KeyboardScreen_CreateKeyboard(void *arg0, void *arg1, s32 arg2) {
     f32 pos[2] __attribute__((aligned(16)));
     if (M2C_FIELD(arg0, s32 *, 0x2938) == 0) {
-        M2C_FIELD(arg0, void **, 0x2938) = Keyboard_New(arg1, arg0, arg2);
-        Pane_SetRoot(M2C_FIELD(arg0, void **, 0x2938), 0);
+        ((KeyboardScreen *)arg0)->unk2938 = Keyboard_New(arg1, arg0, arg2);
+        Pane_SetRoot(((KeyboardScreen *)arg0)->unk2938, 0);
         Math_ClearVec4(pos);
         {
             CA648Tbl tbl = *(CA648Tbl *)lbl_1_rodata_BFA0;
             Layout_LoadPoint(pos, FILE_env_keyboard, tbl.v[arg2]);
         }
-        Pane_SetPosXY(M2C_FIELD(arg0, void **, 0x2938), pos[0], pos[1]);
+        Pane_SetPosXY(((KeyboardScreen *)arg0)->unk2938, pos[0], pos[1]);
     }
 }
 #pragma dont_inline reset
@@ -399,17 +409,17 @@ extern "C" void KeyboardScreen_CreatePanels(void *arg0, void *arg1, s32 arg2) {
     } else {
         Layout_LoadPoint(pos, FILE_env_keyboard, 0x40000110);
     }
-    M2C_FIELD(arg0, void **, 0x293C) = (void *)Screen_CreatePanel(arg1, 0);
-    M2C_FIELD(arg0, VObjCA704 **, 0x293C)->v3C(466.0f, 231.0f);
-    Pane_SetRoot(M2C_FIELD(arg0, void **, 0x293C), 0);
-    Pane_SetPosXY(M2C_FIELD(arg0, void **, 0x293C), pos[0], pos[1]);
+    ((KeyboardScreen *)arg0)->unk293C = (void *)Screen_CreatePanel(arg1, 0);
+    ((VObjCA704 *)((KeyboardScreen *)arg0)->unk293C)->v3C(466.0f, 231.0f);
+    Pane_SetRoot(((KeyboardScreen *)arg0)->unk293C, 0);
+    Pane_SetPosXY(((KeyboardScreen *)arg0)->unk293C, pos[0], pos[1]);
     Math_ClearVec4(ofs);
     Layout_LoadPoint(ofs, FILE_env_keyboard, 0x40000114);
     Vec_SubtractSelf(ofs, pos);
-    M2C_FIELD(arg0, void **, 0x2940) = (void *)Screen_CreatePanel(M2C_FIELD(arg0, void **, 0x293C), 1);
-    M2C_FIELD(arg0, VObjCA704 **, 0x2940)->v3C(352.0f, 217.0f);
-    Pane_SetRoot(M2C_FIELD(arg0, void **, 0x2940), 0);
-    Pane_SetPosXY(M2C_FIELD(arg0, void **, 0x2940), ofs[0], ofs[1]);
+    ((KeyboardScreen *)arg0)->unk2940 = (void *)Screen_CreatePanel(((KeyboardScreen *)arg0)->unk293C, 1);
+    ((VObjCA704 *)((KeyboardScreen *)arg0)->unk2940)->v3C(352.0f, 217.0f);
+    Pane_SetRoot(((KeyboardScreen *)arg0)->unk2940, 0);
+    Pane_SetPosXY(((KeyboardScreen *)arg0)->unk2940, ofs[0], ofs[1]);
 }
 #pragma cplusplus reset
 
@@ -496,7 +506,7 @@ void KeyboardScreen_CreateButtonPictures(void *arg0, void *arg1, s32 arg2) {
     s32 i;
     tmp[0] = Input_GetButtonPicture(4, 0);
     tmp[1] = Input_GetButtonPicture(5, 0);
-    q = (u8 *)arg0 + 0x2950;
+    q = ((KeyboardScreen *)arg0)->obj2950;
     p = tmp;
     for (i = 0; i < 2; i++) {
         Screen_AttachNode(q, (void *)arg1);
@@ -559,10 +569,10 @@ void KeyboardScreen_PlaceButtonPictures(void * obj_, s32 n) {
 /* Shows or hides the button pictures beside the text box. */
 extern "C" void KeyboardScreen_ShowIcons(u8 *arg0, s32 arg1) {
     u8 *p = arg0;
-    u8 *q = arg0 + 0x2950;
+    u8 *q = ((KeyboardScreen *)arg0)->obj2950;
     s32 i;
     for (i = 0; i < 2; i++, p += 4, q += 0x100) {
-        (*(VObjCACE4 **)(p + 0x2948))->vf10(arg1);
+        (*(VObjCACE4 **)((u8 *)&((KeyboardScreen *)p)->unk2948))->vf10(arg1);
         ((VObjCACE4 *)q)->vf10(arg1);
     }
 }
@@ -607,7 +617,7 @@ void KeyboardScreen_BuildParts(u8 *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg
         KeyboardScreen_CreateCursorIcons(arg0, arg1, arg2);
         KeyboardScreen_CreateButtonPictures(arg0, arg1, arg2);
     }
-    *(s32 *)(arg0 + 0x2944) = KeyboardScreen_CreateTextField(arg0, arg1, arg2, arg4);
+    ((KeyboardScreen *)arg0)->unk2944 = KeyboardScreen_CreateTextField(arg0, arg1, arg2, arg4);
 }
 #pragma use_lmw_stmw reset
 

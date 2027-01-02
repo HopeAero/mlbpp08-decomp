@@ -461,13 +461,22 @@ extern void *lbl_1_data_14F348[];
 void *CellStripList_CreateBase(void *);
 extern void *lbl_1_data_14F354[];
 void *CellStripList_InitBlock(void *arg0);
+typedef struct CellStripList {
+    /* 0000 */ void *unk0;
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ u8 obj10[0x4];
+    /* 0014 */ void *unk14;
+    /* 0018 */ void *unk18;
+} CellStripList;
 void *CellStripList_CreateBase(void *arg0) {
     u32 *fields = (u32 *)arg0;
     fields[0] = (u32)((u8 *)lbl_1_data_14F348);
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    CellStripList_InitBlock((char *)arg0 + 0x10);
+    CellStripList_InitBlock(((CellStripList *)arg0)->obj10);
     return arg0;
 }
 
@@ -477,9 +486,9 @@ void *CellStripList_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_14F348);
         CellStripList_Clear(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        CellStripList_DestroyBlock((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((CellStripList *)arg0)->unk18) + 4) = 0;
+        *(int *)((u8 *)&((CellStripList *)arg0)->unk18) = 0;
+        CellStripList_DestroyBlock(((CellStripList *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -528,17 +537,17 @@ int CellStripList_ReadCount(int* arg0) { return arg0[1]; }
 #pragma cplusplus on
 extern "C" int CellStripList_Clear(void *arg0) {
     V5B0FF0 *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(V5B0FF0 **)((char *)arg0 + 0x14);
+    *(s32 *)(((char *)((CellStripList *)arg0)->unk18) + 4) = 0;
+    *(s32 *)((u8 *)&((CellStripList *)arg0)->unk18) = 0;
+    p = ((V5B0FF0 *)((CellStripList *)arg0)->unk14);
     if (p != 0) {
         p->vf0(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((CellStripList *)arg0)->unk18 = ((CellStripList *)arg0)->obj10;
+    ((CellStripList *)arg0)->unk14 = ((CellStripList *)arg0)->obj10;
+    ((CellStripList *)arg0)->unk4 = 0;
+    ((CellStripList *)arg0)->unk8 = 1;
+    ((CellStripList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -553,19 +562,19 @@ int CellStripList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)node + 8) = ((CellStripList *)arg0)->unk18;
+    *(void **)((char *)node + 4) = ((CellStripList *)arg0)->obj10;
+    *(void **)((char *)((CellStripList *)arg0)->unk18 + 4) = node;
+    ((CellStripList *)arg0)->unk18 = node;
+    ((CellStripList *)arg0)->unk8 += 1;
+    ((CellStripList *)arg0)->unkC = 0;
     return 1;
 }
 
 void *CellStripList_InitBlock(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_14F354);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((CellStripList *)arg0)->unk0 = ((u32 *)lbl_1_data_14F354);
+    ((CellStripList *)arg0)->unk8 = (s32)arg0;
+    ((CellStripList *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 
@@ -574,10 +583,10 @@ extern "C" void *CellStripList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         V5B0FF0 *p;
         *(void **)arg0 = ((u32 *)lbl_1_data_14F354);
-        p = *(V5B0FF0 **)((char *)arg0 + 4);
+        p = *(V5B0FF0 **)((u8 *)&((CellStripList *)arg0)->unk4);
         if (p != 0) {
             if (p != 0) p->vf0(1);
-            *(V5B0FF0 **)((char *)arg0 + 4) = 0;
+            *(V5B0FF0 **)((u8 *)&((CellStripList *)arg0)->unk4) = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -720,8 +729,12 @@ extern void *lbl_1_data_14F3F8[];
 struct V5B1570A { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); virtual int vf28(); virtual int vf2C(); };
 #pragma cplusplus reset
 
+typedef struct SeasonSlideEffect {
+    /* 0000 */ u8 pad0[0xE4];
+    /* 00E4 */ s32 unkE4;
+} SeasonSlideEffect;
 s32 SeasonSlideEffect_GetSlide(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xE4);
+    return ((SeasonSlideEffect *)arg0)->unkE4;
 }
 
 #pragma cplusplus on

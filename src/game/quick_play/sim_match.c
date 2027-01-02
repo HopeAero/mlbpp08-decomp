@@ -843,17 +843,68 @@ void SimMatch_Start(void *arg0) {
     SimMatch_NotePitcherUsed(arg0, 1);
 }
 
+typedef struct SimMatch {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ u8 obj4[0x7D8];
+    /* 07DC */ u8 obj7DC[0xB4];
+    /* 0890 */ s32 unk890;
+    /* 0894 */ s32 unk894;
+    /* 0898 */ u8 pad898[0x8A4];
+    /* 113C */ s32 unk113C;
+    /* 1140 */ s32 unk1140;
+    /* 1144 */ u8 pad1144[0x4];
+    /* 1148 */ u8 obj1148[0x8];
+    /* 1150 */ s32 unk1150;
+    /* 1154 */ u8 pad1154[0x4];
+    /* 1158 */ u8 *unk1158;
+    /* 115C */ u8 pad115C[0x7A6C];
+    /* 8BC8 */ u8 obj8BC8[0x1040];
+    /* 9C08 */ u8 obj9C08[0x48];
+    /* 9C50 */ u8 obj9C50[0x48];
+    /* 9C98 */ u8 *unk9C98;
+    /* 9C9C */ void *unk9C9C;
+    /* 9CA0 */ u8 pad9CA0[0x8];
+    /* 9CA8 */ u8 *unk9CA8;
+    /* 9CAC */ u8 obj9CAC[0x8];
+    /* 9CB4 */ u8 obj9CB4[0x8];
+    /* 9CBC */ u8 obj9CBC[0x8];
+    /* 9CC4 */ u8 obj9CC4[0x8];
+    /* 9CCC */ u8 obj9CCC[0x8];
+    /* 9CD4 */ s32 unk9CD4;
+    /* 9CD8 */ s32 unk9CD8;
+    /* 9CDC */ s32 unk9CDC;
+    /* 9CE0 */ s32 unk9CE0;
+    /* 9CE4 */ s32 unk9CE4;
+    /* 9CE8 */ s32 unk9CE8;
+    /* 9CEC */ s32 unk9CEC;
+    /* 9CF0 */ s32 unk9CF0;
+    /* 9CF4 */ u8 obj9CF4[0xC];
+    /* 9D00 */ u8 obj9D00[0x578];
+    /* A278 */ u8 objA278[0xC20];
+    /* AE98 */ u8 objAE98[0x8];
+    /* AEA0 */ s32 unkAEA0;
+    /* AEA4 */ s32 unkAEA4;
+    /* AEA8 */ s32 unkAEA8;
+    /* AEAC */ s32 unkAEAC;
+    /* AEB0 */ s32 unkAEB0;
+    /* AEB4 */ s32 unkAEB4;
+    /* AEB8 */ s32 unkAEB8;
+    /* AEBC */ u8 padAEBC[0x1];
+    /* AEBD */ u8 unkAEBD;
+    /* AEBE */ u8 padAEBE[0x5142];
+    /* 10000 */ u8 obj10000[0x4];
+} SimMatch;
 #pragma cplusplus reset
 #pragma cplusplus reset
 /* Match worked out only with numbers: plays the next group of innings and tells whether the match is over. */
 s32 SimMatch_PlayInnings(u8 *arg0) {
     s32 ret = 0;
-    s32 a = *(s32 *)(arg0 + 0x113C);
-    SimMatch_RunInnings(arg0, a, a + *(s32 *)(arg0 + 0x1140) - 1);
+    s32 a = ((SimMatch *)arg0)->unk113C;
+    SimMatch_RunInnings(arg0, a, a + ((SimMatch *)arg0)->unk1140 - 1);
     if (SimMatch_IsOver(arg0) != 0) {
         ret = SimMatch_TryFinish(arg0);
     }
-    *(s32 *)(arg0 + 0x113C) += *(s32 *)(arg0 + 0x1140);
+    ((SimMatch *)arg0)->unk113C += ((SimMatch *)arg0)->unk1140;
     return ret;
 }
 
@@ -891,38 +942,38 @@ void SimMatch_Clear(void *self) {
     s32 i;
     s32 off = 0;
 
-    memset(p + 4, 0, 0x1138);
-    *(s32 *)(p + 0x113c) = 1;
-    *(s32 *)(p + 0x1140) = 0x14;
+    memset(((SimMatch *)p)->obj4, 0, 0x1138);
+    ((SimMatch *)p)->unk113C = 1;
+    ((SimMatch *)p)->unk1140 = 0x14;
     p[0x1144] = 0;
-    memset(p + 0x1148, 0, 0x7a80);
-    memset(p + 0x8bc8, 0, 0x1040);
-    memset(p + 0x9c08, 0, 0x48);
-    memset(p + 0x9c50, 0, 0x48);
-    memset(p + 0x9c98, 0, 0x10);
-    *(s32 *)(p + 0x9ca8) = 0;
-    memset(p + 0x9cac, 0, 8);
-    memset(p + 0x9cb4, 0, 8);
-    memset(p + 0x9cbc, 0, 8);
-    memset(p + 0x9cc4, 0, 8);
-    memset(p + 0x9ccc, 0, 8);
-    memset(p + 0x9cd4, 0, 8);
-    memset(p + 0x9cdc, 0, 8);
-    memset(p + 0x9ce4, 0, 8);
-    memset(p + 0x9cec, 0, 8);
-    memset(p + 0x9cf4, 0, 2);
+    memset(((SimMatch *)p)->obj1148, 0, 0x7a80);
+    memset(((SimMatch *)p)->obj8BC8, 0, 0x1040);
+    memset(((SimMatch *)p)->obj9C08, 0, 0x48);
+    memset(((SimMatch *)p)->obj9C50, 0, 0x48);
+    memset((u8 *)&((SimMatch *)p)->unk9C98, 0, 0x10);
+    *(s32 *)((u8 *)&((SimMatch *)p)->unk9CA8) = 0;
+    memset(((SimMatch *)p)->obj9CAC, 0, 8);
+    memset(((SimMatch *)p)->obj9CB4, 0, 8);
+    memset(((SimMatch *)p)->obj9CBC, 0, 8);
+    memset(((SimMatch *)p)->obj9CC4, 0, 8);
+    memset(((SimMatch *)p)->obj9CCC, 0, 8);
+    memset((u8 *)&((SimMatch *)p)->unk9CD4, 0, 8);
+    memset((u8 *)&((SimMatch *)p)->unk9CDC, 0, 8);
+    memset((u8 *)&((SimMatch *)p)->unk9CE4, 0, 8);
+    memset((u8 *)&((SimMatch *)p)->unk9CEC, 0, 8);
+    memset(((SimMatch *)p)->obj9CF4, 0, 2);
     SimMatch_ClearHomeRunKind(p);
-    memset(p + 0x9d00, 0, 0x578);
-    memset(p + 0xa278, 0, 0xc00);
+    memset(((SimMatch *)p)->obj9D00, 0, 0x578);
+    memset(((SimMatch *)p)->objA278, 0, 0xc00);
     SimMatch_ClearDecidingHit(p);
     SimMatch_ClearBestPitcher(p);
-    memset(p + 0xae98, 0, 8);
-    *(s32 *)(p + 0xaea0) = 0;
-    *(s32 *)(p + 0xaeac) = 0;
-    *(s32 *)(p + 0xaeb8) = 0;
+    memset(((SimMatch *)p)->objAE98, 0, 8);
+    ((SimMatch *)p)->unkAEA0 = 0;
+    ((SimMatch *)p)->unkAEAC = 0;
+    ((SimMatch *)p)->unkAEB8 = 0;
     p[0xaebc] = 0;
-    *(s32 *)(p + 0xaeb0) = 0;
-    *(s32 *)(p + 0xaeb4) = 0;
+    ((SimMatch *)p)->unkAEB0 = 0;
+    ((SimMatch *)p)->unkAEB4 = 0;
     p[0xaebd] = 0x8d;
     p[0xaebe] = 0x8d;
     ((MatchState *)gMatch)->unk1A122 = 0xff;
@@ -936,10 +987,10 @@ void SimMatch_Clear(void *self) {
     {
         T766854 a = callHours766;
         U766854 b;
-        *(s32 *)(p + 0xaea4) = a.v[((F766854 *)(gGameState + 0x14c))->a];
+        ((SimMatch *)p)->unkAEA4 = a.v[((F766854 *)(gGameState + 0x14c))->a];
         b = nightHours766;
-        b.v[0] = *(s32 *)(p + 0xaea4);
-        *(s32 *)(p + 0xaea8) = b.v[((F766854 *)(gGameState + 0x14c))->b];
+        b.v[0] = ((SimMatch *)p)->unkAEA4;
+        ((SimMatch *)p)->unkAEA8 = b.v[((F766854 *)(gGameState + 0x14c))->b];
     }
 }
 #pragma ppc_iro_level reset
@@ -950,7 +1001,7 @@ void SimMatch_Clear(void *self) {
 /* Match worked out only with numbers: copies both teams from the match to work on them. */
 void SimMatch_LoadTeams(u8 *arg0) {
     s32 off = 0;
-    u8 *p = arg0 + 4;
+    u8 *p = ((SimMatch *)arg0)->obj4;
     s32 i;
     for (i = 0; i < 2; i++, off += 0x89C, p += 0x89C) {
         SimMatch_CopyTeam(p, gMatch + off + 0x6D8);
@@ -1086,8 +1137,8 @@ void SimMatch_CopyTeam(void * D_, u8 * S_) {
     P(2186);
     P(2188);
     P(2190);
-    *(s32 *)(D + 2192) = *(const s32 *)(S + 2192);
-    *(s32 *)(D + 2196) = *(const s32 *)(S + 2196);
+    ((SimMatch *)D)->unk890 = *(const s32 *)(S + 2192);
+    ((SimMatch *)D)->unk894 = *(const s32 *)(S + 2196);
     D[2200] = S[2200];
 }
 #pragma legacy_struct_alignment reset
@@ -1121,18 +1172,18 @@ void SimMatch_StoreResults(void * self_) {
 /* Match worked out only with numbers: writes runs, hits and errors of both teams. */
 void SimMatch_StoreScore(void *arg0) {
     u8 *p = arg0;
-    p[0x807] = *(s32 *)(p + 0x9CD4);
-    ((MatchState *)gMatch)->teamData[0].runs = *(s32 *)(p + 0x9CD4);
-    p[0x10A3] = *(s32 *)(p + 0x9CD8);
-    ((MatchState *)gMatch)->teamData[1].runs = *(s32 *)(p + 0x9CD8);
-    p[0x808] = *(s32 *)(p + 0x9CE4);
-    ((MatchState *)gMatch)->teamData[0].hits = *(s32 *)(p + 0x9CE4);
-    p[0x10A4] = *(s32 *)(p + 0x9CE8);
-    ((MatchState *)gMatch)->teamData[1].hits = *(s32 *)(p + 0x9CE8);
-    p[0x809] = *(s32 *)(p + 0x9CDC);
-    ((MatchState *)gMatch)->teamData[0].errors = *(s32 *)(p + 0x9CDC);
-    p[0x10A5] = *(s32 *)(p + 0x9CE0);
-    ((MatchState *)gMatch)->teamData[1].errors = *(s32 *)(p + 0x9CE0);
+    p[0x807] = ((SimMatch *)p)->unk9CD4;
+    ((MatchState *)gMatch)->teamData[0].runs = ((SimMatch *)p)->unk9CD4;
+    p[0x10A3] = ((SimMatch *)p)->unk9CD8;
+    ((MatchState *)gMatch)->teamData[1].runs = ((SimMatch *)p)->unk9CD8;
+    p[0x808] = ((SimMatch *)p)->unk9CE4;
+    ((MatchState *)gMatch)->teamData[0].hits = ((SimMatch *)p)->unk9CE4;
+    p[0x10A4] = ((SimMatch *)p)->unk9CE8;
+    ((MatchState *)gMatch)->teamData[1].hits = ((SimMatch *)p)->unk9CE8;
+    p[0x809] = ((SimMatch *)p)->unk9CDC;
+    ((MatchState *)gMatch)->teamData[0].errors = ((SimMatch *)p)->unk9CDC;
+    p[0x10A5] = ((SimMatch *)p)->unk9CE0;
+    ((MatchState *)gMatch)->teamData[1].errors = ((SimMatch *)p)->unk9CE0;
 }
 
 #pragma cplusplus reset
@@ -1163,10 +1214,10 @@ extern void SimMatch_FinishMatch(u8 *);
 void SimMatch_RunInnings(u8 *arg0, s32 arg1, s32 arg2) {
     s32 done = 0;
     s32 i;
-    for (*(s32 *)(arg0 + 0xAEA0) = arg1; *(s32 *)(arg0 + 0xAEA0) <= arg2; (*(s32 *)(arg0 + 0xAEA0))++) {
+    for (((SimMatch *)arg0)->unkAEA0 = arg1; ((SimMatch *)arg0)->unkAEA0 <= arg2; (((SimMatch *)arg0)->unkAEA0)++) {
         for (i = 0; i < 2; i++) {
             SimMatch_StartHalfInning(arg0, i);
-            while (*(s32 *)(arg0 + 0xAEAC) < 3) {
+            while (((SimMatch *)arg0)->unkAEAC < 3) {
                 SimMatch_MakeChanges(arg0);
                 if (SimMatch_PrepareBatter(arg0) != 0) {
                     break;
@@ -1189,14 +1240,14 @@ void SimMatch_RunInnings(u8 *arg0, s32 arg1, s32 arg2) {
 #pragma use_lmw_stmw reset
 /* Match worked out only with numbers: begins a half inning with nobody on base and no outs. */
 void SimMatch_StartHalfInning(u8 *p, s32 a) {
-    s32 *q = (s32 *)(p + 0x9C98);
+    s32 *q = (s32 *)((u8 *)&((SimMatch *)p)->unk9C98);
     q[0] = 0;
     q[1] = 0;
     q[2] = 0;
     q[3] = 0;
-    *(s32 *)(p + 0xAEAC) = 0;
-    *(s32 *)(p + 0xAEB0) = a;
-    *(s32 *)(p + 0xAEB4) = (a == 0);
+    ((SimMatch *)p)->unkAEAC = 0;
+    ((SimMatch *)p)->unkAEB0 = a;
+    ((SimMatch *)p)->unkAEB4 = (a == 0);
     p[0xAEBD] = 0x8D;
     p[0xAEBE] = 0x8D;
 }
@@ -1590,13 +1641,13 @@ s32 SimMatch_FinishPlateAppearance(u8 *arg0) {
     extern void (SimMatch_MarkFieldersPlayed)(u8 *);
     extern void SimMatch_NoteDecidingHit();
     s32 flag = 0;
-    if (*(s32 *)(arg0 + 0xAEA0) >= *(s32 *)(arg0 + 0xAEA4)) {
-        if (*(s32 *)(arg0 + 0xAEB0) == 0 && *(s32 *)(arg0 + 0xAEAC) == 3) {
-            if (*(s32 *)(arg0 + 0x9CD4) < *(s32 *)(arg0 + 0x9CD8)) {
+    if (((SimMatch *)arg0)->unkAEA0 >= ((SimMatch *)arg0)->unkAEA4) {
+        if (((SimMatch *)arg0)->unkAEB0 == 0 && ((SimMatch *)arg0)->unkAEAC == 3) {
+            if (((SimMatch *)arg0)->unk9CD4 < ((SimMatch *)arg0)->unk9CD8) {
                 flag = 1;
             }
-        } else if (*(s32 *)(arg0 + 0xAEB0) == 1) {
-            if (*(s32 *)(arg0 + 0x9CD4) < *(s32 *)(arg0 + 0x9CD8)) {
+        } else if (((SimMatch *)arg0)->unkAEB0 == 1) {
+            if (((SimMatch *)arg0)->unk9CD4 < ((SimMatch *)arg0)->unk9CD8) {
                 SimMatch_MarkWinningHit(arg0);
                 SimMatch_MarkWinningHomeRun(arg0);
                 flag = 1;
@@ -1606,21 +1657,21 @@ s32 SimMatch_FinishPlateAppearance(u8 *arg0) {
     }
     SimMatch_LogPlateAppearance(arg0);
     SimMatch_StoreHomeRunKind(arg0);
-    *(s32 *)(arg0 + 0xAEB8) = 0;
+    ((SimMatch *)arg0)->unkAEB8 = 0;
     SimMatch_MarkFieldersPlayed(arg0);
     SimMatch_NoteDecidingHit(arg0);
     SimMatch_UpdateStrikeoutRun(arg0);
     arg0[0xAEBE] = arg0[0xAEBD];
-    *(s32 *)(arg0 + 0x9CEC) = *(s32 *)(arg0 + 0x9CD4);
-    *(s32 *)(arg0 + 0x9CF0) = *(s32 *)(arg0 + 0x9CD8);
+    ((SimMatch *)arg0)->unk9CEC = ((SimMatch *)arg0)->unk9CD4;
+    ((SimMatch *)arg0)->unk9CF0 = ((SimMatch *)arg0)->unk9CD8;
     if (flag) {
         return 1;
     }
-    ((s32 *)(arg0 + 0x9CBC))[*(s32 *)(arg0 + 0xAEB0)]++;
-    if (((s32 *)(arg0 + 0x9CBC))[*(s32 *)(arg0 + 0xAEB0)] > 8) {
-        ((s32 *)(arg0 + 0x9CBC))[*(s32 *)(arg0 + 0xAEB0)] = 0;
+    ((s32 *)(((SimMatch *)arg0)->obj9CBC))[((SimMatch *)arg0)->unkAEB0]++;
+    if (((s32 *)(arg0 + 0x9CBC))[((SimMatch *)arg0)->unkAEB0] > 8) {
+        ((s32 *)(arg0 + 0x9CBC))[((SimMatch *)arg0)->unkAEB0] = 0;
     }
-    ((s32 *)(arg0 + 0xAE98))[*(s32 *)(arg0 + 0xAEB0)]++;
+    ((s32 *)(((SimMatch *)arg0)->objAE98))[*(s32 *)(arg0 + 0xAEB0)]++;
     if (((s32 *)(arg0 + 0x9CBC))[*(s32 *)(arg0 + 0xAEB0)] > 100) {
         ((s32 *)(arg0 + 0x9CBC))[*(s32 *)(arg0 + 0xAEB0)] = 0;
     }
@@ -1985,7 +2036,7 @@ void SimMatch_ApplyLifeStamina(void *arg0, u16 *arg1, s32 *arg2) {
 typedef struct { u8 b[0x820]; } R768F64;
 /* Match worked out only with numbers: puts the nine batters and the nine fielders of each team in order. */
 void SimMatch_BuildLineups(void *self_) {
-    u8 *hi = (u8 *)self_ + 0x10000;
+    u8 *hi = ((SimMatch *)self_)->obj10000;
     u8 *row;
     s32 side;
     s32 i;
@@ -2021,8 +2072,8 @@ void SimMatch_ChangePitcher(void *arg) {
     extern s32 (SimMatch_NeedsReliever)(u8 *);
     s32 flag = 0;
     u8 *arg0 = (u8 *)arg;
-    u8 *q = arg0 + *(s32 *)(arg0 + 0xAEB4) * 0x3D40;
-    u8 *p = q + ((s32 *)(arg0 + 0x9CCC))[*(s32 *)(arg0 + 0xAEB4)] * 0x188;
+    u8 *q = arg0 + ((SimMatch *)arg0)->unkAEB4 * 0x3D40;
+    u8 *p = q + ((s32 *)(((SimMatch *)arg0)->obj9CCC))[((SimMatch *)arg0)->unkAEB4] * 0x188;
     s32 next = -1;
     if (Match_IsLifeMode() != 0 && SimMatch_FindMarkedReliever(arg0, *(s32 *)(arg0 + 0xAEB4)) != -1) {
         flag = 1;
@@ -2070,18 +2121,18 @@ void SimMatch_ChangePitcher(void *arg) {
 /* Match worked out only with numbers: tells whether the starter goes on because he has not allowed runs and is not
    worn out. */
 int SimMatch_MustKeepStarter(u8 *arg0) {
-    s32 i = *(s32 *)(arg0 + 0xAEB4);
-    s32 j = ((s32 *)(arg0 + 0x9CCC))[i];
+    s32 i = ((SimMatch *)arg0)->unkAEB4;
+    s32 j = ((s32 *)(((SimMatch *)arg0)->obj9CCC))[i];
     u8 *p = arg0;
     p += i * 0x3D40;
     p += j * 0x188;
-    if (*(u16 *)(*(u8 **)(*(u8 **)(p + 0x1158) + 0x18) + 4) > *(s32 *)(p + 0x1150) + 0x1E) {
+    if (*(u16 *)(*(u8 **)(((SimMatch *)p)->unk1158 + 0x18) + 4) > ((SimMatch *)p)->unk1150 + 0x1E) {
         return 0;
     }
     if (arg0[0x1144] != 0) {
         return 0;
     }
-    if (j == 0 && ((s32 *)(arg0 + 0x9CD4))[*(s32 *)(arg0 + 0xAEB0)] == 0) {
+    if (j == 0 && ((s32 *)((u8 *)&((SimMatch *)arg0)->unk9CD4))[((SimMatch *)arg0)->unkAEB0] == 0) {
         return 1;
     }
     return 0;
@@ -2091,8 +2142,8 @@ s32 SimMatch_FindReliever(void *, s32, s32, s32, s32, s32, s32);
 /* Is it the turn of the pitcher who closes the match? From the ninth inning on, once, and up to three runs ahead. */
 /* Is it the turn of the pitcher who closes the match? From the ninth inning on, once, and up to three runs ahead. */
 int SimMatch_IsCloserTime(u8 *arg0) {
-    if (*(s32 *)(arg0 + 0xAEA0) >= 9 && arg0[*(s32 *)(arg0 + 0xAEB4) + 0x9CF4] == 0) {
-        s32 theirs = ((s32 *)(arg0 + 0x9CD4))[*(s32 *)(arg0 + 0xAEB0)];
+    if (((SimMatch *)arg0)->unkAEA0 >= 9 && arg0[*(s32 *)(arg0 + 0xAEB4) + 0x9CF4] == 0) {
+        s32 theirs = ((s32 *)((u8 *)&((SimMatch *)arg0)->unk9CD4))[((SimMatch *)arg0)->unkAEB0];
         s32 ours = ((s32 *)(arg0 + 0x9CD4))[*(s32 *)(arg0 + 0xAEB4)];
         if (ours <= theirs + 3 && ours > theirs) {
             return 1;
@@ -2106,10 +2157,10 @@ typedef struct { u8 pad0[0x1150]; L769348_Slot slots[2][40]; } L769348_Game;
 /* Match worked out only with numbers: tells whether the closer has to leave, tired and no longer ahead. */
 int SimMatch_MustReplaceCloser(u8 *arg0) {
     L769348_Game *game = (L769348_Game *)arg0;
-    s32 i = *(s32 *)(arg0 + 0xAEB4);
-    s32 a = ((s32 *)(arg0 + 0x9CD4))[i];
-    s32 b = ((s32 *)(arg0 + 0x9CD4))[*(s32 *)(arg0 + 0xAEB0)];
-    L769348_Slot *slot = &game->slots[i][((s32 *)(arg0 + 0x9CCC))[i]];
+    s32 i = ((SimMatch *)arg0)->unkAEB4;
+    s32 a = ((s32 *)((u8 *)&((SimMatch *)arg0)->unk9CD4))[i];
+    s32 b = ((s32 *)(arg0 + 0x9CD4))[((SimMatch *)arg0)->unkAEB0];
+    L769348_Slot *slot = &game->slots[i][((s32 *)(((SimMatch *)arg0)->obj9CCC))[i]];
     if (a <= b) {
         if ((u8)Player_GetPitcherRole(*(void **)(slot->x8 + 0xC)) == 7) {
             if (*(u16 *)(*(u8 **)(slot->x8 + 0x18) + 4) > slot->x0) {
@@ -2156,10 +2207,10 @@ s32 SimMatch_NeedsReliever(u8 *self) {
 /* Match worked out only with numbers: chooses the reliever when the team is behind by up to six. */
 s32 SimMatch_PickRelieverBehind(u8 *arg0) {
     s32 r = -1;
-    s32 b = ((s32 *)(arg0 + 0x9CD4))[*(s32 *)(arg0 + 0xAEB0)];
-    s32 a = ((s32 *)(arg0 + 0x9CD4))[*(s32 *)(arg0 + 0xAEB4)];
+    s32 b = ((s32 *)((u8 *)&((SimMatch *)arg0)->unk9CD4))[((SimMatch *)arg0)->unkAEB0];
+    s32 a = ((s32 *)(arg0 + 0x9CD4))[((SimMatch *)arg0)->unkAEB4];
     if (a + 6 >= b && a < b) {
-        r = SimMatch_FindReliever(arg0, *(s32 *)(arg0 + 0xAEB4), 5, 1, 8, 0, 0);
+        r = SimMatch_FindReliever(arg0, ((SimMatch *)arg0)->unkAEB4, 5, 1, 8, 0, 0);
         if (r != -1) return r;
         r = SimMatch_FindReliever(arg0, *(s32 *)(arg0 + 0xAEB4), 7, 0, 0, 0, 0);
         if (r != -1) return r;
@@ -2172,10 +2223,10 @@ s32 SimMatch_PickRelieverBehind(u8 *arg0) {
 s32 SimMatch_PickRelieverAhead(u8 *arg0) {
     extern u8 Player_GetBattingSide(void *);
     s32 r = -1;
-    s32 a = ((s32 *)(arg0 + 0x9CD4))[*(s32 *)(arg0 + 0xAEB4)];
-    s32 b = ((s32 *)(arg0 + 0x9CD4))[*(s32 *)(arg0 + 0xAEB0)];
+    s32 a = ((s32 *)((u8 *)&((SimMatch *)arg0)->unk9CD4))[((SimMatch *)arg0)->unkAEB4];
+    s32 b = ((s32 *)(arg0 + 0x9CD4))[((SimMatch *)arg0)->unkAEB0];
     if (a > b) {
-        u8 *p = *(u8 **)(arg0 + 0x9C98);
+        u8 *p = ((SimMatch *)arg0)->unk9C98;
         if (p != 0 && Player_GetBattingSide(*(u8 **)(*(u8 **)(p + 0x10) + 0xC)) == 1) {
             r = SimMatch_FindReliever(arg0, *(s32 *)(arg0 + 0xAEB4), 4, 1, 8, 0, 0);
         }
@@ -2211,7 +2262,7 @@ extern s32 SimMatch_FindReliever(void *, s32, s32, s32, s32, s32, s32);
 /* Match worked out only with numbers: chooses the reliever in the other cases. */
 s32 SimMatch_PickAnyReliever(u8 *arg0) {
     s32 r;
-    r = SimMatch_FindReliever(arg0, *(s32 *)(arg0 + 0xAEB4), 3, 1, 8, 0, 0);
+    r = SimMatch_FindReliever(arg0, ((SimMatch *)arg0)->unkAEB4, 3, 1, 8, 0, 0);
     if (r != -1) return r;
     r = SimMatch_FindReliever(arg0, *(s32 *)(arg0 + 0xAEB4), 2, 1, 8, 0, 0);
     if (r != -1) return r;
@@ -2239,13 +2290,13 @@ void SimMatch_BringInPitcher(u8 *arg0, s32 idx) {
     void SimMatch_MarkPitcherUsed(void *arg0, void *arg1);
     void SimMatch_NotePitcherUsed(void *p, s32 arg1);
     G7698C0 *g = (G7698C0 *)arg0;
-    s32 side = *(s32 *)(arg0 + 0xAEB4);
+    s32 side = ((SimMatch *)arg0)->unkAEB4;
     P7698C0 *old = &g->pitchers[side][g->index[side]];
     u8 n = old->unkC[5];
     P7698C0 *p;
     s32 id;
     g->index[side] = idx;
-    p = &g->pitchers[*(s32 *)(arg0 + 0xAEB4)][idx];
+    p = &g->pitchers[((SimMatch *)arg0)->unkAEB4][idx];
     id = p->unk0;
     SimMatch_NotePitcherUsed(arg0, 0);
     SimMatch_NoteLeadOnEntry(arg0);
@@ -2253,7 +2304,7 @@ void SimMatch_BringInPitcher(u8 *arg0, s32 idx) {
     SimMatch_StoreLeadOnEntry(arg0);
     SimMatch_SetPosition(arg0, *(s32 *)(arg0 + 0xAEB4), p->unk0, 1);
     SimMatch_MarkPitcherUsed(arg0, old);
-    g->chosen[*(s32 *)(arg0 + 0xAEB0)][0] = &g->items[*(s32 *)(arg0 + 0xAEB4)][id];
+    g->chosen[((SimMatch *)arg0)->unkAEB0][0] = &g->items[*(s32 *)(arg0 + 0xAEB4)][id];
     if (((MatchState *)gMatch)->hasDesignatedHitter == 0) {
         g->byPosition[*(s32 *)(arg0 + 0xAEB4)][n - 1] = &g->items[*(s32 *)(arg0 + 0xAEB4)][id];
     }
@@ -2341,9 +2392,9 @@ void SimMatch_ChangeRunners(void *arg0) {
     u8 *self = (u8 *)arg0;
     G769D7C *g = (G769D7C *)arg0;
     s32 i;
-    if (*(s32 *)(self + 0xAEA0) < 6) return;
-    if (*(s32 *)(self + 0xAEA0) < 9) return;
-    if (((s32 *)(self + 0x9CD4))[*(s32 *)(self + 0xAEB4)] <= ((s32 *)(self + 0x9CD4))[*(s32 *)(self + 0xAEB0)]) return;
+    if (((SimMatch *)self)->unkAEA0 < 6) return;
+    if (((SimMatch *)self)->unkAEA0 < 9) return;
+    if (((s32 *)((u8 *)&((SimMatch *)self)->unk9CD4))[((SimMatch *)self)->unkAEB4] <= ((s32 *)(self + 0x9CD4))[((SimMatch *)self)->unkAEB0]) return;
     for (i = 1; i < 4; i++) {
         if (SimMatch_HasRunner(arg0, i) != 0) {
             s32 r = -1;
@@ -2381,7 +2432,7 @@ void SimMatch_ChangeFielders(void *arg0) {
     Screen769 *s = (Screen769 *)arg0;
     s32 pos;
     s32 i;
-    if (*(s32 *)(self + 0xAEA0) >= 8 && ((s32 *)(self + 0x9CD4))[s->side] > ((s32 *)(self + 0x9CD4))[s->page]) {
+    if (((SimMatch *)self)->unkAEA0 >= 8 && ((s32 *)((u8 *)&((SimMatch *)self)->unk9CD4))[s->side] > ((s32 *)(self + 0x9CD4))[s->page]) {
         for (i = 1; i < 9; i++) {
             pos = Player_GetMainPosition(*(void **)(*(u8 **)((u8 *)s->chosen[s->side][i] + 0x10) + 0xC));
             if (pos != 1) {
@@ -2947,7 +2998,7 @@ void SimMatch_RollOut(void *arg0, void *unused) {
                 if (SimMatch_HasRunner(self, 1) != 0) {
                     isGround76B720(kind);
                     second = Player_HasPivotManTrait((*(Batter768878 **)((u8 *)self + 0x9C64 + self->defense * 0x24))->man->player);
-                    first = (s8)Player_HasBreakupTrait((*(Batter768878 **)((u8 *)self + 0x9C9C))->man->player) != 0;
+                    first = (s8)Player_HasBreakupTrait((((Batter768878 *)((SimMatch *)self)->unk9C9C))->man->player) != 0;
                     if (second != 0) {
                         limit = 90;
                     }
@@ -2990,14 +3041,14 @@ void SimMatch_RollFreeBase(u8 * arg0, void * unused1) {
         v = 0x20;
     } else if (r < b) {
         if (SimMatch_HasRunner(arg0, 1) == 0 && (SimMatch_HasRunner(arg0, 2) != 0 || SimMatch_HasRunner(arg0, 3) != 0)
-            && (u32)SimMatch_RandBelow(arg0, 100) < 0x1E && *(s32 *)(*(u8 **)(arg0 + 0x9C98) + 4) > 0xAA) {
+            && (u32)SimMatch_RandBelow(arg0, 100) < 0x1E && *(s32 *)(((SimMatch *)arg0)->unk9C98 + 4) > 0xAA) {
             v = 0x23;
         } else {
             v = 0x1F;
         }
     } else if (SimMatch_GetOuts(arg0) == 0 || (SimMatch_GetOuts(arg0) == 1 && (u32)SimMatch_RandBelow(arg0, 100) < 0x1E)) {
         u32 lim = 0x32;
-        if (Player_GetBuntTrait(*(void **)(*(u8 **)(*(u8 **)(arg0 + 0x9C98) + 0x10) + 0xC)) != 0) {
+        if (Player_GetBuntTrait(*(void **)(*(u8 **)(((SimMatch *)arg0)->unk9C98 + 0x10) + 0xC)) != 0) {
             lim = 0x50;
         }
         if (SimMatch_HasRunner(arg0, 3) != 0) {
@@ -3086,7 +3137,7 @@ extern s8 Player_GetClutchTrait(void *);
    the batter. */
 void SimMatch_ApplyHitTraits(u8 *self, s32 *a1, s32 *a2, s32 *a3) {
     s8 Player_GetSwingTrait(void *);
-    void *p = *(void **)(*(u8 **)(*(u8 **)(self + 0x9C98) + 0x10) + 0xc);
+    void *p = *(void **)(*(u8 **)(((SimMatch *)self)->unk9C98 + 0x10) + 0xc);
     s32 n;
     s32 x;
     s32 y;
@@ -3138,8 +3189,8 @@ void SimMatch_AddEffect(void *arg0, s32 arg1, s32 *arg2, s32 *arg3, s32 *arg4);
 void SimMatch_Clamp(void *arg0, s32 *arg1, s32 arg2, s32 arg3);
 /* Match worked out only with numbers: changes the chances of the kinds of out by the batter and the pitcher. */
 void SimMatch_ApplyOutTraits(u8 *self, s32 *a, s32 *b, s32 *c) {
-    void *p = *(void **)(*(u8 **)(*(u8 **)(self + 0x9C98) + 0x10) + 0xc);
-    void *q = *(void **)(*(u8 **)(*(u8 **)(self + 0x9CA8) + 0x10) + 0xc);
+    void *p = *(void **)(*(u8 **)(((SimMatch *)self)->unk9C98 + 0x10) + 0xc);
+    void *q = *(void **)(*(u8 **)(((SimMatch *)self)->unk9CA8 + 0x10) + 0xc);
     s32 t;
     s32 u;
     switch (Player_GetSwingTrait(p)) {
@@ -3224,7 +3275,7 @@ void SimMatch_ApplyWalkTraits(u8 *self, s32 *a, s32 *b) {
         }
     }
     if (Player_HasPoorCloserTrait(p31)) {
-        u8 *q = self + 0x10000;
+        u8 *q = ((SimMatch *)self)->obj10000;
         if (*(s32 *)(q + *(s32 *)(q - 0x5150) * 4 - 0x632c) > *(s32 *)(q + *(s32 *)(q - 0x514c) * 4 - 0x632c)) {
             k = *(s32 *)(q - 0x5160);
             if (k == 5 || k >= 9) ADD(0x87);
@@ -3306,7 +3357,7 @@ void SimMatch_TrySteal(void *self_) {
 /* Match worked out only with numbers: rolls whether the pitcher catches the runner on first. */
 void SimMatch_TryPickoff(u8 *arg0) {
     u32 n = 1;
-    if (Player_HasPickoffTrait(*(void **)(*(u8 **)(*(u8 **)(arg0 + 0x9CA8) + 0x10) + 0xC)) != 0) {
+    if (Player_HasPickoffTrait(*(void **)(*(u8 **)(((SimMatch *)arg0)->unk9CA8 + 0x10) + 0xC)) != 0) {
         n = 2;
     }
     if (SimMatch_HasRunner(arg0, 1) != 0 && (u32)SimMatch_RandBelow(arg0, 100) < n) {
@@ -3465,26 +3516,26 @@ SimMatch_SetWinner(self, players[*(s32 *)(self + 0x10000 + team * 4 - 0x6334)].h
 /* Match worked out only with numbers: notes which team scored first and which one is ahead now. */
 void SimMatch_NoteLead(u8 *arg0) {
     if (((MatchState *)gMatch)->unk1A122 == 0xFF) {
-        ((MatchState *)gMatch)->unk1A122 = *(s32 *)(arg0 + 0xAEB0);
+        ((MatchState *)gMatch)->unk1A122 = ((SimMatch *)arg0)->unkAEB0;
         return;
     }
     if (((MatchState *)gMatch)->unk1A123 == 0xFF) {
         if (((MatchState *)gMatch)->unk1A122 == 0) {
-            if (*(s32 *)(arg0 + 0x9CD4) < *(s32 *)(arg0 + 0x9CD8)) {
+            if (((SimMatch *)arg0)->unk9CD4 < ((SimMatch *)arg0)->unk9CD8) {
                 ((MatchState *)gMatch)->unk1A123 = 1;
                 ((MatchState *)gMatch)->unk1A124 = 0;
             }
         } else if (((MatchState *)gMatch)->unk1A122 == 1) {
-            if (*(s32 *)(arg0 + 0x9CD4) > *(s32 *)(arg0 + 0x9CD8)) {
+            if (((SimMatch *)arg0)->unk9CD4 > ((SimMatch *)arg0)->unk9CD8) {
                 ((MatchState *)gMatch)->unk1A123 = 0;
                 ((MatchState *)gMatch)->unk1A124 = 1;
             }
         }
     } else {
-        if (*(s32 *)(arg0 + 0x9CD4) > *(s32 *)(arg0 + 0x9CD8)) {
+        if (((SimMatch *)arg0)->unk9CD4 > ((SimMatch *)arg0)->unk9CD8) {
             ((MatchState *)gMatch)->unk1A123 = 0;
             ((MatchState *)gMatch)->unk1A124 = 1;
-        } else if (*(s32 *)(arg0 + 0x9CD4) < *(s32 *)(arg0 + 0x9CD8)) {
+        } else if (((SimMatch *)arg0)->unk9CD4 < ((SimMatch *)arg0)->unk9CD8) {
             ((MatchState *)gMatch)->unk1A123 = 1;
             ((MatchState *)gMatch)->unk1A124 = 0;
         }
@@ -3555,7 +3606,7 @@ s32 SimMatch_TryExtraBase(u8 *p, s32 a) {
     b = a + step + 2;
     if (b > 4) b = 1;
     pl = ((I76D6 **)(p + 0x10000 - 0x6368))[a]->x10->xc;
-    row = ((R76D6 *)(p + 0x9c50))[*(s32 *)(p + 0x10000 - 0x514c)].s;
+    row = ((R76D6 *)(((SimMatch *)p)->obj9C50))[*(s32 *)(p + 0x10000 - 0x514c)].s;
     def = row[k]->x10->xc;
     s1 = row[k]->x10->x14;
     s2 = row[b]->x10->x14;
@@ -3629,8 +3680,8 @@ s32 SimMatch_TryExtraBase(u8 *p, s32 a) {
 
 /* Match worked out only with numbers: tells whether the team at bat is ahead by one to six runs. */
 int SimMatch_IsBattingSideAhead(u8 *arg0) {
-    s32 a = ((s32 *)(arg0 + 0x9CD4))[*(s32 *)(arg0 + 0xAEB4)];
-    s32 b = ((s32 *)(arg0 + 0x9CD4))[*(s32 *)(arg0 + 0xAEB0)];
+    s32 a = ((s32 *)((u8 *)&((SimMatch *)arg0)->unk9CD4))[((SimMatch *)arg0)->unkAEB4];
+    s32 b = ((s32 *)(arg0 + 0x9CD4))[((SimMatch *)arg0)->unkAEB0];
     if (b <= a + 6 && b > a) {
         return 1;
     }
@@ -3641,10 +3692,10 @@ int SimMatch_IsBattingSideAhead(u8 *arg0) {
 s32 SimMatch_IsOver(void *arg0) {
     u8 *p = (u8 *)arg0;
     s32 r = 0;
-    s32 v = *(s32 *)(p + 0xAEA0);
-    if (v >= *(s32 *)(p + 0xAEA8)) {
+    s32 v = ((SimMatch *)p)->unkAEA0;
+    if (v >= ((SimMatch *)p)->unkAEA8) {
         r = 1;
-    } else if (v >= *(s32 *)(p + 0xAEA4) && *(s32 *)(p + 0x9CD4) != *(s32 *)(p + 0x9CD8)) {
+    } else if (v >= ((SimMatch *)p)->unkAEA4 && ((SimMatch *)p)->unk9CD4 != ((SimMatch *)p)->unk9CD8) {
         r = 1;
     }
     return r;
@@ -3652,18 +3703,18 @@ s32 SimMatch_IsOver(void *arg0) {
 
 /* Match worked out only with numbers: adds a run to the team at bat. */
 void SimMatch_AddRun(u8 *arg0) {
-    ((s32 *)(arg0 + 0x9CD4))[*(s32 *)(arg0 + 0xAEB0)]++;
+    ((s32 *)((u8 *)&((SimMatch *)arg0)->unk9CD4))[((SimMatch *)arg0)->unkAEB0]++;
 }
 
 /* Match worked out only with numbers: adds outs and writes them to the pitcher and the fielders. */
 void SimMatch_AddOuts(void *arg0, s32 arg1, s32 arg2) {
-    *(s32 *)((char *)arg0 + 0xAEAC) += arg1;
+    ((SimMatch *)arg0)->unkAEAC += arg1;
     SimMatch_CountPitcherOuts(arg0, arg1, arg2);
 }
 
 /* Match worked out only with numbers: tells how many outs there are. */
 s32 SimMatch_GetOuts(void *arg0) {
-    return *(s32 *)((char *)arg0 + 0xAEAC);
+    return ((SimMatch *)arg0)->unkAEAC;
 }
 typedef struct { u8 b0, b1, b2, b3, b4, b5, b6; } Log76DAEC;
 typedef struct { u8 pad0[0x9D00]; Log76DAEC log[2][100]; } G76DAEC;
@@ -3672,10 +3723,10 @@ extern void SimMatch_LogLastPitch(u8 *);
 void SimMatch_LogPlateAppearance(u8 *arg0) {
     u8 Player_GetThrowingHand(void *);
     u8 Player_GetBattingSide(void *);
-    s32 page = *(s32 *)(arg0 + 0xAEB0);
-    Log76DAEC *e = &((G76DAEC *)arg0)->log[page][((s32 *)(arg0 + 0xAE98))[page]];
-    s32 a = ((s32 (*)(void *))Player_GetBattingSide)(*(u8 **)(*(u8 **)(*(u8 **)(arg0 + 0x9C08 + page * 0x24 + ((s32 *)(arg0 + 0x9CBC))[page] * 4) + 0x10) + 0xC));
-    s32 b = ((s32 (*)(void *))Player_GetThrowingHand)(*(u8 **)(*(u8 **)(*(u8 **)(arg0 + 0x9CA8) + 0x10) + 0xC));
+    s32 page = ((SimMatch *)arg0)->unkAEB0;
+    Log76DAEC *e = &((G76DAEC *)arg0)->log[page][((s32 *)(((SimMatch *)arg0)->objAE98))[page]];
+    s32 a = ((s32 (*)(void *))Player_GetBattingSide)(*(u8 **)(*(u8 **)(*(u8 **)(arg0 + 0x9C08 + page * 0x24 + ((s32 *)(((SimMatch *)arg0)->obj9CBC))[page] * 4) + 0x10) + 0xC));
+    s32 b = ((s32 (*)(void *))Player_GetThrowingHand)(*(u8 **)(*(u8 **)(((SimMatch *)arg0)->unk9CA8 + 0x10) + 0xC));
     if ((u8)a == 1 || ((u8)a == 2 && (u8)b == 0)) {
         e->b2 = 1;
     } else {
@@ -3683,7 +3734,7 @@ void SimMatch_LogPlateAppearance(u8 *arg0) {
     }
     e->b0 = **(s32 **)(arg0 + 0x9C08 + *(s32 *)(arg0 + 0xAEB0) * 0x24 + ((s32 *)(arg0 + 0x9CBC))[*(s32 *)(arg0 + 0xAEB0)] * 4);
     e->b5 = arg0[0xAEBD];
-    e->b4 = *(s32 *)(arg0 + 0xAEA0);
+    e->b4 = ((SimMatch *)arg0)->unkAEA0;
     e->b3 = ((s32 *)(arg0 + 0x9CBC))[*(s32 *)(arg0 + 0xAEB0)];
     e->b6 = arg0[0xAEBC];
     e->b1 = **(s32 **)(arg0 + 0x9CA8);
@@ -3741,7 +3792,7 @@ void SimMatch_StoreAllStarMvp(u8 *arg0) {
 
 /* Match worked out only with numbers: notes that the man of a base has taken part. */
 void SimMatch_MarkRunnerPlayed(void *arg0, s32 arg1) {
-    void **t = (void **)((char *)arg0 + 0x9C98);
+    void **t = (void **)((u8 *)&((SimMatch *)arg0)->unk9C98);
     u8 *p = *(u8 **)((char *)t[arg1] + 0xC);
     p[3] = 1;
 }
@@ -3845,7 +3896,7 @@ void SimMatch_RollPitchCount(u8 *arg0) {
 
 /* Match worked out only with numbers: counts a turn at the plate for the batter and the pitcher. */
 void SimMatch_CountPlateAppearance(u8 *arg0) {
-    u8 *q = *(u8 **)(*(u8 **)(*(u8 **)(arg0 + 0x9C98) + 0x10) + 0x14);
+    u8 *q = *(u8 **)(*(u8 **)(((SimMatch *)arg0)->unk9C98 + 0x10) + 0x14);
     q[6]++;
     SimMatch_CountAtBatAgainstLeft(arg0);
     SimMatch_CountAtBatWithScoring(arg0);
@@ -3867,7 +3918,7 @@ extern void SimMatch_CountHitAllowed(u8 *);
 extern void SimMatch_CountGrounderPitched(u8 *);
 /* Match worked out only with numbers: counts a hit. */
 void SimMatch_CountHit(u8 *arg0) {
-    u8 *q = *(u8 **)(*(u8 **)(*(u8 **)(arg0 + 0x9C98) + 0x10) + 0x14);
+    u8 *q = *(u8 **)(*(u8 **)(((SimMatch *)arg0)->unk9C98 + 0x10) + 0x14);
     q[7]++;
     SimMatch_CountHitAgainstLeft(arg0);
     SimMatch_CountHitWithScoring(arg0);
@@ -3875,12 +3926,12 @@ void SimMatch_CountHit(u8 *arg0) {
     SimMatch_CountHitOnFirstPitch(arg0);
     SimMatch_MarkPinchHit(arg0);
     SimMatch_CountHitAllowed(arg0);
-    ((s32 *)(arg0 + 0x9CE4))[*(s32 *)(arg0 + 0xAEB0)]++;
+    ((s32 *)((u8 *)&((SimMatch *)arg0)->unk9CE4))[((SimMatch *)arg0)->unkAEB0]++;
 }
 
 /* Match worked out only with numbers: counts a double. */
 void SimMatch_CountDouble(u8 *arg0) {
-    u8 *q = *(u8 **)(*(u8 **)(*(u8 **)(arg0 + 0x9C98) + 0x10) + 0x14);
+    u8 *q = *(u8 **)(*(u8 **)(((SimMatch *)arg0)->unk9C98 + 0x10) + 0x14);
     q[0x8]++;
     SimMatch_CountHit(arg0);
     SimMatch_CountDoubleAllowed(arg0);
@@ -3888,7 +3939,7 @@ void SimMatch_CountDouble(u8 *arg0) {
 
 /* Match worked out only with numbers: counts a triple. */
 void SimMatch_CountTriple(u8 *arg0) {
-    u8 *q = *(u8 **)(*(u8 **)(*(u8 **)(arg0 + 0x9C98) + 0x10) + 0x14);
+    u8 *q = *(u8 **)(*(u8 **)(((SimMatch *)arg0)->unk9C98 + 0x10) + 0x14);
     q[0x9]++;
     SimMatch_CountHit(arg0);
     SimMatch_CountTripleAllowed(arg0);
@@ -3910,7 +3961,7 @@ extern void SimMatch_CountDoubleAllowed(u8 *);
 extern void SimMatch_CountStrikeoutPitched(u8 *);
 /* Match worked out only with numbers: counts a home run and what kind it was. */
 void SimMatch_CountHomeRun(u8 *arg0) {
-    u8 *q = *(u8 **)(*(u8 **)(*(u8 **)(arg0 + 0x9C98) + 0x10) + 0x14);
+    u8 *q = *(u8 **)(*(u8 **)(((SimMatch *)arg0)->unk9C98 + 0x10) + 0x14);
     q[0xA]++;
     SimMatch_StartHomeRunKind(arg0);
     SimMatch_NoteHomeRunSide(arg0);
@@ -3928,27 +3979,27 @@ void SimMatch_CountHomeRun(u8 *arg0) {
 
 /* Match worked out only with numbers: counts a strikeout. */
 void SimMatch_CountStrikeout(u8 *arg0) {
-    u8 *q = *(u8 **)(*(u8 **)(*(u8 **)(arg0 + 0x9C98) + 0x10) + 0x14);
+    u8 *q = *(u8 **)(*(u8 **)(((SimMatch *)arg0)->unk9C98 + 0x10) + 0x14);
     q[0x11]++;
     SimMatch_CountStrikeoutPitched(arg0);
 }
 
 /* Match worked out only with numbers: counts a double play the batter hit into. */
 void SimMatch_CountDoublePlay(u8 *arg0) {
-    u8 *q = *(u8 **)(*(u8 **)(*(u8 **)(arg0 + 0x9C98) + 0x10) + 0x14);
+    u8 *q = *(u8 **)(*(u8 **)(((SimMatch *)arg0)->unk9C98 + 0x10) + 0x14);
     q[0x12]++;
 }
 
 /* Match worked out only with numbers: counts an out on the ground. */
 void SimMatch_CountGrounder(u8 *arg0) {
-    u8 *q = *(u8 **)(*(u8 **)(*(u8 **)(arg0 + 0x9C98) + 0x10) + 0x14);
+    u8 *q = *(u8 **)(*(u8 **)(((SimMatch *)arg0)->unk9C98 + 0x10) + 0x14);
     q[0x13]++;
     SimMatch_CountGrounderPitched(arg0);
 }
 
 /* Match worked out only with numbers: counts an out on a fly. */
 void SimMatch_CountFly(u8 *arg0) {
-    u8 *q = *(u8 **)(*(u8 **)(*(u8 **)(arg0 + 0x9C98) + 0x10) + 0x14);
+    u8 *q = *(u8 **)(*(u8 **)(((SimMatch *)arg0)->unk9C98 + 0x10) + 0x14);
     q[0x14]++;
     SimMatch_CountFlyPitched(arg0);
 }
@@ -3958,33 +4009,33 @@ void SimMatch_CountWalkAllowed(u8 *arg0);
 void SimMatch_CountHitBatter(u8 *arg0);
 /* Match worked out only with numbers: counts a sacrifice bunt. */
 void SimMatch_CountSacrificeBunt(u8 *arg0) {
-    u8 *q = *(u8 **)(*(u8 **)(*(u8 **)(arg0 + 0x9C98) + 0x10) + 0x14);
+    u8 *q = *(u8 **)(*(u8 **)(((SimMatch *)arg0)->unk9C98 + 0x10) + 0x14);
     q[0xD]++;
 }
 
 /* Match worked out only with numbers: counts a sacrifice fly. */
 void SimMatch_CountSacrificeFly(u8 *arg0) {
-    u8 *q = *(u8 **)(*(u8 **)(*(u8 **)(arg0 + 0x9C98) + 0x10) + 0x14);
+    u8 *q = *(u8 **)(*(u8 **)(((SimMatch *)arg0)->unk9C98 + 0x10) + 0x14);
     q[0xE]++;
 }
 
 /* Match worked out only with numbers: counts a walk. */
 void SimMatch_CountWalk(u8 *arg0) {
-    u8 *q = *(u8 **)(*(u8 **)(*(u8 **)(arg0 + 0x9C98) + 0x10) + 0x14);
+    u8 *q = *(u8 **)(*(u8 **)(((SimMatch *)arg0)->unk9C98 + 0x10) + 0x14);
     q[0xF]++;
     SimMatch_CountWalkAllowed(arg0);
 }
 
 /* Match worked out only with numbers: counts a batter hit by a pitch. */
 void SimMatch_CountHitByPitch(u8 *arg0) {
-    u8 *q = *(u8 **)(*(u8 **)(*(u8 **)(arg0 + 0x9C98) + 0x10) + 0x14);
+    u8 *q = *(u8 **)(*(u8 **)(((SimMatch *)arg0)->unk9C98 + 0x10) + 0x14);
     q[0x10]++;
     SimMatch_CountHitBatter(arg0);
 }
 
 /* Match worked out only with numbers: counts an intentional walk. */
 void SimMatch_CountIntentionalWalk(u8 *arg0) {
-    u8 *q = *(u8 **)(*(u8 **)(*(u8 **)(arg0 + 0x9C98) + 0x10) + 0x14);
+    u8 *q = *(u8 **)(*(u8 **)(((SimMatch *)arg0)->unk9C98 + 0x10) + 0x14);
     q[0x15]++;
     SimMatch_CountWalk(arg0);
 }
@@ -3998,7 +4049,7 @@ void SimMatch_CountPinchBattedIn(u8 *arg0);
 void SimMatch_LogRuns(u8 *arg0, u8 arg1);
 /* Match worked out only with numbers: counts the runs the batter brought in. */
 void SimMatch_CountRunsBattedIn(u8 *arg0, u8 arg1) {
-    u8 *q = *(u8 **)(*(u8 **)(*(u8 **)(arg0 + 0x9C98) + 0x10) + 0x14);
+    u8 *q = *(u8 **)(*(u8 **)(((SimMatch *)arg0)->unk9C98 + 0x10) + 0x14);
     q[0xB] = q[0xB] + arg1;
     SimMatch_CountBattedInAgainstLeft(arg0);
     SimMatch_CountBattedInWithScoring(arg0);
@@ -4009,7 +4060,7 @@ void SimMatch_CountRunsBattedIn(u8 *arg0, u8 arg1) {
 
 /* Match worked out only with numbers: counts a run for the runner who scored. */
 void SimMatch_CountRun(u8 *arg0, s32 arg1) {
-    u8 *p = ((u8 **)(arg0 + 0x9C98))[arg1];
+    u8 *p = ((u8 **)((u8 *)&((SimMatch *)arg0)->unk9C98))[arg1];
     if (p != 0) {
         u8 *q = *(u8 **)(*(u8 **)(p + 0x10) + 0x14);
         q[0xC]++;
@@ -4018,7 +4069,7 @@ void SimMatch_CountRun(u8 *arg0, s32 arg1) {
 
 /* Match worked out only with numbers: counts a stolen base. */
 void SimMatch_CountSteal(u8 *arg0, s32 arg1) {
-    u8 *p = ((u8 **)(arg0 + 0x9C98))[arg1];
+    u8 *p = ((u8 **)((u8 *)&((SimMatch *)arg0)->unk9C98))[arg1];
     if (p != 0) {
         u8 *q = *(u8 **)(*(u8 **)(p + 0x10) + 0x14);
         q[0x16]++;
@@ -4030,7 +4081,7 @@ void SimMatch_CountSteal(u8 *arg0, s32 arg1) {
 
 /* Match worked out only with numbers: counts a try to steal. */
 void SimMatch_CountStealTry(u8 *arg0, s32 arg1) {
-    u8 *p = ((u8 **)(arg0 + 0x9C98))[arg1];
+    u8 *p = ((u8 **)((u8 *)&((SimMatch *)arg0)->unk9C98))[arg1];
     if (p != 0) {
         u8 *q = *(u8 **)(*(u8 **)(p + 0x10) + 0x14);
         q[0x17]++;
@@ -4291,11 +4342,11 @@ void SimMatch_CountError(u8 *arg0) {
         break;
     }
     if (idx != -1) {
-        u8 *p = ((u8 *(*)[9])(arg0 + 0x9C50))[*(s32 *)(arg0 + 0xAEB4)][idx];
+        u8 *p = ((u8 *(*)[9])(((SimMatch *)arg0)->obj9C50))[((SimMatch *)arg0)->unkAEB4][idx];
         if (p != 0) {
             u8 *q = *(u8 **)(*(u8 **)(p + 0x10) + 0x14);
             q[0x1A]++;
-            ((s32 *)(arg0 + 0x9CDC))[*(s32 *)(arg0 + 0xAEB4)]++;
+            ((s32 *)((u8 *)&((SimMatch *)arg0)->unk9CDC))[((SimMatch *)arg0)->unkAEB4]++;
             ((u8 *(*)[9])(arg0 + 0x9C50))[*(s32 *)(arg0 + 0xAEB4)][idx][0x26 + idx]++;
         }
     }
@@ -4303,7 +4354,7 @@ void SimMatch_CountError(u8 *arg0) {
 
 /* Match worked out only with numbers: charges a passed ball to the catcher. */
 void SimMatch_CountPassedBall(u8 *arg0) {
-    u8 *b = arg0 + 0x10000;
+    u8 *b = ((SimMatch *)arg0)->obj10000;
     u8 *p = *(u8 **)(b + *(s32 *)(b - 0x514C) * 0x24 - 0x63AC);
     if (p != 0) {
         u8 *q = *(u8 **)(*(u8 **)(p + 0x10) + 0x14);
@@ -4335,7 +4386,7 @@ void SimMatch_SumChances(u8 *arg0, s32 side) {
 
 /* Match worked out only with numbers: counts for the catcher a runner caught stealing. */
 void SimMatch_CountRunnerCaught(u8 *arg0) {
-    u8 *p = *(u8 **)(arg0 + 0x9C54 + *(s32 *)(arg0 + 0xAEB4) * 0x24);
+    u8 *p = *(u8 **)(arg0 + 0x9C54 + ((SimMatch *)arg0)->unkAEB4 * 0x24);
     if (p != 0) {
         u8 *q = *(u8 **)(*(u8 **)(p + 0x10) + 0x14);
         q[0x23] = q[0x23] + 1;
@@ -4344,7 +4395,7 @@ void SimMatch_CountRunnerCaught(u8 *arg0) {
 
 /* Match worked out only with numbers: counts against the catcher a stolen base. */
 void SimMatch_CountStealOnCatcher(u8 *arg0) {
-    u8 *p = *(u8 **)(arg0 + 0x9C54 + *(s32 *)(arg0 + 0xAEB4) * 0x24);
+    u8 *p = *(u8 **)(arg0 + 0x9C54 + ((SimMatch *)arg0)->unkAEB4 * 0x24);
     if (p != 0) {
         u8 *q = *(u8 **)(*(u8 **)(p + 0x10) + 0x14);
         q[0x24] = q[0x24] + 1;
@@ -4354,8 +4405,8 @@ void SimMatch_CountStealOnCatcher(u8 *arg0) {
 /* Match worked out only with numbers: counts the turn if the pitcher is left-handed. */
 void SimMatch_CountAtBatAgainstLeft(u8 *arg0) {
     extern u8 Player_GetThrowingHand(void *);
-    if (Player_GetThrowingHand(*(u8 **)(*(u8 **)(*(u8 **)(arg0 + 0x9CA8) + 0x10) + 0xC)) == 1) {
-        u8 *p = *(u8 **)(*(u8 **)(arg0 + 0x9C98) + 0x10);
+    if (Player_GetThrowingHand(*(u8 **)(*(u8 **)(((SimMatch *)arg0)->unk9CA8 + 0x10) + 0xC)) == 1) {
+        u8 *p = *(u8 **)(((SimMatch *)arg0)->unk9C98 + 0x10);
         u8 *q = *(u8 **)(p + 0x14);
         q[0x25] = q[0x25] + 1;
     }
@@ -4364,8 +4415,8 @@ void SimMatch_CountAtBatAgainstLeft(u8 *arg0) {
 /* Match worked out only with numbers: counts the hit if the pitcher is left-handed. */
 void SimMatch_CountHitAgainstLeft(u8 *arg0) {
     extern u8 Player_GetThrowingHand(void *);
-    if (Player_GetThrowingHand(*(u8 **)(*(u8 **)(*(u8 **)(arg0 + 0x9CA8) + 0x10) + 0xC)) == 1) {
-        u8 *p = *(u8 **)(*(u8 **)(arg0 + 0x9C98) + 0x10);
+    if (Player_GetThrowingHand(*(u8 **)(*(u8 **)(((SimMatch *)arg0)->unk9CA8 + 0x10) + 0xC)) == 1) {
+        u8 *p = *(u8 **)(((SimMatch *)arg0)->unk9C98 + 0x10);
         u8 *q = *(u8 **)(p + 0x14);
         q[0x26] = q[0x26] + 1;
     }
@@ -4374,8 +4425,8 @@ void SimMatch_CountHitAgainstLeft(u8 *arg0) {
 /* Match worked out only with numbers: counts the home run if the pitcher is left-handed. */
 void SimMatch_CountHomeRunAgainstLeft(u8 *arg0) {
     extern u8 Player_GetThrowingHand(void *);
-    if (Player_GetThrowingHand(*(u8 **)(*(u8 **)(*(u8 **)(arg0 + 0x9CA8) + 0x10) + 0xC)) == 1) {
-        u8 *p = *(u8 **)(*(u8 **)(arg0 + 0x9C98) + 0x10);
+    if (Player_GetThrowingHand(*(u8 **)(*(u8 **)(((SimMatch *)arg0)->unk9CA8 + 0x10) + 0xC)) == 1) {
+        u8 *p = *(u8 **)(((SimMatch *)arg0)->unk9C98 + 0x10);
         u8 *q = *(u8 **)(p + 0x14);
         q[0x27] = q[0x27] + 1;
     }
@@ -4384,8 +4435,8 @@ void SimMatch_CountHomeRunAgainstLeft(u8 *arg0) {
 /* Match worked out only with numbers: counts the runs batted in if the pitcher is left-handed. */
 void SimMatch_CountBattedInAgainstLeft(u8 *arg0) {
     extern u8 Player_GetThrowingHand(void *);
-    if (Player_GetThrowingHand(*(u8 **)(*(u8 **)(*(u8 **)(arg0 + 0x9CA8) + 0x10) + 0xC)) == 1) {
-        u8 *p = *(u8 **)(*(u8 **)(arg0 + 0x9C98) + 0x10);
+    if (Player_GetThrowingHand(*(u8 **)(*(u8 **)(((SimMatch *)arg0)->unk9CA8 + 0x10) + 0xC)) == 1) {
+        u8 *p = *(u8 **)(((SimMatch *)arg0)->unk9C98 + 0x10);
         u8 *q = *(u8 **)(p + 0x14);
         q[0x28] = q[0x28] + 1;
     }
@@ -4394,7 +4445,7 @@ void SimMatch_CountBattedInAgainstLeft(u8 *arg0) {
 /* Match worked out only with numbers: counts the turn with runners in scoring position. */
 void SimMatch_CountAtBatWithScoring(u8 *arg0) {
     if (SimMatch_HasRunner(arg0, 2) != 0 || SimMatch_HasRunner(arg0, 3) != 0) {
-        u8 *p = *(u8 **)(*(u8 **)(arg0 + 0x9C98) + 0x10);
+        u8 *p = *(u8 **)(((SimMatch *)arg0)->unk9C98 + 0x10);
         u8 *q = *(u8 **)(p + 0x14);
         q[0x29] = q[0x29] + 1;
     }
@@ -4403,7 +4454,7 @@ void SimMatch_CountAtBatWithScoring(u8 *arg0) {
 /* Match worked out only with numbers: counts the hit with runners in scoring position. */
 void SimMatch_CountHitWithScoring(u8 *arg0) {
     if (SimMatch_HasRunner(arg0, 2) != 0 || SimMatch_HasRunner(arg0, 3) != 0) {
-        u8 *p = *(u8 **)(*(u8 **)(arg0 + 0x9C98) + 0x10);
+        u8 *p = *(u8 **)(((SimMatch *)arg0)->unk9C98 + 0x10);
         u8 *q = *(u8 **)(p + 0x14);
         q[0x2A] = q[0x2A] + 1;
     }
@@ -4412,7 +4463,7 @@ void SimMatch_CountHitWithScoring(u8 *arg0) {
 /* Match worked out only with numbers: counts the home run with runners in scoring position. */
 void SimMatch_CountHomeRunWithScoring(u8 *arg0) {
     if (SimMatch_HasRunner(arg0, 2) != 0 || SimMatch_HasRunner(arg0, 3) != 0) {
-        u8 *p = *(u8 **)(*(u8 **)(arg0 + 0x9C98) + 0x10);
+        u8 *p = *(u8 **)(((SimMatch *)arg0)->unk9C98 + 0x10);
         u8 *q = *(u8 **)(p + 0x14);
         q[0x2B] = q[0x2B] + 1;
     }
@@ -4421,7 +4472,7 @@ void SimMatch_CountHomeRunWithScoring(u8 *arg0) {
 /* Match worked out only with numbers: counts the runs batted in with runners in scoring position. */
 void SimMatch_CountBattedInWithScoring(u8 *arg0) {
     if (SimMatch_HasRunner(arg0, 2) != 0 || SimMatch_HasRunner(arg0, 3) != 0) {
-        u8 *p = *(u8 **)(*(u8 **)(arg0 + 0x9C98) + 0x10);
+        u8 *p = *(u8 **)(((SimMatch *)arg0)->unk9C98 + 0x10);
         u8 *q = *(u8 **)(p + 0x14);
         q[0x2C] = q[0x2C] + 1;
     }
@@ -4434,7 +4485,7 @@ void SimMatch_CountAtBatBasesFull(u8 *arg0) {
     if (SimMatch_HasRunner(arg0, 2) == 0) return;
     if (SimMatch_HasRunner(arg0, 3) == 0) return;
     {
-        u8 *p = *(u8 **)(*(u8 **)(arg0 + 0x9C98) + 0x10);
+        u8 *p = *(u8 **)(((SimMatch *)arg0)->unk9C98 + 0x10);
         u8 *q = *(u8 **)(p + 0x14);
         q[0x2D] = q[0x2D] + 1;
     }
@@ -4447,7 +4498,7 @@ void SimMatch_CountHitBasesFull(u8 *arg0) {
     if (SimMatch_HasRunner(arg0, 2) == 0) return;
     if (SimMatch_HasRunner(arg0, 3) == 0) return;
     {
-        u8 *p = *(u8 **)(*(u8 **)(arg0 + 0x9C98) + 0x10);
+        u8 *p = *(u8 **)(((SimMatch *)arg0)->unk9C98 + 0x10);
         u8 *q = *(u8 **)(p + 0x14);
         q[0x2E] = q[0x2E] + 1;
     }
@@ -4460,7 +4511,7 @@ void SimMatch_CountHomeRunBasesFull(u8 *arg0) {
     if (SimMatch_HasRunner(arg0, 2) == 0) return;
     if (SimMatch_HasRunner(arg0, 3) == 0) return;
     {
-        u8 *p = *(u8 **)(*(u8 **)(arg0 + 0x9C98) + 0x10);
+        u8 *p = *(u8 **)(((SimMatch *)arg0)->unk9C98 + 0x10);
         u8 *q = *(u8 **)(p + 0x14);
         q[0x2F] = q[0x2F] + 1;
     }
@@ -4473,7 +4524,7 @@ void SimMatch_CountBattedInBasesFull(u8 *arg0) {
     if (SimMatch_HasRunner(arg0, 2) == 0) return;
     if (SimMatch_HasRunner(arg0, 3) == 0) return;
     {
-        u8 *p = *(u8 **)(*(u8 **)(arg0 + 0x9C98) + 0x10);
+        u8 *p = *(u8 **)(((SimMatch *)arg0)->unk9C98 + 0x10);
         u8 *q = *(u8 **)(p + 0x14);
         q[0x30] = q[0x30] + 1;
     }
@@ -4481,15 +4532,15 @@ void SimMatch_CountBattedInBasesFull(u8 *arg0) {
 
 /* Match worked out only with numbers: counts the hit if it came with the first pitch. */
 void SimMatch_CountHitOnFirstPitch(u8 *arg0) {
-    if (*(s32 *)(arg0 + 0xAEB8) == 1) {
-        u8 *q = *(u8 **)(*(u8 **)(*(u8 **)(arg0 + 0x9C98) + 0x10) + 0x14);
+    if (((SimMatch *)arg0)->unkAEB8 == 1) {
+        u8 *q = *(u8 **)(*(u8 **)(((SimMatch *)arg0)->unk9C98 + 0x10) + 0x14);
         q[0x31]++;
     }
 }
 
 /* Match worked out only with numbers: counts the runs batted in by a pinch hitter. */
 void SimMatch_CountPinchBattedIn(u8 *arg0) {
-    S76F4 *q = *(S76F4 **)(*(u8 **)(*(u8 **)(arg0 + 0x9C98) + 0x10) + 0x14);
+    S76F4 *q = *(S76F4 **)(*(u8 **)(((SimMatch *)arg0)->unk9C98 + 0x10) + 0x14);
     if (q->top) return;
     if (q->v6 != 1) return;
     ((u8 *)q)[0x32]++;
@@ -4497,7 +4548,7 @@ void SimMatch_CountPinchBattedIn(u8 *arg0) {
 
 /* Match worked out only with numbers: notes a home run of the first batter of the match. */
 void SimMatch_MarkLeadOffHomeRun(u8 *arg0) {
-    S76F4 *q = *(S76F4 **)(*(u8 **)(*(u8 **)(arg0 + 0x9C98) + 0x10) + 0x14);
+    S76F4 *q = *(S76F4 **)(*(u8 **)(((SimMatch *)arg0)->unk9C98 + 0x10) + 0x14);
     if (q->top == 0) return;
     if (q->v6 != 1) return;
     if (*(s32 *)(arg0 + 0x10000 + *(s32 *)(arg0 + 0x10000 - 0x5150) * 4 - 0x6344) != 0) return;
@@ -4525,7 +4576,7 @@ void SimMatch_MarkWinningHomeRun(u8 *arg0) {
 
 /* Match worked out only with numbers: notes that a pinch hitter batted. */
 void SimMatch_MarkPinchAtBat(u8 *arg0) {
-    S76F4 *q = *(S76F4 **)(*(u8 **)(*(u8 **)(arg0 + 0x9C98) + 0x10) + 0x14);
+    S76F4 *q = *(S76F4 **)(*(u8 **)(((SimMatch *)arg0)->unk9C98 + 0x10) + 0x14);
     if (q->top) return;
     if (q->v6 != 1) return;
     q->f10 = 1;
@@ -4533,7 +4584,7 @@ void SimMatch_MarkPinchAtBat(u8 *arg0) {
 
 /* Match worked out only with numbers: notes the hit of a pinch hitter. */
 void SimMatch_MarkPinchHit(u8 *arg0) {
-    S76F4 *q = *(S76F4 **)(*(u8 **)(*(u8 **)(arg0 + 0x9C98) + 0x10) + 0x14);
+    S76F4 *q = *(S76F4 **)(*(u8 **)(((SimMatch *)arg0)->unk9C98 + 0x10) + 0x14);
     if (q->top) return;
     if (q->v6 != 1) return;
     q->f08 = 1;
@@ -4541,7 +4592,7 @@ void SimMatch_MarkPinchHit(u8 *arg0) {
 
 /* Match worked out only with numbers: notes the home run of a pinch hitter. */
 void SimMatch_MarkPinchHomeRun(u8 *arg0) {
-    S76F4 *q = *(S76F4 **)(*(u8 **)(*(u8 **)(arg0 + 0x9C98) + 0x10) + 0x14);
+    S76F4 *q = *(S76F4 **)(*(u8 **)(((SimMatch *)arg0)->unk9C98 + 0x10) + 0x14);
     if (q->top) return;
     if (q->v6 != 1) return;
     q->f04 = 1;
@@ -4909,7 +4960,7 @@ void SimMatch_NotePitcherUsed(void *arg0, s32 both) {
     s32 i;
     if (both != 0) {
         for (i = 0; i < 2; i++) {
-            u8 *u = &((List76FF28 *)((u8 *)self + 0x7DC))[i].no[self->usedCount[i]];
+            u8 *u = &((List76FF28 *)(((SimMatch *)self)->obj7DC))[i].no[self->usedCount[i]];
             *u = self->pitcher[i][self->onMound[i]].no;
             self->usedCount[i]++;
         }
@@ -4968,7 +5019,7 @@ s32 SimMatch_HasPitched(void *arg0, H770 *arg1) {
 
 /* Match worked out only with numbers: notes that the pitcher has pitched. */
 void SimMatch_MarkPitched(u8 *arg0) {
-    u8 *p = *(u8 **)(arg0 + 0x9CA8);
+    u8 *p = ((SimMatch *)arg0)->unk9CA8;
     if (p != 0) {
         (*(H770 **)(p + 0x10))->f->a0 = 1;
     }
@@ -5065,14 +5116,14 @@ void SimMatch_GiveSave(u8 *arg, s32 side) {
     s32 a;
 
     q = arg0 + side * 0x3D40;
-    p = q + ((s32 *)(arg0 + 0x9CCC))[side] * 0x188;
+    p = q + ((s32 *)(((SimMatch *)arg0)->obj9CCC))[side] * 0x188;
     if (((F770 *)(*(H770 **)(p + 0x1158))->f)->f08) {
         return;
     }
     n = RunnerOn77036C(arg0, 0);
     n += RunnerOn77036C(arg0, 1);
     n += RunnerOn77036C(arg0, 2);
-    b = ((s32 *)(arg0 + 0x9CD4))[other];
+    b = ((s32 *)((u8 *)&((SimMatch *)arg0)->unk9CD4))[other];
     a = ((s32 *)(arg0 + 0x9CD4))[side];
     c = b + 3;
     if (a <= c && ((u8 *)(*(H770 **)(p + 0x1158))->f)[8] >= 3) {
@@ -5101,9 +5152,9 @@ void SimMatch_NoteLeadOnEntry(u8 *arg0) {
     u8 *q;
     u8 *p;
     s32 n;
-    q = arg0 + *(s32 *)(arg0 + 0xAEB4) * 0x3D40;
-    p = q + ((s32 *)(arg0 + 0x9CCC))[*(s32 *)(arg0 + 0xAEB4)] * 0x188;
-    if (((s32 *)(arg0 + 0x9CD4))[*(s32 *)(arg0 + 0xAEB4)] > ((s32 *)(arg0 + 0x9CD4))[*(s32 *)(arg0 + 0xAEB0)]) {
+    q = arg0 + ((SimMatch *)arg0)->unkAEB4 * 0x3D40;
+    p = q + ((s32 *)(((SimMatch *)arg0)->obj9CCC))[*(s32 *)(arg0 + 0xAEB4)] * 0x188;
+    if (((s32 *)((u8 *)&((SimMatch *)arg0)->unk9CD4))[*(s32 *)(arg0 + 0xAEB4)] > ((s32 *)(arg0 + 0x9CD4))[((SimMatch *)arg0)->unkAEB0]) {
         n = SimMatch_HasRunner(arg0, 1);
         n += SimMatch_HasRunner(arg0, 2);
         n += SimMatch_HasRunner(arg0, 3);
@@ -5203,10 +5254,10 @@ void SimMatch_LogLastPitch(u8 *self) {
     s32 r;
     s32 limit;
     s32 m;
-    if (*(u8 **)(self + 0x9ca8) != 0) {
+    if (((SimMatch *)self)->unk9CA8 != 0) {
         limit = 0x32;
-        n = *(s32 *)(self + 0xae98 + *(s32 *)(self + 0xaeb0) * 4);
-        switch ((s8)((s32 (*)(s32))Player_GetPitchMixTrait)(*(s32 *)(*(u8 **)(*(u8 **)(self + 0x9ca8) + 0x10) + 0xc))) {
+        n = *(s32 *)(self + 0xae98 + ((SimMatch *)self)->unkAEB0 * 4);
+        switch ((s8)((s32 (*)(s32))Player_GetPitchMixTrait)(*(s32 *)(*(u8 **)(((SimMatch *)self)->unk9CA8 + 0x10) + 0xc))) {
         case -1:
             limit = 0x41;
             break;
@@ -5216,12 +5267,12 @@ void SimMatch_LogLastPitch(u8 *self) {
         }
         m = self[0xaebd];
         if (m == 0x23) {
-            ((E7709E8 *)(self + 0xa278))[n].a = 1;
+            ((E7709E8 *)(((SimMatch *)self)->objA278))[n].a = 1;
         } else if (SimMatch_RandBelow(self, 0x64) < limit) {
             if (*(s32 *)(*(u8 **)(self + 0x9ca8) + 0x184) <= 0) {
-                ((E7709E8 *)(self + 0xa278))[n].a = 1;
+                ((E7709E8 *)(((SimMatch *)self)->objA278))[n].a = 1;
             } else {
-                ((E7709E8 *)(self + 0xa278))[n].a = *(s32 *)(*(u8 **)(self + 0x9ca8) + SimMatch_RandBelow(self, *(s32 *)(*(u8 **)(self + 0x9ca8) + 0x184)) * 4 + 0x18);
+                ((E7709E8 *)(((SimMatch *)self)->objA278))[n].a = *(s32 *)(*(u8 **)(self + 0x9ca8) + SimMatch_RandBelow(self, *(s32 *)(*(u8 **)(self + 0x9ca8) + 0x184)) * 4 + 0x18);
             }
         } else {
             ((E7709E8 *)(self + 0xa278))[n].a = 1;
@@ -5236,7 +5287,7 @@ void SimMatch_CountFielderOuts(u8 *arg0, s32 arg1);
 void SimMatch_CountOutsOfLeft(u8 *arg0, s32 arg1);
 /* Match worked out only with numbers: adds balls to the pitcher. */
 void SimMatch_CountBalls(u8 *arg0, u16 arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x9CA8);
+    u8 *p = ((SimMatch *)arg0)->unk9CA8;
     if (p != 0) {
         u8 *q = *(u8 **)(*(u8 **)(p + 0x10) + 0x18);
         *(u16 *)(q + 6) += arg1;
@@ -5245,7 +5296,7 @@ void SimMatch_CountBalls(u8 *arg0, u16 arg1) {
 
 /* Match worked out only with numbers: adds outs to the pitcher. */
 void SimMatch_CountPitcherOuts(u8 *arg0, s32 arg1, s32 arg2) {
-    u8 *p = *(u8 **)(arg0 + 0x9CA8);
+    u8 *p = ((SimMatch *)arg0)->unk9CA8;
     if (p != 0) {
         u8 *q = *(u8 **)(*(u8 **)(p + 0x10) + 0x18);
         q[8] = q[8] + arg1;
@@ -5261,10 +5312,10 @@ void SimMatch_CountPitcherOuts(u8 *arg0, s32 arg1, s32 arg2) {
 void SimMatch_CountOutsOfLeft(u8 *arg0, s32 arg1) {
     extern u8 Player_GetBattingSide(void *);
     extern u8 Player_GetThrowingHand(void *);
-    u8 *p = *(u8 **)(arg0 + 0x9CA8);
+    u8 *p = ((SimMatch *)arg0)->unk9CA8;
     if (p != 0) {
         u8 *q = *(u8 **)(*(u8 **)(p + 0x10) + 0x18);
-        u8 a = Player_GetBattingSide(*(u8 **)(*(u8 **)(*(u8 **)(arg0 + 0x9C98) + 0x10) + 0xC));
+        u8 a = Player_GetBattingSide(*(u8 **)(*(u8 **)(((SimMatch *)arg0)->unk9C98 + 0x10) + 0xC));
         u8 b = Player_GetThrowingHand(*(u8 **)(*(u8 **)(*(u8 **)(arg0 + 0x9CA8) + 0x10) + 0xC));
         if (a == 1 || (a == 2 && b == 0)) {
             q[9] = arg1;
@@ -5286,7 +5337,7 @@ void SimMatch_CountEarnedRun(u8 *arg0, u8 *arg1) {
 void SimMatch_CountHitAllowed(u8 *arg0) {
     extern void SimMatch_CountHitOfLeft(u8 *);
     extern void SimMatch_CountHitInDanger(u8 *);
-    u8 *p = *(u8 **)(arg0 + 0x9CA8);
+    u8 *p = ((SimMatch *)arg0)->unk9CA8;
     if (p != 0) {
         u8 *q = *(u8 **)(*(u8 **)(p + 0x10) + 0x18);
         q[0xC]++;
@@ -5297,7 +5348,7 @@ void SimMatch_CountHitAllowed(u8 *arg0) {
 
 /* Match worked out only with numbers: counts a double against the pitcher. */
 void SimMatch_CountDoubleAllowed(u8 *arg0) {
-    u8 *p = *(u8 **)(arg0 + 0x9CA8);
+    u8 *p = ((SimMatch *)arg0)->unk9CA8;
     if (p != 0) {
         u8 *q = *(u8 **)(*(u8 **)(p + 0x10) + 0x18);
         q[0xD]++;
@@ -5306,7 +5357,7 @@ void SimMatch_CountDoubleAllowed(u8 *arg0) {
 
 /* Match worked out only with numbers: counts a triple against the pitcher. */
 void SimMatch_CountTripleAllowed(u8 *arg0) {
-    u8 *p = *(u8 **)(arg0 + 0x9CA8);
+    u8 *p = ((SimMatch *)arg0)->unk9CA8;
     if (p != 0) {
         u8 *q = *(u8 **)(*(u8 **)(p + 0x10) + 0x18);
         q[0xE]++;
@@ -5317,7 +5368,7 @@ void SimMatch_CountTripleAllowed(u8 *arg0) {
 void SimMatch_CountHomeRunAllowed(u8 *arg0) {
     extern void SimMatch_CountHomeRunOfLeft(u8 *);
     extern void SimMatch_CountHomeRunInDanger(u8 *);
-    u8 *p = *(u8 **)(arg0 + 0x9CA8);
+    u8 *p = ((SimMatch *)arg0)->unk9CA8;
     if (p != 0) {
         u8 *q = *(u8 **)(*(u8 **)(p + 0x10) + 0x18);
         q[0xF]++;
@@ -5331,7 +5382,7 @@ void SimMatch_CountStrikeoutPitched(u8 *arg0) {
     extern void SimMatch_CountStrikeoutOfLeft(u8 *);
     extern void SimMatch_CountStrikeoutInDanger(u8 *);
     extern void SimMatch_NoteStrikeoutInning(u8 *);
-    u8 *p = *(u8 **)(arg0 + 0x9CA8);
+    u8 *p = ((SimMatch *)arg0)->unk9CA8;
     if (p != 0) {
         u8 *q = *(u8 **)(*(u8 **)(p + 0x10) + 0x18);
         q[0x10]++;
@@ -5343,7 +5394,7 @@ void SimMatch_CountStrikeoutPitched(u8 *arg0) {
 
 /* Match worked out only with numbers: counts a walk against the pitcher. */
 void SimMatch_CountWalkAllowed(u8 *arg0) {
-    u8 *p = *(u8 **)(arg0 + 0x9CA8);
+    u8 *p = ((SimMatch *)arg0)->unk9CA8;
     if (p != 0) {
         u8 *q = *(u8 **)(*(u8 **)(p + 0x10) + 0x18);
         q[0x11]++;
@@ -5352,7 +5403,7 @@ void SimMatch_CountWalkAllowed(u8 *arg0) {
 
 /* Match worked out only with numbers: counts a hit batter against the pitcher. */
 void SimMatch_CountHitBatter(u8 *arg0) {
-    u8 *p = *(u8 **)(arg0 + 0x9CA8);
+    u8 *p = ((SimMatch *)arg0)->unk9CA8;
     if (p != 0) {
         u8 *q = *(u8 **)(*(u8 **)(p + 0x10) + 0x18);
         q[0x12]++;
@@ -5364,7 +5415,7 @@ void SimMatch_ApplyWildPitch(u8 *arg0) {
     extern s32 SimMatch_HasRunner(void *, s32);
     extern void SimMatch_ScoreRunner();
     extern void SimMatch_MoveRunner(void *, s32, s32);
-    u8 *p = *(u8 **)(arg0 + 0x9CA8);
+    u8 *p = ((SimMatch *)arg0)->unk9CA8;
     if (p != 0) {
         u8 *q = *(u8 **)(*(u8 **)(p + 0x10) + 0x18);
         q[0x13]++;
@@ -5378,7 +5429,7 @@ void SimMatch_ApplyWildPitch(u8 *arg0) {
 
 /* Match worked out only with numbers: counts an out on the ground for the pitcher. */
 void SimMatch_CountGrounderPitched(u8 *arg0) {
-    u8 *p = *(u8 **)(arg0 + 0x9CA8);
+    u8 *p = ((SimMatch *)arg0)->unk9CA8;
     if (p != 0) {
         u8 *q = *(u8 **)(*(u8 **)(p + 0x10) + 0x18);
         q[0x14]++;
@@ -5387,7 +5438,7 @@ void SimMatch_CountGrounderPitched(u8 *arg0) {
 
 /* Match worked out only with numbers: counts a fly out for the pitcher. */
 void SimMatch_CountFlyPitched(u8 *arg0) {
-    u8 *p = *(u8 **)(arg0 + 0x9CA8);
+    u8 *p = ((SimMatch *)arg0)->unk9CA8;
     if (p != 0) {
         u8 *q = *(u8 **)(*(u8 **)(p + 0x10) + 0x18);
         q[0x15]++;
@@ -5398,7 +5449,7 @@ extern void SimMatch_ClearBase(u8 *, s32);
 #pragma dont_inline on
 /* Match worked out only with numbers: counts a pickoff and takes the runner off the base. */
 void SimMatch_ApplyPickoff(u8 *arg0, s32 arg1) {
-    u8 *p = *(u8 **)(arg0 + 0x9CA8);
+    u8 *p = ((SimMatch *)arg0)->unk9CA8;
     if (p != 0) {
         u8 *q = *(u8 **)(*(u8 **)(p + 0x10) + 0x18);
         q[0x16]++;
@@ -5410,7 +5461,7 @@ void SimMatch_ApplyPickoff(u8 *arg0, s32 arg1) {
 
 /* Match worked out only with numbers: counts a stolen base against the pitcher. */
 void SimMatch_CountStealAllowed(u8 *arg0) {
-    u8 *p = *(u8 **)(arg0 + 0x9CA8);
+    u8 *p = ((SimMatch *)arg0)->unk9CA8;
     if (p != 0) {
         u8 *q = *(u8 **)(*(u8 **)(p + 0x10) + 0x18);
         q[0x17]++;
@@ -5419,7 +5470,7 @@ void SimMatch_CountStealAllowed(u8 *arg0) {
 
 /* Match worked out only with numbers: counts for the pitcher a runner caught stealing. */
 void SimMatch_CountCaughtByPitcher(u8 *arg0) {
-    u8 *p = *(u8 **)(arg0 + 0x9CA8);
+    u8 *p = ((SimMatch *)arg0)->unk9CA8;
     if (p != 0) {
         u8 *q = *(u8 **)(*(u8 **)(p + 0x10) + 0x18);
         q[0x18]++;
@@ -5428,7 +5479,7 @@ void SimMatch_CountCaughtByPitcher(u8 *arg0) {
 
 /* Match worked out only with numbers: counts a batter for the pitcher. */
 void SimMatch_CountBatterFaced(u8 *arg0) {
-    u8 *p = *(u8 **)(arg0 + 0x9CA8);
+    u8 *p = ((SimMatch *)arg0)->unk9CA8;
     if (p != 0) {
         u8 *q = *(u8 **)(*(u8 **)(p + 0x10) + 0x18);
         q[0x19]++;
@@ -5438,8 +5489,8 @@ void SimMatch_CountBatterFaced(u8 *arg0) {
 /* Match worked out only with numbers: counts an at-bat against the pitcher unless it was a walk, a hit batter or a
    sacrifice. */
 void SimMatch_CheckAtBatAgainst(u8 *arg0) {
-    if (*(u8 **)(arg0 + 0x9CA8) != 0) {
-        u32 b = *(u8 *)(arg0 + 0xAEBD);
+    if (((SimMatch *)arg0)->unk9CA8 != 0) {
+        u32 b = ((SimMatch *)arg0)->unkAEBD;
         if (b - 0x79 <= 9 || b - 0x2E <= 8 || b - 0x1F <= 1) {
             return;
         }
@@ -5451,7 +5502,7 @@ void SimMatch_CheckAtBatAgainst(u8 *arg0) {
 void SimMatch_CountAtBatAgainst(u8 *arg0) {
     extern void SimMatch_CountAtBatOfLeft(u8 *);
     extern void SimMatch_CountAtBatInDanger(u8 *);
-    u8 *p = *(u8 **)(arg0 + 0x9CA8);
+    u8 *p = ((SimMatch *)arg0)->unk9CA8;
     if (p != 0) {
         u8 *q = *(u8 **)(*(u8 **)(p + 0x10) + 0x18);
         q[0x1A]++;
@@ -5464,10 +5515,10 @@ void SimMatch_CountAtBatAgainst(u8 *arg0) {
 void SimMatch_CountAtBatOfLeft(u8 *arg0) {
     extern u8 Player_GetBattingSide(void *);
     extern u8 Player_GetThrowingHand(void *);
-    u8 *p = *(u8 **)(arg0 + 0x9CA8);
+    u8 *p = ((SimMatch *)arg0)->unk9CA8;
     if (p != 0) {
         u8 *q = *(u8 **)(*(u8 **)(p + 0x10) + 0x18);
-        u8 a = Player_GetBattingSide(*(u8 **)(*(u8 **)(*(u8 **)(arg0 + 0x9C98) + 0x10) + 0xC));
+        u8 a = Player_GetBattingSide(*(u8 **)(*(u8 **)(((SimMatch *)arg0)->unk9C98 + 0x10) + 0xC));
         u8 b = Player_GetThrowingHand(*(u8 **)(*(u8 **)(*(u8 **)(arg0 + 0x9CA8) + 0x10) + 0xC));
         if (a == 1 || (a == 2 && b == 0)) {
             q[0x1B]++;
@@ -5479,10 +5530,10 @@ void SimMatch_CountAtBatOfLeft(u8 *arg0) {
 void SimMatch_CountHitOfLeft(u8 *arg0) {
     extern u8 Player_GetBattingSide(void *);
     extern u8 Player_GetThrowingHand(void *);
-    u8 *p = *(u8 **)(arg0 + 0x9CA8);
+    u8 *p = ((SimMatch *)arg0)->unk9CA8;
     if (p != 0) {
         u8 *q = *(u8 **)(*(u8 **)(p + 0x10) + 0x18);
-        u8 a = Player_GetBattingSide(*(u8 **)(*(u8 **)(*(u8 **)(arg0 + 0x9C98) + 0x10) + 0xC));
+        u8 a = Player_GetBattingSide(*(u8 **)(*(u8 **)(((SimMatch *)arg0)->unk9C98 + 0x10) + 0xC));
         u8 b = Player_GetThrowingHand(*(u8 **)(*(u8 **)(*(u8 **)(arg0 + 0x9CA8) + 0x10) + 0xC));
         if (a == 1 || (a == 2 && b == 0)) {
             q[0x1C]++;
@@ -5494,10 +5545,10 @@ void SimMatch_CountHitOfLeft(u8 *arg0) {
 void SimMatch_CountHomeRunOfLeft(u8 *arg0) {
     extern u8 Player_GetBattingSide(void *);
     extern u8 Player_GetThrowingHand(void *);
-    u8 *p = *(u8 **)(arg0 + 0x9CA8);
+    u8 *p = ((SimMatch *)arg0)->unk9CA8;
     if (p != 0) {
         u8 *q = *(u8 **)(*(u8 **)(p + 0x10) + 0x18);
-        u8 a = Player_GetBattingSide(*(u8 **)(*(u8 **)(*(u8 **)(arg0 + 0x9C98) + 0x10) + 0xC));
+        u8 a = Player_GetBattingSide(*(u8 **)(*(u8 **)(((SimMatch *)arg0)->unk9C98 + 0x10) + 0xC));
         u8 b = Player_GetThrowingHand(*(u8 **)(*(u8 **)(*(u8 **)(arg0 + 0x9CA8) + 0x10) + 0xC));
         if (a == 1 || (a == 2 && b == 0)) {
             q[0x1D]++;
@@ -5509,10 +5560,10 @@ extern u8 Player_GetBattingSide(void *);
 extern u8 Player_GetThrowingHand(void *);
 /* Match worked out only with numbers: counts a strikeout of a left-handed batter. */
 void SimMatch_CountStrikeoutOfLeft(u8 *arg0) {
-    u8 *p = *(u8 **)(arg0 + 0x9CA8);
+    u8 *p = ((SimMatch *)arg0)->unk9CA8;
     if (p != 0) {
         u8 *q = *(u8 **)(*(u8 **)(p + 0x10) + 0x18);
-        u8 a = Player_GetBattingSide(*(u8 **)(*(u8 **)(*(u8 **)(arg0 + 0x9C98) + 0x10) + 0xC));
+        u8 a = Player_GetBattingSide(*(u8 **)(*(u8 **)(((SimMatch *)arg0)->unk9C98 + 0x10) + 0xC));
         u8 b = Player_GetThrowingHand(*(u8 **)(*(u8 **)(*(u8 **)(arg0 + 0x9CA8) + 0x10) + 0xC));
         if (a == 1 || (a == 2 && b == 0)) {
             q[0x1E]++;
@@ -5523,7 +5574,7 @@ void SimMatch_CountStrikeoutOfLeft(u8 *arg0) {
 /* Match worked out only with numbers: counts an at-bat against the pitcher with runners in scoring position. */
 void SimMatch_CountAtBatInDanger(u8 *arg0) {
     extern s32 SimMatch_HasRunner(void *, s32);
-    u8 *p = *(u8 **)(arg0 + 0x9CA8);
+    u8 *p = ((SimMatch *)arg0)->unk9CA8;
     if (p != 0) {
         u8 *q = *(u8 **)(*(u8 **)(p + 0x10) + 0x18);
         if (SimMatch_HasRunner(arg0, 2) != 0 || SimMatch_HasRunner(arg0, 3) != 0) {
@@ -5537,7 +5588,7 @@ void SimMatch_CountAtBatInDanger(u8 *arg0);
 /* Match worked out only with numbers: counts a hit against the pitcher with runners in scoring position. */
 void SimMatch_CountHitInDanger(u8 *arg0) {
     extern s32 SimMatch_HasRunner(void *, s32);
-    u8 *p = *(u8 **)(arg0 + 0x9CA8);
+    u8 *p = ((SimMatch *)arg0)->unk9CA8;
     if (p != 0) {
         u8 *q = *(u8 **)(*(u8 **)(p + 0x10) + 0x18);
         if (SimMatch_HasRunner(arg0, 2) != 0 || SimMatch_HasRunner(arg0, 3) != 0) {
@@ -5549,7 +5600,7 @@ void SimMatch_CountHitInDanger(u8 *arg0) {
 /* Match worked out only with numbers: counts a home run against the pitcher with runners in scoring position. */
 void SimMatch_CountHomeRunInDanger(u8 *arg0) {
     extern s32 SimMatch_HasRunner(void *, s32);
-    u8 *p = *(u8 **)(arg0 + 0x9CA8);
+    u8 *p = ((SimMatch *)arg0)->unk9CA8;
     if (p != 0) {
         u8 *q = *(u8 **)(*(u8 **)(p + 0x10) + 0x18);
         if (SimMatch_HasRunner(arg0, 2) != 0 || SimMatch_HasRunner(arg0, 3) != 0) {
@@ -5561,7 +5612,7 @@ void SimMatch_CountHomeRunInDanger(u8 *arg0) {
 /* Match worked out only with numbers: counts a strikeout with runners in scoring position. */
 void SimMatch_CountStrikeoutInDanger(u8 *arg0) {
     extern s32 SimMatch_HasRunner(void *, s32);
-    u8 *p = *(u8 **)(arg0 + 0x9CA8);
+    u8 *p = ((SimMatch *)arg0)->unk9CA8;
     if (p != 0) {
         u8 *q = *(u8 **)(*(u8 **)(p + 0x10) + 0x18);
         if (SimMatch_HasRunner(arg0, 2) != 0 || SimMatch_HasRunner(arg0, 3) != 0) {
@@ -5597,7 +5648,7 @@ void SimMatch_StoreLeadOnEntry(void *arg0) {
 extern s32 SimMatch_HasRunner(void *, s32);
 /* Match worked out only with numbers: counts the strikeouts in a row. */
 void SimMatch_UpdateStrikeoutRun(u8 *arg0) {
-    u8 *p = *(u8 **)(*(u8 **)(*(u8 **)(arg0 + 0x9CA8) + 0x10) + 0x18);
+    u8 *p = *(u8 **)(*(u8 **)(((SimMatch *)arg0)->unk9CA8 + 0x10) + 0x18);
     if (p[0x25] == 0) {
         if (arg0[0xAEBD] == 0x6D || arg0[0xAEBD] == 0x6E) {
             p[0x24]++;
@@ -5790,10 +5841,10 @@ void SimMatch_PickBestPitcher(u8 * self_, s32 side) {
 
 /* Match worked out only with numbers: compares batter and pitcher in one number, with the inning and the score. */
 s32 SimMatch_CalcEdge(u8 *arg0) {
-    s32 diff = ((s32 *)(arg0 + 0x9CD4))[*(s32 *)(arg0 + 0xAEB0)] - ((s32 *)(arg0 + 0x9CD4))[*(s32 *)(arg0 + 0xAEB4)];
-    s32 v = (*(s32 *)(*(u8 **)(arg0 + 0x9C98) + 4) - *(s32 *)(*(u8 **)(arg0 + 0x9CA8) + 4) + 0xFF) >> 1;
-    if (*(s32 *)(arg0 + 0xAEA0) > 9) {
-        v += (*(s32 *)(arg0 + 0xAEA0) + 0x29) * 8;
+    s32 diff = ((s32 *)((u8 *)&((SimMatch *)arg0)->unk9CD4))[((SimMatch *)arg0)->unkAEB0] - ((s32 *)(arg0 + 0x9CD4))[((SimMatch *)arg0)->unkAEB4];
+    s32 v = (*(s32 *)(((SimMatch *)arg0)->unk9C98 + 4) - *(s32 *)(((SimMatch *)arg0)->unk9CA8 + 4) + 0xFF) >> 1;
+    if (((SimMatch *)arg0)->unkAEA0 > 9) {
+        v += (((SimMatch *)arg0)->unkAEA0 + 0x29) * 8;
     } else if (SimMatch_IsBattingSideAhead(arg0)) {
         v -= diff << 4;
     } else if (((s32 *)(arg0 + 0x9CD4))[*(s32 *)(arg0 + 0xAEB0)] > 14 || ((s32 *)(arg0 + 0x9CD4))[*(s32 *)(arg0 + 0xAEB4)] > 14) {
@@ -5810,7 +5861,7 @@ s32 SimMatch_CalcEdge(u8 *arg0) {
 /* seeds the random numbers (the four words at 0xAEC0) */
 extern "C" void SimMatch_SeedRandom(void *arg0, u32 arg1) {
     u32 mul = 0x6C078965;
-    u8 *const &base = (u8 *)arg0 + 0x10000;
+    u8 *const &base = ((SimMatch *)arg0)->obj10000;
 #define SEED(i) (*(u32 *)(base - 0x5140 + (i) * 4))
     const u32 &x0 = arg1 ^ (arg1 >> 30);
     SEED(0) = x0 * mul + 1;

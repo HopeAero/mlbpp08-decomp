@@ -34,11 +34,25 @@
 
 /* Team Entry Menu: 0x32B0 bytes. */
 typedef struct TeamEntryMenu {
-    u8 pad0[0x3214];
+    /* 0000 */ u8 pad0[0x2B98];
+    /* 2B98 */ u8 obj2B98[0xC];
+    /* 2BA4 */ s32 unk2BA4;
+    /* 2BA8 */ u8 obj2BA8[0x6C];
+    /* 2C14 */ u8 obj2C14[0x6C];
+    /* 2C80 */ u8 obj2C80[0x80];
+    /* 2D00 */ u8 obj2D00[0x84];
+    /* 2D84 */ u8 obj2D84[0x480];
+    /* 3204 */ void *unk3204;
+    /* 3208 */ u8 obj3208[0x8];
+    /* 3210 */ u8 obj3210[0x4];
     /* 3214 */ void *menu;
-    u8 pad3218[0x10];
+    /* 3218 */ s32 unk3218;
+    /* 321C */ s32 unk321C;
+    /* 3220 */ s32 unk3220;
+    /* 3224 */ s32 unk3224;
     /* 3228 */ void *unk3228;
-    u8 pad322C[0x84];
+    /* 322C */ u8 obj322C[0x80];
+    /* 32AC */ void *unk32AC;
 } TeamEntryMenu;
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
@@ -948,34 +962,34 @@ void *TeamEntryMenu_Create(void *arg0) {
     u8 *it;
     SeasonScreen_Create(arg0);
     *(void **)p = ((u8 *)lbl_1_data_15B908);
-    *(s32 *)(p + 0x2BA4) = -1;
-    ListCursor_Create(p + 0x2BA8);
-    ListCursor_Create(p + 0x2C14);
-    it = p + 0x2D84;
-    end = p + 0x3204;
+    ((TeamEntryMenu *)p)->unk2BA4 = -1;
+    ListCursor_Create(((TeamEntryMenu *)p)->obj2BA8);
+    ListCursor_Create(((TeamEntryMenu *)p)->obj2C14);
+    it = ((TeamEntryMenu *)p)->obj2D84;
+    end = (u8 *)&((TeamEntryMenu *)p)->unk3204;
     do {
         SeasonTeamEntry_Init(it);
         it += 0x24;
     } while (it < end);
     *(s32 *)(p + 0x3204) = 0;
-    *(s32 *)(p + 0x3218) = 0;
-    *(s32 *)(p + 0x321C) = 0;
-    *(s32 *)(p + 0x3220) = 0;
-    *(s32 *)(p + 0x3224) = 0;
-    *(s32 *)(p + 0x32AC) = 0;
-    memset(p + 0x2C80, 0, 0x80);
-    memset(p + 0x322C, 0, 0x80);
-    memset(p + 0x3208, 0, 8);
-    memset(p + 0x3210, 0, 8);
-    memset(p + 0x2D00, 0, 0x80);
+    ((TeamEntryMenu *)p)->unk3218 = 0;
+    ((TeamEntryMenu *)p)->unk321C = 0;
+    ((TeamEntryMenu *)p)->unk3220 = 0;
+    ((TeamEntryMenu *)p)->unk3224 = 0;
+    *(s32 *)((u8 *)&((TeamEntryMenu *)p)->unk32AC) = 0;
+    memset(((TeamEntryMenu *)p)->obj2C80, 0, 0x80);
+    memset(((TeamEntryMenu *)p)->obj322C, 0, 0x80);
+    memset(((TeamEntryMenu *)p)->obj3208, 0, 8);
+    memset(((TeamEntryMenu *)p)->obj3210, 0, 8);
+    memset(((TeamEntryMenu *)p)->obj2D00, 0, 0x80);
     return arg0;
 }
 
 /* Cleans up the custom team entry screen when it closes. */
 void *TeamEntryMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        ListCursor_Destroy((u8 *)arg0 + 0x2C14, -1);
-        ListCursor_Destroy((u8 *)arg0 + 0x2BA8, -1);
+        ListCursor_Destroy(((TeamEntryMenu *)arg0)->obj2C14, -1);
+        ListCursor_Destroy(((TeamEntryMenu *)arg0)->obj2BA8, -1);
         SeasonScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -1023,20 +1037,20 @@ extern "C" void TeamEntryMenu_Release(Self_66AECC *self) {
 /* Starts the entrance to the custom team entry. */
 extern "C" void TeamEntryMenu_StartEnter(u8 *arg0) {
     fn_1_14348(arg0);
-    (*(VObj64B **)(arg0 + 0x3204))->vf10(0);
+    (((VObj64B *)((TeamEntryMenu *)arg0)->unk3204))->vf10(0);
 }
 
 #pragma cplusplus on
 /* Refreshes the custom team entry. */
 extern "C" void TeamEntryMenu_Refresh(u8 *arg0) {
     SeasonScreen_Refresh(arg0);
-    (*(VObj64B **)(arg0 + 0x3204))->vf10(1);
+    (((VObj64B *)((TeamEntryMenu *)arg0)->unk3204))->vf10(1);
 }
 
 /* Starts leaving the custom team entry. */
 extern "C" void TeamEntryMenu_StartLeave(u8 *arg0) {
     fn_1_17308(arg0);
-    (*(VObj64B **)(arg0 + 0x3204))->vf10(0);
+    (((VObj64B *)((TeamEntryMenu *)arg0)->unk3204))->vf10(0);
 }
 
 #pragma cplusplus reset
@@ -1098,13 +1112,13 @@ void TeamEntryMenu_InstallStepMethod(void *, Unk54CB10);
 #pragma dont_inline on
 void TeamEntryMenu_SetStep(void *arg0, int arg1) {
     Unk54CB10Tbl tbl;
-    *(int *)((char *)arg0 + 0x2ba4) = arg1;
+    *(int *)((u8 *)&((TeamEntryMenu *)arg0)->unk2BA4) = arg1;
     tbl = lbl_1_rodata_40974;
     TeamEntryMenu_InstallStepMethod(arg0, tbl.e[arg1]);
 }
 
 void TeamEntryMenu_InstallStepMethod(void *__restrict arg0, Unk54CB10 arg1) {
-    Unk54CB10 *__restrict dst = (Unk54CB10 *)((u8 *)arg0 + 0x2B98);
+    Unk54CB10 *__restrict dst = (Unk54CB10 *)(((TeamEntryMenu *)arg0)->obj2B98);
     Unk54CB10 *__restrict src = &arg1;
     dst->v[0] = src->v[0];
     dst->v[1] = src->v[1];
@@ -1121,29 +1135,29 @@ extern "C" void SeasonSetup_SaveWorkingTeamList(void *);
 /* Lets the player move between the team grid and the confirmation buttons. */
 extern "C" void TeamEntryMenu_HandleEntryButtons(u8 *arg0) {
     if (Input_IsUpPressed(0) != 0) {
-        (*(VObj64B **)(arg0 + 0x3204))->vf10(0);
+        (((VObj64B *)((TeamEntryMenu *)arg0)->unk3204))->vf10(0);
         fn_1_244AE8(((TeamEntryMenu *)arg0)->unk3228, 1);
         TeamGrid_SetIndex(((TeamEntryMenu *)arg0)->unk3228, 0x1F, 0);
         TeamEntryMenu_SetStep(arg0, 1);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsDownPressed(0) != 0) {
-        (*(VObj64B **)(arg0 + 0x3204))->vf10(0);
+        (((VObj64B *)((TeamEntryMenu *)arg0)->unk3204))->vf10(0);
         fn_1_244AE8(((TeamEntryMenu *)arg0)->unk3228, 1);
         TeamGrid_SetIndex(((TeamEntryMenu *)arg0)->unk3228, 0, 0);
         TeamEntryMenu_SetStep(arg0, 1);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsLeftPressed(0) != 0) {
-        if (ListCursor_MoveLeft(arg0 + 0x2C14) != 0) {
+        if (ListCursor_MoveLeft(((TeamEntryMenu *)arg0)->obj2C14) != 0) {
             TeamEntryMenu_PlaceSelectionCursor(arg0, 1);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsRightPressed(0) != 0) {
-        if (ListCursor_MoveRight(arg0 + 0x2C14) != 0) {
+        if (ListCursor_MoveRight(((TeamEntryMenu *)arg0)->obj2C14) != 0) {
             TeamEntryMenu_PlaceSelectionCursor(arg0, 1);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsAcceptPressed(0) != 0) {
-        s32 r = ListCursor_GetIndex(arg0 + 0x2C14);
+        s32 r = ListCursor_GetIndex(((TeamEntryMenu *)arg0)->obj2C14);
         if (r == 0) {
             TeamEntryMenu_Confirm(arg0);
             SeasonScreen_FinishWithSound(arg0, 1, 1);
@@ -1158,7 +1172,7 @@ extern "C" void TeamEntryMenu_HandleEntryButtons(u8 *arg0) {
             }
         }
     } else if (Input_IsCancelPressed(0) != 0) {
-        if (ListCursor_GetIndex(arg0 + 0x2C14) == 0) {
+        if (ListCursor_GetIndex(((TeamEntryMenu *)arg0)->obj2C14) == 0) {
             SeasonScreen_FinishWithSound(arg0, 0, 1);
         } else {
             ListCursor_SetIndex(arg0 + 0x2C14, 0);
@@ -1256,36 +1270,36 @@ extern void fn_1_244AE8(void *, s32);
 /* Lets the player move around the club grid and place the selected team. */
 extern "C" void TeamEntryMenu_HandleClubGrid(u8 *arg0) {
     if (Input_IsUpPressed(0) != 0) {
-        if (((s32 (*)(void *))ListCursor_MoveUp)(arg0 + 0x2BA8) != 0) {
+        if (((s32 (*)(void *))ListCursor_MoveUp)(((TeamEntryMenu *)arg0)->obj2BA8) != 0) {
             TeamEntryMenu_PlaceSelectionCursor(arg0, 0);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsDownPressed(0) != 0) {
-        if (((s32 (*)(void *))ListCursor_MoveDown)(arg0 + 0x2BA8) != 0) {
+        if (((s32 (*)(void *))ListCursor_MoveDown)(((TeamEntryMenu *)arg0)->obj2BA8) != 0) {
             TeamEntryMenu_PlaceSelectionCursor(arg0, 0);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsLeftPressed(0) != 0) {
-        if (ListCursor_MoveLeft(arg0 + 0x2BA8) != 0) {
+        if (ListCursor_MoveLeft(((TeamEntryMenu *)arg0)->obj2BA8) != 0) {
             TeamEntryMenu_PlaceSelectionCursor(arg0, 0);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsRightPressed(0) != 0) {
-        if (ListCursor_MoveRight(arg0 + 0x2BA8) != 0) {
+        if (ListCursor_MoveRight(((TeamEntryMenu *)arg0)->obj2BA8) != 0) {
             TeamEntryMenu_PlaceSelectionCursor(arg0, 0);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsAcceptPressed(0) != 0) {
         TeamEntryMenu_PlaceTeam((Screen66BA1C *)arg0);
-        (*(VObj64B **)(arg0 + 0x3204))->vf10(0);
-        (*(VObj64B **)(arg0 + 0x32AC))->vf10(0);
-        TeamGrid_SetCursorInUse(*(void **)(arg0 + 0x3228), 0);
+        (((VObj64B *)((TeamEntryMenu *)arg0)->unk3204))->vf10(0);
+        (((VObj64B *)((TeamEntryMenu *)arg0)->unk32AC))->vf10(0);
+        TeamGrid_SetCursorInUse(((TeamEntryMenu *)arg0)->unk3228, 0);
         TeamEntryMenu_SetStep(arg0, 1);
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
     } else if (Input_IsCancelPressed(0) != 0) {
-        (*(VObj64B **)(arg0 + 0x3204))->vf10(0);
-        (*(VObj64B **)(arg0 + 0x32AC))->vf10(0);
-        TeamGrid_SetCursorInUse(*(void **)(arg0 + 0x3228), 0);
+        (((VObj64B *)((TeamEntryMenu *)arg0)->unk3204))->vf10(0);
+        (((VObj64B *)((TeamEntryMenu *)arg0)->unk32AC))->vf10(0);
+        TeamGrid_SetCursorInUse(((TeamEntryMenu *)arg0)->unk3228, 0);
         TeamEntryMenu_SetStep(arg0, 1);
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
     } else if (Input_IsHelpPressed() != 0) {
@@ -1318,7 +1332,7 @@ void TeamEntryMenu_PlaceTeam(Screen66BA1C *self) {
 /* Shades the button that undoes the changes of the team entry screen when nothing has changed. */
 void TeamEntryMenu_RefreshButtons(void *arg0) {
     extern void *SeasonSetup_MatchesBaselineTeams(void *, void *);
-    Menu_SetButtonDisabled(((TeamEntryMenu *)arg0)->menu, (int)SeasonSetup_MatchesBaselineTeams(SeasonSetup_Get(), (u8 *)arg0 + 0x2D84));
+    Menu_SetButtonDisabled(((TeamEntryMenu *)arg0)->menu, (int)SeasonSetup_MatchesBaselineTeams(SeasonSetup_Get(), ((TeamEntryMenu *)arg0)->obj2D84));
 }
 
 extern void SeasonSetup_RestoreDefaultTeamList();

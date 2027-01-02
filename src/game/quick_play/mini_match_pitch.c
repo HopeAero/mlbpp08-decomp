@@ -41,20 +41,29 @@ typedef struct YesNoWindow {
     /* 000 */ void *vtbl;
     u8 pad4[0xD8];
     /* 0DC */ s32 unkDC;
-    u8 padE0[0x388];
+    /* 00E0 */ u8 padE0[0x4];
+    /* 00E4 */ void *unkE4;
+    /* 00E8 */ u8 padE8[0x8];
+    /* 00F0 */ f32 unkF0;
+    /* 00F4 */ f32 unkF4;
+    /* 00F8 */ u8 padF8[0x36C];
+    /* 0464 */ void *unk464;
     /* 468 */ s32 unk468;
-    u8 pad46C[0xE4];
+    /* 046C */ u8 pad46C[0x4];
+    /* 0470 */ u8 obj470[0xE0];
     /* 550 */ void *buttonIcon;
     /* 554 */ void *unk554;
     /* 558 */ void *unk558;
     /* 55C */ void *unk55C;
     /* 560 */ void *unk560;
-    u8 pad564[0xC];
+    /* 0564 */ s32 unk564;
+    /* 0568 */ u8 pad568[0x8];
     /* 570 */ f32 unk570;
     /* 574 */ f32 unk574;
-    u8 pad578[0x8];
+    /* 0578 */ f32 unk578;
+    /* 057C */ f32 unk57C;
     /* 580 */ u8 unk580;
-    u8 pad581[0x1];
+    /* 0581 */ u8 obj581[0x1];
     /* 582 */ u8 unk582;
     /* 583 */ u8 unk583;
     u8 pad584[0xC];
@@ -285,24 +294,24 @@ typedef struct { char c[128]; } __attribute__((aligned(8))) Chars281F68;
 /* Prepares a window that asks a question with yes and no. */
 void *YesNoWindow_Create(void *self, void *a, void *a2, void *b, void *c) {
     MessageWindow_Create(self);
-    *(void **)((u8 *)self + 0x464) = b;
+    ((YesNoWindow *)self)->unk464 = b;
     *(s32 **)self = ((s32 *)lbl_1_data_6DCE0);
-    *(void **)((u8 *)self + 0x468) = c;
-    Pane_Create((u8 *)self + 0x470);
-    *(s32 *)((u8 *)self + 0x550) = 0;
-    *(s32 *)((u8 *)self + 0x554) = 0;
-    *(s32 *)((u8 *)self + 0x558) = 0;
-    *(s32 *)((u8 *)self + 0x55C) = 0;
-    *(s32 *)((u8 *)self + 0x560) = 0;
-    *(s32 *)((u8 *)self + 0x564) = 0x19;
-    *(f32 *)((u8 *)self + 0x578) = 0.0f;
-    *(f32 *)((u8 *)self + 0x574) = 0.0f;
-    *(f32 *)((u8 *)self + 0x570) = 0.0f;
-    *(f32 *)((u8 *)self + 0x57C) = 1.0f;
-    *((u8 *)self + 0x580) = 0;
-    *((u8 *)self + 0x581) = 1;
-    *((u8 *)self + 0x582) = 1;
-    *((u8 *)self + 0x583) = 1;
+    *(void **)((u8 *)&((YesNoWindow *)self)->unk468) = c;
+    Pane_Create(((YesNoWindow *)self)->obj470);
+    *(s32 *)((u8 *)&((YesNoWindow *)self)->buttonIcon) = 0;
+    *(s32 *)((u8 *)&((YesNoWindow *)self)->unk554) = 0;
+    *(s32 *)((u8 *)&((YesNoWindow *)self)->unk558) = 0;
+    *(s32 *)((u8 *)&((YesNoWindow *)self)->unk55C) = 0;
+    *(s32 *)((u8 *)&((YesNoWindow *)self)->unk560) = 0;
+    ((YesNoWindow *)self)->unk564 = 0x19;
+    ((YesNoWindow *)self)->unk578 = 0.0f;
+    ((YesNoWindow *)self)->unk574 = 0.0f;
+    ((YesNoWindow *)self)->unk570 = 0.0f;
+    ((YesNoWindow *)self)->unk57C = 1.0f;
+    *((u8 *)&((YesNoWindow *)self)->unk580) = 0;
+    *(((YesNoWindow *)self)->obj581) = 1;
+    *((u8 *)&((YesNoWindow *)self)->unk582) = 1;
+    *((u8 *)&((YesNoWindow *)self)->unk583) = 1;
     return self;
 }
 
@@ -331,7 +340,7 @@ extern "C" void *YesNoWindow_Destroy(void *arg0, int arg1) {
             delete ((Unk28276C *)arg0)->m_550;
             ((Unk28276C *)arg0)->m_550 = 0;
         }
-        Pane_Destroy((u8 *)arg0 + 0x470, -1);
+        Pane_Destroy(((YesNoWindow *)arg0)->obj470, -1);
         MessageWindow_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -401,7 +410,7 @@ void YesNoWindow_Update(YesNoWindow *self) {
     }
     v.x += -o.x + self->unk570;
     v.y += self->unk574;
-    Vec_AddSelf(&v, Pane_GetPos((u8 *)self + 0x470));
+    Vec_AddSelf(&v, Pane_GetPos(((YesNoWindow *)self)->obj470));
     Pane_SetPos(self->buttonIcon, &v);
 }
 #pragma opt_optimizecontrolflow reset
@@ -418,18 +427,18 @@ void MessageWindow_SetPicture(void *, s32);
 /* Puts a picture as the question, and chooses the first answer pointed at and the gap. */
 void YesNoWindow_SetPicture(void *arg0, void *arg1_, s32 arg2, s32 arg3) {
     s32 arg1 = (s32)arg1_;
-    M2C_FIELD(arg0, s32 *, 0x564) = arg3;
+    ((YesNoWindow *)arg0)->unk564 = arg3;
     MessageWindow_SetPicture(arg0, arg1);
-    M2C_FIELD(arg0, u8 *, 0x583) = arg2;
+    ((YesNoWindow *)arg0)->unk583 = arg2;
 }
 
 void MessageWindow_SetText(void *, void *, s32);
 /* Puts a text as the question, and chooses the first answer pointed at and the gap. */
 void YesNoWindow_SetText(void *arg0, void *arg1_, s32 arg2, s32 arg3, s32 arg4) {
     s32 arg1 = (s32)arg1_;
-    M2C_FIELD(arg0, s32 *, 0x564) = arg4;
+    ((YesNoWindow *)arg0)->unk564 = arg4;
     MessageWindow_SetText(arg0, (void *)arg1, arg2);
-    M2C_FIELD(arg0, u8 *, 0x583) = arg3;
+    ((YesNoWindow *)arg0)->unk583 = arg3;
 }
 
 void MessageWindow_Open(void *);
@@ -466,10 +475,10 @@ void YesNoWindow_Measure(u8 *p) {
     v[1] = 0;
     v[2] = 0;
     v[3] = 0;
-    ((s32 (*)())Pane_MeasureTreeBox)(v, p + 0x470);
-    *(f32 *)(p + 0xF4) += (f32)*(s32 *)(p + 0x564);
-    *(f32 *)(p + 0xF0) = MAX282C0C(*(f32 *)(p + 0xF0), (f32)ABS282C0C(v[2] - v[0]));
-    *(f32 *)(p + 0xF4) += (f32)ABS282C0C(v[1] - v[3]);
+    ((s32 (*)())Pane_MeasureTreeBox)(v, ((YesNoWindow *)p)->obj470);
+    ((YesNoWindow *)p)->unkF4 += (f32)((YesNoWindow *)p)->unk564;
+    ((YesNoWindow *)p)->unkF0 = MAX282C0C(((YesNoWindow *)p)->unkF0, (f32)ABS282C0C(v[2] - v[0]));
+    ((YesNoWindow *)p)->unkF4 += (f32)ABS282C0C(v[1] - v[3]);
 }
 #pragma ppc_iro_level reset
 
@@ -489,10 +498,10 @@ void YesNoWindow_PlaceAnswers(u8 *arg0) {
     r[1] = 0;
     r[2] = 0;
     r[3] = 0;
-    Pane_MeasureTreeBox(r, arg0 + 0x470);
+    Pane_MeasureTreeBox(r, ((YesNoWindow *)arg0)->obj470);
     height = __abs(r[1] - r[3]);
     width = abs282D3C(r[2] - r[0]);
-    Pane_SetPosXY(arg0 + 0x470, -(width / 2), *(f32 *)(arg0 + 0xF4) / 2.0f - (f32)height);
+    Pane_SetPosXY(arg0 + 0x470, -(width / 2), ((YesNoWindow *)arg0)->unkF4 / 2.0f - (f32)height);
 }
 #pragma dont_inline reset
 
@@ -532,13 +541,13 @@ extern "C" s32 Input_IsCancelPressed(s32);
 extern "C" void YesNoWindow_ReadButtons(Unk282E18 *self) {
     s8 *flag;
     if (Input_IsRightPressed(0)) {
-        if (*((u8 *)self + 0x582) != 0) {
+        if (*((u8 *)&((YesNoWindow *)self)->unk582) != 0) {
             flag = (s8 *)self + 0x582;
             *flag = *(const u8 *)flag == 0;
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsLeftPressed(0)) {
-        if (*((u8 *)self + 0x582) == 0) {
+        if (*((u8 *)&((YesNoWindow *)self)->unk582) == 0) {
             flag = (s8 *)self + 0x582;
             *flag = *(const u8 *)flag == 0;
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
@@ -556,7 +565,7 @@ void YesNoWindow_Accept(YesNoWindow *self) {
     void MessageWindow_Accept(void *);
     void *p;
     MessageWindow_Accept(self);
-    *((u8 *)self + 0x581) = *((u8 *)self + 0x582);
+    *(((YesNoWindow *)self)->obj581) = *((u8 *)&((YesNoWindow *)self)->unk582);
     p = self->buttonIcon;
     *((u8 *)p + 0x1EC) = 0;
     ButtonIcon_SetFrame(p, 0);
@@ -566,16 +575,16 @@ void YesNoWindow_Accept(YesNoWindow *self) {
 void YesNoWindow_Cancel(YesNoWindow *self) {
     void MessageWindow_Cancel(void *);
     void *p;
-    if (*((u8 *)self + 0x582) != 0 && self->unk468 == 0) {
+    if (*((u8 *)&((YesNoWindow *)self)->unk582) != 0 && self->unk468 == 0) {
         *((s8 *)self + 0x582) = !*((const u8 *)self + 0x582);
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
     } else {
         MessageWindow_Cancel(self);
-        *((u8 *)self + 0x581) = *((u8 *)self + 0x582);
+        *(((YesNoWindow *)self)->obj581) = *((u8 *)&((YesNoWindow *)self)->unk582);
         p = self->buttonIcon;
         *((u8 *)p + 0x1EC) = 0;
         ButtonIcon_SetFrame(p, 0);
-        *((u8 *)self + 0x580) = 1;
+        *((u8 *)&((YesNoWindow *)self)->unk580) = 1;
     }
 }
 #pragma cplusplus on
@@ -605,39 +614,39 @@ extern "C" void YesNoWindow_BuildAnswers(void *arg0)
     u8 *self = (u8 *)arg0;
     R282FD8 r1;
     R282FD8 r2;
-    Screen_AttachNode(self + 0x470, *(void **)(self + 0xE4));
+    Screen_AttachNode(((YesNoWindow *)self)->obj470, ((YesNoWindow *)self)->unkE4);
     Pane_SetRoot(self + 0x470, 0);
-    *(void **)(self + 0x550) = Screen_CreateButtonIcon(*(void **)(self + 0xE4), 0xA);
-    Pane_SetRoot(*(void **)(self + 0x550), 0);
-    Vec4_Set(self + 0x570, -5.0f, 0.0f, 0.0f, 1.0f);
-    switch (*(s32 *)(self + 0xDC)) {
+    ((YesNoWindow *)self)->buttonIcon = Screen_CreateButtonIcon(((YesNoWindow *)self)->unkE4, 0xA);
+    Pane_SetRoot(((YesNoWindow *)self)->buttonIcon, 0);
+    Vec4_Set((u8 *)&((YesNoWindow *)self)->unk570, -5.0f, 0.0f, 0.0f, 1.0f);
+    switch (((YesNoWindow *)self)->unkDC) {
     case 0: {
         void *p;
         p = Memory_NewInHeap(0x100, 1);
         if (p != 0) {
             p = Picture_Create(p);
         }
-        *(void **)(self + 0x554) = p;
+        ((YesNoWindow *)self)->unk554 = p;
         Screen_AttachNode(p, self + 0x470);
-        Pane_SetRoot(*(void **)(self + 0x554), 0);
-        Picture_SetAutoPos(*(void **)(self + 0x554), 0);
+        Pane_SetRoot(((YesNoWindow *)self)->unk554, 0);
+        Picture_SetAutoPos(((YesNoWindow *)self)->unk554, 0);
         p = Memory_NewInHeap(0x100, 1);
         if (p != 0) {
             p = Picture_Create(p);
         }
-        *(void **)(self + 0x558) = p;
+        ((YesNoWindow *)self)->unk558 = p;
         Screen_AttachNode(p, self + 0x470);
-        Pane_SetRoot(*(void **)(self + 0x558), 0);
-        Picture_SetAutoPos(*(void **)(self + 0x558), 0);
+        Pane_SetRoot(((YesNoWindow *)self)->unk558, 0);
+        Picture_SetAutoPos(((YesNoWindow *)self)->unk558, 0);
         P282FD8 firstPicture = firstPicture282FD8;
         P282FD8 secondPicture = secondPicture282FD8;
         R282FD8 second;
         R282FD8 first;
         void *b = Picture_ResolveData(FILE_env_common, secondPicture.at);
         void *a = Picture_ResolveData(FILE_env_common, firstPicture.at);
-        if (*(s32 *)(self + 0xDC) == 0) {
-            Picture_SetData(*(void **)(self + 0x554), a);
-            Picture_SetData(*(void **)(self + 0x558), b);
+        if (((YesNoWindow *)self)->unkDC == 0) {
+            Picture_SetData(((YesNoWindow *)self)->unk554, a);
+            Picture_SetData(((YesNoWindow *)self)->unk558, b);
             first.l = 0;
             first.t = 0;
             first.r = 0;
@@ -646,22 +655,22 @@ extern "C" void YesNoWindow_BuildAnswers(void *arg0)
             second.t = 0;
             second.r = 0;
             second.b = 0;
-            Pane_MeasureOwnBox(&first, *(void **)(self + 0x554));
-            Pane_MeasureOwnBox(&second, *(void **)(self + 0x558));
-            Pane_SetPosXY(*(void **)(self + 0x554), 0.0f, 0.0f);
-            Pane_SetPosXY(*(void **)(self + 0x558), (f32)(width282FD8(&first) + 30), 0.0f);
+            Pane_MeasureOwnBox(&first, ((YesNoWindow *)self)->unk554);
+            Pane_MeasureOwnBox(&second, ((YesNoWindow *)self)->unk558);
+            Pane_SetPosXY(((YesNoWindow *)self)->unk554, 0.0f, 0.0f);
+            Pane_SetPosXY(((YesNoWindow *)self)->unk558, (f32)(width282FD8(&first) + 30), 0.0f);
         }
         break;
     }
     case 1: {
         WB282FD8 wa(lbl_1_rodata_23138);
         XB282FD8 wb(lbl_1_rodata_23140);
-        *(V282FD8 **)(self + 0x55C) = (V282FD8 *)Label_Add(self + 0x470, 8, 8);
-        Pane_SetRoot(*(void **)(self + 0x55C), 0);
-        (*(V282FD8 **)(self + 0x55C))->v40(&wa);
-        *(V282FD8 **)(self + 0x560) = (V282FD8 *)Label_Add(self + 0x470, 8, 8);
-        Pane_SetRoot(*(void **)(self + 0x560), 0);
-        (*(V282FD8 **)(self + 0x560))->v40(&wb);
+        *(V282FD8 **)((u8 *)&((YesNoWindow *)self)->unk55C) = (V282FD8 *)Label_Add(self + 0x470, 8, 8);
+        Pane_SetRoot(((YesNoWindow *)self)->unk55C, 0);
+        (((V282FD8 *)((YesNoWindow *)self)->unk55C))->v40(&wa);
+        *(V282FD8 **)((u8 *)&((YesNoWindow *)self)->unk560) = (V282FD8 *)Label_Add(self + 0x470, 8, 8);
+        Pane_SetRoot(((YesNoWindow *)self)->unk560, 0);
+        (((V282FD8 *)((YesNoWindow *)self)->unk560))->v40(&wb);
             r1.l = 0;
             r1.t = 0;
             r1.r = 0;
@@ -670,10 +679,10 @@ extern "C" void YesNoWindow_BuildAnswers(void *arg0)
             r2.t = 0;
             r2.r = 0;
             r2.b = 0;
-        Pane_MeasureOwnBox(&r1, *(void **)(self + 0x55C));
-        Pane_MeasureOwnBox(&r2, *(void **)(self + 0x560));
-        Pane_SetPosXY(*(void **)(self + 0x55C), 0.0f, 0.0f);
-        Pane_SetPosXY(*(void **)(self + 0x560), (f32)(width282FD8(&r1) + 50), 0.0f);
+        Pane_MeasureOwnBox(&r1, ((YesNoWindow *)self)->unk55C);
+        Pane_MeasureOwnBox(&r2, ((YesNoWindow *)self)->unk560);
+        Pane_SetPosXY(((YesNoWindow *)self)->unk55C, 0.0f, 0.0f);
+        Pane_SetPosXY(((YesNoWindow *)self)->unk560, (f32)(width282FD8(&r1) + 50), 0.0f);
         break;
     }
     }
@@ -687,7 +696,7 @@ s8 Player_GetClutchTrait(void *arg0);
 
 /* Tells what was answered: 1 yes, 0 no. */
 u8 YesNoWindow_GetAnswer(void *arg0) {
-    return *((u8 *)arg0 + 0x581);
+    return *(((YesNoWindow *)arg0)->obj581);
 }
 
 /* Gives the grade of a player of the match, 1 to 5 with 3 as normal: how he does in the clutch. */

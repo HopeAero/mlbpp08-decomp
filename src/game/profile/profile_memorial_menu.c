@@ -44,19 +44,32 @@ void *ProfileMemorialMenu_New(void *arg0) {
     return p;
 }
 
+typedef struct ProfileMemorialMenu {
+    /* 0000 */ u8 pad0[0x2938];
+    /* 2938 */ void *unk2938;
+    /* 293C */ u8 pad293C[0x64];
+    /* 29A0 */ u8 obj29A0[0x1800];
+    /* 41A0 */ u8 obj41A0[0x104];
+    /* 42A4 */ void *unk42A4;
+    /* 42A8 */ u8 pad42A8[0xC0];
+    /* 4368 */ s32 unk4368;
+    /* 436C */ s32 unk436C;
+    /* 4370 */ s32 unk4370;
+    /* 4374 */ u8 unk4374;
+} ProfileMemorialMenu;
 void *ProfileMemorialMenu_Create(void *arg0) {
     u8 *p = arg0;
     s32 *q;
     s32 i, j;
     MenuScreen_Create(arg0);
     *(void **)p = ((u8 *)lbl_1_data_1445B0);
-    *(s32 *)(p + 0x2938) = 0;
-    __construct_array(p + 0x29A0, Picture_Create, Picture_Destroy, 0x100, 0x18);
-    Picture_Create(p + 0x41A0);
-    *(s32 *)(p + 0x4368) = 0;
-    *(s32 *)(p + 0x436C) = 0;
-    *(s32 *)(p + 0x4370) = 0;
-    *(u8 *)(p + 0x4374) = 0;
+    *(s32 *)((u8 *)&((ProfileMemorialMenu *)p)->unk2938) = 0;
+    __construct_array(((ProfileMemorialMenu *)p)->obj29A0, Picture_Create, Picture_Destroy, 0x100, 0x18);
+    Picture_Create(((ProfileMemorialMenu *)p)->obj41A0);
+    ((ProfileMemorialMenu *)p)->unk4368 = 0;
+    ((ProfileMemorialMenu *)p)->unk436C = 0;
+    ((ProfileMemorialMenu *)p)->unk4370 = 0;
+    ((ProfileMemorialMenu *)p)->unk4374 = 0;
     q = (s32 *)p;
     for (i = 0; i < 3; i++) {
         for (j = 0; j < 8; j++) {
@@ -76,13 +89,13 @@ extern "C" void *ProfileMemorialMenu_Destroy(void *arg0, s32 arg1) {
     u8 *self = (u8 *)arg0;
 
     if (arg0 != 0) {
-        V52373C *obj = *(V52373C **)(self + 0x2938);
+        V52373C *obj = ((V52373C *)((ProfileMemorialMenu *)self)->unk2938);
         *(void **)self = ((u8 *)lbl_1_data_1445B0);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(V52373C **)(self + 0x2938) = 0;
+            *(V52373C **)((u8 *)&((ProfileMemorialMenu *)self)->unk2938) = 0;
         }
         for (i = 0, off = 0; i < 24; i++, off += 4) {
             u8 *p = self + off;
@@ -110,8 +123,8 @@ extern "C" void *ProfileMemorialMenu_Destroy(void *arg0, s32 arg1) {
                 *(V52373C **)(self + (s32)off + 0x4308) = 0;
             }
         }
-        Picture_Destroy(self + 0x41A0, -1);
-        __destroy_arr(self + 0x29A0, (void *)Picture_Destroy, 0x100, 24);
+        Picture_Destroy(((ProfileMemorialMenu *)self)->obj41A0, -1);
+        __destroy_arr(((ProfileMemorialMenu *)self)->obj29A0, (void *)Picture_Destroy, 0x100, 24);
         MenuScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -203,20 +216,20 @@ extern "C" void ProfileMemorialMenu_BuildParts(void *arg0) {
     Screen_AddPictureGroup(self, b.group, b.id, 0xC);
     p = (s16 *)Layout_GetPlace(c.group, (s32)c.id);
     o = (O518DB4 *)Screen_CreatePanel((void *)Screen_GetLayer(self, 0xD), 0);
-    *(O518DB4 **)(self + 0x2938) = o;
+    *(O518DB4 **)((u8 *)&((ProfileMemorialMenu *)self)->unk2938) = o;
     Pane_SetRoot(o, 0);
-    (*(O518DB4 **)(self + 0x2938))->v3C(430.0f, 348.0f);
-    Pane_SetPosXY(*(void **)(self + 0x2938), p[0], p[1]);
+    (((O518DB4 *)((ProfileMemorialMenu *)self)->unk2938))->v3C(430.0f, 348.0f);
+    Pane_SetPosXY(((ProfileMemorialMenu *)self)->unk2938, p[0], p[1]);
     ProfileMemorialMenu_BuildRows(self);
     p = (s16 *)Layout_GetPlace(d.group, (s32)d.id);
     q = (s16 *)Layout_GetPlace(e.group, (s32)e.id);
-    *(void **)(self + 0x42A4) = ScrollBar_Add(self, (void *)Screen_GetLayer(self, 0xD), 0x18, 0x18, 0xA, q[1] - p[1], 0, 1, 0.125f);
-    ScrollBar_SetPos(*(void **)(self + 0x42A4), p[0], p[1]);
-    ScrollBar_Show(*(void **)(self + 0x42A4), 1);
-    ScrollBar_SetCount(*(void **)(self + 0x42A4), 0x18);
-    ScrollBar_SetPageRows(*(void **)(self + 0x42A4), 0xB);
-    ScrollBar_SetPosition(*(void **)(self + 0x42A4), 0xA, 0);
-    ScrollBar_Show(*(void **)(self + 0x42A4), 1);
+    ((ProfileMemorialMenu *)self)->unk42A4 = ScrollBar_Add(self, (void *)Screen_GetLayer(self, 0xD), 0x18, 0x18, 0xA, q[1] - p[1], 0, 1, 0.125f);
+    ScrollBar_SetPos(((ProfileMemorialMenu *)self)->unk42A4, p[0], p[1]);
+    ScrollBar_Show(((ProfileMemorialMenu *)self)->unk42A4, 1);
+    ScrollBar_SetCount(((ProfileMemorialMenu *)self)->unk42A4, 0x18);
+    ScrollBar_SetPageRows(((ProfileMemorialMenu *)self)->unk42A4, 0xB);
+    ScrollBar_SetPosition(((ProfileMemorialMenu *)self)->unk42A4, 0xA, 0);
+    ScrollBar_Show(((ProfileMemorialMenu *)self)->unk42A4, 1);
 }
 #pragma cplusplus reset
 /* Builds the 24 boxes of the page: picture, the numbers on it and its place on the screen. */

@@ -45,14 +45,24 @@ typedef struct LifeChoiceList {
     u8 padDD[0x3];
     /* 0E0 */ f32 unkE0;
     /* 0E4 */ f32 unkE4;
-    u8 padE8[0xF2];
+    /* 00E8 */ u8 objE8[0x6C];
+    /* 0154 */ u8 obj154[0x80];
+    /* 01D4 */ s32 unk1D4;
+    /* 01D8 */ u8 pad1D8[0x2];
     /* 1DA */ s16 unk1DA;
     /* 1DC */ s16 unk1DC;
     /* 1DE */ s16 unk1DE;
     /* 1E0 */ s16 unk1E0;
     u8 pad1E2[0x2];
     /* 1E4 */ s32 unk1E4;
-    u8 pad1E8[0x6FC];
+    /* 01E8 */ u8 pad1E8[0x8];
+    /* 01F0 */ u8 obj1F0[0xE0];
+    /* 02D0 */ u8 obj2D0[0xE0];
+    /* 03B0 */ u8 obj3B0[0x4];
+    /* 03B4 */ u8 obj3B4[0x14];
+    /* 03C8 */ u8 obj3C8[0x8];
+    /* 03D0 */ u8 obj3D0[0x500];
+    /* 08D0 */ u8 obj8D0[0x14];
     /* 8E4 */ void *scrollBar;
     u8 pad8E8[0x8];
 } LifeChoiceList;
@@ -766,17 +776,17 @@ const u32 gLifeHouses[30] = {
 void *LifeChoiceList_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_13C280);
-    ListCursor_Create((u8 *)arg0 + 0xE8);
-    LifeChoiceEntryList_Create((u8 *)arg0 + 0x154);
-    Pane_Create((u8 *)arg0 + 0x1F0);
-    Pane_Create((u8 *)arg0 + 0x2D0);
-    PanelHolder_Init((u8 *)arg0 + 0x3B0, 0);
-    __construct_array((u8 *)arg0 + 0x3B4, (void *)PanelHolder_InitNull, (void *)PanelHolder_Destroy, 4, 5);
-    CursorFrameHolder_Init((u8 *)arg0 + 0x3C8, 0);
-    __construct_array((u8 *)arg0 + 0x3D0, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 5);
-    __construct_array((u8 *)arg0 + 0x8D0, (void *)LabelHolder_InitNull, (void *)LabelHolder_Destroy, 4, 5);
-    *(u8 *)((u8 *)arg0 + 0xDC) = 0;
-    *(f32 *)((u8 *)arg0 + 0xE0) = *(f32 *)((u8 *)arg0 + 0xE4) = 0.0f;
+    ListCursor_Create(((LifeChoiceList *)arg0)->objE8);
+    LifeChoiceEntryList_Create(((LifeChoiceList *)arg0)->obj154);
+    Pane_Create(((LifeChoiceList *)arg0)->obj1F0);
+    Pane_Create(((LifeChoiceList *)arg0)->obj2D0);
+    PanelHolder_Init(((LifeChoiceList *)arg0)->obj3B0, 0);
+    __construct_array(((LifeChoiceList *)arg0)->obj3B4, (void *)PanelHolder_InitNull, (void *)PanelHolder_Destroy, 4, 5);
+    CursorFrameHolder_Init(((LifeChoiceList *)arg0)->obj3C8, 0);
+    __construct_array(((LifeChoiceList *)arg0)->obj3D0, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 5);
+    __construct_array(((LifeChoiceList *)arg0)->obj8D0, (void *)LabelHolder_InitNull, (void *)LabelHolder_Destroy, 4, 5);
+    ((LifeChoiceList *)arg0)->unkDC = 0;
+    ((LifeChoiceList *)arg0)->unkE0 = ((LifeChoiceList *)arg0)->unkE4 = 0.0f;
     return arg0;
 }
 
@@ -787,10 +797,18 @@ void LabelHolder_InitNull(void *arg0) {
     LabelHolder_Init(arg0, 0);
 }
 
+typedef struct LifeChoiceEntryList {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ u8 obj4[0x4];
+    /* 0008 */ void *unk8;
+    /* 000C */ int unkC;
+    /* 0010 */ u8 pad10[0x6C];
+    /* 007C */ u32 unk7C;
+} LifeChoiceEntryList;
 void *LifeChoiceEntryList_Create(void *arg0) {
     *(void **)arg0 = ((unsigned int *)lbl_1_data_13C2C0);
-    LifeChoiceEntryListNode_InitSentinel((char *)arg0 + 4);
-    *(int *)((char *)arg0 + 0x7c) = 0;
+    LifeChoiceEntryListNode_InitSentinel(((LifeChoiceEntryList *)arg0)->obj4);
+    *(int *)((u8 *)&((LifeChoiceEntryList *)arg0)->unk7C) = 0;
     return arg0;
 }
 
@@ -828,9 +846,9 @@ void *LifeChoiceEntryList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((unsigned int *)lbl_1_data_13C2C0);
         LifeChoiceEntryList_Clear(arg0);
-        *(int *)((char *)arg0 + 8) = 0;
-        *(int *)((char *)arg0 + 0xc) = 0;
-        LifeChoiceEntryListNode_Destroy((char *)arg0 + 4, -1);
+        *(int *)((u8 *)&((LifeChoiceEntryList *)arg0)->unk8) = 0;
+        ((LifeChoiceEntryList *)arg0)->unkC = 0;
+        LifeChoiceEntryListNode_Destroy(((LifeChoiceEntryList *)arg0)->obj4, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -878,15 +896,15 @@ extern void *CursorFrameHolder_Destroy(void *, s32);
 /* Deletes the list of choices of MLB Life. */
 void *LifeChoiceList_Destroy(u8 *arg0, int arg1) {
     if (arg0 != 0) {
-        __destroy_arr(arg0 + 0x8D0, (void *)LabelHolder_Destroy, 4, 5);
-        __destroy_arr(arg0 + 0x3D0, (void *)Picture_Destroy, 0x100, 5);
-        CursorFrameHolder_Destroy(arg0 + 0x3C8, -1);
-        __destroy_arr(arg0 + 0x3B4, (void *)PanelHolder_Destroy, 4, 5);
-        PanelHolder_Destroy(arg0 + 0x3B0, -1);
-        Pane_Destroy(arg0 + 0x2D0, -1);
-        Pane_Destroy(arg0 + 0x1F0, -1);
-        LifeChoiceEntryList_Destroy(arg0 + 0x154, -1);
-        ListCursor_Destroy(arg0 + 0xE8, -1);
+        __destroy_arr(((LifeChoiceList *)arg0)->obj8D0, (void *)LabelHolder_Destroy, 4, 5);
+        __destroy_arr(((LifeChoiceList *)arg0)->obj3D0, (void *)Picture_Destroy, 0x100, 5);
+        CursorFrameHolder_Destroy(((LifeChoiceList *)arg0)->obj3C8, -1);
+        __destroy_arr(((LifeChoiceList *)arg0)->obj3B4, (void *)PanelHolder_Destroy, 4, 5);
+        PanelHolder_Destroy(((LifeChoiceList *)arg0)->obj3B0, -1);
+        Pane_Destroy(((LifeChoiceList *)arg0)->obj2D0, -1);
+        Pane_Destroy(((LifeChoiceList *)arg0)->obj1F0, -1);
+        LifeChoiceEntryList_Destroy(((LifeChoiceList *)arg0)->obj154, -1);
+        ListCursor_Destroy(((LifeChoiceList *)arg0)->objE8, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -929,11 +947,11 @@ extern "C" void LifeChoiceList_Build(u8 *self, void *parent)
     s16 *p;
 
     ((void (*)(void *, s32))Pane_SetRoot)(self, 0);
-    ListCursor_SetOrientation(self + 0xE8, 1);
+    ListCursor_SetOrientation(((LifeChoiceList *)self)->objE8, 1);
     ((s32 (*)(void *, s32))ListCursor_SetCount)(self + 0xE8, 1);
     ListCursor_SetColumns(self + 0xE8, 1);
     ListCursor_SetScrollByLine(self + 0xE8, 1);
-    PanelHolder_Set(self + 0x3B0, ((void * (*)(void *, s32))Screen_CreatePanel)(self, 0));
+    PanelHolder_Set(((LifeChoiceList *)self)->obj3B0, ((void * (*)(void *, s32))Screen_CreatePanel)(self, 0));
     ((void (*)(void *, s32))Pane_SetRoot)(PanelHolder_Access(self + 0x3B0), 0);
     p = Layout_GetPlace(FILE_mylife_icon_select, 0x40000034);
     x = p[0];
@@ -943,7 +961,7 @@ extern "C" void LifeChoiceList_Build(u8 *self, void *parent)
     y -= p[1];
     ((O4915C8 *)PanelHolder_Access(self + 0x3B0))->v3C(x, y);
     Math_ClearRect(v);
-    ((void (*)(void *, void *))Screen_AttachNode)(self + 0x2D0, self);
+    ((void (*)(void *, void *))Screen_AttachNode)(((LifeChoiceList *)self)->obj2D0, self);
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0x2D0, 0);
     ((LifeChoiceList *)self)->unk1E4 = Layout_GetPlace(FILE_mylife_icon_select, 0x40000040)[1];
     p = Layout_GetPlace(FILE_mylife_icon_select, 0x40000038);
@@ -959,9 +977,9 @@ extern "C" void LifeChoiceList_Build(u8 *self, void *parent)
     Pane_SetRectTransformed(self + 0x2D0, 1);
     Pane_SetRect(self + 0x2D0, v);
     Pane_SetClipping(self + 0x2D0, 1);
-    ((void (*)(void *, void *))Screen_AttachNode)(self + 0x1F0, self + 0x2D0);
+    ((void (*)(void *, void *))Screen_AttachNode)(((LifeChoiceList *)self)->obj1F0, self + 0x2D0);
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0x1F0, 0);
-    ((void (*)(void *, void *))fn_1_71920)(self + 0x1DE, Layout_GetPlace(FILE_mylife_icon_select, 0x4000004C));
+    ((void (*)(void *, void *))fn_1_71920)((u8 *)&((LifeChoiceList *)self)->unk1DE, Layout_GetPlace(FILE_mylife_icon_select, 0x4000004C));
     x = lbl_1_rodata_14CE8;
     for (i = 0; i < 5; i++) {
         PanelHolder_Set(self + 0x3B4 + i * 4, ((void * (*)(void *, s32))Screen_CreatePanel)(self + 0x1F0, 1));
@@ -980,7 +998,7 @@ extern "C" void LifeChoiceList_Build(u8 *self, void *parent)
     ((LifeChoiceList *)self)->scrollBar = ScrollBar_Add(parent, self, ListCursor_GetCount(self + 0xE8), 4, 0, 0.125f, t, 0, 1);
     ((void (*)(void *, s32))Pane_SetRoot)(fn_1_10D1C(((LifeChoiceList *)self)->scrollBar), 0);
     ScrollBar_SetPos(((LifeChoiceList *)self)->scrollBar, p[0], p[1]);
-    CursorFrameHolder_Set(self + 0x3C8, ((void * (*)(void *, s32))CursorFrame_New)(self, 0));
+    CursorFrameHolder_Set(((LifeChoiceList *)self)->obj3C8, ((void * (*)(void *, s32))CursorFrame_New)(self, 0));
     ((void (*)(void *, s32))Pane_SetRoot)(((void * (*)(void *))CursorFrameHolder_Access)(self + 0x3C8), 0);
     t = Layout_GetPlace(FILE_mylife_icon_select, 0x4000003C)[0];
     t -= ((LifeChoiceList *)self)->unk1DA;
@@ -993,7 +1011,7 @@ extern "C" void LifeChoiceList_Build(u8 *self, void *parent)
 
 /* Moves the cursor of the list of choices up. */
 void LifeChoiceList_MoveUp(u8 *arg0) {
-    ListCursor_MoveUp(arg0 + 0xE8);
+    ListCursor_MoveUp(((LifeChoiceList *)arg0)->objE8);
     if (ListCursor_DidMove(arg0 + 0xE8) == 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (ListCursor_DidWrap(arg0 + 0xE8) != 0) {
@@ -1005,7 +1023,7 @@ void LifeChoiceList_MoveUp(u8 *arg0) {
 s32 ListCursor_MoveDown(void *);
 /* Moves the cursor of the list of choices down. */
 void LifeChoiceList_MoveDown(u8 *arg0) {
-    ListCursor_MoveDown(arg0 + 0xE8);
+    ListCursor_MoveDown(((LifeChoiceList *)arg0)->objE8);
     if (ListCursor_DidMove(arg0 + 0xE8) == 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (ListCursor_DidWrap(arg0 + 0xE8) != 0) {
@@ -1021,9 +1039,9 @@ void * lbl_1_bss_1D938[12];
 void LifeChoiceList_Accept(u8 *arg0) {
     Blob70 buf;
     Sound_PlayEffect(Engine_GetSound(), 0x1001);
-    buf = *LifeChoiceEntryList_GetAt(arg0 + 0x154, ListCursor_GetIndex(arg0 + 0xE8));
-    lbl_1_bss_1D938[*(s32 *)(arg0 + 0x1D4)] = (void *)buf.w[0];
-    lbl_1_bss_1D968[*(s32 *)(arg0 + 0x1D4)] = (void *)buf.w[26];
+    buf = *LifeChoiceEntryList_GetAt(((LifeChoiceList *)arg0)->obj154, ListCursor_GetIndex(((LifeChoiceList *)arg0)->objE8));
+    lbl_1_bss_1D938[((LifeChoiceList *)arg0)->unk1D4] = (void *)buf.w[0];
+    lbl_1_bss_1D968[((LifeChoiceList *)arg0)->unk1D4] = (void *)buf.w[26];
 }
 #pragma optimize_for_size reset
 
@@ -1037,7 +1055,7 @@ Blob70 *LifeChoiceEntryList_FindEntry(void *arg0_, u32 arg1) {
     s32 last;
     u32 i;
     LifeChoiceEntryList_GetBegin(&it, arg0);
-    if (arg1 <= (*(u32 *)(arg0 + 0x7C) >> 1)) {
+    if (arg1 <= (((LifeChoiceEntryList *)arg0)->unk7C >> 1)) {
         for (i = 0; i < arg1; i++) {
             LifeChoiceEntryListIter_Next(&it);
         }
@@ -1045,7 +1063,7 @@ Blob70 *LifeChoiceEntryList_FindEntry(void *arg0_, u32 arg1) {
     }
     LifeChoiceEntryList_GetEnd(&last, arg0);
     LifeChoiceEntryListIter_Copy(&it, &last);
-    for (i = *(u32 *)(arg0 + 0x7C); i > arg1; i--) {
+    for (i = ((LifeChoiceEntryList *)arg0)->unk7C; i > arg1; i--) {
         LifeChoiceEntryListIter_Previous(&it);
     }
     return LifeChoiceEntryListIter_GetValue(&it);
@@ -1137,8 +1155,8 @@ void LifeChoiceList_Fill(void * self_, void * n_) {
     s32 i;
     u32 k;
 
-    *(u32 *)(self + 0x1D4) = n;
-    LifeChoiceEntryList_Clear(self + 0x154);
+    *(u32 *)((u8 *)&((LifeChoiceList *)self)->unk1D4) = n;
+    LifeChoiceEntryList_Clear(((LifeChoiceList *)self)->obj154);
     switch (n) {
     case 0:
         for (i = 1; i < 10; i++) {
@@ -1215,15 +1233,15 @@ void LifeChoiceList_Fill(void * self_, void * n_) {
         }
         break;
     }
-    ListCursor_SetCount(self + 0xE8, LifeChoiceEntryList_GetCount((char *)self + 0x154));
+    ListCursor_SetCount(((LifeChoiceList *)self)->objE8, LifeChoiceEntryList_GetCount((char *)self + 0x154));
     if ((u32)LifeChoiceEntryList_GetCount((char *)self + 0x154) < 4) {
-        ListCursor_SetVisibleRows(self + 0xE8, LifeChoiceEntryList_GetCount((char *)self + 0x154));
+        ListCursor_SetVisibleRows(((LifeChoiceList *)self)->objE8, LifeChoiceEntryList_GetCount((char *)self + 0x154));
     } else {
-        ListCursor_SetVisibleRows(self + 0xE8, 4);
+        ListCursor_SetVisibleRows(((LifeChoiceList *)self)->objE8, 4);
     }
-    ScrollBar_SetCount(*(void **)(self + 0x8E4), (s32)LifeChoiceEntryList_GetCount((char *)self + 0x154));
+    ScrollBar_SetCount(((LifeChoiceList *)self)->scrollBar, (s32)LifeChoiceEntryList_GetCount((char *)self + 0x154));
     if ((u32)LifeChoiceEntryList_GetCount((char *)self + 0x154) > 4) {
-        ScrollBar_SetPosition(*(void **)(self + 0x8E4), ListCursor_GetFirstRow(self + 0xE8) + ((s32 (*)())ListCursor_GetVisibleRows)(self + 0xE8) - 1, 0);
+        ScrollBar_SetPosition(((LifeChoiceList *)self)->scrollBar, ListCursor_GetFirstRow(((LifeChoiceList *)self)->objE8) + ((s32 (*)())ListCursor_GetVisibleRows)(((LifeChoiceList *)self)->objE8) - 1, 0);
     }
     ((s32 (*)())LifeChoiceList_ShowRows)((char *)self);
     LifeChoiceList_PlaceCursor((char *)self);
@@ -1238,10 +1256,10 @@ void LifeChoiceEntryList_PushBack(void *arg0, Blob70 *arg1) {
         tmp = *arg1;
         node = LifeChoiceEntryListNode_Create(node, &tmp);
     }
-    *(void **)((char *)node + 4) = *(void **)((char *)arg0 + 8);
-    *(void **)((char *)node + 8) = (char *)arg0 + 4;
-    *(void **)(*(char **)((char *)arg0 + 8) + 8) = node;
-    *(void **)((char *)arg0 + 8) = node;
+    *(void **)((char *)node + 4) = ((LifeChoiceEntryList *)arg0)->unk8;
+    *(void **)((char *)node + 8) = ((LifeChoiceEntryList *)arg0)->obj4;
+    *(void **)(((char *)((LifeChoiceEntryList *)arg0)->unk8) + 8) = node;
+    ((LifeChoiceEntryList *)arg0)->unk8 = node;
     (*(s32 *)((char *)arg0 + 0x7C))++;
 }
 
@@ -1262,12 +1280,12 @@ void LifeItemList_GetAt(void) {
 }
 
 void* LifeChoiceEntryList_GetCount(char* arg0) {
-    return *(void**)(arg0 + 0x7C);
+    return *(void**)((u8 *)&((LifeChoiceEntryList *)arg0)->unk7C);
 }
 
 void LifeChoiceList_PlaceCursor(char *arg0) {
-    f32 a = (f32)(((LifeChoiceList *)arg0)->unk1DC + ((LifeChoiceList *)arg0)->unk1E4 * ListCursor_GetVisibleRow(arg0 + 0xE8));
-    CursorFrameHolder_Access(arg0 + 0x3C8);
+    f32 a = (f32)(((LifeChoiceList *)arg0)->unk1DC + ((LifeChoiceList *)arg0)->unk1E4 * ListCursor_GetVisibleRow(((LifeChoiceList *)arg0)->objE8));
+    CursorFrameHolder_Access(((LifeChoiceList *)arg0)->obj3C8);
     Pane_SetPosXY((f32)((LifeChoiceList *)arg0)->unk1DA, a);
 }
 void LifeChoiceList_ShowRow(char* arg0, s32 arg1, char* arg2);
@@ -1281,7 +1299,7 @@ void LifeChoiceList_ShowRows(u8 *self) {
     s32 idx;
     s32 first;
     s32 i;
-    first = -((f32 (*)(void *))Pane_GetY)(self + 0x1F0) / ((LifeChoiceList *)self)->unk1E4;
+    first = -((f32 (*)(void *))Pane_GetY)(((LifeChoiceList *)self)->obj1F0) / ((LifeChoiceList *)self)->unk1E4;
     for (i = 0; i < 5; i++) {
         idx = i + first;
         ((void (*)(void *, f32, f32))Pane_SetPosXY)(((void *(*)(void *))PanelHolder_Access)(self + 0x3B4 + i * 4), ((LifeChoiceList *)self)->unk1DA, ((LifeChoiceList *)self)->unk1DC + ((LifeChoiceList *)self)->unk1E4 * idx);
@@ -1299,7 +1317,7 @@ void LifeChoiceList_ShowRows(u8 *self) {
 }
 
 void LifeChoiceList_ShowRow(char* arg0, s32 arg1, char* arg2) {
-    Picture_Load(((char(*)[0x100])(arg0 + 0x3D0))[arg1], LifeChoiceList_GetPictureFile(*(s32*)(arg0 + 0x1D4)), *(s32*)(arg2 + 4));
+    Picture_Load(((char(*)[0x100])(((LifeChoiceList *)arg0)->obj3D0))[arg1], LifeChoiceList_GetPictureFile(((LifeChoiceList *)arg0)->unk1D4), *(s32*)(arg2 + 4));
     LabelHolder_Access(arg0 + arg1 * 4 + 0x8D0)->vf40(arg2 + 8);
 }
 
@@ -1308,8 +1326,8 @@ void LifeChoiceList_StartScroll(char *arg0) {
     f32 f;
     f32 v;
     ((LifeChoiceList *)arg0)->unkDC = 1;
-    f = Pane_GetY(arg0 + 0x1F0);
-    v = (f32)(-(((LifeChoiceList *)arg0)->unk1E4 * ListCursor_GetFirstRow(arg0 + 0xE8)));
+    f = Pane_GetY(((LifeChoiceList *)arg0)->obj1F0);
+    v = (f32)(-(((LifeChoiceList *)arg0)->unk1E4 * ListCursor_GetFirstRow(((LifeChoiceList *)arg0)->objE8)));
     ((LifeChoiceList *)arg0)->unkE0 = v;
     ((LifeChoiceList *)arg0)->unkE4 = (v - f) / 8.0f;
 }
@@ -1322,7 +1340,7 @@ s32 LifeChoiceList_UpdateScroll(char *arg0) {
     f32 speed;
     f32 cur;
     if (((LifeChoiceList *)arg0)->unkDC != 0) {
-        if (Pane_GetY(arg0 + 0x1F0) != ((LifeChoiceList *)arg0)->unkE0) {
+        if (Pane_GetY(((LifeChoiceList *)arg0)->obj1F0) != ((LifeChoiceList *)arg0)->unkE0) {
             Pane_AddY(arg0 + 0x1F0, ((LifeChoiceList *)arg0)->unkE4);
             speed = ((LifeChoiceList *)arg0)->unkE4;
             if (speed > 0.0f) {
@@ -1343,7 +1361,7 @@ s32 LifeChoiceList_UpdateScroll(char *arg0) {
         }
     }
     if (((u32 (*)(char *))LifeChoiceEntryList_GetCount)(arg0 + 0x154) > 4) {
-        ScrollBar_SetPosition(((LifeChoiceList *)arg0)->scrollBar, ListCursor_GetFirstRow(arg0 + 0xE8) + ListCursor_GetVisibleRows(arg0 + 0xE8) - 1, 0);
+        ScrollBar_SetPosition(((LifeChoiceList *)arg0)->scrollBar, ListCursor_GetFirstRow(((LifeChoiceList *)arg0)->objE8) + ListCursor_GetVisibleRows(arg0 + 0xE8) - 1, 0);
     }
     LifeChoiceList_ShowRows((u8 *)arg0);
     ((void (*)(char *))LifeChoiceList_PlaceCursor)(arg0);

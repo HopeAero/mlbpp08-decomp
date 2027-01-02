@@ -856,21 +856,28 @@ extern void PictureHolder_Init(void *, int);
 extern void *SeasonEndingAwardsPanel_Create(void *);
 extern void *lbl_1_data_15D5D8[];
 
+typedef struct SeasonEndingAwardsPanel {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ u32 unkDC;
+    /* 00E0 */ u8 objE0[0x64];
+    /* 0144 */ u8 obj144[0x64];
+    /* 01A8 */ u8 obj1A8[0x4];
+} SeasonEndingAwardsPanel;
 void *SeasonEndingAwardsPanel_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_15D5D8);
-    *(u32 *)((u8 *)arg0 + 0xDC) = 0;
-    __construct_array((u8 *)arg0 + 0xE0, WindowHolder_InitNull, WindowHolder_Destroy, 4, 0x19);
-    __construct_array((u8 *)arg0 + 0x144, PlayerRowHolder_InitNull, PlayerRowHolder_Destroy, 4, 0x19);
-    PictureHolder_Init((u8 *)arg0 + 0x1A8, 0);
+    ((SeasonEndingAwardsPanel *)arg0)->unkDC = 0;
+    __construct_array(((SeasonEndingAwardsPanel *)arg0)->objE0, WindowHolder_InitNull, WindowHolder_Destroy, 4, 0x19);
+    __construct_array(((SeasonEndingAwardsPanel *)arg0)->obj144, PlayerRowHolder_InitNull, PlayerRowHolder_Destroy, 4, 0x19);
+    PictureHolder_Init(((SeasonEndingAwardsPanel *)arg0)->obj1A8, 0);
     return arg0;
 }
 
 void *SeasonEndingAwardsPanel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        PictureHolder_Destroy((u8 *)arg0 + 0x1A8, -1);
-        __destroy_arr((u8 *)arg0 + 0x144, PlayerRowHolder_Destroy, 4, 0x19);
-        __destroy_arr((u8 *)arg0 + 0xE0, WindowHolder_Destroy, 4, 0x19);
+        PictureHolder_Destroy(((SeasonEndingAwardsPanel *)arg0)->obj1A8, -1);
+        __destroy_arr(((SeasonEndingAwardsPanel *)arg0)->obj144, PlayerRowHolder_Destroy, 4, 0x19);
+        __destroy_arr(((SeasonEndingAwardsPanel *)arg0)->objE0, WindowHolder_Destroy, 4, 0x19);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -966,9 +973,9 @@ extern "C" void SeasonEndingAwardsPanel_Fill(u8 *arg0, int arg1) {
     u8 *p;
     int i;
     if (arg1 == 1) {
-        ((struct VObj64B *)PictureHolder_Access(arg0 + 0x1A8))->vf10(0);
+        ((struct VObj64B *)PictureHolder_Access(((SeasonEndingAwardsPanel *)arg0)->obj1A8))->vf10(0);
     }
-    p = arg0 + 0x144;
+    p = ((SeasonEndingAwardsPanel *)arg0)->obj144;
     for (i = 0; i < 25; i++) {
         Blk20 tmp;
         Awards_GetWinner(&tmp, i, (void *)arg1);

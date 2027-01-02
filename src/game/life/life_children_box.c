@@ -13,10 +13,13 @@
 
 /* Life Children Box: 0x750 bytes. */
 typedef struct LifeChildrenBox {
-    u8 pad0[0x140];
+    /* 0000 */ u8 pad0[0xE0];
+    /* 00E0 */ u8 objE0[0x60];
     /* 140 */ void *unk140;
     /* 144 */ void *unk144;
-    u8 pad148[0x608];
+    /* 0148 */ u8 pad148[0x8];
+    /* 0150 */ u8 obj150[0x4];
+    /* 0154 */ u8 pad154[0x5FC];
 } LifeChildrenBox;
 
 extern void __construct_array(void *, void *, void *, s32, s32);
@@ -79,36 +82,36 @@ void *LifeChildrenBox_Create(u8 *arg0) {
     u8 *p;
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_13B26C);
-    p = arg0 + 0xE0;
+    p = ((LifeChildrenBox *)arg0)->objE0;
     do {
         Math_ClearVec4(p);
         p += 0x10;
-    } while (p < arg0 + 0x140);
+    } while (p < (u8 *)&((LifeChildrenBox *)arg0)->unk140);
     *(s32 *)(arg0 + 0x140) = 0;
-    *(s32 *)(arg0 + 0x144) = 0;
-    __construct_array(arg0 + 0x150, Picture_Create, Picture_Destroy, 0x100, 6);
+    *(s32 *)((u8 *)&((LifeChildrenBox *)arg0)->unk144) = 0;
+    __construct_array(((LifeChildrenBox *)arg0)->obj150, Picture_Create, Picture_Destroy, 0x100, 6);
     return arg0;
 }
 
 #pragma cplusplus on
 extern "C" void *LifeChildrenBox_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
-        V47E4F4Obj *p = *(V47E4F4Obj **)(arg0 + 0x140);
+        V47E4F4Obj *p = ((V47E4F4Obj *)((LifeChildrenBox *)arg0)->unk140);
         u8 i;
         *(void **)arg0 = ((u8 *)lbl_1_data_13B26C);
         if (p != 0) {
             if (p != 0) p->vf08(1);
-            *(void **)(arg0 + 0x140) = 0;
+            ((LifeChildrenBox *)arg0)->unk140 = 0;
         }
-        p = *(V47E4F4Obj **)(arg0 + 0x144);
+        p = ((V47E4F4Obj *)((LifeChildrenBox *)arg0)->unk144);
         if (p != 0) {
             if (p != 0) p->vf08(1);
-            *(void **)(arg0 + 0x144) = 0;
+            ((LifeChildrenBox *)arg0)->unk144 = 0;
         }
         for (i = 0; i < 6; i++) {
             Screen_DetachNode(arg0 + 0x150 + i * 0x100);
         }
-        __destroy_arr(arg0 + 0x150, (void *)Picture_Destroy, 0x100, 6);
+        __destroy_arr(((LifeChildrenBox *)arg0)->obj150, (void *)Picture_Destroy, 0x100, 6);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -191,15 +194,15 @@ extern "C" void LifeChildrenBox_BuildPanels(void *arg0) {
     obj = Screen_CreatePanel(arg0, 0);
     ((LifeChildrenBox *)arg0)->unk140 = obj;
     Pane_SetRoot(obj, 0);
-    M2C_FIELD(arg0, VObj47E7F4 **, 0x140)->vf3C(b[0] - a[0], b[1] - a[1]);
+    ((VObj47E7F4 *)((LifeChildrenBox *)arg0)->unk140)->vf3C(b[0] - a[0], b[1] - a[1]);
     Pane_SetPos(((LifeChildrenBox *)arg0)->unk140, a);
-    M2C_FIELD(arg0, VObj47E7F4 **, 0x140)->vf10(1);
+    ((VObj47E7F4 *)((LifeChildrenBox *)arg0)->unk140)->vf10(1);
     obj = Screen_CreatePanel(arg0, 1);
     ((LifeChildrenBox *)arg0)->unk144 = obj;
     Pane_SetRoot(obj, 0);
-    M2C_FIELD(arg0, VObj47E7F4 **, 0x144)->vf3C(d[0] - c[0], d[1] - c[1]);
+    ((VObj47E7F4 *)((LifeChildrenBox *)arg0)->unk144)->vf3C(d[0] - c[0], d[1] - c[1]);
     Pane_SetPos(((LifeChildrenBox *)arg0)->unk144, c);
-    M2C_FIELD(arg0, VObj47E7F4 **, 0x144)->vf10(1);
+    ((VObj47E7F4 *)((LifeChildrenBox *)arg0)->unk144)->vf10(1);
 }
 #pragma cplusplus reset
 #pragma cplusplus reset

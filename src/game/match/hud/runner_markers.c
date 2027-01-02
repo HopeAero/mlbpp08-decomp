@@ -172,17 +172,24 @@ extern "C" void *RunnerMarkers_New(void *arg0, void *arg1) {
     return p;
 }
 
+typedef struct RunnerMarkers {
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ VCallObj96324 *unk38;
+    /* 003C */ u8 pad3C[0x4];
+    /* 0040 */ u8 obj40[0x1C0];
+    /* 0200 */ u8 obj200[0x4];
+} RunnerMarkers;
 /* Frees the diagram of the runners. */
 extern "C" void *RunnerMarkers_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VCallObj96324 *obj = *(VCallObj96324 **)((char *)arg0 + 0x38);
+        VCallObj96324 *obj = ((RunnerMarkers *)arg0)->unk38;
         *(void **)arg0 = ((u8 *)lbl_1_data_94F0);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((char *)arg0 + 0x38) = 0;
+            *(void **)((u8 *)&((RunnerMarkers *)arg0)->unk38) = 0;
         }
-        __destroy_arr((char *)arg0 + 0x200, (void *)Picture_Destroy, 0x100, 8);
-        Picture_Destroy((char *)arg0 + 0x40, -1);
+        __destroy_arr(((RunnerMarkers *)arg0)->obj200, (void *)Picture_Destroy, 0x100, 8);
+        Picture_Destroy(((RunnerMarkers *)arg0)->obj40, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -402,7 +409,7 @@ extern "C" void RunnerMarkers_Update(Markers_8A728 *self) {
 #pragma cplusplus on
 /* Shows or hides the diagram of the runners. */
 extern "C" void RunnerMarkers_SetVisible(void *arg0) {
-    ((VCallObjB0660 *)((u8 *)arg0 + 0x40))->vf10();
+    ((VCallObjB0660 *)(((RunnerMarkers *)arg0)->obj40))->vf10();
 }
 #pragma cplusplus reset
 

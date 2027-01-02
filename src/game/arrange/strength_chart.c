@@ -127,6 +127,24 @@ static inline void Add3CA60(List3CA60 *self, Item3CA60 &e) {
 
 extern "C" void *lbl_1_data_39F0[];
 
+typedef struct StrengthChart {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ s32 unkDC;
+    /* 00E0 */ s32 unkE0;
+    /* 00E4 */ u8 padE4[0xC];
+    /* 00F0 */ u8 objF0[0x100];
+    /* 01F0 */ s32 unk1F0;
+    /* 01F4 */ u8 pad1F4[0xC];
+    /* 0200 */ u8 obj200[0x1B4];
+    /* 03B4 */ VCls3D3DC *unk3B4;
+    /* 03B8 */ u8 pad3B8[0x8];
+    /* 03C0 */ u8 obj3C0[0x100];
+    /* 04C0 */ u8 obj4C0[0xE0];
+    /* 05A0 */ u8 obj5A0[0xE0];
+    /* 0680 */ u8 obj680[0x140C];
+    /* 1A8C */ f32 unk1A8C;
+    /* 1A90 */ f32 unk1A90;
+} StrengthChart;
 /* Prepares the empty figure of a team's strength, with every bar in the middle. */
 extern "C" void *StrengthChart_Create(void *self) {
     typedef struct {
@@ -144,15 +162,15 @@ extern "C" void *StrengthChart_Create(void *self) {
     s32 j;
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_39F0);
-    Picture_Create(arg0 + 0xF0);
-    Picture_Create(arg0 + 0x200);
-    Picture_Create(arg0 + 0x3C0);
-    Pane_Create(arg0 + 0x4C0);
-    Pane_Create(arg0 + 0x5A0);
-    __construct_array(arg0 + 0x680, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 20);
-    *(s32 *)(arg0 + 0xDC) = 0;
-    *(s32 *)(arg0 + 0xE0) = 0;
-    *(s32 *)(arg0 + 0x1F0) = 0;
+    Picture_Create(((StrengthChart *)arg0)->objF0);
+    Picture_Create(((StrengthChart *)arg0)->obj200);
+    Picture_Create(((StrengthChart *)arg0)->obj3C0);
+    Pane_Create(((StrengthChart *)arg0)->obj4C0);
+    Pane_Create(((StrengthChart *)arg0)->obj5A0);
+    __construct_array(((StrengthChart *)arg0)->obj680, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 20);
+    ((StrengthChart *)arg0)->unkDC = 0;
+    ((StrengthChart *)arg0)->unkE0 = 0;
+    ((StrengthChart *)arg0)->unk1F0 = 0;
     for (i = 0; i < 5; i++) {
         p->unk300[i] = 0;
     }
@@ -176,21 +194,21 @@ extern "C" void *StrengthChart_Destroy(u8 *arg0, s32 arg1) {
     s32 j;
     s32 off2;
     if (arg0 != 0) {
-        VCls3D3DC *obj = *(VCls3D3DC **)(arg0 + 0xDC);
+        VCls3D3DC *obj = *(VCls3D3DC **)((u8 *)&((StrengthChart *)arg0)->unkDC);
         *(void **)arg0 = ((u8 *)lbl_1_data_39F0);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(arg0 + 0xDC) = 0;
+            *(void **)((u8 *)&((StrengthChart *)arg0)->unkDC) = 0;
         }
-        obj = *(VCls3D3DC **)(arg0 + 0xE0);
+        obj = *(VCls3D3DC **)((u8 *)&((StrengthChart *)arg0)->unkE0);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(arg0 + 0xE0) = 0;
+            *(void **)((u8 *)&((StrengthChart *)arg0)->unkE0) = 0;
         }
-        obj = *(VCls3D3DC **)(arg0 + 0x1F0);
+        obj = *(VCls3D3DC **)((u8 *)&((StrengthChart *)arg0)->unk1F0);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(arg0 + 0x1F0) = 0;
+            *(void **)((u8 *)&((StrengthChart *)arg0)->unk1F0) = 0;
         }
         for (i = 0, off = 0; i < 5; i++, off += 4) {
             VCls3D3DC *q = *(VCls3D3DC **)(arg0 + off + 0x300);
@@ -213,17 +231,17 @@ extern "C" void *StrengthChart_Destroy(u8 *arg0, s32 arg1) {
                 *(void **)(arg0 + off2 + 0x364) = 0;
             }
         }
-        obj = *(VCls3D3DC **)(arg0 + 0x3B4);
+        obj = ((StrengthChart *)arg0)->unk3B4;
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(arg0 + 0x3B4) = 0;
+            *(void **)((u8 *)&((StrengthChart *)arg0)->unk3B4) = 0;
         }
-        __destroy_arr(arg0 + 0x680, (void *)Picture_Destroy, 0x100, 20);
-        Pane_Destroy(arg0 + 0x5A0, -1);
-        Pane_Destroy(arg0 + 0x4C0, -1);
-        Picture_Destroy(arg0 + 0x3C0, -1);
-        Picture_Destroy(arg0 + 0x200, -1);
-        Picture_Destroy(arg0 + 0xF0, -1);
+        __destroy_arr(((StrengthChart *)arg0)->obj680, (void *)Picture_Destroy, 0x100, 20);
+        Pane_Destroy(((StrengthChart *)arg0)->obj5A0, -1);
+        Pane_Destroy(((StrengthChart *)arg0)->obj4C0, -1);
+        Picture_Destroy(((StrengthChart *)arg0)->obj3C0, -1);
+        Picture_Destroy(((StrengthChart *)arg0)->obj200, -1);
+        Picture_Destroy(((StrengthChart *)arg0)->objF0, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -478,7 +496,7 @@ void StrengthChart_SetBar(u8 *arg0, u32 arg1, f32 arg2) {
             arg2 = 100.0f;
         }
         *(f32 *)(arg0 + 0x1A94 + arg1 * 4) = arg2;
-        Pane_SetScaleX(arg0 + arg1 * 0x100 + 0x680, *(f32 *)(arg0 + 0x1A8C) * *(f32 *)(arg0 + 0x1A94 + arg1 * 4) / 100.0f / *(f32 *)(arg0 + 0x1A90));
+        Pane_SetScaleX(arg0 + arg1 * 0x100 + 0x680, ((StrengthChart *)arg0)->unk1A8C * *(f32 *)(arg0 + 0x1A94 + arg1 * 4) / 100.0f / ((StrengthChart *)arg0)->unk1A90);
     }
 }
 /* Writes the place of the team beside a value, or dashes. */
@@ -530,7 +548,7 @@ void StrengthChart_SetCount(void *arg0, s32 arg1, u32 arg2) {
 class VObj3E470 { public: virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 /* Shows or hides the numbers and bars of the figure. */
 extern "C" void StrengthChart_ShowData(u8 *arg0, s32 arg1) {
-    ((VObj3E470 *)(arg0 + 0x5A0))->vf10(arg1);
+    ((VObj3E470 *)(((StrengthChart *)arg0)->obj5A0))->vf10(arg1);
 }
 #pragma cplusplus reset
 /* Creates the Arrange screen that compares the strength of the teams. */

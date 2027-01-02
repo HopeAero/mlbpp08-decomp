@@ -19,7 +19,8 @@ typedef struct SceneParty {
     u8 pad8[0x58];
     /* 060 */ s32 unk60;
     /* 064 */ s32 unk64;
-    u8 pad68[0x668];
+    /* 0068 */ u8 pad68[0x8];
+    /* 0070 */ u8 obj70[0x660];
     /* 6D0 */ u8 unk6D0;
     u8 pad6D1[0xF];
     /* 6E0 */ f32 unk6E0;
@@ -31,7 +32,7 @@ typedef struct SceneParty {
     /* 6F8 */ f32 unk6F8;
     /* 6FC */ f32 unk6FC;
     /* 700 */ s32 unk700;
-    u8 pad704[0x4];
+    /* 0704 */ s32 unk704;
     /* 708 */ s32 unk708;
     u8 pad70C[0x4];
 } SceneParty;
@@ -947,7 +948,7 @@ void *SceneParty_Create(SceneParty *self) {
     s32 i;
     self->unk60 = 0;
     self->unk64 = 0;
-    BatModel_Create((u8 *)self + 0x70);
+    BatModel_Create(((SceneParty *)self)->obj70);
     self->unk6E0 = self->unk6E4 = self->unk6E8 = 0.0f;
     self->unk6EC = 1.0f;
     self->unk6F0 = self->unk6F4 = self->unk6F8 = 0.0f;
@@ -978,11 +979,11 @@ void *SceneParty_Destroy(void *arg0, s32 arg1) {
                 *(struct ObjVt31F114 **)(self + (u32)off + 4) = 0;
             }
         }
-        if (*(void **)(self + 0x64) != 0) {
-            Memory_DeleteArray(*(void **)(self + 0x64));
-            *(void **)(self + 0x64) = 0;
+        if (*(void **)((u8 *)&((SceneParty *)self)->unk64) != 0) {
+            Memory_DeleteArray(*(void **)((u8 *)&((SceneParty *)self)->unk64));
+            *(void **)((u8 *)&((SceneParty *)self)->unk64) = 0;
         }
-        BatModel_Destroy(self + 0x70, -1);
+        BatModel_Destroy(((SceneParty *)self)->obj70, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -1077,7 +1078,7 @@ extern "C" int SceneParty_StartPart(Pm31F530 *self, int idx) {
     if (idx >= ((SceneParty *)self)->unk60) {
         return 0;
     } else {
-        int v = (*(int **)((u8 *)self + 0x64))[idx];
+        int v = (*(int **)((u8 *)&((SceneParty *)self)->unk64))[idx];
         if (v == 0xd) {
             return 0;
         }
@@ -1094,15 +1095,15 @@ extern "C" s32 SceneParty_Update(u8 *arg0) {
     s32 flag = 1;
     s32 i;
     for (i = 0; i < 10; i++) {
-        if ((*(VObj31F598 **)(p + 4))->vf38() != 0) {
-            if (DressedFieldModel_AdvanceMotion(*(u8 **)(p + 4), 0, 1.0f) == 0) {
+        if ((((VObj31F598 *)((SceneParty *)p)->unk4))->vf38() != 0) {
+            if (DressedFieldModel_AdvanceMotion(((u8 *)((SceneParty *)p)->unk4), 0, 1.0f) == 0) {
                 flag = 0;
             }
-            (*(VObj31F598 **)(p + 4))->vf5C(0);
+            (((VObj31F598 *)((SceneParty *)p)->unk4))->vf5C(0);
         }
         p += 4;
     }
-    if (BatModel_IsVisible(arg0 + 0x70) != 0) {
+    if (BatModel_IsVisible(((SceneParty *)arg0)->obj70) != 0) {
         u8 buf[0x30];
         Model_GetBoneTransform(buf, ((SceneParty *)arg0)->unk4, 0x12);
         BatModel_SetTransform(arg0 + 0x70, buf);
@@ -1449,7 +1450,7 @@ void SceneParty_ShowTwoFielders(u8 *arg0) {
     } else {
         lbl_1_data_125810[1] = 6;
     }
-    *(s32 *)(arg0 + 0x708) = lbl_1_data_125810[1];
+    ((SceneParty *)arg0)->unk708 = lbl_1_data_125810[1];
     if ((u32)Random_GetBelow(2) != 1) {
         lbl_1_data_125810[3] = 5;
     } else {
@@ -1457,7 +1458,7 @@ void SceneParty_ShowTwoFielders(u8 *arg0) {
     }
     SceneParty_SetPlayers((struct Party31FB *)arg0, (struct Part31FB *)lbl_1_data_125810, 2);
     for (i = 0; i < 2; i++) {
-        fn_1_319FE8(*(u8 **)(arg0 + 4), 0);
+        fn_1_319FE8(((u8 *)((SceneParty *)arg0)->unk4), 0);
         arg0 += 4;
     }
 }
@@ -1480,7 +1481,7 @@ void SceneParty_ShowEightFielders(u8 *arg0) {
     u32 i;
     SceneParty_SetPlayers((struct Party31FB *)arg0, (struct Part31FB *)lbl_1_data_125828, 8);
     for (i = 0; i < 8; i++) {
-        fn_1_319FE8(*(u8 **)(arg0 + 4), 0);
+        fn_1_319FE8(((u8 *)((SceneParty *)arg0)->unk4), 0);
         arg0 += 4;
     }
 }
@@ -1494,13 +1495,13 @@ void SceneParty_ShowTeammates(u8 *arg0) {
 /* Winning home run, part 6: the pitcher, the batter and the third base coach. */
 extern "C" void SceneParty_ShowPitcherBatterCoach(u8 *arg0) {
     SceneParty_SetPlayers((struct Party31FB *)arg0, (struct Part31FB *)lbl_1_data_1258A0, 3);
-    (*(V32029C **)(arg0 + 4))->v44((*(const f32 *)lbl_1_rodata_26478));
+    (((V32029C *)((SceneParty *)arg0)->unk4))->v44((*(const f32 *)lbl_1_rodata_26478));
 }
 #pragma cplusplus reset
 
 /* Winning run, part 7: the pitcher and the batter, or the runner after a walk. */
 void SceneParty_ShowPitcherAndHero(u8 *arg0) {
-    if (*(s32 *)(arg0 + 0x704) == 4) {
+    if (((SceneParty *)arg0)->unk704 == 4) {
         lbl_1_data_1258B8[3] = 10;
     } else {
         lbl_1_data_1258B8[3] = 9;
@@ -1511,19 +1512,19 @@ void SceneParty_ShowPitcherAndHero(u8 *arg0) {
 #pragma cplusplus on
 /* Winning run, part 8: the batter, or the runner after a walk, with six teammates. */
 extern "C" void SceneParty_ShowHeroWithSix(u8 *arg0) {
-    if (*(s32 *)(arg0 + 0x704) == 4) {
+    if (((SceneParty *)arg0)->unk704 == 4) {
         *(s32 *)(((u8 *)lbl_1_data_1258C8) + 4) = 10;
     } else {
         *(s32 *)(((u8 *)lbl_1_data_1258C8) + 4) = 9;
     }
     SceneParty_SetPlayers((struct Party31FB *)arg0, (struct Part31FB *)((u8 *)lbl_1_data_1258C8), 7);
-    (*(V320330 **)(arg0 + 4))->v44(0.0f);
+    (((V320330 *)((SceneParty *)arg0)->unk4))->v44(0.0f);
 }
 #pragma cplusplus reset
 
 /* Winning run, part 9: the same people with other motions. */
 void SceneParty_ShowHeroWithSixAgain(u8 *arg0) {
-    if (*(s32 *)(arg0 + 0x704) == 4) {
+    if (((SceneParty *)arg0)->unk704 == 4) {
         *(s32 *)(((u8 *)lbl_1_data_125900) + 4) = 10;
     } else {
         *(s32 *)(((u8 *)lbl_1_data_125900) + 4) = 9;
@@ -1539,10 +1540,10 @@ extern "C" void SceneParty_ShowFiveAtMeeting(u8 *arg0) {
     SceneParty_SetPlayers((struct Party31FB *)arg0, (struct Part31FB *)lbl_1_data_125938, 5);
     p = arg0;
     for (i = 0; i < 5; i++) {
-        if ((*(V320330 **)(p + 4))->v38()) {
-            Model_SetPosition(*(void **)(p + 4), arg0 + 0x6E0);
-            Model_SetRotation(*(void **)(p + 4), arg0 + 0x6F0);
-            (*(V320330 **)(p + 4))->v5C(1);
+        if ((((V320330 *)((SceneParty *)p)->unk4))->v38()) {
+            Model_SetPosition(((SceneParty *)p)->unk4, arg0 + 0x6E0);
+            Model_SetRotation(((SceneParty *)p)->unk4, arg0 + 0x6F0);
+            (((V320330 *)((SceneParty *)p)->unk4))->v5C(1);
         }
         p += 4;
     }
@@ -1560,10 +1561,10 @@ extern "C" void SceneParty_ShowHeroAtMeeting(u8 *arg0) {
     SceneParty_SetPlayers((struct Party31FB *)arg0, (struct Part31FB *)((u8 *)lbl_1_data_125960), 8);
     p = arg0;
     for (i = 0; i < 8; i++) {
-        if ((*(V320330 **)(p + 4))->v38()) {
-            Model_SetPosition(*(void **)(p + 4), arg0 + 0x6E0);
-            Model_SetRotation(*(void **)(p + 4), arg0 + 0x6F0);
-            (*(V320330 **)(p + 4))->v5C(1);
+        if ((((V320330 *)((SceneParty *)p)->unk4))->v38()) {
+            Model_SetPosition(((SceneParty *)p)->unk4, arg0 + 0x6E0);
+            Model_SetRotation(((SceneParty *)p)->unk4, arg0 + 0x6F0);
+            (((V320330 *)((SceneParty *)p)->unk4))->v5C(1);
         }
         p += 4;
     }
@@ -1572,9 +1573,9 @@ extern "C" void SceneParty_ShowHeroAtMeeting(u8 *arg0) {
 /* Winning hit, part 12: the pitcher alone. */
 extern "C" void SceneParty_ShowPitcherAlone(SceneParty *self) {
     SceneParty_SetPlayers((struct Party31FB *)((u8 *)self), (struct Part31FB *)((u8 *)lbl_1_data_1259A0), 1);
-    Model_SetPosition(self->unk4, (u8 *)self + 0x6E0);
-    Model_SetRotation(self->unk4, (u8 *)self + 0x6F0);
-    (*(V320330 **)((u8 *)self + 4))->v5C(1);
+    Model_SetPosition(self->unk4, (u8 *)&((SceneParty *)self)->unk6E0);
+    Model_SetRotation(self->unk4, (u8 *)&((SceneParty *)self)->unk6F0);
+    (((V320330 *)((SceneParty *)self)->unk4))->v5C(1);
 }
 #pragma cplusplus reset
 

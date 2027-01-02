@@ -35,9 +35,36 @@
 
 /* Season Record Book Menu: 0x2F10 bytes. */
 typedef struct SeasonRecordBookMenu {
-    u8 pad0[0x2BBC];
+    /* 0000 */ u8 pad0[0x2B9C];
+    /* 2B9C */ u8 obj2B9C[0xC];
+    /* 2BA8 */ s32 unk2BA8;
+    /* 2BAC */ s32 unk2BAC;
+    /* 2BB0 */ s32 unk2BB0;
+    /* 2BB4 */ s32 unk2BB4;
+    /* 2BB8 */ u8 unk2BB8;
+    /* 2BB9 */ u8 pad2BB9[0x3];
     /* 2BBC */ s32 unk2BBC;
-    u8 pad2BC0[0x350];
+    /* 2BC0 */ u8 obj2BC0[0x70];
+    /* 2C30 */ u8 obj2C30[0x10];
+    /* 2C40 */ u8 obj2C40[0x20];
+    /* 2C60 */ void *unk2C60;
+    /* 2C64 */ u8 pad2C64[0x8];
+    /* 2C6C */ u8 obj2C6C[0x28];
+    /* 2C94 */ u8 obj2C94[0xC];
+    /* 2CA0 */ u8 obj2CA0[0x28];
+    /* 2CC8 */ u8 obj2CC8[0x28];
+    /* 2CF0 */ u8 obj2CF0[0x28];
+    /* 2D18 */ u8 obj2D18[0x28];
+    /* 2D40 */ void *unk2D40;
+    /* 2D44 */ void *unk2D44;
+    /* 2D48 */ u8 obj2D48[0x28];
+    /* 2D70 */ u8 obj2D70[0x34];
+    /* 2DA4 */ u8 obj2DA4[0x50];
+    /* 2DF4 */ u8 obj2DF4[0x54];
+    /* 2E48 */ u8 obj2E48[0x78];
+    /* 2EC0 */ u8 obj2EC0[0x28];
+    /* 2EE8 */ u8 obj2EE8[0x4];
+    /* 2EEC */ u8 pad2EEC[0x24];
 } SeasonRecordBookMenu;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
@@ -254,12 +281,12 @@ void *SeasonRecordBookMenu_Create(void *arg0) {
     p[0x2B98 / 4] = 0;
     p[0x2BA8 / 4] = 0;
     p[0x2BAC / 4] = 0;
-    *((u8 *)arg0 + 0x2BB8) = 0;
+    *((u8 *)&((SeasonRecordBookMenu *)arg0)->unk2BB8) = 0;
     p[0x2BBC / 4] = -1;
-    ListCursor_Create((u8 *)arg0 + 0x2BC0);
-    Math_ClearVec4((u8 *)arg0 + 0x2C30);
-    i = (u8 *)arg0 + 0x2C40;
-    e = (u8 *)arg0 + 0x2C60;
+    ListCursor_Create(((SeasonRecordBookMenu *)arg0)->obj2BC0);
+    Math_ClearVec4(((SeasonRecordBookMenu *)arg0)->obj2C30);
+    i = ((SeasonRecordBookMenu *)arg0)->obj2C40;
+    e = (u8 *)&((SeasonRecordBookMenu *)arg0)->unk2C60;
     do {
         Math_ClearVec4(i);
         i += 0x10;
@@ -271,26 +298,26 @@ void *SeasonRecordBookMenu_Create(void *arg0) {
     p[0x2D44 / 4] = 0;
     p[0x2D98 / 4] = 0;
     p[0x2D9C / 4] = 0;
-    memset((u8 *)arg0 + 0x2DA4, 0, 0x50);
-    memset((u8 *)arg0 + 0x2DF4, 0, 0x50);
-    memset((u8 *)arg0 + 0x2C6C, 0, 0x28);
-    memset((u8 *)arg0 + 0x2C94, 0, 0xC);
-    memset((u8 *)arg0 + 0x2CA0, 0, 0x28);
-    memset((u8 *)arg0 + 0x2CC8, 0, 0x28);
-    memset((u8 *)arg0 + 0x2CF0, 0, 0x28);
-    memset((u8 *)arg0 + 0x2D18, 0, 0x28);
-    memset((u8 *)arg0 + 0x2D48, 0, 0x28);
-    memset((u8 *)arg0 + 0x2D70, 0, 0x28);
-    memset((u8 *)arg0 + 0x2E48, 0, 0x78);
-    memset((u8 *)arg0 + 0x2EC0, 0, 0x28);
-    memset((u8 *)arg0 + 0x2EE8, 0, 0x28);
+    memset(((SeasonRecordBookMenu *)arg0)->obj2DA4, 0, 0x50);
+    memset(((SeasonRecordBookMenu *)arg0)->obj2DF4, 0, 0x50);
+    memset(((SeasonRecordBookMenu *)arg0)->obj2C6C, 0, 0x28);
+    memset(((SeasonRecordBookMenu *)arg0)->obj2C94, 0, 0xC);
+    memset(((SeasonRecordBookMenu *)arg0)->obj2CA0, 0, 0x28);
+    memset(((SeasonRecordBookMenu *)arg0)->obj2CC8, 0, 0x28);
+    memset(((SeasonRecordBookMenu *)arg0)->obj2CF0, 0, 0x28);
+    memset(((SeasonRecordBookMenu *)arg0)->obj2D18, 0, 0x28);
+    memset(((SeasonRecordBookMenu *)arg0)->obj2D48, 0, 0x28);
+    memset(((SeasonRecordBookMenu *)arg0)->obj2D70, 0, 0x28);
+    memset(((SeasonRecordBookMenu *)arg0)->obj2E48, 0, 0x78);
+    memset(((SeasonRecordBookMenu *)arg0)->obj2EC0, 0, 0x28);
+    memset(((SeasonRecordBookMenu *)arg0)->obj2EE8, 0, 0x28);
     return arg0;
 }
 
 /* Cleans up the single-season record book. */
 void *SeasonRecordBookMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        ListCursor_Destroy((u8 *)arg0 + 0x2BC0, -1);
+        ListCursor_Destroy(((SeasonRecordBookMenu *)arg0)->obj2BC0, -1);
         SeasonScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -344,19 +371,19 @@ extern "C" void SeasonRecordBookMenu_Release(S560334 *self) {
 /* Starts the entrance to the single-season record book. */
 extern "C" void SeasonRecordBookMenu_StartEnter(void *arg0) {
     fn_1_14348(arg0);
-    (*(Unk56093C **)((u8 *)arg0 + 0x2C60))->vf10(0);
+    (((Unk56093C *)((SeasonRecordBookMenu *)arg0)->unk2C60))->vf10(0);
 }
 
 /* Refreshes the single-season record book. */
 extern "C" void SeasonRecordBookMenu_Refresh(void *arg0) {
     SeasonScreen_Refresh(arg0);
-    (*(Unk56093C **)((u8 *)arg0 + 0x2C60))->vf10(1);
+    (((Unk56093C *)((SeasonRecordBookMenu *)arg0)->unk2C60))->vf10(1);
 }
 
 /* Starts leaving the single-season record book. */
 extern "C" void SeasonRecordBookMenu_StartLeave(void *arg0) {
     fn_1_17308(arg0);
-    (*(Unk56093C **)((u8 *)arg0 + 0x2C60))->vf10(0);
+    (((Unk56093C *)((SeasonRecordBookMenu *)arg0)->unk2C60))->vf10(0);
 }
 
 #pragma cplusplus reset
@@ -393,7 +420,7 @@ extern "C" void SeasonRecordBookMenu_Update(Unk5608BC *arg0) {
 /* Hides the record book and its selection frame. */
 extern "C" void SeasonRecordBookMenu_UpdateHide(void *arg0) {
     Screen_UpdateHide(arg0);
-    (*(Unk56093C **)((u8 *)arg0 + 0x2C60))->vf10(0);
+    (((Unk56093C *)((SeasonRecordBookMenu *)arg0)->unk2C60))->vf10(0);
 }
 
 #pragma cplusplus reset
@@ -402,7 +429,7 @@ extern "C" void SeasonRecordBookMenu_UpdateHide(void *arg0) {
 /* Switches between record categories and their details while the screen is hidden. */
 extern "C" void SeasonRecordBookMenu_ShowHiddenPage(void *arg0) {
     fn_1_230DD0(arg0);
-    (*(Unk56093C **)((u8 *)arg0 + 0x2C60))->vf10(0);
+    (((Unk56093C *)((SeasonRecordBookMenu *)arg0)->unk2C60))->vf10(0);
     if (((SeasonRecordBookMenu *)arg0)->unk2BBC == 2) {
         SeasonRecordBookMenu_FillRecordCategory(arg0);
     } else if (((SeasonRecordBookMenu *)arg0)->unk2BBC == 0) {
@@ -413,7 +440,7 @@ extern "C" void SeasonRecordBookMenu_ShowHiddenPage(void *arg0) {
 /* Brings the record book back without showing the selection frame yet. */
 extern "C" void SeasonRecordBookMenu_UpdateReturn(void *arg0) {
     Screen_UpdateReturn(arg0);
-    (*(Unk56093C **)((u8 *)arg0 + 0x2C60))->vf10(0);
+    (((Unk56093C *)((SeasonRecordBookMenu *)arg0)->unk2C60))->vf10(0);
 }
 
 extern "C" void SeasonRecordBookMenu_UpdateCategorySlide(S_560D1C *);
@@ -431,7 +458,7 @@ void SeasonRecordBookMenu_SetStep(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 /* Installs the behavior for the active step of the single-season record book. */
 void SeasonRecordBookMenu_InstallStepMethod(void *__restrict arg0, Unk55CDA8 *__restrict arg1) {
-    Unk55CDA8 *dst = (Unk55CDA8 *)((u8 *)arg0 + 0x2B9C);
+    Unk55CDA8 *dst = (Unk55CDA8 *)(((SeasonRecordBookMenu *)arg0)->obj2B9C);
     dst->unk0 = arg1->unk0;
     dst->unk4 = arg1->unk4;
     dst->unk8 = arg1->unk8;
@@ -443,31 +470,31 @@ void SeasonRecordBookMenu_InstallStepMethod(void *__restrict arg0, Unk55CDA8 *__
 extern "C" void SeasonRecordBookMenu_HandleCategories(void *arg0) {
     u8 *self = (u8 *)arg0;
     s32 next;
-    (*(Unk56093C **)(self + 0x2C60))->vf10(1);
-    if ((*(Obj57068C **)(self + 0x2D44))->v3C() != 0) {
+    (((Unk56093C *)((SeasonRecordBookMenu *)self)->unk2C60))->vf10(1);
+    if ((((Obj57068C *)((SeasonRecordBookMenu *)self)->unk2D44))->v3C() != 0) {
         return;
     }
     if (Input_IsPreviousTabPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1004);
-        next = *(s32 *)(self + 0x2BA8) != 1;
-        *(s32 *)(self + 0x2BB0) = 0;
-        *(s32 *)(self + 0x2BB4) = 1;
-        *(s32 *)(self + 0x2BA8) = next;
-        *(u8 *)(self + 0x2BB8) = 0;
-        ScrollList_ResetToTop(*(void **)(self + 0x2D44), 0);
+        next = ((SeasonRecordBookMenu *)self)->unk2BA8 != 1;
+        ((SeasonRecordBookMenu *)self)->unk2BB0 = 0;
+        ((SeasonRecordBookMenu *)self)->unk2BB4 = 1;
+        ((SeasonRecordBookMenu *)self)->unk2BA8 = next;
+        ((SeasonRecordBookMenu *)self)->unk2BB8 = 0;
+        ScrollList_ResetToTop(((SeasonRecordBookMenu *)self)->unk2D44, 0);
         SeasonRecordBookMenu_SetStep(arg0, 1);
     } else if (Input_IsNextTabPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1004);
-        next = *(s32 *)(self + 0x2BA8) != 1;
-        *(s32 *)(self + 0x2BB0) = 0;
-        *(s32 *)(self + 0x2BB4) = -1;
-        *(s32 *)(self + 0x2BA8) = next;
-        *(u8 *)(self + 0x2BB8) = 0;
-        ScrollList_ResetToTop(*(void **)(self + 0x2D44), 0);
+        next = ((SeasonRecordBookMenu *)self)->unk2BA8 != 1;
+        ((SeasonRecordBookMenu *)self)->unk2BB0 = 0;
+        ((SeasonRecordBookMenu *)self)->unk2BB4 = -1;
+        ((SeasonRecordBookMenu *)self)->unk2BA8 = next;
+        ((SeasonRecordBookMenu *)self)->unk2BB8 = 0;
+        ScrollList_ResetToTop(((SeasonRecordBookMenu *)self)->unk2D44, 0);
         SeasonRecordBookMenu_SetStep(arg0, 1);
     } else if (Input_IsAcceptPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
-        *(s32 *)(self + 0x2BAC) = ((s32 (*)(void *))ScrollListBase_GetIndex)(*(void **)(self + 0x2D44));
+        ((SeasonRecordBookMenu *)self)->unk2BAC = ((s32 (*)(void *))ScrollListBase_GetIndex)(((SeasonRecordBookMenu *)self)->unk2D44);
         SeasonRecordBookMenu_SetStep(arg0, 2);
         Screen_SetState(arg0, 0xC);
     } else if (Input_IsCancelPressed(0) != 0) {
@@ -479,17 +506,17 @@ extern "C" void SeasonRecordBookMenu_HandleCategories(void *arg0) {
 #pragma cplusplus on
 /* Handles the buttons while a season records table is open. */
 extern "C" void SeasonRecordBookMenu_HandleRecordDetails(void *arg0) {
-    (*(Unk56093C **)((u8 *)arg0 + 0x2C60))->vf10(0);
+    (((Unk56093C *)((SeasonRecordBookMenu *)arg0)->unk2C60))->vf10(0);
     if (Input_IsAcceptPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
         SeasonRecordBookMenu_SetStep(arg0, 0);
         Screen_SetState(arg0, 0xC);
-        (*(Unk560C38 **)((u8 *)arg0 + 0x2D40))->vf50(0, 1);
+        (((Unk560C38 *)((SeasonRecordBookMenu *)arg0)->unk2D40))->vf50(0, 1);
     } else if (Input_IsCancelPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
         SeasonRecordBookMenu_SetStep(arg0, 0);
         Screen_SetState(arg0, 0xC);
-        (*(Unk560C38 **)((u8 *)arg0 + 0x2D40))->vf50(0, 1);
+        (((Unk560C38 *)((SeasonRecordBookMenu *)arg0)->unk2D40))->vf50(0, 1);
     }
 }
 

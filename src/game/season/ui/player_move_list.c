@@ -415,11 +415,15 @@ void DreamDraftPool_New(void) {
         }
     }
 }
+typedef struct DreamDraftPool {
+    /* 0000 */ u8 pad0[0x1AC0];
+    /* 1AC0 */ u8 obj1AC0[0x4];
+} DreamDraftPool;
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
 void *DreamDraftPool_Create(u8 *arg0) {
     PlayerSearch_CreateFiltered(arg0);
-    PlayerSearch_CreateFiltered(arg0 + 0x1AC0);
+    PlayerSearch_CreateFiltered(((DreamDraftPool *)arg0)->obj1AC0);
     return arg0;
 }
 
@@ -434,7 +438,7 @@ void DreamDraftPool_Free(void) {
 
 void *DreamDraftPool_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        PlayerSearch_DestroyFiltered((u8 *)arg0 + 0x1AC0, -1);
+        PlayerSearch_DestroyFiltered(((DreamDraftPool *)arg0)->obj1AC0, -1);
         PlayerSearch_DestroyFiltered(arg0, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);

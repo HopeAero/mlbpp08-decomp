@@ -143,31 +143,56 @@ void LifeMenu_WaitFigureFiles(u8 *);
 void LifeMenu_WaitScreenFiles(u8 *);
 
 void* SeasonScreen_Init(void);
+typedef struct LifeMenu {
+    /* 0000 */ u8 pad0[0x2B98];
+    /* 2B98 */ u8 obj2B98[0xC];
+    /* 2BA4 */ s32 unk2BA4;
+    /* 2BA8 */ u8 obj2BA8[0x4];
+    /* 2BAC */ u8 obj2BAC[0x4];
+    /* 2BB0 */ u8 obj2BB0[0x4];
+    /* 2BB4 */ u8 obj2BB4[0x4];
+    /* 2BB8 */ u8 obj2BB8[0x4];
+    /* 2BBC */ u8 obj2BBC[0x4];
+    /* 2BC0 */ u8 obj2BC0[0x4];
+    /* 2BC4 */ s32 unk2BC4;
+    /* 2BC8 */ u8 unk2BC8;
+    /* 2BC9 */ u8 pad2BC9[0x7];
+    /* 2BD0 */ u8 obj2BD0[0xE0];
+    /* 2CB0 */ u8 obj2CB0[0x1C];
+    /* 2CCC */ u8 obj2CCC[0x4];
+    /* 2CD0 */ s32 unk2CD0;
+    /* 2CD4 */ void *unk2CD4;
+    /* 2CD8 */ u8 obj2CD8[0x38];
+    /* 2D10 */ u8 unk2D10;
+    /* 2D11 */ u8 unk2D11;
+    /* 2D12 */ u8 unk2D12;
+    /* 2D13 */ u8 unk2D13;
+} LifeMenu;
 /* Starts the home menu of MLB Life. */
 void *LifeMenu_Create(void *arg0) {
     u8 *p = arg0;
     SeasonScreen_Create(arg0);
     *(void **)p = ((u8 *)lbl_1_data_135CE8);
-    LifeCommandBarHolder_Init((int *)(p + 0x2BA8), 0);
-    LifePlayerBoxHolder_Init((s32 *)(p + 0x2BAC), 0);
-    LifeStatsPanelHolder_Init((int *)(p + 0x2BB0), 0);
-    LifeBackdropHolder_Init((s32 *)(p + 0x2BB4), 0);
-    LifeDayPlanHolder_Init((int *)(p + 0x2BB8), 0);
-    YesNoWindowHolder_Init((int *)(p + 0x2BBC), 0);
-    LifeNoticeListHolder_Init((int *)(p + 0x2BC0), 0);
-    Pane_Create(p + 0x2BD0);
-    SlideGroup_Create(p + 0x2CB0);
-    LifeChoiceListHolder_Init((int *)(p + 0x2CCC), 0);
-    LifeMenuSteps_Create((s32 *)(p + 0x2CD8));
-    *(s32 *)(p + 0x2CD0) = 0;
-    *(u8 *)(p + 0x2D10) = 0;
-    *(u8 *)(p + 0x2D11) = 0;
-    *(u8 *)(p + 0x2D12) = 0;
-    *(u8 *)(p + 0x2D13) = 0;
-    *(s32 *)(p + 0x2CD4) = 0;
+    LifeCommandBarHolder_Init((int *)(((LifeMenu *)p)->obj2BA8), 0);
+    LifePlayerBoxHolder_Init((s32 *)(((LifeMenu *)p)->obj2BAC), 0);
+    LifeStatsPanelHolder_Init((int *)(((LifeMenu *)p)->obj2BB0), 0);
+    LifeBackdropHolder_Init((s32 *)(((LifeMenu *)p)->obj2BB4), 0);
+    LifeDayPlanHolder_Init((int *)(((LifeMenu *)p)->obj2BB8), 0);
+    YesNoWindowHolder_Init((int *)(((LifeMenu *)p)->obj2BBC), 0);
+    LifeNoticeListHolder_Init((int *)(((LifeMenu *)p)->obj2BC0), 0);
+    Pane_Create(((LifeMenu *)p)->obj2BD0);
+    SlideGroup_Create(((LifeMenu *)p)->obj2CB0);
+    LifeChoiceListHolder_Init((int *)(((LifeMenu *)p)->obj2CCC), 0);
+    LifeMenuSteps_Create((s32 *)(((LifeMenu *)p)->obj2CD8));
+    ((LifeMenu *)p)->unk2CD0 = 0;
+    ((LifeMenu *)p)->unk2D10 = 0;
+    ((LifeMenu *)p)->unk2D11 = 0;
+    ((LifeMenu *)p)->unk2D12 = 0;
+    ((LifeMenu *)p)->unk2D13 = 0;
+    *(s32 *)((u8 *)&((LifeMenu *)p)->unk2CD4) = 0;
     LifeMenuSteps_SetOwner((int *)(p + 0x2CD8), (int)p);
-    *(s32 *)(p + 0x2BC4) = 0;
-    *(u8 *)(p + 0x2BC8) = 0;
+    ((LifeMenu *)p)->unk2BC4 = 0;
+    ((LifeMenu *)p)->unk2BC8 = 0;
     return arg0;
 }
 
@@ -181,17 +206,17 @@ void *LifeMenu_Destroy(void *arg0, int arg1) {
     extern void *LifeStatsPanelHolder_Destroy(void *, int);
     extern void *LifeCommandBarHolder_Destroy(void *, int);
     if (arg0 != 0) {
-        LifeMenuSteps_Destroy((int)((u8 *)arg0 + 0x2CD8), -1);
-        LifeChoiceListHolder_Destroy((u8 *)arg0 + 0x2CCC, -1);
-        SlideGroup_Destroy((u8 *)arg0 + 0x2CB0, -1);
-        Pane_Destroy((u8 *)arg0 + 0x2BD0, -1);
-        LifeNoticeListHolder_Destroy((u8 *)arg0 + 0x2BC0, -1);
-        YesNoWindowHolder_Destroy((u8 *)arg0 + 0x2BBC, -1);
-        LifeDayPlanHolder_Destroy((u8 *)arg0 + 0x2BB8, -1);
-        LifeBackdropHolder_Destroy((u8 *)arg0 + 0x2BB4, -1);
-        LifeStatsPanelHolder_Destroy((u8 *)arg0 + 0x2BB0, -1);
-        LifePlayerBoxHolder_Destroy((u8 *)arg0 + 0x2BAC, -1);
-        LifeCommandBarHolder_Destroy((u8 *)arg0 + 0x2BA8, -1);
+        LifeMenuSteps_Destroy((int)(((LifeMenu *)arg0)->obj2CD8), -1);
+        LifeChoiceListHolder_Destroy(((LifeMenu *)arg0)->obj2CCC, -1);
+        SlideGroup_Destroy(((LifeMenu *)arg0)->obj2CB0, -1);
+        Pane_Destroy(((LifeMenu *)arg0)->obj2BD0, -1);
+        LifeNoticeListHolder_Destroy(((LifeMenu *)arg0)->obj2BC0, -1);
+        YesNoWindowHolder_Destroy(((LifeMenu *)arg0)->obj2BBC, -1);
+        LifeDayPlanHolder_Destroy(((LifeMenu *)arg0)->obj2BB8, -1);
+        LifeBackdropHolder_Destroy(((LifeMenu *)arg0)->obj2BB4, -1);
+        LifeStatsPanelHolder_Destroy(((LifeMenu *)arg0)->obj2BB0, -1);
+        LifePlayerBoxHolder_Destroy(((LifeMenu *)arg0)->obj2BAC, -1);
+        LifeCommandBarHolder_Destroy(((LifeMenu *)arg0)->obj2BA8, -1);
         SeasonScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -314,7 +339,7 @@ extern "C" void LifeMenu_Build(u8 *arg0) {
         Scene_ShowBackground(Scene_GetManager());
     }
     {
-        LifePlayerBoxHolder_Set(arg0 + 0x2BAC, LifePlayerBox_New((void *)Screen_GetLayer(arg0, 12), arg0));
+        LifePlayerBoxHolder_Set(((LifeMenu *)arg0)->obj2BAC, LifePlayerBox_New((void *)Screen_GetLayer(arg0, 12), arg0));
         ((Widget433320 *)LifePlayerBoxHolder_Get(arg0 + 0x2BAC))->vf10(1);
 
         {
@@ -338,7 +363,7 @@ extern "C" void LifeMenu_Build(u8 *arg0) {
         Pane_SetPosXY(LifePlayerBoxHolder_Get(arg0 + 0x2BAC), pos[0], pos[1]);
 
         if (PackedPlayer_GetMainPosition((void *)(PlayerTable_GetById(Life_GetPlayerId()))) == 1) {
-            LifeMenu_SetStatsPanel(arg0 + 0x2BB0, LifeStatsPanel_New((void *)Screen_GetLayer(arg0, 11), 0));
+            LifeMenu_SetStatsPanel(((LifeMenu *)arg0)->obj2BB0, LifeStatsPanel_New((void *)Screen_GetLayer(arg0, 11), 0));
             if (Roster_IsPlayerInMajors(Life_GetPlayerId())) {
                 s32 data[7];
                 data[0] = Life_GetSalary();
@@ -361,7 +386,7 @@ extern "C" void LifeMenu_Build(u8 *arg0) {
                 LifeStatsPanel_SetValues(LifeMenu_GetStatsPanel(arg0 + 0x2BB0), data);
             }
         } else {
-            LifeMenu_SetStatsPanel(arg0 + 0x2BB0, LifeStatsPanel_New((void *)Screen_GetLayer(arg0, 11), 1));
+            LifeMenu_SetStatsPanel(((LifeMenu *)arg0)->obj2BB0, LifeStatsPanel_New((void *)Screen_GetLayer(arg0, 11), 1));
             if (Roster_IsPlayerInMajors(Life_GetPlayerId())) {
                 s32 data[7] = {0};
                 data[0] = Life_GetSalary();
@@ -459,7 +484,7 @@ extern "C" void LifeMenu_Build(u8 *arg0) {
         second = first;
     }
 
-    LifeDayPlanHolder_Set(arg0 + 0x2BB8, LifeDayPlan_New((void *)Screen_GetLayer(arg0, 9)));
+    LifeDayPlanHolder_Set(((LifeMenu *)arg0)->obj2BB8, LifeDayPlan_New((void *)Screen_GetLayer(arg0, 9)));
     id = ((VObj434248 *)Season_GetMode())->vf28();
     if (first == 0 || second == 0 || first == 1 || second == 1) {
         if (Season_IsAllStarDay(Season_GetCalendar())) {
@@ -491,7 +516,7 @@ extern "C" void LifeMenu_Build(u8 *arg0) {
     pos = Layout_GetPlace(FILE_mylife_main, 0x40000050);
     Pane_SetPosXY(LifeDayPlanHolder_Get(arg0 + 0x2BB8), pos[0], pos[1]);
 
-    LifeCommandBarHolder_Set(arg0 + 0x2BA8, LifeCommandBar_New((void *)Screen_GetLayer(arg0, 13), arg0));
+    LifeCommandBarHolder_Set(((LifeMenu *)arg0)->obj2BA8, LifeCommandBar_New((void *)Screen_GetLayer(arg0, 13), arg0));
     pos = Layout_GetPlace(FILE_mylife_main, 0x4000003C);
     Pane_SetRoot(LifeCommandBarHolder_Get(arg0 + 0x2BA8), 0);
     Pane_SetPosXY(LifeCommandBarHolder_Get(arg0 + 0x2BA8), pos[0], pos[1]);
@@ -703,7 +728,7 @@ void LifeMenu_EndEnter(u8 *arg0) {
         TalkLog_SetActive(TalkLog_Get(), 1);
     }
     if (arg0[0x2D10] != 0) {
-        CharacterView_SetVisible(CharacterViews_GetView(*(void **)(arg0 + 0x2CD4), 0), 1);
+        CharacterView_SetVisible(CharacterViews_GetView(((LifeMenu *)arg0)->unk2CD4, 0), 1);
         arg0[0x2D11] = 1;
     }
 }
@@ -734,16 +759,16 @@ void LifeMenu_Release(void *arg0) {
 #pragma cplusplus on
 /* Handles the options of the home menu: move, open a group, choose or go back. */
 extern "C" void LifeMenu_UpdateCommands(u8 *arg0) {
-    if (*(s32 *)(arg0 + 0x2CD0) != 0) {
+    if (((LifeMenu *)arg0)->unk2CD0 != 0) {
         LifeMenu_UpdateExit(arg0);
         return;
     }
     if (Input_IsRightPressed(0) != 0) {
-        LifeCommandBar_MoveRight(LifeCommandBarHolder_Get(arg0 + 0x2BA8));
+        LifeCommandBar_MoveRight(LifeCommandBarHolder_Get(((LifeMenu *)arg0)->obj2BA8));
     } else if (Input_IsLeftPressed(0) != 0) {
-        LifeCommandBar_MoveLeft(LifeCommandBarHolder_Get(arg0 + 0x2BA8));
+        LifeCommandBar_MoveLeft(LifeCommandBarHolder_Get(((LifeMenu *)arg0)->obj2BA8));
     } else if (Input_IsUpPressed(0) != 0) {
-        if (LifeCommandBar_GetLevel(LifeCommandBarHolder_Get(arg0 + 0x2BA8)) == 0) {
+        if (LifeCommandBar_GetLevel(LifeCommandBarHolder_Get(((LifeMenu *)arg0)->obj2BA8)) == 0) {
             if (LifeCommandBar_GetMainOption(LifeCommandBarHolder_Get(arg0 + 0x2BA8)) == 3) {
                 LifeCommandBar_OpenFirstGroup(LifeCommandBarHolder_Get(arg0 + 0x2BA8), 1);
                 LifeCommandBar_Draw(LifeCommandBarHolder_Get(arg0 + 0x2BA8));
@@ -755,7 +780,7 @@ extern "C" void LifeMenu_UpdateCommands(u8 *arg0) {
             }
         }
     } else if (Input_IsDownPressed(0) != 0) {
-        if (LifeCommandBar_GetLevel(LifeCommandBarHolder_Get(arg0 + 0x2BA8)) == 1) {
+        if (LifeCommandBar_GetLevel(LifeCommandBarHolder_Get(((LifeMenu *)arg0)->obj2BA8)) == 1) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
             LifeCommandBar_SetLevel(LifeCommandBarHolder_Get(arg0 + 0x2BA8), 0);
             LifeCommandBar_Draw(LifeCommandBarHolder_Get(arg0 + 0x2BA8));
@@ -770,7 +795,7 @@ extern "C" void LifeMenu_UpdateCommands(u8 *arg0) {
         ((VObj4343CC *)arg0)->vfC0(0x155, 0);
         Screen_SetState(arg0, 7);
     }
-    LifeCommandBar_PlaceMark(LifeCommandBarHolder_Get(arg0 + 0x2BA8));
+    LifeCommandBar_PlaceMark(LifeCommandBarHolder_Get(((LifeMenu *)arg0)->obj2BA8));
 }
 #pragma cplusplus reset
 
@@ -1068,39 +1093,39 @@ void LifeMenu_Choose(u8 * arg0_) {
 /* Asks to save and to leave MLB Life when going back from the home menu. */
 void LifeMenu_UpdateExit(void *p) {
     u8 *self = (u8 *)p;
-    if (*(s32 *)(self + 0x2CD0) == 1) goto c1;
-    if (*(s32 *)(self + 0x2CD0) == 2) goto c2;
-    if (*(s32 *)(self + 0x2CD0) == 4) goto c4;
+    if (((LifeMenu *)self)->unk2CD0 == 1) goto c1;
+    if (((LifeMenu *)self)->unk2CD0 == 2) goto c2;
+    if (((LifeMenu *)self)->unk2CD0 == 4) goto c4;
     return;
     c1:
-        YesNoWindow_SetText(YesNoWindowHolder_Get(self + 0x2BBC), LifeText_Get(0x1C, 0), 1, 1, 0x19);
+        YesNoWindow_SetText(YesNoWindowHolder_Get(((LifeMenu *)self)->obj2BBC), LifeText_Get(0x1C, 0), 1, 1, 0x19);
         YesNoWindow_Open(YesNoWindowHolder_Get(self + 0x2BBC), 1, 1);
-        *(s32 *)(self + 0x2CD0) = 2;
+        ((LifeMenu *)self)->unk2CD0 = 2;
         if (TalkLog_Get()) {
             TalkLog_SetEnabled(TalkLog_Get(), 0);
         }
         return;
     c2:
-        if (YesNoWindow_IsWaiting(YesNoWindowHolder_Get(self + 0x2BBC)) == 0) {
+        if (YesNoWindow_IsWaiting(YesNoWindowHolder_Get(((LifeMenu *)self)->obj2BBC)) == 0) {
             if (YesNoWindow_ReadAnswer(YesNoWindowHolder_Get(self + 0x2BBC)) != 0) {
                 ((Obj434BF0 *)self)->fC0(0x168, 0);
                 Screen_SetState(self, 7);
-                *(s32 *)(self + 0x2CD0) = 0;
+                ((LifeMenu *)self)->unk2CD0 = 0;
             } else {
                 YesNoWindow_SetText(YesNoWindowHolder_Get(self + 0x2BBC), LifeText_Get(0x1D, 0), 1, 0, 0x19);
                 YesNoWindow_Open(YesNoWindowHolder_Get(self + 0x2BBC), 1, 1);
-                *(s32 *)(self + 0x2CD0) = 4;
+                ((LifeMenu *)self)->unk2CD0 = 4;
             }
         }
         return;
     c4:
-        if (YesNoWindow_IsWaiting(YesNoWindowHolder_Get(self + 0x2BBC)) == 0) {
+        if (YesNoWindow_IsWaiting(YesNoWindowHolder_Get(((LifeMenu *)self)->obj2BBC)) == 0) {
             if (YesNoWindow_ReadAnswer(YesNoWindowHolder_Get(self + 0x2BBC)) != 0) {
                 ((Obj434BF0 *)self)->fC0(5, 0);
                 Screen_SetState(self, 7);
-                *(s32 *)(self + 0x2CD0) = 0;
+                ((LifeMenu *)self)->unk2CD0 = 0;
             } else {
-                *(s32 *)(self + 0x2CD0) = 0;
+                ((LifeMenu *)self)->unk2CD0 = 0;
                 if (TalkLog_Get()) {
                     TalkLog_SetEnabled(TalkLog_Get(), 1);
                 }
@@ -1116,7 +1141,7 @@ void LifeMenu_OnLeave(u8 *arg0) {
     fn_1_17308(arg0);
     arg0[0x2D12] = 1;
     if (arg0[0x2D10] != 0) {
-        CharacterView_SetVisible(CharacterViews_GetView(*(void **)(arg0 + 0x2CD4), 0), 0);
+        CharacterView_SetVisible(CharacterViews_GetView(((LifeMenu *)arg0)->unk2CD4, 0), 0);
     }
     if (TalkLog_Get() != 0) {
         TalkLog_SetActive(TalkLog_Get(), 0);
@@ -1160,12 +1185,12 @@ void LifeMenu_QueueDayEnd(void) {
 #pragma dont_inline on
 /* Closes the open group of options, or asks to leave MLB Life. */
 void LifeMenu_GoBack(u8 *arg0) {
-    if (LifeCommandBar_GetLevel(LifeCommandBarHolder_Get(arg0 + 0x2BA8)) == 1) {
+    if (LifeCommandBar_GetLevel(LifeCommandBarHolder_Get(((LifeMenu *)arg0)->obj2BA8)) == 1) {
         LifeCommandBar_SetLevel(LifeCommandBarHolder_Get(arg0 + 0x2BA8), 0);
         LifeCommandBar_Draw(LifeCommandBarHolder_Get(arg0 + 0x2BA8));
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
     } else {
-        *(s32 *)(arg0 + 0x2CD0) = 1;
+        ((LifeMenu *)arg0)->unk2CD0 = 1;
     }
 }
 #pragma dont_inline reset
@@ -1252,7 +1277,7 @@ public:
 /* Handles the list of hobbies that comes in when he wants to enjoy one alone. */
 void LifeMenu_UpdateHobbyList(u8 *self) {
     {
-    s32 st = *(s32 *)(self + 0x2BC4);
+    s32 st = ((LifeMenu *)self)->unk2BC4;
     if (st == 0) goto c0;
     if (st == 1) goto c1;
     if (st == 2) goto c2;
@@ -1261,18 +1286,18 @@ void LifeMenu_UpdateHobbyList(u8 *self) {
     return;
     }
     c0:
-        SlideGroup_StartAll(self + 0x2CB0, 1, 3, 0, 5);
-        ((Obj434FE4 *)(self + 0x2BD0))->f10(1);
-        *(s32 *)(self + 0x2BC4) = 1;
+        SlideGroup_StartAll(((LifeMenu *)self)->obj2CB0, 1, 3, 0, 5);
+        ((Obj434FE4 *)(((LifeMenu *)self)->obj2BD0))->f10(1);
+        ((LifeMenu *)self)->unk2BC4 = 1;
         return;
     c1:
-        SlideGroup_Update(self + 0x2CB0);
+        SlideGroup_Update(((LifeMenu *)self)->obj2CB0);
         if (SlideGroup_IsOver(self + 0x2CB0) != 0) {
-            *(s32 *)(self + 0x2BC4) = 2;
+            ((LifeMenu *)self)->unk2BC4 = 2;
         }
         return;
     c2:
-        if (LifeChoiceList_UpdateScroll(LifeChoiceListHolder_Get(self + 0x2CCC)) == 0) {
+        if (LifeChoiceList_UpdateScroll(LifeChoiceListHolder_Get(((LifeMenu *)self)->obj2CCC)) == 0) {
             if (Input_IsUpPressed(0) != 0) {
                 LifeChoiceList_MoveUp(LifeChoiceListHolder_Get(self + 0x2CCC));
             } else if (Input_IsDownPressed(0) != 0) {
@@ -1280,21 +1305,21 @@ void LifeMenu_UpdateHobbyList(u8 *self) {
             } else if (Input_IsAcceptPressed(0) != 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1001);
                 LifeTalk_StartHobbyAlone(LifeChoiceList_Accept(LifeChoiceListHolder_Get(self + 0x2CCC)));
-                *(s32 *)(self + 0x2BC4) = 3;
+                ((LifeMenu *)self)->unk2BC4 = 3;
                 self[0x2BC8] = 1;
             } else if (Input_IsCancelPressed(0) != 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1002);
-                *(s32 *)(self + 0x2BC4) = 3;
+                ((LifeMenu *)self)->unk2BC4 = 3;
                 self[0x2BC8] = 0;
             }
         }
         return;
     c3:
-        SlideGroup_StartAll(self + 0x2CB0, 2, 3, 0, 5);
-        *(s32 *)(self + 0x2BC4) = 4;
+        SlideGroup_StartAll(((LifeMenu *)self)->obj2CB0, 2, 3, 0, 5);
+        ((LifeMenu *)self)->unk2BC4 = 4;
         return;
     c4:
-        SlideGroup_Update(self + 0x2CB0);
+        SlideGroup_Update(((LifeMenu *)self)->obj2CB0);
         if (SlideGroup_IsOver(self + 0x2CB0) != 0) {
             if (self[0x2BC8] != 0) {
                 ((Obj434FE4 *)self)->f100(0);
@@ -1302,7 +1327,7 @@ void LifeMenu_UpdateHobbyList(u8 *self) {
                 ((Obj434FE4 *)self)->fC0(0x163, 0);
                 Screen_SetState(self, 7);
             } else {
-                *(s32 *)(self + 0x2BC4) = 0;
+                ((LifeMenu *)self)->unk2BC4 = 0;
                 LifeMenu_SetState(self, 0);
             }
         }
@@ -1320,7 +1345,7 @@ void LifeMenuSteps_GoNext(void *);
 /* Changes what the home menu is doing: options or list of hobbies. */
 void LifeMenu_SetState(void *arg0, int arg1) {
     Unk435214Tbl tbl;
-    M2C_FIELD(arg0, s32 *, 0x2BA4) = arg1;
+    ((LifeMenu *)arg0)->unk2BA4 = arg1;
     tbl = *(Unk435214Tbl *)((u8 *)lbl_1_rodata_2A7C8);
     LifeMenu_SetHandler(arg0, tbl.e[arg1]);
 }
@@ -1328,7 +1353,7 @@ void LifeMenu_SetState(void *arg0, int arg1) {
 /* Keeps the function that runs each frame in the home menu. */
 void LifeMenu_SetHandler(void *__restrict arg0, Unk435214 arg1) {
     s32 *__restrict src = (s32 *)&arg1;
-    s32 *__restrict dst = (s32 *)((u8 *)arg0 + 0x2B98);
+    s32 *__restrict dst = (s32 *)(((LifeMenu *)arg0)->obj2B98);
     dst[0] = src[0];
     dst[1] = src[1];
     dst[2] = src[2];
@@ -1391,13 +1416,13 @@ void LifeMenu_LoadFigure(void *arg0) {
         {lbl_1_data_135CA0, lbl_1_data_135C74},
         {lbl_1_data_135CAC, lbl_1_data_135C78},
     };
-    LifeMenuSteps_Run((u8 *)arg0 + 0x2CD8, tbl, 5);
+    LifeMenuSteps_Run(((LifeMenu *)arg0)->obj2CD8, tbl, 5);
 }
 #pragma use_lmw_stmw reset
 /* Creates the place for the figure of the player. */
 void LifeMenu_CreateFigure(u8 *arg0) {
-    *(s32 *)(arg0 + 0x2CD4) = (s32)CharacterViews_Create(arg0, 1);
-    LifeMenuSteps_GoNext(arg0 + 0x2CD8);
+    *(s32 *)((u8 *)&((LifeMenu *)arg0)->unk2CD4) = (s32)CharacterViews_Create(arg0, 1);
+    LifeMenuSteps_GoNext(((LifeMenu *)arg0)->obj2CD8);
 }
 
 #pragma use_lmw_stmw on
@@ -1410,22 +1435,22 @@ void LifeMenu_LoadFigureFiles(u8 *arg0) {
         {lbl_1_data_135CD0, lbl_1_data_135CBC},
         {lbl_1_data_135CDC, lbl_1_data_135CC0},
     };
-    LifeMenuSteps_Run(arg0 + 0x2CD8, tbl, 3);
+    LifeMenuSteps_Run(((LifeMenu *)arg0)->obj2CD8, tbl, 3);
 }
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
 /* Asks for the files of the figure of the home menu. */
 void LifeMenu_RequestFigureFiles(u8 *arg0) {
-    CharacterViews_LoadFiles(*(void **)(arg0 + 0x2CD4));
-    LifeMenuSteps_GoNext(arg0 + 0x2CD8);
+    CharacterViews_LoadFiles(((LifeMenu *)arg0)->unk2CD4);
+    LifeMenuSteps_GoNext(((LifeMenu *)arg0)->obj2CD8);
 }
 
 void *LifeCommandBarHolder_Get(void *);
 s32 CharacterViews_WaitFiles(void *);
 /* Waits for the files of the figure of the home menu. */
 void LifeMenu_WaitFigureFiles(u8 *arg0) {
-    if (CharacterViews_WaitFiles(*(void **)(arg0 + 0x2CD4))) {
-        LifeMenuSteps_GoNext(arg0 + 0x2CD8);
+    if (CharacterViews_WaitFiles(((LifeMenu *)arg0)->unk2CD4)) {
+        LifeMenuSteps_GoNext(((LifeMenu *)arg0)->obj2CD8);
     }
 }
 
@@ -1433,7 +1458,7 @@ void LifeMenu_WaitFigureFiles(u8 *arg0) {
 /* Waits until the files of the home menu are in too. */
 void LifeMenu_WaitScreenFiles(u8 *arg0) {
     if (arg0[0x2D13] != 0) {
-        LifeMenuSteps_GoNextOuter(arg0 + 0x2CD8);
+        LifeMenuSteps_GoNextOuter(((LifeMenu *)arg0)->obj2CD8);
     }
 }
 #pragma optimize_for_size reset
@@ -1455,10 +1480,10 @@ void LifeMenu_BuildFigure(u8 *arg0) {
     s32 flag;
     u16 v;
 
-    CharacterViews_CreateAll(*(void **)(arg0 + 0x2CD4), (s32)Screen_GetLayer(arg0, 11));
-    obj = CharacterViews_GetView(*(void **)(arg0 + 0x2CD4), 0);
+    CharacterViews_CreateAll(((LifeMenu *)arg0)->unk2CD4, (s32)Screen_GetLayer(arg0, 11));
+    obj = CharacterViews_GetView(((LifeMenu *)arg0)->unk2CD4, 0);
     CharacterView_SetFrameKind(obj, 0);
-    r = LifeStatsPanel_GetFacePlace(LifeMenu_GetStatsPanel(arg0 + 0x2BB0));
+    r = LifeStatsPanel_GetFacePlace(LifeMenu_GetStatsPanel(((LifeMenu *)arg0)->obj2BB0));
     label.pos[0] = r >> 16;
     label.pos[1] = r;
     CharacterView_SetPlace(obj, ((PackedPos *)label.pos)->x, ((PackedPos *)label.pos)->y);
@@ -1473,7 +1498,7 @@ void LifeMenu_BuildFigure(u8 *arg0) {
     Player_SetRecordTeam(label.text, (u8)v);
     CharacterView_SetPose(obj, 0x24, label.text);
     Player_Destroy(label.text, -1);
-    LifeMenuSteps_GoNext(arg0 + 0x2CD8);
+    LifeMenuSteps_GoNext(((LifeMenu *)arg0)->obj2CD8);
     arg0[0x2D10] = 1;
 }
 

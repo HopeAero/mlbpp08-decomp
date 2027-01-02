@@ -64,28 +64,41 @@ static inline u8 *ChunkList_E4_Get(u8 *list, u32 i) {
     return node + idx * 0xE4;
 }
 
+typedef struct EditTeam {
+    /* 0000 */ void *unk0;
+    /* 0004 */ void *unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ s32 unk10;
+    /* 0014 */ u8 obj14[0x4];
+    /* 0018 */ void *unk18;
+    /* 001C */ u8 *unk1C;
+    /* 0020 */ u8 pad20[0x3900];
+    /* 3920 */ void *unk3920;
+    /* 3924 */ u8 obj3924[0x4];
+} EditTeam;
 #pragma cplusplus on
 /* Prepares the working copy of an Arrange team: players, two batting orders and rotation. */
 extern "C" void *EditTeam_Create(void *arg0) {
     u8 *p = (u8 *)arg0;
-    u8 *node = p + 0x14;
-    *(void **)(p + 0) = ((u8 *)lbl_1_data_3970);
-    *(void **)(p + 0x3920) = lbl_1_data_2078;
-    *(void **)(p + 4) = lbl_1_data_21D0;
-    *(s32 *)(p + 8) = 0;
-    *(s32 *)(p + 0xC) = 1;
-    *(s32 *)(p + 0x10) = 0;
+    u8 *node = ((EditTeam *)p)->obj14;
+    ((EditTeam *)p)->unk0 = ((u8 *)lbl_1_data_3970);
+    ((EditTeam *)p)->unk3920 = lbl_1_data_2078;
+    ((EditTeam *)p)->unk4 = lbl_1_data_21D0;
+    ((EditTeam *)p)->unk8 = 0;
+    ((EditTeam *)p)->unkC = 1;
+    ((EditTeam *)p)->unk10 = 0;
     node = InitNode362DC(node);
-    *(void **)(*(u8 **)(p + 0x1C) + 4) = 0;
+    *(void **)(((EditTeam *)p)->unk1C + 4) = 0;
     Node362DC *old = ((List362DC *)arg0)->head;
     ((List362DC *)arg0)->tail = 0;
     if (old != 0) old->destroy(1);
-    *(void **)(p + 0x1C) = p + 0x14;
-    *(void **)(p + 0x18) = p + 0x14;
-    *(s32 *)(p + 8) = 0;
-    *(s32 *)(p + 0xC) = 1;
-    *(s32 *)(p + 0x10) = 0;
-    memset(p + 0x3924, 0, 0x5F);
+    *(void **)((u8 *)&((EditTeam *)p)->unk1C) = p + 0x14;
+    ((EditTeam *)p)->unk18 = p + 0x14;
+    ((EditTeam *)p)->unk8 = 0;
+    ((EditTeam *)p)->unkC = 1;
+    ((EditTeam *)p)->unk10 = 0;
+    memset(((EditTeam *)p)->obj3924, 0, 0x5F);
     return arg0;
 }
 
@@ -93,7 +106,7 @@ extern "C" void *EditTeam_Create(void *arg0) {
 extern "C" void *EditTeam_Destroy(void *arg0, s32 arg1) {
     H363DC *h;
     if (arg0 != 0) {
-        O363DC *o = (O363DC *)((u8 *)arg0 + 4);
+        O363DC *o = (O363DC *)((u8 *)&((EditTeam *)arg0)->unk4);
         if (o != 0) {
             if (o != 0) {
                 o->vtbl = lbl_1_data_21D0;
@@ -321,7 +334,7 @@ extern "C" void EditTeam_RemovePlayer(Team364F8 *self, s32 who) {
 /* Finds the place of a player in the team by his number. */
 int EditTeam_FindPlayer(u8 *arg0, u16 arg1) {
     int found = -1;
-    int n = *(s32 *)(arg0 + 8);
+    int n = ((EditTeam *)arg0)->unk8;
     int i;
     for (i = 0; i < n; i++) {
         if (arg1 == *(u16 *)(ChunkList_E4_Get(arg0, i) + 0x58)) {
@@ -420,7 +433,7 @@ extern int Player_IsSame(u8 *, u8 *, void *);
 /* Tells whether the same player is already in the team. */
 int EditTeam_HasPlayer(u8 *arg0, void *arg1) {
     int i;
-    for (i = 0; i < *(s32 *)(arg0 + 8); i++) {
+    for (i = 0; i < ((EditTeam *)arg0)->unk8; i++) {
         if (Player_IsSame(arg0, ChunkList_E4_Get(arg0, i) + 0xC, arg1)) {
             return 1;
         }
@@ -432,7 +445,7 @@ int EditTeam_HasPlayer(u8 *arg0, void *arg1) {
 s32 *EditTeam_CountGroups(u8 *arg0) {
     s32 i;
     memset(lbl_1_bss_6F68, 0, 0x10);
-    for (i = 0; i < *(s32 *)(arg0 + 8); i++) {
+    for (i = 0; i < ((EditTeam *)arg0)->unk8; i++) {
         u8 *e = ChunkList_E4_Get(arg0, i);
         if (e[0x61] == 1) {
             if (e[0x6E] == 1) {
@@ -455,7 +468,7 @@ s32 *EditTeam_CountGroups(u8 *arg0) {
 int EditTeam_CountPosition(u8 *arg0, u32 arg1) {
     int count = 0;
     int i;
-    for (i = 0; i < *(s32 *)(arg0 + 8); i++) {
+    for (i = 0; i < ((EditTeam *)arg0)->unk8; i++) {
         if (arg1 == ChunkList_E4_Get(arg0, i)[0x6E]) {
             count++;
         }
@@ -619,7 +632,7 @@ void EditTeam_ReadOrders(u8 *arg0, u8 *arg1) {
     u8 *s;
     u8 *d;
     s32 off;
-    memset(arg0 + 0x3924, 0, 0x5F);
+    memset(((EditTeam *)arg0)->obj3924, 0, 0x5F);
     for (i = 0; i < 3; i++) {
         s = arg1 + i * 9;
         d = arg0 + i * 9;
@@ -664,7 +677,7 @@ typedef struct { u8 b[0x29]; } Extra39CAC;
 /* Copies the two batting orders and the rotation kept while the search was open. */
 void EditTeam_CopyOrders(void *arg0, const u8 *src) {
     u8 *dst = (u8 *)arg0;
-    *(Settings39CAC *)(dst + 0x3924) = *(const Settings39CAC *)src;
+    *(Settings39CAC *)(((EditTeam *)dst)->obj3924) = *(const Settings39CAC *)src;
     *(Extra39CAC *)(dst + 0x395A) = *(const Extra39CAC *)(src + 0x36);
 }
 #pragma pop

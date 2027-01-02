@@ -1137,15 +1137,21 @@ void PieceLoader_Release(void) {
 void PieceLoader_StepNone(void) {
 }
 
+typedef struct PieceLoader {
+    /* 0000 */ u8 pad0[0x44];
+    /* 0044 */ u8 *unk44;
+    /* 0048 */ u8 pad48[0xC];
+    /* 0054 */ u8 *unk54;
+} PieceLoader;
 #pragma use_lmw_stmw on
 /* Finishes dressing the characters whose files have just arrived. */
 void PieceLoader_Update(u8 *arg0) {
     u8 *node;
 
-    for (node = *(u8 **)(arg0 + 0x44); node != NULL; node = *(u8 **)(node + 0xC)) {
+    for (node = ((PieceLoader *)arg0)->unk44; node != NULL; node = *(u8 **)(node + 0xC)) {
         FinishLoad1C08(*(u8 **)(node + 4));
     }
-    for (node = *(u8 **)(arg0 + 0x54); node != NULL; node = *(u8 **)(node + 0xC)) {
+    for (node = ((PieceLoader *)arg0)->unk54; node != NULL; node = *(u8 **)(node + 0xC)) {
         FinishLoad1C09(*(u8 **)(node + 4));
     }
 }

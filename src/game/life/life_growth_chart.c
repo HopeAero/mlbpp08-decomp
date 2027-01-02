@@ -70,9 +70,14 @@ typedef struct LifeGrowthChart {
     u8 pad178[0x1C];
     /* 194 */ s32 unk194;
     /* 198 */ s32 unk198;
-    u8 pad19C[0x4F8];
+    /* 019C */ u8 pad19C[0x24];
+    /* 01C0 */ void *unk1C0;
+    /* 01C4 */ u8 pad1C4[0x8];
+    /* 01CC */ void *unk1CC;
+    /* 01D0 */ u8 pad1D0[0x4C4];
     /* 694 */ s32 unk694;
-    u8 pad698[0xC];
+    /* 0698 */ s32 unk698;
+    /* 069C */ u8 pad69C[0x8];
     /* 6A4 */ u8 unk6A4;
     /* 6A5 */ u8 unk6A5;
     u8 pad6A6[0x6];
@@ -580,7 +585,7 @@ void *LifeGrowthChart_Destroy(Panel48A0F4 *self, s32 release) {
 void LifeGrowthChart_SetPlayer(LifeGrowthChart *self, void *arg1_, void *arg2_) {
     s32 arg1 = (s32)arg1_;
     s32 arg2 = (s32)arg2_;
-    *(s32 *)((u8 *)self + 0x38) = arg2;
+    *(s32 *)((u8 *)&((LifeGrowthChart *)self)->unk38) = arg2;
     self->unk3C = arg1;
     LifeGrowthChart_Build((u8 *)self, (void *)arg1);
 }
@@ -743,12 +748,12 @@ extern "C" void LifeGrowthChart_StartBasics(LifeGrowthChart *self) {
 extern "C" void LifeGrowthChart_StartList(u8 *arg0) {
     if (arg0[0x6A7] == 0 && arg0[0x6A6] != 0) {
         if (arg0[0x1C4] != 0) {
-            LifeAbilityPlate_ResumeGauge(*(void **)(arg0 + 0x1CC));
-            (*(Obj48AEAC **)(arg0 + 0x1CC))->vf10(1);
+            LifeAbilityPlate_ResumeGauge(((LifeGrowthChart *)arg0)->unk1CC);
+            (((Obj48AEAC *)((LifeGrowthChart *)arg0)->unk1CC))->vf10(1);
         }
-        *(s32 *)(arg0 + 0x698) = 0;
+        ((LifeGrowthChart *)arg0)->unk698 = 0;
         arg0[0x6A7] = 1;
-        (*(Obj48AEAC **)(arg0 + 0x1C0))->vf30(1);
+        (((Obj48AEAC *)((LifeGrowthChart *)arg0)->unk1C0))->vf30(1);
     }
 }
 #pragma function_align 4
@@ -1185,10 +1190,10 @@ extern "C" void LifeGrowthChart_FillPitcher(u8 *arg0) {
     self->unk50 = (u8)v;
     self->unk54 = 0x11;
     r |= LifeGrowthChart_FillBasic((u8 *)self, 7);
-    self->control = (u8)PackedPlayer_GetControl(*(u8 **)((u8 *)self + 0x38));
+    self->control = (u8)PackedPlayer_GetControl(((u8 *)((LifeGrowthChart *)self)->unk38));
     self->unk78 = 6;
     r |= LifeGrowthChart_FillBasic((u8 *)self, 8);
-    self->stamina = (u8)PackedPlayer_GetStamina(*(u8 **)((u8 *)self + 0x38));
+    self->stamina = (u8)PackedPlayer_GetStamina(((u8 *)((LifeGrowthChart *)self)->unk38));
     self->unk9C = 7;
     r |= LifeGrowthChart_FillBasic((u8 *)self, 9);
     *(bool *)((u8 *)self + 0x6A6) = !r;

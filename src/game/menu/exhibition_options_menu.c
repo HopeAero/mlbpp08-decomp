@@ -343,14 +343,21 @@ void *ExhibitionOptionsMenu_New(void *arg0) {
     return p;
 }
 
+typedef struct ExhibitionOptionsMenu {
+    /* 0000 */ u8 pad0[0x3190];
+    /* 3190 */ int unk3190;
+    /* 3194 */ u8 obj3194[0x19];
+    /* 31AD */ u8 obj31AD[0x1B];
+    /* 31C8 */ int unk31C8;
+} ExhibitionOptionsMenu;
 void *ExhibitionOptionsMenu_Create(char *arg0) {
     char *p;
     int i;
     MatchOptionsMenu_Create(arg0);
     *(u8 **)arg0 = ((u8 *)lbl_1_data_169008);
     p = arg0 + 0x3194;
-    *(int *)(arg0 + 0x31C8) = 0;
-    *(int *)(arg0 + 0x3190) = 0;
+    ((ExhibitionOptionsMenu *)arg0)->unk31C8 = 0;
+    ((ExhibitionOptionsMenu *)arg0)->unk3190 = 0;
     for (i = 0; i < 2; i++) {
         memset(p, 0, 0x19);
         p += 0x19;
@@ -371,13 +378,13 @@ s32 ExhibitionOptionsMenu_Destroy(s32 arg0, int arg1) {
 void ExhibitionOptionsMenu_Init(u8 *arg0) {
     MatchOptionsMenu_Init(arg0);
     if (Match_GetControlMode() == 1) {
-        MatchOptions_CopyBlock(arg0 + 0x3194, Match_GetCustomOptions(0));
-        MatchOptions_CopyBlock(arg0 + 0x31AD, Match_GetCustomOptions(1));
+        MatchOptions_CopyBlock(((ExhibitionOptionsMenu *)arg0)->obj3194, Match_GetCustomOptions(0));
+        MatchOptions_CopyBlock(((ExhibitionOptionsMenu *)arg0)->obj31AD, Match_GetCustomOptions(1));
         Match_SetOptions(0, arg0 + 0x3194);
         Match_SetOptions(1, arg0 + 0x31AD);
     } else if (Match_GetControlMode() == 0) {
-        MatchOptions_CopyBlock(arg0 + 0x3194, Match_GetCustomOptions(0));
-        MatchOptions_CopyBlock(arg0 + 0x31AD, Match_GetCpuCustomOptions());
+        MatchOptions_CopyBlock(((ExhibitionOptionsMenu *)arg0)->obj3194, Match_GetCustomOptions(0));
+        MatchOptions_CopyBlock(((ExhibitionOptionsMenu *)arg0)->obj31AD, Match_GetCpuCustomOptions());
         Match_SetOptions(0, arg0 + 0x3194);
         Match_SetOptions(1, arg0 + 0x31AD);
     }
@@ -392,7 +399,7 @@ extern "C" int ExhibitionOptionsMenu_SelectOption(void *arg0) {
 
 void ExhibitionOptionsMenu_BuildParts(char* arg0) {
     MatchOptionsMenu_BuildParts();
-    *(int*)(arg0 + 0x31C8) = MainSavePort_New(arg0, 0);
+    ((ExhibitionOptionsMenu *)arg0)->unk31C8 = MainSavePort_New(arg0, 0);
 }
 
 extern int ExhibitionOptionsMenu_HasChanged(u8 *);
@@ -410,21 +417,21 @@ extern "C" void ExhibitionOptionsMenu_CommitAndLeave(void *arg0) {
 #pragma cplusplus reset
 
 int ExhibitionOptionsMenu_UpdateSave(char* arg0) {
-    switch (*(int*)(arg0 + 0x3190)) {
+    switch (((ExhibitionOptionsMenu *)arg0)->unk3190) {
     case 0:
-        *(int*)(arg0 + 0x3190) = 1;
+        ((ExhibitionOptionsMenu *)arg0)->unk3190 = 1;
     case 1:
-        *(int*)(arg0 + 0x3190) = 2;
+        ((ExhibitionOptionsMenu *)arg0)->unk3190 = 2;
         break;
     case 2:
-        MainSavePort_StartWrite(*(int*)(arg0 + 0x31C8), 11, MatchOptions_PackCustom(), 0x50);
-        *(int*)(arg0 + 0x3190) = 3;
+        MainSavePort_StartWrite(((ExhibitionOptionsMenu *)arg0)->unk31C8, 11, MatchOptions_PackCustom(), 0x50);
+        ((ExhibitionOptionsMenu *)arg0)->unk3190 = 3;
         break;
     case 3:
-        if (SavePort_IsBusy(*(int*)(arg0 + 0x31C8)) == 0) {
+        if (SavePort_IsBusy(((ExhibitionOptionsMenu *)arg0)->unk31C8) == 0) {
             Popup_Get();
             if (fn_1_B8908() == 0) {
-                SavePort_GetResult(*(int*)(arg0 + 0x31C8));
+                SavePort_GetResult(((ExhibitionOptionsMenu *)arg0)->unk31C8);
                 return 1;
             }
         }
@@ -467,15 +474,15 @@ int ExhibitionOptionsMenu_HasChanged(u8 *arg0) {
     void *a = Match_GetCustomOptions(0);
     void *b = Match_GetCustomOptions(1);
     void *c = Match_GetCpuCustomOptions();
-    if (memcmp(arg0 + 0x3194, a, 0x19) != 0) {
+    if (memcmp(((ExhibitionOptionsMenu *)arg0)->obj3194, a, 0x19) != 0) {
         return 1;
     }
     if (Match_GetControlMode() == 1) {
-        if (memcmp(arg0 + 0x31AD, b, 0x19) != 0) {
+        if (memcmp(((ExhibitionOptionsMenu *)arg0)->obj31AD, b, 0x19) != 0) {
             return 1;
         }
     } else if (Match_GetControlMode() == 0) {
-        if (memcmp(arg0 + 0x31AD, c, 0x19) != 0) {
+        if (memcmp(((ExhibitionOptionsMenu *)arg0)->obj31AD, c, 0x19) != 0) {
             return 1;
         }
     }

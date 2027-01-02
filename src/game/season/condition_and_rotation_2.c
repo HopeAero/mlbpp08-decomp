@@ -753,6 +753,12 @@ extern void *lbl_1_data_14B88C[];
 void *ConditionList_Create(void *);
 void *ConditionListNode_InitSentinel(void *);
 
+typedef struct ConditionListNode {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ void *unk4;
+    /* 0008 */ void *unk8;
+    /* 000C */ u8 objC[0x4];
+} ConditionListNode;
 void *ConditionListNode_Create(void *arg0, const Unk57E45CEntry arg1);
 
 #pragma dont_inline on
@@ -772,11 +778,19 @@ extern "C" void *ConditionListIter_GetValuePtr(void *arg0) {
     return (*(EC8BCObj **)arg0)->vf14();
 }
 
+typedef struct ConditionList {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ u8 obj4[0x4];
+    /* 0008 */ void *unk8;
+    /* 000C */ int unkC;
+    /* 0010 */ u8 pad10[0x8];
+    /* 0018 */ int unk18;
+} ConditionList;
 #pragma cplusplus reset
 void *ConditionList_Create(void *arg0) {
     *(void **)arg0 = ((unsigned int *)lbl_1_data_14B88C);
-    ConditionListNode_InitSentinel((char *)arg0 + 4);
-    *(int *)((char *)arg0 + 0x18) = 0;
+    ConditionListNode_InitSentinel(((ConditionList *)arg0)->obj4);
+    ((ConditionList *)arg0)->unk18 = 0;
     return arg0;
 }
 
@@ -784,9 +798,9 @@ void *ConditionList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((unsigned int *)lbl_1_data_14B88C);
         ConditionList_Clear(arg0);
-        *(int *)((char *)arg0 + 8) = 0;
-        *(int *)((char *)arg0 + 0xc) = 0;
-        ConditionListNode_Destroy((s32)((char *)arg0 + 4), -1);
+        *(int *)((u8 *)&((ConditionList *)arg0)->unk8) = 0;
+        ((ConditionList *)arg0)->unkC = 0;
+        ConditionListNode_Destroy((s32)(((ConditionList *)arg0)->obj4), -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -799,12 +813,12 @@ void ConditionList_PushBack(int arg0, const Unk57E45CEntry *arg1) {
     if (value != 0) {
         value = ConditionListNode_Create(value, *arg1);
     }
-    *(void **)((char *)value + 4) = *(void **)(arg0 + 8);
-    *(void **)((char *)value + 8) = (void *)(arg0 + 4);
-    *(void **)((char *)*(void **)(arg0 + 8) + 8) = value;
-    n = *(unsigned int *)(arg0 + 0x18);
-    *(void **)(arg0 + 8) = value;
-    *(unsigned int *)(arg0 + 0x18) = n + 1;
+    *(void **)((char *)value + 4) = ((ConditionList *)arg0)->unk8;
+    *(void **)((char *)value + 8) = (void *)((s32)((ConditionList *)arg0)->obj4);
+    *(void **)((char *)((ConditionList *)arg0)->unk8 + 8) = value;
+    n = *(unsigned int *)((s32)&((ConditionList *)arg0)->unk18);
+    ((ConditionList *)arg0)->unk8 = value;
+    *(unsigned int *)((s32)&((ConditionList *)arg0)->unk18) = n + 1;
 }
 
 void ConditionList_Clear(void *);
@@ -829,7 +843,7 @@ void ConditionListIter_Set(int* arg0, int arg1) { *arg0 = arg1; }
 #pragma cplusplus on
 extern "C" void ConditionList_PopBack(void *arg0) {
     s32 *list = (s32 *)arg0;
-    u8 *sentinel = (u8 *)list + 4;
+    u8 *sentinel = ((ConditionList *)list)->obj4;
     u8 *node = (u8 *)list[2];
     *(u8 **)(*(u8 **)(node + 4) + 8) = sentinel;
     list[2] = *(s32 *)(list[2] + 4);
@@ -847,7 +861,7 @@ extern s32 lbl_1_data_14B8B0[];
 void ConditionListNode_InitBase(void *);
 void *ConditionListNode_Create(void *, const Unk57E45CEntry);
 void ConditionPair_Copy(void *, void *);
-void *ConditionListNode_Create(void *arg0, const Unk57E45CEntry arg1) { ConditionListNode_InitBase(arg0); *(void **)arg0 = (void *)((unsigned int *)lbl_1_data_14B898); ConditionPair_Copy((char *)arg0 + 0xc, (void *)&arg1); *(void **)((char *)arg0 + 8) = arg0; *(void **)((char *)arg0 + 4) = arg0; return arg0; }
+void *ConditionListNode_Create(void *arg0, const Unk57E45CEntry arg1) { ConditionListNode_InitBase(arg0); *(void **)arg0 = (void *)((unsigned int *)lbl_1_data_14B898); ConditionPair_Copy(((ConditionListNode *)arg0)->objC, (void *)&arg1); ((ConditionListNode *)arg0)->unk8 = arg0; ((ConditionListNode *)arg0)->unk4 = arg0; return arg0; }
 
 void ConditionListNode_InitBase(void *arg0) { *(void **)arg0 = ((u8 *)lbl_1_data_14B8B0); }
 
@@ -860,9 +874,9 @@ void ConditionPair_Clear(void *);
 void *ConditionListNode_InitSentinel(void *arg0) {
     ConditionListNode_InitBase(arg0);
     *(void **)arg0 = ((unsigned int *)lbl_1_data_14B898);
-    ConditionPair_Clear((char *)arg0 + 0xc);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    ConditionPair_Clear(((ConditionListNode *)arg0)->objC);
+    ((ConditionListNode *)arg0)->unk8 = arg0;
+    ((ConditionListNode *)arg0)->unk4 = arg0;
     return arg0;
 }
 
@@ -1121,7 +1135,7 @@ s32 ConditionListNode_GetNext(void *arg0) {
 }
 
 void *ConditionListNode_GetValuePtr(void *arg0) {
-    return (char *)arg0 + 0xC;
+    return ((ConditionListNode *)arg0)->objC;
 }
 
 void *ConditionListNode_DestroyBase(void *arg0, int arg1)
@@ -1304,17 +1318,28 @@ extern "C" void *TeamPitchList_New(void *arg0, void *arg1) {
     return p;
 }
 
+typedef struct TeamPitchList {
+    /* 0000 */ u8 pad0[0xF58];
+    /* 0F58 */ s32 unkF58;
+    /* 0F5C */ u8 objF5C[0xB0];
+    /* 100C */ u8 obj100C[0x8];
+    /* 1014 */ u8 obj1014[0x2C];
+    /* 1040 */ u8 obj1040[0x2C];
+    /* 106C */ u8 obj106C[0x294];
+    /* 1300 */ u8 obj1300[0xB0];
+    /* 13B0 */ u8 obj13B0[0x4];
+} TeamPitchList;
 void *TeamPitchList_Create(void *arg0) {
     u8 *p = (u8 *)arg0;
     StatsRowList_Create(arg0);
     *(void **)p = ((u8 *)lbl_1_data_14B900);
-    *(s32 *)(p + 0xF58) = 0;
-    memset(p + 0x1014, 0, 0x2C);
-    memset(p + 0x100C, 0, 8);
-    memset(p + 0x1040, 0, 0x2C);
-    memset(p + 0x106C, 0, 0x294);
-    memset(p + 0x13B0, 0, 0x58);
-    memset(p + 0x1300, 0, 0xB0);
+    ((TeamPitchList *)p)->unkF58 = 0;
+    memset(((TeamPitchList *)p)->obj1014, 0, 0x2C);
+    memset(((TeamPitchList *)p)->obj100C, 0, 8);
+    memset(((TeamPitchList *)p)->obj1040, 0, 0x2C);
+    memset(((TeamPitchList *)p)->obj106C, 0, 0x294);
+    memset(((TeamPitchList *)p)->obj13B0, 0, 0x58);
+    memset(((TeamPitchList *)p)->obj1300, 0, 0xB0);
     return arg0;
 }
 
@@ -1639,8 +1664,8 @@ extern "C" void TeamPitchList_DrawVisibleRows(Self57FD00 *self) {
 #pragma cplusplus reset
 
 void TeamPitchList_AppendPlayerRow(u8 *arg0, void *arg1) {
-    ((void **)(arg0 + 0xF5C))[*(s32 *)(arg0 + 0xF58)] = arg1;
-    (*(s32 *)(arg0 + 0xF58))++;
+    ((void **)(((TeamPitchList *)arg0)->objF5C))[((TeamPitchList *)arg0)->unkF58] = arg1;
+    (((TeamPitchList *)arg0)->unkF58)++;
 }
 
 u16 TeamPitchList_GetSelectedPlayer(u8 *arg0) {
@@ -1649,7 +1674,7 @@ u16 TeamPitchList_GetSelectedPlayer(u8 *arg0) {
 }
 
 void TeamPitchList_ClearPlayerRows(u8 *arg0) {
-    *(s32 *)(arg0 + 0xF58) = 0;
+    ((TeamPitchList *)arg0)->unkF58 = 0;
 }
 
 extern void *lbl_1_data_14B980[];
@@ -1883,8 +1908,20 @@ int StarterScoreIter_Equal(void *arg0, void *arg1) {
     return result;
 }
 
+typedef struct StarterScoreList {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ u8 obj10[0x4];
+    /* 0014 */ void *unk14;
+    /* 0018 */ void *unk18;
+    /* 001C */ u8 pad1C[0x1F0];
+    /* 020C */ u8 obj20C[0x10];
+    /* 021C */ u32 unk21C;
+} StarterScoreList;
 void *StarterScoreList_Create(void *arg0) {
-    M2C_FIELD(arg0, u32 *, 0x21C) = (u32)((u8 *)lbl_1_data_14B99C);
+    ((StarterScoreList *)arg0)->unk21C = (u32)((u8 *)lbl_1_data_14B99C);
     StarterScoreList_Init(arg0);
     return arg0;
 }
@@ -2224,7 +2261,7 @@ void *StarterScoreList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    StarterScoreList_InitBlock((char *)arg0 + 0x10);
+    StarterScoreList_InitBlock(((StarterScoreList *)arg0)->obj10);
     return arg0;
 }
 
@@ -2234,9 +2271,9 @@ void *StarterScoreList_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_14B9C0);
         StarterScoreList_Clear(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        StarterScoreList_DestroyBlock((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((StarterScoreList *)arg0)->unk18) + 4) = 0;
+        *(int *)((u8 *)&((StarterScoreList *)arg0)->unk18) = 0;
+        StarterScoreList_DestroyBlock(((StarterScoreList *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -2247,9 +2284,9 @@ int StarterScoreList_AddBlock(void *arg0);
 int StarterScoreList_Append(void *arg0, void *arg1) {
     void StarterScore_Copy(void *, void *);
     int StarterScoreList_AddBlock(void *);
-    StarterScore_Copy(*(char **)((char *)arg0 + 0x18) + *(s32 *)((char *)arg0 + 0xc) * 8 + 0xc, arg1);
-    *(s32 *)((char *)arg0 + 4) += 1;
-    if (++*(s32 *)((char *)arg0 + 0xc) >= 0x40) {
+    StarterScore_Copy(((char *)((StarterScoreList *)arg0)->unk18) + ((StarterScoreList *)arg0)->unkC * 8 + 0xc, arg1);
+    ((StarterScoreList *)arg0)->unk4 += 1;
+    if (++((StarterScoreList *)arg0)->unkC >= 0x40) {
         StarterScoreList_AddBlock(arg0);
     }
     return 1;
@@ -2275,17 +2312,17 @@ int StarterScoreList_GetSize(int* arg0) { return arg0[1]; }
 #pragma cplusplus on
 extern "C" int StarterScoreList_Clear(void *arg0) {
     fn_1_58119C_cls *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(fn_1_58119C_cls **)((char *)arg0 + 0x14);
+    *(s32 *)(((char *)((StarterScoreList *)arg0)->unk18) + 4) = 0;
+    *(s32 *)((u8 *)&((StarterScoreList *)arg0)->unk18) = 0;
+    p = ((fn_1_58119C_cls *)((StarterScoreList *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((StarterScoreList *)arg0)->unk18 = ((StarterScoreList *)arg0)->obj10;
+    ((StarterScoreList *)arg0)->unk14 = ((StarterScoreList *)arg0)->obj10;
+    ((StarterScoreList *)arg0)->unk4 = 0;
+    ((StarterScoreList *)arg0)->unk8 = 1;
+    ((StarterScoreList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -2298,12 +2335,12 @@ int StarterScoreList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)node + 8) = ((StarterScoreList *)arg0)->unk18;
+    *(void **)((char *)node + 4) = ((StarterScoreList *)arg0)->obj10;
+    *(void **)((char *)((StarterScoreList *)arg0)->unk18 + 4) = node;
+    ((StarterScoreList *)arg0)->unk18 = node;
+    ((StarterScoreList *)arg0)->unk8 += 1;
+    ((StarterScoreList *)arg0)->unkC = 0;
     return 1;
 }
 
@@ -2320,8 +2357,8 @@ void *StarterScoreList_InitBlock(void *arg0) {
         StarterScore_Init(p);
         p += 8;
     } while (p < end);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    *(void **)((u8 *)&((StarterScoreList *)arg0)->unk8) = arg0;
+    *(void **)((u8 *)&((StarterScoreList *)arg0)->unk4) = arg0;
     return arg0;
 }
 
@@ -2336,10 +2373,10 @@ extern "C" void *StarterScoreList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         fn_1_581338_cls *p;
         *(void **)arg0 = ((u8 *)lbl_1_data_14B9CC);
-        p = *(fn_1_581338_cls **)((char *)arg0 + 4);
+        p = *(fn_1_581338_cls **)((u8 *)&((StarterScoreList *)arg0)->unk4);
         if (p != 0) {
             delete p;
-            *(fn_1_581338_cls **)((char *)arg0 + 4) = 0;
+            *(fn_1_581338_cls **)((u8 *)&((StarterScoreList *)arg0)->unk4) = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -2576,8 +2613,20 @@ void *AbilityRank_Create(Unk581AB0 *arg0) {
     return arg0;
 }
 
+typedef struct AbilityScoreList {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ u8 obj10[0x4];
+    /* 0014 */ void *unk14;
+    /* 0018 */ void *unk18;
+    /* 001C */ u8 pad1C[0xA0];
+    /* 00BC */ u8 objBC[0x10];
+    /* 00CC */ void *unkCC;
+} AbilityScoreList;
 void *AbilityScoreList_Create(void *arg0) {
-    *(void **)((u8 *)arg0 + 0xCC) = ((u8 *)lbl_1_data_14BB0C);
+    ((AbilityScoreList *)arg0)->unkCC = ((u8 *)lbl_1_data_14BB0C);
     AbilityScoreList_Init(arg0);
     return arg0;
 }
@@ -2597,10 +2646,19 @@ void *AbilityScoreList_Empty(void *arg0) {
     return (void *)AbilityScoreList_Clear(arg0);
 }
 
+typedef struct AbilityRank {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s16 unkC;
+    /* 000E */ u8 padE[0x2];
+    /* 0010 */ u8 obj10[0x10];
+    /* 0020 */ u8 obj20[0x4];
+} AbilityRank;
 void *AbilityRank_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        AbilityScoreList_Destroy((char *)arg0 + 0x20, -1);
-        AbilitySet_Destroy((char *)arg0 + 0x10, -1);
+        AbilityScoreList_Destroy(((AbilityRank *)arg0)->obj20, -1);
+        AbilitySet_Destroy(((AbilityRank *)arg0)->obj10, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -2609,7 +2667,7 @@ void *AbilityRank_Destroy(void *arg0, int arg1) {
 }
 
 void AbilityRank_SetGroup(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
+    ((AbilityRank *)arg0)->unk4 = arg1;
 }
 
 int AbilityRank_GetGroup(int* arg0) { return arg0[1]; }
@@ -2619,15 +2677,15 @@ void AbilityRank_AddChosen(void *arg0, s32 arg1) {
     extern void AbilitySet_Insert();
     u8 out[4];
     s32 v = arg1;
-    AbilitySet_Insert(out, (u8 *)arg0 + 0x10, &v, &v);
+    AbilitySet_Insert(out, ((AbilityRank *)arg0)->obj10, &v, &v);
 }
 
 void AbilityRank_SetDescending(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x8) = arg1;
+    ((AbilityRank *)arg0)->unk8 = arg1;
 }
 
 void AbilityRank_SetPlayer(void *arg0, s16 arg1) {
-    *(s16 *)((char *)arg0 + 0xC) = arg1;
+    ((AbilityRank *)arg0)->unkC = arg1;
 }
 
 extern s32 gAbilityRankGroups[][2];
@@ -2642,14 +2700,14 @@ void AbilityRank_FillScores(void *arg0) {
     int last;
     int i;
     int end;
-    AbilityScoreList_Empty((char *)arg0 + 0x20);
-    if (*(s32 *)((char *)arg0 + 4) == 3) {
-        for (AbilitySet_GetFirst(&it, (char *)arg0 + 0x10); ((void (*)(int *, char *))AbilitySet_GetEnd)(&end, (char *)arg0 + 0x10), AbilitySet_ArePositionsDifferent(&it, &end); AbilitySet_AdvancePosition(&it)) {
+    AbilityScoreList_Empty(((AbilityRank *)arg0)->obj20);
+    if (((AbilityRank *)arg0)->unk4 == 3) {
+        for (AbilitySet_GetFirst(&it, ((AbilityRank *)arg0)->obj10); ((void (*)(int *, char *))AbilitySet_GetEnd)(&end, (char *)arg0 + 0x10), AbilitySet_ArePositionsDifferent(&it, &end); AbilitySet_AdvancePosition(&it)) {
             AbilityRank_AddScore(arg0, ((s32 *)AbilitySet_GetEntryAtPosition(&it))[1]);
         }
     } else {
-        last = gAbilityRankGroups[*(s32 *)((char *)arg0 + 4)][1];
-        i = gAbilityRankGroups[*(s32 *)((char *)arg0 + 4)][0];
+        last = gAbilityRankGroups[((AbilityRank *)arg0)->unk4][1];
+        i = gAbilityRankGroups[((AbilityRank *)arg0)->unk4][0];
         for (; i <= last; i++) {
             AbilityRank_AddScore(arg0, i);
         }
@@ -2680,9 +2738,9 @@ void AbilityScore_Set(void *arg0, s32 arg1, s32 arg2);
 void AbilityRank_AddScore(void *arg0, s32 arg1) {
     s32 pair[2];
     s32 lo = gAbilityRankRanges[arg1].lo;
-    s32 v = gAbilityRankRanges[arg1].fn(*(u16 *)((char *)arg0 + 0xC));
+    s32 v = gAbilityRankRanges[arg1].fn(*(u16 *)((u8 *)&((AbilityRank *)arg0)->unkC));
     AbilityScore_Set(pair, arg1, (v - lo) * 1000 / (gAbilityRankRanges[arg1].hi - lo + 1));
-    AbilityScoreList_Add((char *)arg0 + 0x20, pair);
+    AbilityScoreList_Add(((AbilityRank *)arg0)->obj20, pair);
 }
 #pragma use_lmw_stmw reset
 void AbilityScore_Set(void *arg0, s32 arg1, s32 arg2) {
@@ -2719,14 +2777,14 @@ void AbilityRank_Sort(u8 *arg0) {
     Pair581E6C *item;
     s32 n;
     s32 i;
-    AbilityScoreList_Empty(arg0 + 0x20);
+    AbilityScoreList_Empty(((AbilityRank *)arg0)->obj20);
     AbilityRank_FillScores(arg0);
     n = AbilityScoreList_GetCount((s32 *)(arg0 + 0x20));
     items = __construct_new_array(Memory_NewArray(n * sizeof(Pair581E6C) + 0x10), AbilityScore_Init, NULL, sizeof(Pair581E6C), n);
     for (AbilityScoreList_Begin(it, (u32)(arg0 + 0x20)), slot = items; AbilityScoreList_End(end, arg0 + 0x20), AbilityScoreIter_NotEqual(it, end); AbilityScoreIter_Next(it), slot++) {
         AbilityScore_Copy((s32 *)slot, AbilityScoreIter_Get(it));
     }
-    if (*(s32 *)(arg0 + 8) == 0) {
+    if (((AbilityRank *)arg0)->unk8 == 0) {
         AbilityScore_SortArray((s32 *)items, AbilityScoreList_GetCount((s32 *)(arg0 + 0x20)), AbilityScore_CompareUp);
     } else {
         AbilityScore_SortArray((s32 *)items, AbilityScoreList_GetCount((s32 *)(arg0 + 0x20)), AbilityScore_CompareDown);
@@ -2938,7 +2996,7 @@ void *AbilityScoreList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    AbilityScoreList_InitBlock((char *)arg0 + 0x10);
+    AbilityScoreList_InitBlock(((AbilityScoreList *)arg0)->obj10);
     return arg0;
 }
 
@@ -2948,18 +3006,18 @@ void *AbilityScoreList_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_14BB24);
         AbilityScoreList_Clear(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        AbilityScoreList_DestroyBlock((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((AbilityScoreList *)arg0)->unk18) + 4) = 0;
+        *(int *)((u8 *)&((AbilityScoreList *)arg0)->unk18) = 0;
+        AbilityScoreList_DestroyBlock(((AbilityScoreList *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
 }
 
 int AbilityScoreList_Append(void *arg0, const s32 *arg1) {
-    AbilityScore_Copy((s32 *)(*(char **)((char *)arg0 + 0x18) + *(s32 *)((char *)arg0 + 0xc) * 8 + 0xc), arg1);
-    *(s32 *)((char *)arg0 + 4) += 1;
-    if (++*(s32 *)((char *)arg0 + 0xc) >= 0x16) {
+    AbilityScore_Copy((s32 *)(((char *)((AbilityScoreList *)arg0)->unk18) + ((AbilityScoreList *)arg0)->unkC * 8 + 0xc), arg1);
+    ((AbilityScoreList *)arg0)->unk4 += 1;
+    if (++((AbilityScoreList *)arg0)->unkC >= 0x16) {
         AbilityScoreList_AddBlock(arg0);
     }
     return 1;
@@ -2986,17 +3044,17 @@ int AbilityScoreList_GetSize(int* arg0) { return arg0[1]; }
 #pragma cplusplus on
 extern "C" int AbilityScoreList_Clear(void *arg0) {
     Fn5826F4Cls *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(Fn5826F4Cls **)((char *)arg0 + 0x14);
+    *(s32 *)(((char *)((AbilityScoreList *)arg0)->unk18) + 4) = 0;
+    *(s32 *)((u8 *)&((AbilityScoreList *)arg0)->unk18) = 0;
+    p = ((Fn5826F4Cls *)((AbilityScoreList *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((AbilityScoreList *)arg0)->unk18 = ((AbilityScoreList *)arg0)->obj10;
+    ((AbilityScoreList *)arg0)->unk14 = ((AbilityScoreList *)arg0)->obj10;
+    ((AbilityScoreList *)arg0)->unk4 = 0;
+    ((AbilityScoreList *)arg0)->unk8 = 1;
+    ((AbilityScoreList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -3009,12 +3067,12 @@ int AbilityScoreList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)node + 8) = ((AbilityScoreList *)arg0)->unk18;
+    *(void **)((char *)node + 4) = ((AbilityScoreList *)arg0)->obj10;
+    *(void **)((char *)((AbilityScoreList *)arg0)->unk18 + 4) = node;
+    ((AbilityScoreList *)arg0)->unk18 = node;
+    ((AbilityScoreList *)arg0)->unk8 += 1;
+    ((AbilityScoreList *)arg0)->unkC = 0;
     return 1;
 }
 
@@ -3026,8 +3084,8 @@ void *AbilityScoreList_InitBlock(void *arg0) {
         AbilityScore_Init(p);
         p += 8;
     } while (p < (char *)arg0 + 0xbc);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    *(void **)((u8 *)&((AbilityScoreList *)arg0)->unk8) = arg0;
+    *(void **)((u8 *)&((AbilityScoreList *)arg0)->unk4) = arg0;
     return arg0;
 }
 
@@ -3036,10 +3094,10 @@ extern "C" void *AbilityScoreList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         Fn5826F4Cls *p;
         *(void **)arg0 = ((u8 *)lbl_1_data_14BB30);
-        p = *(Fn5826F4Cls **)((char *)arg0 + 4);
+        p = *(Fn5826F4Cls **)((u8 *)&((AbilityScoreList *)arg0)->unk4);
         if (p != 0) {
             if (p != 0) p->vf08(1);
-            *(Fn5826F4Cls **)((char *)arg0 + 4) = 0;
+            *(Fn5826F4Cls **)((u8 *)&((AbilityScoreList *)arg0)->unk4) = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }

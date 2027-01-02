@@ -32,7 +32,20 @@
 typedef struct LeagueStartersPanel {
     u8 pad0[0xDC];
     /* 0DC */ s32 unkDC;
-    u8 padE0[0x110];
+    /* 00E0 */ u8 padE0[0x4];
+    /* 00E4 */ s32 unkE4;
+    /* 00E8 */ u8 padE8[0x8];
+    /* 00F0 */ void *unkF0;
+    /* 00F4 */ void *unkF4;
+    /* 00F8 */ u8 objF8[0x1C];
+    /* 0114 */ u8 obj114[0x1C];
+    /* 0130 */ u8 obj130[0x1C];
+    /* 014C */ u8 obj14C[0x1C];
+    /* 0168 */ u8 obj168[0x1C];
+    /* 0184 */ u8 obj184[0x1C];
+    /* 01A0 */ u8 obj1A0[0x8];
+    /* 01A8 */ u8 obj1A8[0x4];
+    /* 01AC */ u8 pad1AC[0x44];
 } LeagueStartersPanel;
 extern u32 lbl_1_data_12A150[];
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
@@ -897,13 +910,13 @@ extern "C" void *LeagueStartersPanel_Destroy(void *arg0, s32 arg1) {
         u32 n;
         s32 i;
         *(void **)arg0 = ((u8 *)lbl_1_data_12C320);
-        if (*(VObjDel44E4D4 **)((u8 *)arg0 + 0xF0) != 0) {
-            delete *(VObjDel44E4D4 **)((u8 *)arg0 + 0xF0);
-            *(VObjDel44E4D4 **)((u8 *)arg0 + 0xF0) = 0;
+        if (((VObjDel44E4D4 *)((LeagueStartersPanel *)arg0)->unkF0) != 0) {
+            delete ((VObjDel44E4D4 *)((LeagueStartersPanel *)arg0)->unkF0);
+            *(VObjDel44E4D4 **)((u8 *)&((LeagueStartersPanel *)arg0)->unkF0) = 0;
         }
-        if (*(VObjDel44E4D4 **)((u8 *)arg0 + 0xF4) != 0) {
-            delete *(VObjDel44E4D4 **)((u8 *)arg0 + 0xF4);
-            *(VObjDel44E4D4 **)((u8 *)arg0 + 0xF4) = 0;
+        if (((VObjDel44E4D4 *)((LeagueStartersPanel *)arg0)->unkF4) != 0) {
+            delete ((VObjDel44E4D4 *)((LeagueStartersPanel *)arg0)->unkF4);
+            *(VObjDel44E4D4 **)((u8 *)&((LeagueStartersPanel *)arg0)->unkF4) = 0;
         }
         for (n = 0, off = 0; n < 2; n++, off += 4) {
             VObjDel44E4D4 *obj = *(VObjDel44E4D4 **)((u8 *)arg0 + off + 0xE8);
@@ -1090,39 +1103,39 @@ extern "C" void LeagueStartersPanel_BuildRows(void *arg) {
     V3A7994 v;
     self = (u8 *)arg;
     SeasonLayout_GetPicturePosition(&v, FILE_league_direction, listPos3A7);
-    *(void **)(self + 0xf4) = SurfBuilder_Create(0x40);
-    Pane_SetRoot(*(void **)(self + 0xf0) = ((void *(*)(void *))Picture_AddEmpty)(self), 0);
-    SurfBuilder_AddFromFile(*(void **)(self + 0xf4), FILE_league_direction, panelTex3A7);
+    ((LeagueStartersPanel *)self)->unkF4 = SurfBuilder_Create(0x40);
+    Pane_SetRoot(((LeagueStartersPanel *)self)->unkF0 = ((void *(*)(void *))Picture_AddEmpty)(self), 0);
+    SurfBuilder_AddFromFile(((LeagueStartersPanel *)self)->unkF4, FILE_league_direction, panelTex3A7);
     for (i = 0; i < 7; i++) {
-        if ((u32)(*(s32 *)(self + 0xe4) + i) > ((u32 (*)(void))League_GetDayCount)()) {
+        if ((u32)(((LeagueStartersPanel *)self)->unkE4 + i) > ((u32 (*)(void))League_GetDayCount)()) {
             break;
         }
         V3A7994 pt;
         V3A7994 pos;
         Math_SetPoint(&pt, v.x, v.y + (f32)(u32)(i * 0x20));
         Math_ClearVec4(&pos);
-        SurfBuilder_AddFromFileAt(*(void **)(self + 0xf4), FILE_league_direction, rowTex3A7, pt.x, pt.y);
-        if (((s32 *)(self + 0x1a8))[i] == 0) {
+        SurfBuilder_AddFromFileAt(((LeagueStartersPanel *)self)->unkF4, FILE_league_direction, rowTex3A7, pt.x, pt.y);
+        if (((s32 *)(((LeagueStartersPanel *)self)->obj1A8))[i] == 0) {
             V3A7994 o1, b1, o2, b2, o3, b3;
-            Pane_SetRoot(((void **)(self + 0xf8))[i] = PlayerPlate_New(self, 1), 0);
-            PlayerPlate_SetName(((void **)(self + 0xf8))[i], ((s32 *)(self + 0x168))[i]);
-            PlayerPlate_SetBack(((void **)(self + 0xf8))[i], 0);
+            Pane_SetRoot(((void **)(((LeagueStartersPanel *)self)->objF8))[i] = PlayerPlate_New(self, 1), 0);
+            PlayerPlate_SetName(((void **)(((LeagueStartersPanel *)self)->objF8))[i], ((s32 *)(((LeagueStartersPanel *)self)->obj168))[i]);
+            PlayerPlate_SetBack(((void **)(((LeagueStartersPanel *)self)->objF8))[i], 0);
             SeasonLayout_GetPicturePosition(&b1, FILE_league_direction, cellPos3A7[2]);
             Vec_Add(&o1, &pt, &b1);
-            Pane_SetPos(((void **)(self + 0xf8))[i], &o1);
-            Pane_SetRoot(((void **)(self + 0x130))[i] = StaminaBar_New(self), 0);
-            StaminaBar_SetPercent(((void **)(self + 0x130))[i], (self + 0x1a0)[i]);
+            Pane_SetPos(((void **)(((LeagueStartersPanel *)self)->objF8))[i], &o1);
+            Pane_SetRoot(((void **)(((LeagueStartersPanel *)self)->obj130))[i] = StaminaBar_New(self), 0);
+            StaminaBar_SetPercent(((void **)(((LeagueStartersPanel *)self)->obj130))[i], (self + 0x1a0)[i]);
             SeasonLayout_GetPicturePosition(&b2, FILE_league_direction, cellPos3A7[1]);
             Vec_Add(&o2, &pt, &b2);
-            Pane_SetPos(((void **)(self + 0x130))[i], &o2);
-            Pane_SetRoot(((void **)(self + 0x114))[i] = FormIcon_New(self, *(void **)(self + 0xdc)), 0);
-            FormIcon_SetForm(((void **)(self + 0x114))[i], ((s32 *)(self + 0x184))[i]);
+            Pane_SetPos(((void **)(((LeagueStartersPanel *)self)->obj130))[i], &o2);
+            Pane_SetRoot(((void **)(((LeagueStartersPanel *)self)->obj114))[i] = FormIcon_New(self, *(void **)((u8 *)&((LeagueStartersPanel *)self)->unkDC)), 0);
+            FormIcon_SetForm(((void **)(((LeagueStartersPanel *)self)->obj114))[i], ((s32 *)(((LeagueStartersPanel *)self)->obj184))[i]);
             SeasonLayout_GetPicturePosition(&b3, FILE_league_direction, cellPos3A7[0]);
             Vec_Add(&o3, &pt, &b3);
-            Pane_SetPos(((void **)(self + 0x114))[i], &o3);
+            Pane_SetPos(((void **)(((LeagueStartersPanel *)self)->obj114))[i], &o3);
         } else {
             V3A7994 o4, b4;
-            s32 x = kindPos3A7[((s32 *)(self + 0x1a8))[i]];
+            s32 x = kindPos3A7[((s32 *)(((LeagueStartersPanel *)self)->obj1A8))[i]];
             if (x != 0) {
                 SeasonLayout_GetPicturePosition(&b4, FILE_league_direction, x);
                 Vec_Add(&o4, &pt, &b4);
@@ -1130,18 +1143,18 @@ extern "C" void LeagueStartersPanel_BuildRows(void *arg) {
             } else {
                 Math_CopyVec4_F118(&pos, &pt);
             }
-            SurfBuilder_AddFromFileAt(*(void **)(self + 0xf4), FILE_league_direction, kindTex3A7[((s32 *)(self + 0x1a8))[i]], pos.x, pos.y);
+            SurfBuilder_AddFromFileAt(((LeagueStartersPanel *)self)->unkF4, FILE_league_direction, kindTex3A7[((s32 *)(((LeagueStartersPanel *)self)->obj1A8))[i]], pos.x, pos.y);
         }
         V3A7994 o5, b5;
-        Pane_SetRoot(((void **)(self + 0x14c))[i] = NumberText_CreateWithStyle(self, a, 0x10), 0);
+        Pane_SetRoot(((void **)(((LeagueStartersPanel *)self)->obj14C))[i] = NumberText_CreateWithStyle(self, a, 0x10), 0);
         SeasonLayout_GetPicturePosition(&b5, FILE_league_direction, cellPos3A7[3]);
         Vec_Add(&o5, &pt, &b5);
-        Pane_SetPos(((void **)(self + 0x14c))[i], &o5);
-        NumberText_SetAlign(((void **)(self + 0x14c))[i], 1);
-        NumberText_SetValue((void *)((s32)((void **)(self + 0x14c))[i]), *(s32 *)(self + 0xe4) + i, 1, 0);
-        SurfBuilder_AddFromFileAt(*(void **)(self + 0xf4), FILE_league_direction, lineTex3A7, pt.x, pt.y);
+        Pane_SetPos(((void **)(((LeagueStartersPanel *)self)->obj14C))[i], &o5);
+        NumberText_SetAlign(((void **)(((LeagueStartersPanel *)self)->obj14C))[i], 1);
+        NumberText_SetValue((void *)((s32)((void **)(((LeagueStartersPanel *)self)->obj14C))[i]), ((LeagueStartersPanel *)self)->unkE4 + i, 1, 0);
+        SurfBuilder_AddFromFileAt(((LeagueStartersPanel *)self)->unkF4, FILE_league_direction, lineTex3A7, pt.x, pt.y);
     }
-    Picture_SetData(*(void **)(self + 0xf0), SurfBuilder_Build(*(void **)(self + 0xf4), 1));
+    Picture_SetData(((LeagueStartersPanel *)self)->unkF0, SurfBuilder_Build(((LeagueStartersPanel *)self)->unkF4, 1));
 }
 #pragma dont_inline reset
 #pragma ppc_iro_level reset

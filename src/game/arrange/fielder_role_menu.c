@@ -36,22 +36,42 @@
 typedef struct FielderRoleMenu {
     u8 pad0[0x2938];
     /* 2938 */ s32 unk2938;
-    u8 pad293C[0x6F4];
+    /* 293C */ u8 pad293C[0x8];
+    /* 2944 */ u8 obj2944[0x6C];
+    /* 29B0 */ u8 obj29B0[0x88];
+    /* 2A38 */ f32 unk2A38;
+    /* 2A3C */ u8 pad2A3C[0x4];
+    /* 2A40 */ u8 obj2A40[0x110];
+    /* 2B50 */ u8 obj2B50[0x100];
+    /* 2C50 */ u8 obj2C50[0x110];
+    /* 2D60 */ u8 obj2D60[0x110];
+    /* 2E70 */ u8 obj2E70[0xE0];
+    /* 2F50 */ u8 obj2F50[0xE0];
     /* 3030 */ s32 unk3030;
-    u8 pad3034[0x90];
+    /* 3034 */ u8 pad3034[0xC];
+    /* 3040 */ u8 obj3040[0x84];
     /* 30C4 */ void *unk30C4;
-    u8 pad30C8[0x108];
+    /* 30C8 */ u8 pad30C8[0x8];
+    /* 30D0 */ u8 obj30D0[0x100];
     /* 31D0 */ s16 unk31D0;
-    u8 pad31D2[0xCD6E];
+    /* 31D2 */ u8 pad31D2[0x2];
+    /* 31D4 */ u8 obj31D4[0x140];
+    /* 3314 */ u8 obj3314[0xFC];
+    /* 3410 */ u8 obj3410[0x2800];
+    /* 5C10 */ u8 obj5C10[0xA000];
+    /* FC10 */ u8 objFC10[0x4];
+    /* FC14 */ u8 padFC14[0x32C];
 } FielderRoleMenu;
 
 /* Role Menu: 0x29E0 bytes. */
 typedef struct RoleMenu {
     u8 pad0[0x2938];
     /* 2938 */ void *cursorFrame;
-    u8 pad293C[0x6C];
+    /* 293C */ u8 obj293C[0x6C];
     /* 29A8 */ void *helpBox;
-    u8 pad29AC[0x34];
+    /* 29AC */ u8 pad29AC[0x4];
+    /* 29B0 */ u8 obj29B0[0x30];
+    /* 29E0 */ u8 obj29E0[0x4];
 } RoleMenu;
 void RoleMenu_DrawCursor(void *);
 void PlayerCard_SetPlayer(void *, void *);
@@ -345,18 +365,18 @@ extern "C" void *FielderRoleMenu_Create(void *arg0) {
     s32 i;
     MenuScreen_Create(self);
     *(void **)self = lbl_1_data_2230;
-    __construct_array((self + 0x2944), (void *)ListCursor_Create, (void *)ListCursor_Destroy, 0x6C, 2);
-    Picture_Create((self + 0x2A40));
-    Picture_Create((self + 0x2B50));
-    Picture_Create((self + 0x2C50));
-    Picture_Create((self + 0x2D60));
-    Pane_Create((self + 0x2E70));
-    Pane_Create((self + 0x2F50));
-    Slide_Create((self + 0x3040));
-    Picture_Create((self + 0x30D0));
-    __construct_array((self + 0x3410), (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 40);
-    __construct_array((self + 0x5C10), (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 160);
-    __construct_array((self + 0xFC10), (void *)Player_ClearAbilities, (void *)Traits_Destroy, 0x14, 40);
+    __construct_array((((FielderRoleMenu *)self)->obj2944), (void *)ListCursor_Create, (void *)ListCursor_Destroy, 0x6C, 2);
+    Picture_Create((((FielderRoleMenu *)self)->obj2A40));
+    Picture_Create((((FielderRoleMenu *)self)->obj2B50));
+    Picture_Create((((FielderRoleMenu *)self)->obj2C50));
+    Picture_Create((((FielderRoleMenu *)self)->obj2D60));
+    Pane_Create((((FielderRoleMenu *)self)->obj2E70));
+    Pane_Create((((FielderRoleMenu *)self)->obj2F50));
+    Slide_Create((((FielderRoleMenu *)self)->obj3040));
+    Picture_Create((((FielderRoleMenu *)self)->obj30D0));
+    __construct_array((((FielderRoleMenu *)self)->obj3410), (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 40);
+    __construct_array((((FielderRoleMenu *)self)->obj5C10), (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 160);
+    __construct_array((((FielderRoleMenu *)self)->objFC10), (void *)Player_ClearAbilities, (void *)Traits_Destroy, 0x14, 40);
     screen->items[0] = 0;
     screen->items[1] = 0;
     for (i = 0, off = 0; i < 2; off += 4, i++) {
@@ -385,18 +405,18 @@ extern "C" void *FielderRoleMenu_Create(void *arg0) {
 /* Frees the fielder role screen. */
 void *FielderRoleMenu_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        __destroy_arr((u8 *)arg0 + 0xFC10, Traits_Destroy, 0x14, 0x28);
-        __destroy_arr((u8 *)arg0 + 0x5C10, Picture_Destroy, 0x100, 0xA0);
-        __destroy_arr((u8 *)arg0 + 0x3410, Picture_Destroy, 0x100, 0x28);
-        Picture_Destroy((u8 *)arg0 + 0x30D0, -1);
-        Slide_Destroy((u8 *)arg0 + 0x3040, -1);
-        Pane_Destroy((u8 *)arg0 + 0x2F50, -1);
-        Pane_Destroy((u8 *)arg0 + 0x2E70, -1);
-        Picture_Destroy((u8 *)arg0 + 0x2D60, -1);
-        Picture_Destroy((u8 *)arg0 + 0x2C50, -1);
-        Picture_Destroy((u8 *)arg0 + 0x2B50, -1);
-        Picture_Destroy((u8 *)arg0 + 0x2A40, -1);
-        __destroy_arr((u8 *)arg0 + 0x2944, ListCursor_Destroy, 0x6C, 2);
+        __destroy_arr(((FielderRoleMenu *)arg0)->objFC10, Traits_Destroy, 0x14, 0x28);
+        __destroy_arr(((FielderRoleMenu *)arg0)->obj5C10, Picture_Destroy, 0x100, 0xA0);
+        __destroy_arr(((FielderRoleMenu *)arg0)->obj3410, Picture_Destroy, 0x100, 0x28);
+        Picture_Destroy(((FielderRoleMenu *)arg0)->obj30D0, -1);
+        Slide_Destroy(((FielderRoleMenu *)arg0)->obj3040, -1);
+        Pane_Destroy(((FielderRoleMenu *)arg0)->obj2F50, -1);
+        Pane_Destroy(((FielderRoleMenu *)arg0)->obj2E70, -1);
+        Picture_Destroy(((FielderRoleMenu *)arg0)->obj2D60, -1);
+        Picture_Destroy(((FielderRoleMenu *)arg0)->obj2C50, -1);
+        Picture_Destroy(((FielderRoleMenu *)arg0)->obj2B50, -1);
+        Picture_Destroy(((FielderRoleMenu *)arg0)->obj2A40, -1);
+        __destroy_arr(((FielderRoleMenu *)arg0)->obj2944, ListCursor_Destroy, 0x6C, 2);
         MenuScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -565,21 +585,21 @@ extern "C" void FielderRoleMenu_Build(u8 *self) {
             v->idx[cnt] = i;
             v->id[cnt] = id;
             Traits_CopyFromPlayer(buf, v->ent[cnt]);
-            Traits_Assign((s32)&((T18378 *)(self + 0xfc10))[cnt], buf);
+            Traits_Assign((s32)&((T18378 *)(((FielderRoleMenu *)self)->objFC10))[cnt], buf);
             cnt++;
             ((void (*)(void *, s32))Traits_Destroy)(buf, -1);
         }
         ent += 0xe4;
     }
     ((FielderRoleMenu *)self)->unk31D0 = cnt;
-    ListCursor_SetOrientation(self + 0x2944, 1);
+    ListCursor_SetOrientation(((FielderRoleMenu *)self)->obj2944, 1);
     fn_1_8216C(self + 0x2944, 0);
     ListCursor_SetCount(self + 0x2944, 2);
     ListCursor_SetColumns(self + 0x2944, 2);
     ListCursor_SetVisibleColumns(self + 0x2944, 2);
     ListCursor_SetVisibleRows(self + 0x2944, 1);
     ListCursor_SetIndex(self + 0x2944, 0);
-    ListCursor_SetOrientation(self + 0x29b0, 1);
+    ListCursor_SetOrientation(((FielderRoleMenu *)self)->obj29B0, 1);
     fn_1_8216C(self + 0x29b0, 0);
     ListCursor_SetCount(self + 0x29b0, ((FielderRoleMenu *)self)->unk31D0 * 4);
     ListCursor_SetColumns(self + 0x29b0, 4);
@@ -724,7 +744,7 @@ extern "C" void FielderRoleMenu_Update(C18638 *self) {
     Screen_Update();
     changed = 0;
     if (B(0x30c0)) {
-        if (((O18638 *)((u8 *)self + 0x3040))->f1C()) {
+        if (((O18638 *)(((FielderRoleMenu *)self)->obj3040))->f1C()) {
             B(0x30c0) = 0;
         } else {
             return;
@@ -752,8 +772,8 @@ extern "C" void FielderRoleMenu_Update(C18638 *self) {
             u8 *p;
             s32 t;
             B(0xff30) = 1;
-            p = (u8 *)self + 0x10000 + ListCursor_GetRow((u8 *)self + 0x29b0) * 0x14 - 0x3f0;
-            t = ListCursor_GetColumn((u8 *)self + 0x29b0);
+            p = (u8 *)self + 0x10000 + ListCursor_GetRow(((FielderRoleMenu *)self)->obj29B0) * 0x14 - 0x3f0;
+            t = ListCursor_GetColumn(((FielderRoleMenu *)self)->obj29B0);
             if (t == 0) Traits_SetPinchHitterRole(p, !Traits_HasPinchHitterRole((u32 *)p));
             else if (t == 1) Traits_SetPinchRunnerRole(p, !Traits_HasPinchRunnerRole((u32 *)p));
             else if (t == 2) Traits_SetDefensiveSubRole(p, !Traits_HasDefensiveSubRole((u32 *)p));
@@ -827,7 +847,7 @@ extern "C" void FielderRoleMenu_Update(C18638 *self) {
         changed = 1;
     } else if (Input_IsDataPressed(0)) {
         if (S != 0) {
-            void *q = *(void **)((u8 *)self + ListCursor_GetRow((u8 *)self + 0x29b0) * 4 + 0x31d4);
+            void *q = *(void **)((u8 *)self + ListCursor_GetRow(((FielderRoleMenu *)self)->obj29B0) * 4 + 0x31d4);
             if (q && Player_IsUsed(q)) {
                 self->f64();
                 SND(0x1001);
@@ -1137,11 +1157,11 @@ extern "C" void FielderRoleMenu_DrawMarks(void *arg0) {
 #pragma cplusplus on
 /* Starts to slide the list of names to the row of the cursor. */
 extern "C" void FielderRoleMenu_StartScroll(u8 *arg0) {
-    f32 y = Pane_GetY(arg0 + 0x2F50);
-    f32 product = *(f32 *)(arg0 + 0x2A38) * ListCursor_GetFirstRow(arg0 + 0x29B0);
+    f32 y = Pane_GetY(((FielderRoleMenu *)arg0)->obj2F50);
+    f32 product = ((FielderRoleMenu *)arg0)->unk2A38 * ListCursor_GetFirstRow(((FielderRoleMenu *)arg0)->obj29B0);
     f32 v = -y - product;
     if (v) {
-        ((Obj1CA08 *)(arg0 + 0x3040))->vf28();
+        ((Obj1CA08 *)(((FielderRoleMenu *)arg0)->obj3040))->vf28();
         ((Obj1CA08 *)(arg0 + 0x3040))->vf10(8, 0.0f, v);
         ((Obj1CA08 *)(arg0 + 0x3040))->vf18(arg0 + 0x2F50);
         arg0[0x30C0] = 1;
@@ -1153,10 +1173,10 @@ extern "C" void FielderRoleMenu_StartScroll(u8 *arg0) {
 void FielderRoleMenu_DrawHelp(FielderRoleMenu *self) {
     s32 idx;
     if (self->unk2938 == 0) {
-        Picture_Load((char *)self + 0x2C50, FILE_env_arrange_appoint_player, helpPictures[ListCursor_GetIndex((char *)self + 0x2944)]);
+        Picture_Load(((FielderRoleMenu *)self)->obj2C50, FILE_env_arrange_appoint_player, helpPictures[ListCursor_GetIndex(((FielderRoleMenu *)self)->obj2944)]);
     } else {
-        idx = ListCursor_GetColumn((char *)self + 0x29B0) + 2;
-        Picture_Load((char *)self + 0x2C50, FILE_env_arrange_appoint_player, helpPictures[idx]);
+        idx = ListCursor_GetColumn(((FielderRoleMenu *)self)->obj29B0) + 2;
+        Picture_Load(((FielderRoleMenu *)self)->obj2C50, FILE_env_arrange_appoint_player, helpPictures[idx]);
     }
 }
 #pragma cplusplus on
@@ -1186,22 +1206,22 @@ extern "C" void FielderRoleMenu_DrawCursor(u8 *self) {
         Pane_SetX(o, s->x0[s->sel] + s->dx[s->sel] * (f32)ListCursor_GetVisibleColumn(w));
         Pane_SetY(o, s->y0[s->sel] + s->dy[s->sel] * (f32)ListCursor_GetVisibleRow(w));
     }
-    if (ListCursor_GetCount(self + 0x29b0) > 0x30) {
+    if (ListCursor_GetCount(((FielderRoleMenu *)self)->obj29B0) > 0x30) {
         
         ScrollBar_SetPosition((void *)(((FielderRoleMenu *)self)->unk3030), ListCursor_GetFirstRow(self + 0x29b0) + ListCursor_GetVisibleRows(self + 0x29b0) - 1, 0);
     }
     if (s->sel == 1) {
         s32 n = ListCursor_GetRow(self + 0x29b0);
         s32 extra;
-        PlayerCard_SetPlayer(((FielderRoleMenu *)self)->unk30C4, ((void **)(self + 0x31d4))[ListCursor_GetRow(self + 0x29b0)]);
+        PlayerCard_SetPlayer(((FielderRoleMenu *)self)->unk30C4, ((void **)(((FielderRoleMenu *)self)->obj31D4))[ListCursor_GetRow(self + 0x29b0)]);
         PlayerCard_SetVisible(((FielderRoleMenu *)self)->unk30C4, 1);
         PlayerCard_SetInputLocked(((FielderRoleMenu *)self)->unk30C4, 0);
         extra = 0;
         if (Match_IsLeagueMode() || Match_IsSeasonMode() || Match_IsLifeMode()) {
-            if (Player_GetConditionData(((u16 *)(self + 0x3314))[n])) extra = ((int (*)(void))Condition_GetInjury)();
+            if (Player_GetConditionData(((u16 *)(((FielderRoleMenu *)self)->obj3314))[n])) extra = ((int (*)(void))Condition_GetInjury)();
         }
         if (Match_IsSeasonMode()) {
-            int m = Contract_GetYearsWithTeam((void *)(((u16 *)(self + 0x3314))[n]));
+            int m = Contract_GetYearsWithTeam((void *)(((u16 *)(((FielderRoleMenu *)self)->obj3314))[n]));
             SeasonPlayerCard_SetPlayer(((FielderRoleMenu *)self)->unk30C4, ((void **)(self + 0x31d4))[n]);
             PlayerCard_SetFilled(((FielderRoleMenu *)self)->unk30C4, 1);
             PlayerCard_SetVisible(((FielderRoleMenu *)self)->unk30C4, 1);
@@ -1262,22 +1282,22 @@ void *RoleMenu_Create(void *arg0) {
     char *p;
     MenuScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_2354);
-    ListCursor_Create((char *)arg0 + 0x293C);
+    ListCursor_Create(((RoleMenu *)arg0)->obj293C);
     p = (char *)arg0 + 0x29B0;
     end = (char *)arg0 + 0x29E0;
     do {
         Math_ClearVec4(p);
         p += 0x10;
     } while (p < end);
-    *(s32 *)((char *)arg0 + 0x2938) = 0;
-    *(s32 *)((char *)arg0 + 0x29A8) = 0;
+    *(s32 *)((u8 *)&((RoleMenu *)arg0)->cursorFrame) = 0;
+    *(s32 *)((u8 *)&((RoleMenu *)arg0)->helpBox) = 0;
     return arg0;
 }
 
 /* Frees the Role Setup menu. */
 void *RoleMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        ListCursor_Destroy((char *)arg0 + 0x293C, -1);
+        ListCursor_Destroy(((RoleMenu *)arg0)->obj293C, -1);
         MenuScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1292,15 +1312,15 @@ void RoleMenu_Init(void *arg0) {
 #pragma cplusplus on
 /* Frees the parts of the Role Setup menu when it closes. */
 extern "C" void RoleMenu_Release(void *arg0) {
-    VObj *p = *(VObj **)((char *)arg0 + 0x2938);
+    VObj *p = ((VObj *)((RoleMenu *)arg0)->cursorFrame);
     if (p != 0) {
         delete p;
-        *(VObj **)((char *)arg0 + 0x2938) = 0;
+        *(VObj **)((u8 *)&((RoleMenu *)arg0)->cursorFrame) = 0;
     }
-    p = *(VObj **)((char *)arg0 + 0x29A8);
+    p = ((VObj *)((RoleMenu *)arg0)->helpBox);
     if (p != 0) {
         delete p;
-        *(VObj **)((char *)arg0 + 0x29A8) = 0;
+        *(VObj **)((u8 *)&((RoleMenu *)arg0)->helpBox) = 0;
     }
     fn_1_E4D1C(arg0);
 }
@@ -1333,7 +1353,7 @@ void RoleMenu_Refresh(void *arg0) {
     void RoleMenu_DrawCursor(void *);
     MenuScreen_Refresh(arg0);
     if (Scene_HasCursor(Scene_GetManager(), Scene_GetCurrent(Scene_GetManager())) != 0) {
-        ListCursor_SetIndex((char *)arg0 + 0x293C, Scene_LoadCursor(Scene_GetManager(), Scene_GetCurrent(Scene_GetManager()), 1));
+        ListCursor_SetIndex(((RoleMenu *)arg0)->obj293C, Scene_LoadCursor(Scene_GetManager(), Scene_GetCurrent(Scene_GetManager()), 1));
     }
     RoleMenu_DrawCursor(arg0);
 }
@@ -1365,7 +1385,7 @@ extern "C" void RoleMenu_Update(void *arg0) {
     Obj1A1BC *obj = (Obj1A1BC *)arg0;
     Screen_Update();
     if (Input_IsAcceptPressed(0)) {
-        if (obj->vfB8(ListCursor_GetIndex((char *)arg0 + 0x293C))) {
+        if (obj->vfB8(ListCursor_GetIndex(((RoleMenu *)arg0)->obj293C))) {
             Screen_SetState(arg0, 7);
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
         }
@@ -1375,12 +1395,12 @@ extern "C" void RoleMenu_Update(void *arg0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1002);
         }
     } else if (Input_IsLeftPressed(0)) {
-        if (ListCursor_MoveLeft((char *)arg0 + 0x293C)) {
+        if (ListCursor_MoveLeft(((RoleMenu *)arg0)->obj293C)) {
             RoleMenu_DrawCursor(arg0);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsRightPressed(0)) {
-        if (ListCursor_MoveRight((char *)arg0 + 0x293C)) {
+        if (ListCursor_MoveRight(((RoleMenu *)arg0)->obj293C)) {
             RoleMenu_DrawCursor(arg0);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
@@ -1442,7 +1462,7 @@ extern "C" void RoleMenu_BuildParts(RoleMenu *self) {
     RoleMenu_BuildHelp(self);
     self->cursorFrame = CursorFrame_New((void *)Screen_GetLayer(self, 0xB), 6);
     Pane_SetRoot(self->cursorFrame, 0);
-    M2C_FIELD(self, Obj2 **, 0x2938)->vf10(0);
+    ((Obj2 *)((RoleMenu *)self)->cursorFrame)->vf10(0);
     CursorFrame_SetSize(self->cursorFrame, 147.0f, 214.0f);
     ids[0] = res[2];
     ids[1] = res[3];
@@ -1455,7 +1475,7 @@ extern "C" void RoleMenu_BuildParts(RoleMenu *self) {
         id++;
         slot += 16;
     }
-    ListCursor_InitLine((char *)self + 0x293C, 3, 1, 0);
+    ListCursor_InitLine(((RoleMenu *)self)->obj293C, 3, 1, 0);
 }
 #pragma cplusplus reset
 /* Tells which scene ran before the present one. */
@@ -1473,8 +1493,8 @@ extern "C" void RoleMenu_DrawCursor(void *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
     s32 idx;
     Math_ClearVec4(pos);
-    M2C_FIELD(arg0, VObj1A558Sub **, 0x2938)->vf10(1);
-    idx = ListCursor_GetIndex((char *)arg0 + 0x293C);
+    ((VObj1A558Sub *)((RoleMenu *)arg0)->cursorFrame)->vf10(1);
+    idx = ListCursor_GetIndex(((RoleMenu *)arg0)->obj293C);
     Math_CopyVec4_F118(pos, (char *)arg0 + idx * 16 + 0x29B0);
     Pane_SetPosXY(((RoleMenu *)arg0)->cursorFrame, pos[0], pos[1]);
     RoleMenu_DrawHelp(arg0, idx);

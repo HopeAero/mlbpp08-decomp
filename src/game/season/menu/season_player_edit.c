@@ -143,11 +143,11 @@ void *SearchCategoryMenu_Create(void *arg0) {
     char *p = arg0;
     SeasonScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_1470D0);
-    *(s32 *)(p + 0x2B98) = 0;
-    *(s32 *)(p + 0x2B9C) = 0;
-    *(s32 *)(p + 0x2BA0) = 0;
-    *(s32 *)(p + 0x2BA4) = 0;
-    *(s32 *)(p + 0x2BA8) = 0;
+    *(s32 *)((u8 *)&((SearchCategoryMenu *)p)->window2B98) = 0;
+    *(s32 *)((u8 *)&((SearchCategoryMenu *)p)->window2B9C) = 0;
+    *(s32 *)((u8 *)&((SearchCategoryMenu *)p)->seasonHelpArrows) = 0;
+    *(s32 *)((u8 *)&((SearchCategoryMenu *)p)->empty) = 0;
+    *(s32 *)((u8 *)&((SearchCategoryMenu *)p)->monthlyAwardsTabs) = 0;
     return arg0;
 }
 #pragma dont_inline reset
@@ -178,33 +178,33 @@ void *SearchCategoryMenu_New(s32 arg0) {
 /* Clears the controls from the search category display. */
 extern "C" void SearchCategoryMenu_Release(void *arg0) {
     u8 *self = (u8 *)arg0;
-    VObjDel551BE8 *p = *(VObjDel551BE8 **)(self + 0x2BA4);
+    VObjDel551BE8 *p = ((VObjDel551BE8 *)((SearchCategoryMenu *)self)->empty);
     if (p != 0) {
         if (p != 0) {
             p->v08(1);
         }
-        *(VObjDel551BE8 **)(self + 0x2BA4) = 0;
+        *(VObjDel551BE8 **)((u8 *)&((SearchCategoryMenu *)self)->empty) = 0;
     }
-    p = *(VObjDel551BE8 **)(self + 0x2B98);
+    p = ((VObjDel551BE8 *)((SearchCategoryMenu *)self)->window2B98);
     if (p != 0) {
         if (p != 0) {
             p->v08(1);
         }
-        *(VObjDel551BE8 **)(self + 0x2B98) = 0;
+        *(VObjDel551BE8 **)((u8 *)&((SearchCategoryMenu *)self)->window2B98) = 0;
     }
-    p = *(VObjDel551BE8 **)(self + 0x2BA0);
+    p = ((VObjDel551BE8 *)((SearchCategoryMenu *)self)->seasonHelpArrows);
     if (p != 0) {
         if (p != 0) {
             p->v08(1);
         }
-        *(VObjDel551BE8 **)(self + 0x2BA0) = 0;
+        *(VObjDel551BE8 **)((u8 *)&((SearchCategoryMenu *)self)->seasonHelpArrows) = 0;
     }
-    p = *(VObjDel551BE8 **)(self + 0x2B9C);
+    p = ((VObjDel551BE8 *)((SearchCategoryMenu *)self)->window2B9C);
     if (p != 0) {
         if (p != 0) {
             p->v08(1);
         }
-        *(VObjDel551BE8 **)(self + 0x2B9C) = 0;
+        *(VObjDel551BE8 **)((u8 *)&((SearchCategoryMenu *)self)->window2B9C) = 0;
     }
     fn_1_E4D1C(arg0);
 }
@@ -252,7 +252,7 @@ extern "C" void SearchCategoryMenu_Build(SearchCategoryMenu *self) {
     Pane_SetRoot(self->seasonHelpArrows, 0);
     PageArrows_MoveIconsToLayout(self->seasonHelpArrows, FILE_season_player_stats, lbl_1_data_1470C0);
     SeasonHelpArrows_SetButtonPositions(self->seasonHelpArrows, FILE_season_player_stats, lbl_1_data_1470C8);
-    (*(V555FC0 **)((u8 *)self + 0x2BA0))->vf3C(6);
+    (((V555FC0 *)((SearchCategoryMenu *)self)->seasonHelpArrows))->vf3C(6);
     self->empty = Picture_AddEmpty((void *)Screen_GetLayer((u8 *)self, 5));
     Pane_SetRoot(self->empty, 0);
     Picture_SetAutoPos(self->empty, 0);
@@ -276,10 +276,10 @@ extern "C" void ArrangeSearchFilterMenu_RefreshTabDescription(void *);
 extern "C" void SearchCategoryMenu_Update(void *arg0) {
     Screen_Update();
     if (Input_IsPreviousTabPressed(0) != 0) {
-        (*(V555FC0 **)((u8 *)arg0 + 0x2BA0))->vf44();
+        (((V555FC0 *)((SearchCategoryMenu *)arg0)->seasonHelpArrows))->vf44();
         ArrangeSearchFilterMenu_RefreshTabDescription(arg0);
     } else if (Input_IsNextTabPressed(0) != 0) {
-        (*(V555FC0 **)((u8 *)arg0 + 0x2BA0))->vf48();
+        (((V555FC0 *)((SearchCategoryMenu *)arg0)->seasonHelpArrows))->vf48();
         ArrangeSearchFilterMenu_RefreshTabDescription(arg0);
     } else if (Input_IsAcceptPressed(0) != 0) {
         SeasonScreen_FinishWithSound(arg0, 1, 1);
@@ -344,20 +344,30 @@ void PlayerEditMap_InsertRecord(void *, void *, void *, void *);
 /* Retrieves the current Season player editing session. */
 void* SeasonPlayerEdit_GetSession(void) { return lbl_1_bss_1EA00[0]; }
 
+typedef struct SeasonPlayerEdit {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ u8 obj4[0x10];
+    /* 0014 */ u8 obj14[0x8];
+    /* 001C */ u8 obj1C[0x8];
+    /* 0024 */ s16 unk24;
+    /* 0026 */ u8 pad26[0x12];
+    /* 0038 */ u8 obj38[0x14];
+    /* 004C */ s32 unk4C;
+} SeasonPlayerEdit;
 /* Prepares the player edit session. */
 void *SeasonPlayerEdit_Create(void *arg0) {
     *(void **)arg0 = ((u8 *)lbl_1_data_147208);
-    PlayerEditMap_Create((u8 *)arg0 + 4);
-    PlayerEditMap_Create((u8 *)arg0 + 0x14);
-    *(s16 *)((u8 *)arg0 + 0x24) = 0;
+    PlayerEditMap_Create(((SeasonPlayerEdit *)arg0)->obj4);
+    PlayerEditMap_Create(((SeasonPlayerEdit *)arg0)->obj14);
+    ((SeasonPlayerEdit *)arg0)->unk24 = 0;
     return arg0;
 }
 
 /* Cleans up the player edit session. */
 void *SeasonPlayerEdit_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        PlayerEditMap_Destroy((u8 *)arg0 + 0x14, -1);
-        PlayerEditMap_Destroy((u8 *)arg0 + 4, -1);
+        PlayerEditMap_Destroy(((SeasonPlayerEdit *)arg0)->obj14, -1);
+        PlayerEditMap_Destroy(((SeasonPlayerEdit *)arg0)->obj4, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -392,17 +402,17 @@ extern "C" void SeasonPlayerEdit_SnapshotRoster(u8 *arg0) {
         PlayerEditMap_InsertRecord(&it1, arg0 + 0x4, &id, &rec);
         PlayerEditMap_InsertRecord(&it2, arg0 + 0x14, &id, &rec);
     }
-    *(u16 *)(arg0 + 0x24) = 0;
+    *(u16 *)((u8 *)&((SeasonPlayerEdit *)arg0)->unk24) = 0;
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
 /* Clears the names and voice fields of a new edit entry. */
 void *SeasonPlayerEdit_InitEditRecord(void *arg0) {
-    *(s32 *)((u8 *)arg0 + 0x4C) = 0;
+    ((SeasonPlayerEdit *)arg0)->unk4C = 0;
     memset(arg0, 0, 0x1C);
-    memset((u8 *)arg0 + 0x1C, 0, 0x1C);
-    memset((u8 *)arg0 + 0x38, 0, 0x14);
+    memset(((SeasonPlayerEdit *)arg0)->obj1C, 0, 0x1C);
+    memset(((SeasonPlayerEdit *)arg0)->obj38, 0, 0x14);
     return arg0;
 }
 
@@ -411,7 +421,7 @@ void SeasonPlayerEdit_ApplyNamesToRecord(void *arg0, void *arg1, void *arg2, voi
 void SeasonPlayerEdit_SetPlayerNames(u8 *arg0, u16 arg1, void *arg2, void *arg3, void *arg4) {
     int it;
     int end;
-    PlayerEditMap_FindPlayerPosition(&it, arg0 + 4, &arg1);
+    PlayerEditMap_FindPlayerPosition(&it, ((SeasonPlayerEdit *)arg0)->obj4, &arg1);
     PlayerEditMap_GetEndPosition(&end, arg0 + 4);
     if (PlayerEditMap_ArePositionsDifferent(&it, &end)) {
         memcpy((u8 *)PlayerEditMap_GetRecordAtPosition(&it) + 0x4, arg2, 0x1c);
@@ -442,7 +452,7 @@ void SeasonPlayerEdit_SetVoice(u8 *arg0, u16 arg1, void *arg2_) {
     s32 arg2 = (s32)arg2_;
     int it;
     int end;
-    PlayerEditMap_FindPlayerPosition(&it, arg0 + 4, &arg1);
+    PlayerEditMap_FindPlayerPosition(&it, ((SeasonPlayerEdit *)arg0)->obj4, &arg1);
     PlayerEditMap_GetEndPosition(&end, arg0 + 4);
     if (PlayerEditMap_ArePositionsDifferent(&it, &end)) {
         *(s32 *)(PlayerEditMap_GetRecordAtPosition(&it) + 0x50) = arg2;
@@ -463,7 +473,7 @@ void SeasonPlayerEdit_ApplyBackupToRoster(void *arg0, int arg1) {
     int end;
     int end2;
     if (arg1 != 0) {
-        for (PlayerEditMap_GetFirstPosition(&it, self + 0x14);
+        for (PlayerEditMap_GetFirstPosition(&it, ((SeasonPlayerEdit *)self)->obj14);
              PlayerEditMap_GetEndPosition(&end, self + 0x14), PlayerEditMap_ArePositionsDifferent(&it, &end);
              PlayerEditMap_AdvancePosition(&it)) {
             SeasonPlayerEdit_ApplyNamesToRecord(self, (void *)*(u16 *)PlayerEditMap_GetRecordAtPosition(&it), (void *)(PlayerEditMap_GetRecordAtPosition(&it) + 4),
@@ -471,7 +481,7 @@ void SeasonPlayerEdit_ApplyBackupToRoster(void *arg0, int arg1) {
             SeasonPlayerEdit_ApplyVoiceToRecord(self, (void *)*(u16 *)PlayerEditMap_GetRecordAtPosition(&it), *(void **)(PlayerEditMap_GetRecordAtPosition(&it) + 0x50));
         }
     } else {
-        for (PlayerEditMap_GetFirstPosition(&it2, self + 4);
+        for (PlayerEditMap_GetFirstPosition(&it2, ((SeasonPlayerEdit *)self)->obj4);
              PlayerEditMap_GetEndPosition(&end2, self + 4), PlayerEditMap_ArePositionsDifferent(&it2, &end2);
              PlayerEditMap_AdvancePosition(&it2)) {
             SeasonPlayerEdit_ApplyNamesToRecord(self, (void *)*(u16 *)PlayerEditMap_GetRecordAtPosition(&it2), (void *)(PlayerEditMap_GetRecordAtPosition(&it2) + 4),
@@ -510,7 +520,7 @@ s32 SeasonPlayerEdit_AreEditsUnchanged(void *arg0) {
     int it;
     int tmp;
     int end;
-    for (PlayerEditMap_GetFirstPosition(&it, (void *)(self + 0x14));
+    for (PlayerEditMap_GetFirstPosition(&it, (void *)((s32)((SeasonPlayerEdit *)self)->obj14));
          PlayerEditMap_GetEndPosition(&end, (void *)(self + 0x14)), PlayerEditMap_ArePositionsDifferent(&it, &end);
          PlayerEditMap_AdvancePosition(&it)) {
         PlayerEditMap_FindPlayerPosition(&tmp, (void *)(self + 4), (void *)PlayerEditMap_GetRecordAtPosition(&it));
@@ -546,7 +556,7 @@ void SeasonPlayerEdit_RestoreOriginals(void *arg0) {
     int it;
     int tmp;
     int end;
-    for (PlayerEditMap_GetFirstPosition(&it, (void *)(self + 0x14));
+    for (PlayerEditMap_GetFirstPosition(&it, (void *)((s32)((SeasonPlayerEdit *)self)->obj14));
          PlayerEditMap_GetEndPosition(&end, (void *)(self + 0x14)), PlayerEditMap_ArePositionsDifferent(&it, &end);
          PlayerEditMap_AdvancePosition(&it)) {
         PlayerEditMap_FindPlayerPosition(&tmp, (void *)(self + 4), (void *)PlayerEditMap_GetRecordAtPosition(&it));

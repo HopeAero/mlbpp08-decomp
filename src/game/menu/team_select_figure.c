@@ -139,6 +139,15 @@ extern "C" void *SeasonMessageWindow_New(void *arg0) {
 }
 #pragma pool_data reset
 
+typedef struct SeasonMessageWindow {
+    /* 0000 */ u8 pad0[0xE8];
+    /* 00E8 */ void *unkE8;
+    /* 00EC */ u8 padEC[0x4];
+    /* 00F0 */ void *unkF0;
+    /* 00F4 */ void *unkF4;
+    /* 00F8 */ u8 padF8[0x4];
+    /* 00FC */ f32 unkFC;
+} SeasonMessageWindow;
 extern "C" void *Node_AddChild(void);
 extern "C" void Window_AddText(void *, s32, u32, s32, s32);
 extern "C" s32 Match_IsLifeMode(void);
@@ -149,11 +158,11 @@ extern "C" void SeasonMessageWindow_Build(void *arg0) {
     u32 *tbl = (u32 *)&(*(Data5FF00 *)lbl_1_data_5FF00);
     void **p;
     s32 i;
-    *(void **)(self + 0xE8) = Node_AddChild();
-    Pane_SetPosXY(*(void **)(self + 0xE8), (-10.0f), 0.0f);
+    ((SeasonMessageWindow *)self)->unkE8 = Node_AddChild();
+    Pane_SetPosXY(((SeasonMessageWindow *)self)->unkE8, (-10.0f), 0.0f);
     p = (void **)arg0;
     for (i = 0; i < 2; i++) {
-        p[0xEC / 4] = Window_New(*(void **)(self + 0xE8));
+        p[0xEC / 4] = Window_New(((SeasonMessageWindow *)self)->unkE8);
         if (Match_IsLifeMode()) {
             Window_AddText(p[0xEC / 4], FILE_season_window_message, tbl[2], 0, 0);
         } else {
@@ -161,8 +170,8 @@ extern "C" void SeasonMessageWindow_Build(void *arg0) {
         }
         p++;
     }
-    ((VObj22E214 *)*(void **)(self + 0xF0))->vf10(0);
-    *(void **)(self + 0xF4) = Picture_AddFromFile(*(void **)(self + 0xE8), FILE_season_window_message, tbl[0], 0);
+    ((VObj22E214 *)((SeasonMessageWindow *)self)->unkF0)->vf10(0);
+    ((SeasonMessageWindow *)self)->unkF4 = Picture_AddFromFile(((SeasonMessageWindow *)self)->unkE8, FILE_season_window_message, tbl[0], 0);
 }
 #pragma pool_data reset
 
@@ -172,15 +181,15 @@ extern "C" void SeasonMessageWindow_Draw(Ptmf22B770 *arg0) {
 }
 
 extern "C" void SeasonMessageWindow_StartSlide(u8 *arg0) {
-    *(f32 *)(arg0 + 0xfc) = lbl_1_data_5FF18;
-    if (*(f32 *)(arg0 + 0xfc) < lbl_1_data_5FF0C) {
-        *(f32 *)(arg0 + 0xfc) += lbl_1_data_5FF14 + lbl_1_data_5FF10;
+    ((SeasonMessageWindow *)arg0)->unkFC = lbl_1_data_5FF18;
+    if (((SeasonMessageWindow *)arg0)->unkFC < lbl_1_data_5FF0C) {
+        ((SeasonMessageWindow *)arg0)->unkFC += lbl_1_data_5FF14 + lbl_1_data_5FF10;
     } else {
-        *(f32 *)(arg0 + 0xfc) += lbl_1_data_5FF14;
+        ((SeasonMessageWindow *)arg0)->unkFC += lbl_1_data_5FF14;
     }
-    Pane_AddX(*(void **)(arg0 + 0xf4), *(f32 *)(arg0 + 0xfc));
-    if (Pane_GetX(*(void **)(arg0 + 0xf4)) >= 0.0f) {
-        Pane_SetX(*(void **)(arg0 + 0xf4), 0.0f);
+    Pane_AddX(((SeasonMessageWindow *)arg0)->unkF4, ((SeasonMessageWindow *)arg0)->unkFC);
+    if (Pane_GetX(((SeasonMessageWindow *)arg0)->unkF4) >= 0.0f) {
+        Pane_SetX(((SeasonMessageWindow *)arg0)->unkF4, 0.0f);
         *(Data60090 *)(arg0 + 0xdc) = lbl_1_data_5FF38;
     }
     *(Data60090 *)(arg0 + 0xdc) = lbl_1_data_5FF44;
@@ -188,14 +197,14 @@ extern "C" void SeasonMessageWindow_StartSlide(u8 *arg0) {
 
 #pragma cplusplus reset
 void SeasonMessageWindow_UpdateSlide(u8 *arg0) {
-    if (*(f32 *)(arg0 + 0xfc) < lbl_1_data_5FF0C) {
-        *(f32 *)(arg0 + 0xfc) += lbl_1_data_5FF14 + lbl_1_data_5FF10;
+    if (((SeasonMessageWindow *)arg0)->unkFC < lbl_1_data_5FF0C) {
+        ((SeasonMessageWindow *)arg0)->unkFC += lbl_1_data_5FF14 + lbl_1_data_5FF10;
     } else {
-        *(f32 *)(arg0 + 0xfc) += lbl_1_data_5FF14;
+        ((SeasonMessageWindow *)arg0)->unkFC += lbl_1_data_5FF14;
     }
-    Pane_AddX(*(void **)(arg0 + 0xf4), *(f32 *)(arg0 + 0xfc));
-    if (Pane_GetX(*(void **)(arg0 + 0xf4)) >= 0.0f) {
-        Pane_SetX(*(void **)(arg0 + 0xf4), 0.0f);
+    Pane_AddX(((SeasonMessageWindow *)arg0)->unkF4, ((SeasonMessageWindow *)arg0)->unkFC);
+    if (Pane_GetX(((SeasonMessageWindow *)arg0)->unkF4) >= 0.0f) {
+        Pane_SetX(((SeasonMessageWindow *)arg0)->unkF4, 0.0f);
         *(Data60090 *)(arg0 + 0xdc) = lbl_1_data_5FF50;
     }
 }
@@ -219,6 +228,11 @@ void* TeamSelectFigure_Destroy(register void* arg0, s32 arg1) {
     return arg0;
 }
 
+typedef struct TeamSelectFigure {
+    /* 0000 */ u8 pad0[0x250];
+    /* 0250 */ u8 obj250[0x19CC];
+    /* 1C1C */ s32 unk1C1C;
+} TeamSelectFigure;
 extern void Model_Init();
 extern void Model_SetLoadsOwnFiles(void *, s32);
 extern void TeamSelectFigure_SetRole();
@@ -237,7 +251,7 @@ s32 TeamSelectFigure_Init(u8 *arg0, s32 arg1, s32 arg2) {
     Model_Init(arg0, arg2);
     Model_SetLoadsOwnFiles(arg0, 1);
     TeamSelectFigure_SetRole(arg0, arg1);
-    switch (*(s32 *)(arg0 + 0x1C1C)) {
+    switch (((TeamSelectFigure *)arg0)->unk1C1C) {
     case 0:
         Model_SetDetail(arg0, 0);
         Model_SetRoleAndGear(arg0, 1);
@@ -319,19 +333,19 @@ void TeamSelectFigure_SetRole(void *arg0, s32 arg1) {
         Model_SetRoleAndGear(arg0, 5);
         break;
     }
-    *(s32 *)((u8 *)arg0 + 0x1C1C) = arg1;
+    ((TeamSelectFigure *)arg0)->unk1C1C = arg1;
 }
 
 #pragma dont_inline on
 void TeamSelectFigure_SetMotion(void *arg0, void *arg1) {
-    void *p = (u8 *)arg0 + 0x250;
+    void *p = ((TeamSelectFigure *)arg0)->obj250;
     Anim_SetMotion(p, FILE_PWM_team_select, lbl_1_data_5FFE0[M2C_FIELD(arg1, s32 *, 0x30)], 0, 2);
     Anim_SetFrame(p, 0, 2, M2C_FIELD(arg1, f32 *, 8));
     Anim_SetMirrored(p, M2C_FIELD(arg1, u8 *, 0xc));
 }
 
 void TeamSelectFigure_FadeToMotion(void *arg0, void *arg1, f32 arg2) {
-    void *p = (u8 *)arg0 + 0x250;
+    void *p = ((TeamSelectFigure *)arg0)->obj250;
     Anim_FadeToMotion(p, FILE_PWM_team_select, lbl_1_data_5FFEC[M2C_FIELD(arg1, s32 *, 0x30)], 2);
     Anim_SetFrame(p, 0, 2, M2C_FIELD(arg1, f32 *, 8));
     Anim_SetMirrored(p, M2C_FIELD(arg1, u8 *, 0xc));
@@ -340,16 +354,16 @@ void TeamSelectFigure_FadeToMotion(void *arg0, void *arg1, f32 arg2) {
 
 #pragma dont_inline on
 void TeamSelectFigure_UpdateMotion(u8 *arg0) {
-    Anim_UpdateBlend(arg0 + 0x250, 0);
+    Anim_UpdateBlend(((TeamSelectFigure *)arg0)->obj250, 0);
 }
 
 s32 TeamSelectFigure_IsBatter(u8 *arg0) {
-    return *(s32 *)(arg0 + 0x1C1C) == 0;
+    return ((TeamSelectFigure *)arg0)->unk1C1C == 0;
 }
 #pragma dont_inline reset
 
 s32 TeamSelectFigure_HoldsBat(u8 *arg0) {
-    s32 v = *(s32 *)(arg0 + 0x1C1C);
+    s32 v = ((TeamSelectFigure *)arg0)->unk1C1C;
     s32 r = 1;
     if (v != 0 && v != 4) {
         r = 0;

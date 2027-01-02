@@ -1577,14 +1577,21 @@ extern "C" void CalendarRowPtr_Reset(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg1) 
 }
 #pragma cplusplus reset
 
+typedef struct CalendarListRow {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ void *unkDC;
+    /* 00E0 */ void *unkE0;
+    /* 00E4 */ s32 unkE4;
+    /* 00E8 */ u8 unkE8;
+} CalendarListRow;
 /* Prepares an empty row of the calendar's list of events. */
 void *CalendarListRow_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_155E98);
-    *(s32 *)((u8 *)arg0 + 0xDC) = 0;
-    *(s32 *)((u8 *)arg0 + 0xE0) = 0;
-    *(s32 *)((u8 *)arg0 + 0xE4) = 0;
-    *(u8 *)((u8 *)arg0 + 0xE8) = 0;
+    *(s32 *)((u8 *)&((CalendarListRow *)arg0)->unkDC) = 0;
+    *(s32 *)((u8 *)&((CalendarListRow *)arg0)->unkE0) = 0;
+    ((CalendarListRow *)arg0)->unkE4 = 0;
+    ((CalendarListRow *)arg0)->unkE8 = 0;
     return arg0;
 }
 
@@ -1607,11 +1614,11 @@ extern "C" void *CalendarListRow_Destroy(void *p, s32 arg1) {
 /* Makes the text with the name of the event. */
 extern "C" void CalendarListRow_BuildName(u8 *arg0) {
     VCls *new_obj = (VCls *)Window_New();
-    VCls *old = *(VCls **)(arg0 + 0xdc);
+    VCls *old = ((VCls *)((CalendarListRow *)arg0)->unkDC);
     if (old != 0 && old != new_obj && old != 0) {
         old->vf08(1);
     }
-    *(VCls **)(arg0 + 0xdc) = new_obj;
+    *(VCls **)((u8 *)&((CalendarListRow *)arg0)->unkDC) = new_obj;
     Window_SetImmediateDraw(new_obj, 0);
 }
 #pragma cplusplus reset
@@ -1622,11 +1629,11 @@ extern "C" void CalendarListRow_BuildName(u8 *arg0) {
 /* Makes the second text of the row, hidden at first. */
 extern "C" void CalendarListRow_BuildNote(u8 *arg0) {
     VCls *new_obj = (VCls *)Window_New();
-    VCls *old = *(VCls **)(arg0 + 0xe0);
+    VCls *old = ((VCls *)((CalendarListRow *)arg0)->unkE0);
     if (old != 0 && old != new_obj && old != 0) {
         old->vf08(1);
     }
-    *(VCls **)(arg0 + 0xe0) = new_obj;
+    *(VCls **)((u8 *)&((CalendarListRow *)arg0)->unkE0) = new_obj;
     new_obj->vf10(0);
 }
 
@@ -1662,9 +1669,9 @@ extern "C" void CalendarListRow_SetText(Pad629EC0 *self, s32 kind, s32 line) {
 
 /* Shows the second text of the row. */
 extern "C" void CalendarListRow_ShowNote(u8 *arg0) {
-    Window_Clear(*(void **)(arg0 + 0xe0));
-    Window_AddPictureArray(*(void **)(arg0 + 0xe0), FILE_season_schedule, (u8 *)lines629EC0[2], 3, 0, 0);
-    (*(VCls **)(arg0 + 0xe0))->vf10(1);
+    Window_Clear(((CalendarListRow *)arg0)->unkE0);
+    Window_AddPictureArray(((CalendarListRow *)arg0)->unkE0, FILE_season_schedule, (u8 *)lines629EC0[2], 3, 0, 0);
+    (((VCls *)((CalendarListRow *)arg0)->unkE0))->vf10(1);
     arg0[0xe8] = 1;
 }
 #pragma cplusplus reset
@@ -2174,16 +2181,20 @@ void HeadToHead_Clear(void *arg) {
 }
 #pragma function_align reset
 
+typedef struct Division {
+    /* 0000 */ u8 pad0[0x2D];
+    /* 002D */ u8 obj2D[0x4];
+} Division;
 #pragma dont_inline on
 /* Writes the magic number of a division. */
 void Division_SetMagicNumber(void *arg0, s32 arg1) {
-    *((u8 *)arg0 + 0x2D) = arg1;
+    *(((Division *)arg0)->obj2D) = arg1;
 }
 
 #pragma dont_inline on
 /* Reads the magic number of a division. */
 u8 Division_ReadMagicNumber(void *arg0) {
-    return *((u8 *)arg0 + 0x2D);
+    return *(((Division *)arg0)->obj2D);
 }
 #pragma dont_inline reset
 

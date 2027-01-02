@@ -368,6 +368,15 @@ class Part5871A8 {
 public:
     virtual ~Part5871A8();
 };
+typedef struct PlayerRankingList {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ s32 unk4;
+    /* 0008 */ u8 pad8[0xF50];
+    /* 0F58 */ s32 unkF58;
+    /* 0F5C */ s32 unkF5C;
+    /* 0F60 */ u8 padF60[0x380];
+    /* 12E0 */ u8 obj12E0[0x4];
+} PlayerRankingList;
 #pragma opt_common_subs off
 extern "C" void *PlayerRankingList_Destroy(void *arg0, s32 arg1) {
     s32 off;
@@ -377,7 +386,7 @@ extern "C" void *PlayerRankingList_Destroy(void *arg0, s32 arg1) {
         Q57C96C_It it;
         Q57C96C_It end;
         *(void **)self = ((u8 *)lbl_1_data_14C608);
-        for (NumberTextList_Begin(&it, (u32)(self + 0x12E0)); NumberTextList_End(&end, self + 0x12E0), NumberTextIter_NotEqual(&it, &end); NumberTextIter_Next((s32 *)&it)) {
+        for (NumberTextList_Begin(&it, (u32)(((PlayerRankingList *)self)->obj12E0)); NumberTextList_End(&end, self + 0x12E0), NumberTextIter_NotEqual(&it, &end); NumberTextIter_Next((s32 *)&it)) {
             if (*(Part5871A8 **)NumberTextIter_Get(&it) != 0) {
                 delete *(Part5871A8 **)NumberTextIter_Get(&it);
                 *(Part5871A8 **)NumberTextIter_Get(&it) = 0;
@@ -404,7 +413,7 @@ extern "C" void *PlayerRankingList_Destroy(void *arg0, s32 arg1) {
                 *(Part5871A8 **)(self + off + 0x1280) = 0;
             }
         }
-        NumberTextList_Destroy(self + 0x12E0, -1);
+        NumberTextList_Destroy(((PlayerRankingList *)self)->obj12E0, -1);
         StatsRowList_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -781,29 +790,29 @@ void PlayerRankingList_WriteNumber(void *self, void *obj, s32 kind, u32 x) {
 
 void PlayerRankingList_CopyEntry();
 void PlayerRankingList_AppendPlayerRow(u8 *arg0) {
-    PlayerRankingList_CopyEntry(arg0 + *(s32 *)(arg0 + 0xF58) * 8 + 0xF60);
-    *(s32 *)(arg0 + 0xF58) += 1;
+    PlayerRankingList_CopyEntry(arg0 + ((PlayerRankingList *)arg0)->unkF58 * 8 + 0xF60);
+    ((PlayerRankingList *)arg0)->unkF58 += 1;
 }
 
 void PlayerRankingList_CopyEntry(void *arg0, void *__restrict arg1) {
     *(u16 *)arg0 = *(u16 *)arg1;
-    *(s32 *)((char *)arg0 + 4) = *(s32 *)((char *)arg1 + 4);
+    ((PlayerRankingList *)arg0)->unk4 = *(s32 *)((char *)arg1 + 4);
 }
 
 u16 PlayerRankingList_GetSelectedPlayer(u8 *arg0) {
     s32 ScrollListBase_GetIndex(void);
-    if (*(s32 *)(arg0 + 0xF58) != 0) {
+    if (((PlayerRankingList *)arg0)->unkF58 != 0) {
         return *(u16 *)(arg0 + ScrollListBase_GetIndex() * 8 + 0xF60);
     }
     return 0;
 }
 
 void PlayerRankingList_ClearPlayerRows(u8 *arg0) {
-    *(s32 *)(arg0 + 0xF58) = 0;
+    ((PlayerRankingList *)arg0)->unkF58 = 0;
 }
 
 void PlayerRankingList_SetRankedCount(u8 *arg0, s32 arg1) {
-    *(s32 *)(arg0 + 0xF5C) = arg1;
+    ((PlayerRankingList *)arg0)->unkF5C = arg1;
 }
 /* Sets the colours of the numbers when the game starts. */
 /* from text_00587F4C */

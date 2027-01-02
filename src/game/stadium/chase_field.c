@@ -22,7 +22,15 @@ typedef struct Crowd {
     /* 34 */ s32 unk34;
     /* 38 */ void *items;
     /* 3C */ s32 count;
-    u8 pad40[0x20];
+    /* 0040 */ s32 unk40;
+    /* 0044 */ s32 unk44;
+    /* 0048 */ s32 unk48;
+    /* 004C */ u8 unk4C;
+    /* 004D */ u8 pad4D[0x3];
+    /* 0050 */ s32 unk50;
+    /* 0054 */ s32 unk54;
+    /* 0058 */ s32 unk58;
+    /* 005C */ s32 unk5C;
 } Crowd;
 /* Where each of the six panels starts, and how far it moves in a frame (3000 frames in all). */
 static const f32 slideTable[6][2] = {
@@ -124,19 +132,45 @@ s32 ChaseField_Open(s32 arg0, s32 arg1, s32 arg2) {
     return result;
 }
 
+typedef struct ChaseField {
+    /* 0000 */ u8 pad0[0x40];
+    /* 0040 */ u8 obj40[0x584];
+    /* 05C4 */ s32 unk5C4;
+    /* 05C8 */ u8 pad5C8[0x28];
+    /* 05F0 */ void *unk5F0;
+    /* 05F4 */ u8 pad5F4[0xC];
+    /* 0600 */ s32 unk600;
+    /* 0604 */ u8 pad604[0x98];
+    /* 069C */ void *unk69C;
+    /* 06A0 */ u8 pad6A0[0x14];
+    /* 06B4 */ u8 *unk6B4;
+    /* 06B8 */ u8 *unk6B8;
+    /* 06BC */ u8 pad6BC[0xD8];
+    /* 0794 */ u8 unk794;
+    /* 0795 */ u8 pad795[0xA7];
+    /* 083C */ s32 unk83C;
+    /* 0840 */ s32 unk840;
+    /* 0844 */ u32 unk844;
+    /* 0848 */ u32 unk848;
+    /* 084C */ u32 unk84C;
+    /* 0850 */ u32 unk850;
+    /* 0854 */ u32 unk854;
+    /* 0858 */ u32 unk858;
+    /* 085C */ u8 obj85C[0x4];
+} ChaseField;
 /* Prepares Chase Field (Arizona) once its files are loaded and finds the six panels of its roof. */
 void ChaseField_Build(void *arg0) {
     s32 off;
     s32 i;
     Stadium_Build();
-    if (*(s32 *)((u8 *)arg0 + 0x5C4) != 7) {
-        for (i = 0, off = 0; i < *(s32 *)((u8 *)arg0 + 0x600); off += 0x54, i++) {
-            s32 t = (*(u8 **)((u8 *)arg0 + 0x6B4) + off)[0x53];
+    if (((ChaseField *)arg0)->unk5C4 != 7) {
+        for (i = 0, off = 0; i < ((ChaseField *)arg0)->unk600; off += 0x54, i++) {
+            s32 t = (((ChaseField *)arg0)->unk6B4 + off)[0x53];
             if (t > 0 && (u32)(t - 1) <= 5) {
                 *(s32 *)((u8 *)arg0 + t * 4 + 0x840) = i;
             }
         }
-        *((u8 *)arg0 + 0x85C) = 1;
+        *(((ChaseField *)arg0)->obj85C) = 1;
     }
 }
 
@@ -157,7 +191,7 @@ extern "C" void Stadium_SetTimeOfDay(void *, s32, s32, void *);
 extern "C" void ChaseField_SetTimeOfDay(u8 *self, s32 a, s32 b, u8 *c) {
     if (self[0x5D0] == 0) {
         s32 flag = 0;
-        s32 state = *(s32 *)(self + 0x83C);
+        s32 state = ((ChaseField *)self)->unk83C;
         if (state == 0) {
             if (Match_IsSeasonMode(self) != 0 && a == 0 && b == 0) {
                 ((V6E5054 *)self)->vAC(0);
@@ -186,15 +220,15 @@ extern "C" void ChaseField_SetTimeOfDay(u8 *self, s32 a, s32 b, u8 *c) {
                 self[0x7D8] = 1;
                 self[0x7D9] = 1;
                 self[0x7DB] = 1;
-                LampGlare_Show(*(void **)(self + 0x69C), 1);
-                StadiumView_SetLight(self + 0x40, 0);
+                LampGlare_Show(((ChaseField *)self)->unk69C, 1);
+                StadiumView_SetLight(((ChaseField *)self)->obj40, 0);
             } else {
                 self[0x7DA] = 0;
                 self[0x7D8] = 1;
                 self[0x7D9] = 1;
                 self[0x7DB] = 1;
-                LampGlare_Show(*(void **)(self + 0x69C), 1);
-                StadiumView_SetLight(self + 0x40, 0x1A);
+                LampGlare_Show(((ChaseField *)self)->unk69C, 1);
+                StadiumView_SetLight(((ChaseField *)self)->obj40, 0x1A);
             }
         }
         ((V6E5054 *)self)->vA4(a, b, c);
@@ -253,10 +287,10 @@ extern "C" void ChaseField_SetAtBatView(u8 *arg0) {
     if (arg0[0x85C] != 0) {
         for (s32 i = 0; i < 6; i++) {
             s32 idx = ((Grid6E53C0 *)arg0)->cell[i];
-            if (*(u16 *)(*(u8 **)(arg0 + 0x6B4) + idx * 0x54 + 0x50) & 0x8000) {
-                (*(u8 **)(arg0 + 0x6B8))[idx] = 0;
+            if (*(u16 *)(((ChaseField *)arg0)->unk6B4 + idx * 0x54 + 0x50) & 0x8000) {
+                (((ChaseField *)arg0)->unk6B8)[idx] = 0;
             } else {
-                (*(u8 **)(arg0 + 0x6B8))[idx] = 1;
+                (((ChaseField *)arg0)->unk6B8)[idx] = 1;
             }
         }
     }
@@ -272,52 +306,52 @@ extern "C" void ChaseField_SetFieldView(u8 *arg0) {
     Stadium_SetFieldView(arg0);
     if (arg0[0x85C] != 0) {
         if (arg0[0x7B5] != 0) {
-            (*(u8 **)(arg0 + 0x6B8))[*(u32 *)(arg0 + 0x844)] = 0;
-            (*(u8 **)(arg0 + 0x6B8))[*(u32 *)(arg0 + 0x848)] = 0;
-            (*(u8 **)(arg0 + 0x6B8))[*(u32 *)(arg0 + 0x84C)] = 0;
-            (*(u8 **)(arg0 + 0x6B8))[*(u32 *)(arg0 + 0x850)] = 0;
-            (*(u8 **)(arg0 + 0x6B8))[*(u32 *)(arg0 + 0x854)] = 0;
-            (*(u8 **)(arg0 + 0x6B8))[*(u32 *)(arg0 + 0x858)] = 0;
+            (((ChaseField *)arg0)->unk6B8)[((ChaseField *)arg0)->unk844] = 0;
+            (((ChaseField *)arg0)->unk6B8)[((ChaseField *)arg0)->unk848] = 0;
+            (((ChaseField *)arg0)->unk6B8)[((ChaseField *)arg0)->unk84C] = 0;
+            (((ChaseField *)arg0)->unk6B8)[((ChaseField *)arg0)->unk850] = 0;
+            (((ChaseField *)arg0)->unk6B8)[((ChaseField *)arg0)->unk854] = 0;
+            (((ChaseField *)arg0)->unk6B8)[((ChaseField *)arg0)->unk858] = 0;
         } else {
-            (*(u8 **)(arg0 + 0x6B8))[*(u32 *)(arg0 + 0x844)] = 1;
-            (*(u8 **)(arg0 + 0x6B8))[*(u32 *)(arg0 + 0x848)] = 1;
-            (*(u8 **)(arg0 + 0x6B8))[*(u32 *)(arg0 + 0x84C)] = 1;
-            (*(u8 **)(arg0 + 0x6B8))[*(u32 *)(arg0 + 0x850)] = 1;
-            (*(u8 **)(arg0 + 0x6B8))[*(u32 *)(arg0 + 0x854)] = 1;
-            (*(u8 **)(arg0 + 0x6B8))[*(u32 *)(arg0 + 0x858)] = 1;
+            (((ChaseField *)arg0)->unk6B8)[((ChaseField *)arg0)->unk844] = 1;
+            (((ChaseField *)arg0)->unk6B8)[((ChaseField *)arg0)->unk848] = 1;
+            (((ChaseField *)arg0)->unk6B8)[((ChaseField *)arg0)->unk84C] = 1;
+            (((ChaseField *)arg0)->unk6B8)[((ChaseField *)arg0)->unk850] = 1;
+            (((ChaseField *)arg0)->unk6B8)[((ChaseField *)arg0)->unk854] = 1;
+            (((ChaseField *)arg0)->unk6B8)[((ChaseField *)arg0)->unk858] = 1;
         }
     }
 }
 
 /* Opens the roof of Chase Field (Arizona), at once or little by little. */
 extern "C" void ChaseField_OpenRoof(u8 *arg0, s32 arg1) {
-    s32 state = *(s32 *)(arg0 + 0x83C);
+    s32 state = ((ChaseField *)arg0)->unk83C;
     if (state != 2) {
         if (arg1 == 0) {
             SlidePanel6E558C *panel;
             for (s32 i = 0; i < 6; i++) {
                 u32 index = i;
-                panel = (*(SlidePanel6E558C ***)(arg0 + 0x5F0))[((s32 *)(arg0 + 0x844))[index]];
+                panel = (((SlidePanel6E558C **)((ChaseField *)arg0)->unk5F0))[((s32 *)(arg0 + 0x844))[index]];
                 panel->offset = 0.0f;
                 Node3D_SetChanged(panel, 1);
                 panel->vf18();
             }
-            *(s32 *)(arg0 + 0x83C) = 2;
+            ((ChaseField *)arg0)->unk83C = 2;
         } else if (state == 1) {
             SlidePanel6E558C *panel;
             for (s32 i = 0; i < 6; i++) {
                 u32 index = i;
-                panel = (*(SlidePanel6E558C ***)(arg0 + 0x5F0))[((s32 *)(arg0 + 0x844))[index]];
+                panel = (((SlidePanel6E558C **)((ChaseField *)arg0)->unk5F0))[((s32 *)(arg0 + 0x844))[index]];
                 panel->offset -= slideTable[index][1];
                 if (panel->offset < 0.0f) {
                     panel->offset = 0.0f;
-                    *(s32 *)(arg0 + 0x83C) = 2;
+                    ((ChaseField *)arg0)->unk83C = 2;
                 }
                 Node3D_SetChanged(panel, 1);
                 panel->vf18();
             }
         } else if (state == 3) {
-            *(s32 *)(arg0 + 0x83C) = 1;
+            ((ChaseField *)arg0)->unk83C = 1;
         }
     }
 }
@@ -327,39 +361,39 @@ extern "C" void ChaseField_OpenRoof(u8 *arg0, s32 arg1) {
 #pragma opt_propagation off
 /* Closes the roof of Chase Field (Arizona), at once or little by little. */
 extern "C" void ChaseField_CloseRoof(u8 *arg0, s32 arg1) {
-    s32 state = *(s32 *)(arg0 + 0x83C);
+    s32 state = ((ChaseField *)arg0)->unk83C;
     if (state != 3) {
-        if (arg1 == 0 || (f32)*(s32 *)(arg0 + 0x840) >= 3000.0f) {
+        if (arg1 == 0 || (f32)((ChaseField *)arg0)->unk840 >= 3000.0f) {
             SlidePanel6E558C *panel;
             for (s32 i = 0; i < 6; i++) {
                 u32 index = i;
-                panel = (*(SlidePanel6E558C ***)(arg0 + 0x5F0))[((s32 *)(arg0 + 0x844))[index]];
+                panel = (((SlidePanel6E558C **)((ChaseField *)arg0)->unk5F0))[((s32 *)(arg0 + 0x844))[index]];
                 panel->offset = slideTable[index][0];
                 Node3D_SetChanged(panel, 1);
                 panel->vf18();
             }
-            *(s32 *)(arg0 + 0x83C) = 3;
-            *(u8 *)(arg0 + 0x794) = 1;
+            ((ChaseField *)arg0)->unk83C = 3;
+            ((ChaseField *)arg0)->unk794 = 1;
         } else if (state == 4) {
 
             SlidePanel6E558C *panel;
             s32 done;
             for (s32 i = 0; i < 6; i++) {
                 u32 index = i;
-                panel = (*(SlidePanel6E558C ***)(arg0 + 0x5F0))[((s32 *)(arg0 + 0x844))[index]];
+                panel = (((SlidePanel6E558C **)((ChaseField *)arg0)->unk5F0))[((s32 *)(arg0 + 0x844))[index]];
                 panel->offset += slideTable[index][1];
                 Node3D_SetChanged(panel, 1);
                 panel->vf18();
                 done = 0;
             }
             if (done) {
-                *(s32 *)(arg0 + 0x83C) = 3;
-                *(u8 *)(arg0 + 0x794) = 1;
+                ((ChaseField *)arg0)->unk83C = 3;
+                ((ChaseField *)arg0)->unk794 = 1;
             }
-            *(s32 *)(arg0 + 0x840) += 1;
+            ((ChaseField *)arg0)->unk840 += 1;
         } else if (state == 2) {
-            *(s32 *)(arg0 + 0x83C) = 4;
-            *(s32 *)(arg0 + 0x840) = 0;
+            ((ChaseField *)arg0)->unk83C = 4;
+            ((ChaseField *)arg0)->unk840 = 0;
         }
     }
 }
@@ -388,20 +422,20 @@ extern "C" void ChaseField_SetRoofFrame(u8 *self, s32 sel) {
         ((V6E589C *)self)->vAC(0);
     } else {
         SlidePanel6E558C *panel;
-        *(s32 *)(self + 0x840) = sel;
-        *(s32 *)(self + 0x83C) = 3;
+        ((ChaseField *)self)->unk840 = sel;
+        ((ChaseField *)self)->unk83C = 3;
         ChaseField_OpenRoof(self, 0);
-        *(s32 *)(self + 0x83C) = 4;
+        ((ChaseField *)self)->unk83C = 4;
         for (s32 k = 0; k < sel; k++) {
             for (s32 i = 0; i < 6; i++) {
                 u32 index = i;
-                panel = (*(SlidePanel6E558C ***)(self + 0x5F0))[((s32 *)(self + 0x844))[index]];
+                panel = (((SlidePanel6E558C **)((ChaseField *)self)->unk5F0))[((s32 *)((u8 *)&((ChaseField *)self)->unk844))[index]];
                 panel->offset += slideTable[index][1];
             }
         }
         for (s32 j = 0; j < 6; j++) {
             u32 index = j;
-            panel = (*(SlidePanel6E558C ***)(self + 0x5F0))[((s32 *)(self + 0x844))[index]];
+            panel = (((SlidePanel6E558C **)((ChaseField *)self)->unk5F0))[((s32 *)((u8 *)&((ChaseField *)self)->unk844))[index]];
             Node3D_SetChanged(panel, 1);
             panel->vf18();
         }
@@ -410,7 +444,7 @@ extern "C" void ChaseField_SetRoofFrame(u8 *self, s32 sel) {
     self[0x7D8] = 1;
     self[0x7D9] = 1;
     self[0x7DB] = 1;
-    LampGlare_Show(*(void **)(self + 0x69C), 1);
+    LampGlare_Show(((ChaseField *)self)->unk69C, 1);
 }
 #pragma function_align reset
 #pragma ppc_iro_level reset
@@ -418,14 +452,14 @@ extern "C" void ChaseField_SetRoofFrame(u8 *self, s32 sel) {
 
 /* Tells how far the roof of Chase Field (Arizona) has closed. */
 s32 ChaseField_GetRoofFrame(void *arg0) {
-    s32 state = *(s32 *)((u8 *)arg0 + 0x83C);
+    s32 state = ((ChaseField *)arg0)->unk83C;
     if (state == 2) {
         return -1;
     }
     if (state == 3) {
         return -2;
     }
-    return *(s32 *)((u8 *)arg0 + 0x840);
+    return ((ChaseField *)arg0)->unk840;
 }
 
 s32 fn_1_6E5AC4(void) { return 0; }
@@ -513,25 +547,25 @@ void *Crowd_Create(void *arg0, s32 arg1, s32 arg2) {
     u8 *p = (u8 *)arg0;
     Task_Init(p);
     *(u8 **)p = ((u8 *)lbl_1_data_164BA8);
-    *(s32 *)(p + 0x34) = arg1;
-    *(s32 *)(p + 0x38) = 0;
-    *(s32 *)(p + 0x3C) = 0;
-    *(s32 *)(p + 0x50) = 0;
-    *(s32 *)(p + 0x54) = 0;
-    *(s32 *)(p + 0x58) = 0;
-    *(s32 *)(p + 0x5C) = 0;
-    *(s32 *)(p + 0x44) = 2;
-    *(s32 *)(p + 0x40) = *(s32 *)(p + 0x44);
+    ((Crowd *)p)->unk34 = arg1;
+    *(s32 *)((u8 *)&((Crowd *)p)->items) = 0;
+    ((Crowd *)p)->count = 0;
+    ((Crowd *)p)->unk50 = 0;
+    ((Crowd *)p)->unk54 = 0;
+    ((Crowd *)p)->unk58 = 0;
+    ((Crowd *)p)->unk5C = 0;
+    ((Crowd *)p)->unk44 = 2;
+    ((Crowd *)p)->unk40 = ((Crowd *)p)->unk44;
     if (Match_IsHomeRunMode() != 0) {
-        *(u8 *)(p + 0x4C) = 0;
+        ((Crowd *)p)->unk4C = 0;
     } else if ((u32)(arg2 - 1) <= 0x1D) {
-        *(u8 *)(p + 0x4C) = arg2;
+        ((Crowd *)p)->unk4C = arg2;
     } else if ((u32)(arg2 - 0x1F) <= 0x23) {
-        *(u8 *)(p + 0x4C) = 0;
+        ((Crowd *)p)->unk4C = 0;
     } else if ((u32)(arg2 - 0x43) <= 9) {
-        *(u8 *)(p + 0x4C) = arg2 - 0x24;
+        ((Crowd *)p)->unk4C = arg2 - 0x24;
     } else {
-        *(u8 *)(p + 0x4C) = 0;
+        ((Crowd *)p)->unk4C = 0;
     }
     return arg0;
 }
@@ -849,7 +883,7 @@ u32 lbl_1_data_164AD8[41] = {
 void Crowd_SetMood(s32 arg0, s32 arg1) {
     s32 a = 2;
     s32 b = 2;
-    *(s32 *)(arg0 + 0x48) = arg1;
+    ((Crowd *)arg0)->unk48 = arg1;
     switch (arg1) {
     case 2:
     case 8:
@@ -871,8 +905,8 @@ void Crowd_SetMood(s32 arg0, s32 arg1) {
         a = 1; b = 1;
         break;
     }
-    *(s32 *)(arg0 + 0x40) = a;
-    *(s32 *)(arg0 + 0x44) = b;
+    ((Crowd *)arg0)->unk40 = a;
+    ((Crowd *)arg0)->unk44 = b;
 }
 
 #pragma dont_inline on

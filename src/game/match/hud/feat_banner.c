@@ -514,6 +514,15 @@ extern "C" void *FeatBanner_New(void *arg0) {
     return p;
 }
 
+typedef struct FeatBanner {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ void *unkDC;
+    /* 00E0 */ void *unkE0;
+    /* 00E4 */ u8 padE4[0xC];
+    /* 00F0 */ u8 objF0[0x112];
+    /* 0202 */ u8 obj202[0xA0];
+    /* 02A2 */ u8 obj2A2[0x4];
+} FeatBanner;
 #pragma use_lmw_stmw on
 #pragma opt_strength_reduction off
 #pragma cplusplus on
@@ -523,16 +532,16 @@ extern "C" void *FeatBanner_Destroy(void *arg0, s32 arg1) {
     s32 i;
     u8 *self = (u8 *)arg0;
     if (arg0 != 0) {
-        VCallObj89274 *obj = *(VCallObj89274 **)(self + 0xDC);
+        VCallObj89274 *obj = ((VCallObj89274 *)((FeatBanner *)self)->unkDC);
         *(void **)self = ((u8 *)lbl_1_data_C2C8);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0xDC) = 0;
+            ((FeatBanner *)self)->unkDC = 0;
         }
-        obj = *(VCallObj89274 **)(self + 0xE0);
+        obj = ((VCallObj89274 *)((FeatBanner *)self)->unkE0);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0xE0) = 0;
+            ((FeatBanner *)self)->unkE0 = 0;
         }
         for (i = 0, off = 0; i < 2; i++, off += 4) {
             u8 *p = self + off;
@@ -552,7 +561,7 @@ extern "C" void *FeatBanner_Destroy(void *arg0, s32 arg1) {
                 *(VCallObj89274 **)(self + (u32)off + 0x1F8) = 0;
             }
         }
-        Picture_Destroy(self + 0xF0, -1);
+        Picture_Destroy(((FeatBanner *)self)->objF0, -1);
         Pane_Destroy(self, 0);
         if (arg1 > 0) Memory_Delete(self);
     }
@@ -1133,10 +1142,10 @@ void FeatBanner_Build(void *arg0) {
     s32 j;
     void *obj;
     obj = Screen_CreatePanel(arg0, 0);
-    *(void **)(p + 0xDC) = obj;
+    ((FeatBanner *)p)->unkDC = obj;
     ((VCallObjA3C48 *)obj)->vf10(0);
-    *(void **)(p + 0xE0) = SurfBuilder_Create(0x40);
-    Screen_AttachNode(p + 0xF0, (void *)p);
+    ((FeatBanner *)p)->unkE0 = SurfBuilder_Create(0x40);
+    Screen_AttachNode(((FeatBanner *)p)->objF0, (void *)p);
     Pane_SetRoot(p + 0xF0, 0);
     ((VCallObjA3C48 *)(p + 0xF0))->vf10(0);
     q = p;
@@ -1221,9 +1230,9 @@ void FeatBanner_WriteSentence(void *arg0, u32 sentence, s32 number) {
     s32 n;
     s32 split;
     if (sentence <= 9) {
-        dst = (u16 *)((u8 *)arg0 + 0x202);
+        dst = (u16 *)(((FeatBanner *)arg0)->obj202);
     } else {
-        dst = (u16 *)((u8 *)arg0 + 0x2A2);
+        dst = (u16 *)(((FeatBanner *)arg0)->obj2A2);
     }
     n = 0;
     for (k = 0; k < 80; k++) {

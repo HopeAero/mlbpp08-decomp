@@ -152,6 +152,11 @@ extern void PlayerNameCard_ShowPlayer(void *, void *);
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
 
+typedef struct FilledRosterPanel {
+    /* 0000 */ u8 pad0[0x19C];
+    /* 019C */ u8 obj19C[0x3C];
+    /* 01D8 */ u8 obj1D8[0x4];
+} FilledRosterPanel;
 void *FilledRosterPanel_Create(void *arg0, int arg1, int arg2);
 
 void FilledRosterPanel_New(void *arg0, int arg1, int arg2) {
@@ -168,15 +173,15 @@ extern void *lbl_1_data_152898[];
 void *FilledRosterPanel_Create(void *arg0, int arg1, int arg2) {
     EventPanel_Create(arg0);
     *(void **)arg0 = ((u32 *)lbl_1_data_152898);
-    __construct_array((u8 *)arg0 + 0x19C, PlayerRowHolder_InitNull, PlayerRowHolder_Destroy, 4, 0xF);
-    __construct_array((u8 *)arg0 + 0x1D8, WindowHolder_InitNull, WindowHolder_Destroy, 4, 0xF);
+    __construct_array(((FilledRosterPanel *)arg0)->obj19C, PlayerRowHolder_InitNull, PlayerRowHolder_Destroy, 4, 0xF);
+    __construct_array(((FilledRosterPanel *)arg0)->obj1D8, WindowHolder_InitNull, WindowHolder_Destroy, 4, 0xF);
     return arg0;
 }
 
 void *FilledRosterPanel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        __destroy_arr((u8 *)arg0 + 0x1D8, WindowHolder_Destroy, 4, 0xF);
-        __destroy_arr((u8 *)arg0 + 0x19C, PlayerRowHolder_Destroy, 4, 0xF);
+        __destroy_arr(((FilledRosterPanel *)arg0)->obj1D8, WindowHolder_Destroy, 4, 0xF);
+        __destroy_arr(((FilledRosterPanel *)arg0)->obj19C, PlayerRowHolder_Destroy, 4, 0xF);
         EventPanel_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -284,23 +289,40 @@ void Script_GetBankText(s32 *arg0, s32 arg1) {
     FileData_GetAddress(arg0[0], FileData_GetAddress(arg0[0], arg0[2])[arg1]);
 }
 
+typedef struct Script {
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ s32 unk38;
+    /* 003C */ s32 unk3C;
+    /* 0040 */ s32 *unk40;
+    /* 0044 */ s32 unk44;
+    /* 0048 */ s32 unk48;
+    /* 004C */ s32 unk4C;
+    /* 0050 */ u8 pad50[0x4];
+    /* 0054 */ s32 unk54;
+    /* 0058 */ f32 unk58;
+    /* 005C */ f32 unk5C;
+    /* 0060 */ u8 unk60;
+    /* 0061 */ u8 unk61;
+    /* 0062 */ u8 unk62;
+    /* 0063 */ u8 unk63;
+} Script;
 extern const s32 lbl_1_rodata_3D910[];
 extern void *lbl_1_data_152940[];
 extern void *lbl_1_data_152978[];
 void *Script_Create(void *arg0) {
     UpdateTask_Create(arg0);
     *(void **)arg0 = ((u32 *)lbl_1_data_152940);
-    M2C_FIELD(arg0, s32 *, 0x38) = 0;
-    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x48) = 0;
-    M2C_FIELD(arg0, s32 *, 0x54) = 0;
-    M2C_FIELD(arg0, f32 *, 0x58) = (*(const f32 *)lbl_1_rodata_3D910);
-    M2C_FIELD(arg0, f32 *, 0x5C) = (*(const f32 *)lbl_1_rodata_3D910);
-    M2C_FIELD(arg0, u8 *, 0x60) = 0;
-    M2C_FIELD(arg0, u8 *, 0x61) = 0;
-    M2C_FIELD(arg0, u8 *, 0x62) = 0;
-    M2C_FIELD(arg0, u8 *, 0x63) = 0;
-    M2C_FIELD(arg0, s32 *, 0x44) = 0;
+    ((Script *)arg0)->unk38 = 0;
+    ((Script *)arg0)->unk3C = 0;
+    ((Script *)arg0)->unk48 = 0;
+    ((Script *)arg0)->unk54 = 0;
+    ((Script *)arg0)->unk58 = (*(const f32 *)lbl_1_rodata_3D910);
+    ((Script *)arg0)->unk5C = (*(const f32 *)lbl_1_rodata_3D910);
+    ((Script *)arg0)->unk60 = 0;
+    ((Script *)arg0)->unk61 = 0;
+    ((Script *)arg0)->unk62 = 0;
+    ((Script *)arg0)->unk63 = 0;
+    ((Script *)arg0)->unk44 = 0;
     return arg0;
 }
 
@@ -345,9 +367,9 @@ void fn_1_5E6A70(void) {}
 
 void fn_1_5E6A74(void) {}
 
-void Script_StepCall(u8 *arg0) { *(s32 *)(arg0 + 0x44) = 0; }
+void Script_StepCall(u8 *arg0) { ((Script *)arg0)->unk44 = 0; }
 
-void Script_Resume(u8 *arg0) { *(s32 *)(arg0 + 0x44) = 4; }
+void Script_Resume(u8 *arg0) { ((Script *)arg0)->unk44 = 4; }
 
 #pragma cplusplus on
 /* Gets a dialogue ready to be played from its beginning. */
@@ -404,7 +426,7 @@ s32 Script_ReadCommand(W5E6C74 *arg0) {
 }
 
 s32 Script_GetCommand(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x48);
+    return ((Script *)arg0)->unk48;
 }
 
 s32 Script_GetArg(W5E6C74 *arg0, s32 arg1) {
@@ -412,24 +434,24 @@ s32 Script_GetArg(W5E6C74 *arg0, s32 arg1) {
 }
 
 void Script_SetWaiting(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, u8 *, 0x60) = arg1;
+    ((Script *)arg0)->unk60 = arg1;
 }
 
 void Script_StartTimer(u8 *arg0, f32 arg1) {
-    M2C_FIELD(arg0, f32 *, 0x5C) = arg1;
-    M2C_FIELD(arg0, f32 *, 0x58) = (*(const f32 *)lbl_1_rodata_3D910);
+    ((Script *)arg0)->unk5C = arg1;
+    ((Script *)arg0)->unk58 = (*(const f32 *)lbl_1_rodata_3D910);
 }
 
 s32 Script_IsTimerOver(u8 *arg0) {
-    return M2C_FIELD(arg0, f32 *, 0x58) >= M2C_FIELD(arg0, f32 *, 0x5C);
+    return ((Script *)arg0)->unk58 >= ((Script *)arg0)->unk5C;
 }
 
 void Script_SetWindow(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x3C) = arg1;
+    ((Script *)arg0)->unk3C = arg1;
 }
 
 s32 Script_GetWindow(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x3C);
+    return ((Script *)arg0)->unk3C;
 }
 
 void fn_1_5E6CD4(void) {
@@ -443,16 +465,16 @@ void fn_1_5E6CDC(void) {
 
 /* Makes a dialogue go on from another place, such as the answer chosen. */
 void Script_Jump(u8 *arg0, s32 arg1) {
-    *(s32 *)(arg0 + 0x4C) = arg1;
-    *(s32 *)(arg0 + 0x48) = (*(s32 **)(arg0 + 0x40))[arg1];
+    ((Script *)arg0)->unk4C = arg1;
+    ((Script *)arg0)->unk48 = (((Script *)arg0)->unk40)[arg1];
 }
 
 void Script_Advance(s32 *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x4C) += arg1;
+    ((Script *)arg0)->unk4C += arg1;
 }
 
 int Script_GetPosition(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x4C);
+    return ((Script *)arg0)->unk4C;
 }
 
 void fn_1_5E6D10(void *arg0, u8 arg1) {
@@ -460,7 +482,7 @@ void fn_1_5E6D10(void *arg0, u8 arg1) {
 }
 
 s32 Script_GetOutcome(u8 *arg0) {
-    s32 v = M2C_FIELD(arg0, s32 *, 0x44);
+    s32 v = ((Script *)arg0)->unk44;
     if (v == 5) {
         return 3;
     }
@@ -474,7 +496,7 @@ s32 Script_GetOutcome(u8 *arg0) {
 }
 
 s32 Script_GetCalledMessage(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x38);
+    return ((Script *)arg0)->unk38;
 }
 
 void Script_SetCalling(u8 *arg0, s32 arg1) {
@@ -485,12 +507,18 @@ void Script_SetLeaving(u8 *arg0, s32 arg1) {
     arg0[0x63] = arg1;
 }
 
+typedef struct DayTasks {
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ void *unk38;
+    /* 003C */ void *unk3C;
+    /* 0040 */ s32 unk40;
+} DayTasks;
 void *DayTasks_Create(void *arg0) {
     UpdateTask_Create(arg0);
     *(void **)arg0 = ((u32 *)lbl_1_data_152978);
     M2C_FIELD(arg0, s32 *, 0x38) = 0;
     M2C_FIELD(arg0, s32 *, 0x3C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x40) = 0;
+    ((DayTasks *)arg0)->unk40 = 0;
     return arg0;
 }
 
@@ -578,14 +606,14 @@ extern "C" void Season_RunDayEvents(SeasonDay *day) {
 #pragma cplusplus reset
 
 extern "C" s32 DayTasks_IsBusy(const u8 *arg0) {
-    void *p = *(void **)(arg0 + 0x40);
+    void *p = *(void **)((u8 *)&((DayTasks *)arg0)->unk40);
     if (p != 0 && fn_1_621B04(p) != 0) {
         return 1;
     }
-    if (*(void **)(arg0 + 0x3C) != 0 && LevelTask_IsBusy(*(void **)(arg0 + 0x3C)) != 0) {
+    if (((DayTasks *)arg0)->unk3C != 0 && LevelTask_IsBusy(((DayTasks *)arg0)->unk3C) != 0) {
         return 1;
     }
-    if (*(void **)(arg0 + 0x38) != 0 && ContractRenewalTask_IsRunning(*(void **)(arg0 + 0x38)) != 0) {
+    if (((DayTasks *)arg0)->unk38 != 0 && ContractRenewalTask_IsRunning(((DayTasks *)arg0)->unk38) != 0) {
         return 1;
     }
     return 0;

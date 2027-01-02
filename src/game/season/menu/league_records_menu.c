@@ -33,7 +33,9 @@
 
 /* League Records Menu: 0x3EE0 bytes. */
 typedef struct LeagueRecordsMenu {
-    u8 pad0[0x2BC0];
+    /* 0000 */ u8 pad0[0x2B98];
+    /* 2B98 */ u8 obj2B98[0x18];
+    /* 2BB0 */ u8 obj2BB0[0x10];
     /* 2BC0 */ s32 userLeague;
     /* 2BC4 */ s32 unk2BC4;
     /* 2BC8 */ s32 unk2BC8;
@@ -41,10 +43,26 @@ typedef struct LeagueRecordsMenu {
     /* 2BD0 */ s32 unk2BD0;
     /* 2BD4 */ s32 unk2BD4;
     /* 2BD8 */ u8 unk2BD8;
-    u8 pad2BD9[0x17];
+    /* 2BD9 */ u8 pad2BD9[0x7];
+    /* 2BE0 */ u8 obj2BE0[0x10];
     /* 2BF0 */ void *scrollListBase2BF0;
     /* 2BF4 */ void *scrollListBase2BF4;
-    u8 pad2BF8[0x12E8];
+    /* 2BF8 */ u8 obj2BF8[0xC8];
+    /* 2CC0 */ u8 obj2CC0[0x190];
+    /* 2E50 */ u8 obj2E50[0x190];
+    /* 2FE0 */ u8 obj2FE0[0xCC];
+    /* 30AC */ u8 obj30AC[0xC8];
+    /* 3174 */ u8 obj3174[0x190];
+    /* 3304 */ u8 obj3304[0x190];
+    /* 3494 */ u8 obj3494[0x190];
+    /* 3624 */ u8 obj3624[0x198];
+    /* 37BC */ u8 obj37BC[0xC8];
+    /* 3884 */ u8 obj3884[0xC8];
+    /* 394C */ u8 obj394C[0x190];
+    /* 3ADC */ u8 obj3ADC[0x190];
+    /* 3C6C */ u8 obj3C6C[0x190];
+    /* 3DFC */ u8 obj3DFC[0x4];
+    /* 3E00 */ u8 pad3E00[0xE0];
 } LeagueRecordsMenu;
 #pragma cplusplus on
 extern "C" void Screen_Update();
@@ -415,7 +433,7 @@ void *LeagueRecordsMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
     *(u32 *)arg0 = (u32)((u8 *)lbl_1_data_147B68);
     p[0x2BA4 / 4] = 0;
-    Math_ClearVec4((u8 *)arg0 + 0x2BB0);
+    Math_ClearVec4(((LeagueRecordsMenu *)arg0)->obj2BB0);
     p[0x2BC0 / 4] = 0;
     p[0x2BC4 / 4] = 0;
     p[0x2BC8 / 4] = 0;
@@ -424,23 +442,23 @@ void *LeagueRecordsMenu_Create(void *arg0) {
     p[0x30A8 / 4] = 0;
     p[0x37B4 / 4] = 0;
     p[0x37B8 / 4] = 0;
-    memset((u8 *)arg0 + 0x2BF0, 0, 8);
-    memset((u8 *)arg0 + 0x2BE0, 0, 0x10);
-    memset((u8 *)arg0 + 0x2BF8, 0, 0xC8);
-    memset((u8 *)arg0 + 0x2CC0, 0, 0x190);
-    memset((u8 *)arg0 + 0x2E50, 0, 0x190);
-    memset((u8 *)arg0 + 0x2FE0, 0, 0xC8);
-    memset((u8 *)arg0 + 0x30AC, 0, 0xC8);
-    memset((u8 *)arg0 + 0x3174, 0, 0x190);
-    memset((u8 *)arg0 + 0x3304, 0, 0x190);
-    memset((u8 *)arg0 + 0x3494, 0, 0x190);
-    memset((u8 *)arg0 + 0x3624, 0, 0x190);
-    memset((u8 *)arg0 + 0x37BC, 0, 0xC8);
-    memset((u8 *)arg0 + 0x3884, 0, 0xC8);
-    memset((u8 *)arg0 + 0x3DFC, 0, 0xC8);
-    memset((u8 *)arg0 + 0x394C, 0, 0x190);
-    memset((u8 *)arg0 + 0x3ADC, 0, 0x190);
-    memset((u8 *)arg0 + 0x3C6C, 0, 0x190);
+    memset((u8 *)&((LeagueRecordsMenu *)arg0)->scrollListBase2BF0, 0, 8);
+    memset(((LeagueRecordsMenu *)arg0)->obj2BE0, 0, 0x10);
+    memset(((LeagueRecordsMenu *)arg0)->obj2BF8, 0, 0xC8);
+    memset(((LeagueRecordsMenu *)arg0)->obj2CC0, 0, 0x190);
+    memset(((LeagueRecordsMenu *)arg0)->obj2E50, 0, 0x190);
+    memset(((LeagueRecordsMenu *)arg0)->obj2FE0, 0, 0xC8);
+    memset(((LeagueRecordsMenu *)arg0)->obj30AC, 0, 0xC8);
+    memset(((LeagueRecordsMenu *)arg0)->obj3174, 0, 0x190);
+    memset(((LeagueRecordsMenu *)arg0)->obj3304, 0, 0x190);
+    memset(((LeagueRecordsMenu *)arg0)->obj3494, 0, 0x190);
+    memset(((LeagueRecordsMenu *)arg0)->obj3624, 0, 0x190);
+    memset(((LeagueRecordsMenu *)arg0)->obj37BC, 0, 0xC8);
+    memset(((LeagueRecordsMenu *)arg0)->obj3884, 0, 0xC8);
+    memset(((LeagueRecordsMenu *)arg0)->obj3DFC, 0, 0xC8);
+    memset(((LeagueRecordsMenu *)arg0)->obj394C, 0, 0x190);
+    memset(((LeagueRecordsMenu *)arg0)->obj3ADC, 0, 0x190);
+    memset(((LeagueRecordsMenu *)arg0)->obj3C6C, 0, 0x190);
     if (LeaderBoard_Get() == 0) {
         LeaderBoard_New();
         LeaderBoard_Get();
@@ -670,9 +688,9 @@ void LeagueRecordsMenu_SetPageStep(void *arg0, s32 arg1) {
 
 /* Installs the behavior for the active step of the league records display. */
 void LeagueRecordsMenu_InstallStepMethod(void *__restrict arg0, void *__restrict arg1) {
-    ((s32 *)((u8 *)arg0 + 0x2B98))[0] = ((s32 *)arg1)[0];
-    ((s32 *)((u8 *)arg0 + 0x2B98))[1] = ((s32 *)arg1)[1];
-    ((s32 *)((u8 *)arg0 + 0x2B98))[2] = ((s32 *)arg1)[2];
+    ((s32 *)(((LeagueRecordsMenu *)arg0)->obj2B98))[0] = ((s32 *)arg1)[0];
+    ((s32 *)(((LeagueRecordsMenu *)arg0)->obj2B98))[1] = ((s32 *)arg1)[1];
+    ((s32 *)(((LeagueRecordsMenu *)arg0)->obj2B98))[2] = ((s32 *)arg1)[2];
 }
 
 #pragma cplusplus on

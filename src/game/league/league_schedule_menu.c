@@ -35,10 +35,16 @@ typedef struct LeagueScheduleRow {
     u8 pad0[0xDC];
     /* 0DC */ s32 matchesPerDay;
     /* 0E0 */ void *unkE0;
-    u8 padE4[0x4];
+    /* 00E4 */ void *unkE4;
     /* 0E8 */ void *unkE8;
     /* 0EC */ void *numberText;
-    u8 padF0[0x40];
+    /* 00F0 */ void *unkF0;
+    /* 00F4 */ s32 unkF4;
+    /* 00F8 */ s32 unkF8;
+    /* 00FC */ u8 objFC[0x10];
+    /* 010C */ u8 obj10C[0x18];
+    /* 0124 */ u8 obj124[0x4];
+    /* 0128 */ u8 pad128[0x8];
 } LeagueScheduleRow;
 extern u32 lbl_1_data_12A150[];
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
@@ -963,13 +969,13 @@ struct V3A7994 { f32 x, y, z, w; } __attribute__((aligned(16)));
 extern "C" void *LeagueScheduleRow_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_12C398);
-    *(s32 *)((u8 *)arg0 + 0xE0) = 0;
-    *(s32 *)((u8 *)arg0 + 0xE4) = 0;
-    *(s32 *)((u8 *)arg0 + 0xE8) = 0;
-    *(s32 *)((u8 *)arg0 + 0xEC) = 0;
-    *(s32 *)((u8 *)arg0 + 0xF0) = 0;
-    *(s32 *)((u8 *)arg0 + 0xF4) = 0;
-    *(s32 *)((u8 *)arg0 + 0xF8) = 0;
+    *(s32 *)((u8 *)&((LeagueScheduleRow *)arg0)->unkE0) = 0;
+    *(s32 *)((u8 *)&((LeagueScheduleRow *)arg0)->unkE4) = 0;
+    *(s32 *)((u8 *)&((LeagueScheduleRow *)arg0)->unkE8) = 0;
+    *(s32 *)((u8 *)&((LeagueScheduleRow *)arg0)->numberText) = 0;
+    *(s32 *)((u8 *)&((LeagueScheduleRow *)arg0)->unkF0) = 0;
+    ((LeagueScheduleRow *)arg0)->unkF4 = 0;
+    ((LeagueScheduleRow *)arg0)->unkF8 = 0;
     return arg0;
 }
 
@@ -981,21 +987,21 @@ extern "C" void *LeagueScheduleRow_Destroy(void *arg0, s32 arg1) {
         s32 off;
         s32 i;
         *(void **)arg0 = ((u8 *)lbl_1_data_12C398);
-        if (*(VObjDel44E4D4 **)((u8 *)arg0 + 0xE0) != 0) {
-            delete *(VObjDel44E4D4 **)((u8 *)arg0 + 0xE0);
-            *(VObjDel44E4D4 **)((u8 *)arg0 + 0xE0) = 0;
+        if (((VObjDel44E4D4 *)((LeagueScheduleRow *)arg0)->unkE0) != 0) {
+            delete ((VObjDel44E4D4 *)((LeagueScheduleRow *)arg0)->unkE0);
+            *(VObjDel44E4D4 **)((u8 *)&((LeagueScheduleRow *)arg0)->unkE0) = 0;
         }
-        if (*(VObjDel44E4D4 **)((u8 *)arg0 + 0xE4) != 0) {
-            delete *(VObjDel44E4D4 **)((u8 *)arg0 + 0xE4);
-            *(VObjDel44E4D4 **)((u8 *)arg0 + 0xE4) = 0;
+        if (((VObjDel44E4D4 *)((LeagueScheduleRow *)arg0)->unkE4) != 0) {
+            delete ((VObjDel44E4D4 *)((LeagueScheduleRow *)arg0)->unkE4);
+            *(VObjDel44E4D4 **)((u8 *)&((LeagueScheduleRow *)arg0)->unkE4) = 0;
         }
-        if (*(VObjDel44E4D4 **)((u8 *)arg0 + 0xE8) != 0) {
-            delete *(VObjDel44E4D4 **)((u8 *)arg0 + 0xE8);
-            *(VObjDel44E4D4 **)((u8 *)arg0 + 0xE8) = 0;
+        if (((VObjDel44E4D4 *)((LeagueScheduleRow *)arg0)->unkE8) != 0) {
+            delete ((VObjDel44E4D4 *)((LeagueScheduleRow *)arg0)->unkE8);
+            *(VObjDel44E4D4 **)((u8 *)&((LeagueScheduleRow *)arg0)->unkE8) = 0;
         }
-        if (*(VObjDel44E4D4 **)((u8 *)arg0 + 0xEC) != 0) {
-            delete *(VObjDel44E4D4 **)((u8 *)arg0 + 0xEC);
-            *(VObjDel44E4D4 **)((u8 *)arg0 + 0xEC) = 0;
+        if (((VObjDel44E4D4 *)((LeagueScheduleRow *)arg0)->numberText) != 0) {
+            delete ((VObjDel44E4D4 *)((LeagueScheduleRow *)arg0)->numberText);
+            *(VObjDel44E4D4 **)((u8 *)&((LeagueScheduleRow *)arg0)->numberText) = 0;
         }
         for (i = 0, off = 0; i < 3; i++, off += 4) {
             if (*(VObjDel44E4D4 **)((u8 *)arg0 + off + 0xF0) != 0) {
@@ -1053,7 +1059,7 @@ void LeagueScheduleRow_SetToday(u8 *arg0, s32 arg1) {
 }
 
 void LeagueScheduleRow_SetDay(u8 *arg0, s32 arg1) {
-    NumberText_SetValue((void *)(*(s32 *)(arg0 + 0xEC)), arg1, 1, 0);
+    NumberText_SetValue((void *)(*(s32 *)((u8 *)&((LeagueScheduleRow *)arg0)->numberText)), arg1, 1, 0);
 }
 
 #pragma cplusplus on
@@ -1061,7 +1067,7 @@ extern "C" void LeagueScheduleRow_SetMatch(LeagueScheduleRow *self, s32 arg1, co
     if (arg1 < 0 || arg1 >= self->matchesPerDay) {
         return;
     }
-    ((VCls396C50P *)((void **)((u8 *)self + 0xF0))[arg1])->vf3C((Unk3ABC14 *)&score);
+    ((VCls396C50P *)((void **)((u8 *)&((LeagueScheduleRow *)self)->unkF0))[arg1])->vf3C((Unk3ABC14 *)&score);
 }
 
 s32 icons_3A81[2] = { 0x4002D954, 0x4002D63C };
@@ -1078,27 +1084,27 @@ void LeagueScheduleRow_BuildPlate(void *p) {
     u8 *self = (u8 *)p;
     s32 *q;
     u32 i;
-    *(void **)(self + 0xE4) = SurfBuilder_Create(0x40);
+    ((LeagueScheduleRow *)self)->unkE4 = SurfBuilder_Create(0x40);
     q = icons_3A81;
     for (i = 0; i < 2; i++, q++) {
-        SurfBuilder_AddGroup(*(void **)(self + 0xE4), FILE_league_schedule, *q);
+        SurfBuilder_AddGroup(((LeagueScheduleRow *)self)->unkE4, FILE_league_schedule, *q);
     }
-    *(void **)(self + 0xE0) = ((void *(*)(void *))Picture_AddEmpty)(p);
-    Pane_SetRoot(*(void **)(self + 0xE0), 0);
-    Picture_SetData(*(void **)(self + 0xE0), SurfBuilder_Build(*(void **)(self + 0xE4), 1));
-    Picture_SetPalettes(*(void **)(self + 0xE0), self + 0xFC);
-    *(void **)(self + 0xE8) = Picture_AddFromFile(p, FILE_league_com, plate_3A81, 0);
-    Pane_SetRoot(*(void **)(self + 0xE8), 0);
+    ((LeagueScheduleRow *)self)->unkE0 = ((void *(*)(void *))Picture_AddEmpty)(p);
+    Pane_SetRoot(((LeagueScheduleRow *)self)->unkE0, 0);
+    Picture_SetData(((LeagueScheduleRow *)self)->unkE0, SurfBuilder_Build(((LeagueScheduleRow *)self)->unkE4, 1));
+    Picture_SetPalettes(((LeagueScheduleRow *)self)->unkE0, ((LeagueScheduleRow *)self)->objFC);
+    ((LeagueScheduleRow *)self)->unkE8 = Picture_AddFromFile(p, FILE_league_com, plate_3A81, 0);
+    Pane_SetRoot(((LeagueScheduleRow *)self)->unkE8, 0);
     SeasonLayout_GetPicturePosition(a, FILE_league_schedule, pos0_3A81);
-    Pane_SetPos(*(void **)(self + 0xE8), a);
+    Pane_SetPos(((LeagueScheduleRow *)self)->unkE8, a);
     {
         s32 v[7] = {FILE_league_main, 0, 0x11001A, 0xFFFE, win_3A81, 0, 0};
-        *(void **)(self + 0xEC) = NumberText_CreateWithStyle(p, v, 0x10);
+        ((LeagueScheduleRow *)self)->numberText = NumberText_CreateWithStyle(p, v, 0x10);
     }
-    Pane_SetRoot(*(void **)(self + 0xEC), 0);
+    Pane_SetRoot(((LeagueScheduleRow *)self)->numberText, 0);
     SeasonLayout_GetPicturePosition(b, FILE_league_schedule, pos1_3A81);
-    Pane_SetPos(*(void **)(self + 0xEC), b);
-    NumberText_SetAlign(*(void **)(self + 0xEC), 2);
+    Pane_SetPos(((LeagueScheduleRow *)self)->numberText, b);
+    NumberText_SetAlign(((LeagueScheduleRow *)self)->numberText, 2);
 }
 
 #pragma cplusplus reset
@@ -1110,10 +1116,10 @@ void LeagueScheduleRow_BuildMatches(u8 *arg0) {
     s32 i;
     for (i = 0; i < ((LeagueScheduleRow *)arg0)->matchesPerDay; i++) {
         void *h = LeagueScheduleMatchCard_New((struct VCls39890C *)arg0);
-        *(void **)(p + 0xF0) = h;
+        ((LeagueScheduleRow *)p)->unkF0 = h;
         Pane_SetRoot(h, 0);
         SeasonLayout_GetPicturePosition(buf, FILE_league_schedule, *a);
-        Pane_SetPos(*(void **)(p + 0xF0), buf);
+        Pane_SetPos(((LeagueScheduleRow *)p)->unkF0, buf);
         p += 4;
         a++;
     }
@@ -1124,10 +1130,10 @@ void LeagueScheduleRow_LoadPalettes(u8 *arg0) {
     s32 i;
     for (i = 0; i < 2; i++) {
         ((s32 *)arg0)[i + 0x43] = (s32)FileData_LoadPalette(FILE_env_common, lbl_1_data_12C380[i]);
-        *(s32 **)(arg0 + i * 8 + 0x100) = (s32 *)(arg0 + 0x10C) + i;
+        *(s32 **)(arg0 + i * 8 + 0x100) = (s32 *)(((LeagueScheduleRow *)arg0)->obj10C) + i;
         *(s32 *)(arg0 + i * 8 + 0xFC) = 1;
         ((s32 *)arg0)[i + 0x49] = (s32)FileData_LoadPalette(FILE_league_com, signs_3A81[i]);
-        *(s32 **)(arg0 + i * 8 + 0x118) = (s32 *)(arg0 + 0x124) + i;
+        *(s32 **)(arg0 + i * 8 + 0x118) = (s32 *)(((LeagueScheduleRow *)arg0)->obj124) + i;
         *(s32 *)(arg0 + i * 8 + 0x114) = 1;
     }
 }

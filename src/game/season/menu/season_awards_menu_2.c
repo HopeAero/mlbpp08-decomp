@@ -27,12 +27,30 @@
 
 /* Season Awards Menu: 0x2C50 bytes. */
 typedef struct SeasonAwardsMenu {
-    u8 pad0[0x2BA4];
+    /* 0000 */ u8 pad0[0x1C];
+    /* 001C */ u16 unk1C;
+    /* 001E */ u16 unk1E;
+    /* 0020 */ u8 pad20[0x2B78];
+    /* 2B98 */ u8 obj2B98[0xC];
     /* 2BA4 */ s32 unk2BA4;
     /* 2BA8 */ s32 unk2BA8;
     /* 2BAC */ s32 unk2BAC;
     /* 2BB0 */ s32 unk2BB0;
-    u8 pad2BB4[0x9C];
+    /* 2BB4 */ s32 unk2BB4;
+    /* 2BB8 */ s32 unk2BB8;
+    /* 2BBC */ s32 unk2BBC;
+    /* 2BC0 */ s32 unk2BC0;
+    /* 2BC4 */ s32 unk2BC4;
+    /* 2BC8 */ s32 unk2BC8;
+    /* 2BCC */ s32 unk2BCC;
+    /* 2BD0 */ s32 unk2BD0;
+    /* 2BD4 */ s32 unk2BD4;
+    /* 2BD8 */ u8 obj2BD8[0x20];
+    /* 2BF8 */ s32 unk2BF8;
+    /* 2BFC */ s32 unk2BFC;
+    /* 2C00 */ u8 obj2C00[0x44];
+    /* 2C44 */ s32 unk2C44;
+    /* 2C48 */ u8 pad2C48[0x8];
 } SeasonAwardsMenu;
 #pragma cplusplus on
 extern "C" s32 Input_IsPreviousTabPressed(s32);
@@ -170,24 +188,24 @@ void *SeasonAwardsMenu_Create(void *arg0) {
     u8 *p = arg0;
     SeasonScreen_Create(p);
     *(void **)p = ((u8 *)lbl_1_data_148100);
-    *(s32 *)(p + 0x2BA4) = -1;
-    *(s32 *)(p + 0x2BA8) = -1;
-    *(s32 *)(p + 0x2BAC) = -1;
-    *(s32 *)(p + 0x2BB0) = 0;
-    *(s32 *)(p + 0x2BB4) = 0;
-    *(s32 *)(p + 0x2BB8) = 0;
-    *(s32 *)(p + 0x2BBC) = 0;
-    *(s32 *)(p + 0x2BC0) = 0;
-    *(s32 *)(p + 0x2BC4) = 0;
-    *(s32 *)(p + 0x2BC8) = 0;
-    *(s32 *)(p + 0x2BCC) = 0;
-    *(s32 *)(p + 0x2BD0) = 0;
-    *(s32 *)(p + 0x2BD4) = 0;
-    *(s32 *)(p + 0x2BF8) = 0;
-    *(s32 *)(p + 0x2BFC) = 0;
-    *(s32 *)(p + 0x2C44) = 0;
-    memset(p + 0x2C00, 0, 0x44);
-    memset(p + 0x2BD8, 0, 0x20);
+    ((SeasonAwardsMenu *)p)->unk2BA4 = -1;
+    ((SeasonAwardsMenu *)p)->unk2BA8 = -1;
+    ((SeasonAwardsMenu *)p)->unk2BAC = -1;
+    ((SeasonAwardsMenu *)p)->unk2BB0 = 0;
+    ((SeasonAwardsMenu *)p)->unk2BB4 = 0;
+    ((SeasonAwardsMenu *)p)->unk2BB8 = 0;
+    ((SeasonAwardsMenu *)p)->unk2BBC = 0;
+    ((SeasonAwardsMenu *)p)->unk2BC0 = 0;
+    ((SeasonAwardsMenu *)p)->unk2BC4 = 0;
+    ((SeasonAwardsMenu *)p)->unk2BC8 = 0;
+    ((SeasonAwardsMenu *)p)->unk2BCC = 0;
+    ((SeasonAwardsMenu *)p)->unk2BD0 = 0;
+    ((SeasonAwardsMenu *)p)->unk2BD4 = 0;
+    ((SeasonAwardsMenu *)p)->unk2BF8 = 0;
+    ((SeasonAwardsMenu *)p)->unk2BFC = 0;
+    ((SeasonAwardsMenu *)p)->unk2C44 = 0;
+    memset(((SeasonAwardsMenu *)p)->obj2C00, 0, 0x44);
+    memset(((SeasonAwardsMenu *)p)->obj2BD8, 0, 0x20);
     return p;
 }
 
@@ -297,7 +315,7 @@ void SeasonAwardsMenu_SetStep(void *arg0, s32 arg1) {
 
 /* Installs the behavior for the active step of the Season awards display. */
 void SeasonAwardsMenu_InstallStepMethod(void *__restrict arg0, void *__restrict arg1) {
-    Unk55CDA8 *dst = (Unk55CDA8 *)((u8 *)arg0 + 0x2B98);
+    Unk55CDA8 *dst = (Unk55CDA8 *)(((SeasonAwardsMenu *)arg0)->obj2B98);
     Unk55CDA8 *src = (Unk55CDA8 *)arg1;
     dst->unk0 = src->unk0;
     dst->unk4 = src->unk4;
@@ -512,8 +530,8 @@ void *AwardEntry_CopyTeamEntry(void *, void *);
 /* Copies the award winner’s display details. */
 void *SeasonAwardsMenu_CopyAwardDisplayRecord(u8 *dst, u8 *src) {
     AwardEntry_CopyTeamEntry(dst, src);
-    *(u16 *)(dst + 0x1C) = *(u16 *)(src + 0x1C);
-    *(u16 *)(dst + 0x1E) = *(u16 *)(src + 0x1E);
+    ((SeasonAwardsMenu *)dst)->unk1C = *(u16 *)(src + 0x1C);
+    ((SeasonAwardsMenu *)dst)->unk1E = *(u16 *)(src + 0x1E);
     return dst;
 }
 

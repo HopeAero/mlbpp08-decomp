@@ -35,7 +35,7 @@ typedef struct LogoColorMenu {
     /* 0000 */ void *vtable;
     u8 pad4[0x2934];
     /* 2938 */ s32 unk2938;
-    u8 pad293C[0x6C];
+    /* 293C */ u8 obj293C[0x6C];
     /* 29A8 */ void *panel29A8;
     /* 29AC */ void *panel29AC;
     /* 29B0 */ void *panel29B0;
@@ -43,7 +43,8 @@ typedef struct LogoColorMenu {
     /* 29B8 */ s32 unk29B8;
     /* 29BC */ void *unk29BC;
     /* 29C0 */ s32 unk29C0;
-    u8 pad29C4[0xC0C];
+    /* 29C4 */ u8 pad29C4[0xC];
+    /* 29D0 */ u8 obj29D0[0xC00];
     /* 35D0 */ s32 unk35D0;
     /* 35D4 */ s32 unk35D4;
     /* 35D8 */ s32 unk35D8;
@@ -170,8 +171,8 @@ extern void *lbl_1_data_3F40[];
 void *LogoColorMenu_Create(void *arg0) {
     MenuScreen_Create(arg0);
     ((LogoColorMenu *)arg0)->vtable = ((u8 *)lbl_1_data_3F40);
-    ListCursor_Create((u8 *)arg0 + 0x293C);
-    __construct_array((u8 *)arg0 + 0x29D0, Picture_Create, Picture_Destroy, 0x100, 0xC);
+    ListCursor_Create(((LogoColorMenu *)arg0)->obj293C);
+    __construct_array(((LogoColorMenu *)arg0)->obj29D0, Picture_Create, Picture_Destroy, 0x100, 0xC);
     ((LogoColorMenu *)arg0)->unk2938 = 0;
     M2C_FIELD(arg0, s32 *, 0x29BC) = 0;
     M2C_FIELD(arg0, s32 *, 0x29B4) = 0;
@@ -199,8 +200,8 @@ void *LogoColorMenu_Create(void *arg0) {
 /* Frees the logo colour screen. */
 void *LogoColorMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        __destroy_arr((u8 *)arg0 + 0x29D0, Picture_Destroy, 0x100, 0xC);
-        ListCursor_Destroy((u8 *)arg0 + 0x293C, -1);
+        __destroy_arr(((LogoColorMenu *)arg0)->obj29D0, Picture_Destroy, 0x100, 0xC);
+        ListCursor_Destroy(((LogoColorMenu *)arg0)->obj293C, -1);
         MenuScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -224,41 +225,41 @@ struct S43B64 { u8 a[0x35D0]; O43B64 *many[0xC]; };
 extern "C" void LogoColorMenu_Release(void *self) {
     u8 *s = (u8 *)self;
     s32 i;
-    if (*(O43B64 **)(s + 0x2938) != 0) {
-        delete *(O43B64 **)(s + 0x2938);
-        *(O43B64 **)(s + 0x2938) = 0;
+    if (*(O43B64 **)((u8 *)&((LogoColorMenu *)s)->unk2938) != 0) {
+        delete *(O43B64 **)((u8 *)&((LogoColorMenu *)s)->unk2938);
+        *(O43B64 **)((u8 *)&((LogoColorMenu *)s)->unk2938) = 0;
     }
-    if (*(O43B64 **)(s + 0x29bc) != 0) {
-        delete *(O43B64 **)(s + 0x29bc);
-        *(O43B64 **)(s + 0x29bc) = 0;
+    if (((O43B64 *)((LogoColorMenu *)s)->unk29BC) != 0) {
+        delete ((O43B64 *)((LogoColorMenu *)s)->unk29BC);
+        *(O43B64 **)((u8 *)&((LogoColorMenu *)s)->unk29BC) = 0;
     }
-    if (*(O43B64 **)(s + 0x29b4) != 0) {
-        delete *(O43B64 **)(s + 0x29b4);
-        *(O43B64 **)(s + 0x29b4) = 0;
+    if (((O43B64 *)((LogoColorMenu *)s)->helpBox) != 0) {
+        delete ((O43B64 *)((LogoColorMenu *)s)->helpBox);
+        *(O43B64 **)((u8 *)&((LogoColorMenu *)s)->helpBox) = 0;
     }
-    if (*(O43B64 **)(s + 0x29a8) != 0) {
-        delete *(O43B64 **)(s + 0x29a8);
-        *(O43B64 **)(s + 0x29a8) = 0;
+    if (((O43B64 *)((LogoColorMenu *)s)->panel29A8) != 0) {
+        delete ((O43B64 *)((LogoColorMenu *)s)->panel29A8);
+        *(O43B64 **)((u8 *)&((LogoColorMenu *)s)->panel29A8) = 0;
     }
-    if (*(O43B64 **)(s + 0x29ac) != 0) {
-        delete *(O43B64 **)(s + 0x29ac);
-        *(O43B64 **)(s + 0x29ac) = 0;
+    if (((O43B64 *)((LogoColorMenu *)s)->panel29AC) != 0) {
+        delete ((O43B64 *)((LogoColorMenu *)s)->panel29AC);
+        *(O43B64 **)((u8 *)&((LogoColorMenu *)s)->panel29AC) = 0;
     }
-    if (*(O43B64 **)(s + 0x29b0) != 0) {
-        delete *(O43B64 **)(s + 0x29b0);
-        *(O43B64 **)(s + 0x29b0) = 0;
+    if (((O43B64 *)((LogoColorMenu *)s)->panel29B0) != 0) {
+        delete ((O43B64 *)((LogoColorMenu *)s)->panel29B0);
+        *(O43B64 **)((u8 *)&((LogoColorMenu *)s)->panel29B0) = 0;
     }
-    if (*(O43B64 **)(s + 0x29c0) != 0) {
-        delete *(O43B64 **)(s + 0x29c0);
-        *(O43B64 **)(s + 0x29c0) = 0;
+    if (*(O43B64 **)((u8 *)&((LogoColorMenu *)s)->unk29C0) != 0) {
+        delete *(O43B64 **)((u8 *)&((LogoColorMenu *)s)->unk29C0);
+        *(O43B64 **)((u8 *)&((LogoColorMenu *)s)->unk29C0) = 0;
     }
-    if (*(O43B64 **)(s + 0x29b8) != 0) {
-        delete *(O43B64 **)(s + 0x29b8);
-        *(O43B64 **)(s + 0x29b8) = 0;
+    if (*(O43B64 **)((u8 *)&((LogoColorMenu *)s)->unk29B8) != 0) {
+        delete *(O43B64 **)((u8 *)&((LogoColorMenu *)s)->unk29B8);
+        *(O43B64 **)((u8 *)&((LogoColorMenu *)s)->unk29B8) = 0;
     }
-    if (*(O43B64 **)(s + 0x3600) != 0) {
-        delete *(O43B64 **)(s + 0x3600);
-        *(O43B64 **)(s + 0x3600) = 0;
+    if (*(O43B64 **)((u8 *)&((LogoColorMenu *)s)->unk3600) != 0) {
+        delete *(O43B64 **)((u8 *)&((LogoColorMenu *)s)->unk3600);
+        *(O43B64 **)((u8 *)&((LogoColorMenu *)s)->unk3600) = 0;
     }
     for (i = 0; i < 0xC; i++) {
         if (((S43B64 *)self)->many[i] != 0) {
@@ -332,7 +333,7 @@ extern "C" void LogoColorMenu_Update(void *arg0) {
     Obj43E68 *obj = (Obj43E68 *)arg0;
     Screen_Update(arg0);
     if (Input_IsAcceptPressed(0)) {
-        if (obj->vfB8(ListCursor_GetIndex((u8 *)arg0 + 0x293C))) {
+        if (obj->vfB8(ListCursor_GetIndex(((LogoColorMenu *)arg0)->obj293C))) {
             obj->vfDC();
             Screen_SetState(arg0, 7);
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
@@ -343,21 +344,21 @@ extern "C" void LogoColorMenu_Update(void *arg0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1002);
         }
     } else if (Input_IsLeftPressed(0)) {
-        if (ListCursor_MoveLeft((u8 *)arg0 + 0x293C)) {
+        if (ListCursor_MoveLeft(((LogoColorMenu *)arg0)->obj293C)) {
             LogoColorMenu_DrawCursor(arg0);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsRightPressed(0)) {
-        if (ListCursor_MoveRight((u8 *)arg0 + 0x293C)) {
+        if (ListCursor_MoveRight(((LogoColorMenu *)arg0)->obj293C)) {
             LogoColorMenu_DrawCursor(arg0);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsUpPressed(0)) {
-        ListCursor_MoveUp((u8 *)arg0 + 0x293C);
+        ListCursor_MoveUp(((LogoColorMenu *)arg0)->obj293C);
         LogoColorMenu_DrawCursor(arg0);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsDownPressed(0)) {
-        ListCursor_MoveDown((u8 *)arg0 + 0x293C);
+        ListCursor_MoveDown(((LogoColorMenu *)arg0)->obj293C);
         LogoColorMenu_DrawCursor(arg0);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     }
@@ -435,13 +436,13 @@ extern "C" void LogoColorMenu_Build(void *self_) {
     }
     Math_ClearVec4(&b);
     Layout_LoadPoint(&b, FILE_env_arrange_team_logocolor, 0x400000c0);
-    *(void **)(self + 0x29bc) = (void *)LogoLetters_Create((void *)Screen_GetLayer(self, 0xc));
-    Pane_SetRoot(*(void **)(self + 0x29bc), 0);
-    LogoLetters_SetMode(*(void **)(self + 0x29bc), 1);
-    Pane_SetPosXY(*(void **)(self + 0x29bc), b.x, b.y);
-    *(void **)(self + 0x29b8) = (void *)SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(self + 0x29b8), FILE_env_arrange_team_logocolor, 0x40001548);
-    tex = (void *)SurfBuilder_Build(*(void **)(self + 0x29b8), 1);
+    ((LogoColorMenu *)self)->unk29BC = (void *)LogoLetters_Create((void *)Screen_GetLayer(self, 0xc));
+    Pane_SetRoot(((LogoColorMenu *)self)->unk29BC, 0);
+    LogoLetters_SetMode(((LogoColorMenu *)self)->unk29BC, 1);
+    Pane_SetPosXY(((LogoColorMenu *)self)->unk29BC, b.x, b.y);
+    *(void **)((u8 *)&((LogoColorMenu *)self)->unk29B8) = (void *)SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup(*(void **)((u8 *)&((LogoColorMenu *)self)->unk29B8), FILE_env_arrange_team_logocolor, 0x40001548);
+    tex = (void *)SurfBuilder_Build(*(void **)((u8 *)&((LogoColorMenu *)self)->unk29B8), 1);
     Math_ClearVec4(&c);
     Math_ClearVec4(&d);
     Math_ClearVec4(&e);
@@ -469,32 +470,32 @@ extern "C" void LogoColorMenu_Build(void *self_) {
     ((s32 (*)(void *, s32, s32, s32))Screen_AddPictureGroup)(self, FILE_env_arrange_team_logocolor, 0x4000127c, 0xc);
     Math_ClearVec4(&g);
     Layout_LoadPoint(&g, FILE_env_arrange_team_logocolor, 0x400000f8);
-    *(void **)(self + 0x3600) = (void *)ColorNumberLabel_Create(Screen_GetLayer(self, 0xc));
-    Pane_SetRoot(*(void **)(self + 0x3600), 0);
-    Pane_SetPosXY(*(void **)(self + 0x3600), g.x, g.y);
-    ((s32 (*)(void *, s32))ColorNumberLabel_SetNumber)(*(void **)(self + 0x3600), 0);
+    *(void **)((u8 *)&((LogoColorMenu *)self)->unk3600) = (void *)ColorNumberLabel_Create(Screen_GetLayer(self, 0xc));
+    Pane_SetRoot(*(void **)((u8 *)&((LogoColorMenu *)self)->unk3600), 0);
+    Pane_SetPosXY(*(void **)((u8 *)&((LogoColorMenu *)self)->unk3600), g.x, g.y);
+    ((s32 (*)(void *, s32))ColorNumberLabel_SetNumber)(*(void **)((u8 *)&((LogoColorMenu *)self)->unk3600), 0);
     Math_ClearVec4(&h);
     Layout_LoadPoint(&h, FILE_env_arrange_team_logocolor, 0x400000bc);
-    *(s32 *)(self + 0x29c0) = (s32)TeamMark_CreateIn((void *)Screen_GetLayer(self, 0xc), -1);
-    Pane_SetRoot(*(void **)(self + 0x29c0), 0);
-    Pane_SetPosXY(*(void **)(self + 0x29c0), h.x, h.y);
+    ((LogoColorMenu *)self)->unk29C0 = (s32)TeamMark_CreateIn((void *)Screen_GetLayer(self, 0xc), -1);
+    Pane_SetRoot(*(void **)((u8 *)&((LogoColorMenu *)self)->unk29C0), 0);
+    Pane_SetPosXY(*(void **)((u8 *)&((LogoColorMenu *)self)->unk29C0), h.x, h.y);
     if (Match_IsSeasonMode()) {
-        TeamMark_ShowRecord(*(u8 **)(self + 0x29c0), record);
+        TeamMark_ShowRecord(*(u8 **)((u8 *)&((LogoColorMenu *)self)->unk29C0), record);
     } else {
-        TeamMark_ShowTeam(*(u8 **)(self + 0x29c0), season);
+        TeamMark_ShowTeam(*(u8 **)((u8 *)&((LogoColorMenu *)self)->unk29C0), season);
     }
     LogoColorMenu_BuildHelp(self);
-    *(void **)(self + 0x2938) = (void *)((s32 (*)(s32, s32))CursorFrame_New)(Screen_GetLayer(self, 0xc), 6);
-    Pane_SetRoot(*(void **)(self + 0x2938), 0);
-    (*(O44098 **)(self + 0x2938))->m2(0);
-    ((void(*)(void *, f32, f32))CursorFrame_SetSize)(*(void **)(self + 0x2938), 124.0f, 34.0f);
-    ListCursor_SetOrientation(self + 0x293c, 0);
-    ListCursor_SetCount(self + 0x293c, 0xc);
-    ListCursor_SetColumns(self + 0x293c, 6);
+    *(void **)((u8 *)&((LogoColorMenu *)self)->unk2938) = (void *)((s32 (*)(s32, s32))CursorFrame_New)(Screen_GetLayer(self, 0xc), 6);
+    Pane_SetRoot(*(void **)((u8 *)&((LogoColorMenu *)self)->unk2938), 0);
+    (*(O44098 **)((u8 *)&((LogoColorMenu *)self)->unk2938))->m2(0);
+    ((void(*)(void *, f32, f32))CursorFrame_SetSize)(*(void **)((u8 *)&((LogoColorMenu *)self)->unk2938), 124.0f, 34.0f);
+    ListCursor_SetOrientation(((LogoColorMenu *)self)->obj293C, 0);
+    ListCursor_SetCount(((LogoColorMenu *)self)->obj293C, 0xc);
+    ListCursor_SetColumns(((LogoColorMenu *)self)->obj293C, 6);
     if (!(record[0x1b] & 0x10)) {
-        ListCursor_SetIndex(self + 0x293c, 0);
+        ListCursor_SetIndex(((LogoColorMenu *)self)->obj293C, 0);
     } else {
-        ListCursor_SetIndex(self + 0x293c, record[0x19]);
+        ListCursor_SetIndex(((LogoColorMenu *)self)->obj293C, record[0x19]);
     }
 }
 #pragma force_active on
@@ -531,7 +532,7 @@ void LogoColorMenu_DrawPreview(void *arg0) {
 
 /* Tells which colour the cursor is on. */
 s32 LogoColorMenu_GetColor(void *arg0) {
-    return ListCursor_GetIndex((u8 *)arg0 + 0x293C);
+    return ListCursor_GetIndex(((LogoColorMenu *)arg0)->obj293C);
 }
 
 void *HelpBox_New(s32, s32, s32);
@@ -546,17 +547,17 @@ extern "C" void LogoColorMenu_BuildPanels(u8 *arg0) {
     Layout_LoadPoint(v, FILE_env_arrange_team_logocolor, 0x400000B0);
     ((LogoColorMenu *)arg0)->panel29A8 = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 5), 0);
     Pane_SetRoot(((LogoColorMenu *)arg0)->panel29A8, 0);
-    (*(V46924 **)(arg0 + 0x29A8))->v3C(*(f32 *)(c + 0x40), *(f32 *)(c + 0x44));
+    (((V46924 *)((LogoColorMenu *)arg0)->panel29A8))->v3C(*(f32 *)(c + 0x40), *(f32 *)(c + 0x44));
     Pane_SetPosXY(((LogoColorMenu *)arg0)->panel29A8, v[0], v[1]);
     Layout_LoadPoint(v, FILE_env_arrange_team_logocolor, 0x400000B4);
     ((LogoColorMenu *)arg0)->panel29AC = Screen_CreatePanel((void *)base, 0);
     Pane_SetRoot(((LogoColorMenu *)arg0)->panel29AC, 0);
-    (*(V46924 **)(arg0 + 0x29AC))->v3C(*(f32 *)(c + 0x48), *(f32 *)(c + 0x4C));
+    (((V46924 *)((LogoColorMenu *)arg0)->panel29AC))->v3C(*(f32 *)(c + 0x48), *(f32 *)(c + 0x4C));
     Pane_SetPosXY(((LogoColorMenu *)arg0)->panel29AC, v[0], v[1]);
     Layout_LoadPoint(v, FILE_env_arrange_team_logocolor, 0x400000B8);
     ((LogoColorMenu *)arg0)->panel29B0 = Screen_CreatePanel((void *)base, 1);
     Pane_SetRoot(((LogoColorMenu *)arg0)->panel29B0, 0);
-    (*(V46924 **)(arg0 + 0x29B0))->v3C(*(f32 *)(c + 0x50), *(f32 *)(c + 0x54));
+    (((V46924 *)((LogoColorMenu *)arg0)->panel29B0))->v3C(*(f32 *)(c + 0x50), *(f32 *)(c + 0x54));
     Pane_SetPosXY(((LogoColorMenu *)arg0)->panel29B0, v[0], v[1]);
 }
 #pragma cplusplus reset

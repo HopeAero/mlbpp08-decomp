@@ -27,13 +27,21 @@
 
 /* Strategy Menu: 0x36B0 bytes. */
 typedef struct StrategyMenu {
-    u8 pad0[0x293C];
+    /* 0000 */ u8 pad0[0x2938];
+    /* 2938 */ void *unk2938;
     /* 293C */ void *helpBox;
-    u8 pad2940[0x2E4];
+    /* 2940 */ void *unk2940;
+    /* 2944 */ u8 obj2944[0x6C];
+    /* 29B0 */ u8 obj29B0[0x70];
+    /* 2A20 */ u8 obj2A20[0x200];
+    /* 2C20 */ u8 obj2C20[0x4];
     /* 2C24 */ u8 flag;
-    u8 pad2C25[0xA7B];
+    /* 2C25 */ u8 pad2C25[0xFB];
+    /* 2D20 */ u8 obj2D20[0x800];
+    /* 3520 */ u8 obj3520[0x180];
     /* 36A0 */ s32 unk36A0;
-    u8 pad36A4[0xC];
+    /* 36A4 */ u8 unk36A4;
+    /* 36A5 */ u8 pad36A5[0xB];
 } StrategyMenu;
 extern void __destroy_arr(void *, void *, s32, s32);
 #pragma cplusplus on
@@ -177,17 +185,17 @@ s32 StrategyMenu_New(s32 arg0) {
 s32 StrategyMenu_Create(s32 arg0) {
     MenuScreen_Create((void *)arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_2A78);
-    ListCursor_Create((u8 *)arg0 + 0x2944);
-    ListCursor_Create((u8 *)arg0 + 0x29B0);
-    __construct_array((u8 *)arg0 + 0x2A20, Picture_Create, Picture_Destroy, 0x100, 2);
-    Picture_Create((u8 *)arg0 + 0x2C20);
-    __construct_array((u8 *)arg0 + 0x2D20, Picture_Create, Picture_Destroy, 0x100, 8);
-    __construct_array((u8 *)arg0 + 0x3520, StrategyOption_Create, StrategyOption_Destroy, 0x30, 8);
-    *(s32 *)(arg0 + 0x2938) = 0;
-    *(s32 *)(arg0 + 0x293C) = 0;
-    *(s32 *)(arg0 + 0x2940) = 0;
-    *(s32 *)(arg0 + 0x36A0) = 0;
-    *(u8 *)(arg0 + 0x36A4) = 0;
+    ListCursor_Create(((StrategyMenu *)arg0)->obj2944);
+    ListCursor_Create(((StrategyMenu *)arg0)->obj29B0);
+    __construct_array(((StrategyMenu *)arg0)->obj2A20, Picture_Create, Picture_Destroy, 0x100, 2);
+    Picture_Create(((StrategyMenu *)arg0)->obj2C20);
+    __construct_array(((StrategyMenu *)arg0)->obj2D20, Picture_Create, Picture_Destroy, 0x100, 8);
+    __construct_array(((StrategyMenu *)arg0)->obj3520, StrategyOption_Create, StrategyOption_Destroy, 0x30, 8);
+    *(s32 *)((s32)&((StrategyMenu *)arg0)->unk2938) = 0;
+    *(s32 *)((s32)&((StrategyMenu *)arg0)->helpBox) = 0;
+    *(s32 *)((s32)&((StrategyMenu *)arg0)->unk2940) = 0;
+    ((StrategyMenu *)arg0)->unk36A0 = 0;
+    ((StrategyMenu *)arg0)->unk36A4 = 0;
     return arg0;
 }
 
@@ -205,12 +213,12 @@ extern void __destroy_arr(void *, void *, s32, s32);
 /* Frees the strategy screen. */
 void *StrategyMenu_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        __destroy_arr((u8 *)arg0 + 0x3520, StrategyOption_Destroy, 0x30, 8);
-        __destroy_arr((u8 *)arg0 + 0x2D20, Picture_Destroy, 0x100, 8);
-        Picture_Destroy((u8 *)arg0 + 0x2C20, -1);
-        __destroy_arr((u8 *)arg0 + 0x2A20, Picture_Destroy, 0x100, 2);
-        ListCursor_Destroy((u8 *)arg0 + 0x29B0, -1);
-        ListCursor_Destroy((u8 *)arg0 + 0x2944, -1);
+        __destroy_arr(((StrategyMenu *)arg0)->obj3520, StrategyOption_Destroy, 0x30, 8);
+        __destroy_arr(((StrategyMenu *)arg0)->obj2D20, Picture_Destroy, 0x100, 8);
+        Picture_Destroy(((StrategyMenu *)arg0)->obj2C20, -1);
+        __destroy_arr(((StrategyMenu *)arg0)->obj2A20, Picture_Destroy, 0x100, 2);
+        ListCursor_Destroy(((StrategyMenu *)arg0)->obj29B0, -1);
+        ListCursor_Destroy(((StrategyMenu *)arg0)->obj2944, -1);
         MenuScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -228,17 +236,17 @@ extern "C" void StrategyMenu_Init(VObjD0 *arg0) {
 #pragma cplusplus on
 /* Frees the parts of the strategy screen when it closes. */
 extern "C" void StrategyMenu_Release(void *arg0) {
-    if (*(VObj **)((char *)arg0 + 0x2938) != 0) {
-        delete *(VObj **)((char *)arg0 + 0x2938);
-        *(VObj **)((char *)arg0 + 0x2938) = 0;
+    if (((VObj *)((StrategyMenu *)arg0)->unk2938) != 0) {
+        delete ((VObj *)((StrategyMenu *)arg0)->unk2938);
+        *(VObj **)((u8 *)&((StrategyMenu *)arg0)->unk2938) = 0;
     }
-    if (*(VObj **)((char *)arg0 + 0x293C) != 0) {
-        delete *(VObj **)((char *)arg0 + 0x293C);
-        *(VObj **)((char *)arg0 + 0x293C) = 0;
+    if (((VObj *)((StrategyMenu *)arg0)->helpBox) != 0) {
+        delete ((VObj *)((StrategyMenu *)arg0)->helpBox);
+        *(VObj **)((u8 *)&((StrategyMenu *)arg0)->helpBox) = 0;
     }
-    if (*(VObj **)((char *)arg0 + 0x2940) != 0) {
-        delete *(VObj **)((char *)arg0 + 0x2940);
-        *(VObj **)((char *)arg0 + 0x2940) = 0;
+    if (((VObj *)((StrategyMenu *)arg0)->unk2940) != 0) {
+        delete ((VObj *)((StrategyMenu *)arg0)->unk2940);
+        *(VObj **)((u8 *)&((StrategyMenu *)arg0)->unk2940) = 0;
     }
     fn_1_E4D1C(arg0);
 }
@@ -443,12 +451,12 @@ extern "C" void StrategyMenu_BuildParts(void *arg0) {
     StrategyMenu_BuildOptions(arg0);
     StrategyMenu_BuildHelp(arg0);
     obj = (VObj *)CursorFrame_New((void *)Screen_GetLayer(arg0, 10), 6);
-    *(VObj **)((char *)arg0 + 0x2938) = obj;
+    *(VObj **)((u8 *)&((StrategyMenu *)arg0)->unk2938) = obj;
     Pane_SetRoot(obj, 0);
-    obj = *(VObj **)((char *)arg0 + 0x2938);
+    obj = ((VObj *)((StrategyMenu *)arg0)->unk2938);
     obj->vf10(0);
-    ListCursor_InitLine((char *)arg0 + 0x2944, 2, 0, 0);
-    ListCursor_InitLine((char *)arg0 + 0x29B0, 8, 0, 0);
+    ListCursor_InitLine(((StrategyMenu *)arg0)->obj2944, 2, 0, 0);
+    ListCursor_InitLine(((StrategyMenu *)arg0)->obj29B0, 8, 0, 0);
 }
 
 #pragma cplusplus on
@@ -492,9 +500,18 @@ extern "C" void StrategyMenu_KeepSettings(u8 *arg0) {
 }
 #pragma cplusplus reset
 
+typedef struct StrategyOption {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ u32 *unkC;
+    /* 0010 */ void *unk10;
+    /* 0014 */ u8 pad14[0xC];
+    /* 0020 */ u8 obj20[0x4];
+} StrategyOption;
 /* Tells the value chosen in a setting. */
 s32 StrategyOption_GetValue(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 8);
+    return ((StrategyOption *)arg0)->unk8;
 }
 
 /* Reads the settings of the team again, undoing the changes. */
@@ -511,17 +528,17 @@ extern "C" void StrategyMenu_DrawCursor(void *a0) {
     u8 *arg0 = (u8 *)a0;
     f32 pos[4] __attribute__((aligned(16)));
     f32 v1[4] __attribute__((aligned(16)));
-    (*(VObj **)(arg0 + 0x2938))->vf10(1);
+    (((VObj *)((StrategyMenu *)arg0)->unk2938))->vf10(1);
     Math_ClearVec4(pos);
-    if (*(s32 *)(arg0 + 0x36A0) == 0) {
-        CursorFrame_SetSize(*(void **)(arg0 + 0x2938), 65.0f, 45.0f);
-        Pane_GetWorldPos(v1, arg0 + (s32)ListCursor_GetIndex(arg0 + 0x2944) * 256 + 0x2A20);
+    if (((StrategyMenu *)arg0)->unk36A0 == 0) {
+        CursorFrame_SetSize(((StrategyMenu *)arg0)->unk2938, 65.0f, 45.0f);
+        Pane_GetWorldPos(v1, arg0 + (s32)ListCursor_GetIndex(((StrategyMenu *)arg0)->obj2944) * 256 + 0x2A20);
         Math_CopyVec4_F118(pos, v1);
-    } else if (*(s32 *)(arg0 + 0x36A0) == 1) {
-        CursorFrame_SetSize(*(void **)(arg0 + 0x2938), 119.0f, 28.0f);
-        Math_CopyVec4_F118(pos, StrategyOption_GetCursorPlace(arg0 + (s32)ListCursor_GetIndex(arg0 + 0x29B0) * 0x30 + 0x3520));
+    } else if (((StrategyMenu *)arg0)->unk36A0 == 1) {
+        CursorFrame_SetSize(((StrategyMenu *)arg0)->unk2938, 119.0f, 28.0f);
+        Math_CopyVec4_F118(pos, StrategyOption_GetCursorPlace(arg0 + (s32)ListCursor_GetIndex(((StrategyMenu *)arg0)->obj29B0) * 0x30 + 0x3520));
     }
-    Pane_SetPosXY(*(void **)(arg0 + 0x2938), pos[0], pos[1]);
+    Pane_SetPosXY(((StrategyMenu *)arg0)->unk2938, pos[0], pos[1]);
     StrategyMenu_DrawHelp(arg0);
 }
 #pragma cplusplus reset
@@ -531,7 +548,7 @@ extern "C" void StrategyMenu_DrawCursor(void *a0) {
 const f32 lbl_1_rodata_6A0[2] = { 0.0f, 1.0f };
 /* Gives the place of the cursor for a setting. */
 void *StrategyOption_GetCursorPlace(void *arg0) {
-    return (char *)arg0 + 0x20;
+    return ((StrategyOption *)arg0)->obj20;
 }
 
 #pragma cplusplus on
@@ -664,10 +681,10 @@ void StrategyMenu_DrawHelp(u8 *arg0) {
     void *p = 0;
     switch (((StrategyMenu *)arg0)->unk36A0) {
         case 0:
-            p = Arrange_GetHelpText(lbl_1_rodata_688[(s32)ListCursor_GetIndex(arg0 + 0x2944)]);
+            p = Arrange_GetHelpText(lbl_1_rodata_688[(s32)ListCursor_GetIndex(((StrategyMenu *)arg0)->obj2944)]);
             break;
         case 1: {
-            s32 idx = (s32)ListCursor_GetIndex(arg0 + 0x29B0);
+            s32 idx = (s32)ListCursor_GetIndex(((StrategyMenu *)arg0)->obj29B0);
             s32 sub = StrategyOption_GetValue(StrategyMenu_GetOption(arg0, idx));
             p = Arrange_GetHelpText(s_help_24ABC[idx][sub]);
             break;
@@ -689,39 +706,39 @@ void StrategyOption_Draw(void *arg0);
 /* Prepares an empty setting of the strategy screen. */
 void *StrategyOption_Create(void *arg0) {
     *(void **)arg0 = ((u8 *)lbl_1_data_2B58);
-    Math_ClearVec4((char *)arg0 + 0x20);
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 0;
-    *(u32 **)((char *)arg0 + 0xC) = 0;
-    *(void **)((char *)arg0 + 0x10) = 0;
+    Math_ClearVec4(((StrategyOption *)arg0)->obj20);
+    ((StrategyOption *)arg0)->unk4 = 0;
+    ((StrategyOption *)arg0)->unk8 = 0;
+    ((StrategyOption *)arg0)->unkC = 0;
+    ((StrategyOption *)arg0)->unk10 = 0;
     return arg0;
 }
 
 /* Gives a setting its pictures, how many values it has and the place of its cursor. */
 void StrategyOption_Set(void *arg0, void *arg1, u32 *arg2, s32 arg3, void *arg4) {
-    *(void **)((char *)arg0 + 0x10) = arg1;
-    *(u32 **)((char *)arg0 + 0xC) = arg2;
-    *(s32 *)((char *)arg0 + 4) = arg3;
-    Math_CopyVec4_F118((char *)arg0 + 0x20, arg4);
+    ((StrategyOption *)arg0)->unk10 = arg1;
+    ((StrategyOption *)arg0)->unkC = arg2;
+    ((StrategyOption *)arg0)->unk4 = arg3;
+    Math_CopyVec4_F118(((StrategyOption *)arg0)->obj20, arg4);
 }
 
 /* Goes on to the next value of a setting, and after the last one to the first. */
 void StrategyOption_NextValue(void *arg0) {
-    *(s32 *)((char *)arg0 + 8) = (*(s32 *)((char *)arg0 + 8) + 1) % *(s32 *)((char *)arg0 + 4);
+    ((StrategyOption *)arg0)->unk8 = (((StrategyOption *)arg0)->unk8 + 1) % ((StrategyOption *)arg0)->unk4;
     StrategyOption_Draw(arg0);
 }
 
 /* Sets the value of a setting and draws it. */
 void StrategyOption_SetValue(void *arg0, s32 arg1) {
-    *(s32 *)((char *)arg0 + 8) = arg1;
+    ((StrategyOption *)arg0)->unk8 = arg1;
     StrategyOption_Draw(arg0);
 }
 
 /* Shows the picture of the value of a setting. */
 void StrategyOption_Draw(void *arg0) {
-    Picture_SetAutoPos(*(void **)((char *)arg0 + 0x10), 0);
-    Picture_Load(*(void **)((char *)arg0 + 0x10), FILE_env_arrange_appoint_teamplan,
-        (*(u32 **)((char *)arg0 + 0xC))[*(s32 *)((char *)arg0 + 8)]);
+    Picture_SetAutoPos(((StrategyOption *)arg0)->unk10, 0);
+    Picture_Load(((StrategyOption *)arg0)->unk10, FILE_env_arrange_appoint_teamplan,
+        (((StrategyOption *)arg0)->unkC)[((StrategyOption *)arg0)->unk8]);
 }
 
 extern void Screen_EndSheet(void *);

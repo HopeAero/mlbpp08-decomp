@@ -16,7 +16,10 @@ typedef struct PlayerSearchChoiceList {
     /* 000 */ void *vtable;
     u8 pad4[0x8AC];
     /* 8B0 */ void *unk8B0;
-    u8 pad8B4[0x368];
+    /* 08B4 */ u8 obj8B4[0x120];
+    /* 09D4 */ u8 obj9D4[0x120];
+    /* 0AF4 */ u8 objAF4[0x120];
+    /* 0C14 */ u8 objC14[0x8];
     /* C1C */ s32 unkC1C;
 } PlayerSearchChoiceList;
 
@@ -26,10 +29,12 @@ typedef struct SearchChoiceNodeList {
     /* 004 */ s32 unk4;
     /* 008 */ s32 unk8;
     /* 00C */ s32 unkC;
-    u8 pad10[0x4];
+    /* 0010 */ u8 obj10[0x4];
     /* 014 */ void *unk14;
     /* 018 */ void *unk18;
     u8 pad1C[0xF0];
+    /* 010C */ u8 pad10C[0x10];
+    /* 011C */ u32 unk11C;
 } SearchChoiceNodeList;
 
 extern void *lbl_1_data_14D9F0[];
@@ -82,16 +87,16 @@ void *PlayerSearchChoiceList_Create(void *arg0, void *arg1) {
     ScrollList_Create(arg0, 0);
     ((PlayerSearchChoiceList *)arg0)->unk8B0 = arg1;
     ((PlayerSearchChoiceList *)arg0)->vtable = ((u8 *)lbl_1_data_14D9F0);
-    CardEntryList_Create((u8 *)arg0 + 0x8B4);
-    SearchChoiceNodeList_Create((u8 *)arg0 + 0x9D4);
-    SearchChoiceNodeList_Create((u8 *)arg0 + 0xAF4);
+    CardEntryList_Create(((PlayerSearchChoiceList *)arg0)->obj8B4);
+    SearchChoiceNodeList_Create(((PlayerSearchChoiceList *)arg0)->obj9D4);
+    SearchChoiceNodeList_Create(((PlayerSearchChoiceList *)arg0)->objAF4);
     ((PlayerSearchChoiceList *)arg0)->unkC1C = 0;
-    memset((u8 *)arg0 + 0xC14, 0, 8);
+    memset(((PlayerSearchChoiceList *)arg0)->objC14, 0, 8);
     return arg0;
 }
 
 void *SearchChoiceNodeList_Create(void *arg0) {
-    M2C_FIELD(arg0, u32 *, 0x11C) = (u32)((u8 *)lbl_1_data_14DA60);
+    ((SearchChoiceNodeList *)arg0)->unk11C = (u32)((u8 *)lbl_1_data_14DA60);
     SearchChoiceNodeList_Init(arg0);
     return arg0;
 }
@@ -494,7 +499,7 @@ void *SearchChoiceNodeList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    SearchChoiceNodeList_InitBlock((char *)arg0 + 0x10);
+    SearchChoiceNodeList_InitBlock(((SearchChoiceNodeList *)arg0)->obj10);
     return arg0;
 }
 
@@ -504,9 +509,9 @@ void *SearchChoiceNodeList_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_14DACC);
         SearchChoiceNodeList_Clear(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        SearchChoiceNodeList_DestroyBlock((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((SearchChoiceNodeList *)arg0)->unk18) + 4) = 0;
+        *(int *)((u8 *)&((SearchChoiceNodeList *)arg0)->unk18) = 0;
+        SearchChoiceNodeList_DestroyBlock(((SearchChoiceNodeList *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -547,14 +552,14 @@ public:
 };
 extern "C" int SearchChoiceNodeList_Clear(SearchChoiceNodeList *self) {
     VObj5A0514 *p;
-    *(s32 *)(*(char **)((char *)self + 0x18) + 4) = 0;
-    *(s32 *)((char *)self + 0x18) = 0;
-    p = *(VObj5A0514 **)((char *)self + 0x14);
+    *(s32 *)(((char *)((SearchChoiceNodeList *)self)->unk18) + 4) = 0;
+    *(s32 *)((u8 *)&((SearchChoiceNodeList *)self)->unk18) = 0;
+    p = ((VObj5A0514 *)((SearchChoiceNodeList *)self)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    self->unk18 = (char *)self + 0x10;
-    self->unk14 = (char *)self + 0x10;
+    self->unk18 = ((SearchChoiceNodeList *)self)->obj10;
+    self->unk14 = ((SearchChoiceNodeList *)self)->obj10;
     self->unk4 = 0;
     self->unk8 = 1;
     self->unkC = 0;
@@ -572,7 +577,7 @@ int SearchChoiceNodeList_AddBlock(void *arg0) {
         return 0;
     }
     *(void **)((char *)node + 8) = self->unk18;
-    *(void **)((char *)node + 4) = (char *)self + 0x10;
+    *(void **)((char *)node + 4) = ((SearchChoiceNodeList *)self)->obj10;
     *(void **)((char *)self->unk18 + 4) = node;
     self->unk18 = node;
     self->unk8 += 1;
@@ -597,10 +602,10 @@ extern "C" void *SearchChoiceNodeList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VObj5A0638 *p;
         *(void **)arg0 = ((u32 *)lbl_1_data_14DAD8);
-        p = *(VObj5A0638 **)((char *)arg0 + 4);
+        p = *(VObj5A0638 **)((u8 *)&((SearchChoiceNodeList *)arg0)->unk4);
         if (p != 0) {
             delete p;
-            *(VObj5A0638 **)((char *)arg0 + 4) = 0;
+            *(VObj5A0638 **)((u8 *)&((SearchChoiceNodeList *)arg0)->unk4) = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }

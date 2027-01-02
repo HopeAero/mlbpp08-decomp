@@ -476,62 +476,102 @@ extern "C" void *RemotePanel_New(void *arg0, void *arg1) {
     return p;
 }
 
+typedef struct RemotePanel {
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ s32 unk38;
+    /* 003C */ f32 unk3C;
+    /* 0040 */ u8 unk40;
+    /* 0041 */ u8 pad41[0xF];
+    /* 0050 */ u8 obj50[0xE0];
+    /* 0130 */ void *unk130;
+    /* 0134 */ u8 pad134[0xC];
+    /* 0140 */ u8 obj140[0x100];
+    /* 0240 */ u8 obj240[0x11C];
+    /* 035C */ void *unk35C;
+    /* 0360 */ void *unk360;
+    /* 0364 */ s32 unk364;
+    /* 0368 */ s32 unk368;
+    /* 036C */ void *unk36C;
+    /* 0370 */ s32 unk370;
+    /* 0374 */ s32 unk374;
+    /* 0378 */ void *unk378;
+    /* 037C */ s32 unk37C;
+    /* 0380 */ void *unk380;
+    /* 0384 */ s32 unk384;
+    /* 0388 */ void *unk388;
+    /* 038C */ s32 unk38C;
+    /* 0390 */ s32 unk390;
+    /* 0394 */ void *unk394;
+    /* 0398 */ s32 unk398;
+    /* 039C */ u8 pad39C[0x4];
+    /* 03A0 */ u8 obj3A0[0x1C0];
+    /* 0560 */ u8 obj560[0x200];
+    /* 0760 */ u8 obj760[0x200];
+    /* 0960 */ u8 obj960[0x200];
+    /* 0B60 */ u8 objB60[0x200];
+    /* 0D60 */ u8 objD60[0x200];
+    /* 0F60 */ u8 objF60[0xE0];
+    /* 1040 */ void *unk1040;
+    /* 1044 */ u8 pad1044[0xC];
+    /* 1050 */ u8 obj1050[0x100];
+    /* 1150 */ u8 obj1150[0x4];
+} RemotePanel;
 extern void *lbl_1_data_ED90[];
 /* Prepares the empty help of the Remote. */
 void *RemotePanel_Create(void *arg0) {
     UpdateTask_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_ED90);
-    *(s32 *)((u8 *)arg0 + 0x38) = 0;
-    *(f32 *)((u8 *)arg0 + 0x3C) = 0.0f;
-    *(u8 *)((u8 *)arg0 + 0x40) = 0;
-    Pane_Create((u8 *)arg0 + 0x50);
-    *(s32 *)((u8 *)arg0 + 0x130) = 0;
-    Picture_Create((u8 *)arg0 + 0x140);
-    Picture_Create((u8 *)arg0 + 0x240);
-    *(s32 *)((u8 *)arg0 + 0x35C) = 0;
-    __construct_array((u8 *)arg0 + 0x3A0, (void *)Pane_Create, (void *)Pane_Destroy, 0xE0, 2);
-    __construct_array((u8 *)arg0 + 0x560, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 2);
-    __construct_array((u8 *)arg0 + 0x760, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 2);
-    __construct_array((u8 *)arg0 + 0x960, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 2);
-    __construct_array((u8 *)arg0 + 0xB60, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 2);
-    __construct_array((u8 *)arg0 + 0xD60, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 2);
-    Pane_Create((u8 *)arg0 + 0xF60);
-    *(s32 *)((u8 *)arg0 + 0x1040) = 0;
-    Picture_Create((u8 *)arg0 + 0x1050);
-    Picture_Create((u8 *)arg0 + 0x1150);
-    *(s32 *)((u8 *)arg0 + 0x360) = 0;
-    *(s32 *)((u8 *)arg0 + 0x36C) = 0;
-    *(s32 *)((u8 *)arg0 + 0x388) = 0;
-    *(s32 *)((u8 *)arg0 + 0x364) = 0;
-    *(s32 *)((u8 *)arg0 + 0x370) = 0;
-    *(s32 *)((u8 *)arg0 + 0x38C) = 0;
-    *(s32 *)((u8 *)arg0 + 0x368) = 0;
-    *(s32 *)((u8 *)arg0 + 0x374) = 0;
-    *(s32 *)((u8 *)arg0 + 0x390) = 0;
-    *(s32 *)((u8 *)arg0 + 0x378) = 0;
-    *(s32 *)((u8 *)arg0 + 0x380) = 0;
-    *(s32 *)((u8 *)arg0 + 0x394) = 0;
-    *(s32 *)((u8 *)arg0 + 0x37C) = 0;
-    *(s32 *)((u8 *)arg0 + 0x384) = 0;
-    *(s32 *)((u8 *)arg0 + 0x398) = 0;
+    ((RemotePanel *)arg0)->unk38 = 0;
+    ((RemotePanel *)arg0)->unk3C = 0.0f;
+    ((RemotePanel *)arg0)->unk40 = 0;
+    Pane_Create(((RemotePanel *)arg0)->obj50);
+    *(s32 *)((u8 *)&((RemotePanel *)arg0)->unk130) = 0;
+    Picture_Create(((RemotePanel *)arg0)->obj140);
+    Picture_Create(((RemotePanel *)arg0)->obj240);
+    *(s32 *)((u8 *)&((RemotePanel *)arg0)->unk35C) = 0;
+    __construct_array(((RemotePanel *)arg0)->obj3A0, (void *)Pane_Create, (void *)Pane_Destroy, 0xE0, 2);
+    __construct_array(((RemotePanel *)arg0)->obj560, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 2);
+    __construct_array(((RemotePanel *)arg0)->obj760, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 2);
+    __construct_array(((RemotePanel *)arg0)->obj960, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 2);
+    __construct_array(((RemotePanel *)arg0)->objB60, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 2);
+    __construct_array(((RemotePanel *)arg0)->objD60, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 2);
+    Pane_Create(((RemotePanel *)arg0)->objF60);
+    *(s32 *)((u8 *)&((RemotePanel *)arg0)->unk1040) = 0;
+    Picture_Create(((RemotePanel *)arg0)->obj1050);
+    Picture_Create(((RemotePanel *)arg0)->obj1150);
+    *(s32 *)((u8 *)&((RemotePanel *)arg0)->unk360) = 0;
+    *(s32 *)((u8 *)&((RemotePanel *)arg0)->unk36C) = 0;
+    *(s32 *)((u8 *)&((RemotePanel *)arg0)->unk388) = 0;
+    ((RemotePanel *)arg0)->unk364 = 0;
+    ((RemotePanel *)arg0)->unk370 = 0;
+    ((RemotePanel *)arg0)->unk38C = 0;
+    ((RemotePanel *)arg0)->unk368 = 0;
+    ((RemotePanel *)arg0)->unk374 = 0;
+    ((RemotePanel *)arg0)->unk390 = 0;
+    *(s32 *)((u8 *)&((RemotePanel *)arg0)->unk378) = 0;
+    *(s32 *)((u8 *)&((RemotePanel *)arg0)->unk380) = 0;
+    *(s32 *)((u8 *)&((RemotePanel *)arg0)->unk394) = 0;
+    ((RemotePanel *)arg0)->unk37C = 0;
+    ((RemotePanel *)arg0)->unk384 = 0;
+    ((RemotePanel *)arg0)->unk398 = 0;
     return arg0;
 }
 
 /* Frees the help of the Remote. */
 extern "C" void *RemotePanel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        Picture_Destroy((u8 *)arg0 + 0x1150, -1);
-        Picture_Destroy((u8 *)arg0 + 0x1050, -1);
-        Pane_Destroy((u8 *)arg0 + 0xF60, -1);
-        __destroy_arr((u8 *)arg0 + 0xD60, (void *)Picture_Destroy, 0x100, 2);
-        __destroy_arr((u8 *)arg0 + 0xB60, (void *)Picture_Destroy, 0x100, 2);
-        __destroy_arr((u8 *)arg0 + 0x960, (void *)Picture_Destroy, 0x100, 2);
-        __destroy_arr((u8 *)arg0 + 0x760, (void *)Picture_Destroy, 0x100, 2);
-        __destroy_arr((u8 *)arg0 + 0x560, (void *)Picture_Destroy, 0x100, 2);
-        __destroy_arr((u8 *)arg0 + 0x3A0, (void *)Pane_Destroy, 0xE0, 2);
-        Picture_Destroy((u8 *)arg0 + 0x240, -1);
-        Picture_Destroy((u8 *)arg0 + 0x140, -1);
-        Pane_Destroy((u8 *)arg0 + 0x50, -1);
+        Picture_Destroy(((RemotePanel *)arg0)->obj1150, -1);
+        Picture_Destroy(((RemotePanel *)arg0)->obj1050, -1);
+        Pane_Destroy(((RemotePanel *)arg0)->objF60, -1);
+        __destroy_arr(((RemotePanel *)arg0)->objD60, (void *)Picture_Destroy, 0x100, 2);
+        __destroy_arr(((RemotePanel *)arg0)->objB60, (void *)Picture_Destroy, 0x100, 2);
+        __destroy_arr(((RemotePanel *)arg0)->obj960, (void *)Picture_Destroy, 0x100, 2);
+        __destroy_arr(((RemotePanel *)arg0)->obj760, (void *)Picture_Destroy, 0x100, 2);
+        __destroy_arr(((RemotePanel *)arg0)->obj560, (void *)Picture_Destroy, 0x100, 2);
+        __destroy_arr(((RemotePanel *)arg0)->obj3A0, (void *)Pane_Destroy, 0xE0, 2);
+        Picture_Destroy(((RemotePanel *)arg0)->obj240, -1);
+        Picture_Destroy(((RemotePanel *)arg0)->obj140, -1);
+        Pane_Destroy(((RemotePanel *)arg0)->obj50, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -721,13 +761,13 @@ extern "C" void RemotePanel_Update(TeamMarks_B4A34 *self) {
 struct D54DC { virtual ~D54DC(); };
 /* Frees the pictures of the help of the Remote. */
 extern "C" void RemotePanel_FreeParts(u8 *self) {
-    if (*(D54DC **)(self + 0x130)) {
-        delete *(D54DC **)(self + 0x130);
-        *(D54DC **)(self + 0x130) = 0;
+    if (((D54DC *)((RemotePanel *)self)->unk130)) {
+        delete ((D54DC *)((RemotePanel *)self)->unk130);
+        *(D54DC **)((u8 *)&((RemotePanel *)self)->unk130) = 0;
     }
-    if (*(D54DC **)(self + 0x35C)) {
-        delete *(D54DC **)(self + 0x35C);
-        *(D54DC **)(self + 0x35C) = 0;
+    if (((D54DC *)((RemotePanel *)self)->unk35C)) {
+        delete ((D54DC *)((RemotePanel *)self)->unk35C);
+        *(D54DC **)((u8 *)&((RemotePanel *)self)->unk35C) = 0;
     }
     D54DC *none;
     u8 *p;
@@ -738,38 +778,38 @@ extern "C" void RemotePanel_FreeParts(u8 *self) {
     p = self;
     for (i = 0; i < 3; i++, p += 4) {
         none = 0;
-        if (*(D54DC **)(p + 0x360)) {
-            delete *(D54DC **)(p + 0x360);
-            *(D54DC **)(p + 0x360) = none;
+        if (((D54DC *)((RemotePanel *)p)->unk360)) {
+            delete ((D54DC *)((RemotePanel *)p)->unk360);
+            *(D54DC **)((u8 *)&((RemotePanel *)p)->unk360) = none;
         }
-        if (*(D54DC **)(p + 0x36C)) {
-            delete *(D54DC **)(p + 0x36C);
-            *(D54DC **)(p + 0x36C) = none;
+        if (((D54DC *)((RemotePanel *)p)->unk36C)) {
+            delete ((D54DC *)((RemotePanel *)p)->unk36C);
+            *(D54DC **)((u8 *)&((RemotePanel *)p)->unk36C) = none;
         }
-        if (*(D54DC **)(p + 0x388)) {
-            delete *(D54DC **)(p + 0x388);
-            *(D54DC **)(p + 0x388) = none;
+        if (((D54DC *)((RemotePanel *)p)->unk388)) {
+            delete ((D54DC *)((RemotePanel *)p)->unk388);
+            *(D54DC **)((u8 *)&((RemotePanel *)p)->unk388) = none;
         }
     }
     q = self;
     for (j = 0; j < 2; j++, q += 4) {
         none2 = 0;
-        if (*(D54DC **)(q + 0x378)) {
-            delete *(D54DC **)(q + 0x378);
-            *(D54DC **)(q + 0x378) = none2;
+        if (((D54DC *)((RemotePanel *)q)->unk378)) {
+            delete ((D54DC *)((RemotePanel *)q)->unk378);
+            *(D54DC **)((u8 *)&((RemotePanel *)q)->unk378) = none2;
         }
-        if (*(D54DC **)(q + 0x380)) {
-            delete *(D54DC **)(q + 0x380);
-            *(D54DC **)(q + 0x380) = none2;
+        if (((D54DC *)((RemotePanel *)q)->unk380)) {
+            delete ((D54DC *)((RemotePanel *)q)->unk380);
+            *(D54DC **)((u8 *)&((RemotePanel *)q)->unk380) = none2;
         }
-        if (*(D54DC **)(q + 0x394)) {
-            delete *(D54DC **)(q + 0x394);
-            *(D54DC **)(q + 0x394) = none2;
+        if (((D54DC *)((RemotePanel *)q)->unk394)) {
+            delete ((D54DC *)((RemotePanel *)q)->unk394);
+            *(D54DC **)((u8 *)&((RemotePanel *)q)->unk394) = none2;
         }
     }
-    if (*(D54DC **)(self + 0x1040)) {
-        delete *(D54DC **)(self + 0x1040);
-        *(D54DC **)(self + 0x1040) = 0;
+    if (((D54DC *)((RemotePanel *)self)->unk1040)) {
+        delete ((D54DC *)((RemotePanel *)self)->unk1040);
+        *(D54DC **)((u8 *)&((RemotePanel *)self)->unk1040) = 0;
     }
 }
 #pragma opt_propagation reset
@@ -882,37 +922,37 @@ extern u8 *gAtBat;
 extern "C" void RemotePanel_ShowSwingTiming(u8 *self) {
     s16 *p;
     s8 d;
-    *(f32 *)(self + 0x3c) = 60.0f;
+    ((RemotePanel *)self)->unk3C = 60.0f;
     d = (s8)((s8)gAtBat[0x376ae] - (s8)Pitch_GetInsideOutside());
     switch (d) {
-    default: Picture_Load(self + 0x1150, FILE_env_game_remopawa, 0x40000f5c); break;
-    case 1: case 2: Picture_Load(self + 0x1150, FILE_env_game_remopawa, 0x40000fec); break;
-    case 3: case 4: case 5: case 6: Picture_Load(self + 0x1150, FILE_env_game_remopawa, 0x40000fa4); break;
-    case 7: case 8: case 9: case 10: Picture_Load(self + 0x1150, FILE_env_game_remopawa, 0x40000ecc); break;
-    case 11: case 12: case 13: Picture_Load(self + 0x1150, FILE_env_game_remopawa, 0x40000f14); break;
-    case 14 ... 0x7f: Picture_Load(self + 0x1150, FILE_env_game_remopawa, 0x40000e84); break;
+    default: Picture_Load(((RemotePanel *)self)->obj1150, FILE_env_game_remopawa, 0x40000f5c); break;
+    case 1: case 2: Picture_Load(((RemotePanel *)self)->obj1150, FILE_env_game_remopawa, 0x40000fec); break;
+    case 3: case 4: case 5: case 6: Picture_Load(((RemotePanel *)self)->obj1150, FILE_env_game_remopawa, 0x40000fa4); break;
+    case 7: case 8: case 9: case 10: Picture_Load(((RemotePanel *)self)->obj1150, FILE_env_game_remopawa, 0x40000ecc); break;
+    case 11: case 12: case 13: Picture_Load(((RemotePanel *)self)->obj1150, FILE_env_game_remopawa, 0x40000f14); break;
+    case 14 ... 0x7f: Picture_Load(((RemotePanel *)self)->obj1150, FILE_env_game_remopawa, 0x40000e84); break;
     }
     if (gGameState[0xe] == 1) {
         if (gMatch->leftBatter == 0) {
             p = Layout_GetPlace(FILE_env_game_remopawa, 0x400000a0);
-            Pane_SetPosXY(self + 0x1050, p[0], p[1]);
+            Pane_SetPosXY(((RemotePanel *)self)->obj1050, p[0], p[1]);
             p = Layout_GetPlace(FILE_env_game_remopawa, 0x400000a4);
             Pane_SetPosXY(self + 0x1150, p[0], p[1]);
         } else {
             p = Layout_GetPlace(FILE_env_game_remopawa, 0x400000a8);
-            Pane_SetPosXY(self + 0x1050, p[0], p[1]);
+            Pane_SetPosXY(((RemotePanel *)self)->obj1050, p[0], p[1]);
             p = Layout_GetPlace(FILE_env_game_remopawa, 0x400000ac);
             Pane_SetPosXY(self + 0x1150, p[0], p[1]);
         }
     } else {
         if (gMatch->leftBatter == 0) {
             p = Layout_GetPlace(FILE_env_game_remopawa, 0x400000a0);
-            Pane_SetPosXY(self + 0x1050, p[0], p[1]);
+            Pane_SetPosXY(((RemotePanel *)self)->obj1050, p[0], p[1]);
             p = Layout_GetPlace(FILE_env_game_remopawa, 0x400000a4);
             Pane_SetPosXY(self + 0x1150, p[0], p[1]);
         } else {
             p = Layout_GetPlace(FILE_env_game_remopawa, 0x400000a8);
-            Pane_SetPosXY(self + 0x1050, p[0], p[1]);
+            Pane_SetPosXY(((RemotePanel *)self)->obj1050, p[0], p[1]);
             p = Layout_GetPlace(FILE_env_game_remopawa, 0x400000ac);
             Pane_SetPosXY(self + 0x1150, p[0], p[1]);
         }

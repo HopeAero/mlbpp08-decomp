@@ -24,7 +24,8 @@
 
 /* Field Bat: 0x140 bytes. */
 typedef struct FieldBat {
-    u8 pad0[0x130];
+    /* 0000 */ u8 pad0[0x110];
+    /* 0110 */ u8 obj110[0x20];
     /* 130 */ void *unk130;
     /* 134 */ s32 shape;
     /* 138 */ s32 type;
@@ -217,62 +218,117 @@ int Model_AreFacesOn(void) {
     return lbl_1_data_26178[0];
 }
 
+typedef struct DressedModel {
+    /* 0000 */ u8 pad0[0x1B70];
+    /* 1B70 */ s32 unk1B70;
+    /* 1B74 */ s32 unk1B74;
+    /* 1B78 */ s32 unk1B78;
+    /* 1B7C */ s32 unk1B7C;
+    /* 1B80 */ s32 unk1B80;
+    /* 1B84 */ s32 unk1B84;
+    /* 1B88 */ s32 unk1B88;
+    /* 1B8C */ s32 unk1B8C;
+    /* 1B90 */ s32 unk1B90;
+    /* 1B94 */ s32 unk1B94;
+    /* 1B98 */ s32 unk1B98;
+    /* 1B9C */ s32 unk1B9C;
+    /* 1BA0 */ s32 unk1BA0;
+    /* 1BA4 */ s32 unk1BA4;
+    /* 1BA8 */ s32 unk1BA8;
+    /* 1BAC */ s32 unk1BAC;
+    /* 1BB0 */ s32 unk1BB0;
+    /* 1BB4 */ s32 unk1BB4;
+    /* 1BB8 */ s32 unk1BB8;
+    /* 1BBC */ s32 unk1BBC;
+    /* 1BC0 */ s32 unk1BC0;
+    /* 1BC4 */ u8 unk1BC4;
+    /* 1BC5 */ u8 unk1BC5;
+    /* 1BC6 */ u8 unk1BC6;
+    /* 1BC7 */ u8 unk1BC7;
+    /* 1BC8 */ u8 unk1BC8;
+    /* 1BC9 */ u8 pad1BC9[0x3];
+    /* 1BCC */ s32 unk1BCC;
+    /* 1BD0 */ s32 unk1BD0;
+    /* 1BD4 */ u8 unk1BD4;
+    /* 1BD5 */ u8 unk1BD5;
+    /* 1BD6 */ u8 pad1BD6[0x2];
+    /* 1BD8 */ void *unk1BD8;
+    /* 1BDC */ s32 unk1BDC;
+    /* 1BE0 */ s32 unk1BE0;
+    /* 1BE4 */ s32 unk1BE4;
+    /* 1BE8 */ void *unk1BE8;
+    /* 1BEC */ s32 unk1BEC;
+    /* 1BF0 */ s32 unk1BF0;
+    /* 1BF4 */ s32 unk1BF4;
+    /* 1BF8 */ s32 unk1BF8;
+    /* 1BFC */ s32 unk1BFC;
+    /* 1C00 */ s32 unk1C00;
+    /* 1C04 */ s32 unk1C04;
+    /* 1C08 */ u8 unk1C08;
+    /* 1C09 */ u8 unk1C09;
+    /* 1C0A */ u8 unk1C0A;
+    /* 1C0B */ u8 unk1C0B;
+    /* 1C0C */ void *unk1C0C;
+    /* 1C10 */ s32 unk1C10;
+    /* 1C14 */ s32 unk1C14;
+    /* 1C18 */ s32 unk1C18;
+} DressedModel;
 /* Creates a character that can be dressed: role, gear, hair, beard, glasses, face and uniform, all without
    choosing. */
 void *DressedModel_Create(void *arg0) {
     u8 *p = arg0;
     Model_Create(p);
     *(void **)p = ((u8 *)lbl_1_data_26330);
-    *(s32 *)(p + 0x1b70) = 1;
-    *(s32 *)(p + 0x1b74) = 1;
-    *(s32 *)(p + 0x1b78) = 0;
-    *(s32 *)(p + 0x1b7c) = 0;
-    *(s32 *)(p + 0x1b80) = 0;
-    *(s32 *)(p + 0x1b84) = 0;
-    *(s32 *)(p + 0x1b88) = 0;
-    *(s32 *)(p + 0x1b8c) = 0;
-    *(s32 *)(p + 0x1b90) = 0;
-    *(s32 *)(p + 0x1b94) = 0;
-    *(s32 *)(p + 0x1b98) = 0;
-    *(s32 *)(p + 0x1b9c) = 0;
-    *(s32 *)(p + 0x1ba0) = 0;
-    *(s32 *)(p + 0x1ba4) = 0;
-    *(s32 *)(p + 0x1ba8) = -1;
-    *(s32 *)(p + 0x1bac) = -1;
-    *(s32 *)(p + 0x1bb0) = -1;
-    *(s32 *)(p + 0x1bb4) = 0;
-    *(s32 *)(p + 0x1bb8) = -1;
-    *(s32 *)(p + 0x1bbc) = -1;
-    *(s32 *)(p + 0x1bc0) = 0;
-    *(u8 *)(p + 0x1bc4) = 1;
-    *(u8 *)(p + 0x1bc5) = 1;
-    *(u8 *)(p + 0x1bc6) = 1;
-    *(u8 *)(p + 0x1bc7) = 0;
-    *(u8 *)(p + 0x1bc8) = 1;
-    *(s32 *)(p + 0x1bcc) = 0x10;
-    *(s32 *)(p + 0x1bd0) = -1;
-    *(u8 *)(p + 0x1bd4) = 0;
-    *(u8 *)(p + 0x1bd5) = 0;
-    *(void **)(p + 0x1bd8) = lbl_1_data_1D95C;
-    *(s32 *)(p + 0x1bdc) = 0;
-    *(s32 *)(p + 0x1be0) = 0;
-    *(s32 *)(p + 0x1be4) = 0;
-    *(void **)(p + 0x1be8) = lbl_1_data_1D95C;
-    *(s32 *)(p + 0x1bec) = 0;
-    *(s32 *)(p + 0x1bf0) = 0;
-    *(s32 *)(p + 0x1bf4) = 0;
-    *(s32 *)(p + 0x1bf8) = -1;
-    *(s32 *)(p + 0x1bfc) = -1;
-    *(s32 *)(p + 0x1c00) = 0;
-    *(s32 *)(p + 0x1c04) = 0;
-    *(u8 *)(p + 0x1c08) = 0;
-    *(u8 *)(p + 0x1c09) = 0;
-    *(u8 *)(p + 0x1c0a) = 0;
-    *(u8 *)(p + 0x1c0b) = 0;
-    *(void **)(p + 0x1c0c) = lbl_1_data_1D95C;
-    *(s32 *)(p + 0x1c10) = 0;
-    *(s32 *)(p + 0x1c14) = 0;
-    *(s32 *)(p + 0x1c18) = 0;
+    ((DressedModel *)p)->unk1B70 = 1;
+    ((DressedModel *)p)->unk1B74 = 1;
+    ((DressedModel *)p)->unk1B78 = 0;
+    ((DressedModel *)p)->unk1B7C = 0;
+    ((DressedModel *)p)->unk1B80 = 0;
+    ((DressedModel *)p)->unk1B84 = 0;
+    ((DressedModel *)p)->unk1B88 = 0;
+    ((DressedModel *)p)->unk1B8C = 0;
+    ((DressedModel *)p)->unk1B90 = 0;
+    ((DressedModel *)p)->unk1B94 = 0;
+    ((DressedModel *)p)->unk1B98 = 0;
+    ((DressedModel *)p)->unk1B9C = 0;
+    ((DressedModel *)p)->unk1BA0 = 0;
+    ((DressedModel *)p)->unk1BA4 = 0;
+    ((DressedModel *)p)->unk1BA8 = -1;
+    ((DressedModel *)p)->unk1BAC = -1;
+    ((DressedModel *)p)->unk1BB0 = -1;
+    ((DressedModel *)p)->unk1BB4 = 0;
+    ((DressedModel *)p)->unk1BB8 = -1;
+    ((DressedModel *)p)->unk1BBC = -1;
+    ((DressedModel *)p)->unk1BC0 = 0;
+    ((DressedModel *)p)->unk1BC4 = 1;
+    ((DressedModel *)p)->unk1BC5 = 1;
+    ((DressedModel *)p)->unk1BC6 = 1;
+    ((DressedModel *)p)->unk1BC7 = 0;
+    ((DressedModel *)p)->unk1BC8 = 1;
+    ((DressedModel *)p)->unk1BCC = 0x10;
+    ((DressedModel *)p)->unk1BD0 = -1;
+    ((DressedModel *)p)->unk1BD4 = 0;
+    ((DressedModel *)p)->unk1BD5 = 0;
+    ((DressedModel *)p)->unk1BD8 = lbl_1_data_1D95C;
+    ((DressedModel *)p)->unk1BDC = 0;
+    ((DressedModel *)p)->unk1BE0 = 0;
+    ((DressedModel *)p)->unk1BE4 = 0;
+    ((DressedModel *)p)->unk1BE8 = lbl_1_data_1D95C;
+    ((DressedModel *)p)->unk1BEC = 0;
+    ((DressedModel *)p)->unk1BF0 = 0;
+    ((DressedModel *)p)->unk1BF4 = 0;
+    ((DressedModel *)p)->unk1BF8 = -1;
+    ((DressedModel *)p)->unk1BFC = -1;
+    ((DressedModel *)p)->unk1C00 = 0;
+    ((DressedModel *)p)->unk1C04 = 0;
+    ((DressedModel *)p)->unk1C08 = 0;
+    ((DressedModel *)p)->unk1C09 = 0;
+    ((DressedModel *)p)->unk1C0A = 0;
+    ((DressedModel *)p)->unk1C0B = 0;
+    ((DressedModel *)p)->unk1C0C = lbl_1_data_1D95C;
+    ((DressedModel *)p)->unk1C10 = 0;
+    ((DressedModel *)p)->unk1C14 = 0;
+    ((DressedModel *)p)->unk1C18 = 0;
     return p;
 }
 
@@ -666,7 +722,7 @@ extern "C" void DressedModel_SetVisible(void *self, int arg1) {
     VObj16745C *arg0 = (VObj16745C *)self;
     if (arg1 != 0) {
         Model_SetPiecesVisible(arg0, 1);
-        arg0->vf3C(M2C_FIELD(arg0, u8 *, 0x1BC8));
+        arg0->vf3C(((DressedModel *)arg0)->unk1BC8);
     } else {
         Model_SetPiecesVisible(arg0, 0);
         arg0->vf3C(0);
@@ -3259,7 +3315,7 @@ int FieldModel_Init(void *arg0) {
 /* Creates the bat of the plays in the field. */
 void *FieldBat_Create(FieldBat *self) {
     ModelNode_Init(self);
-    TextureSwap_Create((u8 *)self + 0x110);
+    TextureSwap_Create(((FieldBat *)self)->obj110);
     self->shape = 0;
     self->type = 0;
     return self;
@@ -3268,7 +3324,7 @@ void *FieldBat_Create(FieldBat *self) {
 /* Destroys the bat of the plays in the field. */
 void *FieldBat_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        TextureSwap_Destroy((u8 *)arg0 + 0x110, -1);
+        TextureSwap_Destroy(((FieldBat *)arg0)->obj110, -1);
         ModelNode_Destroy(arg0, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -3295,7 +3351,7 @@ extern "C" int FieldBat_Init(VObj16683C *arg0, s32 arg1) {
     Node3D_SetChanged(arg0, 0);
     p = (VObj16683C *)TextureSet_Create();
     ModelNode_SetTextureSet(arg0, p);
-    TextureSet_AddHook(p, (u8 *)arg0 + 0x110);
+    TextureSet_AddHook(p, ((FieldBat *)arg0)->obj110);
     if (p != 0) {
         p->vf08();
     }
@@ -3360,7 +3416,7 @@ void FieldBat_SetType(FieldBat *self, void *arg1_) {
     int arg1 = (int)arg1_;
     self->type = arg1;
     self->unk130 = FileData_LoadPalette(FILE_PWM_mdl_main_Common, lbl_1_data_26410[arg1]);
-    TextureSwap_SetPalettes((u8 *)self + 0x110, (s32)((u8 *)self + 0x130), 1);
+    TextureSwap_SetPalettes(((FieldBat *)self)->obj110, (s32)((u8 *)&((FieldBat *)self)->unk130), 1);
 }
 
 /* Gets which of the 13 bats the one of the plays in the field is. */
@@ -3582,11 +3638,19 @@ int MiiFaceModel_Init(void *arg0, void *arg1, s32 arg2) {
     return 1;
 }
 
+typedef struct CharacterViewModel {
+    /* 0000 */ u8 pad0[0x1B74];
+    /* 1B74 */ s32 unk1B74;
+    /* 1B78 */ s32 unk1B78;
+    /* 1B7C */ u8 pad1B7C[0xA4];
+    /* 1C20 */ u8 obj1C20[0x660];
+    /* 2280 */ u8 unk2280;
+} CharacterViewModel;
 /* Makes the character, with bat, of the small scene that shows one player. */
 void *CharacterViewModel_Create(u8 *arg0) {
     DressedModel_Create(arg0);
     *(void **)arg0 = lbl_1_data_26628;
-    BatModel_Create(arg0 + 0x1C20);
+    BatModel_Create(((CharacterViewModel *)arg0)->obj1C20);
     arg0[0x2280] = 1;
     arg0[0x1BD4] = 1;
     return arg0;
@@ -3595,7 +3659,7 @@ void *CharacterViewModel_Create(u8 *arg0) {
 /* Destroys the character of a menu scene, with its bat. */
 void *CharacterViewModel_Destroy(u8 *arg0, int arg1) {
     if (arg0 != 0) {
-        BatModel_Destroy(arg0 + 0x1C20, -1);
+        BatModel_Destroy(((CharacterViewModel *)arg0)->obj1C20, -1);
         DressedModel_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -3611,9 +3675,9 @@ int CharacterViewModel_Init(u8 *arg0, void *arg1) {
     s32 a;
     Model_Init(arg0);
     a = (s32)ModelSet_GetShadowLayer(arg1);
-    BatModel_Attach(arg0 + 0x1C20, ModelSet_GetModelLayer(arg1), a, 1);
+    BatModel_Attach(((CharacterViewModel *)arg0)->obj1C20, ModelSet_GetModelLayer(arg1), a, 1);
     Model_SetDetail(arg0, 0);
-    if (*(s32 *)(arg0 + 0x1B78) == 0) {
+    if (((CharacterViewModel *)arg0)->unk1B78 == 0) {
         BatModel_SetSide(arg0 + 0x1C20, 0);
     } else {
         BatModel_SetSide(arg0 + 0x1C20, 1);
@@ -3629,7 +3693,7 @@ void CharacterViewModel_PlaceBat(void *arg0) {
     extern void BatModel_SetTransform(void *, void *);
     u8 buf[0x30];
     Model_GetBoneTransform(buf, arg0, 0x12);
-    BatModel_SetTransform((u8 *)arg0 + 0x1C20, buf);
+    BatModel_SetTransform(((CharacterViewModel *)arg0)->obj1C20, buf);
 }
 
 #pragma cplusplus on
@@ -3637,10 +3701,10 @@ extern "C" void DressedModel_SetVisible(void *, int);
 extern "C" void Model_SetRoleAndGear(void *, int);
 /* Shows or hides the character of a menu scene; the bat is only shown with a batter. */
 extern "C" void CharacterViewModel_SetVisible(VObj16D498 *arg0, int arg1) {
-    if (arg1 != 0 && M2C_FIELD(arg0, s32 *, 0x1B74) == 1) {
-        ((VObj16D498 *)((u8 *)arg0 + 0x1C20))->vf10(M2C_FIELD(arg0, u8 *, 0x2280));
+    if (arg1 != 0 && ((CharacterViewModel *)arg0)->unk1B74 == 1) {
+        ((VObj16D498 *)(((CharacterViewModel *)arg0)->obj1C20))->vf10(((CharacterViewModel *)arg0)->unk2280);
     } else {
-        ((VObj16D498 *)((u8 *)arg0 + 0x1C20))->vf10(0);
+        ((VObj16D498 *)(((CharacterViewModel *)arg0)->obj1C20))->vf10(0);
     }
     DressedModel_SetVisible(arg0, arg1);
 }
@@ -3648,9 +3712,9 @@ extern "C" void CharacterViewModel_SetVisible(VObj16D498 *arg0, int arg1) {
 /* Chooses what the character of a menu scene is: batter, pitcher, fielder...; shows or hides the bat. */
 extern "C" void CharacterViewModel_SetRole(VObj16D498 *arg0, int arg1) {
     if (arg1 == 1) {
-        ((VObj16D498 *)((u8 *)arg0 + 0x1C20))->vf10(arg0->vf38());
+        ((VObj16D498 *)(((CharacterViewModel *)arg0)->obj1C20))->vf10(arg0->vf38());
     } else {
-        ((VObj16D498 *)((u8 *)arg0 + 0x1C20))->vf10(0);
+        ((VObj16D498 *)(((CharacterViewModel *)arg0)->obj1C20))->vf10(0);
     }
     Model_SetRoleAndGear(arg0, arg1);
 }
@@ -3665,50 +3729,55 @@ void Model_SetSide(void *arg0, s32 arg1);
 /* Chooses the hand of the character of a menu scene, also for its bat. */
 void CharacterViewModel_SetSide(void *arg0, s32 arg1) {
     if (arg1 == 0) {
-        BatModel_SetSide((u8 *)arg0 + 0x1C20, 0);
+        BatModel_SetSide(((CharacterViewModel *)arg0)->obj1C20, 0);
     } else {
-        BatModel_SetSide((u8 *)arg0 + 0x1C20, 1);
+        BatModel_SetSide(((CharacterViewModel *)arg0)->obj1C20, 1);
     }
     Model_SetSide(arg0, arg1);
 }
 
 /* Gives the character of a menu scene one of the 13 bats. */
 void CharacterViewModel_SetBatType(void *arg0, u32 arg1) {
-    BatModel_SetType((u8 *)arg0 + 0x1C20);
+    BatModel_SetType(((CharacterViewModel *)arg0)->obj1C20);
 }
 
 /* Shows or hides the shadow of the character of the small scene and of his bat. */
 void CharacterViewModel_SetShadowVisible(void *arg0, s32 arg1) {
-    BatModel_SetShadow((u8 *)arg0 + 0x1C20, arg1);
+    BatModel_SetShadow(((CharacterViewModel *)arg0)->obj1C20, arg1);
     Model_SetShadowVisible(arg0, arg1);
 }
 
 /* Tells at which height the shadows of the character of a menu scene and of its bat are. */
 void CharacterViewModel_SetShadowHeight(void *arg0, f32 arg1) {
-    BatModel_SetShadowHeight((u8 *)arg0 + 0x1C20, arg1);
+    BatModel_SetShadowHeight(((CharacterViewModel *)arg0)->obj1C20, arg1);
     Model_SetShadowHeight(arg0, arg1);
 }
 
 void BatModel_SetShadowDirection(void *arg0);
 /* Tells which way the light comes from for the character of a menu scene and its bat. */
 void CharacterViewModel_SetShadowDirection(void *arg0, s32 arg1) {
-    BatModel_SetShadowDirection((u8 *)arg0 + 0x1C20);
+    BatModel_SetShadowDirection(((CharacterViewModel *)arg0)->obj1C20);
     Model_SetShadowDirection(arg0, (void *)arg1);
 }
 
+typedef struct PieceModel {
+    /* 0000 */ u32 unk0;
+    /* 0004 */ u8 pad4[0x100];
+    /* 0104 */ u8 obj104[0x4];
+} PieceModel;
 /* Creates one of the loose pieces of a character: head, hand, hair, glasses. */
 void *PieceModel_Create(void *arg0) {
     extern void *lbl_1_data_26688[];
     ModelNode_Init(arg0);
-    M2C_FIELD(arg0, u32 *, 0) = (u32)((u8 *)lbl_1_data_26688);
-    PieceTextures_Create((u8 *)arg0 + 0x104);
+    ((PieceModel *)arg0)->unk0 = (u32)((u8 *)lbl_1_data_26688);
+    PieceTextures_Create(((PieceModel *)arg0)->obj104);
     return arg0;
 }
 
 /* Destroys one of the loose pieces of a character. */
 void *PieceModel_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        PieceTextures_Destroy((u8 *)arg0 + 0x104, -1);
+        PieceTextures_Destroy(((PieceModel *)arg0)->obj104, -1);
         ModelNode_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -3729,7 +3798,7 @@ extern "C" int PieceModel_Init(u8 *arg0, void *arg1_, s32 arg2, int arg3, int ar
     Node3D_SetChanged(arg0, 0);
     p = (VObj16683C *)TextureSet_Create();
     ModelNode_SetTextureSet(arg0, p);
-    TextureSet_AddHook(p, arg0 + 0x104);
+    TextureSet_AddHook(p, ((PieceModel *)arg0)->obj104);
     PieceTextures_Init(arg0 + 0x104, arg3, arg4, arg5);
     if (p != 0) {
         p->vf08();
@@ -3829,6 +3898,62 @@ int ModelStates_Init(void **arg0) {
 void ModelStates_Apply(struct Obj16D83C *arg0, void *arg1, int arg2) {
     ModelNode_SetRenderState(arg1, arg0->items[arg2]);
 }
+typedef struct Look {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ char *unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ int unkC;
+    /* 0010 */ s32 unk10;
+    /* 0014 */ u8 pad14[0x4];
+    /* 0018 */ s32 unk18;
+    /* 001C */ s32 unk1C;
+    /* 0020 */ s32 unk20;
+    /* 0024 */ s32 unk24;
+    /* 0028 */ s32 unk28;
+    /* 002C */ s32 unk2C;
+    /* 0030 */ s32 unk30;
+    /* 0034 */ s32 unk34;
+    /* 0038 */ s32 unk38;
+    /* 003C */ s32 unk3C;
+    /* 0040 */ s32 unk40;
+    /* 0044 */ s32 unk44;
+    /* 0048 */ u8 obj48[0x10];
+    /* 0058 */ u8 obj58[0x10];
+    /* 0068 */ u8 obj68[0x10];
+    /* 0078 */ u8 obj78[0x10];
+    /* 0088 */ u8 obj88[0x10];
+    /* 0098 */ u8 obj98[0x10];
+    /* 00A8 */ int unkA8;
+    /* 00AC */ int unkAC;
+    /* 00B0 */ int unkB0;
+    /* 00B4 */ int unkB4;
+    /* 00B8 */ u8 objB8[0x10];
+    /* 00C8 */ u8 objC8[0x10];
+    /* 00D8 */ u8 objD8[0x10];
+    /* 00E8 */ u8 objE8[0x10];
+    /* 00F8 */ u8 objF8[0x10];
+    /* 0108 */ u8 obj108[0x10];
+    /* 0118 */ u8 obj118[0x10];
+    /* 0128 */ int unk128;
+    /* 012C */ u8 obj12C[0x10];
+    /* 013C */ u8 obj13C[0x10];
+    /* 014C */ u8 obj14C[0x10];
+    /* 015C */ u8 obj15C[0x10];
+    /* 016C */ u8 obj16C[0x10];
+    /* 017C */ u8 obj17C[0x10];
+    /* 018C */ u8 obj18C[0x10];
+    /* 019C */ u8 obj19C[0x10];
+    /* 01AC */ u8 obj1AC[0x10];
+    /* 01BC */ u8 obj1BC[0x10];
+    /* 01CC */ u8 obj1CC[0x10];
+    /* 01DC */ u8 obj1DC[0x10];
+    /* 01EC */ u8 obj1EC[0x10];
+    /* 01FC */ char unk1FC;
+    /* 01FD */ char unk1FD;
+    /* 01FE */ char unk1FE;
+    /* 01FF */ u8 pad1FF[0x5];
+    /* 0204 */ s32 unk204;
+} Look;
 extern void PaletteSlot_Create();
 extern void PictureSlot_Create();
 extern void *lbl_1_data_266D8[];
@@ -3852,37 +3977,37 @@ void *Look_Create(void *arg0) {
     p[15] = -1;
     p[16] = -1;
     p[17] = -1;
-    PictureSlot_Create((u8 *)arg0 + 0x48);
-    PaletteSlot_Create((u8 *)arg0 + 0x58);
-    PictureSlot_Create((u8 *)arg0 + 0x68);
-    PictureSlot_Create((u8 *)arg0 + 0x78);
-    PaletteSlot_Create((u8 *)arg0 + 0x88);
-    PaletteSlot_Create((u8 *)arg0 + 0x98);
+    PictureSlot_Create(((Look *)arg0)->obj48);
+    PaletteSlot_Create(((Look *)arg0)->obj58);
+    PictureSlot_Create(((Look *)arg0)->obj68);
+    PictureSlot_Create(((Look *)arg0)->obj78);
+    PaletteSlot_Create(((Look *)arg0)->obj88);
+    PaletteSlot_Create(((Look *)arg0)->obj98);
     p[0xA8 / 4] = -1;
     p[0xAC / 4] = -1;
     p[0xB0 / 4] = -1;
     p[0xB4 / 4] = -1;
-    PaletteSlot_Create((u8 *)arg0 + 0xB8);
-    PictureSlot_Create((u8 *)arg0 + 0xC8);
-    PictureSlot_Create((u8 *)arg0 + 0xD8);
-    PictureSlot_Create((u8 *)arg0 + 0xE8);
-    PaletteSlot_Create((u8 *)arg0 + 0xF8);
-    PaletteSlot_Create((u8 *)arg0 + 0x108);
-    PaletteSlot_Create((u8 *)arg0 + 0x118);
+    PaletteSlot_Create(((Look *)arg0)->objB8);
+    PictureSlot_Create(((Look *)arg0)->objC8);
+    PictureSlot_Create(((Look *)arg0)->objD8);
+    PictureSlot_Create(((Look *)arg0)->objE8);
+    PaletteSlot_Create(((Look *)arg0)->objF8);
+    PaletteSlot_Create(((Look *)arg0)->obj108);
+    PaletteSlot_Create(((Look *)arg0)->obj118);
     p[0x128 / 4] = -1;
-    PaletteSlot_Create((u8 *)arg0 + 0x12C);
-    PaletteSlot_Create((u8 *)arg0 + 0x13C);
-    PaletteSlot_Create((u8 *)arg0 + 0x14C);
-    PaletteSlot_Create((u8 *)arg0 + 0x15C);
-    PictureSlot_Create((u8 *)arg0 + 0x16C);
-    PaletteSlot_Create((u8 *)arg0 + 0x17C);
-    PictureSlot_Create((u8 *)arg0 + 0x18C);
-    PaletteSlot_Create((u8 *)arg0 + 0x19C);
-    PictureSlot_Create((u8 *)arg0 + 0x1AC);
-    PaletteSlot_Create((u8 *)arg0 + 0x1BC);
-    PaletteSlot_Create((u8 *)arg0 + 0x1CC);
-    PaletteSlot_Create((u8 *)arg0 + 0x1DC);
-    PaletteSlot_Create((u8 *)arg0 + 0x1EC);
+    PaletteSlot_Create(((Look *)arg0)->obj12C);
+    PaletteSlot_Create(((Look *)arg0)->obj13C);
+    PaletteSlot_Create(((Look *)arg0)->obj14C);
+    PaletteSlot_Create(((Look *)arg0)->obj15C);
+    PictureSlot_Create(((Look *)arg0)->obj16C);
+    PaletteSlot_Create(((Look *)arg0)->obj17C);
+    PictureSlot_Create(((Look *)arg0)->obj18C);
+    PaletteSlot_Create(((Look *)arg0)->obj19C);
+    PictureSlot_Create(((Look *)arg0)->obj1AC);
+    PaletteSlot_Create(((Look *)arg0)->obj1BC);
+    PaletteSlot_Create(((Look *)arg0)->obj1CC);
+    PaletteSlot_Create(((Look *)arg0)->obj1DC);
+    PaletteSlot_Create(((Look *)arg0)->obj1EC);
     ((u8 *)arg0)[0x1FC] = 1;
     ((u8 *)arg0)[0x1FD] = 1;
     ((u8 *)arg0)[0x1FE] = 1;
@@ -3897,32 +4022,32 @@ void *Look_Destroy(void *arg0, s32 arg1) {
     void PaletteSlot_Destroy(void *, s32);
     void PictureSlot_Destroy(void *, s32);
     if (arg0 != 0) {
-        PaletteSlot_Destroy((u8 *)arg0 + 0x1EC, -1);
-        PaletteSlot_Destroy((u8 *)arg0 + 0x1DC, -1);
-        PaletteSlot_Destroy((u8 *)arg0 + 0x1CC, -1);
-        PaletteSlot_Destroy((u8 *)arg0 + 0x1BC, -1);
-        PictureSlot_Destroy((u8 *)arg0 + 0x1AC, -1);
-        PaletteSlot_Destroy((u8 *)arg0 + 0x19C, -1);
-        PictureSlot_Destroy((u8 *)arg0 + 0x18C, -1);
-        PaletteSlot_Destroy((u8 *)arg0 + 0x17C, -1);
-        PictureSlot_Destroy((u8 *)arg0 + 0x16C, -1);
-        PaletteSlot_Destroy((u8 *)arg0 + 0x15C, -1);
-        PaletteSlot_Destroy((u8 *)arg0 + 0x14C, -1);
-        PaletteSlot_Destroy((u8 *)arg0 + 0x13C, -1);
-        PaletteSlot_Destroy((u8 *)arg0 + 0x12C, -1);
-        PaletteSlot_Destroy((u8 *)arg0 + 0x118, -1);
-        PaletteSlot_Destroy((u8 *)arg0 + 0x108, -1);
-        PaletteSlot_Destroy((u8 *)arg0 + 0xF8, -1);
-        PictureSlot_Destroy((u8 *)arg0 + 0xE8, -1);
-        PictureSlot_Destroy((u8 *)arg0 + 0xD8, -1);
-        PictureSlot_Destroy((u8 *)arg0 + 0xC8, -1);
-        PaletteSlot_Destroy((u8 *)arg0 + 0xB8, -1);
-        PaletteSlot_Destroy((u8 *)arg0 + 0x98, -1);
-        PaletteSlot_Destroy((u8 *)arg0 + 0x88, -1);
-        PictureSlot_Destroy((u8 *)arg0 + 0x78, -1);
-        PictureSlot_Destroy((u8 *)arg0 + 0x68, -1);
-        PaletteSlot_Destroy((u8 *)arg0 + 0x58, -1);
-        PictureSlot_Destroy((u8 *)arg0 + 0x48, -1);
+        PaletteSlot_Destroy(((Look *)arg0)->obj1EC, -1);
+        PaletteSlot_Destroy(((Look *)arg0)->obj1DC, -1);
+        PaletteSlot_Destroy(((Look *)arg0)->obj1CC, -1);
+        PaletteSlot_Destroy(((Look *)arg0)->obj1BC, -1);
+        PictureSlot_Destroy(((Look *)arg0)->obj1AC, -1);
+        PaletteSlot_Destroy(((Look *)arg0)->obj19C, -1);
+        PictureSlot_Destroy(((Look *)arg0)->obj18C, -1);
+        PaletteSlot_Destroy(((Look *)arg0)->obj17C, -1);
+        PictureSlot_Destroy(((Look *)arg0)->obj16C, -1);
+        PaletteSlot_Destroy(((Look *)arg0)->obj15C, -1);
+        PaletteSlot_Destroy(((Look *)arg0)->obj14C, -1);
+        PaletteSlot_Destroy(((Look *)arg0)->obj13C, -1);
+        PaletteSlot_Destroy(((Look *)arg0)->obj12C, -1);
+        PaletteSlot_Destroy(((Look *)arg0)->obj118, -1);
+        PaletteSlot_Destroy(((Look *)arg0)->obj108, -1);
+        PaletteSlot_Destroy(((Look *)arg0)->objF8, -1);
+        PictureSlot_Destroy(((Look *)arg0)->objE8, -1);
+        PictureSlot_Destroy(((Look *)arg0)->objD8, -1);
+        PictureSlot_Destroy(((Look *)arg0)->objC8, -1);
+        PaletteSlot_Destroy(((Look *)arg0)->objB8, -1);
+        PaletteSlot_Destroy(((Look *)arg0)->obj98, -1);
+        PaletteSlot_Destroy(((Look *)arg0)->obj88, -1);
+        PictureSlot_Destroy(((Look *)arg0)->obj78, -1);
+        PictureSlot_Destroy(((Look *)arg0)->obj68, -1);
+        PaletteSlot_Destroy(((Look *)arg0)->obj58, -1);
+        PictureSlot_Destroy(((Look *)arg0)->obj48, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -3932,24 +4057,24 @@ void *Look_Destroy(void *arg0, s32 arg1) {
 
 /* Tells the look of a character which shared set of pieces it takes them from. */
 int Look_SetPieceSet(u8 *arg0, s32 arg1) {
-    *(s32 *)(arg0 + 4) = arg1;
+    *(s32 *)((u8 *)&((Look *)arg0)->unk4) = arg1;
     return 1;
 }
 
 /* Keeps which body a character has. */
 void Look_SetBody(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x8) = arg1;
+    ((Look *)arg0)->unk8 = arg1;
 }
 
 /* Gets the body in use, or the first one that is loaded. */
 u8 *Look_GetBodyPiece(u8 *arg0) {
-    s32 idx = *(s32 *)(arg0 + 8);
+    s32 idx = ((Look *)arg0)->unk8;
     u8 *base;
     u8 *p;
     if (idx != -1) {
-        return *(u8 **)(arg0 + 4) + idx * 0x14 + 4;
+        return ((u8 *)((Look *)arg0)->unk4) + idx * 0x14 + 4;
     }
-    base = *(u8 **)(arg0 + 4);
+    base = ((u8 *)((Look *)arg0)->unk4);
     p = base + 4;
     if (*(s32 *)(p + 8) != 0) return p;
     p = base + 0x18;
@@ -3994,15 +4119,17 @@ typedef struct PieceSet {
     Piece glasses[14];
     Piece rightEarring[1];
     Piece leftEarring[1];
+    /* 1120 */ u8 pad1120[0x3C4];
+    /* 14E4 */ u8 obj14E4[0x4];
 } PieceSet;
 /* The head in use, or the first one that is loaded. */
 Piece *Look_GetHeadgearPiece(void *self) {
     s32 i;
-    if (*(s32 *)((u8 *)self + 0xC) != -1) {
-        return &(*(PieceSet **)((u8 *)self + 4))->head[*(s32 *)((u8 *)self + 0xC)];
+    if (((s32)((Look *)self)->unkC) != -1) {
+        return &(((PieceSet *)((Look *)self)->unk4))->head[((s32)((Look *)self)->unkC)];
     }
     for (i = 0; i < 26; i++) {
-        Piece *p = &(*(PieceSet **)((u8 *)self + 4))->head[i];
+        Piece *p = &(((PieceSet *)((Look *)self)->unk4))->head[i];
         if (p->model != 0) {
             return p;
         }
@@ -4012,16 +4139,16 @@ Piece *Look_GetHeadgearPiece(void *self) {
 
 /* Keeps which head of a Success character is worn. */
 void Look_SetSpecialHead(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x10) = arg1;
+    ((Look *)arg0)->unk10 = arg1;
 }
 /* The head of a Success character in use, or the first one that is loaded. */
 Piece *Look_GetSpecialHeadPiece(void *self) {
     s32 i;
-    if (*(s32 *)((u8 *)self + 0x10) != -1) {
-        return &(*(PieceSet **)((u8 *)self + 4))->specialHead[*(s32 *)((u8 *)self + 0x10)];
+    if (((Look *)self)->unk10 != -1) {
+        return &(((PieceSet *)((Look *)self)->unk4))->specialHead[((Look *)self)->unk10];
     }
     for (i = 0; i < 16; i++) {
-        Piece *p = &(*(PieceSet **)((u8 *)self + 4))->specialHead[i];
+        Piece *p = &(((PieceSet *)((Look *)self)->unk4))->specialHead[i];
         if (p->model != 0) {
             return p;
         }
@@ -4036,17 +4163,17 @@ void Look_SetMiiFaceShown(void *arg0, s32 arg1) {
 
 /* Keeps whether the Success mask is worn. */
 void Look_SetSpecialMask(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x18) = arg1;
+    ((Look *)arg0)->unk18 = arg1;
 }
 
 /* Gets the Success mask, if it is loaded. */
 u8 *Look_GetSpecialMaskPiece(u8 *arg0) {
-    s32 idx = *(s32 *)(arg0 + 0x18);
+    s32 idx = ((Look *)arg0)->unk18;
     u8 *p;
     if (idx != -1) {
-        return *(u8 **)(arg0 + 4) + idx * 0x14 + 0x3C4;
+        return ((u8 *)((Look *)arg0)->unk4) + idx * 0x14 + 0x3C4;
     }
-    p = *(u8 **)(arg0 + 4) + 0x3C4;
+    p = ((u8 *)((Look *)arg0)->unk4) + 0x3C4;
     if (*(s32 *)(p + 8) != 0) {
         return p;
     }
@@ -4055,16 +4182,16 @@ u8 *Look_GetSpecialMaskPiece(u8 *arg0) {
 
 /* Keeps which right hand a character has. */
 void Look_SetRightHand(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
+    ((Look *)arg0)->unk1C = arg1;
 }
 /* The right hand in use, or the first one that is loaded. */
 Piece *Look_GetRightHandPiece(void *self) {
     s32 i;
-    if (*(s32 *)((u8 *)self + 0x1C) != -1) {
-        return &(*(PieceSet **)((u8 *)self + 4))->rightHand[*(s32 *)((u8 *)self + 0x1C)];
+    if (((Look *)self)->unk1C != -1) {
+        return &(((PieceSet *)((Look *)self)->unk4))->rightHand[((Look *)self)->unk1C];
     }
     for (i = 0; i < 14; i++) {
-        Piece *p = &(*(PieceSet **)((u8 *)self + 4))->rightHand[i];
+        Piece *p = &(((PieceSet *)((Look *)self)->unk4))->rightHand[i];
         if (p->model != 0) {
             return p;
         }
@@ -4074,16 +4201,16 @@ Piece *Look_GetRightHandPiece(void *self) {
 
 /* Keeps which left hand a character has. */
 void Look_SetLeftHand(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x20) = arg1;
+    ((Look *)arg0)->unk20 = arg1;
 }
 /* The left hand in use, or the first one that is loaded. */
 Piece *Look_GetLeftHandPiece(void *self) {
     s32 i;
-    if (*(s32 *)((u8 *)self + 0x20) != -1) {
-        return &(*(PieceSet **)((u8 *)self + 4))->leftHand[*(s32 *)((u8 *)self + 0x20)];
+    if (((Look *)self)->unk20 != -1) {
+        return &(((PieceSet *)((Look *)self)->unk4))->leftHand[((Look *)self)->unk20];
     }
     for (i = 0; i < 14; i++) {
-        Piece *p = &(*(PieceSet **)((u8 *)self + 4))->leftHand[i];
+        Piece *p = &(((PieceSet *)((Look *)self)->unk4))->leftHand[i];
         if (p->model != 0) {
             return p;
         }
@@ -4093,17 +4220,17 @@ Piece *Look_GetLeftHandPiece(void *self) {
 
 /* Keeps which right ear guard is worn. */
 void Look_SetRightEarGuard(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x24) = arg1;
+    ((Look *)arg0)->unk24 = arg1;
 }
 
 /* Gets the right ear guard in use, or the first one that is loaded. */
 void *Look_GetRightEarGuardPiece(void *arg0) {
     u8 *base;
     u8 *p;
-    if (M2C_FIELD(arg0, s32 *, 0x24) != -1) {
-        return (u8 *)M2C_FIELD(arg0, void **, 4) + M2C_FIELD(arg0, s32 *, 0x24) * 0x14 + 0x608;
+    if (((Look *)arg0)->unk24 != -1) {
+        return (u8 *)((void *)((Look *)arg0)->unk4) + ((Look *)arg0)->unk24 * 0x14 + 0x608;
     }
-    base = M2C_FIELD(arg0, u8 **, 4);
+    base = ((u8 *)((Look *)arg0)->unk4);
     p = base + 0x608;
     if (*(s32 *)(p + 8) != 0) return p;
     p = base + 0x61C;
@@ -4115,17 +4242,17 @@ void *Look_GetRightEarGuardPiece(void *arg0) {
 
 /* Keeps which left ear guard is worn. */
 void Look_SetLeftEarGuard(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x28) = arg1;
+    ((Look *)arg0)->unk28 = arg1;
 }
 
 /* Gets the left ear guard in use, or the first one that is loaded. */
 void *Look_GetLeftEarGuardPiece(void *arg0) {
     u8 *base;
     u8 *p;
-    if (M2C_FIELD(arg0, s32 *, 0x28) != -1) {
-        return (u8 *)M2C_FIELD(arg0, void **, 4) + M2C_FIELD(arg0, s32 *, 0x28) * 0x14 + 0x644;
+    if (((Look *)arg0)->unk28 != -1) {
+        return (u8 *)((void *)((Look *)arg0)->unk4) + ((Look *)arg0)->unk28 * 0x14 + 0x644;
     }
-    base = M2C_FIELD(arg0, u8 **, 4);
+    base = ((u8 *)((Look *)arg0)->unk4);
     p = base + 0x644;
     if (*(s32 *)(p + 8) != 0) return p;
     p = base + 0x658;
@@ -4137,17 +4264,17 @@ void *Look_GetLeftEarGuardPiece(void *arg0) {
 
 /* Keeps which piece is worn on the chest. */
 void Look_SetChestPiece(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x2C) = arg1;
+    ((Look *)arg0)->unk2C = arg1;
 }
 
 /* Gets the piece of the chest in use, or the first one that is loaded. */
 void *Look_GetChestPiece(void *arg0) {
     u8 *base;
     u8 *p;
-    if (M2C_FIELD(arg0, s32 *, 0x2C) != -1) {
-        return (u8 *)M2C_FIELD(arg0, void **, 4) + M2C_FIELD(arg0, s32 *, 0x2C) * 0x14 + 0x680;
+    if (((Look *)arg0)->unk2C != -1) {
+        return (u8 *)((void *)((Look *)arg0)->unk4) + ((Look *)arg0)->unk2C * 0x14 + 0x680;
     }
-    base = M2C_FIELD(arg0, u8 **, 4);
+    base = ((u8 *)((Look *)arg0)->unk4);
     p = base + 0x680;
     if (*(s32 *)(p + 8) != 0) return p;
     p = base + 0x694;
@@ -4169,12 +4296,12 @@ void *Look_GetChestPiece(void *arg0) {
 
 /* Keeps which hairstyle a character has. */
 void Look_SetHairStyle(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x30) = arg1;
+    ((Look *)arg0)->unk30 = arg1;
 }
 
 /* Keeps which of the four shapes the hair has: free, under a helmet by one side or the other, or under a mask. */
 void Look_SetHairShape(u8 *arg0, s32 arg1) {
-    *(s32 *)(arg0 + 0x34) = arg1;
+    ((Look *)arg0)->unk34 = arg1;
 }
 
 #pragma opt_propagation off
@@ -4216,16 +4343,16 @@ void *Look_GetHairPiece(void *arg0) {
 
 /* Keeps which beard a character has. */
 void Look_SetBeard(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x38) = arg1;
+    ((Look *)arg0)->unk38 = arg1;
 }
 /* The beard in use, or the first one that is loaded. */
 Piece *Look_GetBeardPiece(void *self) {
     s32 i;
-    if (*(s32 *)((u8 *)self + 0x38) != -1) {
-        return &(*(PieceSet **)((u8 *)self + 4))->beard[*(s32 *)((u8 *)self + 0x38)];
+    if (((Look *)self)->unk38 != -1) {
+        return &(((PieceSet *)((Look *)self)->unk4))->beard[((Look *)self)->unk38];
     }
     for (i = 0; i < 28; i++) {
-        Piece *p = &(*(PieceSet **)((u8 *)self + 4))->beard[i];
+        Piece *p = &(((PieceSet *)((Look *)self)->unk4))->beard[i];
         if (p->model != 0) {
             return p;
         }
@@ -4235,16 +4362,16 @@ Piece *Look_GetBeardPiece(void *self) {
 
 /* Keeps which glasses a character has. */
 void Look_SetGlasses(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x3C) = arg1;
+    ((Look *)arg0)->unk3C = arg1;
 }
 /* The glasses in use, or the first one that is loaded. */
 Piece *Look_GetGlassesPiece(void *self) {
     s32 i;
-    if (*(s32 *)((u8 *)self + 0x3C) != -1) {
-        return &(*(PieceSet **)((u8 *)self + 4))->glasses[*(s32 *)((u8 *)self + 0x3C)];
+    if (((Look *)self)->unk3C != -1) {
+        return &(((PieceSet *)((Look *)self)->unk4))->glasses[((Look *)self)->unk3C];
     }
     for (i = 0; i < 14; i++) {
-        Piece *p = &(*(PieceSet **)((u8 *)self + 4))->glasses[i];
+        Piece *p = &(((PieceSet *)((Look *)self)->unk4))->glasses[i];
         if (p->model != 0) {
             return p;
         }
@@ -4254,17 +4381,17 @@ Piece *Look_GetGlassesPiece(void *self) {
 
 /* Keeps whether the earring of the right ear is worn. */
 void Look_SetRightEarring(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x40) = arg1;
+    ((Look *)arg0)->unk40 = arg1;
 }
 
 /* Gets the earring of the right ear, if it is loaded. */
 u8 *Look_GetRightEarringPiece(u8 *arg0) {
-    s32 idx = *(s32 *)(arg0 + 0x40);
+    s32 idx = ((Look *)arg0)->unk40;
     u8 *p;
     if (idx != -1) {
-        return *(u8 **)(arg0 + 4) + idx * 0x14 + 0x10F8;
+        return ((u8 *)((Look *)arg0)->unk4) + idx * 0x14 + 0x10F8;
     }
-    p = *(u8 **)(arg0 + 4) + 0x10F8;
+    p = ((u8 *)((Look *)arg0)->unk4) + 0x10F8;
     if (*(s32 *)(p + 8) != 0) {
         return p;
     }
@@ -4273,17 +4400,17 @@ u8 *Look_GetRightEarringPiece(u8 *arg0) {
 
 /* Keeps whether the earring of the left ear is worn. */
 void Look_SetLeftEarring(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x44) = arg1;
+    ((Look *)arg0)->unk44 = arg1;
 }
 
 /* Gets the earring of the left ear, if it is loaded. */
 u8 *Look_GetLeftEarringPiece(u8 *arg0) {
-    s32 idx = *(s32 *)(arg0 + 0x44);
+    s32 idx = ((Look *)arg0)->unk44;
     u8 *p;
     if (idx != -1) {
-        return *(u8 **)(arg0 + 4) + idx * 0x14 + 0x110C;
+        return ((u8 *)((Look *)arg0)->unk4) + idx * 0x14 + 0x110C;
     }
-    p = *(u8 **)(arg0 + 4) + 0x110C;
+    p = ((u8 *)((Look *)arg0)->unk4) + 0x110C;
     if (*(s32 *)(p + 8) != 0) {
         return p;
     }
@@ -4292,223 +4419,223 @@ u8 *Look_GetLeftEarringPiece(u8 *arg0) {
 
 /* Keeps the three digits of the number on the shirt. */
 void Look_SetNumber(char *p, int a, int b, int c) {
-    *(int *)(p + 0xA8) = a;
-    *(int *)(p + 0xAC) = b;
-    *(int *)(p + 0xB0) = c;
+    ((Look *)p)->unkA8 = a;
+    ((Look *)p)->unkAC = b;
+    ((Look *)p)->unkB0 = c;
 }
 
 /* Keeps where the small number of the chest goes, if there is one. */
-void Look_SetChestNumberPlace(char *p, int v) { *(int *)(p + 0xB4) = v; }
+void Look_SetChestNumberPlace(char *p, int v) { ((Look *)p)->unkB4 = v; }
 
 /* Keeps where the letter or badge of the chest goes. */
-void Look_SetChestLetterPlace(char *p, int v) { *(int *)(p + 0x128) = v; }
+void Look_SetChestLetterPlace(char *p, int v) { ((Look *)p)->unk128 = v; }
 
 /* Tells in which of the pictures of the body the painted shirt goes. */
 int Look_GetBodyShirtPlace(char *p) {
-    int idx = *(int *)(p + 8);
+    int idx = ((int)((Look *)p)->unk8);
     if (idx == -1) return -1;
-    return *(int *)(*(char **)(p + 4) + idx * 4 + 0x1120);
+    return *(int *)(((Look *)p)->unk4 + idx * 4 + 0x1120);
 }
 
 /* Tells in which of the pictures of the MLB Life body its own clothes go. */
 s32 Look_GetBodyLifePlace(u8 *arg0) {
-    s32 idx = *(s32 *)(arg0 + 8);
+    s32 idx = ((Look *)arg0)->unk8;
     if (idx == -1) {
         return -1;
     }
-    return *(s32 *)(*(u8 **)(arg0 + 4) + idx * 4 + 0x1138);
+    return *(s32 *)(((u8 *)((Look *)arg0)->unk4) + idx * 4 + 0x1138);
 }
 
 /* Tells in which of the pictures of the cap or helmet the painted uniform goes. */
 int Look_GetHeadShirtPlace(char *self) {
-    int idx = *(int *)(self + 0xC);
+    int idx = ((Look *)self)->unkC;
     if (idx == -1) {
         return -1;
     }
-    return *(int *)(*(char **)(self + 4) + idx * 4 + 0x1150);
+    return *(int *)(((Look *)self)->unk4 + idx * 4 + 0x1150);
 }
 
 /* Tells in which of the pictures of a cap its front with the letter goes. */
 int Look_GetCapFrontPlace(char *self) {
-    int idx = *(int *)(self + 0xC);
+    int idx = ((Look *)self)->unkC;
     if (idx == -1) {
         return -1;
     }
-    return *(int *)(*(char **)(self + 4) + idx * 4 + 0x11B8);
+    return *(int *)(((Look *)self)->unk4 + idx * 4 + 0x11B8);
 }
 
 /* Tells in which of the pictures of a helmet its front with the letter goes. */
 int Look_GetHelmetFrontPlace(char *self) {
-    int idx = *(int *)(self + 0xC);
+    int idx = ((Look *)self)->unkC;
     if (idx == -1) {
         return -1;
     }
-    return *(int *)(*(char **)(self + 4) + idx * 4 + 0x1220);
+    return *(int *)(((Look *)self)->unk4 + idx * 4 + 0x1220);
 }
 
 /* Tells in which of the pictures of the body the first wristband goes. */
 int Look_GetWristband1Place(char *self) {
-    int idx = *(int *)(self + 0x8);
+    int idx = ((int)((Look *)self)->unk8);
     if (idx == -1) {
         return -1;
     }
-    return *(int *)(*(char **)(self + 4) + idx * 4 + 0x1288);
+    return *(int *)(((Look *)self)->unk4 + idx * 4 + 0x1288);
 }
 
 /* Tells in which of the pictures of the body the second wristband goes. */
 int Look_GetWristband2Place(char *self) {
-    int idx = *(int *)(self + 0x8);
+    int idx = ((int)((Look *)self)->unk8);
     if (idx == -1) {
         return -1;
     }
-    return *(int *)(*(char **)(self + 4) + idx * 4 + 0x12A0);
+    return *(int *)(((Look *)self)->unk4 + idx * 4 + 0x12A0);
 }
 
 /* Tells in which of the pictures of the right hand the colour of the glove goes. */
 int Look_GetRightGlovePlace(char *self) {
-    int idx = *(int *)(self + 0x1C);
+    int idx = ((int)((Look *)self)->unk1C);
     if (idx == -1) {
         return -1;
     }
-    return *(int *)(*(char **)(self + 4) + idx * 4 + 0x12B8);
+    return *(int *)(((Look *)self)->unk4 + idx * 4 + 0x12B8);
 }
 
 /* Tells in which of the pictures of the left hand the colour of the glove goes. */
 int Look_GetLeftGlovePlace(char *self) {
-    int idx = *(int *)(self + 0x20);
+    int idx = ((int)((Look *)self)->unk20);
     if (idx == -1) {
         return -1;
     }
-    return *(int *)(*(char **)(self + 4) + idx * 4 + 0x12F0);
+    return *(int *)(((Look *)self)->unk4 + idx * 4 + 0x12F0);
 }
 
 /* Tells in which of the pictures of a catcher's helmet the team's gear colour goes. */
 int Look_GetHeadGearPlace(char *self) {
-    int idx = *(int *)(self + 0xC);
+    int idx = ((Look *)self)->unkC;
     if (idx == -1) {
         return -1;
     }
-    return *(int *)(*(char **)(self + 4) + idx * 4 + 0x1328);
+    return *(int *)(((Look *)self)->unk4 + idx * 4 + 0x1328);
 }
 
 /* Tells in which of the pictures of the Success mask the gear colour goes. */
 int Look_GetMaskGearPlace(char *self) {
-    int idx = *(int *)(self + 0x18);
+    int idx = ((int)((Look *)self)->unk18);
     if (idx == -1) {
         return -1;
     }
-    return *(int *)(*(char **)(self + 4) + idx * 4 + 0x1390);
+    return *(int *)(((Look *)self)->unk4 + idx * 4 + 0x1390);
 }
 
 /* Tells in which of the pictures of the chest protector the team's gear colour goes. */
 int Look_GetChestGearPlace(char *self) {
-    int idx = *(int *)(self + 0x2C);
+    int idx = ((int)((Look *)self)->unk2C);
     if (idx == -1) {
         return -1;
     }
-    return *(int *)(*(char **)(self + 4) + idx * 4 + 0x1394);
+    return *(int *)(((Look *)self)->unk4 + idx * 4 + 0x1394);
 }
 
 /* Tells which picture of the cap or helmet model is the face. */
 int Look_GetFacePlace(char *self) {
-    int idx = *(int *)(self + 0xC);
+    int idx = ((Look *)self)->unkC;
     if (idx == -1) {
         return -1;
     }
-    return *(int *)(*(char **)(self + 4) + idx * 4 + 0x13CC);
+    return *(int *)(((Look *)self)->unk4 + idx * 4 + 0x13CC);
 }
 
 /* Tells in which of the pictures of a Success head the face goes. */
 int Look_GetSpecialFacePlace(char *self) {
-    int idx = *(int *)(self + 0x10);
+    int idx = ((int)((Look *)self)->unk10);
     if (idx == -1) {
         return -1;
     }
-    return *(int *)(*(char **)(self + 4) + idx * 4 + 0x1434);
+    return *(int *)(((Look *)self)->unk4 + idx * 4 + 0x1434);
 }
 
 /* Tells in which of the pictures of the right hand the skin goes. */
 int Look_GetRightSkinPlace(char *self) {
-    int idx = *(int *)(self + 0x1C);
+    int idx = ((int)((Look *)self)->unk1C);
     if (idx == -1) {
         return -1;
     }
-    return *(int *)(*(char **)(self + 4) + idx * 4 + 0x1474);
+    return *(int *)(((Look *)self)->unk4 + idx * 4 + 0x1474);
 }
 
 /* Tells in which of the pictures of the left hand the skin goes. */
 int Look_GetLeftSkinPlace(char *self) {
-    int idx = *(int *)(self + 0x20);
+    int idx = ((int)((Look *)self)->unk20);
     if (idx == -1) {
         return -1;
     }
-    return *(int *)(*(char **)(self + 4) + idx * 4 + 0x14AC);
+    return *(int *)(((Look *)self)->unk4 + idx * 4 + 0x14AC);
 }
 
 #pragma opt_propagation off
 /* Tells in which of the pictures of the hair its colour goes. */
 int Look_GetHairPlace(char *self) {
-    int style = *(int *)(self + 0x30);
+    int style = ((int)((Look *)self)->unk30);
     int part;
     if (style == -1) {
         return -1;
     }
-    part = *(int *)(self + 0x34);
-    return ((int (*)[4])(*(char **)(self + 4) + 0x14E4))[style][part];
+    part = ((int)((Look *)self)->unk34);
+    return ((int (*)[4])(((Look *)self)->unk4 + 0x14E4))[style][part];
 }
 #pragma opt_propagation reset
 
 /* Tells in which of the pictures of the beard its colour goes. */
 int Look_GetBeardPlace(char *self) {
-    int idx = *(int *)(self + 0x38);
+    int idx = ((int)((Look *)self)->unk38);
     if (idx == -1) {
         return -1;
     }
-    return *(int *)(*(char **)(self + 4) + idx * 4 + 0x1634);
+    return *(int *)(((Look *)self)->unk4 + idx * 4 + 0x1634);
 }
 
 /* Tells in which of the pictures of the glasses their colour goes. */
 int Look_GetGlassesPlace(char *self) {
-    int idx = *(int *)(self + 0x3C);
+    int idx = ((int)((Look *)self)->unk3C);
     if (idx == -1) {
         return -1;
     }
-    return *(int *)(*(char **)(self + 4) + idx * 4 + 0x16A4);
+    return *(int *)(((Look *)self)->unk4 + idx * 4 + 0x16A4);
 }
 
 /* Tells in which of the pictures of the right earring its colour goes. */
 int Look_GetRightEarringPlace(char *self) {
-    int idx = *(int *)(self + 0x40);
+    int idx = ((int)((Look *)self)->unk40);
     if (idx == -1) {
         return -1;
     }
-    return *(int *)(*(char **)(self + 4) + idx * 4 + 0x16DC);
+    return *(int *)(((Look *)self)->unk4 + idx * 4 + 0x16DC);
 }
 
 /* Tells in which of the pictures of the left earring its colour goes. */
 int Look_GetLeftEarringPlace(char *self) {
-    int idx = *(int *)(self + 0x44);
+    int idx = ((int)((Look *)self)->unk44);
     if (idx == -1) {
         return -1;
     }
-    return *(int *)(*(char **)(self + 4) + idx * 4 + 0x16E0);
+    return *(int *)(((Look *)self)->unk4 + idx * 4 + 0x16E0);
 }
 
 /* Keeps whether the number of the shirt is painted. */
-void Look_SetNumberVisible(char *obj, char val) { *(char *)(obj + 0x1fc) = val; }
+void Look_SetNumberVisible(char *obj, char val) { ((Look *)obj)->unk1FC = val; }
 
 /* Whether the number of the shirt is painted. */
-s32 Look_IsNumberVisible(char *obj) { return *(unsigned char *)(obj + 0x1fc); }
+s32 Look_IsNumberVisible(char *obj) { return *(unsigned char *)((u8 *)&((Look *)obj)->unk1FC); }
 
 /* Keeps whether the letter of the chest is painted. */
-void Look_SetChestLetterVisible(char *obj, char val) { *(char *)(obj + 0x1fd) = val; }
+void Look_SetChestLetterVisible(char *obj, char val) { ((Look *)obj)->unk1FD = val; }
 
 /* Whether the letter of the chest is painted. */
-s32 Look_IsChestLetterVisible(char *obj) { return *(unsigned char *)(obj + 0x1fd); }
+s32 Look_IsChestLetterVisible(char *obj) { return *(unsigned char *)((u8 *)&((Look *)obj)->unk1FD); }
 
 /* Keeps whether the letter of the cap is painted. */
 void Look_SetCapLetterVisible(char *self, char val) {
-    *(char *)(self + 0x1FE) = val;
+    ((Look *)self)->unk1FE = val;
 }
 
 /* Whether the letter of the cap is painted. */
@@ -4522,27 +4649,35 @@ void fn_1_16EBD8(void *arg0) {
 
 /* Keeps the Mii a character is, if any. */
 void Look_SetMii(void *arg0, s32 arg1) {
-    *(s32 *)((u8 *)arg0 + 0x204) = arg1;
+    ((Look *)arg0)->unk204 = arg1;
 }
 
 /* Gets the Mii a character is, or none. */
 int Look_GetMii(char *arg0) {
-    return *(int *)(arg0 + 0x204);
+    return ((int)((Look *)arg0)->unk204);
 }
 
+typedef struct MenuBatterModel {
+    /* 0000 */ u8 pad0[0x1B74];
+    /* 1B74 */ s32 unk1B74;
+    /* 1B78 */ s32 unk1B78;
+    /* 1B7C */ u8 pad1B7C[0xA4];
+    /* 1C20 */ u8 obj1C20[0x660];
+    /* 2280 */ u8 unk2280;
+} MenuBatterModel;
 /* Makes a character with a bat for the menus. */
 void *MenuBatterModel_Create(void *arg0) {
     DressedModel_Create(arg0);
     *(void **)arg0 = lbl_1_data_266E8;
-    BatModel_Create((u8 *)arg0 + 0x1C20);
-    *((u8 *)arg0 + 0x2280) = 1;
+    BatModel_Create(((MenuBatterModel *)arg0)->obj1C20);
+    *((u8 *)&((MenuBatterModel *)arg0)->unk2280) = 1;
     return arg0;
 }
 
 /* Destroys the character of a menu, with its bat. */
 void *MenuBatterModel_Destroy(u8 *arg0, int arg1) {
     if (arg0 != 0) {
-        BatModel_Destroy(arg0 + 0x1C20, -1);
+        BatModel_Destroy(((MenuBatterModel *)arg0)->obj1C20, -1);
         DressedModel_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -4556,9 +4691,9 @@ int MenuBatterModel_Init(u8 *arg0, void *arg1) {
     s32 a;
     Model_Init(arg0);
     a = (s32)ModelSet_GetShadowLayer(arg1);
-    BatModel_Attach(arg0 + 0x1C20, ModelSet_GetModelLayer(arg1), a, 1);
+    BatModel_Attach(((MenuBatterModel *)arg0)->obj1C20, ModelSet_GetModelLayer(arg1), a, 1);
     Model_SetDetail(arg0, 1);
-    if (*(s32 *)(arg0 + 0x1B78) == 0) {
+    if (((MenuBatterModel *)arg0)->unk1B78 == 0) {
         BatModel_SetSide(arg0 + 0x1C20, 0);
     } else {
         BatModel_SetSide(arg0 + 0x1C20, 1);
@@ -4573,16 +4708,16 @@ void MenuBatterModel_PlaceBat(void *arg0) {
     extern void BatModel_SetTransform(void *, void *);
     u8 buf[0x30];
     Model_GetBoneTransform(buf, arg0, 0x12);
-    BatModel_SetTransform((u8 *)arg0 + 0x1C20, buf);
+    BatModel_SetTransform(((MenuBatterModel *)arg0)->obj1C20, buf);
 }
 
 #pragma cplusplus on
 /* Shows or hides the character of a menu; the bat is only shown with a batter. */
 extern "C" void MenuBatterModel_SetVisible(VObj16D498 *arg0, int arg1) {
-    if (arg1 != 0 && M2C_FIELD(arg0, s32 *, 0x1B74) == 1) {
-        ((VObj16D498 *)((u8 *)arg0 + 0x1C20))->vf10(M2C_FIELD(arg0, u8 *, 0x2280));
+    if (arg1 != 0 && ((MenuBatterModel *)arg0)->unk1B74 == 1) {
+        ((VObj16D498 *)(((MenuBatterModel *)arg0)->obj1C20))->vf10(((MenuBatterModel *)arg0)->unk2280);
     } else {
-        ((VObj16D498 *)((u8 *)arg0 + 0x1C20))->vf10(0);
+        ((VObj16D498 *)(((MenuBatterModel *)arg0)->obj1C20))->vf10(0);
     }
     DressedModel_SetVisible(arg0, arg1);
 }
@@ -4604,45 +4739,45 @@ extern "C" void Model_SetFieldRole(VObj16D498 *arg0, int arg1) {
 /* Chooses the hand of the character of a menu, also for its bat. */
 void MenuBatterModel_SetSide(void *arg0, s32 arg1) {
     if (arg1 == 0) {
-        BatModel_SetSide((u8 *)arg0 + 0x1C20, 0);
+        BatModel_SetSide(((MenuBatterModel *)arg0)->obj1C20, 0);
     } else {
-        BatModel_SetSide((u8 *)arg0 + 0x1C20, 1);
+        BatModel_SetSide(((MenuBatterModel *)arg0)->obj1C20, 1);
     }
     Model_SetSide(arg0, arg1);
 }
 
 /* Gives the character of a menu one of the 13 bats. */
 void MenuBatterModel_SetBatType(void *arg0, s32 arg1) {
-    BatModel_SetType((u8 *)arg0 + 0x1C20);
+    BatModel_SetType(((MenuBatterModel *)arg0)->obj1C20);
 }
 
 #pragma cplusplus on
 /* Turns the bat of the character of a menu on or off. */
 extern "C" void MenuBatterModel_SetBatShown(VObj16D498 *arg0, int arg1) {
-    M2C_FIELD(arg0, u8 *, 0x2280) = arg1;
-    if (arg1 != 0 && M2C_FIELD(arg0, s32 *, 0x1B74) == 1) {
-        ((VObj16D498 *)((u8 *)arg0 + 0x1C20))->vf10((u8)arg1);
+    ((MenuBatterModel *)arg0)->unk2280 = arg1;
+    if (arg1 != 0 && ((MenuBatterModel *)arg0)->unk1B74 == 1) {
+        ((VObj16D498 *)(((MenuBatterModel *)arg0)->obj1C20))->vf10((u8)arg1);
     } else {
-        ((VObj16D498 *)((u8 *)arg0 + 0x1C20))->vf10(0);
+        ((VObj16D498 *)(((MenuBatterModel *)arg0)->obj1C20))->vf10(0);
     }
 }
 #pragma cplusplus reset
 
 /* Shows or hides the shadow of a character of the menus and of his bat. */
 void MenuBatterModel_SetShadowVisible(void *arg0, s32 arg1) {
-    BatModel_SetShadow((u8 *)arg0 + 0x1C20, arg1);
+    BatModel_SetShadow(((MenuBatterModel *)arg0)->obj1C20, arg1);
     Model_SetShadowVisible(arg0, arg1);
 }
 
 /* Tells at which height the shadows of the character of a menu and of its bat are. */
 void MenuBatterModel_SetShadowHeight(void *arg0, f32 arg1) {
-    BatModel_SetShadowHeight((u8 *)arg0 + 0x1C20, arg1);
+    BatModel_SetShadowHeight(((MenuBatterModel *)arg0)->obj1C20, arg1);
     Model_SetShadowHeight(arg0, arg1);
 }
 
 /* Tells which way the light comes from for the character of a menu and its bat. */
 void MenuBatterModel_SetShadowDirection(void *arg0, s32 arg1) {
-    BatModel_SetShadowDirection((u8 *)arg0 + 0x1C20);
+    BatModel_SetShadowDirection(((MenuBatterModel *)arg0)->obj1C20);
     Model_SetShadowDirection(arg0, (void *)arg1);
 }
 

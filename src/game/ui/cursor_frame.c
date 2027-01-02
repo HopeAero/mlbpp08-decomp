@@ -843,18 +843,25 @@ void *CursorFrame_New(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 
+typedef struct CursorFrame {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ s32 unkDC;
+    /* 00E0 */ void *unkE0;
+    /* 00E4 */ f32 unkE4;
+    /* 00E8 */ f32 unkE8;
+} CursorFrame;
 /* Puts away the frame that marks the chosen option. */
 extern "C" void *CursorFrame_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VObj73E20 *obj = *(VObj73E20 **)((u8 *)arg0 + 0xE0);
+        VObj73E20 *obj = ((VObj73E20 *)((CursorFrame *)arg0)->unkE0);
         *(void ***)arg0 = lbl_1_data_8B14;
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(void **)((u8 *)arg0 + 0xE0) = 0;
+            ((CursorFrame *)arg0)->unkE0 = 0;
         }
-        *(void **)((u8 *)arg0 + 0xE0) = 0;
+        ((CursorFrame *)arg0)->unkE0 = 0;
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -873,15 +880,15 @@ void CursorFrame_SetSizeKind(u8 *arg0, s32 arg1) {
     const Data8AA8 *e;
     f32 y;
     f32 x;
-    *(s32 *)(arg0 + 0xDC) = arg1;
-    StretchFrame_SetKind(*(void **)(arg0 + 0xE0), t[arg1].id);
-    StretchFrame_SetInnerSize(*(void **)(arg0 + 0xE0), t[*(s32 *)(arg0 + 0xDC)].x, t[*(s32 *)(arg0 + 0xDC)].y);
-    StretchFrame_SetPos(*(void **)(arg0 + 0xE0), 0.0f, 0.0f);
-    e = &t[*(s32 *)(arg0 + 0xDC)];
+    ((CursorFrame *)arg0)->unkDC = arg1;
+    StretchFrame_SetKind(((CursorFrame *)arg0)->unkE0, t[arg1].id);
+    StretchFrame_SetInnerSize(((CursorFrame *)arg0)->unkE0, t[((CursorFrame *)arg0)->unkDC].x, t[((CursorFrame *)arg0)->unkDC].y);
+    StretchFrame_SetPos(((CursorFrame *)arg0)->unkE0, 0.0f, 0.0f);
+    e = &t[((CursorFrame *)arg0)->unkDC];
     x = e->x;
     y = e->y;
-    *(f32 *)(arg0 + 0xE4) = x;
-    *(f32 *)(arg0 + 0xE8) = y;
+    ((CursorFrame *)arg0)->unkE4 = x;
+    ((CursorFrame *)arg0)->unkE8 = y;
 }
 #pragma pop
 #pragma pop
@@ -889,13 +896,13 @@ void CursorFrame_SetSizeKind(u8 *arg0, s32 arg1) {
 void CursorFrame_SetKind(u8 *arg0, s32 arg1) {
     f32 x;
     f32 y;
-    StretchFrame_SetKind(*(void **)(arg0 + 0xE0), arg1);
-    y = *(f32 *)(arg0 + 0xE8);
-    x = *(f32 *)(arg0 + 0xE4);
-    StretchFrame_SetInnerSize(*(void **)(arg0 + 0xE0), x, y);
-    StretchFrame_SetPos(*(void **)(arg0 + 0xE0), 0.0f, 0.0f);
-    *(f32 *)(arg0 + 0xE4) = x;
-    *(f32 *)(arg0 + 0xE8) = y;
+    StretchFrame_SetKind(((CursorFrame *)arg0)->unkE0, arg1);
+    y = ((CursorFrame *)arg0)->unkE8;
+    x = ((CursorFrame *)arg0)->unkE4;
+    StretchFrame_SetInnerSize(((CursorFrame *)arg0)->unkE0, x, y);
+    StretchFrame_SetPos(((CursorFrame *)arg0)->unkE0, 0.0f, 0.0f);
+    ((CursorFrame *)arg0)->unkE4 = x;
+    ((CursorFrame *)arg0)->unkE8 = y;
 }
 
 /* Gives the cursor a picture of its own, keeping its size. */
@@ -903,24 +910,24 @@ void CursorFrame_SetOwnPicture(void *self, void *source) {
     u8 *arg0 = (u8 *)self;
     f32 x;
     f32 y;
-    StretchFrame_SetOwnPicture(*(u8 **)(arg0 + 0xE0), source);
-    StretchFrame_SetColorStep(*(void **)(arg0 + 0xE0), 0);
-    y = *(f32 *)(arg0 + 0xE8);
-    x = *(f32 *)(arg0 + 0xE4);
-    StretchFrame_SetInnerSize(*(void **)(arg0 + 0xE0), x, y);
-    StretchFrame_SetPos(*(void **)(arg0 + 0xE0), 0.0f, 0.0f);
-    *(f32 *)(arg0 + 0xE4) = x;
-    *(f32 *)(arg0 + 0xE8) = y;
+    StretchFrame_SetOwnPicture(((u8 *)((CursorFrame *)arg0)->unkE0), source);
+    StretchFrame_SetColorStep(((CursorFrame *)arg0)->unkE0, 0);
+    y = ((CursorFrame *)arg0)->unkE8;
+    x = ((CursorFrame *)arg0)->unkE4;
+    StretchFrame_SetInnerSize(((CursorFrame *)arg0)->unkE0, x, y);
+    StretchFrame_SetPos(((CursorFrame *)arg0)->unkE0, 0.0f, 0.0f);
+    ((CursorFrame *)arg0)->unkE4 = x;
+    ((CursorFrame *)arg0)->unkE8 = y;
 }
 
 /* Changes the size of the cursor, given as a pair. */
 void CursorFrame_SetSizeVector(u8 *arg0, Vec2f pos) {
     f32 x = pos.x;
     f32 y = pos.y;
-    StretchFrame_SetInnerSize(*(void **)(arg0 + 0xE0), x, y);
-    StretchFrame_SetPos(*(void **)(arg0 + 0xE0), 0.0f, 0.0f);
-    *(f32 *)(arg0 + 0xE4) = x;
-    *(f32 *)(arg0 + 0xE8) = y;
+    StretchFrame_SetInnerSize(((CursorFrame *)arg0)->unkE0, x, y);
+    StretchFrame_SetPos(((CursorFrame *)arg0)->unkE0, 0.0f, 0.0f);
+    ((CursorFrame *)arg0)->unkE4 = x;
+    ((CursorFrame *)arg0)->unkE8 = y;
 }
 
 void *Picture_ResolveData(s32, uintptr_t);
@@ -928,30 +935,30 @@ typedef struct D742A0 { u8 pad0[0xC]; s16 x, y; u8 pad1[6]; u16 n; } D742A0;
 void CursorFrame_FitPicture(void *, D742A0 *, s32);
 /* Changes the size of the cursor to that of the option it marks. */
 void CursorFrame_SetSize(u8 *arg0, f32 x, f32 y) {
-    StretchFrame_SetInnerSize(*(void **)(arg0 + 0xE0), x, y);
-    StretchFrame_SetPos(*(void **)(arg0 + 0xE0), 0.0f, 0.0f);
-    *(f32 *)(arg0 + 0xE4) = x;
-    *(f32 *)(arg0 + 0xE8) = y;
+    StretchFrame_SetInnerSize(((CursorFrame *)arg0)->unkE0, x, y);
+    StretchFrame_SetPos(((CursorFrame *)arg0)->unkE0, 0.0f, 0.0f);
+    ((CursorFrame *)arg0)->unkE4 = x;
+    ((CursorFrame *)arg0)->unkE8 = y;
 }
 
 /* Changes only the width of the cursor. */
 void CursorFrame_SetWidth(u8 *arg0, f32 x) {
     f32 y;
-    y = *(f32 *)(arg0 + 0xE8);
-    StretchFrame_SetInnerSize(*(void **)(arg0 + 0xE0), x, y);
-    StretchFrame_SetPos(*(void **)(arg0 + 0xE0), 0.0f, 0.0f);
-    *(f32 *)(arg0 + 0xE4) = x;
-    *(f32 *)(arg0 + 0xE8) = y;
+    y = ((CursorFrame *)arg0)->unkE8;
+    StretchFrame_SetInnerSize(((CursorFrame *)arg0)->unkE0, x, y);
+    StretchFrame_SetPos(((CursorFrame *)arg0)->unkE0, 0.0f, 0.0f);
+    ((CursorFrame *)arg0)->unkE4 = x;
+    ((CursorFrame *)arg0)->unkE8 = y;
 }
 
 /* Changes only the height of the cursor. */
 void CursorFrame_SetHeight(u8 *arg0, f32 y) {
     f32 x;
-    x = *(f32 *)(arg0 + 0xE4);
-    StretchFrame_SetInnerSize(*(void **)(arg0 + 0xE0), x, y);
-    StretchFrame_SetPos(*(void **)(arg0 + 0xE0), 0.0f, 0.0f);
-    *(f32 *)(arg0 + 0xE4) = x;
-    *(f32 *)(arg0 + 0xE8) = y;
+    x = ((CursorFrame *)arg0)->unkE4;
+    StretchFrame_SetInnerSize(((CursorFrame *)arg0)->unkE0, x, y);
+    StretchFrame_SetPos(((CursorFrame *)arg0)->unkE0, 0.0f, 0.0f);
+    ((CursorFrame *)arg0)->unkE4 = x;
+    ((CursorFrame *)arg0)->unkE8 = y;
 }
 
 /* Puts the cursor around a picture of a file. */
@@ -1020,19 +1027,19 @@ extern "C" void CursorFrame_FitPicture(void *o_, D742A0 *d_, s32 move) {
 
 /* Makes the cursor wider. */
 void CursorFrame_AddWidth(u8 *arg0, f32 arg1) {
-    *(f32 *)(arg0 + 0xE4) += arg1;
-    StretchFrame_SetInnerSize(*(void **)(arg0 + 0xE0), *(f32 *)(arg0 + 0xE4), *(f32 *)(arg0 + 0xE8));
+    ((CursorFrame *)arg0)->unkE4 += arg1;
+    StretchFrame_SetInnerSize(((CursorFrame *)arg0)->unkE0, ((CursorFrame *)arg0)->unkE4, ((CursorFrame *)arg0)->unkE8);
 }
 
 /* Makes the cursor taller. */
 void CursorFrame_AddHeight(u8 *arg0, f32 arg1) {
-    *(f32 *)(arg0 + 0xE8) += arg1;
-    StretchFrame_SetInnerSize(*(void **)(arg0 + 0xE0), *(f32 *)(arg0 + 0xE4), *(f32 *)(arg0 + 0xE8));
+    ((CursorFrame *)arg0)->unkE8 += arg1;
+    StretchFrame_SetInnerSize(((CursorFrame *)arg0)->unkE0, ((CursorFrame *)arg0)->unkE4, ((CursorFrame *)arg0)->unkE8);
 }
 
 /* Leaves the cursor still, with one colour, or makes it blink again. */
 void CursorFrame_SetStill(u8 *arg0, s32 arg1) {
-    u8 *p = *(u8 **)(arg0 + 0xE0);
+    u8 *p = ((u8 *)((CursorFrame *)arg0)->unkE0);
     if (arg1) {
         p[0x10C] = 0;
         StretchFrame_SetColorStep(p, 0);
@@ -1043,7 +1050,7 @@ void CursorFrame_SetStill(u8 *arg0, s32 arg1) {
 
 /* Tells whether the cursor is blinking, that is, whether it has the buttons. */
 s32 CursorFrame_IsBlinking(u8 *arg0) {
-    return (*(u8 **)(arg0 + 0xE0))[0x10C];
+    return (((u8 *)((CursorFrame *)arg0)->unkE0))[0x10C];
 }
 
 extern void Pane_Update(void *);

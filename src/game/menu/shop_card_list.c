@@ -30,13 +30,25 @@
 typedef struct ShopCardList {
     u8 pad0[0xDC];
     /* 00DC */ u8 isScrolling;
-    u8 padDD[0x4BE3];
+    /* 00DD */ u8 padDD[0x3];
+    /* 00E0 */ u8 objE0[0x3920];
+    /* 3A00 */ u8 obj3A00[0x12C0];
     /* 4CC0 */ s32 unk4CC0;
-    u8 pad4CC4[0x1CC];
+    /* 4CC4 */ s32 unk4CC4;
+    /* 4CC8 */ s32 unk4CC8;
+    /* 4CCC */ u8 pad4CCC[0x4];
+    /* 4CD0 */ u8 obj4CD0[0xE0];
+    /* 4DB0 */ u8 obj4DB0[0xE0];
     /* 4E90 */ s32 unk4E90;
-    u8 pad4E94[0x4];
+    /* 4E94 */ s32 unk4E94;
     /* 4E98 */ s16 unk4E98;
-    u8 pad4E9A[0x1D6];
+    /* 4E9A */ s16 unk4E9A;
+    /* 4E9C */ s16 unk4E9C;
+    /* 4E9E */ u8 pad4E9E[0x148];
+    /* 4FE6 */ s16 unk4FE6;
+    /* 4FE8 */ u8 pad4FE8[0x8];
+    /* 4FF0 */ u8 obj4FF0[0x4];
+    /* 4FF4 */ u8 pad4FF4[0x7C];
 } ShopCardList;
 #ifdef __cplusplus
 extern "C" {
@@ -175,26 +187,26 @@ void *ShopCardList_Create(void *arg0) {
     s32 k;
     Pane_Create(p);
     *(void **)p = ((u8 *)lbl_1_data_163870);
-    PlayerList_Create(p + 0xE0);
-    __construct_array(p + 0x3A00, IdList_Create, IdList_Destroy, 0xA0, 0x1E);
-    Pane_Create(p + 0x4CD0);
-    Pane_Create(p + 0x4DB0);
-    Slide_Create(p + 0x4FF0);
-    *(s32 *)(p + 0x4CC4) = 0;
-    *(s32 *)(p + 0x4CC8) = 0;
-    *(s32 *)(p + 0x4E90) = 0;
-    *(s32 *)(p + 0x4E94) = 0;
+    PlayerList_Create(((ShopCardList *)p)->objE0);
+    __construct_array(((ShopCardList *)p)->obj3A00, IdList_Create, IdList_Destroy, 0xA0, 0x1E);
+    Pane_Create(((ShopCardList *)p)->obj4CD0);
+    Pane_Create(((ShopCardList *)p)->obj4DB0);
+    Slide_Create(((ShopCardList *)p)->obj4FF0);
+    ((ShopCardList *)p)->unk4CC4 = 0;
+    ((ShopCardList *)p)->unk4CC8 = 0;
+    ((ShopCardList *)p)->unk4E90 = 0;
+    ((ShopCardList *)p)->unk4E94 = 0;
     for (i = 0; i < 5; i++) {
         for (k = 0; k < 8; k++) {
             *(s32 *)(p + i * 0x20 + 0x4EA0 + k * 4) = 0;
             *(s32 *)(p + i * 0x20 + 0x4F40 + k * 4) = 0;
         }
     }
-    *(s32 *)(p + 0x4CC0) = 0;
-    *(u16 *)(p + 0x4E98) = 0;
-    *(u16 *)(p + 0x4E9A) = 0;
-    *(u16 *)(p + 0x4E9C) = 0;
-    *(u8 *)(p + 0xDC) = 0;
+    ((ShopCardList *)p)->unk4CC0 = 0;
+    *(u16 *)((u8 *)&((ShopCardList *)p)->unk4E98) = 0;
+    *(u16 *)((u8 *)&((ShopCardList *)p)->unk4E9A) = 0;
+    *(u16 *)((u8 *)&((ShopCardList *)p)->unk4E9C) = 0;
+    ((ShopCardList *)p)->isScrolling = 0;
     return p;
 }
 
@@ -209,15 +221,15 @@ extern "C" void *ShopCardList_Destroy(void *arg0, s32 arg1) {
         fn_1_4071D8_cls *obj;
         *(void **)self = ((u8 *)lbl_1_data_163870);
         ShopCardList_Clear((s32)self);
-        obj = *(fn_1_4071D8_cls **)(self + 0x4CC4);
+        obj = *(fn_1_4071D8_cls **)((u8 *)&((ShopCardList *)self)->unk4CC4);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x4CC4) = 0;
+            *(void **)((u8 *)&((ShopCardList *)self)->unk4CC4) = 0;
         }
-        obj = *(fn_1_4071D8_cls **)(self + 0x4CC8);
+        obj = *(fn_1_4071D8_cls **)((u8 *)&((ShopCardList *)self)->unk4CC8);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x4CC8) = 0;
+            *(void **)((u8 *)&((ShopCardList *)self)->unk4CC8) = 0;
         }
         for (i = 0, off = 0; i < 40; i++, off += 4) {
             u8 *p = self + off;
@@ -233,11 +245,11 @@ extern "C" void *ShopCardList_Destroy(void *arg0, s32 arg1) {
                 *(void **)(self + (u32)off + 0x4F40) = 0;
             }
         }
-        Slide_Destroy(self + 0x4FF0, -1);
-        Pane_Destroy(self + 0x4DB0, -1);
-        Pane_Destroy(self + 0x4CD0, -1);
-        __destroy_arr(self + 0x3A00, (void *)IdList_Destroy, 0xA0, 0x1E);
-        PlayerList_Destroy(self + 0xE0, -1);
+        Slide_Destroy(((ShopCardList *)self)->obj4FF0, -1);
+        Pane_Destroy(((ShopCardList *)self)->obj4DB0, -1);
+        Pane_Destroy(((ShopCardList *)self)->obj4CD0, -1);
+        __destroy_arr(((ShopCardList *)self)->obj3A00, (void *)IdList_Destroy, 0xA0, 0x1E);
+        PlayerList_Destroy(((ShopCardList *)self)->objE0, -1);
         Pane_Destroy(self, 0);
         if (arg1 > 0) Memory_Delete(self);
     }
@@ -374,8 +386,8 @@ extern "C" void ShopCardList_Build(void *arg0) {
 void ShopCardList_Clear(s32 arg0) {
     s32 p;
     s32 i;
-    PlayerList_Empty((void *)(arg0 + 0xE0));
-    p = arg0 + 0x3A00;
+    PlayerList_Empty((void *)((s32)((ShopCardList *)arg0)->objE0));
+    p = (s32)((ShopCardList *)arg0)->obj3A00;
     for (i = 0; i < 30; i++) {
         fn_1_86644((void *)p);
         p += 0xA0;
@@ -472,7 +484,7 @@ void ShopCardList_AddCard(s32 arg0, s32 arg1, s32 arg2) {
 #pragma cplusplus on
 extern "C" void ShopCardList_Draw(ShopCardList *self) {
     if (self->isScrolling != 0) {
-        if (((D9134Obj *)((u8 *)self + 0x4FF0))->vf1C() != 0) {
+        if (((D9134Obj *)(((ShopCardList *)self)->obj4FF0))->vf1C() != 0) {
             self->isScrolling = 0;
         } else {
             u8 *q = ((u8 *)self);
@@ -491,16 +503,16 @@ extern "C" void ShopCardList_Draw(ShopCardList *self) {
 }
 #pragma cplusplus reset
 void ShopCardList_ScrollDown(void *arg0) {
-    s16 limit = M2C_FIELD(arg0, s16 *, 0x4E9C);
-    s16 old = M2C_FIELD(arg0, s16 *, 0x4E9A);
+    s16 limit = ((ShopCardList *)arg0)->unk4E9C;
+    s16 old = ((ShopCardList *)arg0)->unk4E9A;
     if (limit != 0) {
-        M2C_FIELD(arg0, s16 *, 0x4E9A) = old + 1;
-        if (M2C_FIELD(arg0, s16 *, 0x4E9A) > limit) {
-            M2C_FIELD(arg0, s16 *, 0x4E9A) = 0;
+        ((ShopCardList *)arg0)->unk4E9A = old + 1;
+        if (((ShopCardList *)arg0)->unk4E9A > limit) {
+            ((ShopCardList *)arg0)->unk4E9A = 0;
         }
-        ScrollBar_SetPosition((void *)M2C_FIELD(arg0, s32 *, 0x4E94), M2C_FIELD(arg0, s16 *, 0x4E9A) + 7, 0);
+        ScrollBar_SetPosition((void *)((ShopCardList *)arg0)->unk4E94, ((ShopCardList *)arg0)->unk4E9A + 7, 0);
     }
-    if (old != M2C_FIELD(arg0, s16 *, 0x4E9A)) {
+    if (old != ((ShopCardList *)arg0)->unk4E9A) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     }
     ShopCardList_StartScroll(arg0);
@@ -524,16 +536,16 @@ s32 TeamPicker_StartForward(s32);
 void ShopCardList_StartScroll(void *);
 
 void ShopCardList_ScrollUp(void *arg0) {
-    s16 limit = M2C_FIELD(arg0, s16 *, 0x4E9C);
-    s16 old = M2C_FIELD(arg0, s16 *, 0x4E9A);
+    s16 limit = ((ShopCardList *)arg0)->unk4E9C;
+    s16 old = ((ShopCardList *)arg0)->unk4E9A;
     if (limit != 0) {
-        M2C_FIELD(arg0, s16 *, 0x4E9A) = old - 1;
-        if (M2C_FIELD(arg0, s16 *, 0x4E9A) < 0) {
-            M2C_FIELD(arg0, s16 *, 0x4E9A) = limit;
+        ((ShopCardList *)arg0)->unk4E9A = old - 1;
+        if (((ShopCardList *)arg0)->unk4E9A < 0) {
+            ((ShopCardList *)arg0)->unk4E9A = limit;
         }
-        ScrollBar_SetPosition((void *)M2C_FIELD(arg0, s32 *, 0x4E94), M2C_FIELD(arg0, s16 *, 0x4E9A) + 7, 0);
+        ScrollBar_SetPosition((void *)((ShopCardList *)arg0)->unk4E94, ((ShopCardList *)arg0)->unk4E9A + 7, 0);
     }
-    if (old != M2C_FIELD(arg0, s16 *, 0x4E9A)) {
+    if (old != ((ShopCardList *)arg0)->unk4E9A) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     }
     ShopCardList_StartScroll(arg0);
@@ -542,12 +554,12 @@ void ShopCardList_ScrollUp(void *arg0) {
 #pragma cplusplus on
 extern "C" void ShopCardList_StartScroll(void *arg0) {
     u8 *p = (u8 *)arg0;
-    f32 v = -Pane_GetY(p + 0x4DB0) - (f32)(*(s16 *)(p + 0x4E9A) * *(s16 *)(p + 0x4FE6));
+    f32 v = -Pane_GetY(((ShopCardList *)p)->obj4DB0) - (f32)(((ShopCardList *)p)->unk4E9A * ((ShopCardList *)p)->unk4FE6);
     if (v != lbl_1_rodata_44CE0[0]) {
-        ((D9324Obj *)(p + 0x4FF0))->vf28();
+        ((D9324Obj *)(((ShopCardList *)p)->obj4FF0))->vf28();
         ((D9324Obj *)(p + 0x4FF0))->vf10(8, lbl_1_rodata_44CE0[0], v);
         ((D9324Obj *)(p + 0x4FF0))->vf18(p + 0x4DB0);
-        *(u8 *)(p + 0xDC) = 1;
+        ((ShopCardList *)p)->isScrolling = 1;
     }
 }
 #pragma cplusplus reset

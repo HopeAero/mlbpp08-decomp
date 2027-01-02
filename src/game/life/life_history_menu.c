@@ -39,15 +39,59 @@ typedef struct LifeHistoryMenu {
     /* 2BC0 */ void *unk2BC0;
     /* 2BC4 */ s32 unk2BC4;
     /* 2BC8 */ s32 unk2BC8;
-    u8 pad2BCC[0x1954];
+    /* 2BCC */ u8 pad2BCC[0x54];
+    /* 2C20 */ s32 unk2C20;
+    /* 2C24 */ s32 unk2C24;
+    /* 2C28 */ s32 unk2C28;
+    /* 2C2C */ s32 unk2C2C;
+    /* 2C30 */ s32 unk2C30;
+    /* 2C34 */ s32 unk2C34;
+    /* 2C38 */ s32 unk2C38;
+    /* 2C3C */ s32 unk2C3C;
+    /* 2C40 */ u8 pad2C40[0x620];
+    /* 3260 */ s32 unk3260;
+    /* 3264 */ s32 unk3264;
+    /* 3268 */ s32 unk3268;
+    /* 326C */ s32 unk326C;
+    /* 3270 */ s32 unk3270;
+    /* 3274 */ s32 unk3274;
+    /* 3278 */ s32 unk3278;
+    /* 327C */ s32 unk327C;
+    /* 3280 */ s32 unk3280;
+    /* 3284 */ s32 unk3284;
+    /* 3288 */ s32 unk3288;
+    /* 328C */ s32 unk328C;
+    /* 3290 */ s32 unk3290;
+    /* 3294 */ s32 unk3294;
+    /* 3298 */ s32 unk3298;
+    /* 329C */ s32 unk329C;
+    /* 32A0 */ s32 unk32A0;
+    /* 32A4 */ s32 unk32A4;
+    /* 32A8 */ s32 unk32A8;
+    /* 32AC */ s32 unk32AC;
+    /* 32B0 */ s32 unk32B0;
+    /* 32B4 */ s32 unk32B4;
+    /* 32B8 */ s32 unk32B8;
+    /* 32BC */ s32 unk32BC;
+    /* 32C0 */ u8 pad32C0[0x1260];
     /* 4520 */ s32 yearIndex;
-    u8 pad4524[0x1C];
+    /* 4524 */ u8 pad4524[0xC];
+    /* 4530 */ u8 obj4530[0x10];
     /* 4540 */ s16 historyCount;
     u8 pad4542[0x6BE];
     /* 4C00 */ u8 unk4C00;
     u8 pad4C01[0x3];
     /* 4C04 */ s32 unk4C04;
-    u8 pad4C08[0x648];
+    /* 4C08 */ u8 pad4C08[0x4];
+    /* 4C0C */ s32 unk4C0C;
+    /* 4C10 */ s32 unk4C10;
+    /* 4C14 */ s32 unk4C14;
+    /* 4C18 */ s32 unk4C18;
+    /* 4C1C */ s32 unk4C1C;
+    /* 4C20 */ s32 unk4C20;
+    /* 4C24 */ s32 unk4C24;
+    /* 4C28 */ s32 unk4C28;
+    /* 4C2C */ u8 pad4C2C[0x624];
 } LifeHistoryMenu;
 extern void *lbl_1_data_136198[];
 
@@ -86,51 +130,51 @@ void *LifeHistoryMenu_Create(LifeHistoryMenu *self) {
     M2C_FIELD(self, s32 *, 0x2BC0) = 0;
     self->unk2BC4 = 0;
     self->unk2BC8 = 0;
-    Math_ClearVec4((u8 *)self + 0x4530);
+    Math_ClearVec4(((LifeHistoryMenu *)self)->obj4530);
     self->unk4C00 = 0;
     p = (u8 *)self;
     q = (u8 *)self;
     for (i = 0; i < 50; i++) {
-        M2C_FIELD(p, s32 *, 0x2C20) = 0;
-        M2C_FIELD(p, s32 *, 0x4C0C) = 0;
-        M2C_FIELD(q, s32 *, 0x3260) = 0;
-        M2C_FIELD(q, s32 *, 0x3264) = 0;
-        M2C_FIELD(q, s32 *, 0x3268) = 0;
-        M2C_FIELD(p, s32 *, 0x2C24) = 0;
-        M2C_FIELD(p, s32 *, 0x4C10) = 0;
-        M2C_FIELD(q, s32 *, 0x326C) = 0;
-        M2C_FIELD(q, s32 *, 0x3270) = 0;
-        M2C_FIELD(q, s32 *, 0x3274) = 0;
-        M2C_FIELD(p, s32 *, 0x2C28) = 0;
-        M2C_FIELD(p, s32 *, 0x4C14) = 0;
-        M2C_FIELD(q, s32 *, 0x3278) = 0;
-        M2C_FIELD(q, s32 *, 0x327C) = 0;
-        M2C_FIELD(q, s32 *, 0x3280) = 0;
-        M2C_FIELD(p, s32 *, 0x2C2C) = 0;
-        M2C_FIELD(p, s32 *, 0x4C18) = 0;
-        M2C_FIELD(q, s32 *, 0x3284) = 0;
-        M2C_FIELD(q, s32 *, 0x3288) = 0;
-        M2C_FIELD(q, s32 *, 0x328C) = 0;
-        M2C_FIELD(p, s32 *, 0x2C30) = 0;
-        M2C_FIELD(p, s32 *, 0x4C1C) = 0;
-        M2C_FIELD(q, s32 *, 0x3290) = 0;
-        M2C_FIELD(q, s32 *, 0x3294) = 0;
-        M2C_FIELD(q, s32 *, 0x3298) = 0;
-        M2C_FIELD(p, s32 *, 0x2C34) = 0;
-        M2C_FIELD(p, s32 *, 0x4C20) = 0;
-        M2C_FIELD(q, s32 *, 0x329C) = 0;
-        M2C_FIELD(q, s32 *, 0x32A0) = 0;
-        M2C_FIELD(q, s32 *, 0x32A4) = 0;
-        M2C_FIELD(p, s32 *, 0x2C38) = 0;
-        M2C_FIELD(p, s32 *, 0x4C24) = 0;
-        M2C_FIELD(q, s32 *, 0x32A8) = 0;
-        M2C_FIELD(q, s32 *, 0x32AC) = 0;
-        M2C_FIELD(q, s32 *, 0x32B0) = 0;
-        M2C_FIELD(p, s32 *, 0x2C3C) = 0;
-        M2C_FIELD(p, s32 *, 0x4C28) = 0;
-        M2C_FIELD(q, s32 *, 0x32B4) = 0;
-        M2C_FIELD(q, s32 *, 0x32B8) = 0;
-        M2C_FIELD(q, s32 *, 0x32BC) = 0;
+        ((LifeHistoryMenu *)p)->unk2C20 = 0;
+        ((LifeHistoryMenu *)p)->unk4C0C = 0;
+        ((LifeHistoryMenu *)q)->unk3260 = 0;
+        ((LifeHistoryMenu *)q)->unk3264 = 0;
+        ((LifeHistoryMenu *)q)->unk3268 = 0;
+        ((LifeHistoryMenu *)p)->unk2C24 = 0;
+        ((LifeHistoryMenu *)p)->unk4C10 = 0;
+        ((LifeHistoryMenu *)q)->unk326C = 0;
+        ((LifeHistoryMenu *)q)->unk3270 = 0;
+        ((LifeHistoryMenu *)q)->unk3274 = 0;
+        ((LifeHistoryMenu *)p)->unk2C28 = 0;
+        ((LifeHistoryMenu *)p)->unk4C14 = 0;
+        ((LifeHistoryMenu *)q)->unk3278 = 0;
+        ((LifeHistoryMenu *)q)->unk327C = 0;
+        ((LifeHistoryMenu *)q)->unk3280 = 0;
+        ((LifeHistoryMenu *)p)->unk2C2C = 0;
+        ((LifeHistoryMenu *)p)->unk4C18 = 0;
+        ((LifeHistoryMenu *)q)->unk3284 = 0;
+        ((LifeHistoryMenu *)q)->unk3288 = 0;
+        ((LifeHistoryMenu *)q)->unk328C = 0;
+        ((LifeHistoryMenu *)p)->unk2C30 = 0;
+        ((LifeHistoryMenu *)p)->unk4C1C = 0;
+        ((LifeHistoryMenu *)q)->unk3290 = 0;
+        ((LifeHistoryMenu *)q)->unk3294 = 0;
+        ((LifeHistoryMenu *)q)->unk3298 = 0;
+        ((LifeHistoryMenu *)p)->unk2C34 = 0;
+        ((LifeHistoryMenu *)p)->unk4C20 = 0;
+        ((LifeHistoryMenu *)q)->unk329C = 0;
+        ((LifeHistoryMenu *)q)->unk32A0 = 0;
+        ((LifeHistoryMenu *)q)->unk32A4 = 0;
+        ((LifeHistoryMenu *)p)->unk2C38 = 0;
+        ((LifeHistoryMenu *)p)->unk4C24 = 0;
+        ((LifeHistoryMenu *)q)->unk32A8 = 0;
+        ((LifeHistoryMenu *)q)->unk32AC = 0;
+        ((LifeHistoryMenu *)q)->unk32B0 = 0;
+        ((LifeHistoryMenu *)p)->unk2C3C = 0;
+        ((LifeHistoryMenu *)p)->unk4C28 = 0;
+        ((LifeHistoryMenu *)q)->unk32B4 = 0;
+        ((LifeHistoryMenu *)q)->unk32B8 = 0;
+        ((LifeHistoryMenu *)q)->unk32BC = 0;
         p += 0x20;
         q += 0x60;
     }
@@ -149,21 +193,21 @@ extern "C" void LifeHistoryMenu_Release(u8 *arg0) {
     s32 i, j;
     u8 *p;
     LifeCareerSheetMenu_Release(arg0);
-    if (*(VDel437404 **)(arg0 + 0x2BBC) != 0) {
-        delete *(VDel437404 **)(arg0 + 0x2BBC);
-        *(VDel437404 **)(arg0 + 0x2BBC) = 0;
+    if (*(VDel437404 **)((u8 *)&((LifeHistoryMenu *)arg0)->unk2BBC) != 0) {
+        delete *(VDel437404 **)((u8 *)&((LifeHistoryMenu *)arg0)->unk2BBC);
+        *(VDel437404 **)((u8 *)&((LifeHistoryMenu *)arg0)->unk2BBC) = 0;
     }
-    if (*(VDel437404 **)(arg0 + 0x2BC0) != 0) {
-        delete *(VDel437404 **)(arg0 + 0x2BC0);
-        *(VDel437404 **)(arg0 + 0x2BC0) = 0;
+    if (((VDel437404 *)((LifeHistoryMenu *)arg0)->unk2BC0) != 0) {
+        delete ((VDel437404 *)((LifeHistoryMenu *)arg0)->unk2BC0);
+        *(VDel437404 **)((u8 *)&((LifeHistoryMenu *)arg0)->unk2BC0) = 0;
     }
-    if (*(VDel437404 **)(arg0 + 0x2BC4) != 0) {
-        delete *(VDel437404 **)(arg0 + 0x2BC4);
-        *(VDel437404 **)(arg0 + 0x2BC4) = 0;
+    if (*(VDel437404 **)((u8 *)&((LifeHistoryMenu *)arg0)->unk2BC4) != 0) {
+        delete *(VDel437404 **)((u8 *)&((LifeHistoryMenu *)arg0)->unk2BC4);
+        *(VDel437404 **)((u8 *)&((LifeHistoryMenu *)arg0)->unk2BC4) = 0;
     }
-    if (*(VDel437404 **)(arg0 + 0x2BC8) != 0) {
-        delete *(VDel437404 **)(arg0 + 0x2BC8);
-        *(VDel437404 **)(arg0 + 0x2BC8) = 0;
+    if (*(VDel437404 **)((u8 *)&((LifeHistoryMenu *)arg0)->unk2BC8) != 0) {
+        delete *(VDel437404 **)((u8 *)&((LifeHistoryMenu *)arg0)->unk2BC8);
+        *(VDel437404 **)((u8 *)&((LifeHistoryMenu *)arg0)->unk2BC8) = 0;
     }
     for (i = 0, p = arg0, q = arg0; i < 0x190; i++, p += 4, q += 12) {
         if (*(VDel437404 **)(p + 0x2C20) != 0) {
@@ -237,19 +281,19 @@ extern "C" void LifeHistoryMenu_Update(u8 *self) {
     } else {
         LifeCareerSheetMenu_Update();
         if (Input_IsNextTabPressed(0) != 0) {
-            if ((*(Obj43B55C **)(self + 0x2BC4))->vf48() != 0) {
+            if ((*(Obj43B55C **)((u8 *)&((LifeHistoryMenu *)self)->unk2BC4))->vf48() != 0) {
                 Picture_Load(((LifeHistoryMenu *)self)->unk2BC0, FILE_mylife_mydata_history,
                     (s32)namePictures437A18[PageArrows_GetIndex((void *)(((LifeHistoryMenu *)self)->unk2BC4))]);
-                Pane_SetPos(((LifeHistoryMenu *)self)->unk2BC0, self + 0x4530);
+                Pane_SetPos(((LifeHistoryMenu *)self)->unk2BC0, ((LifeHistoryMenu *)self)->obj4530);
                 ((LifeHistoryMenu *)self)->unk2BB8 = 0;
                 ((LifeHistoryMenu *)self)->unk4C00 = 1;
                 ((LifeHistoryMenu *)self)->unk4C04 = 0;
             }
         } else if (Input_IsPreviousTabPressed(0) != 0) {
-            if ((*(Obj43B55C **)(self + 0x2BC4))->vf44() != 0) {
+            if ((*(Obj43B55C **)((u8 *)&((LifeHistoryMenu *)self)->unk2BC4))->vf44() != 0) {
                 Picture_Load(((LifeHistoryMenu *)self)->unk2BC0, FILE_mylife_mydata_history,
                     (s32)namePictures437A18[PageArrows_GetIndex((void *)(((LifeHistoryMenu *)self)->unk2BC4))]);
-                Pane_SetPos(((LifeHistoryMenu *)self)->unk2BC0, self + 0x4530);
+                Pane_SetPos(((LifeHistoryMenu *)self)->unk2BC0, ((LifeHistoryMenu *)self)->obj4530);
                 ((LifeHistoryMenu *)self)->unk2BB8 = 1;
                 ((LifeHistoryMenu *)self)->unk4C00 = 1;
                 ((LifeHistoryMenu *)self)->unk4C04 = 0;

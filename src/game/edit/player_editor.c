@@ -43,13 +43,27 @@
 
 /* Player Editor: 0xC6A0 bytes. */
 typedef struct PlayerEditor {
-    u8 pad0[0x5A00];
+    /* 0000 */ u8 pad0[0x2940];
+    /* 2940 */ u8 obj2940[0x1C0];
+    /* 2B00 */ u8 obj2B00[0xC00];
+    /* 3700 */ u8 obj3700[0xA00];
+    /* 4100 */ u8 obj4100[0x500];
+    /* 4600 */ u8 obj4600[0x300];
+    /* 4900 */ u8 obj4900[0x500];
+    /* 4E00 */ u8 obj4E00[0x100];
+    /* 4F00 */ u8 obj4F00[0x700];
+    /* 5600 */ u8 obj5600[0x400];
     /* 5A00 */ void *unk5A00;
-    u8 pad5A04[0x14];
+    /* 5A04 */ void *unk5A04;
+    /* 5A08 */ void *unk5A08;
+    /* 5A0C */ void *unk5A0C;
+    /* 5A10 */ void *unk5A10;
+    /* 5A14 */ void *unk5A14;
     /* 5A18 */ void *positionBadge;
     /* 5A1C */ void *numberText;
     /* 5A20 */ void *cursorFrame;
-    u8 pad5A24[0x6ADC];
+    /* 5A24 */ u8 obj5A24[0x1C];
+    /* 5A40 */ u8 obj5A40[0x6AC0];
     /* C500 */ void *unkC500;
     u8 padC504[0x120];
     /* C624 */ f32 unkC624;
@@ -64,7 +78,17 @@ typedef struct PlayerEditor {
     /* C688 */ s32 unkC688;
     /* C68C */ s32 unkC68C;
     /* C690 */ u8 *unkC690;
-    u8 padC694[0xC];
+    /* C694 */ u8 unkC694;
+    /* C695 */ u8 unkC695;
+    /* C696 */ u8 unkC696;
+    /* C697 */ u8 unkC697;
+    /* C698 */ u8 unkC698;
+    /* C699 */ u8 unkC699;
+    /* C69A */ u8 unkC69A;
+    /* C69B */ u8 unkC69B;
+    /* C69C */ u8 unkC69C;
+    /* C69D */ u8 unkC69D;
+    /* C69E */ u8 padC69E[0x2];
 } PlayerEditor;
 
 #pragma cplusplus on
@@ -547,42 +571,42 @@ void *PlayerEditor_Create(void *arg0) {
     u8 value;
     MenuScreen_Create(self);
     *(void **)self = ((u8 *)lbl_1_data_142F8C);
-    __construct_array(self + 0x2940, (void *)Pane_Create, (void *)Pane_Destroy, 0xE0, 2);
-    __construct_array(self + 0x2B00, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 0xC);
-    __construct_array(self + 0x3700, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 0xA);
-    __construct_array(self + 0x4100, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 5);
-    __construct_array(self + 0x4600, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 3);
-    __construct_array(self + 0x4900, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 0xD);
-    __construct_array(self + 0x5600, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 4);
-    *(s32 *)(self + 0x5A00) = 0;
-    *(s32 *)(self + 0x5A04) = 0;
-    *(s32 *)(self + 0x5A08) = 0;
-    *(s32 *)(self + 0x5A0C) = 0;
-    *(s32 *)(self + 0x5A10) = 0;
-    *(s32 *)(self + 0x5A14) = 0;
-    *(s32 *)(self + 0x5A18) = 0;
-    *(s32 *)(self + 0x5A1C) = 0;
-    *(s32 *)(self + 0x5A20) = 0;
-    SlideGroup_Create(self + 0x5A24);
-    LookPreview_Create(self + 0x5A40);
-    *(s32 *)(self + 0xC650) = 0;
-    *(s32 *)(self + 0xC654) = 0;
-    *(s32 *)(self + 0xC658) = 0;
-    *(s32 *)(self + 0xC65C) = 0;
-    *(s32 *)(self + 0xC680) = 0;
-    *(s32 *)(self + 0xC684) = 0;
-    *(s32 *)(self + 0xC688) = 0;
-    *(s32 *)(self + 0xC68C) = 0;
-    *(u8 *)(self + 0xC694) = 0;
-    *(u8 *)(self + 0xC695) = 0;
-    *(u8 *)(self + 0xC696) = 0;
-    *(u8 *)(self + 0xC697) = 0;
-    *(u8 *)(self + 0xC698) = 0;
-    *(u8 *)(self + 0xC699) = 0;
-    *(u8 *)(self + 0xC69A) = 0;
-    *(u8 *)(self + 0xC69B) = 0;
-    *(u8 *)(self + 0xC69C) = 0;
-    *(u8 *)(self + 0xC69D) = 0;
+    __construct_array(((PlayerEditor *)self)->obj2940, (void *)Pane_Create, (void *)Pane_Destroy, 0xE0, 2);
+    __construct_array(((PlayerEditor *)self)->obj2B00, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 0xC);
+    __construct_array(((PlayerEditor *)self)->obj3700, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 0xA);
+    __construct_array(((PlayerEditor *)self)->obj4100, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 5);
+    __construct_array(((PlayerEditor *)self)->obj4600, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 3);
+    __construct_array(((PlayerEditor *)self)->obj4900, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 0xD);
+    __construct_array(((PlayerEditor *)self)->obj5600, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 4);
+    *(s32 *)((u8 *)&((PlayerEditor *)self)->unk5A00) = 0;
+    *(s32 *)((u8 *)&((PlayerEditor *)self)->unk5A04) = 0;
+    *(s32 *)((u8 *)&((PlayerEditor *)self)->unk5A08) = 0;
+    *(s32 *)((u8 *)&((PlayerEditor *)self)->unk5A0C) = 0;
+    *(s32 *)((u8 *)&((PlayerEditor *)self)->unk5A10) = 0;
+    *(s32 *)((u8 *)&((PlayerEditor *)self)->unk5A14) = 0;
+    *(s32 *)((u8 *)&((PlayerEditor *)self)->positionBadge) = 0;
+    *(s32 *)((u8 *)&((PlayerEditor *)self)->numberText) = 0;
+    *(s32 *)((u8 *)&((PlayerEditor *)self)->cursorFrame) = 0;
+    SlideGroup_Create(((PlayerEditor *)self)->obj5A24);
+    LookPreview_Create(((PlayerEditor *)self)->obj5A40);
+    ((PlayerEditor *)self)->unkC650 = 0;
+    ((PlayerEditor *)self)->unkC654 = 0;
+    ((PlayerEditor *)self)->unkC658 = 0;
+    ((PlayerEditor *)self)->unkC65C = 0;
+    ((PlayerEditor *)self)->unkC680 = 0;
+    ((PlayerEditor *)self)->unkC684 = 0;
+    ((PlayerEditor *)self)->unkC688 = 0;
+    ((PlayerEditor *)self)->unkC68C = 0;
+    ((PlayerEditor *)self)->unkC694 = 0;
+    ((PlayerEditor *)self)->unkC695 = 0;
+    ((PlayerEditor *)self)->unkC696 = 0;
+    ((PlayerEditor *)self)->unkC697 = 0;
+    ((PlayerEditor *)self)->unkC698 = 0;
+    ((PlayerEditor *)self)->unkC699 = 0;
+    ((PlayerEditor *)self)->unkC69A = 0;
+    ((PlayerEditor *)self)->unkC69B = 0;
+    ((PlayerEditor *)self)->unkC69C = 0;
+    ((PlayerEditor *)self)->unkC69D = 0;
     value = EditSession_IsEdited(EditSession_Get());
     fn_1_779F4((u8 *)EditSession_Get() + 0x24, value);
     return self;
@@ -617,52 +641,52 @@ extern "C" void *lbl_1_data_142F8C[];
 extern "C" u8 *PlayerEditor_Destroy(u8 *self, s32 flag) {
     if (self != 0) {
         *(u8 **)self = ((u8 *)lbl_1_data_142F8C);
-        SlideGroup_Reset(self + 0x5A24);
-        if (*(D4FC978 **)(self + 0x5a20) != 0) {
-            delete *(D4FC978 **)(self + 0x5a20);
-            *(D4FC978 **)(self + 0x5a20) = 0;
+        SlideGroup_Reset(((PlayerEditor *)self)->obj5A24);
+        if (((D4FC978 *)((PlayerEditor *)self)->cursorFrame) != 0) {
+            delete ((D4FC978 *)((PlayerEditor *)self)->cursorFrame);
+            *(D4FC978 **)((u8 *)&((PlayerEditor *)self)->cursorFrame) = 0;
         }
-        if (*(D4FC978 **)(self + 0x5a1c) != 0) {
-            delete *(D4FC978 **)(self + 0x5a1c);
-            *(D4FC978 **)(self + 0x5a1c) = 0;
+        if (((D4FC978 *)((PlayerEditor *)self)->numberText) != 0) {
+            delete ((D4FC978 *)((PlayerEditor *)self)->numberText);
+            *(D4FC978 **)((u8 *)&((PlayerEditor *)self)->numberText) = 0;
         }
-        if (*(D4FC978 **)(self + 0x5a14) != 0) {
-            delete *(D4FC978 **)(self + 0x5a14);
-            *(D4FC978 **)(self + 0x5a14) = 0;
+        if (((D4FC978 *)((PlayerEditor *)self)->unk5A14) != 0) {
+            delete ((D4FC978 *)((PlayerEditor *)self)->unk5A14);
+            *(D4FC978 **)((u8 *)&((PlayerEditor *)self)->unk5A14) = 0;
         }
-        if (*(D4FC978 **)(self + 0x5a18) != 0) {
-            delete *(D4FC978 **)(self + 0x5a18);
-            *(D4FC978 **)(self + 0x5a18) = 0;
+        if (((D4FC978 *)((PlayerEditor *)self)->positionBadge) != 0) {
+            delete ((D4FC978 *)((PlayerEditor *)self)->positionBadge);
+            *(D4FC978 **)((u8 *)&((PlayerEditor *)self)->positionBadge) = 0;
         }
-        if (*(D4FC978 **)(self + 0x5a10) != 0) {
-            delete *(D4FC978 **)(self + 0x5a10);
-            *(D4FC978 **)(self + 0x5a10) = 0;
+        if (((D4FC978 *)((PlayerEditor *)self)->unk5A10) != 0) {
+            delete ((D4FC978 *)((PlayerEditor *)self)->unk5A10);
+            *(D4FC978 **)((u8 *)&((PlayerEditor *)self)->unk5A10) = 0;
         }
-        if (*(D4FC978 **)(self + 0x5a0c) != 0) {
-            delete *(D4FC978 **)(self + 0x5a0c);
-            *(D4FC978 **)(self + 0x5a0c) = 0;
+        if (((D4FC978 *)((PlayerEditor *)self)->unk5A0C) != 0) {
+            delete ((D4FC978 *)((PlayerEditor *)self)->unk5A0C);
+            *(D4FC978 **)((u8 *)&((PlayerEditor *)self)->unk5A0C) = 0;
         }
-        if (*(D4FC978 **)(self + 0x5a08) != 0) {
-            delete *(D4FC978 **)(self + 0x5a08);
-            *(D4FC978 **)(self + 0x5a08) = 0;
+        if (((D4FC978 *)((PlayerEditor *)self)->unk5A08) != 0) {
+            delete ((D4FC978 *)((PlayerEditor *)self)->unk5A08);
+            *(D4FC978 **)((u8 *)&((PlayerEditor *)self)->unk5A08) = 0;
         }
-        if (*(D4FC978 **)(self + 0x5a04) != 0) {
-            delete *(D4FC978 **)(self + 0x5a04);
-            *(D4FC978 **)(self + 0x5a04) = 0;
+        if (((D4FC978 *)((PlayerEditor *)self)->unk5A04) != 0) {
+            delete ((D4FC978 *)((PlayerEditor *)self)->unk5A04);
+            *(D4FC978 **)((u8 *)&((PlayerEditor *)self)->unk5A04) = 0;
         }
-        if (*(D4FC978 **)(self + 0x5a00) != 0) {
-            delete *(D4FC978 **)(self + 0x5a00);
-            *(D4FC978 **)(self + 0x5a00) = 0;
+        if (((D4FC978 *)((PlayerEditor *)self)->unk5A00) != 0) {
+            delete ((D4FC978 *)((PlayerEditor *)self)->unk5A00);
+            *(D4FC978 **)((u8 *)&((PlayerEditor *)self)->unk5A00) = 0;
         }
-        LookPreview_Destroy(self + 0x5A40, -1);
+        LookPreview_Destroy(((PlayerEditor *)self)->obj5A40, -1);
         SlideGroup_Destroy(self + 0x5A24, -1);
-        __destroy_arr(self + 0x5600, (void *)Picture_Destroy, 0x100, 4);
-        __destroy_arr(self + 0x4900, (void *)Picture_Destroy, 0x100, 0xD);
-        __destroy_arr(self + 0x4600, (void *)Picture_Destroy, 0x100, 3);
-        __destroy_arr(self + 0x4100, (void *)Picture_Destroy, 0x100, 5);
-        __destroy_arr(self + 0x3700, (void *)Picture_Destroy, 0x100, 0xA);
-        __destroy_arr(self + 0x2B00, (void *)Picture_Destroy, 0x100, 0xC);
-        __destroy_arr(self + 0x2940, (void *)Pane_Destroy, 0xE0, 2);
+        __destroy_arr(((PlayerEditor *)self)->obj5600, (void *)Picture_Destroy, 0x100, 4);
+        __destroy_arr(((PlayerEditor *)self)->obj4900, (void *)Picture_Destroy, 0x100, 0xD);
+        __destroy_arr(((PlayerEditor *)self)->obj4600, (void *)Picture_Destroy, 0x100, 3);
+        __destroy_arr(((PlayerEditor *)self)->obj4100, (void *)Picture_Destroy, 0x100, 5);
+        __destroy_arr(((PlayerEditor *)self)->obj3700, (void *)Picture_Destroy, 0x100, 0xA);
+        __destroy_arr(((PlayerEditor *)self)->obj2B00, (void *)Picture_Destroy, 0x100, 0xC);
+        __destroy_arr(((PlayerEditor *)self)->obj2940, (void *)Pane_Destroy, 0xE0, 2);
         MenuScreen_Destroy(self, 0);
         if (flag > 0) {
             Memory_Delete(self);
@@ -1002,12 +1026,12 @@ extern "C" void PlayerEditor_Build(void *arg0) {
 #pragma cplusplus on
 /* Shows the figure of the player in the editor. */
 extern "C" void PlayerEditor_ShowPlayer(void *arg0) {
-    ((V4FDA24 *)((u8 *)arg0 + 0x5A40))->vf10(1);
+    ((V4FDA24 *)(((PlayerEditor *)arg0)->obj5A40))->vf10(1);
 }
 
 /* Hides the figure of the player when the editor starts to leave. */
 extern "C" void PlayerEditor_HidePlayer(void *arg0) {
-    ((V4FDA24 *)((u8 *)arg0 + 0x5A40))->vf10(0);
+    ((V4FDA24 *)(((PlayerEditor *)arg0)->obj5A40))->vf10(0);
 }
 
 #pragma cplusplus on
@@ -1090,12 +1114,12 @@ extern "C" void PlayerEditor_Update(u8 *arg0) {
                     case 0:
                         ((V4FBBE4 *)arg0)->vfC0(0x6D, 0);
                         Screen_SetState(arg0, 7);
-                        (*(V4FDA24 **)(arg0 + 0x5A20))->vf10(0);
+                        (((V4FDA24 *)((PlayerEditor *)arg0)->cursorFrame))->vf10(0);
                         return;
                     case 1:
                         ((V4FBBE4 *)arg0)->vfC0(0x6E, 0);
                         Screen_SetState(arg0, 7);
-                        (*(V4FDA24 **)(arg0 + 0x5A20))->vf10(0);
+                        (((V4FDA24 *)((PlayerEditor *)arg0)->cursorFrame))->vf10(0);
                         return;
                     case 2: {
                         
@@ -1122,7 +1146,7 @@ extern "C" void PlayerEditor_Update(u8 *arg0) {
                         }
                         *(s32 *)(arg0 + 0xC68C) = 101;
                         SlideGroup_StartAll(arg0 + 0x5A24, 2, 2, 0, 5);
-                        (*(V4FDA24 **)(arg0 + 0x5A20))->vf10(0);
+                        (((V4FDA24 *)((PlayerEditor *)arg0)->cursorFrame))->vf10(0);
                         return;
                     }
                     case 3: {
@@ -1153,34 +1177,34 @@ extern "C" void PlayerEditor_Update(u8 *arg0) {
                         }
                         *(s32 *)(arg0 + 0xC68C) = 102;
                         SlideGroup_StartAll(arg0 + 0x5A24, 2, 2, 0, 5);
-                        (*(V4FDA24 **)(arg0 + 0x5A20))->vf10(0);
+                        (((V4FDA24 *)((PlayerEditor *)arg0)->cursorFrame))->vf10(0);
                         return;
                     }
                     case 4:
                         ((V4FBBE4 *)arg0)->vfC0(0x70, 0);
                         Screen_SetState(arg0, 7);
-                        (*(V4FDA24 **)(arg0 + 0x5A20))->vf10(0);
+                        (((V4FDA24 *)((PlayerEditor *)arg0)->cursorFrame))->vf10(0);
                         return;
                     case 5:
                         ((V4FBBE4 *)arg0)->vfC0(0x71, 0);
                         Screen_SetState(arg0, 7);
-                        (*(V4FDA24 **)(arg0 + 0x5A20))->vf10(0);
+                        (((V4FDA24 *)((PlayerEditor *)arg0)->cursorFrame))->vf10(0);
                         return;
                     case 6:
                         ((V4FBBE4 *)arg0)->vfC0(0x72, 0);
                         Screen_SetState(arg0, 7);
-                        (*(V4FDA24 **)(arg0 + 0x5A20))->vf10(0);
+                        (((V4FDA24 *)((PlayerEditor *)arg0)->cursorFrame))->vf10(0);
                         return;
                     case 7:
                         ((V4FBBE4 *)arg0)->vfC0(0x73, 0);
                         Screen_SetState(arg0, 7);
-                        (*(V4FDA24 **)(arg0 + 0x5A20))->vf10(0);
+                        (((V4FDA24 *)((PlayerEditor *)arg0)->cursorFrame))->vf10(0);
                         return;
                     case 8:
                         ((V4FBBE4 *)arg0)->vfC0(0x44, 0);
                         Screen_SetState(arg0, 7);
                         *(void * *)MyDataSession_Get() = ((u8 *)EditSession_Get() + 0x24);
-                        (*(V4FDA24 **)(arg0 + 0x5A20))->vf10(0);
+                        (((V4FDA24 *)((PlayerEditor *)arg0)->cursorFrame))->vf10(0);
                         return;
                     case 9: {
                         u8 *player;
@@ -1386,7 +1410,7 @@ extern "C" void PlayerEditor_Update(u8 *arg0) {
 
 /* Waits for the figure of the player to be loaded before the editor goes on. */
 void PlayerEditor_WaitPlayer(u8 *arg0) {
-    LookPreview_Update(arg0 + 0x5A40);
+    LookPreview_Update(((PlayerEditor *)arg0)->obj5A40);
     if (fn_1_1430C(arg0 + 0x5A40) != 0) {
         Screen_UpdateEnter(arg0);
     }
@@ -1525,6 +1549,11 @@ void EditNameMenu_StoreTexts(void *arg0) {
     Player_SetSavedName((u8 *)EditSession_Get() + 0x24, buf);
 }
 
+typedef struct EditNameMenu {
+    /* 0000 */ u8 pad0[0x2F00];
+    /* 2F00 */ u8 obj2F00[0x2];
+    /* 2F02 */ s16 unk2F02;
+} EditNameMenu;
 /* Completes the names left empty: from the others, or with a real player's name if all are empty. */
 void EditNameMenu_FillMissing(void *arg0) {
     S4FF0A8_14 v = {0};
@@ -1552,8 +1581,8 @@ void EditNameMenu_FillMissing(void *arg0) {
         NameKeyboard_SetText(arg0, 0, Player_GetFirstName(obj));
         NameKeyboard_SetText(arg0, 1, Player_GetLastName(obj));
         NameKeyboard_SetText(arg0, 2, Player_GetSavedName(obj));
-        *(s16 *)((u8 *)arg0 + 0x2f02) = Player_GetVoiceKey(obj);
-        *((u8 *)arg0 + 0x2f00) = 1;
+        ((EditNameMenu *)arg0)->unk2F02 = Player_GetVoiceKey(obj);
+        *(((EditNameMenu *)arg0)->obj2F00) = 1;
         Player_Destroy(obj, -1);
     } else if (!NameKeyboard_HasText(arg0, 2) && NameKeyboard_HasText(arg0, 0) && NameKeyboard_HasText(arg0, 1)) {
         NameKeyboard_GetText(arg0, 1, &s8);

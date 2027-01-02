@@ -115,11 +115,16 @@ extern "C" void PostMatchIncome_CloseBreakdown(void) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
+typedef struct PostMatchIncome {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ u8 obj4[0x1DC];
+    /* 01E0 */ u8 obj1E0[0x4];
+} PostMatchIncome;
 /* Prepares empty categories and bonuses for the game earnings. */
 void *PostMatchIncome_InitBreakdown(void *arg0) {
     *(void **)arg0 = ((unsigned char *)lbl_1_data_15F730);
-    memset((u8 *)arg0 + 4, 0, 0x1DC);
-    memset((u8 *)arg0 + 0x1E0, 0, 0x120);
+    memset(((PostMatchIncome *)arg0)->obj4, 0, 0x1DC);
+    memset(((PostMatchIncome *)arg0)->obj1E0, 0, 0x120);
     return arg0;
 }
 
@@ -138,7 +143,7 @@ void PostMatchIncome_ResetBreakdown(void *arg) {
     u32 i;
     u8 *arg0 = arg;
     u8 *src;
-    memset(arg0 + 4, 0, 0x1DC);
+    memset(((PostMatchIncome *)arg0)->obj4, 0, 0x1DC);
     p = arg0;
     for (i = 0; i < 0x11; i++) {
         src = (u8 *)Finance_GetLevelBonusState(i);
@@ -157,7 +162,7 @@ void PostMatchIncome_ResetBreakdown(void *arg) {
         }
         p += 0x1C;
     }
-    memset(arg0 + 0x1E0, 0, 0x120);
+    memset(((PostMatchIncome *)arg0)->obj1E0, 0, 0x120);
 }
 #pragma use_lmw_stmw reset
 typedef struct A69A080 { u8 p[0x10]; s32 a, b, c; } A69A080;
@@ -311,6 +316,13 @@ extern "C" void *FinanceReportPage_New(void *arg0) {
     return p;
 }
 
+typedef struct FinanceReportPage {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ u8 obj4[0xD8];
+    /* 00DC */ void *unkDC;
+    /* 00E0 */ u8 padE0[0x8];
+    /* 00E8 */ void *unkE8;
+} FinanceReportPage;
 extern "C" void FinanceReportPage_Build(void *arg0) {
     V69A5F8Tab local20 = *(V69A5F8Tab *)lbl_1_rodata_421E8;
     u8 local10[16] __attribute__((aligned(16)));
@@ -318,17 +330,17 @@ extern "C" void FinanceReportPage_Build(void *arg0) {
     s32 i;
     s32 *q;
     for (i = 0; i < 3; i++) {
-        *(void **)(p + 0xE8) = Node_AddChild(arg0);
+        ((FinanceReportPage *)p)->unkE8 = Node_AddChild(arg0);
         p += 4;
     }
     q = &local20.a;
     for (i = 0; i < 3; i++) {
-        void *r = FinanceDisplay_New(*(void **)((u8 *)arg0 + 0xE8), (void *)i);
-        *(void **)((u8 *)arg0 + 0xDC) = r;
+        void *r = FinanceDisplay_New(((FinanceReportPage *)arg0)->unkE8, (void *)i);
+        ((FinanceReportPage *)arg0)->unkDC = r;
         Pane_SetRoot(r, 0);
         SeasonLayout_GetPicturePosition(local10, FILE_season_money, *q);
-        Pane_SetPos(*(void **)((u8 *)arg0 + 0xDC), local10);
-        arg0 = (u8 *)arg0 + 4;
+        Pane_SetPos(((FinanceReportPage *)arg0)->unkDC, local10);
+        arg0 = ((FinanceReportPage *)arg0)->obj4;
         q++;
     }
 }
@@ -479,19 +491,25 @@ void *FinanceReportTitle_Create(void **arg0, s32 arg1) {
     return arg0;
 }
 
+typedef struct FinanceReportTitle {
+    /* 0000 */ u8 pad0[0x160];
+    /* 0160 */ void *unk160;
+    /* 0164 */ void *unk164;
+    /* 0168 */ s32 unk168;
+} FinanceReportTitle;
 #pragma cplusplus on
 extern "C" void *FinanceReportTitle_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        V69AACCObj *obj = *(V69AACCObj **)((char *)arg0 + 0x160);
+        V69AACCObj *obj = ((V69AACCObj *)((FinanceReportTitle *)arg0)->unk160);
         *(void **)arg0 = ((u8 *)lbl_1_data_15F828);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(V69AACCObj **)((char *)arg0 + 0x160) = 0;
+            *(V69AACCObj **)((u8 *)&((FinanceReportTitle *)arg0)->unk160) = 0;
         }
-        obj = *(V69AACCObj **)((char *)arg0 + 0x164);
+        obj = ((V69AACCObj *)((FinanceReportTitle *)arg0)->unk164);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(V69AACCObj **)((char *)arg0 + 0x164) = 0;
+            *(V69AACCObj **)((u8 *)&((FinanceReportTitle *)arg0)->unk164) = 0;
         }
         SeasonHelpArrows_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -526,27 +544,27 @@ extern "C" void FinanceReportTitle_Build(void *arg0) {
     SeasonHelp_SetControllerButton(arg0);
     PageArrows_MoveIconsToLayout(arg0, FILE_season_money, (s32 *)(d + 0x78));
     SeasonHelpArrows_SetButtonPositions(arg0, FILE_season_money, (s32 *)(d + 0x80));
-    *(void **)(p + 0x160) = Window_New(arg0);
-    Pane_SetRoot(*(void **)(p + 0x160), 0);
-    Window_SetImmediateDraw(*(void **)(p + 0x160), 0);
-    Window_AddPicture(*(void **)(p + 0x160), FILE_season_money, *(void **)d, 0, 0);
-    if (*(s32 *)(p + 0x168) == 2) {
-        Window_AddTextArray(*(void **)(p + 0x160), FILE_season_money, d + 0x68, 2, 0, 0);
+    ((FinanceReportTitle *)p)->unk160 = Window_New(arg0);
+    Pane_SetRoot(((FinanceReportTitle *)p)->unk160, 0);
+    Window_SetImmediateDraw(((FinanceReportTitle *)p)->unk160, 0);
+    Window_AddPicture(((FinanceReportTitle *)p)->unk160, FILE_season_money, *(void **)d, 0, 0);
+    if (((FinanceReportTitle *)p)->unk168 == 2) {
+        Window_AddTextArray(((FinanceReportTitle *)p)->unk160, FILE_season_money, d + 0x68, 2, 0, 0);
     } else {
-        s32 off = *(s32 *)(p + 0x168) * 4;
+        s32 off = ((FinanceReportTitle *)p)->unk168 * 4;
         u8 *a = d + 8;
-        Window_AddPicture(*(void **)(p + 0x160), FILE_season_money, *(void **)(a + off), FILE_season_money, *(s32 *)(d + 0x70));
+        Window_AddPicture(((FinanceReportTitle *)p)->unk160, FILE_season_money, *(void **)(a + off), FILE_season_money, *(s32 *)(d + 0x70));
     }
-    Window_FlushBatch(*(void **)(p + 0x160));
-    *(void **)(p + 0x164) = PaletteWindow_New(arg0);
-    Pane_SetRoot(*(void **)(p + 0x164), 0);
+    Window_FlushBatch(((FinanceReportTitle *)p)->unk160);
+    ((FinanceReportTitle *)p)->unk164 = PaletteWindow_New(arg0);
+    Pane_SetRoot(((FinanceReportTitle *)p)->unk164, 0);
     {
         s32 *b = (s32 *)(d + 0x88);
-        SeasonLayout_GetPicturePosition(local10, FILE_season_money, b[*(s32 *)(p + 0x168)]);
+        SeasonLayout_GetPicturePosition(local10, FILE_season_money, b[((FinanceReportTitle *)p)->unk168]);
     }
-    Pane_SetPos(*(void **)(p + 0x164), local10);
-    if (*(s32 *)(p + 0x168) == 2) {
-        ((F7D0V *)*(void **)(p + 0x164))->v2(0);
+    Pane_SetPos(((FinanceReportTitle *)p)->unk164, local10);
+    if (((FinanceReportTitle *)p)->unk168 == 2) {
+        ((F7D0V *)((FinanceReportTitle *)p)->unk164)->v2(0);
     }
 }
 #pragma cplusplus reset

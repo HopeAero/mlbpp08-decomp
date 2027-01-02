@@ -139,6 +139,130 @@ typedef struct Bits44FADC {
     u8 d6;
 } Bits44FADC;
 static inline void init44E9F0(u8 *p, u8 *end) { do { Math_ClearVec4(p); p += 0x10; } while (p < end); }
+typedef struct LifeOptionsMenu {
+    /* 0000 */ u8 pad0[0x2B98];
+    /* 2B98 */ u8 obj2B98[0x4];
+    /* 2B9C */ u8 obj2B9C[0xB];
+    /* 2BA7 */ u8 obj2BA7[0x1];
+    /* 2BA8 */ u8 obj2BA8[0x8];
+    /* 2BB0 */ u8 obj2BB0[0x6C];
+    /* 2C1C */ u8 obj2C1C[0x74];
+    /* 2C90 */ u8 obj2C90[0x10];
+    /* 2CA0 */ u8 obj2CA0[0x10];
+    /* 2CB0 */ u8 obj2CB0[0x10];
+    /* 2CC0 */ u8 obj2CC0[0x10];
+    /* 2CD0 */ u8 obj2CD0[0xE0];
+    /* 2DB0 */ u8 obj2DB0[0x10];
+    /* 2DC0 */ u8 obj2DC0[0x20];
+    /* 2DE0 */ u8 obj2DE0[0x10];
+    /* 2DF0 */ u8 obj2DF0[0x10];
+    /* 2E00 */ u8 obj2E00[0x60];
+    /* 2E60 */ u8 obj2E60[0x10];
+    /* 2E70 */ u8 obj2E70[0x20];
+    /* 2E90 */ u8 obj2E90[0xA0];
+    /* 2F30 */ u8 obj2F30[0x10];
+    /* 2F40 */ u8 obj2F40[0x10];
+    /* 2F50 */ u8 obj2F50[0x60];
+    /* 2FB0 */ u8 obj2FB0[0x10];
+    /* 2FC0 */ u8 obj2FC0[0x10];
+    /* 2FD0 */ f32 unk2FD0;
+    /* 2FD4 */ f32 unk2FD4;
+    /* 2FD8 */ u8 pad2FD8[0xD8];
+    /* 30B0 */ u8 obj30B0[0xA0];
+    /* 3150 */ u8 obj3150[0x10];
+    /* 3160 */ u8 obj3160[0x10];
+    /* 3170 */ u8 obj3170[0x10];
+    /* 3180 */ u8 obj3180[0x10];
+    /* 3190 */ u8 obj3190[0x10];
+    /* 31A0 */ u8 obj31A0[0x10];
+    /* 31B0 */ u8 obj31B0[0x40];
+    /* 31F0 */ u8 obj31F0[0x10];
+    /* 3200 */ u8 obj3200[0x10];
+    /* 3210 */ u8 obj3210[0x10];
+    /* 3220 */ u8 obj3220[0x10];
+    /* 3230 */ u8 obj3230[0x60];
+    /* 3290 */ u8 obj3290[0x10];
+    /* 32A0 */ u8 obj32A0[0x10];
+    /* 32B0 */ u8 obj32B0[0x10];
+    /* 32C0 */ u8 obj32C0[0x10];
+    /* 32D0 */ void *unk32D0;
+    /* 32D4 */ void *unk32D4;
+    /* 32D8 */ void *unk32D8;
+    /* 32DC */ void *unk32DC;
+    /* 32E0 */ void *unk32E0;
+    /* 32E4 */ void *unk32E4;
+    /* 32E8 */ void *unk32E8;
+    /* 32EC */ void *unk32EC;
+    /* 32F0 */ void *unk32F0;
+    /* 32F4 */ void *unk32F4;
+    /* 32F8 */ void *unk32F8;
+    /* 32FC */ void *unk32FC;
+    /* 3300 */ void *unk3300;
+    /* 3304 */ void *unk3304;
+    /* 3308 */ void *unk3308;
+    /* 330C */ void *unk330C;
+    /* 3310 */ void *unk3310;
+    /* 3314 */ void *unk3314;
+    /* 3318 */ void *unk3318;
+    /* 331C */ void *unk331C;
+    /* 3320 */ void *unk3320;
+    /* 3324 */ void *unk3324;
+    /* 3328 */ void *unk3328;
+    /* 332C */ void *unk332C;
+    /* 3330 */ void *unk3330;
+    /* 3334 */ void *unk3334;
+    /* 3338 */ void *unk3338;
+    /* 333C */ void *unk333C;
+    /* 3340 */ void *unk3340;
+    /* 3344 */ void *unk3344;
+    /* 3348 */ void *unk3348;
+    /* 334C */ void *unk334C;
+    /* 3350 */ void *unk3350;
+    /* 3354 */ void *unk3354;
+    /* 3358 */ void *unk3358;
+    /* 335C */ void *unk335C;
+    /* 3360 */ void *unk3360;
+    /* 3364 */ void *unk3364;
+    /* 3368 */ void *unk3368;
+    /* 336C */ void *unk336C;
+    /* 3370 */ void *unk3370;
+    /* 3374 */ void *unk3374;
+    /* 3378 */ void *unk3378;
+    /* 337C */ void *unk337C;
+    /* 3380 */ u8 pad3380[0x190];
+    /* 3510 */ void *unk3510;
+    /* 3514 */ void *unk3514;
+    /* 3518 */ void *unk3518;
+    /* 351C */ void *unk351C;
+    /* 3520 */ void *unk3520;
+    /* 3524 */ void *unk3524;
+    /* 3528 */ u8 obj3528[0x10];
+    /* 3538 */ u8 obj3538[0x8];
+    /* 3540 */ u8 obj3540[0x8];
+    /* 3548 */ u8 obj3548[0x1C];
+    /* 3564 */ u8 obj3564[0x14];
+    /* 3578 */ u8 obj3578[0x38];
+    /* 35B0 */ u8 obj35B0[0x28];
+    /* 35D8 */ u8 obj35D8[0xC];
+    /* 35E4 */ u8 obj35E4[0x8];
+    /* 35EC */ u8 obj35EC[0x10];
+    /* 35FC */ u8 obj35FC[0x10];
+    /* 360C */ u8 obj360C[0x8];
+    /* 3614 */ u8 obj3614[0x8];
+    /* 361C */ u8 obj361C[0x8];
+    /* 3624 */ u8 obj3624[0x14];
+    /* 3638 */ u8 obj3638[0x14];
+    /* 364C */ u8 obj364C[0x14];
+    /* 3660 */ u8 obj3660[0x14];
+    /* 3674 */ u8 obj3674[0x1C];
+    /* 3690 */ u8 obj3690[0xC];
+    /* 369C */ u8 obj369C[0xC];
+    /* 36A8 */ u8 obj36A8[0xC];
+    /* 36B4 */ u8 obj36B4[0x4];
+    /* 36B8 */ void *unk36B8;
+    /* 36BC */ u8 obj36BC[0x8];
+    /* 36C4 */ u8 obj36C4[0x4];
+} LifeOptionsMenu;
 extern void *lbl_1_data_1389A8[];
 /* Starts the MLB Life options. */
 void * LifeOptionsMenu_Create(void * self_) {
@@ -146,50 +270,50 @@ void * LifeOptionsMenu_Create(void * self_) {
     u8 * self = (u8 *)self_;
     SeasonScreen_Create(self);
     *(void ***)self = lbl_1_data_1389A8;
-    ListCursor_Create(self + 0x2BB0);
-    ListCursor_Create(self + 0x2C1C);
-    init44E9F0(self + 0x2c90, self + 0x2cd0);
-    init44E9F0(self + 0x2cd0, self + 0x2db0);
-    init44E9F0(self + 0x2db0, self + 0x2e90);
-    init44E9F0(self + 0x2e90, self + 0x2f30);
-    init44E9F0(self + 0x2f30, self + 0x2fd0);
-    init44E9F0(self + 0x2fd0, self + 0x30b0);
-    init44E9F0(self + 0x30b0, self + 0x3150);
-    init44E9F0(self + 0x3150, self + 0x31f0);
-    init44E9F0(self + 0x31f0, self + 0x3290);
-    init44E9F0(self + 0x3290, self + 0x32b0);
-    init44E9F0(self + 0x32b0, self + 0x32d0);
-    *(s32 *)(self + 0x3510) = 0;
-    *(s32 *)(self + 0x3514) = 0;
-    *(s32 *)(self + 0x3518) = 0;
-    *(s32 *)(self + 0x351C) = 0;
-    *(s32 *)(self + 0x3520) = 0;
-    *(s32 *)(self + 0x3524) = 0;
-    LifeOptionsMenu_ClearPictures(self, (u32 *)(self + 0x3528), 4);
-    LifeOptionsMenu_ClearPictures(self, (u32 *)(self + 0x3548), 7);
-    LifeOptionsMenu_ClearPictures(self, (u32 *)(self + 0x3564), 5);
-    LifeOptionsMenu_ClearPictures(self, (u32 *)(self + 0x3538), 2);
-    LifeOptionsMenu_ClearPictures(self, (u32 *)(self + 0x3540), 2);
-    LifeOptionsMenu_ClearPictures(self, (u32 *)(self + 0x3578), 0xE);
-    LifeOptionsMenu_ClearPictures(self, (u32 *)(self + 0x35B0), 0xA);
-    LifeOptionsMenu_ClearPictures(self, (u32 *)(self + 0x35D8), 3);
-    LifeOptionsMenu_ClearPictures(self, (u32 *)(self + 0x35E4), 2);
-    LifeOptionsMenu_ClearPictures(self, (u32 *)(self + 0x35EC), 4);
-    LifeOptionsMenu_ClearPictures(self, (u32 *)(self + 0x35FC), 4);
-    LifeOptionsMenu_ClearPictures(self, (u32 *)(self + 0x360C), 2);
-    LifeOptionsMenu_ClearPictures(self, (u32 *)(self + 0x3614), 2);
-    LifeOptionsMenu_ClearPictures(self, (u32 *)(self + 0x361C), 2);
-    LifeOptionsMenu_ClearPictures(self, (u32 *)(self + 0x3624), 5);
-    LifeOptionsMenu_ClearPictures(self, (u32 *)(self + 0x3638), 5);
-    LifeOptionsMenu_ClearPictures(self, (u32 *)(self + 0x364C), 5);
-    LifeOptionsMenu_ClearPictures(self, (u32 *)(self + 0x3660), 5);
-    LifeOptionsMenu_ClearPictures(self, (u32 *)(self + 0x3674), 7);
-    LifeOptionsMenu_ClearPictures(self, (u32 *)(self + 0x3690), 3);
-    LifeOptionsMenu_ClearPictures(self, (u32 *)(self + 0x369C), 3);
-    LifeOptionsMenu_ClearPictures(self, (u32 *)(self + 0x36A8), 3);
-    LifeOptionsMenu_ClearPictures(self, (u32 *)(self + 0x36B4), 2);
-    LifeOptionsMenu_ClearPictures(self, (u32 *)(self + 0x36BC), 2);
-    LifeOptionsMenu_ClearPictures(self, (u32 *)(self + 0x36C4), 2);
+    ListCursor_Create(((LifeOptionsMenu *)self)->obj2BB0);
+    ListCursor_Create(((LifeOptionsMenu *)self)->obj2C1C);
+    init44E9F0(((LifeOptionsMenu *)self)->obj2C90, ((LifeOptionsMenu *)self)->obj2CD0);
+    init44E9F0(((LifeOptionsMenu *)self)->obj2CD0, ((LifeOptionsMenu *)self)->obj2DB0);
+    init44E9F0(((LifeOptionsMenu *)self)->obj2DB0, ((LifeOptionsMenu *)self)->obj2E90);
+    init44E9F0(((LifeOptionsMenu *)self)->obj2E90, ((LifeOptionsMenu *)self)->obj2F30);
+    init44E9F0(((LifeOptionsMenu *)self)->obj2F30, (u8 *)&((LifeOptionsMenu *)self)->unk2FD0);
+    init44E9F0((u8 *)&((LifeOptionsMenu *)self)->unk2FD0, ((LifeOptionsMenu *)self)->obj30B0);
+    init44E9F0(((LifeOptionsMenu *)self)->obj30B0, ((LifeOptionsMenu *)self)->obj3150);
+    init44E9F0(((LifeOptionsMenu *)self)->obj3150, ((LifeOptionsMenu *)self)->obj31F0);
+    init44E9F0(((LifeOptionsMenu *)self)->obj31F0, ((LifeOptionsMenu *)self)->obj3290);
+    init44E9F0(((LifeOptionsMenu *)self)->obj3290, ((LifeOptionsMenu *)self)->obj32B0);
+    init44E9F0(((LifeOptionsMenu *)self)->obj32B0, (u8 *)&((LifeOptionsMenu *)self)->unk32D0);
+    *(s32 *)((u8 *)&((LifeOptionsMenu *)self)->unk3510) = 0;
+    *(s32 *)((u8 *)&((LifeOptionsMenu *)self)->unk3514) = 0;
+    *(s32 *)((u8 *)&((LifeOptionsMenu *)self)->unk3518) = 0;
+    *(s32 *)((u8 *)&((LifeOptionsMenu *)self)->unk351C) = 0;
+    *(s32 *)((u8 *)&((LifeOptionsMenu *)self)->unk3520) = 0;
+    *(s32 *)((u8 *)&((LifeOptionsMenu *)self)->unk3524) = 0;
+    LifeOptionsMenu_ClearPictures(self, (u32 *)(((LifeOptionsMenu *)self)->obj3528), 4);
+    LifeOptionsMenu_ClearPictures(self, (u32 *)(((LifeOptionsMenu *)self)->obj3548), 7);
+    LifeOptionsMenu_ClearPictures(self, (u32 *)(((LifeOptionsMenu *)self)->obj3564), 5);
+    LifeOptionsMenu_ClearPictures(self, (u32 *)(((LifeOptionsMenu *)self)->obj3538), 2);
+    LifeOptionsMenu_ClearPictures(self, (u32 *)(((LifeOptionsMenu *)self)->obj3540), 2);
+    LifeOptionsMenu_ClearPictures(self, (u32 *)(((LifeOptionsMenu *)self)->obj3578), 0xE);
+    LifeOptionsMenu_ClearPictures(self, (u32 *)(((LifeOptionsMenu *)self)->obj35B0), 0xA);
+    LifeOptionsMenu_ClearPictures(self, (u32 *)(((LifeOptionsMenu *)self)->obj35D8), 3);
+    LifeOptionsMenu_ClearPictures(self, (u32 *)(((LifeOptionsMenu *)self)->obj35E4), 2);
+    LifeOptionsMenu_ClearPictures(self, (u32 *)(((LifeOptionsMenu *)self)->obj35EC), 4);
+    LifeOptionsMenu_ClearPictures(self, (u32 *)(((LifeOptionsMenu *)self)->obj35FC), 4);
+    LifeOptionsMenu_ClearPictures(self, (u32 *)(((LifeOptionsMenu *)self)->obj360C), 2);
+    LifeOptionsMenu_ClearPictures(self, (u32 *)(((LifeOptionsMenu *)self)->obj3614), 2);
+    LifeOptionsMenu_ClearPictures(self, (u32 *)(((LifeOptionsMenu *)self)->obj361C), 2);
+    LifeOptionsMenu_ClearPictures(self, (u32 *)(((LifeOptionsMenu *)self)->obj3624), 5);
+    LifeOptionsMenu_ClearPictures(self, (u32 *)(((LifeOptionsMenu *)self)->obj3638), 5);
+    LifeOptionsMenu_ClearPictures(self, (u32 *)(((LifeOptionsMenu *)self)->obj364C), 5);
+    LifeOptionsMenu_ClearPictures(self, (u32 *)(((LifeOptionsMenu *)self)->obj3660), 5);
+    LifeOptionsMenu_ClearPictures(self, (u32 *)(((LifeOptionsMenu *)self)->obj3674), 7);
+    LifeOptionsMenu_ClearPictures(self, (u32 *)(((LifeOptionsMenu *)self)->obj3690), 3);
+    LifeOptionsMenu_ClearPictures(self, (u32 *)(((LifeOptionsMenu *)self)->obj369C), 3);
+    LifeOptionsMenu_ClearPictures(self, (u32 *)(((LifeOptionsMenu *)self)->obj36A8), 3);
+    LifeOptionsMenu_ClearPictures(self, (u32 *)(((LifeOptionsMenu *)self)->obj36B4), 2);
+    LifeOptionsMenu_ClearPictures(self, (u32 *)(((LifeOptionsMenu *)self)->obj36BC), 2);
+    LifeOptionsMenu_ClearPictures(self, (u32 *)(((LifeOptionsMenu *)self)->obj36C4), 2);
     return self;
 }
 
@@ -207,8 +331,8 @@ extern void LifeOptionsMenu_PlaceCursor(void *);
 /* Deletes the MLB Life options. */
 void *LifeOptionsMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        ListCursor_Destroy((u8 *)arg0 + 0x2C1C, -1);
-        ListCursor_Destroy((u8 *)arg0 + 0x2BB0, -1);
+        ListCursor_Destroy(((LifeOptionsMenu *)arg0)->obj2C1C, -1);
+        ListCursor_Destroy(((LifeOptionsMenu *)arg0)->obj2BB0, -1);
         SeasonScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -245,55 +369,55 @@ extern "C" void LifeOptionsMenu_DeletePictures(void *arg0, V44FF10 **arg1, u16 a
 struct Del44EE34 { virtual ~Del44EE34(); };
 /* Frees everything the MLB Life options built. */
 extern "C" void LifeOptionsMenu_Release(u8 *self) {
-    if (*(Del44EE34 **)(self + 0x3514)) {
-        delete *(Del44EE34 **)(self + 0x3514);
-        *(Del44EE34 **)(self + 0x3514) = 0;
+    if (((Del44EE34 *)((LifeOptionsMenu *)self)->unk3514)) {
+        delete ((Del44EE34 *)((LifeOptionsMenu *)self)->unk3514);
+        *(Del44EE34 **)((u8 *)&((LifeOptionsMenu *)self)->unk3514) = 0;
     }
-    if (*(Del44EE34 **)(self + 0x3510)) {
-        delete *(Del44EE34 **)(self + 0x3510);
-        *(Del44EE34 **)(self + 0x3510) = 0;
+    if (((Del44EE34 *)((LifeOptionsMenu *)self)->unk3510)) {
+        delete ((Del44EE34 *)((LifeOptionsMenu *)self)->unk3510);
+        *(Del44EE34 **)((u8 *)&((LifeOptionsMenu *)self)->unk3510) = 0;
     }
-    if (*(Del44EE34 **)(self + 0x3518)) {
-        delete *(Del44EE34 **)(self + 0x3518);
-        *(Del44EE34 **)(self + 0x3518) = 0;
+    if (((Del44EE34 *)((LifeOptionsMenu *)self)->unk3518)) {
+        delete ((Del44EE34 *)((LifeOptionsMenu *)self)->unk3518);
+        *(Del44EE34 **)((u8 *)&((LifeOptionsMenu *)self)->unk3518) = 0;
     }
-    if (*(Del44EE34 **)(self + 0x3520)) {
-        delete *(Del44EE34 **)(self + 0x3520);
-        *(Del44EE34 **)(self + 0x3520) = 0;
+    if (((Del44EE34 *)((LifeOptionsMenu *)self)->unk3520)) {
+        delete ((Del44EE34 *)((LifeOptionsMenu *)self)->unk3520);
+        *(Del44EE34 **)((u8 *)&((LifeOptionsMenu *)self)->unk3520) = 0;
     }
-    if (*(Del44EE34 **)(self + 0x351C)) {
-        delete *(Del44EE34 **)(self + 0x351C);
-        *(Del44EE34 **)(self + 0x351C) = 0;
+    if (((Del44EE34 *)((LifeOptionsMenu *)self)->unk351C)) {
+        delete ((Del44EE34 *)((LifeOptionsMenu *)self)->unk351C);
+        *(Del44EE34 **)((u8 *)&((LifeOptionsMenu *)self)->unk351C) = 0;
     }
-    if (*(Del44EE34 **)(self + 0x3524)) {
-        delete *(Del44EE34 **)(self + 0x3524);
-        *(Del44EE34 **)(self + 0x3524) = 0;
+    if (((Del44EE34 *)((LifeOptionsMenu *)self)->unk3524)) {
+        delete ((Del44EE34 *)((LifeOptionsMenu *)self)->unk3524);
+        *(Del44EE34 **)((u8 *)&((LifeOptionsMenu *)self)->unk3524) = 0;
     }
-    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(self + 0x3528), 4);
-    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(self + 0x3548), 7);
-    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(self + 0x3564), 5);
-    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(self + 0x3538), 2);
-    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(self + 0x3540), 2);
-    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(self + 0x3578), 0xE);
-    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(self + 0x35B0), 0xA);
-    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(self + 0x35D8), 3);
-    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(self + 0x35E4), 2);
-    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(self + 0x35EC), 4);
-    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(self + 0x35FC), 4);
-    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(self + 0x360C), 2);
-    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(self + 0x3614), 2);
-    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(self + 0x361C), 2);
-    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(self + 0x3624), 5);
-    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(self + 0x3638), 5);
-    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(self + 0x364C), 5);
-    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(self + 0x3660), 5);
-    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(self + 0x3674), 7);
-    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(self + 0x3690), 3);
-    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(self + 0x369C), 3);
-    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(self + 0x36A8), 3);
-    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(self + 0x36B4), 2);
-    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(self + 0x36BC), 2);
-    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(self + 0x36C4), 2);
+    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(((LifeOptionsMenu *)self)->obj3528), 4);
+    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(((LifeOptionsMenu *)self)->obj3548), 7);
+    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(((LifeOptionsMenu *)self)->obj3564), 5);
+    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(((LifeOptionsMenu *)self)->obj3538), 2);
+    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(((LifeOptionsMenu *)self)->obj3540), 2);
+    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(((LifeOptionsMenu *)self)->obj3578), 0xE);
+    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(((LifeOptionsMenu *)self)->obj35B0), 0xA);
+    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(((LifeOptionsMenu *)self)->obj35D8), 3);
+    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(((LifeOptionsMenu *)self)->obj35E4), 2);
+    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(((LifeOptionsMenu *)self)->obj35EC), 4);
+    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(((LifeOptionsMenu *)self)->obj35FC), 4);
+    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(((LifeOptionsMenu *)self)->obj360C), 2);
+    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(((LifeOptionsMenu *)self)->obj3614), 2);
+    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(((LifeOptionsMenu *)self)->obj361C), 2);
+    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(((LifeOptionsMenu *)self)->obj3624), 5);
+    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(((LifeOptionsMenu *)self)->obj3638), 5);
+    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(((LifeOptionsMenu *)self)->obj364C), 5);
+    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(((LifeOptionsMenu *)self)->obj3660), 5);
+    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(((LifeOptionsMenu *)self)->obj3674), 7);
+    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(((LifeOptionsMenu *)self)->obj3690), 3);
+    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(((LifeOptionsMenu *)self)->obj369C), 3);
+    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(((LifeOptionsMenu *)self)->obj36A8), 3);
+    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(((LifeOptionsMenu *)self)->obj36B4), 2);
+    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(((LifeOptionsMenu *)self)->obj36BC), 2);
+    LifeOptionsMenu_DeletePictures(self, (V44FF10 **)(((LifeOptionsMenu *)self)->obj36C4), 2);
     LifeOptionsMenu_ResetSettings(self);
     fn_1_E4D1C(self);
 }
@@ -302,21 +426,21 @@ extern "C" void LifeOptionsMenu_Release(u8 *self) {
 #pragma cplusplus on
 /* Hides the cursor while the MLB Life options comes in. */
 extern "C" void LifeOptionsMenu_OnEnter(u8 *arg0) {
-    (*(V44F108 **)(arg0 + 0x3514))->v10(0);
+    (((V44F108 *)((LifeOptionsMenu *)arg0)->unk3514))->v10(0);
     fn_1_14348(arg0);
 }
 
 /* Ends the entrance of the options; the cursor appears with the first frame. */
 extern "C" void LifeOptionsMenu_EndEnter(u8 *arg0) {
     SeasonScreen_Refresh(arg0);
-    (*(V44F108 **)(arg0 + 0x3514))->v10(0);
+    (((V44F108 *)((LifeOptionsMenu *)arg0)->unk3514))->v10(0);
 }
 
 extern void fn_1_17308(void *);
 /* Hides the cursor when the MLB Life options leaves. */
 extern "C" void LifeOptionsMenu_OnLeave(u8 *arg0) {
     fn_1_17308(arg0);
-    (*(V44F108 **)(arg0 + 0x3514))->v10(0);
+    (((V44F108 *)((LifeOptionsMenu *)arg0)->unk3514))->v10(0);
 }
 
 #pragma cplusplus reset
@@ -360,7 +484,7 @@ typedef struct { u32 a:4, b:4, c:4, d:4, e:4, f:4, g:4, h:4; } Nib44F2EC;
 void LifeOptionsMenu_LoadSettings(void * self_) {
     u8 * self = (u8 *)self_;
     s32 kind = Input_GetControllerType(0);
-    Nib44F2EC *n = (Nib44F2EC *)(self + 0x2B98);
+    Nib44F2EC *n = (Nib44F2EC *)(((LifeOptionsMenu *)self)->obj2B98);
     n[0].a = LifeSettings_GetAutoDifficulty(LifeSeason_GetSettings());
     if (kind == 1) {
         n[0].b = fn_1_4D856C(LifeSeason_GetSettings());
@@ -463,7 +587,7 @@ typedef struct { u32 a:4, b:4, c:4, d:4, e:4, f:4, g:4, h:4; } Nib44F868;
 void LifeOptionsMenu_ApplySettings(u8 *self) {
     void LifeTextFrame_SetLine(void *, void *, s32);
     s32 kind = Input_GetControllerType(0);
-    Nib44F868 *n = (Nib44F868 *)(self + 0x2B98);
+    Nib44F868 *n = (Nib44F868 *)(((LifeOptionsMenu *)self)->obj2B98);
     u8 x = self[0x2BA6];
     if (x < 2) {
         n[1].b = x;
@@ -475,9 +599,9 @@ void LifeOptionsMenu_ApplySettings(u8 *self) {
     LifeSettings_SetAutoDifficulty(LifeSeason_GetSettings(), n[0].a);
     if (kind == 1) {
         if (n[0].b == 0) {
-            ((s32 (*)())LifeTextFrame_SetLine)(*(void **)(self + 0x3518), LifeText_Get(0x1B, 4), 0);
+            ((s32 (*)())LifeTextFrame_SetLine)(((LifeOptionsMenu *)self)->unk3518, LifeText_Get(0x1B, 4), 0);
         } else if (n[0].b == 1) {
-            ((s32 (*)())LifeTextFrame_SetLine)(*(void **)(self + 0x3518), LifeText_Get(0x1B, 5), 0);
+            ((s32 (*)())LifeTextFrame_SetLine)(((LifeOptionsMenu *)self)->unk3518, LifeText_Get(0x1B, 5), 0);
         }
     } else {
         if (n[0].b == 1) goto one;
@@ -522,7 +646,7 @@ void LifeOptionsMenu_ApplySettings(u8 *self) {
 
 /* Puts the settings of the screen in their first values. */
 void LifeOptionsMenu_ResetSettings(void *arg0) {
-    Bits44FADC *b = (Bits44FADC *)((u8 *)arg0 + 0x2B98);
+    Bits44FADC *b = (Bits44FADC *)(((LifeOptionsMenu *)arg0)->obj2B98);
     b->a0 = 1; b->a4 = 0; b->a12 = 1; b->a16 = 1; b->a20 = 1; b->a24 = 1; b->a28 = 1;
     b->b0 = 1; b->b4 = 0; b->b8 = 1; b->b12 = 0; b->b20 = 1; b->b24 = 0;
     b->c0 = 0;
@@ -547,10 +671,10 @@ void LifeOptionsMenu_CalcPlaces(void *self_) {
     Layout_LoadPoint(&a, textFile44F1D8, facePoints44F1D8[0]);
     Layout_LoadPoint(&b, textFile44F1D8, facePoints44F1D8[1]);
     Layout_LoadPoint(&c, textFile44F1D8, facePoints44F1D8[2]);
-    Math_CopyVec4_F118((f32 *)(self + 0x2c90), (f32 *)&a);
-    Math_CopyVec4_F118((f32 *)(self + 0x2ca0), (f32 *)&b);
-    Math_CopyVec4_F118((f32 *)(self + 0x2cb0), (f32 *)&c);
-    Math_CopyVec4_F118((f32 *)(self + 0x2cc0), (f32 *)&c);
+    Math_CopyVec4_F118((f32 *)(((LifeOptionsMenu *)self)->obj2C90), (f32 *)&a);
+    Math_CopyVec4_F118((f32 *)(((LifeOptionsMenu *)self)->obj2CA0), (f32 *)&b);
+    Math_CopyVec4_F118((f32 *)(((LifeOptionsMenu *)self)->obj2CB0), (f32 *)&c);
+    Math_CopyVec4_F118((f32 *)(((LifeOptionsMenu *)self)->obj2CC0), (f32 *)&c);
     Layout_LoadPoint(&a, textFile44F1D8, widePoints44F1D8[0]);
     Layout_LoadPoint(&b, textFile44F1D8, widePoints44F1D8[1]);
     Layout_LoadPoint(&c, textFile44F1D8, widePoints44F1D8[2]);
@@ -597,22 +721,22 @@ void LifeOptionsMenu_CalcPlaces(void *self_) {
             e.y = a.y;
         }
     }
-    Math_CopyVec4_F118((f32 *)(self + 0x3150), (f32 *)(self + 0x2db0));
-    Math_CopyVec4_F118((f32 *)(self + 0x3160), (f32 *)(self + 0x2dc0));
-    Math_CopyVec4_F118((f32 *)(self + 0x3170), (f32 *)(self + 0x2de0));
-    Math_CopyVec4_F118((f32 *)(self + 0x3180), (f32 *)(self + 0x2e00));
-    Math_CopyVec4_F118((f32 *)(self + 0x3190), (f32 *)(self + 0x2df0));
-    Math_CopyVec4_F118((f32 *)(self + 0x31a0), (f32 *)(self + 0x2e60));
-    Math_CopyVec4_F118((f32 *)(self + 0x31b0), (f32 *)(self + 0x2e70));
-    Math_CopyVec4_F118((f32 *)(self + 0x32a0), (f32 *)(self + 0x2e60));
-    Math_CopyVec4_F118((f32 *)(self + 0x3290), (f32 *)(self + 0x2de0));
-    Math_CopyVec4_F118((f32 *)(self + 0x31f0), (f32 *)(self + 0x2f30));
-    Math_CopyVec4_F118((f32 *)(self + 0x3200), (f32 *)(self + 0x2f40));
-    Math_CopyVec4_F118((f32 *)(self + 0x3210), (f32 *)(self + 0x2f50));
-    Math_CopyVec4_F118((f32 *)(self + 0x3220), (f32 *)(self + 0x2fb0));
-    Math_CopyVec4_F118((f32 *)(self + 0x3230), (f32 *)(self + 0x2fc0));
-    Math_CopyVec4_F118((f32 *)(self + 0x32b0), (f32 *)(self + 0x2f50));
-    Math_CopyVec4_F118((f32 *)(self + 0x32c0), (f32 *)(self + 0x2fb0));
+    Math_CopyVec4_F118((f32 *)(((LifeOptionsMenu *)self)->obj3150), (f32 *)(((LifeOptionsMenu *)self)->obj2DB0));
+    Math_CopyVec4_F118((f32 *)(((LifeOptionsMenu *)self)->obj3160), (f32 *)(((LifeOptionsMenu *)self)->obj2DC0));
+    Math_CopyVec4_F118((f32 *)(((LifeOptionsMenu *)self)->obj3170), (f32 *)(((LifeOptionsMenu *)self)->obj2DE0));
+    Math_CopyVec4_F118((f32 *)(((LifeOptionsMenu *)self)->obj3180), (f32 *)(((LifeOptionsMenu *)self)->obj2E00));
+    Math_CopyVec4_F118((f32 *)(((LifeOptionsMenu *)self)->obj3190), (f32 *)(((LifeOptionsMenu *)self)->obj2DF0));
+    Math_CopyVec4_F118((f32 *)(((LifeOptionsMenu *)self)->obj31A0), (f32 *)(((LifeOptionsMenu *)self)->obj2E60));
+    Math_CopyVec4_F118((f32 *)(((LifeOptionsMenu *)self)->obj31B0), (f32 *)(((LifeOptionsMenu *)self)->obj2E70));
+    Math_CopyVec4_F118((f32 *)(((LifeOptionsMenu *)self)->obj32A0), (f32 *)(((LifeOptionsMenu *)self)->obj2E60));
+    Math_CopyVec4_F118((f32 *)(((LifeOptionsMenu *)self)->obj3290), (f32 *)(((LifeOptionsMenu *)self)->obj2DE0));
+    Math_CopyVec4_F118((f32 *)(((LifeOptionsMenu *)self)->obj31F0), (f32 *)(((LifeOptionsMenu *)self)->obj2F30));
+    Math_CopyVec4_F118((f32 *)(((LifeOptionsMenu *)self)->obj3200), (f32 *)(((LifeOptionsMenu *)self)->obj2F40));
+    Math_CopyVec4_F118((f32 *)(((LifeOptionsMenu *)self)->obj3210), (f32 *)(((LifeOptionsMenu *)self)->obj2F50));
+    Math_CopyVec4_F118((f32 *)(((LifeOptionsMenu *)self)->obj3220), (f32 *)(((LifeOptionsMenu *)self)->obj2FB0));
+    Math_CopyVec4_F118((f32 *)(((LifeOptionsMenu *)self)->obj3230), (f32 *)(((LifeOptionsMenu *)self)->obj2FC0));
+    Math_CopyVec4_F118((f32 *)(((LifeOptionsMenu *)self)->obj32B0), (f32 *)(((LifeOptionsMenu *)self)->obj2F50));
+    Math_CopyVec4_F118((f32 *)(((LifeOptionsMenu *)self)->obj32C0), (f32 *)(((LifeOptionsMenu *)self)->obj2FB0));
 }
 
 #pragma cplusplus on
@@ -679,57 +803,57 @@ void LifeOptionsMenu_Build(void *arg0) {
 /* Adds the title of the options. */
 extern "C" void LifeOptionsMenu_BuildTitle(void *arg0) {
     void *obj = Picture_AddEmpty((void *)Screen_GetLayer(arg0, 0xC));
-    *(void **)((u8 *)arg0 + 0x351C) = obj;
+    ((LifeOptionsMenu *)arg0)->unk351C = obj;
     Picture_Load(obj, textFile44F1D8, backPic44F1D8);
-    (*(V44F108 **)((u8 *)arg0 + 0x351C))->v10(1);
+    (((V44F108 *)((LifeOptionsMenu *)arg0)->unk351C))->v10(1);
 }
 /* Takes the colours in which each value of the options is written. */
 void LifeOptionsMenu_LoadColors(void * self_) {
     u8 * self = (u8 *)self_;
-    *(void **)(self + 0x32d0) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[2]);
-    *(void **)(self + 0x32d4) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
-    *(void **)(self + 0x32d8) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[1]);
-    *(void **)(self + 0x32dc) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
-    *(void **)(self + 0x32e0) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
-    *(void **)(self + 0x32e8) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
-    *(void **)(self + 0x32e4) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
-    *(void **)(self + 0x32f0) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
-    *(void **)(self + 0x32ec) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
-    *(void **)(self + 0x32f8) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
-    *(void **)(self + 0x32f4) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
-    *(void **)(self + 0x3300) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
-    *(void **)(self + 0x32fc) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
-    *(void **)(self + 0x3304) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
-    *(void **)(self + 0x3308) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[1]);
-    *(void **)(self + 0x330c) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
-    *(void **)(self + 0x3310) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[3]);
-    *(void **)(self + 0x3314) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[2]);
-    *(void **)(self + 0x3318) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
-    *(void **)(self + 0x331c) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[1]);
-    *(void **)(self + 0x3320) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[3]);
-    *(void **)(self + 0x3324) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[3]);
-    *(void **)(self + 0x3328) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[1]);
-    *(void **)(self + 0x332c) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[3]);
-    *(void **)(self + 0x3330) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
-    *(void **)(self + 0x3334) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
-    *(void **)(self + 0x3338) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
-    *(void **)(self + 0x333c) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
-    *(void **)(self + 0x3340) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
-    *(void **)(self + 0x3344) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
-    *(void **)(self + 0x3348) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[3]);
-    *(void **)(self + 0x334c) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[1]);
-    *(void **)(self + 0x3350) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[1]);
-    *(void **)(self + 0x3354) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
-    *(void **)(self + 0x3358) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[3]);
-    *(void **)(self + 0x335c) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
-    *(void **)(self + 0x3360) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[1]);
-    *(void **)(self + 0x3364) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
-    *(void **)(self + 0x3368) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[1]);
-    *(void **)(self + 0x336c) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
-    *(void **)(self + 0x3370) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[1]);
-    *(void **)(self + 0x3374) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
-    *(void **)(self + 0x3378) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[3]);
-    *(void **)(self + 0x337c) = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[1]);
+    ((LifeOptionsMenu *)self)->unk32D0 = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[2]);
+    ((LifeOptionsMenu *)self)->unk32D4 = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    ((LifeOptionsMenu *)self)->unk32D8 = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[1]);
+    ((LifeOptionsMenu *)self)->unk32DC = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    ((LifeOptionsMenu *)self)->unk32E0 = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    ((LifeOptionsMenu *)self)->unk32E8 = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    ((LifeOptionsMenu *)self)->unk32E4 = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    ((LifeOptionsMenu *)self)->unk32F0 = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    ((LifeOptionsMenu *)self)->unk32EC = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    ((LifeOptionsMenu *)self)->unk32F8 = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    ((LifeOptionsMenu *)self)->unk32F4 = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    ((LifeOptionsMenu *)self)->unk3300 = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    ((LifeOptionsMenu *)self)->unk32FC = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    ((LifeOptionsMenu *)self)->unk3304 = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    ((LifeOptionsMenu *)self)->unk3308 = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[1]);
+    ((LifeOptionsMenu *)self)->unk330C = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    ((LifeOptionsMenu *)self)->unk3310 = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[3]);
+    ((LifeOptionsMenu *)self)->unk3314 = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[2]);
+    ((LifeOptionsMenu *)self)->unk3318 = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    ((LifeOptionsMenu *)self)->unk331C = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[1]);
+    ((LifeOptionsMenu *)self)->unk3320 = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[3]);
+    ((LifeOptionsMenu *)self)->unk3324 = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[3]);
+    ((LifeOptionsMenu *)self)->unk3328 = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[1]);
+    ((LifeOptionsMenu *)self)->unk332C = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[3]);
+    ((LifeOptionsMenu *)self)->unk3330 = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    ((LifeOptionsMenu *)self)->unk3334 = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    ((LifeOptionsMenu *)self)->unk3338 = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    ((LifeOptionsMenu *)self)->unk333C = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    ((LifeOptionsMenu *)self)->unk3340 = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    ((LifeOptionsMenu *)self)->unk3344 = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    ((LifeOptionsMenu *)self)->unk3348 = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[3]);
+    ((LifeOptionsMenu *)self)->unk334C = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[1]);
+    ((LifeOptionsMenu *)self)->unk3350 = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[1]);
+    ((LifeOptionsMenu *)self)->unk3354 = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    ((LifeOptionsMenu *)self)->unk3358 = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[3]);
+    ((LifeOptionsMenu *)self)->unk335C = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    ((LifeOptionsMenu *)self)->unk3360 = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[1]);
+    ((LifeOptionsMenu *)self)->unk3364 = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    ((LifeOptionsMenu *)self)->unk3368 = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[1]);
+    ((LifeOptionsMenu *)self)->unk336C = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    ((LifeOptionsMenu *)self)->unk3370 = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[1]);
+    ((LifeOptionsMenu *)self)->unk3374 = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[0]);
+    ((LifeOptionsMenu *)self)->unk3378 = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[3]);
+    ((LifeOptionsMenu *)self)->unk337C = FileData_LoadPalette(textFile44F1D8, fontFiles44F1D8[1]);
 }
 
 #pragma use_lmw_stmw on
@@ -750,17 +874,17 @@ extern "C" void LifeOptionsMenu_BuildButtons(void *arg0) {
 /* Adds the dark cover of the accept button, for when nothing was changed. */
 extern "C" void LifeOptionsMenu_BuildOkShade(void *arg0) {
     void *obj = Picture_AddEmpty((void *)Screen_GetLayer(arg0, 0xC));
-    *(void **)((u8 *)arg0 + 0x3524) = obj;
+    ((LifeOptionsMenu *)arg0)->unk3524 = obj;
     Picture_Load(obj, textFile44F1D8, framePic44F1D8);
-    Pane_SetPos(*(void **)((u8 *)arg0 + 0x3524), (u8 *)arg0 + 0x2C90);
-    (*(V44F108 **)((u8 *)arg0 + 0x3524))->v10(0);
+    Pane_SetPos(((LifeOptionsMenu *)arg0)->unk3524, ((LifeOptionsMenu *)arg0)->obj2C90);
+    (((V44F108 *)((LifeOptionsMenu *)arg0)->unk3524))->v10(0);
 }
 
 /* Adds the window that asks whether to leave MLB Life. */
 extern "C" void LifeOptionsMenu_BuildQuestion(void *arg0) {
     void *obj = YesNoWindow_Add((void *)Screen_GetLayer(arg0, 0xD), 1, 5, 0, 0);
-    *(void **)((u8 *)arg0 + 0x3520) = obj;
-    YesNoWindow_SetText(*(void **)((u8 *)arg0 + 0x3520), LifeText_Get(0x1D, 0), 1, 0, 0x19);
+    ((LifeOptionsMenu *)arg0)->unk3520 = obj;
+    YesNoWindow_SetText(((LifeOptionsMenu *)arg0)->unk3520, LifeText_Get(0x1D, 0), 1, 0, 0x19);
 }
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -1154,10 +1278,10 @@ void LifeOptionsMenu_BuildCursor(void *arg0) {
     Layout_LoadPoint(c, textFile44F1D8, widePoints44F1D8[1]);
     Layout_LoadPoint(b, textFile44F1D8, widePoints44F1D8[2]);
     obj = CursorFrame_New((void *)Screen_GetLayer(arg0, 10), 0);
-    *(void **)((u8 *)arg0 + 0x3514) = obj;
+    ((LifeOptionsMenu *)arg0)->unk3514 = obj;
     Pane_SetRoot(obj, 0);
-    Pane_SetPosXY(*(void **)((u8 *)arg0 + 0x3514), *(f32 *)((u8 *)arg0 + 0x2FD0), k[1] + *(f32 *)((u8 *)arg0 + 0x2FD4));
-    CursorFrame_SetSize(*(void **)((u8 *)arg0 + 0x3514), k[2], k[3]);
+    Pane_SetPosXY(((LifeOptionsMenu *)arg0)->unk3514, ((LifeOptionsMenu *)arg0)->unk2FD0, k[1] + ((LifeOptionsMenu *)arg0)->unk2FD4);
+    CursorFrame_SetSize(((LifeOptionsMenu *)arg0)->unk3514, k[2], k[3]);
 }
 
 extern "C" void LifeTextFrame_SetLine(void *, void *, s32);
@@ -1172,10 +1296,10 @@ extern "C" void LifeOptionsMenu_BuildFrame(void *arg0) {
     Layout_LoadPoint(a, textFile44F1D8, datePoints44F1D8[0]);
     Layout_LoadPoint(b, textFile44F1D8, datePoints44F1D8[1]);
     obj = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 8), 0);
-    *(void **)((u8 *)arg0 + 0x3510) = obj;
+    ((LifeOptionsMenu *)arg0)->unk3510 = obj;
     Pane_SetRoot(obj, 0);
-    (*(V45171C **)((u8 *)arg0 + 0x3510))->vf3C(b[0] - a[0], b[1] - a[1]);
-    Pane_SetPos(*(void **)((u8 *)arg0 + 0x3510), a);
+    (((V45171C *)((LifeOptionsMenu *)arg0)->unk3510))->vf3C(b[0] - a[0], b[1] - a[1]);
+    Pane_SetPos(((LifeOptionsMenu *)arg0)->unk3510, a);
 }
 
 /* Adds the box that explains each option. */
@@ -1189,18 +1313,18 @@ extern "C" void LifeOptionsMenu_BuildTextBox(void *p) {
     Layout_LoadPoint(a, textFile44F1D8, namePoints44F1D8[0]);
     Layout_LoadPoint(b, textFile44F1D8, namePoints44F1D8[1]);
     obj = LifeTextFrame_New((void *)Screen_GetLayer(arg0, 0xB), 0, 0x100, 0x40);
-    *(void **)(arg0 + 0x3518) = obj;
+    ((LifeOptionsMenu *)arg0)->unk3518 = obj;
     Pane_SetRoot(obj, 0);
-    (*(V45171C **)(arg0 + 0x3518))->vf3C(b[0] - a[0], b[1] - a[1]);
-    Pane_SetPos(*(void **)(arg0 + 0x3518), a);
+    (((V45171C *)((LifeOptionsMenu *)arg0)->unk3518))->vf3C(b[0] - a[0], b[1] - a[1]);
+    Pane_SetPos(((LifeOptionsMenu *)arg0)->unk3518, a);
     if (arg0[0x2BAC] != 0) {
-        LifeTextFrame_SetLine(*(void **)(arg0 + 0x3518), LifeText_Get(0x1B, 0), 0);
+        LifeTextFrame_SetLine(((LifeOptionsMenu *)arg0)->unk3518, LifeText_Get(0x1B, 0), 0);
     } else {
-        LifeTextFrame_SetLine(*(void **)(arg0 + 0x3518), LifeText_Get(0x1B, 0), 0);
+        LifeTextFrame_SetLine(((LifeOptionsMenu *)arg0)->unk3518, LifeText_Get(0x1B, 0), 0);
     }
-    LifeTextFrame_SetLineSpacing(*(void **)(arg0 + 0x3518), -2, 0);
-    LifeTextFrame_SetLineY(*(void **)(arg0 + 0x3518), 4, 0);
-    LifeTextFrame_SetLineCount(*(void **)(arg0 + 0x3518), 2);
+    LifeTextFrame_SetLineSpacing(((LifeOptionsMenu *)arg0)->unk3518, -2, 0);
+    LifeTextFrame_SetLineY(((LifeOptionsMenu *)arg0)->unk3518, 4, 0);
+    LifeTextFrame_SetLineCount(((LifeOptionsMenu *)arg0)->unk3518, 2);
 }
 #pragma opt_optimizecontrolflow off
 typedef struct { u32 a0 : 4; u32 a4 : 4; u32 a8 : 4; u32 a12 : 4; u32 a16 : 4; u32 : 12; } W98_451950;
@@ -1376,52 +1500,52 @@ extern "C" void LifeOptionsMenu_ShowFielderHelp(u8 *self)
 
     if (self[0x2BAD] == 0) return;
     k = Input_GetControllerType(0);
-    w = (W451FE8 *)(self + 0x2B98);
-    v = (V451FE8 *)(self + 0x2B9C);
-    switch ((u32)ListCursor_GetIndex(self + 0x2BB0)) {
+    w = (W451FE8 *)(((LifeOptionsMenu *)self)->obj2B98);
+    v = (V451FE8 *)(((LifeOptionsMenu *)self)->obj2B9C);
+    switch ((u32)ListCursor_GetIndex(((LifeOptionsMenu *)self)->obj2BB0)) {
     case 0:
         if (w->a == 0) {
-            LifeTextFrame_SetLine(*(void **)(self + 0x3518), LifeText_Get(0x1B, 0x1), 0);
+            LifeTextFrame_SetLine(((LifeOptionsMenu *)self)->unk3518, LifeText_Get(0x1B, 0x1), 0);
         } else if (w->a == 1) {
-            LifeTextFrame_SetLine(*(void **)(self + 0x3518), LifeText_Get(0x1B, 0x2), 0);
+            LifeTextFrame_SetLine(((LifeOptionsMenu *)self)->unk3518, LifeText_Get(0x1B, 0x2), 0);
         } else {
-            LifeTextFrame_SetLine(*(void **)(self + 0x3518), LifeText_Get(0x1B, 0x3), 0);
+            LifeTextFrame_SetLine(((LifeOptionsMenu *)self)->unk3518, LifeText_Get(0x1B, 0x3), 0);
         }
         break;
     case 1:
         if (w->c == 0) {
-            LifeTextFrame_SetLine(*(void **)(self + 0x3518), LifeText_Get(0x1B, 0x32), 0);
+            LifeTextFrame_SetLine(((LifeOptionsMenu *)self)->unk3518, LifeText_Get(0x1B, 0x32), 0);
         } else if (w->c == 1) {
-            LifeTextFrame_SetLine(*(void **)(self + 0x3518), LifeText_Get(0x1B, 0x33), 0);
+            LifeTextFrame_SetLine(((LifeOptionsMenu *)self)->unk3518, LifeText_Get(0x1B, 0x33), 0);
         }
         break;
     case 2:
-        LifeTextFrame_SetLine(*(void **)(self + 0x3518), LifeText_Get(0x1B, 0x24), 0);
+        LifeTextFrame_SetLine(((LifeOptionsMenu *)self)->unk3518, LifeText_Get(0x1B, 0x24), 0);
         break;
     case 3:
         if (v->g == 0) {
             if (k == 2) {
-                LifeTextFrame_SetLine(*(void **)(self + 0x3518), LifeText_Get(0x1B, 0x34), 0);
+                LifeTextFrame_SetLine(((LifeOptionsMenu *)self)->unk3518, LifeText_Get(0x1B, 0x34), 0);
             } else {
-                LifeTextFrame_SetLine(*(void **)(self + 0x3518), LifeText_Get(0x1B, 0x2C), 0);
+                LifeTextFrame_SetLine(((LifeOptionsMenu *)self)->unk3518, LifeText_Get(0x1B, 0x2C), 0);
             }
         } else if (v->g == 1) {
-            LifeTextFrame_SetLine(*(void **)(self + 0x3518), LifeText_Get(0x1B, 0x2B), 0);
+            LifeTextFrame_SetLine(((LifeOptionsMenu *)self)->unk3518, LifeText_Get(0x1B, 0x2B), 0);
         }
         break;
     case 4:
         if (v->f == 0) {
-            LifeTextFrame_SetLine(*(void **)(self + 0x3518), LifeText_Get(0x1B, 0x18), 0);
+            LifeTextFrame_SetLine(((LifeOptionsMenu *)self)->unk3518, LifeText_Get(0x1B, 0x18), 0);
         } else if (v->f == 1) {
-            LifeTextFrame_SetLine(*(void **)(self + 0x3518), LifeText_Get(0x1B, 0x17), 0);
+            LifeTextFrame_SetLine(((LifeOptionsMenu *)self)->unk3518, LifeText_Get(0x1B, 0x17), 0);
         }
         break;
     case 5:
         if (k == 1) {
             if (w->b == 0) {
-                LifeTextFrame_SetLine(*(void **)(self + 0x3518), LifeText_Get(0x1B, 0x4), 0);
+                LifeTextFrame_SetLine(((LifeOptionsMenu *)self)->unk3518, LifeText_Get(0x1B, 0x4), 0);
             } else if (w->b == 1) {
-                LifeTextFrame_SetLine(*(void **)(self + 0x3518), LifeText_Get(0x1B, 0x29), 0);
+                LifeTextFrame_SetLine(((LifeOptionsMenu *)self)->unk3518, LifeText_Get(0x1B, 0x29), 0);
             }
         } else {
             u32 b = w->b;
@@ -1431,48 +1555,48 @@ extern "C" void LifeOptionsMenu_ShowFielderHelp(u8 *self)
             if (b == 2) goto b2;
             break;
         b1:
-            LifeTextFrame_SetLine(*(void **)(self + 0x3518), LifeText_Get(0x1B, 0x4), 0);
+            LifeTextFrame_SetLine(((LifeOptionsMenu *)self)->unk3518, LifeText_Get(0x1B, 0x4), 0);
             break;
         b0:
-            LifeTextFrame_SetLine(*(void **)(self + 0x3518), LifeText_Get(0x1B, 0x4), 0);
+            LifeTextFrame_SetLine(((LifeOptionsMenu *)self)->unk3518, LifeText_Get(0x1B, 0x4), 0);
             break;
         b3:
-            LifeTextFrame_SetLine(*(void **)(self + 0x3518), LifeText_Get(0x1B, 0x2A), 0);
+            LifeTextFrame_SetLine(((LifeOptionsMenu *)self)->unk3518, LifeText_Get(0x1B, 0x2A), 0);
             break;
         b2:
             if (k == 2) {
-                LifeTextFrame_SetLine(*(void **)(self + 0x3518), LifeText_Get(0x1B, 0x2F), 0);
+                LifeTextFrame_SetLine(((LifeOptionsMenu *)self)->unk3518, LifeText_Get(0x1B, 0x2F), 0);
             } else {
-                LifeTextFrame_SetLine(*(void **)(self + 0x3518), LifeText_Get(0x1B, 0x29), 0);
+                LifeTextFrame_SetLine(((LifeOptionsMenu *)self)->unk3518, LifeText_Get(0x1B, 0x29), 0);
             }
         }
         break;
     case 6:
         if (v->e == 0) {
-            LifeTextFrame_SetLine(*(void **)(self + 0x3518), LifeText_Get(0x1B, 0x26), 0);
+            LifeTextFrame_SetLine(((LifeOptionsMenu *)self)->unk3518, LifeText_Get(0x1B, 0x26), 0);
         } else if (v->e == 1) {
-            LifeTextFrame_SetLine(*(void **)(self + 0x3518), LifeText_Get(0x1B, 0x27), 0);
+            LifeTextFrame_SetLine(((LifeOptionsMenu *)self)->unk3518, LifeText_Get(0x1B, 0x27), 0);
         } else {
-            LifeTextFrame_SetLine(*(void **)(self + 0x3518), LifeText_Get(0x1B, 0x28), 0);
+            LifeTextFrame_SetLine(((LifeOptionsMenu *)self)->unk3518, LifeText_Get(0x1B, 0x28), 0);
         }
         break;
     case 7:
         if (w->d == 0) {
-            LifeTextFrame_SetLine(*(void **)(self + 0x3518), LifeText_Get(0x1B, 0x9), 0);
+            LifeTextFrame_SetLine(((LifeOptionsMenu *)self)->unk3518, LifeText_Get(0x1B, 0x9), 0);
         } else if (w->d == 1) {
-            LifeTextFrame_SetLine(*(void **)(self + 0x3518), LifeText_Get(0x1B, 0x8), 0);
+            LifeTextFrame_SetLine(((LifeOptionsMenu *)self)->unk3518, LifeText_Get(0x1B, 0x8), 0);
         }
         break;
     case 8:
-        LifeTextFrame_SetLine(*(void **)(self + 0x3518), LifeText_Get(0x1B, 0x25), 0);
+        LifeTextFrame_SetLine(((LifeOptionsMenu *)self)->unk3518, LifeText_Get(0x1B, 0x25), 0);
         break;
     case 9:
         if (self[0x2BA6] == 0) {
-            LifeTextFrame_SetLine(*(void **)(self + 0x3518), LifeText_Get(0x1B, 0x1B), 0);
+            LifeTextFrame_SetLine(((LifeOptionsMenu *)self)->unk3518, LifeText_Get(0x1B, 0x1B), 0);
         } else if (self[0x2BA6] == 1) {
-            LifeTextFrame_SetLine(*(void **)(self + 0x3518), LifeText_Get(0x1B, 0x1C), 0);
+            LifeTextFrame_SetLine(((LifeOptionsMenu *)self)->unk3518, LifeText_Get(0x1B, 0x1C), 0);
         } else {
-            LifeTextFrame_SetLine(*(void **)(self + 0x3518), LifeText_Get(0x1B, 0x1D), 0);
+            LifeTextFrame_SetLine(((LifeOptionsMenu *)self)->unk3518, LifeText_Get(0x1B, 0x1D), 0);
         }
         break;
     }
@@ -1482,22 +1606,22 @@ extern "C" void LifeOptionsMenu_ShowFielderHelp(u8 *self)
 /* Explains the button under the cursor. */
 extern "C" void LifeOptionsMenu_ShowButtonHelp(u8 *arg0) {
     if (arg0[0x2bad] == 0) {
-        switch (ListCursor_GetIndex(arg0 + 0x2c1c)) {
+        switch (ListCursor_GetIndex(((LifeOptionsMenu *)arg0)->obj2C1C)) {
         case 3:
-            LifeTextFrame_SetLine(*(void **)(arg0 + 0x3518), LifeText_Get(0x1b, 0), 0);
+            LifeTextFrame_SetLine(((LifeOptionsMenu *)arg0)->unk3518, LifeText_Get(0x1b, 0), 0);
             break;
         case 0:
             if (arg0[0x2bab] != 0) {
-                LifeTextFrame_SetLine(*(void **)(arg0 + 0x3518), LifeText_Get(0x1b, 0x14), 0);
+                LifeTextFrame_SetLine(((LifeOptionsMenu *)arg0)->unk3518, LifeText_Get(0x1b, 0x14), 0);
             } else {
-                LifeTextFrame_SetLine(*(void **)(arg0 + 0x3518), LifeText_Get(0x1b, 0x23), 0);
+                LifeTextFrame_SetLine(((LifeOptionsMenu *)arg0)->unk3518, LifeText_Get(0x1b, 0x23), 0);
             }
             break;
         case 1:
-            LifeTextFrame_SetLine(*(void **)(arg0 + 0x3518), LifeText_Get(0x1b, 0x21), 0);
+            LifeTextFrame_SetLine(((LifeOptionsMenu *)arg0)->unk3518, LifeText_Get(0x1b, 0x21), 0);
             break;
         case 2:
-            LifeTextFrame_SetLine(*(void **)(arg0 + 0x3518), LifeText_Get(0x1b, 0x20), 0);
+            LifeTextFrame_SetLine(((LifeOptionsMenu *)arg0)->unk3518, LifeText_Get(0x1b, 0x20), 0);
             break;
         }
     }
@@ -1505,14 +1629,14 @@ extern "C" void LifeOptionsMenu_ShowButtonHelp(u8 *arg0) {
 
 /* Waits for the answer to leaving MLB Life. */
 extern "C" void LifeOptionsMenu_WaitExitAnswer(void *arg0) {
-    if (YesNoWindow_IsWaiting(*(void **)((u8 *)arg0 + 0x3520)) == 0) {
-        if (YesNoWindow_ReadAnswer(*(void **)((u8 *)arg0 + 0x3520)) != 0) {
-            *((u8 *)arg0 + 0x2BA8) = 1;
+    if (YesNoWindow_IsWaiting(((LifeOptionsMenu *)arg0)->unk3520) == 0) {
+        if (YesNoWindow_ReadAnswer(((LifeOptionsMenu *)arg0)->unk3520) != 0) {
+            *(((LifeOptionsMenu *)arg0)->obj2BA8) = 1;
             ((V44E874 *)arg0)->vfC0(5, 0);
             Screen_SetState(arg0, 7);
         } else {
-            CursorFrame_SetStill(*(void **)((u8 *)arg0 + 0x3514), 0);
-            *((u8 *)arg0 + 0x2BA7) = 0;
+            CursorFrame_SetStill(((LifeOptionsMenu *)arg0)->unk3514, 0);
+            *(((LifeOptionsMenu *)arg0)->obj2BA7) = 0;
         }
     }
 }
@@ -1529,28 +1653,28 @@ void LifeOptionsMenu_UpdateButtons(void * self_) {
         if (Input_IsUpPressed(0)) {
             ((s32 (*)(s32, s32))Sound_PlayEffect)((s32)(((s32 (*)(void))Engine_GetSound)()), (s32)(0x1000));
             if (self[0x2BAC]) {
-                if (ListCursor_GetIndex(self + 0x2BB0) == 0 || ListCursor_GetIndex(self + 0x2BB0) == 7) {
+                if (ListCursor_GetIndex(((LifeOptionsMenu *)self)->obj2BB0) == 0 || ListCursor_GetIndex(self + 0x2BB0) == 7) {
                     if (((s32 (*)(s32))ListCursor_GetPreviousIndex)((s32)(self + 0x2BB0)) != 0xD) ListCursor_SetIndex(self + 0x2BB0, 7);
                     else ListCursor_SetIndex(self + 0x2BB0, 0xD);
                 } else {
                     ListCursor_SetIndex(self + 0x2BB0, 0xD);
                 }
             } else {
-                if (ListCursor_GetIndex(self + 0x2BB0) == 0 || ListCursor_GetIndex(self + 0x2BB0) == 4) ListCursor_SetIndex(self + 0x2BB0, 4);
+                if (ListCursor_GetIndex(((LifeOptionsMenu *)self)->obj2BB0) == 0 || ListCursor_GetIndex(self + 0x2BB0) == 4) ListCursor_SetIndex(self + 0x2BB0, 4);
                 else ListCursor_SetIndex(self + 0x2BB0, 9);
             }
             self[0x2BAD] = 1;
         } else if (Input_IsDownPressed(0)) {
             ((s32 (*)(s32, s32))Sound_PlayEffect)((s32)(((s32 (*)(void))Engine_GetSound)()), (s32)(0x1000));
             if (self[0x2BAC]) {
-                if (ListCursor_GetIndex(self + 0x2BB0) == 0 || ListCursor_GetIndex(self + 0x2BB0) == 7) {
+                if (ListCursor_GetIndex(((LifeOptionsMenu *)self)->obj2BB0) == 0 || ListCursor_GetIndex(self + 0x2BB0) == 7) {
                     if (((s32 (*)(s32))ListCursor_GetPreviousIndex)((s32)(self + 0x2BB0)) != 0xD) ListCursor_SetIndex(self + 0x2BB0, 0);
                     else ListCursor_SetIndex(self + 0x2BB0, 8);
                 } else {
                     ListCursor_SetIndex(self + 0x2BB0, 8);
                 }
             } else {
-                if (ListCursor_GetIndex(self + 0x2BB0) == 0 || ListCursor_GetIndex(self + 0x2BB0) == 4) ListCursor_SetIndex(self + 0x2BB0, 0);
+                if (ListCursor_GetIndex(((LifeOptionsMenu *)self)->obj2BB0) == 0 || ListCursor_GetIndex(self + 0x2BB0) == 4) ListCursor_SetIndex(self + 0x2BB0, 0);
                 else ListCursor_SetIndex(self + 0x2BB0, 5);
             }
             self[0x2BAD] = 1;
@@ -1569,19 +1693,19 @@ void LifeOptionsMenu_UpdateButtons(void * self_) {
         if (Input_IsUpPressed(0)) {
             ((s32 (*)(s32, s32))Sound_PlayEffect)((s32)(((s32 (*)(void))Engine_GetSound)()), (s32)(0x1000));
             self[0x2BAD] = 1;
-            if (self[0x2BAC]) ListCursor_SetIndex(self + 0x2BB0, 0xD);
-            else ListCursor_SetIndex(self + 0x2BB0, 9);
+            if (self[0x2BAC]) ListCursor_SetIndex(((LifeOptionsMenu *)self)->obj2BB0, 0xD);
+            else ListCursor_SetIndex(((LifeOptionsMenu *)self)->obj2BB0, 9);
         } else if (Input_IsDownPressed(0)) {
             ((s32 (*)(s32, s32))Sound_PlayEffect)((s32)(((s32 (*)(void))Engine_GetSound)()), (s32)(0x1000));
             self[0x2BAD] = 1;
-            if (self[0x2BAC]) ListCursor_SetIndex(self + 0x2BB0, 8);
-            else ListCursor_SetIndex(self + 0x2BB0, 5);
+            if (self[0x2BAC]) ListCursor_SetIndex(((LifeOptionsMenu *)self)->obj2BB0, 8);
+            else ListCursor_SetIndex(((LifeOptionsMenu *)self)->obj2BB0, 5);
         } else if (Input_IsLeftPressed(0)) {
-            if (((s32 (*)(s32))ListCursor_MoveLeft)((s32)(self + 0x2C1C))) ((s32 (*)(s32, s32))Sound_PlayEffect)((s32)(((s32 (*)(void))Engine_GetSound)()), (s32)(0x1000));
+            if (((s32 (*)(s32))ListCursor_MoveLeft)((s32)(((LifeOptionsMenu *)self)->obj2C1C))) ((s32 (*)(s32, s32))Sound_PlayEffect)((s32)(((s32 (*)(void))Engine_GetSound)()), (s32)(0x1000));
         } else if (Input_IsRightPressed(0)) {
-            if (((s32 (*)(s32))ListCursor_MoveRight)((s32)(self + 0x2C1C))) ((s32 (*)(s32, s32))Sound_PlayEffect)((s32)(((s32 (*)(void))Engine_GetSound)()), (s32)(0x1000));
+            if (((s32 (*)(s32))ListCursor_MoveRight)((s32)(((LifeOptionsMenu *)self)->obj2C1C))) ((s32 (*)(s32, s32))Sound_PlayEffect)((s32)(((s32 (*)(void))Engine_GetSound)()), (s32)(0x1000));
         } else if (Input_IsAcceptPressed(0)) {
-            s32 v = ListCursor_GetIndex(self + 0x2C1C);
+            s32 v = ListCursor_GetIndex(((LifeOptionsMenu *)self)->obj2C1C);
             if (v == 0) goto c0;
             if (v == 1) goto c1;
             if (v == 2) goto c2;
@@ -1607,10 +1731,10 @@ void LifeOptionsMenu_UpdateButtons(void * self_) {
         c2:
             self[0x2BA7] = 1;
             ((s32 (*)(s32, s32))Sound_PlayEffect)((s32)(((s32 (*)(void))Engine_GetSound)()), (s32)(0x1001));
-            CursorFrame_SetStill(*(void **)(self + 0x3514), 1);
-            ((s32 (*)(s32, s32, s32))YesNoWindow_Open)((s32)(*(void **)(self + 0x3520)), (s32)(1), (s32)(1));
+            CursorFrame_SetStill(((LifeOptionsMenu *)self)->unk3514, 1);
+            ((s32 (*)(s32, s32, s32))YesNoWindow_Open)((s32)(((LifeOptionsMenu *)self)->unk3520), (s32)(1), (s32)(1));
         } else if (Input_IsCancelPressed(0)) {
-            if (ListCursor_GetIndex(self + 0x2C1C) == 0) {
+            if (ListCursor_GetIndex(((LifeOptionsMenu *)self)->obj2C1C) == 0) {
                 if (((s32 (*)(u8 *))LifeOptionsMenu_HasChanges)(self)) {
                     ListCursor_SetIndex(self + 0x2C1C, 0);
                     LifeOptionsMenu_LoadSettings(self);
@@ -1836,17 +1960,17 @@ void LifeOptionsMenu_UpdateFielderRows(void * self_) {
     u8 * self = (u8 *)self_;
     s32 n = Input_GetControllerType(0);
     if (Input_IsUpPressed(0)) {
-        if (ListCursor_MoveUp(self + 0x2BB0)) ((s32 (*)(s32, s32))Sound_PlayEffect)((s32)(((s32 (*)(void))Engine_GetSound)()), (s32)(0x1000));
+        if (ListCursor_MoveUp(((LifeOptionsMenu *)self)->obj2BB0)) ((s32 (*)(s32, s32))Sound_PlayEffect)((s32)(((s32 (*)(void))Engine_GetSound)()), (s32)(0x1000));
             if (((s32 (*)(void *))ListCursor_GetPreviousIndex)(self + 0x2BB0) == 5 || ((s32 (*)(void *))ListCursor_GetPreviousIndex)(self + 0x2BB0) == 0) self[0x2BAD] = 0;
     } else if (Input_IsDownPressed(0)) {
-        if (ListCursor_MoveDown(self + 0x2BB0)) ((s32 (*)(s32, s32))Sound_PlayEffect)((s32)(((s32 (*)(void))Engine_GetSound)()), (s32)(0x1000));
+        if (ListCursor_MoveDown(((LifeOptionsMenu *)self)->obj2BB0)) ((s32 (*)(s32, s32))Sound_PlayEffect)((s32)(((s32 (*)(void))Engine_GetSound)()), (s32)(0x1000));
             if (((s32 (*)(void *))ListCursor_GetPreviousIndex)(self + 0x2BB0) == 9 || ((s32 (*)(void *))ListCursor_GetPreviousIndex)(self + 0x2BB0) == 4) self[0x2BAD] = 0;
     } else if (Input_IsLeftPressed(0)) {
-        if (((s32 (*)(void *))ListCursor_MoveLeft)(self + 0x2BB0)) ((s32 (*)(s32, s32))Sound_PlayEffect)((s32)(((s32 (*)(void))Engine_GetSound)()), (s32)(0x1000));
+        if (((s32 (*)(void *))ListCursor_MoveLeft)(((LifeOptionsMenu *)self)->obj2BB0)) ((s32 (*)(s32, s32))Sound_PlayEffect)((s32)(((s32 (*)(void))Engine_GetSound)()), (s32)(0x1000));
     } else if (Input_IsRightPressed(0)) {
-        if (((s32 (*)(void *))ListCursor_MoveRight)(self + 0x2BB0)) ((s32 (*)(s32, s32))Sound_PlayEffect)((s32)(((s32 (*)(void))Engine_GetSound)()), (s32)(0x1000));
+        if (((s32 (*)(void *))ListCursor_MoveRight)(((LifeOptionsMenu *)self)->obj2BB0)) ((s32 (*)(s32, s32))Sound_PlayEffect)((s32)(((s32 (*)(void))Engine_GetSound)()), (s32)(0x1000));
     } else if (Input_IsAcceptPressed(0)) {
-        switch (ListCursor_GetIndex(self + 0x2BB0)) {
+        switch (ListCursor_GetIndex(((LifeOptionsMenu *)self)->obj2BB0)) {
         case 0:
             if (self[0x2BAB]) {
                 W->a++;
@@ -1939,7 +2063,7 @@ void LifeOptionsMenu_UpdateFielderRows(void * self_) {
             break;
         }
     } else if (Input_IsCancelPressed(0)) {
-        ListCursor_SetIndex(self + 0x2C1C, 0);
+        ListCursor_SetIndex(((LifeOptionsMenu *)self)->obj2C1C, 0);
         ((s32 (*)(s32, s32))Sound_PlayEffect)((s32)(((s32 (*)(void))Engine_GetSound)()), (s32)(0x1002));
         self[0x2BAD] = 0;
     }
@@ -1974,10 +2098,10 @@ extern "C" void LifeOptionsMenu_HideValues(u8 *self)
     for (i = 0; i < 3; i++) (*(O453680 **)(self + i * 4 + 0x3690))->v10(0);
     for (i = 0; i < 3; i++) (*(O453680 **)(self + i * 4 + 0x369C))->v10(0);
     for (i = 0; i < 3; i++) (*(O453680 **)(self + i * 4 + 0x36A8))->v10(0);
-    (*(O453680 **)(self + 0x36B8))->v10(0);
+    (((O453680 *)((LifeOptionsMenu *)self)->unk36B8))->v10(0);
     for (i = 0; i < 2; i++) (*(O453680 **)(self + i * 4 + 0x36BC))->v10(0);
     for (i = 0; i < 2; i++) (*(O453680 **)(self + i * 4 + 0x36C4))->v10(0);
-    (*(O453680 **)(self + 0x3524))->v10(0);
+    (((O453680 *)((LifeOptionsMenu *)self)->unk3524))->v10(0);
 }
 extern "C" {  }
 #define W ((B453B00 *)(self + 0x2B98))
@@ -2055,18 +2179,18 @@ extern "C" void LifeOptionsMenu_PlaceCursor(void *p) {
     u8 *arg0 = (u8 *)p;
     const f32 *k = lbl_1_rodata_2B008;
     if (arg0[0x2BAD] != 0) {
-        CursorFrame_SetSize(*(void **)(arg0 + 0x3514), k[2], k[3]);
+        CursorFrame_SetSize(((LifeOptionsMenu *)arg0)->unk3514, k[2], k[3]);
         if (arg0[0x2BAC] != 0) {
-            Pane_SetPosXY(*(void **)(arg0 + 0x3514), *(f32 *)(arg0 + ListCursor_GetIndex(arg0 + 0x2BB0) * 16 + 0x2DB0), k[1] + *(f32 *)(arg0 + ListCursor_GetIndex(arg0 + 0x2BB0) * 16 + 0x2DB4));
+            Pane_SetPosXY(((LifeOptionsMenu *)arg0)->unk3514, *(f32 *)(arg0 + ListCursor_GetIndex(((LifeOptionsMenu *)arg0)->obj2BB0) * 16 + 0x2DB0), k[1] + *(f32 *)(arg0 + ListCursor_GetIndex(arg0 + 0x2BB0) * 16 + 0x2DB4));
         } else {
-            Pane_SetPosXY(*(void **)(arg0 + 0x3514), *(f32 *)(arg0 + ListCursor_GetIndex(arg0 + 0x2BB0) * 16 + 0x2F30), k[1] + *(f32 *)(arg0 + ListCursor_GetIndex(arg0 + 0x2BB0) * 16 + 0x2F34));
+            Pane_SetPosXY(((LifeOptionsMenu *)arg0)->unk3514, *(f32 *)(arg0 + ListCursor_GetIndex(((LifeOptionsMenu *)arg0)->obj2BB0) * 16 + 0x2F30), k[1] + *(f32 *)(arg0 + ListCursor_GetIndex(arg0 + 0x2BB0) * 16 + 0x2F34));
         }
     } else {
-        CursorFrame_SetSize(*(void **)(arg0 + 0x3514), k[4], k[5]);
+        CursorFrame_SetSize(((LifeOptionsMenu *)arg0)->unk3514, k[4], k[5]);
         if (arg0[0x2BAB] != 0) {
-            Pane_SetPos(*(void **)(arg0 + 0x3514), arg0 + 0x2CC0);
+            Pane_SetPos(((LifeOptionsMenu *)arg0)->unk3514, ((LifeOptionsMenu *)arg0)->obj2CC0);
         } else {
-            Pane_SetPos(*(void **)(arg0 + 0x3514), arg0 + ListCursor_GetIndex(arg0 + 0x2C1C) * 16 + 0x2C90);
+            Pane_SetPos(((LifeOptionsMenu *)arg0)->unk3514, arg0 + ListCursor_GetIndex(((LifeOptionsMenu *)arg0)->obj2C1C) * 16 + 0x2C90);
         }
     }
     (*(V44F108 **)(arg0 + 0x3514))->v10(1);
@@ -2088,7 +2212,7 @@ extern "C" void LifeOptionsMenu_InitCursors(void *arg0_) {
     } else {
         arg0[0x2BA4] = 0xA;
     }
-    ListCursor_SetOrientation(arg0 + 0x2BB0, 0);
+    ListCursor_SetOrientation(((LifeOptionsMenu *)arg0)->obj2BB0, 0);
     fn_1_C7D24(arg0 + 0x2BB0, 0);
     fn_1_C7D2C(arg0 + 0x2BB0, 0);
     ListCursor_SetCount(arg0 + 0x2BB0, arg0[0x2BA4]);
@@ -2098,7 +2222,7 @@ extern "C" void LifeOptionsMenu_InitCursors(void *arg0_) {
         ListCursor_SetColumns(arg0 + 0x2BB0, 5);
     }
     ListCursor_SetIndex(arg0 + 0x2BB0, 0);
-    ListCursor_SetOrientation(arg0 + 0x2C1C, 1);
+    ListCursor_SetOrientation(((LifeOptionsMenu *)arg0)->obj2C1C, 1);
     ListCursor_SetCount(arg0 + 0x2C1C, arg0[0x2BA5]);
     ListCursor_SetColumns(arg0 + 0x2C1C, arg0[0x2BA5]);
     if (arg0[0x2BAB] == 0) {

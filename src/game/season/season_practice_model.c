@@ -153,14 +153,22 @@ void SeasonMatch_ClearResultScratch(void *arg0) {
     *(u8 *)((char *)arg0 + 8) = 0;
 }
 
+typedef struct SeasonPracticeModel {
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ s32 unk38;
+    /* 003C */ u8 pad3C[0x2248];
+    /* 2284 */ u8 obj2284[0x4];
+    /* 2288 */ s32 unk2288;
+    /* 228C */ u8 obj228C[0x4];
+} SeasonPracticeModel;
 #pragma dont_inline on
 /* Prepares the practice player figure, its appearance record and ball holder. */
 void *SeasonPracticeModel_Create(void *arg0) {
     MenuBatterModel_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_15FEE4);
-    fn_1_6A08E0((int *)((u8 *)arg0 + 0x2284), 0);
-    *(s32 *)((u8 *)arg0 + 0x2288) = 0;
-    Player_Create((u8 *)arg0 + 0x228C);
+    fn_1_6A08E0((int *)(((SeasonPracticeModel *)arg0)->obj2284), 0);
+    ((SeasonPracticeModel *)arg0)->unk2288 = 0;
+    Player_Create(((SeasonPracticeModel *)arg0)->obj228C);
     return arg0;
 }
 #pragma dont_inline reset
@@ -176,8 +184,8 @@ extern s32 MenuBatterModel_Init();
 /* Releases the practice figure’s player data and ball. */
 void *SeasonPracticeModel_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Player_Destroy((u8 *)arg0 + 0x228C, -1);
-        PracticeBallHolder_Destroy((u8 *)arg0 + 0x2284, -1);
+        Player_Destroy(((SeasonPracticeModel *)arg0)->obj228C, -1);
+        PracticeBallHolder_Destroy(((SeasonPracticeModel *)arg0)->obj2284, -1);
         MenuBatterModel_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -258,10 +266,10 @@ extern "C" void SeasonPracticeModel_DressCoach(void *arg0, int arg1) {
     if (arg1 == 0x11) {
         flag = 1;
     }
-    memset((u8 *)arg0 + 0x228C, 0, 0xE4);
-    Player_SetRecordTeam((u8 *)arg0 + 0x228C, Season_GetClubId((s32)Season_GetUserTeam()));
-    Player_SetUniformNumber((u8 *)arg0 + 0x228C, 0xFFF);
-    Look_DressForUserTeam(arg0, (u8 *)arg0 + 0x228C);
+    memset(((SeasonPracticeModel *)arg0)->obj228C, 0, 0xE4);
+    Player_SetRecordTeam(((SeasonPracticeModel *)arg0)->obj228C, Season_GetClubId((s32)Season_GetUserTeam()));
+    Player_SetUniformNumber(((SeasonPracticeModel *)arg0)->obj228C, 0xFFF);
+    Look_DressForUserTeam(arg0, ((SeasonPracticeModel *)arg0)->obj228C);
     SeasonPracticeModel_SetCoachFieldDisplay(arg0);
     if (flag) {
         Model_SetSkinColor(arg0, 0xB);
@@ -345,7 +353,7 @@ void fn_1_6A04EC(void *arg0) {
 void SeasonPracticeModel_DressCatcherWithBall(void *arg0) {
     Model_SetFieldRole(arg0, 3);
     SeasonPracticeModel_SetBallDisplay(arg0, 2);
-    Model_SetCatcherGear(arg0, Look_GetCatcherGear((u8 *)arg0 + 0x228C));
+    Model_SetCatcherGear(arg0, Look_GetCatcherGear(((SeasonPracticeModel *)arg0)->obj228C));
 }
 
 void fn_1_6A0578(void *arg0) {
@@ -382,23 +390,23 @@ void SeasonPracticeModel_SetBallPosition(void *, s32);
 void SeasonPracticeModel_AttachBallToHand(u8 *);
 /* Shows or hides the practice ball. */
 void SeasonPracticeModel_SetBallVisible(void *arg0, s32 arg1) {
-    MenuBall_SetVisible(fn_1_6A094C((u8 *)arg0 + 0x2284), arg1);
+    MenuBall_SetVisible(fn_1_6A094C(((SeasonPracticeModel *)arg0)->obj2284), arg1);
 }
 
 /* Shows, hides or attaches the practice ball to the figure. */
 void SeasonPracticeModel_SetBallDisplay(void *arg0, s32 arg1) {
     u8 b[0x10] __attribute__((aligned(16)));
     u8 a[0x30] __attribute__((aligned(16)));
-    *(s32 *)((u8 *)arg0 + 0x2288) = arg1;
+    ((SeasonPracticeModel *)arg0)->unk2288 = arg1;
     if (arg1 == 0) {
-        MenuBall_SetVisible(fn_1_6A094C((u8 *)arg0 + 0x2284), 0);
+        MenuBall_SetVisible(fn_1_6A094C(((SeasonPracticeModel *)arg0)->obj2284), 0);
     } else if (arg1 == 1) {
-        MenuBall_SetVisible(fn_1_6A094C((u8 *)arg0 + 0x2284), 1);
+        MenuBall_SetVisible(fn_1_6A094C(((SeasonPracticeModel *)arg0)->obj2284), 1);
     } else if (arg1 == 2) {
-        MenuBall_SetVisible(fn_1_6A094C((u8 *)arg0 + 0x2284), 1);
+        MenuBall_SetVisible(fn_1_6A094C(((SeasonPracticeModel *)arg0)->obj2284), 1);
         SeasonPracticeModel_AttachBallToHand(arg0);
     } else if (arg1 == 3) {
-        MenuBall_SetVisible(fn_1_6A094C((u8 *)arg0 + 0x2284), 1);
+        MenuBall_SetVisible(fn_1_6A094C(((SeasonPracticeModel *)arg0)->obj2284), 1);
         Model_GetBoneTransform(a, arg0, 0x12);
         Mtx_GetTranslation(b, a);
         SeasonPracticeModel_SetBallPosition(arg0, (s32)b);
@@ -406,43 +414,43 @@ void SeasonPracticeModel_SetBallDisplay(void *arg0, s32 arg1) {
 }
 
 /* Reads how the practice figure is currently showing the ball. */
-s32 SeasonPracticeModel_GetBallDisplayMode(void *arg0, s32 arg1) { return *(s32 *)((u8 *)arg0 + 0x2288) == arg1; }
+s32 SeasonPracticeModel_GetBallDisplayMode(void *arg0, s32 arg1) { return ((SeasonPracticeModel *)arg0)->unk2288 == arg1; }
 
 extern void MenuBall_SetPosition(void *, void *);
 /* Places the practice ball at the given spot. */
 void SeasonPracticeModel_SetBallPosition(void *arg0, s32 arg1) {
-    MenuBall_SetPosition(fn_1_6A094C((u8 *)arg0 + 0x2284), (void *)arg1);
+    MenuBall_SetPosition(fn_1_6A094C(((SeasonPracticeModel *)arg0)->obj2284), (void *)arg1);
 }
 
 extern void MenuBall_Move(void *, s32);
 /* Moves the practice ball from its current position. */
 void SeasonPracticeModel_MoveBall(void *arg0, s32 arg1) {
-    MenuBall_Move(fn_1_6A094C((u8 *)arg0 + 0x2284), arg1);
+    MenuBall_Move(fn_1_6A094C(((SeasonPracticeModel *)arg0)->obj2284), arg1);
 }
 
 extern void MenuBall_SetRotation(void *, s32);
 /* Sets the practice ball's orientation. */
 void SeasonPracticeModel_SetBallRotation(void *arg0, void *arg1_) {
     s32 arg1 = (s32)arg1_;
-    MenuBall_SetRotation(fn_1_6A094C((u8 *)arg0 + 0x2284), arg1);
+    MenuBall_SetRotation(fn_1_6A094C(((SeasonPracticeModel *)arg0)->obj2284), arg1);
 }
 
 extern void MenuBall_Rotate(void *, s32);
 /* Turns the practice ball by the requested amount. */
 void SeasonPracticeModel_RotateBall(void *arg0, void *arg1_) {
     s32 arg1 = (s32)arg1_;
-    MenuBall_Rotate(fn_1_6A094C((u8 *)arg0 + 0x2284), arg1);
+    MenuBall_Rotate(fn_1_6A094C(((SeasonPracticeModel *)arg0)->obj2284), arg1);
 }
 
 int fn_1_6A086C(u8 *arg0) { return fn_1_6A0950((int *)(arg0 + 0x2284)); }
 
 /* Updates the practice ball so it follows the figure's hand. */
 void SeasonPracticeModel_AttachBallToHand(u8 *arg0) {
-    if (*(s32 *)(arg0 + 0x2288) == 2) {
+    if (((SeasonPracticeModel *)arg0)->unk2288 == 2) {
         u8 buf[0x30];
         Model_GetBoneTransform(buf, arg0, 0x12);
         Mtx_ScaleColumnsXYZ(buf, 0.82224f, 0.82224f, 0.82224f);
-        MenuBall_SetTransform(fn_1_6A094C(arg0 + 0x2284), buf);
+        MenuBall_SetTransform(fn_1_6A094C(((SeasonPracticeModel *)arg0)->obj2284), buf);
     }
 }
 
@@ -470,10 +478,15 @@ void PracticeBallHolder_SetBall(u32 *arg0, u32 arg1) {
     *arg0 = arg1;
 }
 
+typedef struct SeasonPracticeUniform {
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ s32 unk38;
+    /* 003C */ u8 obj3C[0x4];
+} SeasonPracticeUniform;
 /* Cleans up the practice uniform painter and its controller. */
 void *SeasonPracticeUniform_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        UniformPainter_Destroy((u8 *)arg0 + 0x3C, -1);
+        UniformPainter_Destroy(((SeasonPracticeUniform *)arg0)->obj3C, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -522,19 +535,19 @@ void SeasonPracticeUniform_StepIdle(void) {
 void SeasonPracticeUniform_AllocateModelResources(void *arg0) {
     ModelFiles_CreateMemory(ModelFiles_Get(arg0), 2, 8);
     MotionFiles_CreateMemory(MotionFiles_Get(), 0, 1, 3);
-    *(s32 *)((u8 *)arg0 + 0x38) = 2;
+    ((SeasonPracticeUniform *)arg0)->unk38 = 2;
 }
 
 /* Starts loading the files for practice figures. */
 void SeasonPracticeUniform_RequestModelFiles(u8 *arg0) {
     Model_LoadFiles(ModelFiles_Get(arg0), 4);
-    *(s32 *)(arg0 + 0x38) = 3;
+    ((SeasonPracticeUniform *)arg0)->unk38 = 3;
 }
 
 /* Checks whether the practice model's resources are ready. */
 void SeasonPracticeModel_AreModelFilesReady(u8 *arg0) {
     if (ModelFiles_IsListReady(ModelFiles_Get(arg0), 4) != 0) {
-        *(s32 *)(arg0 + 0x38) = 4;
+        ((SeasonPracticeModel *)arg0)->unk38 = 4;
     }
 }
 
@@ -550,9 +563,9 @@ void fn_1_6A0BB4(void *arg0)
 
 /* Loads the uniform for the user's team on the practice field. */
 void SeasonPracticeUniform_LoadTeamUniform(u8 *arg0) {
-    UniformPainter_Load(arg0 + 0x3C, 2);
+    UniformPainter_Load(((SeasonPracticeUniform *)arg0)->obj3C, 2);
     Uniform_BuildForUserTeam();
-    *(s32 *)(arg0 + 0x38) = 7;
+    ((SeasonPracticeUniform *)arg0)->unk38 = 7;
 }
 
 void fn_1_6A0C00(int *p) { p[14] = 0; }
@@ -570,7 +583,7 @@ void SeasonPracticeUniform_ReleaseModelResources(void) {
 
 /* Begins the practice model loading sequence. */
 void SeasonPracticeUniform_StartLoading(void *arg0) {
-    *(s32 *)((u8 *)arg0 + 0x38) = 1;
+    ((SeasonPracticeUniform *)arg0)->unk38 = 1;
 }
 
 int SeasonPracticeUniform_IsIdle(s32 *arg0) {

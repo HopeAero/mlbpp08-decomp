@@ -58,9 +58,10 @@ typedef struct CalendarDay {
 
 /* Calendar Month: 0x60 bytes. */
 typedef struct CalendarMonth {
-    u8 pad0[0x3C];
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ void *unk38;
     /* 3C */ void *unk3C;
-    u8 pad40[0x4];
+    /* 0040 */ u8 *unk40;
     /* 44 */ s32 unk44;
     /* 48 */ void *unk48;
     /* 4C */ void *unk4C;
@@ -1344,21 +1345,21 @@ extern "C" void *CalendarDay_Destroy(u8 *arg0, s32 arg1) {
                 }
             }
         }
-        if (*(VObjDel44E4D4 **)(arg0 + 0xE0)) {
-            delete *(VObjDel44E4D4 **)(arg0 + 0xE0);
-            *(VObjDel44E4D4 **)(arg0 + 0xE0) = 0;
+        if (*(VObjDel44E4D4 **)((u8 *)&((CalendarDay *)arg0)->unkE0)) {
+            delete *(VObjDel44E4D4 **)((u8 *)&((CalendarDay *)arg0)->unkE0);
+            *(VObjDel44E4D4 **)((u8 *)&((CalendarDay *)arg0)->unkE0) = 0;
         }
-        if (*(VObjDel44E4D4 **)(arg0 + 0xDC)) {
-            delete *(VObjDel44E4D4 **)(arg0 + 0xDC);
-            *(VObjDel44E4D4 **)(arg0 + 0xDC) = 0;
+        if (((VObjDel44E4D4 *)((CalendarDay *)arg0)->unkDC)) {
+            delete ((VObjDel44E4D4 *)((CalendarDay *)arg0)->unkDC);
+            *(VObjDel44E4D4 **)((u8 *)&((CalendarDay *)arg0)->unkDC) = 0;
         }
-        if (*(VObjDel44E4D4 **)(arg0 + 0xE8)) {
-            delete *(VObjDel44E4D4 **)(arg0 + 0xE8);
-            *(VObjDel44E4D4 **)(arg0 + 0xE8) = 0;
+        if (*(VObjDel44E4D4 **)((u8 *)&((CalendarDay *)arg0)->unkE8)) {
+            delete *(VObjDel44E4D4 **)((u8 *)&((CalendarDay *)arg0)->unkE8);
+            *(VObjDel44E4D4 **)((u8 *)&((CalendarDay *)arg0)->unkE8) = 0;
         }
-        if (*(VObjDel44E4D4 **)(arg0 + 0xE4)) {
-            delete *(VObjDel44E4D4 **)(arg0 + 0xE4);
-            *(VObjDel44E4D4 **)(arg0 + 0xE4) = 0;
+        if (*(VObjDel44E4D4 **)((u8 *)&((CalendarDay *)arg0)->unkE4)) {
+            delete *(VObjDel44E4D4 **)((u8 *)&((CalendarDay *)arg0)->unkE4);
+            *(VObjDel44E4D4 **)((u8 *)&((CalendarDay *)arg0)->unkE4) = 0;
         }
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -1469,7 +1470,7 @@ extern "C" void CalendarDay_Clear(void *arg0) {
     s32 j;
     u8 *p = (u8 *)arg0;
     CalendarDay_SetGame((s32)p, 0, 4, 0x2c);
-    (*(L625D6C_Vf **)(p + 0xE8))->vf10(0);
+    (*(L625D6C_Vf **)((u8 *)&((CalendarDay *)p)->unkE8))->vf10(0);
     CalendarDay_SetDisabled(p, 0);
     q = p;
     for (i = 0; i < 10; i++) {
@@ -1477,7 +1478,7 @@ extern "C" void CalendarDay_Clear(void *arg0) {
         q += 4;
     }
     for (j = 0; j < 2; j++) {
-        (*(L625D6C_Vf **)(p + 0xEC))->vf10(0);
+        (*(L625D6C_Vf **)((u8 *)&((CalendarDay *)p)->unkEC))->vf10(0);
         p += 4;
     }
 }
@@ -1486,15 +1487,15 @@ extern "C" void CalendarDay_Clear(void *arg0) {
 extern "C" void CalendarDay_SetGame(s32 a0, void *a1, s32 arg2, s32 arg3) {
     u8 *arg0 = (u8 *)a0;
     s32 arg1 = (s32)a1;
-    ((L62E_VObj *)*(void **)(arg0 + 0xDC))->vf10(1);
-    Picture_Load(*(void **)(arg0 + 0xDC), FILE_season_schedule, titlePictures_1559E8[arg2]);
-    ((L62E_VObj *)*(void **)(arg0 + 0xE8))->vf10(1);
-    NumberText_SetValue(*(void **)(arg0 + 0xE8), arg1, 1, 0);
+    ((L62E_VObj *)((CalendarDay *)arg0)->unkDC)->vf10(1);
+    Picture_Load(((CalendarDay *)arg0)->unkDC, FILE_season_schedule, titlePictures_1559E8[arg2]);
+    ((L62E_VObj *)*(void **)((u8 *)&((CalendarDay *)arg0)->unkE8))->vf10(1);
+    NumberText_SetValue(*(void **)((u8 *)&((CalendarDay *)arg0)->unkE8), arg1, 1, 0);
     if (arg3 != 0x2C) {
-        SeasonTeamCell_SetTeam(*(void **)(arg0 + 0xE4), (s32)arg3, 2, 0);
-        ((L62E_VObj *)*(void **)(arg0 + 0xE4))->vf10(1);
+        SeasonTeamCell_SetTeam(*(void **)((u8 *)&((CalendarDay *)arg0)->unkE4), (s32)arg3, 2, 0);
+        ((L62E_VObj *)*(void **)((u8 *)&((CalendarDay *)arg0)->unkE4))->vf10(1);
     } else {
-        ((L62E_VObj *)*(void **)(arg0 + 0xE4))->vf10(0);
+        ((L62E_VObj *)*(void **)((u8 *)&((CalendarDay *)arg0)->unkE4))->vf10(0);
     }
 }
 #pragma dont_inline reset
@@ -1504,8 +1505,8 @@ extern "C" void CalendarDay_SetGame(s32 a0, void *a1, s32 arg2, s32 arg3) {
 #pragma cplusplus on
 extern "C" void CalendarDay_SetNoGame(u8 *arg0, void *arg1) {
     Picture_Load(((CalendarDay *)arg0)->unkDC, FILE_season_schedule, titlePictures_1559E8[0]);
-    (*(L62E_VObj **)(arg0 + 0xE8))->vf10(1);
-    NumberText_SetValue(*(void **)(arg0 + 0xE8), (s32)arg1, 1, 0);
+    (*(L62E_VObj **)((u8 *)&((CalendarDay *)arg0)->unkE8))->vf10(1);
+    NumberText_SetValue(*(void **)((u8 *)&((CalendarDay *)arg0)->unkE8), (s32)arg1, 1, 0);
 }
 #pragma cplusplus reset
 
@@ -1518,7 +1519,7 @@ extern "C" void CalendarDay_SetLabel(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 i;
     (*(L625D6C_Vf **)(arg0 + arg1 * 4 + 0xF4))->vf10(1);
     if (arg2 != 0x2c) {
-        SeasonTeamCell_SetTeam(*(void **)(arg0 + 0xE4), (s32)arg2, 2, 0);
+        SeasonTeamCell_SetTeam(*(void **)((u8 *)&((CalendarDay *)arg0)->unkE4), (s32)arg2, 2, 0);
     }
     if (arg3 != 0) {
         Picture_Load(((CalendarDay *)arg0)->unkDC, FILE_season_schedule, titlePictures_1559E8[1]);
@@ -1535,7 +1536,7 @@ extern "C" void CalendarDay_SetLabel(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 #pragma cplusplus on
 extern "C" void CalendarDay_SetDisabled(void *arg0, s32 arg1) {
-    (*(VObj625740 **)((u8 *)arg0 + 0xE0))->vf10(arg1);
+    (*(VObj625740 **)((u8 *)&((CalendarDay *)arg0)->unkE0))->vf10(arg1);
 }
 #pragma cplusplus reset
 
@@ -1543,7 +1544,7 @@ extern "C" void CalendarDay_SetDisabled(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" void CalendarDay_ShowInterleagueMark(u8 *arg0) {
-    (*(L62E_VObj **)(arg0 + 0xEC))->vf10(1);
+    (*(L62E_VObj **)((u8 *)&((CalendarDay *)arg0)->unkEC))->vf10(1);
 }
 #pragma cplusplus reset
 
@@ -1564,7 +1565,7 @@ extern "C" void *CalendarMonth_Create(void *arg0) {
     p[0x50 / 4] = 0;
     p[0x54 / 4] = 12;
     p[0x58 / 4] = 0;
-    *(u8 *)((u8 *)arg0 + 0x5C) = 1;
+    ((CalendarMonth *)arg0)->unk5C = 1;
     return arg0;
 }
 #pragma dont_inline reset
@@ -1747,33 +1748,33 @@ void CalendarMonth_Update(u8 *self) {
 
 #pragma cplusplus on
 extern "C" void CalendarMonth_Release(u8 *arg0) {
-    if (*(V6344C4 **)(arg0 + 0x50) != 0) {
-        delete *(V6344C4 **)(arg0 + 0x50);
-        *(V6344C4 **)(arg0 + 0x50) = 0;
+    if (((V6344C4 *)((CalendarMonth *)arg0)->unk50) != 0) {
+        delete ((V6344C4 *)((CalendarMonth *)arg0)->unk50);
+        *(V6344C4 **)((u8 *)&((CalendarMonth *)arg0)->unk50) = 0;
     }
-    if (*(V6344C4 **)(arg0 + 0x4C) != 0) {
-        delete *(V6344C4 **)(arg0 + 0x4C);
-        *(V6344C4 **)(arg0 + 0x4C) = 0;
+    if (((V6344C4 *)((CalendarMonth *)arg0)->unk4C) != 0) {
+        delete ((V6344C4 *)((CalendarMonth *)arg0)->unk4C);
+        *(V6344C4 **)((u8 *)&((CalendarMonth *)arg0)->unk4C) = 0;
     }
-    if (*(V6344C4 **)(arg0 + 0x48) != 0) {
-        delete *(V6344C4 **)(arg0 + 0x48);
-        *(V6344C4 **)(arg0 + 0x48) = 0;
+    if (((V6344C4 *)((CalendarMonth *)arg0)->unk48) != 0) {
+        delete ((V6344C4 *)((CalendarMonth *)arg0)->unk48);
+        *(V6344C4 **)((u8 *)&((CalendarMonth *)arg0)->unk48) = 0;
     }
-    if (*(V6344C4 **)(arg0 + 0x44) != 0) {
-        delete *(V6344C4 **)(arg0 + 0x44);
-        *(V6344C4 **)(arg0 + 0x44) = 0;
+    if (*(V6344C4 **)((u8 *)&((CalendarMonth *)arg0)->unk44) != 0) {
+        delete *(V6344C4 **)((u8 *)&((CalendarMonth *)arg0)->unk44);
+        *(V6344C4 **)((u8 *)&((CalendarMonth *)arg0)->unk44) = 0;
     }
-    if (*(V6344C4 **)(arg0 + 0x40) != 0) {
-        delete *(V6344C4 **)(arg0 + 0x40);
-        *(V6344C4 **)(arg0 + 0x40) = 0;
+    if (((V6344C4 *)((CalendarMonth *)arg0)->unk40) != 0) {
+        delete ((V6344C4 *)((CalendarMonth *)arg0)->unk40);
+        *(V6344C4 **)((u8 *)&((CalendarMonth *)arg0)->unk40) = 0;
     }
-    if (*(V6344C4 **)(arg0 + 0x3C) != 0) {
-        delete *(V6344C4 **)(arg0 + 0x3C);
-        *(V6344C4 **)(arg0 + 0x3C) = 0;
+    if (((V6344C4 *)((CalendarMonth *)arg0)->unk3C) != 0) {
+        delete ((V6344C4 *)((CalendarMonth *)arg0)->unk3C);
+        *(V6344C4 **)((u8 *)&((CalendarMonth *)arg0)->unk3C) = 0;
     }
-    if (*(V6344C4 **)(arg0 + 0x38) != 0) {
-        delete *(V6344C4 **)(arg0 + 0x38);
-        *(V6344C4 **)(arg0 + 0x38) = 0;
+    if (((V6344C4 *)((CalendarMonth *)arg0)->unk38) != 0) {
+        delete ((V6344C4 *)((CalendarMonth *)arg0)->unk38);
+        *(V6344C4 **)((u8 *)&((CalendarMonth *)arg0)->unk38) = 0;
     }
 }
 #pragma cplusplus reset
@@ -1867,25 +1868,25 @@ void CalendarMonth_ShowDayInfo(void *arg0) {
         e = ((const P626A4C *)((const u8 *)lbl_1_rodata_3F100))[i].a;
         if (date == Season_GetEventDate(Season_GetCalendar(), e)) {
             if (e <= 4) {
-                CalendarDayInfo_ShowEvent(*(u8 **)(self + 0x40), 2, ((const P626A4C *)((const u8 *)lbl_1_rodata_3F100))[i].b);
+                CalendarDayInfo_ShowEvent(((CalendarMonth *)self)->unk40, 2, ((const P626A4C *)((const u8 *)lbl_1_rodata_3F100))[i].b);
             } else if (e >= 5 && e <= 11) {
-                CalendarDayInfo_ShowEvent(*(u8 **)(self + 0x40), 3, ((const P626A4C *)((const u8 *)lbl_1_rodata_3F100))[i].b);
+                CalendarDayInfo_ShowEvent(((CalendarMonth *)self)->unk40, 3, ((const P626A4C *)((const u8 *)lbl_1_rodata_3F100))[i].b);
             } else if (e >= 12 && e <= 18) {
-                CalendarDayInfo_ShowEvent(*(u8 **)(self + 0x40), 4, ((const P626A4C *)((const u8 *)lbl_1_rodata_3F100))[i].b);
+                CalendarDayInfo_ShowEvent(((CalendarMonth *)self)->unk40, 4, ((const P626A4C *)((const u8 *)lbl_1_rodata_3F100))[i].b);
             }
             return;
         }
     }
     if (((s32 (*)(void *, s32, s32))Season_IsRuleDay)(Season_GetCalendar(), 1, date) != 0) {
-        CalendarDayInfo_ShowEvent(*(u8 **)(self + 0x40), 1, 0);
+        CalendarDayInfo_ShowEvent(((CalendarMonth *)self)->unk40, 1, 0);
     } else if (side == 2) {
         s32 a = TeamRecord_GetWins(w);
         s32 b = ((s32 (*)(void *))TeamRecord_GetLosses)(w);
-        CalendarDayInfo_ShowRecord(*(u8 **)(self + 0x40), 1, (s32)w, a, b);
+        CalendarDayInfo_ShowRecord(((CalendarMonth *)self)->unk40, 1, (s32)w, a, b);
     } else {
         i = side == 0;
-        CalendarDayInfo_SetTeam(*(u8 **)(self + 0x40), side, (s32)w, ((s32 (*)())HeadToHead_GetWins)(w, opponent), 1);
-        CalendarDayInfo_SetTeam(*(u8 **)(self + 0x40), i, opponent, ((s32 (*)())HeadToHead_GetWins)((void *)opponent, (s32)w), 0);
+        CalendarDayInfo_SetTeam(((CalendarMonth *)self)->unk40, side, (s32)w, ((s32 (*)())HeadToHead_GetWins)(w, opponent), 1);
+        CalendarDayInfo_SetTeam(((CalendarMonth *)self)->unk40, i, opponent, ((s32 (*)())HeadToHead_GetWins)((void *)opponent, (s32)w), 0);
     }
 }
 #pragma dont_inline reset

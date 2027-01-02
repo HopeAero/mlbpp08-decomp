@@ -45,13 +45,48 @@ typedef struct PickerTeamList {
 
 /* Team Picker: 0x7E0 bytes. */
 typedef struct TeamPicker {
-    u8 pad0[0x61C];
+    /* 0000 */ s32 unk0;
+    /* 0004 */ s32 unk4;
+    /* 0008 */ u8 pad8[0x30];
+    /* 0038 */ u8 obj38[0xB8];
+    /* 00F0 */ s32 unkF0;
+    /* 00F4 */ u8 padF4[0x528];
     /* 61C */ void *unk61C;
-    u8 pad620[0x60];
+    /* 0620 */ u8 pad620[0x38];
+    /* 0658 */ u8 obj658[0x8];
+    /* 0660 */ void *unk660;
+    /* 0664 */ s32 unk664;
+    /* 0668 */ s32 unk668;
+    /* 066C */ s32 unk66C;
+    /* 0670 */ s32 unk670;
+    /* 0674 */ s32 unk674;
+    /* 0678 */ s32 unk678;
+    /* 067C */ void *unk67C;
     /* 680 */ void *unk680;
     /* 684 */ void *unk684;
     /* 688 */ void *unk688;
-    u8 pad68C[0x58];
+    /* 068C */ s32 unk68C;
+    /* 0690 */ void *unk690;
+    /* 0694 */ s32 unk694;
+    /* 0698 */ s32 unk698;
+    /* 069C */ s32 unk69C;
+    /* 06A0 */ s32 unk6A0;
+    /* 06A4 */ s32 unk6A4;
+    /* 06A8 */ s32 unk6A8;
+    /* 06AC */ s32 unk6AC;
+    /* 06B0 */ s32 unk6B0;
+    /* 06B4 */ s32 unk6B4;
+    /* 06B8 */ s32 unk6B8;
+    /* 06BC */ s32 unk6BC;
+    /* 06C0 */ s32 unk6C0;
+    /* 06C4 */ s32 unk6C4;
+    /* 06C8 */ s32 unk6C8;
+    /* 06CC */ s32 unk6CC;
+    /* 06D0 */ s32 unk6D0;
+    /* 06D4 */ s32 unk6D4;
+    /* 06D8 */ s32 unk6D8;
+    /* 06DC */ s32 unk6DC;
+    /* 06E0 */ s32 unk6E0;
     /* 6E4 */ void *unk6E4;
     /* 6E8 */ void *unk6E8;
     /* 6EC */ void *stretchFrame;
@@ -60,7 +95,8 @@ typedef struct TeamPicker {
     /* 6F8 */ void *unk6F8;
     /* 6FC */ void *unk6FC;
     /* 700 */ u8 unk700;
-    u8 pad701[0x8F];
+    /* 0701 */ u8 pad701[0xF];
+    /* 0710 */ u8 obj710[0x80];
     /* 790 */ u8 unk790;
     u8 pad791[0x4F];
 } TeamPicker;
@@ -951,53 +987,53 @@ extern "C" void *TeamPicker_Create(void *arg0) {
     s32 local8[2];
     UpdateTask_Create(arg0);
     *(void **)p = ((u32 *)lbl_1_data_64040);
-    TeamPicker_CreateList(p + 0x38);
-    TeamPicker_ClearPlace(p + 0x658);
-    *(s32 *)(p + 0x67C) = 0;
-    *(s32 *)(p + 0x684) = 0;
-    *(s32 *)(p + 0x688) = 0;
-    *(s32 *)(p + 0x68C) = 0;
-    *(s32 *)(p + 0x6EC) = 0;
-    *(s32 *)(p + 0x6F4) = 0;
-    *(u8 *)(p + 0x700) = 0;
-    Slide_Create(p + 0x710);
-    *(u8 *)(p + 0x790) = 0;
+    TeamPicker_CreateList(((TeamPicker *)p)->obj38);
+    TeamPicker_ClearPlace(((TeamPicker *)p)->obj658);
+    *(s32 *)((u8 *)&((TeamPicker *)p)->unk67C) = 0;
+    *(s32 *)((u8 *)&((TeamPicker *)p)->unk684) = 0;
+    *(s32 *)((u8 *)&((TeamPicker *)p)->unk688) = 0;
+    ((TeamPicker *)p)->unk68C = 0;
+    *(s32 *)((u8 *)&((TeamPicker *)p)->stretchFrame) = 0;
+    *(s32 *)((u8 *)&((TeamPicker *)p)->unk6F4) = 0;
+    ((TeamPicker *)p)->unk700 = 0;
+    Slide_Create(((TeamPicker *)p)->obj710);
+    ((TeamPicker *)p)->unk790 = 0;
     fn_1_240050(p + 0x38);
     TeamPicker_GetFirstPlace(local8, p + 0x38);
     TeamPicker_CopyPlace(p + 0x658, local8);
     ((Fn24036CObj *)(p + 0x710))->vf28();
-    *(s32 *)(p + 0x660) = 0;
-    *(s32 *)(p + 0x690) = 0;
-    *(s32 *)(p + 0x664) = 0;
-    *(s32 *)(p + 0x694) = 0;
-    *(s32 *)(p + 0x668) = 0;
-    *(s32 *)(p + 0x698) = 0;
-    *(s32 *)(p + 0x66C) = 0;
-    *(s32 *)(p + 0x69C) = 0;
-    *(s32 *)(p + 0x670) = 0;
-    *(s32 *)(p + 0x6A0) = 0;
-    *(s32 *)(p + 0x674) = 0;
-    *(s32 *)(p + 0x6A4) = 0;
-    *(s32 *)(p + 0x678) = 0;
-    *(s32 *)(p + 0x6A8) = 0;
-    *(s32 *)(p + 0x6AC) = 0;
-    *(s32 *)(p + 0x6B0) = 0;
-    *(s32 *)(p + 0x6B4) = 0;
-    *(s32 *)(p + 0x6B8) = 0;
-    *(s32 *)(p + 0x6BC) = 0;
-    *(s32 *)(p + 0x6C0) = 0;
-    *(s32 *)(p + 0x6C4) = 0;
-    *(s32 *)(p + 0x6C8) = 0;
-    *(s32 *)(p + 0x6CC) = 0;
-    *(s32 *)(p + 0x6D0) = 0;
-    *(s32 *)(p + 0x6D4) = 0;
-    *(s32 *)(p + 0x6D8) = 0;
-    *(s32 *)(p + 0x6DC) = 0;
-    *(s32 *)(p + 0x6E0) = 0;
-    *(s32 *)(p + 0x6E4) = 0;
-    *(s32 *)(p + 0x6F8) = 0;
-    *(s32 *)(p + 0x6E8) = 0;
-    *(s32 *)(p + 0x6FC) = 0;
+    *(s32 *)((u8 *)&((TeamPicker *)p)->unk660) = 0;
+    *(s32 *)((u8 *)&((TeamPicker *)p)->unk690) = 0;
+    ((TeamPicker *)p)->unk664 = 0;
+    ((TeamPicker *)p)->unk694 = 0;
+    ((TeamPicker *)p)->unk668 = 0;
+    ((TeamPicker *)p)->unk698 = 0;
+    ((TeamPicker *)p)->unk66C = 0;
+    ((TeamPicker *)p)->unk69C = 0;
+    ((TeamPicker *)p)->unk670 = 0;
+    ((TeamPicker *)p)->unk6A0 = 0;
+    ((TeamPicker *)p)->unk674 = 0;
+    ((TeamPicker *)p)->unk6A4 = 0;
+    ((TeamPicker *)p)->unk678 = 0;
+    ((TeamPicker *)p)->unk6A8 = 0;
+    ((TeamPicker *)p)->unk6AC = 0;
+    ((TeamPicker *)p)->unk6B0 = 0;
+    ((TeamPicker *)p)->unk6B4 = 0;
+    ((TeamPicker *)p)->unk6B8 = 0;
+    ((TeamPicker *)p)->unk6BC = 0;
+    ((TeamPicker *)p)->unk6C0 = 0;
+    ((TeamPicker *)p)->unk6C4 = 0;
+    ((TeamPicker *)p)->unk6C8 = 0;
+    ((TeamPicker *)p)->unk6CC = 0;
+    ((TeamPicker *)p)->unk6D0 = 0;
+    ((TeamPicker *)p)->unk6D4 = 0;
+    ((TeamPicker *)p)->unk6D8 = 0;
+    ((TeamPicker *)p)->unk6DC = 0;
+    ((TeamPicker *)p)->unk6E0 = 0;
+    *(s32 *)((u8 *)&((TeamPicker *)p)->unk6E4) = 0;
+    *(s32 *)((u8 *)&((TeamPicker *)p)->unk6F8) = 0;
+    *(s32 *)((u8 *)&((TeamPicker *)p)->unk6E8) = 0;
+    *(s32 *)((u8 *)&((TeamPicker *)p)->unk6FC) = 0;
     Slide_SetForgetsAtEnd(p + 0x710, 1);
     return arg0;
 }
@@ -1026,8 +1062,8 @@ void *TeamPicker_DestroyList(register void *arg0, register s32 arg1) {
 
 /* Leaves a place of the list of a bar of teams pointing at nothing. */
 void TeamPicker_ClearPlace(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((TeamPicker *)arg0)->unk0 = 0;
+    ((TeamPicker *)arg0)->unk4 = 0;
 }
 
 int fn_1_240050(void *arg0) { return PickerTeamList_Empty(); }
@@ -1040,8 +1076,8 @@ void TeamPicker_GetFirstPlace(void *arg0, void *arg1) {
 #pragma dont_inline on
 /* Makes a place of the list of a bar of teams from its number. */
 void TeamPicker_SetPlace(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
+    ((TeamPicker *)arg0)->unk0 = arg1;
+    ((TeamPicker *)arg0)->unk4 = arg2;
 }
 
 #pragma scheduling off
@@ -1095,8 +1131,8 @@ extern "C" void *TeamPicker_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u32 *)lbl_1_data_64040);
         ((VObj2400 *)arg0)->vf18();
-        Slide_Destroy((u8 *)arg0 + 0x710, -1);
-        TeamPicker_DestroyList((u8 *)arg0 + 0x38, -1);
+        Slide_Destroy(((TeamPicker *)arg0)->obj710, -1);
+        TeamPicker_DestroyList(((TeamPicker *)arg0)->obj38, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -1317,7 +1353,7 @@ done:;
 #pragma cplusplus on
 /* Shows or hides a bar of teams. */
 extern "C" void *TeamPicker_Show(void *arg0, s32 arg1) {
-    V24D870 *p = *(V24D870 **)((u8 *)arg0 + 0x67c);
+    V24D870 *p = ((V24D870 *)((TeamPicker *)arg0)->unk67C);
     if (p == 0) {
         return p;
     }
@@ -1327,7 +1363,7 @@ extern "C" void *TeamPicker_Show(void *arg0, s32 arg1) {
 
 /* Puts a bar of teams at a place of the screen. */
 void TeamPicker_SetPos(void *arg0, void *arg1) {
-    void *p = *(void **)((u8 *)arg0 + 0x67C);
+    void *p = ((TeamPicker *)arg0)->unk67C;
     if (p == NULL) {
         return;
     }
@@ -1343,19 +1379,19 @@ extern "C" void TeamPicker_SetIndex(u8 *arg0, s32 arg1) {
     s32 end[2];
     s32 tmp[2];
     s32 i;
-    if ((u32)fn_1_240AE0((int *)(arg0 + 0x38)) < arg1) {
+    if ((u32)fn_1_240AE0((int *)(((TeamPicker *)arg0)->obj38)) < arg1) {
         return;
     }
     for (TeamPicker_GetFirstPlace(it, arg0 + 0x38), i = 0; TeamPicker_GetEndPlace(end, arg0 + 0x38), ((int (*)(void *, void *))TeamPicker_IsOtherPlace)(it, end); TeamPicker_GoNextPlace(it), i++) {
         if (i == arg1) {
-            TeamPicker_CopyPlace(arg0 + 0x658, it);
+            TeamPicker_CopyPlace(((TeamPicker *)arg0)->obj658, it);
             ((V24D870 *)arg0)->vf60();
             TeamPicker_DrawStrips(arg0);
             return;
         }
     }
     TeamPicker_GetFirstPlace(tmp, arg0 + 0x38);
-    TeamPicker_CopyPlace(arg0 + 0x658, tmp);
+    TeamPicker_CopyPlace(((TeamPicker *)arg0)->obj658, tmp);
 }
 #pragma cplusplus reset
 
@@ -1366,7 +1402,7 @@ int TeamPicker_IsOtherPlace(void) {
 
 /* Tells whether two places of the list of a bar are the same. */
 int TeamPicker_IsSamePlace(void *arg0, void *arg1) {
-    u32 first = *(u32 *)((u8 *)arg0 + 4);
+    u32 first = ((u32)((TeamPicker *)arg0)->unk4);
     int result = 0;
     if (first == *(u32 *)((u8 *)arg1 + 4) &&
         *(u32 *)arg0 == *(u32 *)arg1) {
@@ -1413,7 +1449,7 @@ extern "C" void TeamPicker_SetTeam(Unk240D58 *arg0, s32 arg1) {
 /* Gives the record of the team at a place of a bar. */
 void *TeamPicker_GetEntry(void *arg0) {
     register void *base = arg0;
-    register void *field = *(void **)((u8 *)arg0 + 4);
+    register void *field = *(void **)((u8 *)&((TeamPicker *)arg0)->unk4);
     register void *value = *(void **)base;
     return PickerTeamList_FindEntry(field, value);
 }
@@ -1422,8 +1458,8 @@ void *TeamPicker_GetEntry(void *arg0) {
 s32 TeamPicker_GetTeam(void *arg0) {
     u8 *p = arg0;
     s32 local8[2];
-    TeamPicker_GetEndPlace(local8, p + 0x38);
-    if (TeamPicker_IsSamePlace(p + 0x658, local8)) {
+    TeamPicker_GetEndPlace(local8, ((TeamPicker *)p)->obj38);
+    if (TeamPicker_IsSamePlace(((TeamPicker *)p)->obj658, local8)) {
         return 0x92;
     }
     return *(s32 *)TeamPicker_GetEntry(p + 0x658);
@@ -1436,12 +1472,12 @@ s32 TeamPicker_GetNextTeam(void *a) {
     s32 local18[2];
     s32 local10[2];
     s32 local8[2];
-    TeamPicker_InitPlace(local20, arg0 + 0x658);
-    if (*(s32 *)(arg0 + 0x684) == 0) {
+    TeamPicker_InitPlace(local20, ((TeamPicker *)arg0)->obj658);
+    if (*(s32 *)((u8 *)&((TeamPicker *)arg0)->unk684) == 0) {
         return 0x92;
     }
     TeamPicker_StepForward(local18, local20, 0);
-    TeamPicker_GetEndPlace(local10, arg0 + 0x38);
+    TeamPicker_GetEndPlace(local10, ((TeamPicker *)arg0)->obj38);
     if (TeamPicker_IsSamePlace(local20, local10) != 0) {
         TeamPicker_GetFirstPlace(local8, arg0 + 0x38);
         TeamPicker_CopyPlace(local20, local8);
@@ -1538,7 +1574,7 @@ extern void TeamPicker_SlideForward(void *);
 /* Starts to move a bar to the next team, with its sound. */
 void TeamPicker_StartForward(void *arg0) {
     Sound_Post(0x1004);
-    *((u8 *)arg0 + 0x790) = 1;
+    *((u8 *)&((TeamPicker *)arg0)->unk790) = 1;
     TeamPicker_SlideForward(arg0);
 }
 
@@ -1546,7 +1582,7 @@ extern void TeamPicker_SlideBack(void *);
 /* Starts to move a bar to the previous team, with its sound. */
 void TeamPicker_StartBack(void *arg0) {
     Sound_Post(0x1004);
-    *((u8 *)arg0 + 0x790) = 1;
+    *((u8 *)&((TeamPicker *)arg0)->unk790) = 1;
     TeamPicker_SlideBack(arg0);
 }
 extern s32 TeamPicker_CountToNextGroup(void *arg0);
@@ -1724,14 +1760,14 @@ u32 TeamPicker_CountToPreviousGroup(void *arg0) {
 #pragma cplusplus on
 /* Moves a bar to the next team at once. */
 extern "C" void TeamPicker_GoForward(void *arg0) {
-    TeamPicker_MovePlace(arg0, (u8 *)arg0 + 0x658, 1);
+    TeamPicker_MovePlace(arg0, ((TeamPicker *)arg0)->obj658, 1);
     ((V24D870 *)arg0)->vf60();
     TeamPicker_DrawStrips(arg0);
 }
 
 /* Moves a bar to the previous team at once. */
 extern "C" void TeamPicker_GoBack(V24D870 *arg0) {
-    TeamPicker_MovePlace(arg0, (u8 *)arg0 + 0x658, 0);
+    TeamPicker_MovePlace(arg0, ((TeamPicker *)arg0)->obj658, 0);
     arg0->vf60();
     TeamPicker_DrawStrips(arg0);
 }
@@ -1871,11 +1907,11 @@ extern "C" void TeamPicker_DrawLogos(struct Obj2412A8 *obj) {
     It241B34 a;
     It241B34 b;
     u32 i;
-    TeamPicker_InitPlace(&a, (u8 *)obj + 0x658);
-    TeamPicker_InitPlace(&b, (u8 *)obj + 0x658);
-    if (obj->a[3]) TeamLogo_SetTeam((void *)obj->a[3], C241B34((u8 *)obj + 0x658)->x0);
-    if (obj->b[3]) Picture_Load((void *)obj->b[3], FILE_env_team_logo_bg, (&(*(s32 *)lbl_1_data_64018))[C241B34((u8 *)obj + 0x658)->x8]);
-    if (C241B34((u8 *)obj + 0x658)->b11) TeamLogo_SetTeam((void *)obj->a[3], (s32)((s32 (*)(s32, s32, s32))Season_GetShownTeam)((s32)(C241B34((u8 *)obj + 0x658)->x14), (s32)(1), (s32)(0)));
+    TeamPicker_InitPlace(&a, ((TeamPicker *)obj)->obj658);
+    TeamPicker_InitPlace(&b, ((TeamPicker *)obj)->obj658);
+    if (obj->a[3]) TeamLogo_SetTeam((void *)obj->a[3], C241B34(((TeamPicker *)obj)->obj658)->x0);
+    if (obj->b[3]) Picture_Load((void *)obj->b[3], FILE_env_team_logo_bg, (&(*(s32 *)lbl_1_data_64018))[C241B34(((TeamPicker *)obj)->obj658)->x8]);
+    if (C241B34(((TeamPicker *)obj)->obj658)->b11) TeamLogo_SetTeam((void *)obj->a[3], (s32)((s32 (*)(s32, s32, s32))Season_GetShownTeam)((s32)(C241B34(((TeamPicker *)obj)->obj658)->x14), (s32)(1), (s32)(0)));
     for (i = 1; i <= 3; i++) {
         TeamPicker_MovePlace(obj, &a, 0);
         Q241B34 *q = (Q241B34 *)((u8 *)obj + (3 - i) * 4);
@@ -1951,7 +1987,7 @@ extern "C" void TeamPicker_SetInactive(u8 *arg0, s32 arg1) {
     }
     p = arg0;
     for (i = 0; i < 2; i++) {
-        void *q = *(void **)(p + 0x6E4);
+        void *q = ((TeamPicker *)p)->unk6E4;
         if (q != 0) {
             ButtonIcon_SetPressed(q, ((TeamPicker *)arg0)->unk700);
         }
@@ -1973,57 +2009,57 @@ extern "C" s32 TeamPicker_BuildLayers(void *arg0, void *arg1) {
     if (obj != 0) {
         obj = Pane_Create(obj);
     }
-    *(void **)(self + 0x67C) = obj;
+    ((TeamPicker *)self)->unk67C = obj;
     if (obj == 0) {
         return 0;
     }
     Screen_AttachNode(obj, arg1);
     if (((VObj242040 *)arg1)->vf0C(gPaneTypeId, &arg1) != 0) {
-        Pane_SetRoot(*(void **)(self + 0x67C), 0);
+        Pane_SetRoot(((TeamPicker *)self)->unk67C, 0);
     }
 
     obj = Memory_NewInHeap(0xE0, 1);
     if (obj != 0) {
         obj = Pane_Create(obj);
     }
-    *(void **)(self + 0x680) = obj;
+    ((TeamPicker *)self)->unk680 = obj;
     if (obj == 0) {
         return 0;
     }
-    Screen_AttachNode(obj, *(void **)(self + 0x67C));
-    Pane_SetRoot(*(void **)(self + 0x680), 0);
+    Screen_AttachNode(obj, ((TeamPicker *)self)->unk67C);
+    Pane_SetRoot(((TeamPicker *)self)->unk680, 0);
 
     obj = Memory_NewInHeap(0xE0, 1);
     if (obj != 0) {
         obj = Pane_Create(obj);
     }
-    *(void **)(self + 0x684) = obj;
+    ((TeamPicker *)self)->unk684 = obj;
     if (obj == 0) {
         return 0;
     }
-    Screen_AttachNode(obj, *(void **)(self + 0x67C));
-    Pane_SetRoot(*(void **)(self + 0x684), 0);
-    Pane_SetClipping(*(void **)(self + 0x684), 1);
-    Pane_SetRectTransformed(*(void **)(self + 0x684), 1);
+    Screen_AttachNode(obj, ((TeamPicker *)self)->unk67C);
+    Pane_SetRoot(((TeamPicker *)self)->unk684, 0);
+    Pane_SetClipping(((TeamPicker *)self)->unk684, 1);
+    Pane_SetRectTransformed(((TeamPicker *)self)->unk684, 1);
     {
         f32 quad[4] __attribute__((aligned(16)));
         f32 pos[4] __attribute__((aligned(16)));
         f32 scale = 0.0f;
 
         ((void (*)(f32 *, void *))TeamPicker_GetWindow)(quad, ((void *(*)(f32 *, f32, f32))Math_SetPoint)(pos, scale, scale));
-        Pane_SetRect(*(void **)(self + 0x684), quad);
+        Pane_SetRect(((TeamPicker *)self)->unk684, quad);
     }
 
     obj = Memory_NewInHeap(0xE0, 1);
     if (obj != 0) {
         obj = Pane_Create(obj);
     }
-    *(void **)(self + 0x688) = obj;
+    ((TeamPicker *)self)->unk688 = obj;
     if (obj == 0) {
         return 0;
     }
-    Screen_AttachNode(obj, *(void **)(self + 0x67C));
-    Pane_SetRoot(*(void **)(self + 0x688), 0);
+    Screen_AttachNode(obj, ((TeamPicker *)self)->unk67C);
+    Pane_SetRoot(((TeamPicker *)self)->unk688, 0);
     return 1;
 }
 #pragma cplusplus reset
@@ -2031,41 +2067,41 @@ extern "C" s32 TeamPicker_BuildLayers(void *arg0, void *arg1) {
 /* Frees the four layers of a bar of teams. */
 extern "C" void TeamPicker_FreeLayers(void *arg0) {
     u8 *self = (u8 *)arg0;
-    V2423Del *p = *(V2423Del **)(self + 0x680);
+    V2423Del *p = ((V2423Del *)((TeamPicker *)self)->unk680);
     if (p != 0) {
         if (p != 0) {
             delete p;
-            *(V2423Del **)(self + 0x680) = 0;
+            *(V2423Del **)((u8 *)&((TeamPicker *)self)->unk680) = 0;
         }
     }
-    *(V2423Del **)(self + 0x680) = 0;
+    *(V2423Del **)((u8 *)&((TeamPicker *)self)->unk680) = 0;
 
-    p = *(V2423Del **)(self + 0x688);
+    p = ((V2423Del *)((TeamPicker *)self)->unk688);
     if (p != 0) {
         if (p != 0) {
             delete p;
-            *(V2423Del **)(self + 0x688) = 0;
+            *(V2423Del **)((u8 *)&((TeamPicker *)self)->unk688) = 0;
         }
     }
-    *(V2423Del **)(self + 0x688) = 0;
+    *(V2423Del **)((u8 *)&((TeamPicker *)self)->unk688) = 0;
 
-    p = *(V2423Del **)(self + 0x684);
+    p = ((V2423Del *)((TeamPicker *)self)->unk684);
     if (p != 0) {
         if (p != 0) {
             delete p;
-            *(V2423Del **)(self + 0x684) = 0;
+            *(V2423Del **)((u8 *)&((TeamPicker *)self)->unk684) = 0;
         }
     }
-    *(V2423Del **)(self + 0x684) = 0;
+    *(V2423Del **)((u8 *)&((TeamPicker *)self)->unk684) = 0;
 
-    p = *(V2423Del **)(self + 0x67C);
+    p = ((V2423Del *)((TeamPicker *)self)->unk67C);
     if (p != 0) {
         if (p != 0) {
             delete p;
-            *(V2423Del **)(self + 0x67C) = 0;
+            *(V2423Del **)((u8 *)&((TeamPicker *)self)->unk67C) = 0;
         }
     }
-    *(V2423Del **)(self + 0x67C) = 0;
+    *(V2423Del **)((u8 *)&((TeamPicker *)self)->unk67C) = 0;
 }
 
 /* Creates the background of a bar of teams. */
@@ -2087,14 +2123,14 @@ extern "C" void TeamPicker_BuildBackground(u8 *arg0) {
 
 /* Frees the background of a bar of teams. */
 extern "C" void TeamPicker_FreeBackground(u8 *arg0) {
-    V2423Del *p = *(V2423Del **)(arg0 + 0x6F4);
+    V2423Del *p = ((V2423Del *)((TeamPicker *)arg0)->unk6F4);
     if (p != 0) {
         if (p != 0) {
             delete p;
-            *(V2423Del **)(arg0 + 0x6F4) = 0;
+            *(V2423Del **)((u8 *)&((TeamPicker *)arg0)->unk6F4) = 0;
         }
     }
-    *(V2423Del **)(arg0 + 0x6F4) = 0;
+    *(V2423Del **)((u8 *)&((TeamPicker *)arg0)->unk6F4) = 0;
 }
 
 extern u32 lbl_1_data_64034[3];
@@ -2124,13 +2160,13 @@ extern "C" void TeamPicker_BuildStrips(u8 *arg0) {
             q += 4;
         }
         TeamPicker_GetStripPos(local20, i, 0);
-        ((void (*)(void *, void *))Pane_SetPos)(*(void **)(p + 0x6AC), local20);
+        ((void (*)(void *, void *))Pane_SetPos)(*(void **)((u8 *)&((TeamPicker *)p)->unk6AC), local20);
         TeamPicker_GetStripPos(local10, i, 1);
-        ((void (*)(void *, void *))Pane_SetPos)(*(void **)(p + 0x6B0), local10);
+        ((void (*)(void *, void *))Pane_SetPos)(*(void **)((u8 *)&((TeamPicker *)p)->unk6B0), local10);
         p += 8;
     }
-    (*(V2443C0 **)(arg0 + 0x6AC))->vf10(0);
-    (*(V2443C0 **)(arg0 + 0x6E0))->vf10(0);
+    (*(V2443C0 **)((u8 *)&((TeamPicker *)arg0)->unk6AC))->vf10(0);
+    (*(V2443C0 **)((u8 *)&((TeamPicker *)arg0)->unk6E0))->vf10(0);
 }
 
 #pragma use_lmw_stmw on
@@ -2169,13 +2205,13 @@ extern "C" void TeamPicker_BuildLogoBacks(u8 *arg0) {
         if (r != 0) {
             r = Picture_Create(r);
         }
-        *(void **)(p + 0x690) = r;
+        ((TeamPicker *)p)->unk690 = r;
         Screen_AttachNode(r, ((TeamPicker *)arg0)->unk684);
-        Pane_SetRoot(*(void **)(p + 0x690), 0);
-        Picture_Load(*(void **)(p + 0x690), FILE_env_team_logo_bg, (*(s32 *)lbl_1_data_64018));
-        Picture_SetAutoPos(*(void **)(p + 0x690), 0);
+        Pane_SetRoot(((TeamPicker *)p)->unk690, 0);
+        Picture_Load(((TeamPicker *)p)->unk690, FILE_env_team_logo_bg, (*(s32 *)lbl_1_data_64018));
+        Picture_SetAutoPos(((TeamPicker *)p)->unk690, 0);
         TeamPicker_GetLogoPos(local10, i);
-        ((void (*)(void *, void *))Pane_SetPos)(*(void **)(p + 0x690), local10);
+        ((void (*)(void *, void *))Pane_SetPos)(((TeamPicker *)p)->unk690, local10);
         p += 4;
     }
 }
@@ -2185,14 +2221,14 @@ extern "C" void TeamPicker_FreeLogoBacks(u8 *arg0) {
     u8 *q = arg0;
     u32 i;
     for (i = 0; i < 7; i++) {
-        V2423Del *p = *(V2423Del **)(q + 0x690);
+        V2423Del *p = ((V2423Del *)((TeamPicker *)q)->unk690);
         if (p != 0) {
             if (p != 0) {
                 delete p;
-                *(V2423Del **)(q + 0x690) = 0;
+                *(V2423Del **)((u8 *)&((TeamPicker *)q)->unk690) = 0;
             }
         }
-        *(V2423Del **)(q + 0x690) = 0;
+        *(V2423Del **)((u8 *)&((TeamPicker *)q)->unk690) = 0;
         q += 4;
     }
 }
@@ -2206,10 +2242,10 @@ extern "C" void TeamPicker_BuildLogos(u8 *arg0) {
     void *r;
     for (i = 0; i < 7; i++) {
         r = TeamLogo_CreateFor(((TeamPicker *)arg0)->unk684, i + 3, 0);
-        *(void **)(p + 0x660) = r;
+        ((TeamPicker *)p)->unk660 = r;
         Pane_SetRoot(r, 0);
         TeamPicker_GetLogoPos(local10, i);
-        ((Fn2)Pane_SetPos)(*(void **)(p + 0x660), local10);
+        ((Fn2)Pane_SetPos)(((TeamPicker *)p)->unk660, local10);
         p += 4;
     }
 }
@@ -2271,14 +2307,14 @@ extern "C" void TeamPicker_FreeTeamButtons(u8 *arg0) {
     u8 *q = arg0;
     u32 i;
     for (i = 0; i < 2; i++) {
-        V2423Del *p = *(V2423Del **)(q + 0x6E4);
+        V2423Del *p = ((V2423Del *)((TeamPicker *)q)->unk6E4);
         if (p != 0) {
             if (p != 0) {
                 delete p;
-                *(V2423Del **)(q + 0x6E4) = 0;
+                *(V2423Del **)((u8 *)&((TeamPicker *)q)->unk6E4) = 0;
             }
         }
-        *(V2423Del **)(q + 0x6E4) = 0;
+        *(V2423Del **)((u8 *)&((TeamPicker *)q)->unk6E4) = 0;
         q += 4;
     }
 }
@@ -2326,14 +2362,14 @@ extern "C" void TeamPicker_FreeGroupButtons(u8 *arg0) {
     u8 *q = arg0;
     u32 i;
     for (i = 0; i < 2; i++) {
-        V2423Del *p = *(V2423Del **)(q + 0x6F8);
+        V2423Del *p = ((V2423Del *)((TeamPicker *)q)->unk6F8);
         if (p != 0) {
             if (p != 0) {
                 delete p;
-                *(V2423Del **)(q + 0x6F8) = 0;
+                *(V2423Del **)((u8 *)&((TeamPicker *)q)->unk6F8) = 0;
             }
         }
-        *(V2423Del **)(q + 0x6F8) = 0;
+        *(V2423Del **)((u8 *)&((TeamPicker *)q)->unk6F8) = 0;
         q += 4;
     }
 }
@@ -2357,20 +2393,20 @@ void fn_1_242BF4(u8 *arg0, u8 arg1) {
 
 /* Chooses one of the colours of the frame of a bar of teams. */
 void TeamPicker_SetFrameColor(u8 *arg0, s32 arg1) {
-    *(s32 *)(arg0 + 0xF0) = arg1;
+    ((TeamPicker *)arg0)->unkF0 = arg1;
     StretchFrame_SetColorStep(arg0, 0);
 }
 
 /* Frees the frame of a bar of teams. */
 extern "C" void TeamPicker_FreeFrame(void *arg0) {
-    V2423Del *p = *(V2423Del **)((char *)arg0 + 0x6EC);
+    V2423Del *p = ((V2423Del *)((TeamPicker *)arg0)->stretchFrame);
     if (p != 0) {
         if (p != 0) {
             delete p;
-            *(V2423Del **)((char *)arg0 + 0x6EC) = 0;
+            *(V2423Del **)((u8 *)&((TeamPicker *)arg0)->stretchFrame) = 0;
         }
     }
-    *(V2423Del **)((char *)arg0 + 0x6EC) = 0;
+    *(V2423Del **)((u8 *)&((TeamPicker *)arg0)->stretchFrame) = 0;
 }
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V242C6C;
 extern void (Pane_SetPos)(void *);
@@ -2544,7 +2580,7 @@ void *PickerTeamList_Create(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    PickerTeamList_CreateBlock((char *)arg0 + 0x10);
+    PickerTeamList_CreateBlock((u8 *)&((PickerTeamList *)arg0)->unk10);
     return arg0;
 }
 
@@ -2555,9 +2591,9 @@ void *PickerTeamList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_640B0);
         PickerTeamList_Empty(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        PickerTeamList_DestroyBlock((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((PickerTeamList *)arg0)->unk18) + 4) = 0;
+        *(int *)((u8 *)&((PickerTeamList *)arg0)->unk18) = 0;
+        PickerTeamList_DestroyBlock((u8 *)&((PickerTeamList *)arg0)->unk10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -2580,7 +2616,7 @@ int PickerTeamList_Add(void *arg0, void *arg1) {
 void *PickerTeamList_FindEntry(void *arg0, void *arg1) {
     u32 count = (u32)arg1 >> 6;
     u32 index = (u32)arg1 & 0x3F;
-    void *node = (char *)arg0 + 0x10;
+    void *node = (u8 *)&((PickerTeamList *)arg0)->unk10;
     u32 i;
     for (i = 0; i < count; i++) {
         node = *(void **)((char *)node + 4);
@@ -2604,14 +2640,14 @@ static inline void Unk243460Obj_vf08(void *p, int arg) {
 /* Empties the list of teams of a bar. */
 int PickerTeamList_Empty(void *arg0) {
     void *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
+    *(s32 *)(((char *)((PickerTeamList *)arg0)->unk18) + 4) = 0;
+    *(s32 *)((u8 *)&((PickerTeamList *)arg0)->unk18) = 0;
     p = ((PickerTeamList *)arg0)->unk14;
     if (p != 0) {
         Unk243460Obj_vf08(p, 1);
     }
-    ((PickerTeamList *)arg0)->unk18 = (char *)arg0 + 0x10;
-    ((PickerTeamList *)arg0)->unk14 = (char *)arg0 + 0x10;
+    ((PickerTeamList *)arg0)->unk18 = (u8 *)&((PickerTeamList *)arg0)->unk10;
+    ((PickerTeamList *)arg0)->unk14 = (u8 *)&((PickerTeamList *)arg0)->unk10;
     ((PickerTeamList *)arg0)->unk4 = 0;
     ((PickerTeamList *)arg0)->unk8 = 1;
     ((PickerTeamList *)arg0)->unkC = 0;
@@ -2628,7 +2664,7 @@ int PickerTeamList_AddBlock(void *arg0) {
         return 0;
     }
     *(void **)((char *)node + 8) = ((PickerTeamList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
+    *(void **)((char *)node + 4) = (u8 *)&((PickerTeamList *)arg0)->unk10;
     *(void **)((char *)((PickerTeamList *)arg0)->unk18 + 4) = node;
     ((PickerTeamList *)arg0)->unk18 = node;
     ((PickerTeamList *)arg0)->unk8 += 1;
@@ -2662,13 +2698,13 @@ void *PickerTeamList_CreateBlock(void *arg0) {
 /* Frees a block of 64 teams and the ones after it. */
 void *PickerTeamList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        void *p = *(void **)((char *)arg0 + 4);
+        void *p = *(void **)((u8 *)&((PickerTeamList *)arg0)->unk4);
         *(void **)arg0 = ((u32 *)lbl_1_data_640BC);
         if (p != 0) {
             if (p != 0) {
                 Unk243460Obj_vf08(p, 1);
             }
-            *(void **)((char *)arg0 + 4) = 0;
+            *(void **)((u8 *)&((PickerTeamList *)arg0)->unk4) = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }

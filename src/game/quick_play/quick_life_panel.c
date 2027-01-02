@@ -28,9 +28,20 @@
 
 /* Quick Life Panel: 0x260 bytes. */
 typedef struct QuickLifePanel {
-    u8 pad0[0xE8];
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ s32 unkDC;
+    /* 00E0 */ s32 unkE0;
+    /* 00E4 */ s32 unkE4;
     /* 0E8 */ void *stadiumPreview;
-    u8 padEC[0x174];
+    /* 00EC */ s32 unkEC;
+    /* 00F0 */ s32 unkF0;
+    /* 00F4 */ u8 objF4[0x18];
+    /* 010C */ u8 obj10C[0x50];
+    /* 015C */ u8 obj15C[0x50];
+    /* 01AC */ u8 obj1AC[0x50];
+    /* 01FC */ u8 obj1FC[0x50];
+    /* 024C */ u8 obj24C[0x4];
+    /* 0250 */ u8 pad250[0x10];
 } QuickLifePanel;
 
 #pragma cplusplus on
@@ -682,18 +693,18 @@ extern "C" void *QuickLifePanel_Create(void *arg0) {
     u8 *p = (u8 *)arg0;
     Pane_Create(arg0);
     *(void **)p = ((u8 *)lbl_1_data_143FA0);
-    *(s32 *)(p + 0xDC) = 0;
-    *(s32 *)(p + 0xE0) = 0;
-    *(s32 *)(p + 0xE4) = 0;
-    *(s32 *)(p + 0xE8) = 0;
-    *(s32 *)(p + 0xEC) = 0;
-    *(s32 *)(p + 0xF0) = 0;
-    memset(p + 0xF4, 0, 0x18);
-    memset(p + 0x10C, 0, 0x50);
-    memset(p + 0x15C, 0, 0x50);
-    memset(p + 0x1AC, 0, 0x50);
-    memset(p + 0x1FC, 0, 0x50);
-    memset(p + 0x24C, 0, 8);
+    ((QuickLifePanel *)p)->unkDC = 0;
+    ((QuickLifePanel *)p)->unkE0 = 0;
+    ((QuickLifePanel *)p)->unkE4 = 0;
+    *(s32 *)((u8 *)&((QuickLifePanel *)p)->stadiumPreview) = 0;
+    ((QuickLifePanel *)p)->unkEC = 0;
+    ((QuickLifePanel *)p)->unkF0 = 0;
+    memset(((QuickLifePanel *)p)->objF4, 0, 0x18);
+    memset(((QuickLifePanel *)p)->obj10C, 0, 0x50);
+    memset(((QuickLifePanel *)p)->obj15C, 0, 0x50);
+    memset(((QuickLifePanel *)p)->obj1AC, 0, 0x50);
+    memset(((QuickLifePanel *)p)->obj1FC, 0, 0x50);
+    memset(((QuickLifePanel *)p)->obj24C, 0, 8);
     return arg0;
 }
 

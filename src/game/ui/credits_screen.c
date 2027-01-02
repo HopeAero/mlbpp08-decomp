@@ -599,6 +599,14 @@ int CreditsDaylight_Destroy(int arg0, int arg1) {
 }
 
 s32 CreditsDaylight_GetPeriod(void *arg0, u32 arg1);
+typedef struct CreditsShade {
+    /* 0000 */ u8 pad0[0x100];
+    /* 0100 */ f32 unk100;
+    /* 0104 */ u8 pad104[0xC];
+    /* 0110 */ u8 obj110[0x10];
+    /* 0120 */ u8 obj120[0x10];
+    /* 0130 */ u8 obj130[0x4];
+} CreditsShade;
 void *CreditsShade_Create(void *arg0) {
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
@@ -606,10 +614,10 @@ void *CreditsShade_Create(void *arg0) {
     f32 zero;
     Quad_Create(arg0);
     zero = 0.0f;
-    *(f32 *)((char *)arg0 + 0x100) = zero;
-    Color_CopyFloats((char *)arg0 + 0x110, Math_SetFourFloats(a, zero, zero, zero, zero));
-    Color_CopyFloats((char *)arg0 + 0x120, Math_SetFourFloats(b, 0.0f, 0.0f, 0.0f, 0.0f));
-    Color_CopyFloats((char *)arg0 + 0x130, Math_SetFourFloats(c, 0.0f, 0.0f, 0.0f, 0.0f));
+    ((CreditsShade *)arg0)->unk100 = zero;
+    Color_CopyFloats(((CreditsShade *)arg0)->obj110, Math_SetFourFloats(a, zero, zero, zero, zero));
+    Color_CopyFloats(((CreditsShade *)arg0)->obj120, Math_SetFourFloats(b, 0.0f, 0.0f, 0.0f, 0.0f));
+    Color_CopyFloats(((CreditsShade *)arg0)->obj130, Math_SetFourFloats(c, 0.0f, 0.0f, 0.0f, 0.0f));
     return arg0;
 }
 
@@ -655,27 +663,47 @@ void* CreditsCuedPicture_Destroy(register void* arg0, register int arg1) {
     return arg0;
 }
 
+typedef struct CreditsItem {
+    /* 0000 */ u8 pad0[0x140];
+    /* 0140 */ u8 obj140[0xF0];
+    /* 0230 */ u8 obj230[0xB80];
+    /* 0DB0 */ u8 objDB0[0x10];
+    /* 0DC0 */ u8 objDC0[0x10];
+    /* 0DD0 */ u8 objDD0[0x10];
+    /* 0DE0 */ u8 objDE0[0x10];
+    /* 0DF0 */ u8 objDF0[0x70];
+    /* 0E60 */ u8 objE60[0x60];
+    /* 0EC0 */ u8 objEC0[0x40];
+    /* 0F00 */ u8 objF00[0x4];
+} CreditsItem;
 void *CreditsItem_Create(void *arg0) {
     CreditsSprite_Create(arg0);
-    Node3D_Init((char *)arg0 + 0x140);
-    __construct_array((char *)arg0 + 0x230, Node3D_Init, Node3D_Destroy, 0xF0, 0xC);
-    Math_ClearVec4((char *)arg0 + 0xDB0);
-    Math_ClearVec4((char *)arg0 + 0xDC0);
-    Math_ClearVec4((char *)arg0 + 0xDD0);
-    Math_ClearVec4((char *)arg0 + 0xDE0);
-    Math_ClearVec4((char *)arg0 + 0xDF0);
-    CreditsCurveMove_Create_2BBBA0((char *)arg0 + 0xE60);
-    CreditsCircleMove_Create_2BBBEC((char *)arg0 + 0xEC0);
-    CreditsLineMove_Create_2BBC28((char *)arg0 + 0xF00);
+    Node3D_Init(((CreditsItem *)arg0)->obj140);
+    __construct_array(((CreditsItem *)arg0)->obj230, Node3D_Init, Node3D_Destroy, 0xF0, 0xC);
+    Math_ClearVec4(((CreditsItem *)arg0)->objDB0);
+    Math_ClearVec4(((CreditsItem *)arg0)->objDC0);
+    Math_ClearVec4(((CreditsItem *)arg0)->objDD0);
+    Math_ClearVec4(((CreditsItem *)arg0)->objDE0);
+    Math_ClearVec4(((CreditsItem *)arg0)->objDF0);
+    CreditsCurveMove_Create_2BBBA0(((CreditsItem *)arg0)->objE60);
+    CreditsCircleMove_Create_2BBBEC(((CreditsItem *)arg0)->objEC0);
+    CreditsLineMove_Create_2BBC28(((CreditsItem *)arg0)->objF00);
     return arg0;
 }
 
+typedef struct CreditsSprite {
+    /* 0000 */ u8 pad0[0x100];
+    /* 0100 */ u8 obj100[0x10];
+    /* 0110 */ u8 obj110[0x10];
+    /* 0120 */ u8 obj120[0x10];
+    /* 0130 */ u8 obj130[0x4];
+} CreditsSprite;
 void *CreditsSprite_Create(void *arg0) {
     Node3D_Init(arg0);
-    Math_ClearVec4((char *)arg0 + 0x100);
-    Math_ClearVec4((char *)arg0 + 0x110);
-    Math_ClearVec4((char *)arg0 + 0x120);
-    Math_ClearVec4((char *)arg0 + 0x130);
+    Math_ClearVec4(((CreditsSprite *)arg0)->obj100);
+    Math_ClearVec4(((CreditsSprite *)arg0)->obj110);
+    Math_ClearVec4(((CreditsSprite *)arg0)->obj120);
+    Math_ClearVec4(((CreditsSprite *)arg0)->obj130);
     lbl_1_bss_EB10++;
     return arg0;
 }
@@ -715,8 +743,8 @@ void *CreditsLineMove_Create_2BBC28(void *arg0) {
 
 void *CreditsItem_Destroy(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        __destroy_arr((char *)arg0 + 0x230, Node3D_Destroy, 0xF0, 0xC);
-        Node3D_Destroy((char *)arg0 + 0x140, -1);
+        __destroy_arr(((CreditsItem *)arg0)->obj230, Node3D_Destroy, 0xF0, 0xC);
+        Node3D_Destroy(((CreditsItem *)arg0)->obj140, -1);
         CreditsSprite_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -725,13 +753,20 @@ void *CreditsItem_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
+typedef struct CreditsColoredSprite {
+    /* 0000 */ u8 pad0[0x140];
+    /* 0140 */ u8 obj140[0x10];
+    /* 0150 */ u8 obj150[0x10];
+    /* 0160 */ u8 obj160[0x40];
+    /* 01A0 */ u8 obj1A0[0x4];
+} CreditsColoredSprite;
 #pragma dont_inline on
 void *CreditsColoredSprite_Create(void *arg0) {
     char *end;
     char *p;
     CreditsSprite_Create(arg0);
-    Math_ClearVec4((char *)arg0 + 0x140);
-    Math_ClearVec4((char *)arg0 + 0x150);
+    Math_ClearVec4(((CreditsColoredSprite *)arg0)->obj140);
+    Math_ClearVec4(((CreditsColoredSprite *)arg0)->obj150);
     p = (char *)arg0 + 0x160;
     end = (char *)arg0 + 0x1A0;
     do {
@@ -750,20 +785,28 @@ void* CreditsColoredSprite_Destroy(register void* arg0, register int arg1) {
     return arg0;
 }
 
+typedef struct CreditsModel {
+    /* 0000 */ u8 pad0[0x110];
+    /* 0110 */ u8 obj110[0x30];
+    /* 0140 */ u8 obj140[0x10];
+    /* 0150 */ u8 obj150[0x10];
+    /* 0160 */ u8 obj160[0x10];
+    /* 0170 */ u8 obj170[0x4];
+} CreditsModel;
 extern void *ModelNode_Init(void *);
 void *CreditsModel_Create(void *arg0) {
     ModelNode_Init(arg0);
-    TextureSwap_Create((char *)arg0 + 0x110);
-    Math_ClearVec4((char *)arg0 + 0x140);
-    Math_ClearVec4((char *)arg0 + 0x150);
-    Math_ClearVec4((char *)arg0 + 0x160);
-    Math_ClearVec4((char *)arg0 + 0x170);
+    TextureSwap_Create(((CreditsModel *)arg0)->obj110);
+    Math_ClearVec4(((CreditsModel *)arg0)->obj140);
+    Math_ClearVec4(((CreditsModel *)arg0)->obj150);
+    Math_ClearVec4(((CreditsModel *)arg0)->obj160);
+    Math_ClearVec4(((CreditsModel *)arg0)->obj170);
     return arg0;
 }
 
 void *CreditsModel_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        TextureSwap_Destroy((u8 *)arg0 + 0x110, -1);
+        TextureSwap_Destroy(((CreditsModel *)arg0)->obj110, -1);
         ModelNode_Destroy(arg0, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);

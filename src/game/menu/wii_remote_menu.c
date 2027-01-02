@@ -42,7 +42,19 @@
 typedef struct WiiRemoteMenu {
     u8 pad0[0x2938];
     /* 2938 */ s32 unk2938;
-    u8 pad293C[0x1294];
+    /* 293C */ u8 pad293C[0x70];
+    /* 29AC */ f32 unk29AC;
+    /* 29B0 */ u8 obj29B0[0x100];
+    /* 2AB0 */ u8 obj2AB0[0x2D0];
+    /* 2D80 */ u8 obj2D80[0x110];
+    /* 2E90 */ u8 obj2E90[0x110];
+    /* 2FA0 */ u8 obj2FA0[0x110];
+    /* 30B0 */ u8 obj30B0[0x110];
+    /* 31C0 */ u8 obj31C0[0xF0];
+    /* 32B0 */ u8 obj32B0[0xF0];
+    /* 33A0 */ u8 obj33A0[0x820];
+    /* 3BC0 */ void *unk3BC0;
+    /* 3BC4 */ u8 pad3BC4[0xC];
 } WiiRemoteMenu;
 
 
@@ -666,26 +678,26 @@ void WiiRemoteMenu_UpdateLeave(void *arg0) {
 #pragma cplusplus on
 extern "C" void WiiRemoteMenu_EndEnter(void *arg0) {
     WiiRemoteMenu_AnimateCards((ModeScreen_19F254 *)arg0);
-    (*(Obj3BC0Cls **)((u8 *)arg0 + 0x3BC0))->vf10(1);
-    *(f32 *)((u8 *)arg0 + 0x29AC) = 0.0f;
+    (((Obj3BC0Cls *)((WiiRemoteMenu *)arg0)->unk3BC0))->vf10(1);
+    ((WiiRemoteMenu *)arg0)->unk29AC = 0.0f;
 }
 #pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void WiiRemoteMenu_StartLeave(void *arg0) {
-    (*(Obj3BC0Cls **)((u8 *)arg0 + 0x3BC0))->vf10(0);
+    (((Obj3BC0Cls *)((WiiRemoteMenu *)arg0)->unk3BC0))->vf10(0);
 }
 #pragma cplusplus reset
 
 s32 WiiRemoteMenu_IsEnterOver(void *arg0) {
-    if (Screen_IsEnterOver(arg0) && *(f32 *)((u8 *)arg0 + 0x29AC) >= 1.0f) {
+    if (Screen_IsEnterOver(arg0) && ((WiiRemoteMenu *)arg0)->unk29AC >= 1.0f) {
         return 1;
     }
     return 0;
 }
 
 s32 WiiRemoteMenu_IsLeaveOver(void *arg0) {
-    if (Screen_IsLeaveOver(arg0) && *(f32 *)((u8 *)arg0 + 0x29AC) >= 1.0f) {
+    if (Screen_IsLeaveOver(arg0) && ((WiiRemoteMenu *)arg0)->unk29AC >= 1.0f) {
         return 1;
     }
     return 0;
@@ -987,13 +999,13 @@ void WiiRemoteMenu_FadeInCards(void *arg0) {
     u8 *base = (u8 *)arg0;
     u8 *p;
     s32 i;
-    *(f32 *)(base + 0x29AC) += 0.1f;
-    if (*(f32 *)(base + 0x29AC) >= 1.0f) {
-        *(f32 *)(base + 0x29AC) = 1.0f;
+    ((WiiRemoteMenu *)base)->unk29AC += 0.1f;
+    if (((WiiRemoteMenu *)base)->unk29AC >= 1.0f) {
+        ((WiiRemoteMenu *)base)->unk29AC = 1.0f;
     }
-    p = base + 0x31C0;
+    p = ((WiiRemoteMenu *)base)->obj31C0;
     for (i = 0; i < 2; i++, p += 0xF0) {
-        Node_SetAlphaTree(p, *(f32 *)(base + 0x29AC));
+        Node_SetAlphaTree(p, ((WiiRemoteMenu *)base)->unk29AC);
     }
 }
 
@@ -1002,16 +1014,16 @@ extern "C" void WiiRemoteMenu_FadeOutCards(void *arg0) {
     u8 *base = (u8 *)arg0;
     u8 *p;
     s32 i;
-    *(f32 *)(base + 0x29AC) += 0.05f;
-    if (*(f32 *)(base + 0x29AC) >= 1.0f) {
-        *(f32 *)(base + 0x29AC) = 1.0f;
+    ((WiiRemoteMenu *)base)->unk29AC += 0.05f;
+    if (((WiiRemoteMenu *)base)->unk29AC >= 1.0f) {
+        ((WiiRemoteMenu *)base)->unk29AC = 1.0f;
     }
-    p = base + 0x31C0;
+    p = ((WiiRemoteMenu *)base)->obj31C0;
     for (i = 0; i < 2; i++, p += 0xF0) {
-        if (*(f32 *)(base + 0x29AC) >= 1.0f) {
+        if (((WiiRemoteMenu *)base)->unk29AC >= 1.0f) {
             ((Obj3BC0Cls *)p)->vf10(0);
         } else {
-            Node_SetAlphaTree(p, 1.0f - *(f32 *)(base + 0x29AC));
+            Node_SetAlphaTree(p, 1.0f - ((WiiRemoteMenu *)base)->unk29AC);
         }
     }
 }
@@ -1056,11 +1068,11 @@ extern "C" void WiiRemoteMenu_PulseCardPlates(ModeScreen_19F254 *self, void *unu
 
 void WiiRemoteMenu_SortCards(u8 *arg0) {
     if (((WiiRemoteMenu *)arg0)->unk2938 == 0) {
-        Screen_AttachNode(arg0 + 0x32B0, arg0 + 0x2AB0);
-        Screen_AttachNode(arg0 + 0x31C0, arg0 + 0x2AB0);
+        Screen_AttachNode(((WiiRemoteMenu *)arg0)->obj32B0, ((WiiRemoteMenu *)arg0)->obj2AB0);
+        Screen_AttachNode(((WiiRemoteMenu *)arg0)->obj31C0, arg0 + 0x2AB0);
     } else {
-        Screen_AttachNode(arg0 + 0x31C0, arg0 + 0x2AB0);
-        Screen_AttachNode(arg0 + 0x32B0, arg0 + 0x2AB0);
+        Screen_AttachNode(((WiiRemoteMenu *)arg0)->obj31C0, ((WiiRemoteMenu *)arg0)->obj2AB0);
+        Screen_AttachNode(((WiiRemoteMenu *)arg0)->obj32B0, arg0 + 0x2AB0);
     }
 }
 
@@ -1080,14 +1092,14 @@ extern void __destroy_arr();
 extern void Camera_Destroy();
 void *WiiRemoteMenu_Destroy(u8 *arg0, int arg1) {
     if (arg0 != 0) {
-        __destroy_arr(arg0 + 0x33A0, Node3D_Destroy, 0xF0, 8);
-        __destroy_arr(arg0 + 0x31C0, Node3D_Destroy, 0xF0, 2);
-        Picture_Destroy(arg0 + 0x30B0, -1);
-        Picture_Destroy(arg0 + 0x2FA0, -1);
-        Picture_Destroy(arg0 + 0x2E90, -1);
-        Picture_Destroy(arg0 + 0x2D80, -1);
-        Camera_Destroy(arg0 + 0x2AB0, -1);
-        Scene_Destroy(arg0 + 0x29B0, -1);
+        __destroy_arr(((WiiRemoteMenu *)arg0)->obj33A0, Node3D_Destroy, 0xF0, 8);
+        __destroy_arr(((WiiRemoteMenu *)arg0)->obj31C0, Node3D_Destroy, 0xF0, 2);
+        Picture_Destroy(((WiiRemoteMenu *)arg0)->obj30B0, -1);
+        Picture_Destroy(((WiiRemoteMenu *)arg0)->obj2FA0, -1);
+        Picture_Destroy(((WiiRemoteMenu *)arg0)->obj2E90, -1);
+        Picture_Destroy(((WiiRemoteMenu *)arg0)->obj2D80, -1);
+        Camera_Destroy(((WiiRemoteMenu *)arg0)->obj2AB0, -1);
+        Scene_Destroy(((WiiRemoteMenu *)arg0)->obj29B0, -1);
         MenuScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);

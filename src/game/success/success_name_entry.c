@@ -95,14 +95,21 @@ extern "C" void SuccessPoints_GoToMainMenu(Obj1F73C8 *arg0) {
 }
 #pragma cplusplus reset
 
+typedef struct SuccessNameEntry {
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ s32 unk38;
+    /* 003C */ s32 unk3C;
+    /* 0040 */ u8 pad40[0x4];
+    /* 0044 */ void *unk44;
+} SuccessNameEntry;
 /* Prepares the step where the new player is given his names. */
 #pragma dont_inline on
 void *SuccessNameEntry_Create(void *arg0, s32 arg1) {
     UpdateTask_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_534B8);
-    *(s32 *)((u8 *)arg0 + 0x3C) = arg1;
-    *(s32 *)((u8 *)arg0 + 0x38) = 1;
-    *(s32 *)((u8 *)arg0 + 0x44) = 0;
+    ((SuccessNameEntry *)arg0)->unk3C = arg1;
+    ((SuccessNameEntry *)arg0)->unk38 = 1;
+    *(s32 *)((u8 *)&((SuccessNameEntry *)arg0)->unk44) = 0;
     lbl_1_bss_BA58[0x138] |= 0x40;
     return arg0;
 }
@@ -136,10 +143,10 @@ void SuccessNameEntry_New(void *arg0, void *arg1) {
 
 /* Opens the name screen with the names the player has now. */
 void SuccessNameEntry_OpenKeyboard(void *arg0) {
-    *(void **)((u8 *)arg0 + 0x44) = NameScreen_New(arg0);
-    NameScreen_SetFirstName(*(void **)((u8 *)arg0 + 0x44), Player_GetFirstName(lbl_1_bss_BA58));
-    NameScreen_SetLastName(*(void **)((u8 *)arg0 + 0x44), Player_GetLastName(lbl_1_bss_BA58));
-    NameScreen_SetShownName(*(void **)((u8 *)arg0 + 0x44), Player_GetSavedName(lbl_1_bss_BA58));
+    ((SuccessNameEntry *)arg0)->unk44 = NameScreen_New(arg0);
+    NameScreen_SetFirstName(((SuccessNameEntry *)arg0)->unk44, Player_GetFirstName(lbl_1_bss_BA58));
+    NameScreen_SetLastName(((SuccessNameEntry *)arg0)->unk44, Player_GetLastName(lbl_1_bss_BA58));
+    NameScreen_SetShownName(((SuccessNameEntry *)arg0)->unk44, Player_GetSavedName(lbl_1_bss_BA58));
 }
 extern void PointsScreen_Update(void *);
 extern void Screen_EndSheet(void *);

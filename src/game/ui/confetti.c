@@ -799,6 +799,19 @@ extern "C" void Confetti_Build(void *arg0, s32 parent, s32 count, s32 view) {
 #pragma ppc_iro_level reset
 #pragma cplusplus reset
 
+typedef struct Confetti {
+    /* 0000 */ u8 pad0[0x100];
+    /* 0100 */ u8 obj100[0x10];
+    /* 0110 */ u8 obj110[0x10];
+    /* 0120 */ u8 obj120[0x10];
+    /* 0130 */ u8 obj130[0x10];
+    /* 0140 */ f32 unk140;
+    /* 0144 */ f32 unk144;
+    /* 0148 */ f32 unk148;
+    /* 014C */ u8 pad14C[0x4];
+    /* 0150 */ u8 obj150[0x10];
+    /* 0160 */ f32 unk160;
+} Confetti;
 extern "C" void Confetti_MovePiece(u8 *arg0) {
     f32 scaled[4] __attribute__((aligned(16)));
     f32 diff[4] __attribute__((aligned(16)));
@@ -806,36 +819,36 @@ extern "C" void Confetti_MovePiece(u8 *arg0) {
     f32 ofs[4] __attribute__((aligned(16)));
     f32 s;
 
-    Vec_AddSelf(arg0 + 0x100, arg0 + 0x110);
-    Vec_AddSelf(arg0 + 0x110, arg0 + 0x130);
-    Vec_ScaleSelf(arg0 + 0x130, 0.65f);
-    Vec_Subtract(diff, arg0 + 0x110, arg0 + 0x120);
+    Vec_AddSelf(((Confetti *)arg0)->obj100, ((Confetti *)arg0)->obj110);
+    Vec_AddSelf(((Confetti *)arg0)->obj110, ((Confetti *)arg0)->obj130);
+    Vec_ScaleSelf(((Confetti *)arg0)->obj130, 0.65f);
+    Vec_Subtract(diff, ((Confetti *)arg0)->obj110, ((Confetti *)arg0)->obj120);
     Vec_Scale2(scaled, diff, 0.15f);
-    Vec_SubtractSelf(arg0 + 0x110, scaled);
-    Vec_AddSelf(arg0 + 0x140, arg0 + 0x150);
-    if (*(f32 *)(arg0 + 0x140) < -3.1415927f) {
-        *(f32 *)(arg0 + 0x140) += 3.1415927f;
+    Vec_SubtractSelf(((Confetti *)arg0)->obj110, scaled);
+    Vec_AddSelf((u8 *)&((Confetti *)arg0)->unk140, ((Confetti *)arg0)->obj150);
+    if (((Confetti *)arg0)->unk140 < -3.1415927f) {
+        ((Confetti *)arg0)->unk140 += 3.1415927f;
     }
-    if (*(f32 *)(arg0 + 0x140) > 3.1415927f) {
-        *(f32 *)(arg0 + 0x140) -= 3.1415927f;
+    if (((Confetti *)arg0)->unk140 > 3.1415927f) {
+        ((Confetti *)arg0)->unk140 -= 3.1415927f;
     }
-    if (*(f32 *)(arg0 + 0x144) < -3.1415927f) {
-        *(f32 *)(arg0 + 0x144) += 3.1415927f;
+    if (((Confetti *)arg0)->unk144 < -3.1415927f) {
+        ((Confetti *)arg0)->unk144 += 3.1415927f;
     }
-    if (*(f32 *)(arg0 + 0x144) > 3.1415927f) {
-        *(f32 *)(arg0 + 0x144) -= 3.1415927f;
+    if (((Confetti *)arg0)->unk144 > 3.1415927f) {
+        ((Confetti *)arg0)->unk144 -= 3.1415927f;
     }
-    if (*(f32 *)(arg0 + 0x148) < -3.1415927f) {
-        *(f32 *)(arg0 + 0x148) += 3.1415927f;
+    if (((Confetti *)arg0)->unk148 < -3.1415927f) {
+        ((Confetti *)arg0)->unk148 += 3.1415927f;
     }
-    if (*(f32 *)(arg0 + 0x148) > 3.1415927f) {
-        *(f32 *)(arg0 + 0x148) -= 3.1415927f;
+    if (((Confetti *)arg0)->unk148 > 3.1415927f) {
+        ((Confetti *)arg0)->unk148 -= 3.1415927f;
     }
-    *(f32 *)(arg0 + 0x160) += 0.05235988f;
-    s = sin(*(f32 *)(arg0 + 0x160));
-    Vec_Add(pos, arg0 + 0x100, Vec4f_SetX101808(ofs, 15.0f * s));
+    ((Confetti *)arg0)->unk160 += 0.05235988f;
+    s = sin(((Confetti *)arg0)->unk160);
+    Vec_Add(pos, ((Confetti *)arg0)->obj100, Vec4f_SetX101808(ofs, 15.0f * s));
     Node3D_SetPosition(arg0, pos);
-    Node3D_SetRotation(arg0, arg0 + 0x140);
+    Node3D_SetRotation(arg0, (u8 *)&((Confetti *)arg0)->unk140);
 }
 #pragma cplusplus on
 #pragma ppc_iro_level 1

@@ -35,7 +35,10 @@
 /* Scroll Page Counter: 0xF0 bytes. */
 typedef struct ScrollPageCounter {
     /* 00 */ void *vtable;
-    u8 pad4[0xEC];
+    /* 0004 */ u8 pad4[0xD8];
+    /* 00DC */ u8 objDC[0x8];
+    /* 00E4 */ u8 objE4[0x4];
+    /* 00E8 */ u8 padE8[0x8];
 } ScrollPageCounter;
 
 #define HAVE_S549738
@@ -768,14 +771,14 @@ extern void NumberText_SetSymbol(void *, s32);
 void *ScrollPageCounter_Create(void *arg0) {
     Pane_Create(arg0);
     ((ScrollPageCounter *)arg0)->vtable = ((u8 *)lbl_1_data_146420);
-    __construct_array((u8 *)arg0 + 0xDC, NumberTextHolder_InitNull, NumberTextHolder_Destroy, 4, 3);
+    __construct_array(((ScrollPageCounter *)arg0)->objDC, NumberTextHolder_InitNull, NumberTextHolder_Destroy, 4, 3);
     return arg0;
 }
 
 /* Cleans up a page number indicator and its digits. */
 void *ScrollPageCounter_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        __destroy_arr((u8 *)arg0 + 0xDC, NumberTextHolder_Destroy, 4, 3);
+        __destroy_arr(((ScrollPageCounter *)arg0)->objDC, NumberTextHolder_Destroy, 4, 3);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -805,14 +808,14 @@ void ScrollPageCounter_Build(void *arg0) {
     void **p;
     s32 i;
     Pane_SetRoot(arg0, 0);
-    p = (void **)((u8 *)arg0 + 0xDC);
+    p = (void **)(((ScrollPageCounter *)arg0)->objDC);
     for (i = 0; i < 3; i++, p++) {
         NumberTextHolder_Set(p, NumberText_Create(arg0, 2, 0x10));
         Pane_SetRoot(NumberTextHolder_Access(p), 0);
         NumberText_SetAlign(NumberTextHolder_Access(p), 1);
         NumberText_SetColor(NumberTextHolder_Access(p), 3);
     }
-    NumberText_SetSymbol(NumberTextHolder_Access((u8 *)arg0 + 0xE4), 0xD);
+    NumberText_SetSymbol(NumberTextHolder_Access(((ScrollPageCounter *)arg0)->objE4), 0xD);
 }
 
 /* Sets the text alignment for one part of a page number indicator. */
@@ -825,7 +828,7 @@ void ScrollPageCounter_SetPositions(void *arg0, void *file, s32 *arg2) {
     extern void Pane_SetPos(void *, void *);
     u8 buf[16] __attribute__((aligned(16)));
     s32 *q = arg2;
-    u8 *p = (u8 *)arg0 + 0xDC;
+    u8 *p = ((ScrollPageCounter *)arg0)->objDC;
     s32 i;
     for (i = 0; i < 3; i++) {
         SeasonLayout_GetPicturePosition(buf, file, *q);
@@ -838,9 +841,9 @@ void ScrollPageCounter_SetPositions(void *arg0, void *file, s32 *arg2) {
 /* Updates the displayed current page number, or shows a dash when zero. */
 void ScrollPageCounter_SetCurrent(void *arg0, u8 *arg1) {
     if (arg1 == 0) {
-        NumberText_SetSymbol(NumberTextHolder_Access((char *)arg0 + 0xdc), 0xc);
+        NumberText_SetSymbol(NumberTextHolder_Access(((ScrollPageCounter *)arg0)->objDC), 0xc);
     } else {
-        NumberText_SetValue(NumberTextHolder_Access((char *)arg0 + 0xdc), (s32)arg1, 1, 0);
+        NumberText_SetValue(NumberTextHolder_Access(((ScrollPageCounter *)arg0)->objDC), (s32)arg1, 1, 0);
     }
 }
 

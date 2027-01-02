@@ -61,21 +61,28 @@ void *LifePhoneMenu_New(void *arg0) {
     return p;
 }
 
+typedef struct LifePhoneMenu {
+    /* 0000 */ u8 pad0[0x2BA0];
+    /* 2BA0 */ u8 obj2BA0[0xE0];
+    /* 2C80 */ u8 obj2C80[0xE0];
+    /* 2D60 */ u8 obj2D60[0x100];
+    /* 2E60 */ void *unk2E60;
+} LifePhoneMenu;
 void *LifePhoneMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_138A98);
-    Pane_Create((char *)arg0 + 0x2BA0);
-    Pane_Create((char *)arg0 + 0x2C80);
-    Picture_Create((char *)arg0 + 0x2D60);
-    *(s32 *)((char *)arg0 + 0x2E60) = 0;
+    Pane_Create(((LifePhoneMenu *)arg0)->obj2BA0);
+    Pane_Create(((LifePhoneMenu *)arg0)->obj2C80);
+    Picture_Create(((LifePhoneMenu *)arg0)->obj2D60);
+    *(s32 *)((u8 *)&((LifePhoneMenu *)arg0)->unk2E60) = 0;
     return arg0;
 }
 
 void *LifePhoneMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Picture_Destroy((char *)arg0 + 0x2D60, -1);
-        Pane_Destroy((char *)arg0 + 0x2C80, -1);
-        Pane_Destroy((char *)arg0 + 0x2BA0, -1);
+        Picture_Destroy(((LifePhoneMenu *)arg0)->obj2D60, -1);
+        Pane_Destroy(((LifePhoneMenu *)arg0)->obj2C80, -1);
+        Pane_Destroy(((LifePhoneMenu *)arg0)->obj2BA0, -1);
         SeasonScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -86,12 +93,12 @@ void LifePhoneMenu_Release(void) { fn_1_E4D1C(); }
 
 void LifePhoneMenu_EndEnter(void *arg0) {
     SeasonScreen_Refresh(arg0);
-    LifeContactPanel_ShowCursor(M2C_FIELD(arg0, void **, 0x2E60), 1);
+    LifeContactPanel_ShowCursor(((LifePhoneMenu *)arg0)->unk2E60, 1);
 }
 
 void LifePhoneMenu_OnLeave(void *arg0) {
     fn_1_17308(arg0);
-    LifeContactPanel_ShowCursor(M2C_FIELD(arg0, void **, 0x2E60), 0);
+    LifeContactPanel_ShowCursor(((LifePhoneMenu *)arg0)->unk2E60, 0);
 }
 
 void LifePhoneMenu_RequestFiles(void *arg0) {
@@ -196,14 +203,14 @@ void LifePhoneMenu_Update(void *p) {
 
     Screen_Update(self);
     if (Input_IsAcceptPressed(0) != 0) {
-        gLifeCalledContact[0] = LifeContactPanel_GetChosen(*(void **)(self + 0x2E60));
+        gLifeCalledContact[0] = LifeContactPanel_GetChosen(((LifePhoneMenu *)self)->unk2E60);
         if (gLifeCalledContact[0] != 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
-            if (LifeContactPanel_AreFacesReady(*(void **)(self + 0x2E60)) != 0) {
+            if (LifeContactPanel_AreFacesReady(((LifePhoneMenu *)self)->unk2E60) != 0) {
                 for (i = 0; i < 4; i++) {
-                    LifeContactPanel_SetFaceVisible(*(void **)(self + 0x2E60), 0, (u8)i);
+                    LifeContactPanel_SetFaceVisible(((LifePhoneMenu *)self)->unk2E60, 0, (u8)i);
                 }
-                LifeContactPanel_SetFollowsCursor(*(void **)(self + 0x2E60), 0);
+                LifeContactPanel_SetFollowsCursor(((LifePhoneMenu *)self)->unk2E60, 0);
             }
             LifeTalk_ShowFreeDayCall();
             ((Obj45457C *)self)->fC0(0x163, 0);
@@ -228,11 +235,11 @@ void LifePhoneMenu_Update(void *p) {
         }
     } else if (Input_IsCancelPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
-        if (LifeContactPanel_AreFacesReady(*(void **)(self + 0x2E60)) != 0) {
+        if (LifeContactPanel_AreFacesReady(((LifePhoneMenu *)self)->unk2E60) != 0) {
             for (i = 0; i < 4; i++) {
-                LifeContactPanel_SetFaceVisible(*(void **)(self + 0x2E60), 0, (u8)i);
+                LifeContactPanel_SetFaceVisible(((LifePhoneMenu *)self)->unk2E60, 0, (u8)i);
             }
-            LifeContactPanel_SetFollowsCursor(*(void **)(self + 0x2E60), 0);
+            LifeContactPanel_SetFollowsCursor(((LifePhoneMenu *)self)->unk2E60, 0);
         }
         ((Obj45457C *)self)->fC0(0x1A1, 0);
         Screen_SetState(self, 7);
@@ -248,20 +255,20 @@ extern "C" void LifePhoneMenu_Build(void *arg0) {
     f32 b[2] __attribute__((aligned(16)));
     VObj454778 *obj;
     Math_ClearVec4(a);
-    Screen_AttachNode(self + 0x2BA0, (void *)Screen_GetLayer(self, 0xB));
-    Pane_SetRoot(self + 0x2BA0, 0);
-    obj = LifeContactPanel_New(self, self + 0x2BA0, 1);
-    *(VObj454778 **)(self + 0x2E60) = obj;
+    Screen_AttachNode(((LifePhoneMenu *)self)->obj2BA0, (void *)Screen_GetLayer(self, 0xB));
+    Pane_SetRoot(((LifePhoneMenu *)self)->obj2BA0, 0);
+    obj = LifeContactPanel_New(self, ((LifePhoneMenu *)self)->obj2BA0, 1);
+    *(VObj454778 **)((u8 *)&((LifePhoneMenu *)self)->unk2E60) = obj;
     obj->vf1C(0);
     SeasonLayout_GetPicturePosition(b, FILE_mylife_important_base, 0x4000009C);
     Math_CopyVec4_F118(a, b);
-    (*(VObj454778 **)(self + 0x2E60))->vf28(a[0], a[1]);
-    Screen_AttachNode(self + 0x2C80, (void *)Screen_GetLayer(self, 0xC));
-    Pane_SetRoot(self + 0x2C80, 0);
-    Pane_SetPosXY(self + 0x2C80, a[0], a[1]);
-    Screen_AttachNode(self + 0x2D60, self + 0x2C80);
-    Pane_SetRoot(self + 0x2D60, 0);
-    Picture_Load(self + 0x2D60, FILE_mylife_friend, 0x40003A88);
+    (((VObj454778 *)((LifePhoneMenu *)self)->unk2E60))->vf28(a[0], a[1]);
+    Screen_AttachNode(((LifePhoneMenu *)self)->obj2C80, (void *)Screen_GetLayer(self, 0xC));
+    Pane_SetRoot(((LifePhoneMenu *)self)->obj2C80, 0);
+    Pane_SetPosXY(((LifePhoneMenu *)self)->obj2C80, a[0], a[1]);
+    Screen_AttachNode(((LifePhoneMenu *)self)->obj2D60, ((LifePhoneMenu *)self)->obj2C80);
+    Pane_SetRoot(((LifePhoneMenu *)self)->obj2D60, 0);
+    Picture_Load(((LifePhoneMenu *)self)->obj2D60, FILE_mylife_friend, 0x40003A88);
 }
 #pragma cplusplus reset
 

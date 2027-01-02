@@ -302,10 +302,15 @@ typedef struct Unk697380 {
     void *vtable;
     u8 unk4[0x18];
 } Unk697380;
+typedef struct SeasonSceneQueue {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ u8 obj4[0x8];
+    /* 000C */ void *unkC;
+} SeasonSceneQueue;
 /* Prepares an empty queue of Season scenes. */
 void *SeasonSceneQueue_Create(void *arg0) {
     *(void **)arg0 = ((u8 *)lbl_1_data_15F4F0);
-    SceneList_Create((char *)arg0 + 4);
+    SceneList_Create(((SeasonSceneQueue *)arg0)->obj4);
     SeasonSceneQueue_Clear(arg0);
     return arg0;
 }
@@ -315,14 +320,14 @@ void *SeasonSceneQueue_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_15F4F0);
         SeasonSceneQueue_Clear(arg0);
-        SceneList_Destroy((char *)arg0 + 4, -1);
+        SceneList_Destroy(((SeasonSceneQueue *)arg0)->obj4, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
 }
 
 void SeasonSceneQueue_Clear(void *arg0) {
-    SceneList_Clear((char *)arg0 + 4);
+    SceneList_Clear(((SeasonSceneQueue *)arg0)->obj4);
 }
 
 #pragma cplusplus on
@@ -381,7 +386,7 @@ extern "C" void Season_PlanScenes(u8 *arg0) {
 #pragma cplusplus on
 /* Schedules the return path to the Season office. */
 extern "C" void SeasonSceneQueue_QueueOfficeReturn(u8 *arg0) {
-    ((PushId697)SceneList_Add)(arg0 + 4, 213);
+    ((PushId697)SceneList_Add)(((SeasonSceneQueue *)arg0)->obj4, 213);
     ((PushId697)SceneList_Add)(arg0 + 4, 212);
 }
 #pragma cplusplus reset
@@ -389,7 +394,7 @@ extern "C" void SeasonSceneQueue_QueueOfficeReturn(u8 *arg0) {
 #pragma cplusplus on
 /* Schedules the points display before a chosen destination. */
 extern "C" void SeasonSceneQueue_QueuePointsThenTarget(u8 *arg0, void *arg1) {
-    SceneList_Clear(arg0 + 4);
+    SceneList_Clear(((SeasonSceneQueue *)arg0)->obj4);
     ((PushId697)SceneList_Add)(arg0 + 4, 303);
     SceneList_Add(arg0 + 4, &arg1);
 }
@@ -480,7 +485,7 @@ extern "C" void Season_PlanWeeklyScenes(u8 *arg0) {
 #pragma cplusplus on
 /* Queues a follow-up screen together with the Season office introduction. */
 extern "C" void SeasonSceneQueue_QueueOfficeFollowUp(u8 *arg0, void *arg1) {
-    ((PushId697)SeasonSceneQueue_AddQueuedSceneLink)(arg0 + 4, 213);
+    ((PushId697)SeasonSceneQueue_AddQueuedSceneLink)(((SeasonSceneQueue *)arg0)->obj4, 213);
     SeasonSceneQueue_AddQueuedSceneLink(arg0 + 4, &arg1);
 }
 #pragma cplusplus reset
@@ -494,10 +499,10 @@ void SeasonSceneQueue_AddQueuedSceneLink(void *arg0, void *arg1) {
     if (node != 0) {
         node = SceneList_CreateLink(node, *(void **)arg1);
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0xC);
-    *(void **)((char *)node + 4) = (char *)arg0 + 4;
-    *(void **)((char *)*(void **)((char *)arg0 + 0xC) + 4) = node;
-    *(void **)((char *)arg0 + 0xC) = node;
+    *(void **)((char *)node + 8) = ((SeasonSceneQueue *)arg0)->unkC;
+    *(void **)((char *)node + 4) = ((SeasonSceneQueue *)arg0)->obj4;
+    *(void **)((char *)((SeasonSceneQueue *)arg0)->unkC + 4) = node;
+    ((SeasonSceneQueue *)arg0)->unkC = node;
     *(unsigned int *)((char *)arg0 + 0x14) += 1;
 }
 

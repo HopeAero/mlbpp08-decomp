@@ -211,31 +211,58 @@ typedef struct { f32 v[4]; } __attribute__((aligned(16))) Vec658E98;
 extern MenuCallback lbl_1_data_158EB0[];
 extern void *lbl_1_data_158EA4[];
 
+typedef struct MonthlyResultsMenu {
+    /* 0000 */ u8 pad0[0x2B98];
+    /* 2B98 */ s32 unk2B98;
+    /* 2B9C */ s32 unk2B9C;
+    /* 2BA0 */ void *unk2BA0;
+    /* 2BA4 */ u8 pad2BA4[0x4];
+    /* 2BA8 */ s32 unk2BA8;
+    /* 2BAC */ s32 unk2BAC;
+    /* 2BB0 */ s32 unk2BB0;
+    /* 2BB4 */ s32 unk2BB4;
+    /* 2BB8 */ s32 unk2BB8;
+    /* 2BBC */ s32 unk2BBC;
+    /* 2BC0 */ s32 unk2BC0;
+    /* 2BC4 */ s32 unk2BC4;
+    /* 2BC8 */ s32 unk2BC8;
+    /* 2BCC */ s32 unk2BCC;
+    /* 2BD0 */ s32 unk2BD0;
+    /* 2BD4 */ s32 unk2BD4;
+    /* 2BD8 */ s32 unk2BD8;
+    /* 2BDC */ s32 unk2BDC;
+    /* 2BE0 */ s32 unk2BE0;
+    /* 2BE4 */ s32 unk2BE4;
+    /* 2BE8 */ u8 pad2BE8[0xC];
+    /* 2BF4 */ s32 unk2BF4;
+    /* 2BF8 */ s32 unk2BF8;
+    /* 2BFC */ s32 unk2BFC;
+} MonthlyResultsMenu;
 void *MonthlyResultsMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_158EB0);
-    *(s32 *)((u8 *)arg0 + 0x2BE0) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2BE4) = 0;
+    ((MonthlyResultsMenu *)arg0)->unk2BE0 = 0;
+    ((MonthlyResultsMenu *)arg0)->unk2BE4 = 0;
     *(struct Rod12 *)((u8 *)arg0 + 0x2BE8) = (*(struct Rod12 *)lbl_1_data_158EA4);
-    *(s32 *)((u8 *)arg0 + 0x2BF4) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2B98) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2B9C) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2BB0) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2BB4) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2BB8) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2BBC) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2BC0) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2BC4) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2BC8) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2BCC) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2BD0) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2BD4) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2BD8) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2BDC) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2BF8) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2BFC) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2BA8) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2BAC) = 0;
+    ((MonthlyResultsMenu *)arg0)->unk2BF4 = 0;
+    ((MonthlyResultsMenu *)arg0)->unk2B98 = 0;
+    ((MonthlyResultsMenu *)arg0)->unk2B9C = 0;
+    ((MonthlyResultsMenu *)arg0)->unk2BB0 = 0;
+    ((MonthlyResultsMenu *)arg0)->unk2BB4 = 0;
+    ((MonthlyResultsMenu *)arg0)->unk2BB8 = 0;
+    ((MonthlyResultsMenu *)arg0)->unk2BBC = 0;
+    ((MonthlyResultsMenu *)arg0)->unk2BC0 = 0;
+    ((MonthlyResultsMenu *)arg0)->unk2BC4 = 0;
+    ((MonthlyResultsMenu *)arg0)->unk2BC8 = 0;
+    ((MonthlyResultsMenu *)arg0)->unk2BCC = 0;
+    ((MonthlyResultsMenu *)arg0)->unk2BD0 = 0;
+    ((MonthlyResultsMenu *)arg0)->unk2BD4 = 0;
+    ((MonthlyResultsMenu *)arg0)->unk2BD8 = 0;
+    ((MonthlyResultsMenu *)arg0)->unk2BDC = 0;
+    ((MonthlyResultsMenu *)arg0)->unk2BF8 = 0;
+    ((MonthlyResultsMenu *)arg0)->unk2BFC = 0;
+    ((MonthlyResultsMenu *)arg0)->unk2BA8 = 0;
+    ((MonthlyResultsMenu *)arg0)->unk2BAC = 0;
     return arg0;
 }
 
@@ -422,7 +449,7 @@ void MonthlyResultsMenu_StartPanelSlides(void *arg0, s32 arg1) {
     for (i = 0; i < 12; i++, p++) {
         q = t.a;
         for (j = 0; j < 3; j++, q++) {
-            s32 obj = FinanceReportPage_GetSectionNode(*(void **)((u8 *)p + 0x2BB0), j);
+            s32 obj = FinanceReportPage_GetSectionNode(*(void **)((u8 *)&((MonthlyResultsMenu *)p)->unk2BB0), j);
             SlideGroup_Add(Screen_GetTransitions(arg0), (void *)obj);
             SlideGroup_Start(Screen_GetTransitions(arg0), (void *)obj, arg1, *q, 0, 5);
         }
@@ -442,7 +469,7 @@ extern "C" void MonthlyResultsMenu_Fill(Obj6778EC *self) {
         if (j > n) break;
         FinanceDisplay_ShowMonthlyReports(self->a2BB0[i], Season_GetYearIndex(), j);
     }
-    YearTitle_Show((void *)(*(s32 *)((u8 *)self + 0x2BAC)), Season_GetYearIndex());
+    YearTitle_Show((void *)(((MonthlyResultsMenu *)self)->unk2BAC), Season_GetYearIndex());
     Season_GetCalendar();
     self->a2BA8->vf40(Season_GetMonth() - 1);
 }
@@ -460,13 +487,13 @@ extern "C" void MonthlyResultsMenu_BuildTitles(u8 *arg0) {
     Tbl6599C8 tmp = lbl_1_rodata_40188;
     p = arg0;
     for (i = 0; i < 2; i++, p += 4) {
-        void *o = FinanceReportTitle_New(*(void **)(p + 0x2BA0), tmp.a[i]);
-        *(void **)(p + 0x2BA8) = o;
+        void *o = FinanceReportTitle_New(((MonthlyResultsMenu *)p)->unk2BA0, tmp.a[i]);
+        *(void **)((u8 *)&((MonthlyResultsMenu *)p)->unk2BA8) = o;
         Pane_SetRoot(o, 0);
     }
-    *(void **)(arg0 + 0x2BE0) = fn_1_699A2C(*(void **)(arg0 + 0x2B9C), 0);
-    (*(VObj6599C8 **)(arg0 + 0x2BA8))->vf3C(12);
-    (*(VObj6599C8 **)(arg0 + 0x2BAC))->vf3C(1);
+    *(void **)((u8 *)&((MonthlyResultsMenu *)arg0)->unk2BE0) = fn_1_699A2C(*(void **)((u8 *)&((MonthlyResultsMenu *)arg0)->unk2B9C), 0);
+    (*(VObj6599C8 **)((u8 *)&((MonthlyResultsMenu *)arg0)->unk2BA8))->vf3C(12);
+    (*(VObj6599C8 **)((u8 *)&((MonthlyResultsMenu *)arg0)->unk2BAC))->vf3C(1);
 }
 
 extern "C" void MonthlyResultsMenu_Update(Obj659A94 *self) {

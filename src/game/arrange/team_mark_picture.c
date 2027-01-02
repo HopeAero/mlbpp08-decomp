@@ -202,19 +202,27 @@ extern "C" void *TeamMarkPicture_Create(void *arg0, s32 index) {
 #pragma optimization_level reset
 #pragma cplusplus reset
 
+typedef struct TeamMarkPicture {
+    /* 0000 */ u8 pad0[0xE0];
+    /* 00E0 */ s32 unkE0;
+    /* 00E4 */ u8 padE4[0x14];
+    /* 00F8 */ void *unkF8;
+    /* 00FC */ u8 padFC[0x4];
+    /* 0100 */ u8 obj100[0x4];
+} TeamMarkPicture;
 extern void *lbl_1_data_48A0[16];
 extern void *lbl_1_data_48E0[16];
 #pragma cplusplus on
 /* Frees the big picture of a team mark. */
 extern "C" void *TeamMarkPicture_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VObjDel4A8B4 *obj = *(VObjDel4A8B4 **)((u8 *)arg0 + 0xF8);
+        VObjDel4A8B4 *obj = ((VObjDel4A8B4 *)((TeamMarkPicture *)arg0)->unkF8);
         *(void **)arg0 = lbl_1_data_48A0;
         if (obj != 0) {
             if (obj != 0) obj->v08(1);
-            *(void **)((u8 *)arg0 + 0xF8) = 0;
+            ((TeamMarkPicture *)arg0)->unkF8 = 0;
         }
-        Picture_Destroy((u8 *)arg0 + 0x100, -1);
+        Picture_Destroy(((TeamMarkPicture *)arg0)->obj100, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -249,8 +257,8 @@ void TeamMarkPicture_SetMark(TexturePaletteState49010 *state, s32 index) {
 
 /* Changes the colour of the mark shown in the big picture. */
 void TeamMarkPicture_SetColor(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0xE0) = arg1;
-    M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, void **, 0xF8), void **, 0x18), u8 *, 0x19) = arg1;
+    ((TeamMarkPicture *)arg0)->unkE0 = arg1;
+    M2C_FIELD(M2C_FIELD(((TeamMarkPicture *)arg0)->unkF8, void **, 0x18), u8 *, 0x19) = arg1;
 }
 
 /* Tells which file has the pictures of a team mark. */

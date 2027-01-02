@@ -36,13 +36,39 @@
 
 /* Season Ending: 0x2E00 bytes. */
 typedef struct SeasonEnding {
-    u8 pad0[0x2BA4];
+    /* 0000 */ u8 pad0[0x2B98];
+    /* 2B98 */ u8 obj2B98[0xC];
     /* 2BA4 */ s32 unk2BA4;
-    u8 pad2BA8[0x120];
+    /* 2BA8 */ u8 obj2BA8[0x120];
     /* 2CC8 */ s32 unk2CC8;
     /* 2CCC */ s32 unk2CCC;
     /* 2CD0 */ s32 unk2CD0;
-    u8 pad2CD4[0x12C];
+    /* 2CD4 */ s32 unk2CD4;
+    /* 2CD8 */ u8 obj2CD8[0x70];
+    /* 2D48 */ u8 obj2D48[0x4];
+    /* 2D4C */ u8 obj2D4C[0x4];
+    /* 2D50 */ u8 obj2D50[0x4];
+    /* 2D54 */ u8 obj2D54[0x4];
+    /* 2D58 */ u8 obj2D58[0x4];
+    /* 2D5C */ u8 obj2D5C[0xC];
+    /* 2D68 */ u8 obj2D68[0x4];
+    /* 2D6C */ u8 obj2D6C[0x4];
+    /* 2D70 */ u8 obj2D70[0x4];
+    /* 2D74 */ u8 obj2D74[0x4];
+    /* 2D78 */ u8 obj2D78[0x4];
+    /* 2D7C */ u8 obj2D7C[0x4];
+    /* 2D80 */ u8 obj2D80[0x10];
+    /* 2D90 */ u8 obj2D90[0x18];
+    /* 2DA8 */ u8 obj2DA8[0x18];
+    /* 2DC0 */ u8 obj2DC0[0x8];
+    /* 2DC8 */ u8 obj2DC8[0x8];
+    /* 2DD0 */ u8 obj2DD0[0x8];
+    /* 2DD8 */ u8 obj2DD8[0x8];
+    /* 2DE0 */ u8 obj2DE0[0x8];
+    /* 2DE8 */ u8 obj2DE8[0x4];
+    /* 2DEC */ u8 obj2DEC[0x4];
+    /* 2DF0 */ u8 obj2DF0[0xC];
+    /* 2DFC */ u8 obj2DFC[0x4];
 } SeasonEnding;
 
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
@@ -166,29 +192,29 @@ void * SeasonEnding_Create(void * self_) {
 
     SeasonScreen_Create(self);
     *(u8 **)self = ((u8 *)lbl_1_data_1574D0);
-    IntList_Create(self + 0x2BA8);
-    *(s32 *)(self + 0x2CD0) = 0;
-    *(s32 *)(self + 0x2CD4) = -1;
-    p = self + 0x2CD8;
+    IntList_Create(((SeasonEnding *)self)->obj2BA8);
+    ((SeasonEnding *)self)->unk2CD0 = 0;
+    ((SeasonEnding *)self)->unk2CD4 = -1;
+    p = ((SeasonEnding *)self)->obj2CD8;
     do {
         Math_ClearRect(p);
         p += 0x10;
-    } while (p < self + 0x2D48);
-    NodeHolder_Init(self + 0x2D48, 0);
-    __construct_array(self + 0x2D4C, (void *)NodeHolder_InitNull, (void *)Memory_DestroyHolder, 4, 7);
-    WindowHolder_Init(self + 0x2D68, 0);
-    __construct_array(self + 0x2D6C, (void *)PictureHolder_InitNull, (void *)PictureHolder_Destroy, 4, 2);
-    __construct_array(self + 0x2D74, (void *)PictureHolder_InitNull, (void *)PictureHolder_Destroy, 4, 7);
-    __construct_array(self + 0x2D90, (void *)PaletteWindowHolder_InitNull, (void *)PaletteWindowHolder_Destroy, 4, 6);
-    __construct_array(self + 0x2DA8, (void *)SeasonEndingDivisionHolder_InitNull, (void *)SeasonEndingDivisionHolder_Destroy, 4, 6);
-    __construct_array(self + 0x2DC0, (void *)PaletteWindowHolder_InitNull, (void *)PaletteWindowHolder_Destroy, 4, 2);
-    __construct_array(self + 0x2DC8, (void *)SeasonEndingLeadersHolder_InitNull, (void *)SeasonEndingLeadersHolder_Destroy, 4, 2);
-    __construct_array(self + 0x2DD0, (void *)PaletteWindowHolder_InitNull, (void *)PaletteWindowHolder_Destroy, 4, 2);
-    __construct_array(self + 0x2DD8, (void *)SeasonEndingAwardsHolder_InitNull, (void *)SeasonEndingAwardsHolder_Destroy, 4, 2);
-    __construct_array(self + 0x2DE0, (void *)WindowHolder_InitNull, (void *)WindowHolder_Destroy, 4, 2);
-    __construct_array(self + 0x2DE8, (void *)PlayerRowHolder_InitNull, (void *)PlayerRowHolder_Destroy, 4, 2);
-    __construct_array(self + 0x2DF0, (void *)SeasonEndingPostseasonHolder_InitNull, (void *)SeasonEndingPostseasonHolder_Destroy, 4, 3);
-    SeasonEndingShadeHolder_Init((int *)(self + 0x2DFC), 0);
+    } while (p < ((SeasonEnding *)self)->obj2D48);
+    NodeHolder_Init(((SeasonEnding *)self)->obj2D48, 0);
+    __construct_array(((SeasonEnding *)self)->obj2D4C, (void *)NodeHolder_InitNull, (void *)Memory_DestroyHolder, 4, 7);
+    WindowHolder_Init(((SeasonEnding *)self)->obj2D68, 0);
+    __construct_array(((SeasonEnding *)self)->obj2D6C, (void *)PictureHolder_InitNull, (void *)PictureHolder_Destroy, 4, 2);
+    __construct_array(((SeasonEnding *)self)->obj2D74, (void *)PictureHolder_InitNull, (void *)PictureHolder_Destroy, 4, 7);
+    __construct_array(((SeasonEnding *)self)->obj2D90, (void *)PaletteWindowHolder_InitNull, (void *)PaletteWindowHolder_Destroy, 4, 6);
+    __construct_array(((SeasonEnding *)self)->obj2DA8, (void *)SeasonEndingDivisionHolder_InitNull, (void *)SeasonEndingDivisionHolder_Destroy, 4, 6);
+    __construct_array(((SeasonEnding *)self)->obj2DC0, (void *)PaletteWindowHolder_InitNull, (void *)PaletteWindowHolder_Destroy, 4, 2);
+    __construct_array(((SeasonEnding *)self)->obj2DC8, (void *)SeasonEndingLeadersHolder_InitNull, (void *)SeasonEndingLeadersHolder_Destroy, 4, 2);
+    __construct_array(((SeasonEnding *)self)->obj2DD0, (void *)PaletteWindowHolder_InitNull, (void *)PaletteWindowHolder_Destroy, 4, 2);
+    __construct_array(((SeasonEnding *)self)->obj2DD8, (void *)SeasonEndingAwardsHolder_InitNull, (void *)SeasonEndingAwardsHolder_Destroy, 4, 2);
+    __construct_array(((SeasonEnding *)self)->obj2DE0, (void *)WindowHolder_InitNull, (void *)WindowHolder_Destroy, 4, 2);
+    __construct_array(((SeasonEnding *)self)->obj2DE8, (void *)PlayerRowHolder_InitNull, (void *)PlayerRowHolder_Destroy, 4, 2);
+    __construct_array(((SeasonEnding *)self)->obj2DF0, (void *)SeasonEndingPostseasonHolder_InitNull, (void *)SeasonEndingPostseasonHolder_Destroy, 4, 3);
+    SeasonEndingShadeHolder_Init((int *)(((SeasonEnding *)self)->obj2DFC), 0);
     return self;
 }
 #pragma dont_inline reset
@@ -223,22 +249,22 @@ void *SeasonEnding_Destroy(u8 *self, s32 flag) {
     void *SeasonEndingAwardsHolder_Destroy(void *arg0, int arg1);
     void *SeasonEndingPostseasonHolder_Destroy(void *arg0, int arg1);
     if (self != 0) {
-        SeasonEndingShadeHolder_Destroy(self + 0x2DFC, -1);
-        __destroy_arr(self + 0x2DF0, (void *)SeasonEndingPostseasonHolder_Destroy, 4, 3);
-        __destroy_arr(self + 0x2DE8, (void *)PlayerRowHolder_Destroy, 4, 2);
-        __destroy_arr(self + 0x2DE0, (void *)WindowHolder_Destroy, 4, 2);
-        __destroy_arr(self + 0x2DD8, (void *)SeasonEndingAwardsHolder_Destroy, 4, 2);
-        __destroy_arr(self + 0x2DD0, (void *)PaletteWindowHolder_Destroy, 4, 2);
-        __destroy_arr(self + 0x2DC8, (void *)SeasonEndingLeadersHolder_Destroy, 4, 2);
-        __destroy_arr(self + 0x2DC0, (void *)PaletteWindowHolder_Destroy, 4, 2);
-        __destroy_arr(self + 0x2DA8, (void *)SeasonEndingDivisionHolder_Destroy, 4, 6);
-        __destroy_arr(self + 0x2D90, (void *)PaletteWindowHolder_Destroy, 4, 6);
-        __destroy_arr(self + 0x2D74, (void *)PictureHolder_Destroy, 4, 7);
-        __destroy_arr(self + 0x2D6C, (void *)PictureHolder_Destroy, 4, 2);
-        WindowHolder_Destroy(self + 0x2D68, -1);
-        __destroy_arr(self + 0x2D4C, (void *)Memory_DestroyHolder, 4, 7);
-        Memory_DestroyHolder(self + 0x2D48, -1);
-        IntList_Destroy(self + 0x2BA8, -1);
+        SeasonEndingShadeHolder_Destroy(((SeasonEnding *)self)->obj2DFC, -1);
+        __destroy_arr(((SeasonEnding *)self)->obj2DF0, (void *)SeasonEndingPostseasonHolder_Destroy, 4, 3);
+        __destroy_arr(((SeasonEnding *)self)->obj2DE8, (void *)PlayerRowHolder_Destroy, 4, 2);
+        __destroy_arr(((SeasonEnding *)self)->obj2DE0, (void *)WindowHolder_Destroy, 4, 2);
+        __destroy_arr(((SeasonEnding *)self)->obj2DD8, (void *)SeasonEndingAwardsHolder_Destroy, 4, 2);
+        __destroy_arr(((SeasonEnding *)self)->obj2DD0, (void *)PaletteWindowHolder_Destroy, 4, 2);
+        __destroy_arr(((SeasonEnding *)self)->obj2DC8, (void *)SeasonEndingLeadersHolder_Destroy, 4, 2);
+        __destroy_arr(((SeasonEnding *)self)->obj2DC0, (void *)PaletteWindowHolder_Destroy, 4, 2);
+        __destroy_arr(((SeasonEnding *)self)->obj2DA8, (void *)SeasonEndingDivisionHolder_Destroy, 4, 6);
+        __destroy_arr(((SeasonEnding *)self)->obj2D90, (void *)PaletteWindowHolder_Destroy, 4, 6);
+        __destroy_arr(((SeasonEnding *)self)->obj2D74, (void *)PictureHolder_Destroy, 4, 7);
+        __destroy_arr(((SeasonEnding *)self)->obj2D6C, (void *)PictureHolder_Destroy, 4, 2);
+        WindowHolder_Destroy(((SeasonEnding *)self)->obj2D68, -1);
+        __destroy_arr(((SeasonEnding *)self)->obj2D4C, (void *)Memory_DestroyHolder, 4, 7);
+        Memory_DestroyHolder(((SeasonEnding *)self)->obj2D48, -1);
+        IntList_Destroy(((SeasonEnding *)self)->obj2BA8, -1);
         SeasonScreen_Destroy(self, 0);
         if (flag > 0) {
             Memory_Delete(self);
@@ -325,52 +351,52 @@ extern "C" void SeasonEnding_Build(u8 *arg0) {
     s32 &y = ((SeasonEnding *)arg0)->unk2CCC;
 
     SeasonScreen_Build(arg0);
-    PictureHolder_Set(arg0 + 0x2D6C, Picture_AddEmpty((void *)Screen_GetLayer(arg0, 1)));
-    PictureHolder_Set(arg0 + 0x2D70, Picture_AddEmpty((void *)Screen_GetLayer(arg0, 1)));
-    ParkPicture_Load((void *)PictureHolder_Get((s32 *)(arg0 + 0x2D6C)), Season_GetTeamStadium(Season_GetUserTeam()), 1);
-    ParkPicture_Load((void *)PictureHolder_Get((s32 *)(arg0 + 0x2D70)), Season_GetTeamStadium(Season_GetUserTeam()), 0);
-    SeasonEndingShadeHolder_Replace((VObjDel649A74 **)(arg0 + 0x2DFC), (VObjDel649A74 *)ScreenShade_Add((void *)Screen_GetLayer(arg0, 1)));
-    Pane_SetRoot(SeasonEndingShadeHolder_Get(arg0 + 0x2DFC), 0);
-    SeasonEndingShadeHolder_Get(arg0 + 0x2DFC)->v10(1);
-    NodeHolder_Set(arg0 + 0x2D48, Node_AddChild((void *)Screen_GetLayer(arg0, 1)));
+    PictureHolder_Set(((SeasonEnding *)arg0)->obj2D6C, Picture_AddEmpty((void *)Screen_GetLayer(arg0, 1)));
+    PictureHolder_Set(((SeasonEnding *)arg0)->obj2D70, Picture_AddEmpty((void *)Screen_GetLayer(arg0, 1)));
+    ParkPicture_Load((void *)PictureHolder_Get((s32 *)(((SeasonEnding *)arg0)->obj2D6C)), Season_GetTeamStadium(Season_GetUserTeam()), 1);
+    ParkPicture_Load((void *)PictureHolder_Get((s32 *)(((SeasonEnding *)arg0)->obj2D70)), Season_GetTeamStadium(Season_GetUserTeam()), 0);
+    SeasonEndingShadeHolder_Replace((VObjDel649A74 **)(((SeasonEnding *)arg0)->obj2DFC), (VObjDel649A74 *)ScreenShade_Add((void *)Screen_GetLayer(arg0, 1)));
+    Pane_SetRoot(SeasonEndingShadeHolder_Get(((SeasonEnding *)arg0)->obj2DFC), 0);
+    SeasonEndingShadeHolder_Get(((SeasonEnding *)arg0)->obj2DFC)->v10(1);
+    NodeHolder_Set(((SeasonEnding *)arg0)->obj2D48, Node_AddChild((void *)Screen_GetLayer(arg0, 1)));
     Math_ClearRect(rect);
     rect[0] = origin6487D8;
     rect[2] = Layout_GetWidth();
     rect[1] = origin6487D8;
     rect[3] = Layout_GetHeight();
-    Pane_SetClipping(NodeHolder_Access(arg0 + 0x2D48), 1);
-    Pane_SetTreeRect(NodeHolder_Access(arg0 + 0x2D48), rect);
+    Pane_SetClipping(NodeHolder_Access(((SeasonEnding *)arg0)->obj2D48), 1);
+    Pane_SetTreeRect(NodeHolder_Access(((SeasonEnding *)arg0)->obj2D48), rect);
     for (s32 i = 0; i < 7; i++) {
-        NodeHolder_Set((u8 *)&self->a2D4C[i], Node_AddChild(NodeHolder_Get(arg0 + 0x2D48)));
+        NodeHolder_Set((u8 *)&self->a2D4C[i], Node_AddChild(NodeHolder_Get(((SeasonEnding *)arg0)->obj2D48)));
         ((VT64AAFC *)NodeHolder_Access((u8 *)&self->a2D4C[i]))->v10(0);
     }
-    ((VT64AAFC *)NodeHolder_Access(arg0 + 0x2D4C))->v10(1);
+    ((VT64AAFC *)NodeHolder_Access(((SeasonEnding *)arg0)->obj2D4C))->v10(1);
     year = ((s32 (*)(void *))Season_GetLastSeasonYear)(Season_GetCalendar());
     step = SeasonLayout_GetMarkerWidth(FILE_season_ending, dPos_157460[0], dPos_157460[1]);
     SeasonLayout_GetPicturePosition(pos, FILE_season_ending, dPos_157460[0]);
     y = 150;
-    WindowHolder_Set(arg0 + 0x2D68, ((void *(*)(void *))Window_New)(NodeHolder_Get(arg0 + 0x2D4C)));
-    Pane_SetRoot(WindowHolder_Access(arg0 + 0x2D68), 0);
-    Window_SetImmediateDraw(WindowHolder_Access(arg0 + 0x2D68), 0);
-    Window_AddPictureAtXY(WindowHolder_Access(arg0 + 0x2D68), FILE_season_ending, lbl_1_data_157430[0], 0, y);
+    WindowHolder_Set(((SeasonEnding *)arg0)->obj2D68, ((void *(*)(void *))Window_New)(NodeHolder_Get(((SeasonEnding *)arg0)->obj2D4C)));
+    Pane_SetRoot(WindowHolder_Access(((SeasonEnding *)arg0)->obj2D68), 0);
+    Window_SetImmediateDraw(WindowHolder_Access(((SeasonEnding *)arg0)->obj2D68), 0);
+    Window_AddPictureAtXY(WindowHolder_Access(((SeasonEnding *)arg0)->obj2D68), FILE_season_ending, lbl_1_data_157430[0], 0, y);
     y += 100;
-    Window_AddPictureAtXY(WindowHolder_Access(arg0 + 0x2D68), FILE_season_ending, lbl_1_data_157430[1], 0, y);
-    Window_AddPictureAtXY(WindowHolder_Access(arg0 + 0x2D68), FILE_season_ending, dDig_157438[year % 10000 / 1000],
+    Window_AddPictureAtXY(WindowHolder_Access(((SeasonEnding *)arg0)->obj2D68), FILE_season_ending, lbl_1_data_157430[1], 0, y);
+    Window_AddPictureAtXY(WindowHolder_Access(((SeasonEnding *)arg0)->obj2D68), FILE_season_ending, dDig_157438[year % 10000 / 1000],
                 (s16)(s32)pos[0] + -step * 3, pos[1] + y);
-    Window_AddPictureAtXY(WindowHolder_Access(arg0 + 0x2D68), FILE_season_ending, dDig_157438[year % 1000 / 100],
+    Window_AddPictureAtXY(WindowHolder_Access(((SeasonEnding *)arg0)->obj2D68), FILE_season_ending, dDig_157438[year % 1000 / 100],
                 (s16)(s32)pos[0] + -step * 2, pos[1] + y);
-    Window_AddPictureAtXY(WindowHolder_Access(arg0 + 0x2D68), FILE_season_ending, dDig_157438[year % 100 / 10],
+    Window_AddPictureAtXY(WindowHolder_Access(((SeasonEnding *)arg0)->obj2D68), FILE_season_ending, dDig_157438[year % 100 / 10],
                 (s16)(s32)pos[0] + -step, pos[1] + y);
-    Window_AddPictureAtXY(WindowHolder_Access(arg0 + 0x2D68), FILE_season_ending, dDig_157438[year % 10],
+    Window_AddPictureAtXY(WindowHolder_Access(((SeasonEnding *)arg0)->obj2D68), FILE_season_ending, dDig_157438[year % 10],
                 (s16)(s32)pos[0], pos[1] + y);
-    Window_FlushBatch(WindowHolder_Access(arg0 + 0x2D68));
+    Window_FlushBatch(WindowHolder_Access(((SeasonEnding *)arg0)->obj2D68));
     y += 500;
 
-    PictureHolder_Set(arg0 + 0x2D78, Picture_AddFromFile(NodeHolder_Get(arg0 + 0x2D50), FILE_season_ending, dIds_157468[1], 0));
-    Pane_SetY(PictureHolder_Access(arg0 + 0x2D78), y);
+    PictureHolder_Set(((SeasonEnding *)arg0)->obj2D78, Picture_AddFromFile(NodeHolder_Get(((SeasonEnding *)arg0)->obj2D50), FILE_season_ending, dIds_157468[1], 0));
+    Pane_SetY(PictureHolder_Access(((SeasonEnding *)arg0)->obj2D78), y);
     y += 50;
     for (s32 i = 0; i < 6; i++) {
-        PaletteWindowHolder_Set((u8 *)&self->a2D90[i], PaletteWindow_New(NodeHolder_Get(arg0 + 0x2D50)));
+        PaletteWindowHolder_Set((u8 *)&self->a2D90[i], PaletteWindow_New(NodeHolder_Get(((SeasonEnding *)arg0)->obj2D50)));
         Pane_SetRoot(PaletteWindowHolder_Access((u8 *)&self->a2D90[i]), 0);
         Window_SetImmediateDraw(PaletteWindowHolder_Access((u8 *)&self->a2D90[i]), 0);
         Window_AddPictureAtXY(PaletteWindowHolder_Access((u8 *)&self->a2D90[i]), FILE_season_ending, dLab_157488[pairs[i][0]], 0, y);
@@ -378,25 +404,25 @@ extern "C" void SeasonEnding_Build(u8 *arg0) {
         Window_FlushBatch(PaletteWindowHolder_Access((u8 *)&self->a2D90[i]));
         PaletteWindow_SetPalette(PaletteWindowHolder_Access((u8 *)&self->a2D90[i]), FILE_season_ending, dIcon_1574C8[pairs[i][0]]);
         y += 50;
-        SeasonEndingDivisionHolder_Replace((VObjDel649A74 **)((u8 *)&self->a2DA8[i]), (VObjDel649A74 *)SeasonEndingDivisionPanel_New(NodeHolder_Get(arg0 + 0x2D50)));
+        SeasonEndingDivisionHolder_Replace((VObjDel649A74 **)((u8 *)&self->a2DA8[i]), (VObjDel649A74 *)SeasonEndingDivisionPanel_New(NodeHolder_Get(((SeasonEnding *)arg0)->obj2D50)));
         Pane_SetRoot(SeasonEndingDivisionHolder_Get((u8 *)&self->a2DA8[i]), 0);
         Pane_AddY(SeasonEndingDivisionHolder_Get((u8 *)&self->a2DA8[i]), y);
         SeasonEndingDivisionPanel_FillDivisionStandings(SeasonEndingDivisionHolder_Get((u8 *)&self->a2DA8[i]), pairs[i][0], pairs[i][1]);
         y = y + SeasonEndingDivisionPanel_GetHeight(SeasonEndingDivisionHolder_Get((u8 *)&self->a2DA8[i])) + 50;
     }
     y += 400;
-    PictureHolder_Set(arg0 + 0x2D7C, Picture_AddFromFile(NodeHolder_Get(arg0 + 0x2D54), FILE_season_ending, dIds_157468[2], 0));
-    Pane_SetY(PictureHolder_Access(arg0 + 0x2D7C), y);
+    PictureHolder_Set(((SeasonEnding *)arg0)->obj2D7C, Picture_AddFromFile(NodeHolder_Get(((SeasonEnding *)arg0)->obj2D54), FILE_season_ending, dIds_157468[2], 0));
+    Pane_SetY(PictureHolder_Access(((SeasonEnding *)arg0)->obj2D7C), y);
     y += 50;
     for (s32 i = 0; i < 2; i++) {
-        PaletteWindowHolder_Set((u8 *)&self->a2DC0[i], PaletteWindow_New(NodeHolder_Get(arg0 + 0x2D54)));
+        PaletteWindowHolder_Set((u8 *)&self->a2DC0[i], PaletteWindow_New(NodeHolder_Get(((SeasonEnding *)arg0)->obj2D54)));
         Pane_SetRoot(PaletteWindowHolder_Access((u8 *)&self->a2DC0[i]), 0);
         Window_SetImmediateDraw(PaletteWindowHolder_Access((u8 *)&self->a2DC0[i]), 0);
         Window_AddPictureAtXY(PaletteWindowHolder_Access((u8 *)&self->a2DC0[i]), FILE_season_ending, dRows_1574A0[i], 0, y);
         Window_FlushBatch(PaletteWindowHolder_Access((u8 *)&self->a2DC0[i]));
         PaletteWindow_SetPalette(PaletteWindowHolder_Access((u8 *)&self->a2DC0[i]), FILE_season_ending, dIcon_1574C8[i]);
         y += 50;
-        SeasonEndingLeadersHolder_Replace((VObjDel649A74 **)((u8 *)&self->a2DC8[i]), (VObjDel649A74 *)SeasonEndingLeadersPanel_New(NodeHolder_Get(arg0 + 0x2D54)));
+        SeasonEndingLeadersHolder_Replace((VObjDel649A74 **)((u8 *)&self->a2DC8[i]), (VObjDel649A74 *)SeasonEndingLeadersPanel_New(NodeHolder_Get(((SeasonEnding *)arg0)->obj2D54)));
         Pane_SetRoot(SeasonEndingLeadersHolder_Get((u8 *)&self->a2DC8[i]), 0);
         Pane_AddY(SeasonEndingLeadersHolder_Get((u8 *)&self->a2DC8[i]), y);
         SeasonEndingLeadersPanel_Fill(SeasonEndingLeadersHolder_Get((u8 *)&self->a2DC8[i]), i);
@@ -404,8 +430,8 @@ extern "C" void SeasonEnding_Build(u8 *arg0) {
     }
     y += 400;
 
-    PictureHolder_Set(arg0 + 0x2D80, Picture_AddFromFile(NodeHolder_Get(arg0 + 0x2D58), FILE_season_ending, dIds_157468[3], 0));
-    Pane_SetY(PictureHolder_Access(arg0 + 0x2D80), y);
+    PictureHolder_Set(((SeasonEnding *)arg0)->obj2D80, Picture_AddFromFile(NodeHolder_Get(((SeasonEnding *)arg0)->obj2D58), FILE_season_ending, dIds_157468[3], 0));
+    Pane_SetY(PictureHolder_Access(((SeasonEnding *)arg0)->obj2D80), y);
     y += 50;
     Flags6487D8 enabled = initial6487D8;
     Math_ClearVec4(points[0]);
@@ -417,7 +443,7 @@ extern "C" void SeasonEnding_Build(u8 *arg0) {
     Math_CopyVec4_F118(points[1], p2);
     for (s32 i = 0; i < 2; i++) {
         s32 x;
-        WindowHolder_Set((u8 *)&self->a2DE0[i], ((void *(*)(void *))Window_New)(NodeHolder_Get(arg0 + 0x2D58)));
+        WindowHolder_Set((u8 *)&self->a2DE0[i], ((void *(*)(void *))Window_New)(NodeHolder_Get(((SeasonEnding *)arg0)->obj2D58)));
         Pane_SetRoot(WindowHolder_Access((u8 *)&self->a2DE0[i]), 0);
         Window_SetImmediateDraw(WindowHolder_Access((u8 *)&self->a2DE0[i]), 0);
         SeasonLayout_GetPicturePosition(p3, FILE_season_ending, dPositions[0]);
@@ -425,25 +451,25 @@ extern "C" void SeasonEnding_Build(u8 *arg0) {
         Window_AddPictureAtXY(WindowHolder_Access((u8 *)&self->a2DE0[i]), FILE_season_ending, dHead_1574A8[i], x, y);
         Window_AddTextAtXY(WindowHolder_Access((u8 *)&self->a2DE0[i]), FILE_season_ending, lbl_1_data_1574B0, 0, y);
         Window_FlushBatch(WindowHolder_Access((u8 *)&self->a2DE0[i]));
-        PlayerRowHolder_Set((u8 *)&self->a2DE8[i], PlayerNameCard_New(NodeHolder_Get(arg0 + 0x2D58)));
+        PlayerRowHolder_Set((u8 *)&self->a2DE8[i], PlayerNameCard_New(NodeHolder_Get(((SeasonEnding *)arg0)->obj2D58)));
         Pane_SetRoot(PlayerRowHolder_Get((u8 *)&self->a2DE8[i]), 0);
         PlayerNameCard_PlacePartsAt(PlayerRowHolder_Get((u8 *)&self->a2DE8[i]), enabled.items, points);
         Pane_AddY(PlayerRowHolder_Get((u8 *)&self->a2DE8[i]), y);
         SeasonLayout_GetIntegerBounds(size, FILE_season_ending, dSize_1574C0[0], dSize_1574C0[1]);
         y += Rect_GetHeight(size);
     }
-    PlayerNameCard_ShowRecord(PlayerRowHolder_Get(arg0 + 0x2DE8), (Blk20 *)AllStar_GetMvp());
-    PlayerNameCard_ShowRecord(PlayerRowHolder_Get(arg0 + 0x2DEC), Postseason_GetMvp());
+    PlayerNameCard_ShowRecord(PlayerRowHolder_Get(((SeasonEnding *)arg0)->obj2DE8), (Blk20 *)AllStar_GetMvp());
+    PlayerNameCard_ShowRecord(PlayerRowHolder_Get(((SeasonEnding *)arg0)->obj2DEC), Postseason_GetMvp());
     y += 50;
     for (s32 i = 0; i < 2; i++) {
-        PaletteWindowHolder_Set((u8 *)&self->a2DD0[i], PaletteWindow_New(NodeHolder_Get(arg0 + 0x2D58)));
+        PaletteWindowHolder_Set((u8 *)&self->a2DD0[i], PaletteWindow_New(NodeHolder_Get(((SeasonEnding *)arg0)->obj2D58)));
         Pane_SetRoot(PaletteWindowHolder_Access((u8 *)&self->a2DD0[i]), 0);
         Window_SetImmediateDraw(PaletteWindowHolder_Access((u8 *)&self->a2DD0[i]), 0);
         Window_AddPictureAtXY(PaletteWindowHolder_Access((u8 *)&self->a2DD0[i]), FILE_season_ending, dRows_1574A0[i], 0, y);
         Window_FlushBatch(PaletteWindowHolder_Access((u8 *)&self->a2DD0[i]));
         PaletteWindow_SetPalette(PaletteWindowHolder_Access((u8 *)&self->a2DD0[i]), FILE_season_ending, dIcon_1574C8[i]);
         y += 50;
-        SeasonEndingAwardsHolder_Replace((VObjDel649A74 **)((u8 *)&self->a2DD8[i]), (VObjDel649A74 *)SeasonEndingAwardsPanel_New(NodeHolder_Get(arg0 + 0x2D58)));
+        SeasonEndingAwardsHolder_Replace((VObjDel649A74 **)((u8 *)&self->a2DD8[i]), (VObjDel649A74 *)SeasonEndingAwardsPanel_New(NodeHolder_Get(((SeasonEnding *)arg0)->obj2D58)));
         Pane_SetRoot(SeasonEndingAwardsHolder_Get((u8 *)&self->a2DD8[i]), 0);
         Pane_AddY(SeasonEndingAwardsHolder_Get((u8 *)&self->a2DD8[i]), y);
         SeasonEndingAwardsPanel_Fill((u8 *)SeasonEndingAwardsHolder_Get((u8 *)&self->a2DD8[i]), i);
@@ -453,10 +479,10 @@ extern "C" void SeasonEnding_Build(u8 *arg0) {
 
     for (s32 i = 0; i < 3; i++) {
         PictureHolder_Set((u8 *)&self->a2D74[i + 4],
-                    Picture_AddFromFile(NodeHolder_Get(arg0 + 0x2D5C), FILE_season_ending, dIds_157468[i + 4], 0));
+                    Picture_AddFromFile(NodeHolder_Get(((SeasonEnding *)arg0)->obj2D5C), FILE_season_ending, dIds_157468[i + 4], 0));
         Pane_SetY(PictureHolder_Access((u8 *)&self->a2D74[i + 4]), y);
         y += 50;
-        SeasonEndingPostseasonHolder_Replace((VObjDel649A74 **)((u8 *)&self->a2DF0[i]), (VObjDel649A74 *)SeasonEndingPostseasonPanel_New(NodeHolder_Get(arg0 + 0x2D5C)));
+        SeasonEndingPostseasonHolder_Replace((VObjDel649A74 **)((u8 *)&self->a2DF0[i]), (VObjDel649A74 *)SeasonEndingPostseasonPanel_New(NodeHolder_Get(((SeasonEnding *)arg0)->obj2D5C)));
         Pane_SetRoot(SeasonEndingPostseasonHolder_Get((u8 *)&self->a2DF0[i]), 0);
         Pane_AddY(SeasonEndingPostseasonHolder_Get((u8 *)&self->a2DF0[i]), y);
         SeasonEndingPostseasonPanel_FillRound(SeasonEndingPostseasonHolder_Get((u8 *)&self->a2DF0[i]), i);
@@ -588,7 +614,7 @@ void SeasonEnding_SetStep(void *arg0, int arg1) {
 
 /* Installs the active step of the ending. */
 void SeasonEnding_InstallStepMethod(void *__restrict arg0, Unk54CB10 arg1) {
-    Unk54CB10 *__restrict dst = (Unk54CB10 *)((u8 *)arg0 + 0x2B98);
+    Unk54CB10 *__restrict dst = (Unk54CB10 *)(((SeasonEnding *)arg0)->obj2B98);
     Unk54CB10 *__restrict src = &arg1;
     dst->delta = src->delta;
     dst->index = src->index;
@@ -671,13 +697,13 @@ extern "C" void SeasonEnding_UpdateTextScroll(const void *self_) {
 /* Continues to the next Season screen when the scroll ends or the player confirms. */
 extern "C" void SeasonEnding_FinishTextRoll(void *self) {
     u8 *arg0 = (u8 *)self;
-    if (Input_IsAcceptPressed(0) != 0 || *(s32 *)(arg0 + 0x2CD0) >= 30) {
+    if (Input_IsAcceptPressed(0) != 0 || ((SeasonEnding *)arg0)->unk2CD0 >= 30) {
         ((Obj64996C *)arg0)->vC0(0x131, 0);
         Screen_SetState(arg0, 7);
         Scene_GetManager();
         Scene_HideBackground();
     }
-    *(s32 *)(arg0 + 0x2CD0) = *(s32 *)(arg0 + 0x2CD0) + 1;
+    ((SeasonEnding *)arg0)->unk2CD0 = ((SeasonEnding *)arg0)->unk2CD0 + 1;
 }
 #pragma cplusplus reset
 

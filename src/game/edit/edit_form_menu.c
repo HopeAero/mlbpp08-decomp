@@ -40,7 +40,8 @@ typedef struct EditFormMenu {
 
 /* Edit Looks Editor: 0x16A10 bytes. */
 typedef struct EditLooksEditor {
-    u8 pad0[0x2A20];
+    /* 0000 */ u8 pad0[0x293C];
+    /* 293C */ u8 obj293C[0xE4];
     /* 02A20 */ s32 unk2A20;
     u8 pad2A24[0x13FEC];
 } EditLooksEditor;
@@ -518,7 +519,7 @@ extern void LooksEditor_Build(void *);
 extern void LooksEditor_Update(void *);
 /* Builds the appearance screen with the player being edited. */
 void EditLooksEditor_Build(void *arg0) {
-    Player_Copy((u8 *)arg0 + 0x293C, (u8 *)EditSession_Get() + 0x24);
+    Player_Copy(((EditLooksEditor *)arg0)->obj293C, (u8 *)EditSession_Get() + 0x24);
     LooksEditor_Build(arg0);
     Screen_SetState(arg0, 5);
 }
@@ -529,7 +530,7 @@ extern "C" void EditLooksEditor_Update(void *arg0) {
     LooksEditor_Update(arg0);
     if (fn_1_1310C(arg0) == 7) {
         if (((EditLooksEditor *)arg0)->unk2A20 != 0) {
-            Player_Copy((u8 *)EditSession_Get() + 0x24, (u8 *)arg0 + 0x293C);
+            Player_Copy((u8 *)EditSession_Get() + 0x24, ((EditLooksEditor *)arg0)->obj293C);
         }
         ((V4FBBE4 *)arg0)->vfC0(0x1A1, 0);
     }

@@ -25,7 +25,21 @@
 typedef struct LifeProfileFrame {
     u8 pad0[0xDC];
     /* 0DC */ void *unkDC;
-    u8 padE0[0x630];
+    /* 00E0 */ u8 objE0[0x100];
+    /* 01E0 */ u8 obj1E0[0x100];
+    /* 02E0 */ u8 obj2E0[0x100];
+    /* 03E0 */ u8 obj3E0[0x100];
+    /* 04E0 */ u8 obj4E0[0x200];
+    /* 06E0 */ s32 unk6E0;
+    /* 06E4 */ s32 unk6E4;
+    /* 06E8 */ s32 unk6E8;
+    /* 06EC */ s32 unk6EC;
+    /* 06F0 */ s32 unk6F0;
+    /* 06F4 */ s32 unk6F4;
+    /* 06F8 */ s32 unk6F8;
+    /* 06FC */ s32 unk6FC;
+    /* 0700 */ s32 unk700;
+    /* 0704 */ u8 pad704[0xC];
 } LifeProfileFrame;
 static inline s32 GetMode499BA8(void) { return ((s32 (*)(void))LifeSeason_GetStartKind)(); }
 static inline Flags4ADD94 *PlayerFlags(Fn4A2A60Obj *p) { return (Flags4ADD94 *)&p->pad60[1]; }
@@ -264,21 +278,21 @@ void *LifeProfileFrame_New(void *arg0) {
 void *LifeProfileFrame_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_13D018);
-    *(s32 *)((u8 *)arg0 + 0xDC) = 0;
-    Picture_Create((u8 *)arg0 + 0xE0);
-    Picture_Create((u8 *)arg0 + 0x1E0);
-    Picture_Create((u8 *)arg0 + 0x2E0);
-    Picture_Create((u8 *)arg0 + 0x3E0);
-    __construct_array((u8 *)arg0 + 0x4E0, Picture_Create, Picture_Destroy, 0x100, 2);
-    *(s32 *)((u8 *)arg0 + 0x6E0) = 0;
-    *(s32 *)((u8 *)arg0 + 0x6E4) = 0;
-    *(s32 *)((u8 *)arg0 + 0x6E8) = 0;
-    *(s32 *)((u8 *)arg0 + 0x6EC) = 0;
-    *(s32 *)((u8 *)arg0 + 0x6F0) = 0;
-    *(s32 *)((u8 *)arg0 + 0x6F4) = 0;
-    *(s32 *)((u8 *)arg0 + 0x6F8) = 0;
-    *(s32 *)((u8 *)arg0 + 0x6FC) = 0;
-    *(s32 *)((u8 *)arg0 + 0x700) = 0;
+    *(s32 *)((u8 *)&((LifeProfileFrame *)arg0)->unkDC) = 0;
+    Picture_Create(((LifeProfileFrame *)arg0)->objE0);
+    Picture_Create(((LifeProfileFrame *)arg0)->obj1E0);
+    Picture_Create(((LifeProfileFrame *)arg0)->obj2E0);
+    Picture_Create(((LifeProfileFrame *)arg0)->obj3E0);
+    __construct_array(((LifeProfileFrame *)arg0)->obj4E0, Picture_Create, Picture_Destroy, 0x100, 2);
+    ((LifeProfileFrame *)arg0)->unk6E0 = 0;
+    ((LifeProfileFrame *)arg0)->unk6E4 = 0;
+    ((LifeProfileFrame *)arg0)->unk6E8 = 0;
+    ((LifeProfileFrame *)arg0)->unk6EC = 0;
+    ((LifeProfileFrame *)arg0)->unk6F0 = 0;
+    ((LifeProfileFrame *)arg0)->unk6F4 = 0;
+    ((LifeProfileFrame *)arg0)->unk6F8 = 0;
+    ((LifeProfileFrame *)arg0)->unk6FC = 0;
+    ((LifeProfileFrame *)arg0)->unk700 = 0;
     return arg0;
 }
 #pragma opt_common_subs off
@@ -291,22 +305,22 @@ static inline void Del49D4FC(fn_1_49E8A0_child **p) {
 }
 extern "C" void *LifeProfileFrame_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        fn_1_49E8A0_child *obj = *(fn_1_49E8A0_child **)((char *)arg0 + 0xDC);
+        fn_1_49E8A0_child *obj = ((fn_1_49E8A0_child *)((LifeProfileFrame *)arg0)->unkDC);
         u8 i;
         *(void **)arg0 = ((u8 *)lbl_1_data_13D018);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((char *)arg0 + 0xDC) = 0;
+            ((LifeProfileFrame *)arg0)->unkDC = 0;
         }
-        Del49D4FC((fn_1_49E8A0_child **)((char *)arg0 + 0x6E0));
-        Del49D4FC((fn_1_49E8A0_child **)((char *)arg0 + 0x6E4));
-        Del49D4FC((fn_1_49E8A0_child **)((char *)arg0 + 0x6E8));
-        Del49D4FC((fn_1_49E8A0_child **)((char *)arg0 + 0x6EC));
-        Del49D4FC((fn_1_49E8A0_child **)((char *)arg0 + 0x6F0));
-        Del49D4FC((fn_1_49E8A0_child **)((char *)arg0 + 0x6F4));
-        Del49D4FC((fn_1_49E8A0_child **)((char *)arg0 + 0x6F8));
-        Del49D4FC((fn_1_49E8A0_child **)((char *)arg0 + 0x6FC));
-        Del49D4FC((fn_1_49E8A0_child **)((char *)arg0 + 0x700));
+        Del49D4FC((fn_1_49E8A0_child **)((u8 *)&((LifeProfileFrame *)arg0)->unk6E0));
+        Del49D4FC((fn_1_49E8A0_child **)((u8 *)&((LifeProfileFrame *)arg0)->unk6E4));
+        Del49D4FC((fn_1_49E8A0_child **)((u8 *)&((LifeProfileFrame *)arg0)->unk6E8));
+        Del49D4FC((fn_1_49E8A0_child **)((u8 *)&((LifeProfileFrame *)arg0)->unk6EC));
+        Del49D4FC((fn_1_49E8A0_child **)((u8 *)&((LifeProfileFrame *)arg0)->unk6F0));
+        Del49D4FC((fn_1_49E8A0_child **)((u8 *)&((LifeProfileFrame *)arg0)->unk6F4));
+        Del49D4FC((fn_1_49E8A0_child **)((u8 *)&((LifeProfileFrame *)arg0)->unk6F8));
+        Del49D4FC((fn_1_49E8A0_child **)((u8 *)&((LifeProfileFrame *)arg0)->unk6FC));
+        Del49D4FC((fn_1_49E8A0_child **)((u8 *)&((LifeProfileFrame *)arg0)->unk700));
         Screen_DetachNode((void *)((u32)arg0 + 0xE0));
         Screen_DetachNode((void *)((u32)arg0 + 0x1E0));
         Screen_DetachNode((void *)((u32)arg0 + 0x2E0));
@@ -340,9 +354,9 @@ extern "C" void LifeProfileFrame_BuildPanel(LifeProfileFrame *self) {
     obj = Screen_CreatePanel(self, 0);
     self->unkDC = obj;
     Pane_SetRoot(obj, 0);
-    M2C_FIELD(self, VObj49D7B0 **, 0xDC)->vf3C(b[0] - a[0], b[1] - a[1]);
+    ((VObj49D7B0 *)((LifeProfileFrame *)self)->unkDC)->vf3C(b[0] - a[0], b[1] - a[1]);
     Pane_SetPos(self->unkDC, a);
-    M2C_FIELD(self, VObj49D7B0 **, 0xDC)->vf10(1);
+    ((VObj49D7B0 *)((LifeProfileFrame *)self)->unkDC)->vf10(1);
 }
 
 #pragma cplusplus on

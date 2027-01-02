@@ -612,15 +612,21 @@ s32 Decline_CalcTargetValue(Unk5C2E14 *arg0, s32 arg1, s32 arg2) {
     return (d > arg0->min) ? d : arg0->min;
 }
 
+typedef struct DeclineTraitCheck {
+    /* 0000 */ void *unk0;
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ u16 unkC;
+} DeclineTraitCheck;
 extern void *DeclineTraitCheck_RunRules(void *, void *, s32, s32);
 extern void *AllStarPanel_Destroy(void *, s32);
 extern void *lbl_1_data_14FFD4[];
 void *DeclineTraitCheck_Create(void *arg0) {
     TraitRuleCheck_Create(arg0);
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_14FFD4);
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, u16 *, 0xC) = 0;
+    ((DeclineTraitCheck *)arg0)->unk0 = ((u8 *)lbl_1_data_14FFD4);
+    ((DeclineTraitCheck *)arg0)->unk4 = 0;
+    ((DeclineTraitCheck *)arg0)->unk8 = 0;
+    ((DeclineTraitCheck *)arg0)->unkC = 0;
     return arg0;
 }
 
@@ -708,6 +714,11 @@ void* DeclineTraitCheck_GetRules(s32 arg0) {
     return ((u8 *)gDeclineTraitRules) + arg0 * 8;
 }
 
+typedef struct AllStarTeamPanel {
+    /* 0000 */ u8 pad0[0xC70];
+    /* 0C70 */ u8 objC70[0xA0];
+    /* 0D10 */ u8 objD10[0x4];
+} AllStarTeamPanel;
 extern void *AllStarPanel_Create(void *);
 extern void *AllStarGroupPlayers_Create(void *);
 extern void *AllStarGroupPlayers_Destroy(void *, int);
@@ -716,15 +727,15 @@ extern void *lbl_1_data_14FFE0[];
 void *AllStarTeamPanel_Create(void *arg0) {
     AllStarPanel_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_14FFE0);
-    __construct_array((u8 *)arg0 + 0xC70, AllStarGroupPlayers_Create, AllStarGroupPlayers_Destroy, 0x10, 10);
-    AllStarGroupMap_Create((u8 *)arg0 + 0xD10);
+    __construct_array(((AllStarTeamPanel *)arg0)->objC70, AllStarGroupPlayers_Create, AllStarGroupPlayers_Destroy, 0x10, 10);
+    AllStarGroupMap_Create(((AllStarTeamPanel *)arg0)->objD10);
     return arg0;
 }
 
 void *AllStarTeamPanel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        AllStarGroupMap_Destroy((u8 *)arg0 + 0xD10, -1);
-        __destroy_arr((u8 *)arg0 + 0xC70, AllStarGroupPlayers_Destroy, 0x10, 10);
+        AllStarGroupMap_Destroy(((AllStarTeamPanel *)arg0)->objD10, -1);
+        __destroy_arr(((AllStarTeamPanel *)arg0)->objC70, AllStarGroupPlayers_Destroy, 0x10, 10);
         AllStarPanel_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);

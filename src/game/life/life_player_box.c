@@ -621,21 +621,46 @@ extern void FormIconHolder_Init(int *, int);
 extern void LifeGaugeHolder_InitNull(int *);
 #pragma cplusplus on
 
+typedef struct LifePlayerBox {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ u8 objDC[0x4];
+    /* 00E0 */ u8 objE0[0x100];
+    /* 01E0 */ u8 obj1E0[0x100];
+    /* 02E0 */ u8 obj2E0[0x100];
+    /* 03E0 */ u8 obj3E0[0x100];
+    /* 04E0 */ u8 obj4E0[0x4];
+    /* 04E4 */ u8 obj4E4[0x4];
+    /* 04E8 */ u8 obj4E8[0x4];
+    /* 04EC */ u8 obj4EC[0x4];
+    /* 04F0 */ u8 obj4F0[0x4];
+    /* 04F4 */ u8 obj4F4[0x4];
+    /* 04F8 */ u8 obj4F8[0x4];
+    /* 04FC */ u8 obj4FC[0x4];
+    /* 0500 */ u8 obj500[0x4];
+    /* 0504 */ u8 obj504[0x4];
+    /* 0508 */ u8 obj508[0x4];
+    /* 050C */ u8 obj50C[0x4];
+    /* 0510 */ s32 unk510;
+    /* 0514 */ u8 pad514[0xC];
+    /* 0520 */ u8 obj520[0x100];
+    /* 0620 */ s16 unk620;
+    /* 0622 */ s16 unk622;
+} LifePlayerBox;
 /* Gives the box with the numbers of the player at the top of the home screen its starting values. */
 extern "C" void *LifePlayerBox_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_13C648);
-    ComposedPictureHolder_Init((u8 *)arg0 + 0xDC, 0);
-    Picture_Create((u8 *)arg0 + 0xE0);
-    Picture_Create((u8 *)arg0 + 0x1E0);
-    Picture_Create((u8 *)arg0 + 0x2E0);
-    Picture_Create((u8 *)arg0 + 0x3E0);
-    PlayerPlateHolder_Init((int *)((u8 *)arg0 + 0x4E0), 0);
-    __construct_array((u8 *)arg0 + 0x4E4, (void *)NumberTextHolder_InitNull, (void *)NumberTextHolder_Destroy, 4, 7);
-    SeasonTeamCellHolder_Init((u8 *)arg0 + 0x500, 0);
-    FormIconHolder_Init((int *)((u8 *)arg0 + 0x504), 0);
-    __construct_array((u8 *)arg0 + 0x508, (void *)LifeGaugeHolder_InitNull, (void *)LifeGaugeHolder_Destroy, 4, 2);
-    Picture_Create((u8 *)arg0 + 0x520);
+    ComposedPictureHolder_Init(((LifePlayerBox *)arg0)->objDC, 0);
+    Picture_Create(((LifePlayerBox *)arg0)->objE0);
+    Picture_Create(((LifePlayerBox *)arg0)->obj1E0);
+    Picture_Create(((LifePlayerBox *)arg0)->obj2E0);
+    Picture_Create(((LifePlayerBox *)arg0)->obj3E0);
+    PlayerPlateHolder_Init((int *)(((LifePlayerBox *)arg0)->obj4E0), 0);
+    __construct_array(((LifePlayerBox *)arg0)->obj4E4, (void *)NumberTextHolder_InitNull, (void *)NumberTextHolder_Destroy, 4, 7);
+    SeasonTeamCellHolder_Init(((LifePlayerBox *)arg0)->obj500, 0);
+    FormIconHolder_Init((int *)(((LifePlayerBox *)arg0)->obj504), 0);
+    __construct_array(((LifePlayerBox *)arg0)->obj508, (void *)LifeGaugeHolder_InitNull, (void *)LifeGaugeHolder_Destroy, 4, 2);
+    Picture_Create(((LifePlayerBox *)arg0)->obj520);
     return arg0;
 }
 
@@ -651,17 +676,17 @@ extern void *PlayerPlateHolder_Destroy(void *, int);
 /* Deletes the box with the numbers of the player at the top of the home screen and what it holds. */
 void *LifePlayerBox_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Picture_Destroy((u8 *)arg0 + 0x520, -1);
-        __destroy_arr((u8 *)arg0 + 0x508, LifeGaugeHolder_Destroy, 4, 2);
-        FormIconHolder_Destroy((u8 *)arg0 + 0x504, -1);
-        SeasonTeamCellHolder_Destroy((u8 *)arg0 + 0x500, -1);
-        __destroy_arr((u8 *)arg0 + 0x4E4, NumberTextHolder_Destroy, 4, 7);
-        PlayerPlateHolder_Destroy((u8 *)arg0 + 0x4E0, -1);
-        Picture_Destroy((u8 *)arg0 + 0x3E0, -1);
-        Picture_Destroy((u8 *)arg0 + 0x2E0, -1);
-        Picture_Destroy((u8 *)arg0 + 0x1E0, -1);
-        Picture_Destroy((u8 *)arg0 + 0xE0, -1);
-        ComposedPictureHolder_Destroy((u8 *)arg0 + 0xDC, -1);
+        Picture_Destroy(((LifePlayerBox *)arg0)->obj520, -1);
+        __destroy_arr(((LifePlayerBox *)arg0)->obj508, LifeGaugeHolder_Destroy, 4, 2);
+        FormIconHolder_Destroy(((LifePlayerBox *)arg0)->obj504, -1);
+        SeasonTeamCellHolder_Destroy(((LifePlayerBox *)arg0)->obj500, -1);
+        __destroy_arr(((LifePlayerBox *)arg0)->obj4E4, NumberTextHolder_Destroy, 4, 7);
+        PlayerPlateHolder_Destroy(((LifePlayerBox *)arg0)->obj4E0, -1);
+        Picture_Destroy(((LifePlayerBox *)arg0)->obj3E0, -1);
+        Picture_Destroy(((LifePlayerBox *)arg0)->obj2E0, -1);
+        Picture_Destroy(((LifePlayerBox *)arg0)->obj1E0, -1);
+        Picture_Destroy(((LifePlayerBox *)arg0)->objE0, -1);
+        ComposedPictureHolder_Destroy(((LifePlayerBox *)arg0)->objDC, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -800,30 +825,30 @@ static inline s32 Width4960BC(s32 x) {
 /* Writes the player's present data in the box. */
 extern "C" void LifePlayerBox_SetValues(void *arg0, E4960BC *e) {
     u8 *self = (u8 *)arg0;
-    ((O4960BC *)PlayerPlateHolder_Access(self + 0x4E0))->v48(e->x0);
-    ((void (*)(void *, s32))FormIcon_SetForm)(((void *(*)(int *))FormIconHolder_Access)((int *)(self + 0x504)), e->xc);
+    ((O4960BC *)PlayerPlateHolder_Access(((LifePlayerBox *)self)->obj4E0))->v48(e->x0);
+    ((void (*)(void *, s32))FormIcon_SetForm)(((void *(*)(int *))FormIconHolder_Access)((int *)(((LifePlayerBox *)self)->obj504)), e->xc);
     if (e->x11 != 0) {
-        ((void (*)(void *, s32, s32, s32))SeasonTeamCell_SetTeam)(((void *(*)(void *))SeasonTeamCellHolder_Access)(self + 0x500), e->x4, 2, 0);
+        ((void (*)(void *, s32, s32, s32))SeasonTeamCell_SetTeam)(((void *(*)(void *))SeasonTeamCellHolder_Access)(((LifePlayerBox *)self)->obj500), e->x4, 2, 0);
     } else {
-        ((void (*)(void *, s32, s32, s32))SeasonTeamCell_SetTeam)(((void *(*)(void *))SeasonTeamCellHolder_Access)(self + 0x500), e->x4, 2, 1);
+        ((void (*)(void *, s32, s32, s32))SeasonTeamCell_SetTeam)(((void *(*)(void *))SeasonTeamCellHolder_Access)(((LifePlayerBox *)self)->obj500), e->x4, 2, 1);
     }
-    NumberText_SetValue(((void *(*)(void *))NumberTextHolder_Access)(self + 0x4E4), *(s8 *)&e->x8, 2, 0);
-    ((void (*)(void *, s32, s32))NumberText_SetWithCommas)(((void *(*)(void *))NumberTextHolder_Access)(self + 0x4E8), e->x1c * 100, 0);
-    NumberText_SetValue(((void *(*)(void *))NumberTextHolder_Access)(self + 0x4EC), e->x20, 1, 0);
-    NumberText_SetValue(((void *(*)(void *))NumberTextHolder_Access)(self + 0x4F0), e->x24, 1, 0);
-    NumberText_SetValue(((void *(*)(void *))NumberTextHolder_Access)(self + 0x4F4), e->x28, 1, 0);
-    ((void (*)(void *, s32))NumberText_SetSymbol)(((void *(*)(void *))NumberTextHolder_Access)(self + 0x4F8), 10);
-    ((void (*)(void *, s32))NumberText_SetSymbol)(((void *(*)(void *))NumberTextHolder_Access)(self + 0x4FC), 10);
-    Picture_Load(self + 0x2E0, FILE_mylife_maininfo, stateMsgs4958E4[e->x10]);
+    NumberText_SetValue(((void *(*)(void *))NumberTextHolder_Access)(((LifePlayerBox *)self)->obj4E4), *(s8 *)&e->x8, 2, 0);
+    ((void (*)(void *, s32, s32))NumberText_SetWithCommas)(((void *(*)(void *))NumberTextHolder_Access)(((LifePlayerBox *)self)->obj4E8), e->x1c * 100, 0);
+    NumberText_SetValue(((void *(*)(void *))NumberTextHolder_Access)(((LifePlayerBox *)self)->obj4EC), e->x20, 1, 0);
+    NumberText_SetValue(((void *(*)(void *))NumberTextHolder_Access)(((LifePlayerBox *)self)->obj4F0), e->x24, 1, 0);
+    NumberText_SetValue(((void *(*)(void *))NumberTextHolder_Access)(((LifePlayerBox *)self)->obj4F4), e->x28, 1, 0);
+    ((void (*)(void *, s32))NumberText_SetSymbol)(((void *(*)(void *))NumberTextHolder_Access)(((LifePlayerBox *)self)->obj4F8), 10);
+    ((void (*)(void *, s32))NumberText_SetSymbol)(((void *(*)(void *))NumberTextHolder_Access)(((LifePlayerBox *)self)->obj4FC), 10);
+    Picture_Load(((LifePlayerBox *)self)->obj2E0, FILE_mylife_maininfo, stateMsgs4958E4[e->x10]);
     if (e->x11 != 0) {
-        Picture_Load(self + 0x1E0, FILE_mylife_maininfo, mainMsgs4958E4[0]);
+        Picture_Load(((LifePlayerBox *)self)->obj1E0, FILE_mylife_maininfo, mainMsgs4958E4[0]);
     } else {
-        Picture_Load(self + 0x1E0, FILE_mylife_maininfo, mainMsgs4958E4[1]);
+        Picture_Load(((LifePlayerBox *)self)->obj1E0, FILE_mylife_maininfo, mainMsgs4958E4[1]);
     }
-    Picture_Load(self + 0x3E0, FILE_mylife_common_week, positionMsgs4958E4[e->x2c]);
-    ((void (*)(void *, s32))LifeGauge_SetValue)(((void *(*)(void *))LifeGaugeHolder_Access)(self + 0x508), e->x14);
-    ((void (*)(void *, s32))LifeGauge_SetValue)(((void *(*)(void *))LifeGaugeHolder_Access)(self + 0x50C), e->x18);
-    ((void (*)(void *, f32, f32))Pane_SetPosXY)(self + 0x520, *(s16 *)(self + 0x620) - Width4960BC(e->x1c) * *(s32 *)(self + 0x510), *(s16 *)(self + 0x622));
+    Picture_Load(((LifePlayerBox *)self)->obj3E0, FILE_mylife_common_week, positionMsgs4958E4[e->x2c]);
+    ((void (*)(void *, s32))LifeGauge_SetValue)(((void *(*)(void *))LifeGaugeHolder_Access)(((LifePlayerBox *)self)->obj508), e->x14);
+    ((void (*)(void *, s32))LifeGauge_SetValue)(((void *(*)(void *))LifeGaugeHolder_Access)(((LifePlayerBox *)self)->obj50C), e->x18);
+    ((void (*)(void *, f32, f32))Pane_SetPosXY)(((LifePlayerBox *)self)->obj520, ((LifePlayerBox *)self)->unk620 - Width4960BC(e->x1c) * ((LifePlayerBox *)self)->unk510, ((LifePlayerBox *)self)->unk622);
 }
 #pragma cplusplus reset
 

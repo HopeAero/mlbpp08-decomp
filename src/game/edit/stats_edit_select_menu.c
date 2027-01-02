@@ -41,12 +41,18 @@ typedef struct StatsEditSelectMenu {
     /* 39E0 */ s16 unk39E0;
     /* 39E2 */ s16 unk39E2;
     /* 39E4 */ s16 unk39E4;
-    u8 pad39E6[0x9D5E];
+    /* 39E6 */ u8 obj39E6[0x9D5E];
     /* D744 */ s32 unkD744;
     u8 padD748[0x428];
     /* DB70 */ void *numberText;
     /* DB74 */ void *unkDB74;
-    u8 padDB78[0x1058];
+    /* DB78 */ u8 padDB78[0xE38];
+    /* E9B0 */ void *unkE9B0;
+    /* E9B4 */ void *unkE9B4;
+    /* E9B8 */ u8 padE9B8[0x8];
+    /* E9C0 */ u8 objE9C0[0x100];
+    /* EAC0 */ u8 objEAC0[0x4];
+    /* EAC4 */ u8 padEAC4[0x10C];
 } StatsEditSelectMenu;
 
 static inline void Copy2E7F7C(Ids2E7F7C *dst, const Ids2E7F7C *src) {
@@ -488,7 +494,7 @@ extern "C" void StatsEditSelectMenu_Update(u8 *arg0) {
     }
 }
 extern "C" void StatsEditSelectMenu_Refresh(u8 *arg0) {
-    if (((StatsEditSelectMenu *)arg0)->unkD744 != 0 && *(s32 *)(arg0 + 0xDB74) != 0) {
+    if (((StatsEditSelectMenu *)arg0)->unkD744 != 0 && *(s32 *)((u8 *)&((StatsEditSelectMenu *)arg0)->unkDB74) != 0) {
         f32 px = Pane_GetX(((StatsEditSelectMenu *)arg0)->unkDB74);
         s32 n = ((StatsEditSelectMenu *)arg0)->unk39D0;
         f32 ox = ((StatsEditSelectMenu *)arg0)->unk39D4 * (f32)(n % 2);
@@ -984,7 +990,7 @@ extern "C" void StatsEditSelectMenu_UpdateExit(u8 *arg0) {
         break;
     case 1:
         *(s32 *)(arg0 + 0x10000 - 0x29d8) = 2;
-        memset(arg0 + 0x39e6, 0, 0x10000 - 0x63c0);
+        memset(((StatsEditSelectMenu *)arg0)->obj39E6, 0, 0x10000 - 0x63c0);
         SavedPlayers_PackAllFromMatch(arg0 + 0x39e6);
         MenuSavePort_StartWrite(((StatsEditSelectMenu *)arg0)->menuSavePort, 9, arg0 + 0x39e6, 0x10000 - 0x63c0);
         break;
@@ -1172,20 +1178,20 @@ extern "C" void StatsEditSelectMenu_RefreshPages(u8 *arg0) {
         self->unk39E2 = self->unk39E4;
         ((void (*)(void *))StatsEditSelectMenu_ShowPage)((u8 *)self);
         if (self->unk39E2 == 0) {
-            (*(VObj2E5244 **)((u8 *)self + 0xE9B0))->vf10(0);
-            (*(VObj2E5244 **)((u8 *)self + 0xE9B4))->vf10(1);
-            ((VObj2E5244 *)((u8 *)self + 0xE9C0))->vf10(0);
-            ((VObj2E5244 *)((u8 *)self + 0xEAC0))->vf10(1);
+            (((VObj2E5244 *)((StatsEditSelectMenu *)self)->unkE9B0))->vf10(0);
+            (((VObj2E5244 *)((StatsEditSelectMenu *)self)->unkE9B4))->vf10(1);
+            ((VObj2E5244 *)(((StatsEditSelectMenu *)self)->objE9C0))->vf10(0);
+            ((VObj2E5244 *)(((StatsEditSelectMenu *)self)->objEAC0))->vf10(1);
         } else if (self->unk39E2 == self->unk39E0 - 1) {
-            (*(VObj2E5244 **)((u8 *)self + 0xE9B0))->vf10(1);
-            (*(VObj2E5244 **)((u8 *)self + 0xE9B4))->vf10(0);
-            ((VObj2E5244 *)((u8 *)self + 0xE9C0))->vf10(1);
-            ((VObj2E5244 *)((u8 *)self + 0xEAC0))->vf10(0);
+            (((VObj2E5244 *)((StatsEditSelectMenu *)self)->unkE9B0))->vf10(1);
+            (((VObj2E5244 *)((StatsEditSelectMenu *)self)->unkE9B4))->vf10(0);
+            ((VObj2E5244 *)(((StatsEditSelectMenu *)self)->objE9C0))->vf10(1);
+            ((VObj2E5244 *)(((StatsEditSelectMenu *)self)->objEAC0))->vf10(0);
         } else {
-            (*(VObj2E5244 **)((u8 *)self + 0xE9B0))->vf10(1);
-            (*(VObj2E5244 **)((u8 *)self + 0xE9B4))->vf10(1);
-            ((VObj2E5244 *)((u8 *)self + 0xE9C0))->vf10(1);
-            ((VObj2E5244 *)((u8 *)self + 0xEAC0))->vf10(1);
+            (((VObj2E5244 *)((StatsEditSelectMenu *)self)->unkE9B0))->vf10(1);
+            (((VObj2E5244 *)((StatsEditSelectMenu *)self)->unkE9B4))->vf10(1);
+            ((VObj2E5244 *)(((StatsEditSelectMenu *)self)->objE9C0))->vf10(1);
+            ((VObj2E5244 *)(((StatsEditSelectMenu *)self)->objEAC0))->vf10(1);
         }
     }
 }

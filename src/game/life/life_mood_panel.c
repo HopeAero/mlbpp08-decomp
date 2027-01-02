@@ -34,7 +34,12 @@ typedef struct LifeEmptyPanel {
 typedef struct LifeMoodPanel {
     u8 pad0[0x19C];
     /* 19C */ s32 unk19C;
-    u8 pad1A0[0x214];
+    /* 01A0 */ u8 obj1A0[0x4];
+    /* 01A4 */ u8 obj1A4[0x4];
+    /* 01A8 */ u8 obj1A8[0x8];
+    /* 01B0 */ u8 obj1B0[0x100];
+    /* 02B0 */ u8 obj2B0[0x100];
+    /* 03B0 */ u8 obj3B0[0x4];
     /* 3B4 */ s16 unk3B4;
     /* 3B6 */ s16 unk3B6;
     /* 3B8 */ s16 unk3B8;
@@ -232,11 +237,11 @@ void LifeEmptyPanel_RequestFiles(void *arg0) {
 void *LifeMoodPanel_Create(void *arg0, void *arg1, void *arg2) {
     TalkPanel_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_13ABA0);
-    SeasonTeamCellHolder_Init((char *)arg0 + 0x1A0, 0);
-    ComposedPictureHolder_Init((char *)arg0 + 0x1A4, 0);
-    ComposedPictureHolder_Init((char *)arg0 + 0x1A8, 0);
-    Picture_Create((char *)arg0 + 0x1B0);
-    Picture_Create((char *)arg0 + 0x2B0);
+    SeasonTeamCellHolder_Init(((LifeMoodPanel *)arg0)->obj1A0, 0);
+    ComposedPictureHolder_Init(((LifeMoodPanel *)arg0)->obj1A4, 0);
+    ComposedPictureHolder_Init(((LifeMoodPanel *)arg0)->obj1A8, 0);
+    Picture_Create(((LifeMoodPanel *)arg0)->obj1B0);
+    Picture_Create(((LifeMoodPanel *)arg0)->obj2B0);
     return arg0;
 }
 #pragma dont_inline reset
@@ -245,11 +250,11 @@ extern void *SeasonTeamCellHolder_Destroy(void *, s32);
 /* Deletes the panel with the mood of the team and what it holds. */
 void *LifeMoodPanel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        Picture_Destroy((char *)arg0 + 0x2B0, -1);
-        Picture_Destroy((char *)arg0 + 0x1B0, -1);
-        ComposedPictureHolder_Destroy((char *)arg0 + 0x1A8, -1);
-        ComposedPictureHolder_Destroy((char *)arg0 + 0x1A4, -1);
-        SeasonTeamCellHolder_Destroy((char *)arg0 + 0x1A0, -1);
+        Picture_Destroy(((LifeMoodPanel *)arg0)->obj2B0, -1);
+        Picture_Destroy(((LifeMoodPanel *)arg0)->obj1B0, -1);
+        ComposedPictureHolder_Destroy(((LifeMoodPanel *)arg0)->obj1A8, -1);
+        ComposedPictureHolder_Destroy(((LifeMoodPanel *)arg0)->obj1A4, -1);
+        SeasonTeamCellHolder_Destroy(((LifeMoodPanel *)arg0)->obj1A0, -1);
         TalkPanel_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -293,19 +298,19 @@ void LifeMoodPanel_Build(u8 *self) {
     s32 w;
 
     TalkPanel_Build(self);
-    ComposedPictureHolder_Set(self + 0x1A4, SurfBuilder_Create(0x40));
-    Screen_AttachNode(self + 0x1B0, TalkPanel_GetContent(self));
+    ComposedPictureHolder_Set(((LifeMoodPanel *)self)->obj1A4, SurfBuilder_Create(0x40));
+    Screen_AttachNode(((LifeMoodPanel *)self)->obj1B0, TalkPanel_GetContent(self));
     Pane_SetRoot(self + 0x1B0, 0);
     SurfBuilder_AddFromFile(ComposedPictureHolder_Get(self + 0x1A4), FILE_mylife_event_mood, 0x4000011C);
     Picture_SetData(self + 0x1B0, SurfBuilder_Build(ComposedPictureHolder_Get(self + 0x1A4), 1));
     p = Layout_GetPlace(FILE_mylife_disp_event, 0x40000050);
     Pane_SetPosXY(self + 0x1B0, p[0], p[1]);
-    ComposedPictureHolder_Set(self + 0x1A8, SurfBuilder_Create(0x40));
-    Screen_AttachNode(self + 0x2B0, self + 0x1B0);
+    ComposedPictureHolder_Set(((LifeMoodPanel *)self)->obj1A8, SurfBuilder_Create(0x40));
+    Screen_AttachNode(((LifeMoodPanel *)self)->obj2B0, self + 0x1B0);
     Pane_SetRoot(self + 0x2B0, 0);
     SurfBuilder_AddFromFile(ComposedPictureHolder_Get(self + 0x1A8), FILE_mylife_event_mood, 0x40000188);
     Picture_SetData(self + 0x2B0, SurfBuilder_Build(ComposedPictureHolder_Get(self + 0x1A8), 1));
-    SeasonTeamCellHolder_Set(self + 0x1A0, SeasonTeamCell_New(self + 0x2B0, 0, 0));
+    SeasonTeamCellHolder_Set(((LifeMoodPanel *)self)->obj1A0, SeasonTeamCell_New(self + 0x2B0, 0, 0));
     Pane_SetRoot(SeasonTeamCellHolder_Access(self + 0x1A0), 0);
     p = Layout_GetPlace(FILE_mylife_event_mood, 0x40000050);
     Pane_SetPosXY(SeasonTeamCellHolder_Access(self + 0x1A0), p[0], p[1]);
@@ -321,7 +326,7 @@ void LifeMoodPanel_Build(u8 *self) {
     fn_1_71920(self + 0x3B4, p);
     a = p[0];
     p = Layout_GetPlace(FILE_mylife_event_mood, 0x40000058);
-    fn_1_71920(self + 0x3B0, p);
+    fn_1_71920(((LifeMoodPanel *)self)->obj3B0, p);
     ((LifeMoodPanel *)self)->unk3C0 = (p[0] - a) / 100.0f;
     w = (s32)LifeSeason_GetTeamState();
     ((LifeMoodPanel *)self)->oldTeamMood = (u8)Life_GetOldTeamMood();
@@ -348,8 +353,8 @@ u8 LifeSeason_GetTeamMood(void *arg0) {
 /* Puts the mark at the present mood of the team. */
 void LifeMoodPanel_PlaceMark(void *p) {
     u8 *arg0 = (u8 *)p;
-    *(s16 *)(arg0 + 0x3B8) = (s16)*(f32 *)(arg0 + 0x3C8);
-    Pane_SetPosXY(arg0 + 0x2B0, (f32)*(s16 *)(arg0 + 0x3B8), (f32)*(s16 *)(arg0 + 0x3BA));
+    ((LifeMoodPanel *)arg0)->unk3B8 = (s16)((LifeMoodPanel *)arg0)->unk3C8;
+    Pane_SetPosXY(((LifeMoodPanel *)arg0)->obj2B0, (f32)((LifeMoodPanel *)arg0)->unk3B8, (f32)((LifeMoodPanel *)arg0)->unk3BA);
 }
 void LifeMoodPanel_PlaceMark(void *p);
 #pragma opt_optimizecontrolflow off

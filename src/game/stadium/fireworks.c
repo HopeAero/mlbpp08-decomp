@@ -219,19 +219,29 @@ void Fireworks_SetSize(void *arg0, f32 arg1, f32 arg2) {
     M2C_FIELD(arg0, f32 *, 0xD4) = arg2;
 }
 
+typedef struct Fireworks {
+    /* 0000 */ u8 pad0[0x40];
+    /* 0040 */ u8 obj40[0x98];
+    /* 00D8 */ s32 unkD8;
+    /* 00DC */ s32 unkDC;
+    /* 00E0 */ u8 unkE0;
+    /* 00E1 */ u8 padE1[0x3];
+    /* 00E4 */ s32 unkE4;
+    /* 00E8 */ s32 unkE8;
+} Fireworks;
 /* Sets how many frames pass between bursts. */
 void Fireworks_SetPace(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0xD8) = arg1;
-    M2C_FIELD(arg0, s32 *, 0xDC) = arg2;
+    ((Fireworks *)arg0)->unkD8 = arg1;
+    ((Fireworks *)arg0)->unkDC = arg2;
 }
 
 #pragma optimize_for_size on
 /* Starts or stops the fireworks. */
 void Fireworks_SetOn(u8 *arg0, s32 arg1) {
-    *(u8 *)(arg0 + 0xE0) = arg1;
+    ((Fireworks *)arg0)->unkE0 = arg1;
     if (arg1) {
-        *(s32 *)(arg0 + 0xE4) = 0;
-        *(s32 *)(arg0 + 0xE8) = *(s32 *)(arg0 + 0xD8) + rand() % *(s32 *)(arg0 + 0xDC);
+        ((Fireworks *)arg0)->unkE4 = 0;
+        ((Fireworks *)arg0)->unkE8 = ((Fireworks *)arg0)->unkD8 + rand() % ((Fireworks *)arg0)->unkDC;
     }
 }
 #pragma optimize_for_size reset
@@ -291,15 +301,15 @@ extern "C" void Fireworks_Update(void *arg0) {
     s32 i;
 
     if (self[0xE0]) {
-        if (++*(s32 *)(self + 0xE4) > *(s32 *)(self + 0xE8)) {
+        if (++((Fireworks *)self)->unkE4 > ((Fireworks *)self)->unkE8) {
             burst_6FD148(self);
-            *(s32 *)(self + 0xE4) = 0;
-            s32 m = rand_6FD148() % *(s32 *)(self + 0xDC);
-            *(s32 *)(self + 0xE8) = *(s32 *)(self + 0xD8) + m;
+            ((Fireworks *)self)->unkE4 = 0;
+            s32 m = rand_6FD148() % ((Fireworks *)self)->unkDC;
+            ((Fireworks *)self)->unkE8 = ((Fireworks *)self)->unkD8 + m;
         }
     }
     for (i = 0; i < 25; i++) {
-        FireworkBurst_Update(((u8 **)(self + 0x40))[i]);
+        FireworkBurst_Update(((u8 **)(((Fireworks *)self)->obj40))[i]);
     }
     if ((a & 0x100) || (b & 0x40)) {
         burst_6FD148(self);

@@ -1278,13 +1278,22 @@ extern "C" void LeagueScheduleMenu_ShowMessage(void *arg0) {
 extern void *lbl_1_data_12C644[];
 void *LeagueScheduleRowStore_Create(void *);
 void *LeagueScheduleRowChunk_Create(void *);
+typedef struct LeagueScheduleRowStore {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ u8 obj10[0x4];
+    /* 0014 */ void *unk14;
+    /* 0018 */ void *unk18;
+} LeagueScheduleRowStore;
 void *LeagueScheduleRowStore_Create(void *arg0) {
     u32 *fields = (u32 *)arg0;
     fields[0] = (u32)((u8 *)lbl_1_data_12C644);
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    LeagueScheduleRowChunk_Create((char *)arg0 + 0x10);
+    LeagueScheduleRowChunk_Create(((LeagueScheduleRowStore *)arg0)->obj10);
     return arg0;
 }
 
@@ -1295,9 +1304,9 @@ void *LeagueScheduleRowStore_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_12C644);
         LeagueScheduleRowStore_Clear(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        LeagueScheduleRowChunk_Destroy((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((LeagueScheduleRowStore *)arg0)->unk18) + 4) = 0;
+        *(int *)((u8 *)&((LeagueScheduleRowStore *)arg0)->unk18) = 0;
+        LeagueScheduleRowChunk_Destroy(((LeagueScheduleRowStore *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -1325,17 +1334,17 @@ s32 *LeagueScheduleRowStore_GetRow(void *arg0, u32 arg1) {
 #pragma cplusplus on
 extern "C" int LeagueScheduleRowStore_Clear(void *arg0) {
     Obj3AA5 *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(Obj3AA5 **)((char *)arg0 + 0x14);
+    *(s32 *)(((char *)((LeagueScheduleRowStore *)arg0)->unk18) + 4) = 0;
+    *(s32 *)((u8 *)&((LeagueScheduleRowStore *)arg0)->unk18) = 0;
+    p = ((Obj3AA5 *)((LeagueScheduleRowStore *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((LeagueScheduleRowStore *)arg0)->unk18 = ((LeagueScheduleRowStore *)arg0)->obj10;
+    ((LeagueScheduleRowStore *)arg0)->unk14 = ((LeagueScheduleRowStore *)arg0)->obj10;
+    ((LeagueScheduleRowStore *)arg0)->unk4 = 0;
+    ((LeagueScheduleRowStore *)arg0)->unk8 = 1;
+    ((LeagueScheduleRowStore *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -1348,12 +1357,12 @@ int LeagueScheduleRowStore_AddChunk(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)node + 8) = ((LeagueScheduleRowStore *)arg0)->unk18;
+    *(void **)((char *)node + 4) = ((LeagueScheduleRowStore *)arg0)->obj10;
+    *(void **)((char *)((LeagueScheduleRowStore *)arg0)->unk18 + 4) = node;
+    ((LeagueScheduleRowStore *)arg0)->unk18 = node;
+    ((LeagueScheduleRowStore *)arg0)->unk8 += 1;
+    ((LeagueScheduleRowStore *)arg0)->unkC = 0;
     return 1;
 }
 
@@ -1830,10 +1839,18 @@ void LeagueSchedule_MakeRounds(void * self_) {
 extern void *lbl_1_data_12C6F0[];
 void *LeaguePairList_Create(void *);
 void *LeaguePairList_CreateEnd(void *);
+typedef struct LeaguePairList {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ void *unk4;
+    /* 0008 */ void *unk8;
+    /* 000C */ int unkC;
+    /* 0010 */ u8 pad10[0x8];
+    /* 0018 */ int unk18;
+} LeaguePairList;
 void *LeaguePairList_Create(void *arg0) {
     *(void **)arg0 = ((unsigned int *)lbl_1_data_12C6F0);
-    LeaguePairList_CreateEnd((char *)arg0 + 4);
-    *(int *)((char *)arg0 + 0x18) = 0;
+    LeaguePairList_CreateEnd((u8 *)&((LeaguePairList *)arg0)->unk4);
+    ((LeaguePairList *)arg0)->unk18 = 0;
     return arg0;
 }
 
@@ -1842,8 +1859,8 @@ void LeaguePairList_InitLink(void *);
 void *LeaguePairList_CreateEnd(void *arg0) {
     LeaguePairList_InitLink(arg0);
     *(void **)arg0 = ((unsigned char *)lbl_1_data_12C700);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    ((LeaguePairList *)arg0)->unk8 = arg0;
+    ((LeaguePairList *)arg0)->unk4 = arg0;
     return arg0;
 }
 
@@ -1872,9 +1889,9 @@ void *LeaguePairList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((unsigned int *)lbl_1_data_12C6F0);
         LeaguePairList_Clear(arg0);
-        *(int *)((char *)arg0 + 8) = 0;
-        *(int *)((char *)arg0 + 0xc) = 0;
-        LeaguePairList_DestroyEnd((s32)((char *)arg0 + 4), -1);
+        *(int *)((u8 *)&((LeaguePairList *)arg0)->unk8) = 0;
+        ((LeaguePairList *)arg0)->unkC = 0;
+        LeaguePairList_DestroyEnd((s32)((u8 *)&((LeaguePairList *)arg0)->unk4), -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -1892,7 +1909,7 @@ void LeaguePairList_Clear(void *arg0) {
 #pragma cplusplus on
 extern "C" void LeaguePairList_RemoveLast(void *arg0) {
     s32 *list = (s32 *)arg0;
-    u8 *sentinel = (u8 *)list + 4;
+    u8 *sentinel = (u8 *)&((LeaguePairList *)list)->unk4;
     u8 *node = (u8 *)list[2];
     *(u8 **)(*(u8 **)(node + 4) + 8) = sentinel;
     list[2] = *(s32 *)(list[2] + 4);
@@ -1909,11 +1926,11 @@ extern "C" void LeaguePairList_Add(u8 *arg0, const Pair3AB *arg1) {
     if (node != 0) {
         node = LeaguePairList_CreateLink(node, *arg1);
     }
-    *(void **)((u8 *)node + 4) = *(void **)(arg0 + 8);
-    *(void **)((u8 *)node + 8) = arg0 + 4;
-    *(void **)(*(u8 **)(arg0 + 8) + 8) = node;
-    *(void **)(arg0 + 8) = node;
-    *(s32 *)(arg0 + 0x18) += 1;
+    *(void **)((u8 *)node + 4) = ((LeaguePairList *)arg0)->unk8;
+    *(void **)((u8 *)node + 8) = (u8 *)&((LeaguePairList *)arg0)->unk4;
+    *(void **)(((u8 *)((LeaguePairList *)arg0)->unk8) + 8) = node;
+    ((LeaguePairList *)arg0)->unk8 = node;
+    *(s32 *)((u8 *)&((LeaguePairList *)arg0)->unk18) += 1;
 }
 
 #pragma cplusplus reset
@@ -1921,9 +1938,9 @@ extern "C" void LeaguePairList_Add(u8 *arg0, const Pair3AB *arg1) {
 void *LeaguePairList_CreateLink(void *arg0, const Pair3AB arg1) {
     LeaguePairList_InitLink(arg0);
     *(void **)arg0 = ((unsigned char *)lbl_1_data_12C700);
-    *(Pair3AB *)((char *)arg0 + 0xc) = arg1;
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    *(Pair3AB *)((u8 *)&((LeaguePairList *)arg0)->unkC) = arg1;
+    ((LeaguePairList *)arg0)->unk8 = arg0;
+    ((LeaguePairList *)arg0)->unk4 = arg0;
     return arg0;
 }
 
@@ -2033,7 +2050,7 @@ s32 LeaguePairList_GetNextLink(void *arg0) {
 }
 
 void *LeaguePairList_GetLinkValue(void *arg0) {
-    return (char *)arg0 + 0xC;
+    return (u8 *)&((LeaguePairList *)arg0)->unkC;
 }
 
 void *TeamList_DestroyLink(void *arg0, int arg1) {

@@ -863,25 +863,35 @@ extern void *lbl_1_data_151A00[];
 extern void *lbl_1_data_151A0C[];
 #pragma cplusplus reset
 
+typedef struct CalendarMenu {
+    /* 0000 */ u8 pad0[0x2BB0];
+    /* 2BB0 */ void *unk2BB0;
+    /* 2BB4 */ void *unk2BB4;
+    /* 2BB8 */ s32 unk2BB8;
+    /* 2BBC */ void *unk2BBC;
+    /* 2BC0 */ void *unk2BC0;
+    /* 2BC4 */ u8 obj2BC4[0x1C];
+    /* 2BE0 */ s32 unk2BE0;
+} CalendarMenu;
 /* Starts the calendar screen on which days are skipped. */
 void *CalendarMenu_Create(void *arg0) {
     u8 *p = arg0;
     CalendarBaseMenu_Create(p);
     *(void **)p = ((u32 *)lbl_1_data_151A18);
     *(Unk5DD540_vec *)(p + 0x2BA4) = state151940;
-    *(s32 *)(p + 0x2BB0) = 0;
-    *(s32 *)(p + 0x2BB4) = 0;
-    *(s32 *)(p + 0x2BB8) = 0;
-    *(s32 *)(p + 0x2BBC) = 0;
-    *(s32 *)(p + 0x2BC0) = 0;
-    SlideGroup_Create(p + 0x2BC4);
-    *(s32 *)(p + 0x2BE0) = 0;
+    *(s32 *)((u8 *)&((CalendarMenu *)p)->unk2BB0) = 0;
+    *(s32 *)((u8 *)&((CalendarMenu *)p)->unk2BB4) = 0;
+    ((CalendarMenu *)p)->unk2BB8 = 0;
+    *(s32 *)((u8 *)&((CalendarMenu *)p)->unk2BBC) = 0;
+    *(s32 *)((u8 *)&((CalendarMenu *)p)->unk2BC0) = 0;
+    SlideGroup_Create(((CalendarMenu *)p)->obj2BC4);
+    ((CalendarMenu *)p)->unk2BE0 = 0;
     return arg0;
 }
 
 void *CalendarMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        SlideGroup_Destroy((u8 *)arg0 + 0x2BC4, -1);
+        SlideGroup_Destroy(((CalendarMenu *)arg0)->obj2BC4, -1);
         CalendarBaseMenu_Destroy((s32)arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -893,20 +903,20 @@ void *CalendarMenu_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" void CalendarMenu_Release(void *arg0) {
     Obj5DBED8 *p;
-    p = *(Obj5DBED8 **)((u8 *)arg0 + 0x2BC0);
+    p = ((Obj5DBED8 *)((CalendarMenu *)arg0)->unk2BC0);
     if (p != 0) {
         delete p;
-        *(void **)((u8 *)arg0 + 0x2BC0) = 0;
+        ((CalendarMenu *)arg0)->unk2BC0 = 0;
     }
-    p = *(Obj5DBED8 **)((u8 *)arg0 + 0x2BBC);
+    p = ((Obj5DBED8 *)((CalendarMenu *)arg0)->unk2BBC);
     if (p != 0) {
         delete p;
-        *(void **)((u8 *)arg0 + 0x2BBC) = 0;
+        ((CalendarMenu *)arg0)->unk2BBC = 0;
     }
-    p = *(Obj5DBED8 **)((u8 *)arg0 + 0x2BB8);
+    p = *(Obj5DBED8 **)((u8 *)&((CalendarMenu *)arg0)->unk2BB8);
     if (p != 0) {
         delete p;
-        *(void **)((u8 *)arg0 + 0x2BB8) = 0;
+        *(void **)((u8 *)&((CalendarMenu *)arg0)->unk2BB8) = 0;
     }
     CalendarBaseMenu_Release(arg0);
 }
@@ -979,7 +989,7 @@ extern "C" void CalendarMenu_SetSkipQuestion(void *arg0, s32 arg1) {
     GlyphText_AppendString(buf, Text_GetSeasonText(2, 0));
     GlyphText_AppendNumber(buf, b, 0);
     GlyphText_AppendString(buf, Text_GetSeasonText(2, 1));
-    YesNoWindow_SetText(*(void **)((u8 *)arg0 + 0x2BBC), fn_1_55BD60(buf), 1, 0, 0x19);
+    YesNoWindow_SetText(((CalendarMenu *)arg0)->unk2BBC, fn_1_55BD60(buf), 1, 0, 0x19);
     GlyphText_Destroy(buf, -1);
 }
 
@@ -1042,11 +1052,11 @@ extern "C" void CalendarMenu_UpdateMonthView(u8 *self) {
     if (Input_IsCancelPressed(0) != 0) {
         SeasonScreen_FinishWithSound(self, 0, 1);
     } else if (Input_IsDeletePressed(0) != 0) {
-        if (CalendarMonth_IsCursorOnDay((u8 *)(*(void **)(self + 0x2BB4)), 0) != 0) {
-            (*(Btn5DE97C **)(self + 0x2BB8))->q10(0);
-            CalendarMonth_SetActive(*(void **)(self + 0x2BB4), 0);
+        if (CalendarMonth_IsCursorOnDay((u8 *)(((CalendarMenu *)self)->unk2BB4), 0) != 0) {
+            (*(Btn5DE97C **)((u8 *)&((CalendarMenu *)self)->unk2BB8))->q10(0);
+            CalendarMonth_SetActive(((CalendarMenu *)self)->unk2BB4, 0);
             ((void (*)(void *, s32))CalendarBaseMenu_ShowGamesPane)(self, 1);
-            ((void (*)(void *, s32))CalendarBaseMenu_FillDayGames)(self, CalendarMonth_GetChosenDate(*(void **)(self + 0x2BB4)));
+            ((void (*)(void *, s32))CalendarBaseMenu_FillDayGames)(self, CalendarMonth_GetChosenDate(((CalendarMenu *)self)->unk2BB4));
             CalendarBaseMenu_ShowGamesHelp(self);
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             CalendarMenu_SetStep((Obj5DECAC *)self, *(Obj5DECAC_PMF *)&state15194C);
@@ -1054,31 +1064,31 @@ extern "C" void CalendarMenu_UpdateMonthView(u8 *self) {
     } else if (Input_IsAcceptPressed(0) != 0) {
             s32 done = 0;
             if (((Self5DE97C *)self)->q108() != 0) {
-                MessageWindow_SetText(*(void **)(self + 0x2BC0), Text_GetSeasonText(2, 5), 1);
+                MessageWindow_SetText(((CalendarMenu *)self)->unk2BC0, Text_GetSeasonText(2, 5), 1);
                 done = 1;
             } else if (((Self5DE97C *)self)->q10C() == 0) {
-                MessageWindow_SetText(*(void **)(self + 0x2BC0), Text_GetSeasonText(2, 4), 1);
+                MessageWindow_SetText(((CalendarMenu *)self)->unk2BC0, Text_GetSeasonText(2, 4), 1);
                 done = 1;
             } else if (Season_IsInPeriod((Obj5D644C *)Season_GetCalendar(), 0x1D, Season_GetToday()) == 0) {
-                MessageWindow_SetText(*(void **)(self + 0x2BC0), Text_GetSeasonText(2, 3), 1);
+                MessageWindow_SetText(((CalendarMenu *)self)->unk2BC0, Text_GetSeasonText(2, 3), 1);
                 done = 1;
-            } else if (CalendarMonth_CanSkipToChosenDay(*(void **)(self + 0x2BB4)) != 0) {
-                CalendarMenu_SetSkipQuestion(self, CalendarMonth_GetChosenDate(*(void **)(self + 0x2BB4)));
-                YesNoWindow_Open(*(void **)(self + 0x2BBC), 1, 1);
-                CalendarMonth_SetActive(*(void **)(self + 0x2BB4), 0);
+            } else if (CalendarMonth_CanSkipToChosenDay(((CalendarMenu *)self)->unk2BB4) != 0) {
+                CalendarMenu_SetSkipQuestion(self, CalendarMonth_GetChosenDate(((CalendarMenu *)self)->unk2BB4));
+                YesNoWindow_Open(((CalendarMenu *)self)->unk2BBC, 1, 1);
+                CalendarMonth_SetActive(((CalendarMenu *)self)->unk2BB4, 0);
                 CalendarMenu_SetStep((Obj5DECAC *)self, *(Obj5DECAC_PMF *)&state151958);
             } else {
                 Sound_PlayEffect(Engine_GetSound(), 0x1003);
             }
             if (done != 0) {
-                MessageWindow_Open(*(void **)(self + 0x2BC0), 1, 1);
-                CalendarMonth_SetActive(*(void **)(self + 0x2BB4), 0);
+                MessageWindow_Open(((CalendarMenu *)self)->unk2BC0, 1, 1);
+                CalendarMonth_SetActive(((CalendarMenu *)self)->unk2BB4, 0);
                 CalendarMenu_SetStep((Obj5DECAC *)self, *(Obj5DECAC_PMF *)&state151964);
             }
     } else if (Input_IsPressed(0, 0xC) != 0) {
-        CalendarMonth_SetActive(*(void **)(self + 0x2BB4), 0);
-        CalendarList_SetVisible(*(void **)(self + 0x2BB0), 1);
-        SlideGroup_StartAll(self + 0x2BC4, 1, 3, 0, 5);
+        CalendarMonth_SetActive(((CalendarMenu *)self)->unk2BB4, 0);
+        CalendarList_SetVisible(((CalendarMenu *)self)->unk2BB0, 1);
+        SlideGroup_StartAll(((CalendarMenu *)self)->obj2BC4, 1, 3, 0, 5);
         Sound_PlayEffect(Engine_GetSound(), 0x100D);
         CalendarMenu_SetStep((Obj5DECAC *)self, *(Obj5DECAC_PMF *)&state151970);
     }
@@ -1098,24 +1108,24 @@ int CalendarMenu_CanSkipFrom(void) { return 1; }
 
 void CalendarMenu_WaitDayAdvance(u8 *arg0) {
     s32 DayAdvance_IsActive(void *);
-    if (DayAdvance_IsActive(*(void **)(arg0 + 0x2BE0)) == 0) {
+    if (DayAdvance_IsActive(*(void **)((u8 *)&((CalendarMenu *)arg0)->unk2BE0)) == 0) {
         SeasonScreen_FinishWithSound(arg0, 1, 0);
     }
 }
 
 #pragma cplusplus on
 extern "C" void CalendarMenu_SlideToListView(u8 *arg0) {
-    SlideGroup_Update(arg0 + 0x2BC4);
+    SlideGroup_Update(((CalendarMenu *)arg0)->obj2BC4);
     if (SlideGroup_IsOver(arg0 + 0x2BC4)) {
         CalendarMenu_SetStep((Obj5DECAC *)arg0, *(Obj5DECAC_PMF *)&state151988);
     }
 }
 
 extern "C" void CalendarMenu_SlideToMonthView(u8 *arg0) {
-    SlideGroup_Update(arg0 + 0x2BC4);
+    SlideGroup_Update(((CalendarMenu *)arg0)->obj2BC4);
     if (SlideGroup_IsOver(arg0 + 0x2BC4)) {
         CalendarMenu_SetStep((Obj5DECAC *)arg0, *(Obj5DECAC_PMF *)&state151994);
-        CalendarList_SetVisible(*(void **)(arg0 + 0x2BB0), 0);
+        CalendarList_SetVisible(((CalendarMenu *)arg0)->unk2BB0, 0);
     }
 }
 #pragma cplusplus on
@@ -1146,35 +1156,35 @@ s32 Input_IsCancelPressed(s32);
 
 /* Handles the buttons of the calendar while it shows the list of matches. */
 extern "C" void CalendarMenu_UpdateListView(u8 *self) {
-    if ((*(Win5DEDFC **)(self + 0x2BB0))->q3C() == 0) {
+    if ((((Win5DEDFC *)((CalendarMenu *)self)->unk2BB0))->q3C() == 0) {
         if (Input_IsAcceptPressed(0) != 0) {
             s32 done = 0;
             if (((Self5DEDFC *)self)->q108() != 0) {
-                MessageWindow_SetText(*(void **)(self + 0x2BC0), Text_GetSeasonText(2, 5), 1);
+                MessageWindow_SetText(((CalendarMenu *)self)->unk2BC0, Text_GetSeasonText(2, 5), 1);
                 done = 1;
             } else if (((Self5DEDFC *)self)->q10C() == 0) {
-                MessageWindow_SetText(*(void **)(self + 0x2BC0), Text_GetSeasonText(2, 4), 1);
+                MessageWindow_SetText(((CalendarMenu *)self)->unk2BC0, Text_GetSeasonText(2, 4), 1);
                 done = 1;
             } else if (Season_IsInPeriod((Obj5D644C *)Season_GetCalendar(), 0x1D, Season_GetToday()) == 0) {
-                MessageWindow_SetText(*(void **)(self + 0x2BC0), Text_GetSeasonText(2, 3), 1);
+                MessageWindow_SetText(((CalendarMenu *)self)->unk2BC0, Text_GetSeasonText(2, 3), 1);
                 done = 1;
-            } else if (CalendarList_IsChosenAhead(*(void **)(self + 0x2BB0)) != 0) {
-                CalendarMenu_SetSkipQuestion(self, CalendarList_GetChosenDay(*(void **)(self + 0x2BB0)));
-                YesNoWindow_Open(*(void **)(self + 0x2BBC), 1, 1);
-                ScrollList_SetCursorStill(*(void **)(self + 0x2BB0), 1);
+            } else if (CalendarList_IsChosenAhead(((CalendarMenu *)self)->unk2BB0) != 0) {
+                CalendarMenu_SetSkipQuestion(self, CalendarList_GetChosenDay(((CalendarMenu *)self)->unk2BB0));
+                YesNoWindow_Open(((CalendarMenu *)self)->unk2BBC, 1, 1);
+                ScrollList_SetCursorStill(((CalendarMenu *)self)->unk2BB0, 1);
                 CalendarMenu_SetStep((Obj5DECAC *)self, *(Obj5DECAC_PMF *)&state1519A0);
             } else {
                 Sound_PlayEffect(Engine_GetSound(), 0x1003);
             }
             if (done != 0) {
-                MessageWindow_Open(*(void **)(self + 0x2BC0), 1, 1);
-                ScrollList_SetCursorStill(*(void **)(self + 0x2BB0), 1);
+                MessageWindow_Open(((CalendarMenu *)self)->unk2BC0, 1, 1);
+                ScrollList_SetCursorStill(((CalendarMenu *)self)->unk2BB0, 1);
                 CalendarMenu_SetStep((Obj5DECAC *)self, *(Obj5DECAC_PMF *)&state1519AC);
             }
         } else if (Input_IsCancelPressed(0) != 0 || Input_IsPressed(0, 0xA) != 0) {
-            (*(Btn5DEDFC **)(self + 0x2BB8))->q10(1);
-            CalendarMonth_SetActive(*(void **)(self + 0x2BB4), 1);
-            SlideGroup_StartAll(self + 0x2BC4, 2, 2, 0, 5);
+            (*(Btn5DEDFC **)((u8 *)&((CalendarMenu *)self)->unk2BB8))->q10(1);
+            CalendarMonth_SetActive(((CalendarMenu *)self)->unk2BB4, 1);
+            SlideGroup_StartAll(((CalendarMenu *)self)->obj2BC4, 2, 2, 0, 5);
             CalendarMenu_SetStep((Obj5DECAC *)self, *(Obj5DECAC_PMF *)&state1519B8);
             Sound_PlayEffect(Engine_GetSound(), 0x100D);
         }
@@ -1225,15 +1235,15 @@ extern "C" void CalendarMenu_WaitMonthSkipAnswer(Obj5DE6C4 *arg0) {
 #pragma cplusplus reset
 
 extern "C" void CalendarMenu_WaitMonthMessage(void *arg0) {
-    if (Window_IsMoving(*(void **)((u8 *)arg0 + 0x2BC0)) == 0) {
-        CalendarMonth_SetActive(*(void **)((u8 *)arg0 + 0x2BB4), 1);
+    if (Window_IsMoving(((CalendarMenu *)arg0)->unk2BC0) == 0) {
+        CalendarMonth_SetActive(((CalendarMenu *)arg0)->unk2BB4, 1);
         CalendarMenu_SetStep((Obj5DECAC *)arg0, *(Obj5DECAC_PMF *)&(*(Unk5DD540_vec *)lbl_1_data_1519F4));
     }
 }
 
 extern "C" void CalendarMenu_WaitListMessage(u8 *arg0) {
-    if (Window_IsMoving(*(void **)(arg0 + 0x2BC0)) == 0) {
-        ScrollList_SetCursorStill(*(void **)(arg0 + 0x2BB0), 0);
+    if (Window_IsMoving(((CalendarMenu *)arg0)->unk2BC0) == 0) {
+        ScrollList_SetCursorStill(((CalendarMenu *)arg0)->unk2BB0, 0);
         CalendarMenu_SetStep((Obj5DECAC *)arg0, *(Obj5DECAC_PMF *)&(*(Unk5DD540_vec *)lbl_1_data_151A00));
     }
 }
@@ -1242,8 +1252,8 @@ extern "C" void CalendarMenu_WaitDayGamesClose(Obj5DBC58 *arg0) {
     extern s32 Input_IsCancelPressed(s32);
     extern s32 Input_IsDeletePressed(s32);
     if (Input_IsCancelPressed(0) != 0 || Input_IsDeletePressed(0) != 0) {
-        (*(VObj5DF48C **)((u8 *)arg0 + 0x2BB8))->vf10(1);
-        CalendarMonth_SetActive(*(void **)((u8 *)arg0 + 0x2BB4), 1);
+        (*(VObj5DF48C **)((u8 *)&((CalendarMenu *)arg0)->unk2BB8))->vf10(1);
+        CalendarMonth_SetActive(((CalendarMenu *)arg0)->unk2BB4, 1);
         CalendarBaseMenu_ShowGamesPane(arg0, 0);
         arg0->vfF0();
         Sound_PlayEffect(Engine_GetSound(), 0x1002);

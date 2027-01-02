@@ -526,6 +526,10 @@ struct Vec4_5340CC {
     inline Vec4_5340CC() { x = y = z = 0.0f; w = 1.0f; }
 } __attribute__((aligned(16)));
 struct Anim_5340CC { u16 id, frame; };
+typedef struct Set {
+    /* 0000 */ u8 pad0[0x250];
+    /* 0250 */ u8 obj250[0x4];
+} Set;
 static inline void Set_5340CC(u8 *obj, const Anim_5340CC *p, s32 a, s32 b) {
     if (p->id == 0xFFFF) {
         (void)obj;
@@ -533,7 +537,7 @@ static inline void Set_5340CC(u8 *obj, const Anim_5340CC *p, s32 a, s32 b) {
         if (p->id != FieldModel_GetMotion(obj, a, b)) {
             FieldModel_StartMotion(obj, p->id, a, b);
         }
-        Anim_SetFrame(p->frame / 100.0f, obj + 0x250, a, b);
+        Anim_SetFrame(p->frame / 100.0f, ((Set *)obj)->obj250, a, b);
     }
 }
 extern "C" void Model_SetPosition(void *, void *);
@@ -573,7 +577,7 @@ static inline void Set_53428C(u8 *obj, const Anim_53428C *p, s32 a, s32 b) {
         if (p->id != FieldModel_GetMotion(obj, a, b)) {
             FieldModel_StartMotion(obj, p->id, a, b);
         }
-        Anim_SetFrame(p->frame / 100.0f, obj + 0x250, a, b);
+        Anim_SetFrame(p->frame / 100.0f, ((Set *)obj)->obj250, a, b);
     }
 }
 extern "C" void Model_SetPosition(void *, void *);
@@ -612,7 +616,7 @@ static inline void Set_53444C(u8 *obj, const Anim_53444C *p, s32 a, s32 b) {
         if (p->id != FieldModel_GetMotion(obj, a, b)) {
             FieldModel_StartMotion(obj, p->id, a, b);
         }
-        Anim_SetFrame(p->frame / 100.0f, obj + 0x250, a, b);
+        Anim_SetFrame(p->frame / 100.0f, ((Set *)obj)->obj250, a, b);
     }
 }
 extern "C" void Model_SetPosition(void *, void *);
@@ -927,7 +931,7 @@ static inline void Set_5356B0(u8 *obj, const Anim_5356B0 *p, s32 a, s32 b) {
         if (p->id != FieldModel_GetMotion(obj, a, b)) {
             FieldModel_StartMotion(obj, p->id, a, b);
         }
-        Anim_SetFrame(p->frame / 100.0f, obj + 0x250, a, b);
+        Anim_SetFrame(p->frame / 100.0f, ((Set *)obj)->obj250, a, b);
     }
 }
 #pragma ppc_iro_level 0
@@ -957,7 +961,7 @@ static inline void Set_5357F4(u8 *obj, const Anim_5357F4 *p, s32 a, s32 b) {
         if (p->id != FieldModel_GetMotion(obj, a, b)) {
             FieldModel_StartMotion(obj, p->id, a, b);
         }
-        Anim_SetFrame(p->frame / 100.0f, obj + 0x250, a, b);
+        Anim_SetFrame(p->frame / 100.0f, ((Set *)obj)->obj250, a, b);
     }
 }
 extern "C" void Model_GetBoneTransform(void *, void *, s32);

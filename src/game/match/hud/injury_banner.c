@@ -246,20 +246,25 @@ extern "C" void *InjuryBanner_New(void *arg0) {
 }
 #pragma cplusplus reset
 
+typedef struct InjuryBanner {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ void *unkDC;
+    /* 00E0 */ void *unkE0;
+} InjuryBanner;
 #pragma cplusplus on
 /* Frees the banner about an injured player. */
 extern "C" void *InjuryBanner_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VCallObj96324 *obj = *(VCallObj96324 **)((char *)arg0 + 0xDC);
+        VCallObj96324 *obj = ((VCallObj96324 *)((InjuryBanner *)arg0)->unkDC);
         *(void **)arg0 = ((u8 *)lbl_1_data_B5C0);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((char *)arg0 + 0xDC) = 0;
+            ((InjuryBanner *)arg0)->unkDC = 0;
         }
-        obj = *(VCallObj96324 **)((char *)arg0 + 0xE0);
+        obj = ((VCallObj96324 *)((InjuryBanner *)arg0)->unkE0);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((char *)arg0 + 0xE0) = 0;
+            ((InjuryBanner *)arg0)->unkE0 = 0;
         }
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -632,11 +637,11 @@ extern "C" void InjuryBanner_ShowResult(Banner_A2EE8 *self, u16 *name, s32 kind,
 #pragma cplusplus on
 /* Shows the banner about an injured player. */
 extern "C" void InjuryBanner_Show(void *arg0) {
-    VCallObjA3C48 *a = *(VCallObjA3C48 **)((char *)arg0 + 0xDC);
+    VCallObjA3C48 *a = ((VCallObjA3C48 *)((InjuryBanner *)arg0)->unkDC);
     if (a != 0) {
         a->vf10(1);
     }
-    VCallObjA3C48 *b = *(VCallObjA3C48 **)((char *)arg0 + 0xE0);
+    VCallObjA3C48 *b = ((VCallObjA3C48 *)((InjuryBanner *)arg0)->unkE0);
     if (b != 0) {
         b->vf10(1);
     }
@@ -695,15 +700,19 @@ void *FrontLayer_New(void *arg0) {
     return lbl_1_bss_78D8[0];
 }
 
+typedef struct FrontLayer {
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ void *unk38;
+} FrontLayer;
 #pragma cplusplus on
 /* Frees the layer in front of everything. */
 extern "C" void *FrontLayer_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VCallObj96324 *obj = *(VCallObj96324 **)((char *)arg0 + 0x38);
+        VCallObj96324 *obj = ((VCallObj96324 *)((FrontLayer *)arg0)->unk38);
         *(void **)arg0 = ((u8 *)lbl_1_data_B620);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((char *)arg0 + 0x38) = 0;
+            ((FrontLayer *)arg0)->unk38 = 0;
         }
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -718,7 +727,7 @@ extern "C" void *FrontLayer_Destroy(void *arg0, s32 arg1) {
 void FrontLayer_BringToFront(void *arg0) {
     void *b;
     void *a = Engine_GetRootNode();
-    b = M2C_FIELD(arg0, void **, 0x38);
+    b = ((FrontLayer *)arg0)->unk38;
     Screen_DetachNode(b);
     if (a != 0) {
         Screen_InsertNode(b, a, -1);

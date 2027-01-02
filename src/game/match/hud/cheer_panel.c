@@ -18,15 +18,31 @@ typedef struct CheerPanel {
     /* 038 */ s32 unk38;
     /* 03C */ s32 unk3C;
     /* 040 */ f32 unk40;
-    u8 pad44[0x4];
+    /* 0044 */ f32 unk44;
     /* 048 */ s32 unk48;
     /* 04C */ s32 unk4C;
     /* 050 */ s32 unk50;
     /* 054 */ s32 unk54;
     /* 058 */ u8 unk58;
-    u8 pad59[0x407];
+    /* 0059 */ u8 pad59[0x3];
+    /* 005C */ s32 unk5C;
+    /* 0060 */ u8 obj60[0xE0];
+    /* 0140 */ u8 obj140[0x100];
+    /* 0240 */ void *unk240;
+    /* 0244 */ u8 pad244[0xC];
+    /* 0250 */ u8 obj250[0x100];
+    /* 0350 */ void *unk350;
+    /* 0354 */ u8 pad354[0xC];
+    /* 0360 */ u8 obj360[0x100];
     /* 460 */ void *unk460;
-    u8 pad464[0x4EC];
+    /* 0464 */ u8 pad464[0xC];
+    /* 0470 */ u8 obj470[0xE0];
+    /* 0550 */ u8 obj550[0xE0];
+    /* 0630 */ u8 obj630[0x100];
+    /* 0730 */ u8 obj730[0x100];
+    /* 0830 */ u8 obj830[0x100];
+    /* 0930 */ u8 obj930[0x4];
+    /* 0934 */ u8 pad934[0x1C];
 } CheerPanel;
 static inline f32 Rate8DF28(const f32 *k, f32 t, f32 start, f32 end) {
     f32 len;
@@ -231,28 +247,28 @@ void *CheerPanel_Create(void *self, int mode) {
     s32 zero = 0;
     UpdateTask_Create(self);
     *(void **)p = ((u8 *)lbl_1_data_9CB0);
-    *(s32 *)(p + 0x38) = 5;
-    *(s32 *)(p + 0x3C) = zero;
-    *(f32 *)(p + 0x40) = 0.0f;
-    *(f32 *)(p + 0x44) = 1.0f;
-    *(s32 *)(p + 0x48) = 4;
-    *(s32 *)(p + 0x4C) = 10;
-    *(s32 *)(p + 0x50) = zero;
-    *(s32 *)(p + 0x54) = 2;
+    ((CheerPanel *)p)->unk38 = 5;
+    ((CheerPanel *)p)->unk3C = zero;
+    ((CheerPanel *)p)->unk40 = 0.0f;
+    ((CheerPanel *)p)->unk44 = 1.0f;
+    ((CheerPanel *)p)->unk48 = 4;
+    ((CheerPanel *)p)->unk4C = 10;
+    ((CheerPanel *)p)->unk50 = zero;
+    ((CheerPanel *)p)->unk54 = 2;
     p[0x58] = zero;
-    *(s32 *)(p + 0x5C) = mode;
-    Pane_Create(p + 0x60);
-    Picture_Create(p + 0x140);
-    *(void **)(p + 0x240) = 0;
-    Picture_Create(p + 0x250);
-    *(void **)(p + 0x350) = 0;
-    Picture_Create(p + 0x360);
-    Pane_Create(p + 0x470);
-    Pane_Create(p + 0x550);
-    Picture_Create(p + 0x630);
-    Picture_Create(p + 0x730);
-    Picture_Create(p + 0x830);
-    SlideGroup_Create(p + 0x930);
+    ((CheerPanel *)p)->unk5C = mode;
+    Pane_Create(((CheerPanel *)p)->obj60);
+    Picture_Create(((CheerPanel *)p)->obj140);
+    ((CheerPanel *)p)->unk240 = 0;
+    Picture_Create(((CheerPanel *)p)->obj250);
+    ((CheerPanel *)p)->unk350 = 0;
+    Picture_Create(((CheerPanel *)p)->obj360);
+    Pane_Create(((CheerPanel *)p)->obj470);
+    Pane_Create(((CheerPanel *)p)->obj550);
+    Picture_Create(((CheerPanel *)p)->obj630);
+    Picture_Create(((CheerPanel *)p)->obj730);
+    Picture_Create(((CheerPanel *)p)->obj830);
+    SlideGroup_Create(((CheerPanel *)p)->obj930);
     return self;
 }
 
@@ -261,32 +277,32 @@ void *CheerPanel_Create(void *self, int mode) {
 extern "C" void *CheerPanel_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         u8 *p = (u8 *)arg0;
-        VCallObj89274 *a = *(VCallObj89274 **)(p + 0x240);
+        VCallObj89274 *a = ((VCallObj89274 *)((CheerPanel *)p)->unk240);
         *(void **)arg0 = ((u8 *)lbl_1_data_9CB0);
         if (a != 0) {
             if (a != 0) a->vf08(1);
-            *(void **)(p + 0x240) = 0;
+            ((CheerPanel *)p)->unk240 = 0;
         }
-        VCallObj89274 *b = *(VCallObj89274 **)(p + 0x350);
+        VCallObj89274 *b = ((VCallObj89274 *)((CheerPanel *)p)->unk350);
         if (b != 0) {
             if (b != 0) b->vf08(1);
-            *(void **)(p + 0x350) = 0;
+            ((CheerPanel *)p)->unk350 = 0;
         }
-        VCallObj89274 *c = *(VCallObj89274 **)(p + 0x460);
+        VCallObj89274 *c = ((VCallObj89274 *)((CheerPanel *)p)->unk460);
         if (c != 0) {
             if (c != 0) c->vf08(1);
-            *(void **)(p + 0x460) = 0;
+            ((CheerPanel *)p)->unk460 = 0;
         }
-        SlideGroup_Destroy(p + 0x930, -1);
-        Picture_Destroy(p + 0x830, -1);
-        Picture_Destroy(p + 0x730, -1);
-        Picture_Destroy(p + 0x630, -1);
-        Pane_Destroy(p + 0x550, -1);
-        Pane_Destroy(p + 0x470, -1);
-        Picture_Destroy(p + 0x360, -1);
-        Picture_Destroy(p + 0x250, -1);
-        Picture_Destroy(p + 0x140, -1);
-        Pane_Destroy(p + 0x60, -1);
+        SlideGroup_Destroy(((CheerPanel *)p)->obj930, -1);
+        Picture_Destroy(((CheerPanel *)p)->obj830, -1);
+        Picture_Destroy(((CheerPanel *)p)->obj730, -1);
+        Picture_Destroy(((CheerPanel *)p)->obj630, -1);
+        Pane_Destroy(((CheerPanel *)p)->obj550, -1);
+        Pane_Destroy(((CheerPanel *)p)->obj470, -1);
+        Picture_Destroy(((CheerPanel *)p)->obj360, -1);
+        Picture_Destroy(((CheerPanel *)p)->obj250, -1);
+        Picture_Destroy(((CheerPanel *)p)->obj140, -1);
+        Pane_Destroy(((CheerPanel *)p)->obj60, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -316,15 +332,15 @@ extern "C" void CheerPanel_Update(u8 *o) {
     c0:
         ((CheerPanel *)o)->unk58 = 1;
         ((CheerPanel *)o)->unk3C = 0;
-        SlideGroup_StartAll(o + 0x930, 1, 3, 0, 0x1E);
+        SlideGroup_StartAll(((CheerPanel *)o)->obj930, 1, 3, 0, 0x1E);
         ((void (*)(u8 *, s32, s32, s32))CheerPanel_SetPose)(o, ((CheerPanel *)o)->unk50, ((CheerPanel *)o)->unk54, 1);
         CheerPanel_StartMotion((float *)o);
         ((CheerPanel *)o)->unk38 = 1;
         goto end;
     c1:
-        SlideGroup_Update(o + 0x930);
+        SlideGroup_Update(((CheerPanel *)o)->obj930);
         if (SlideGroup_IsOver(o + 0x930) != 0) {
-            ((V_95860 *)(o + 0x360))->set(1);
+            ((V_95860 *)(((CheerPanel *)o)->obj360))->set(1);
             ((CheerPanel *)o)->unk38 = 2;
         }
         goto end;
@@ -340,13 +356,13 @@ extern "C" void CheerPanel_Update(u8 *o) {
         if (++((CheerPanel *)o)->unk3C <= 0xB4) {
             CheerPanel_FadeInText(o, 0.1f);
         } else if (CheerPanel_FadeOutText(o, 0.1f) != 0) {
-            ((V_95860 *)(o + 0x360))->set(0);
-            SlideGroup_StartAll(o + 0x930, 2, 3, 0, 0x1E);
+            ((V_95860 *)(((CheerPanel *)o)->obj360))->set(0);
+            SlideGroup_StartAll(((CheerPanel *)o)->obj930, 2, 3, 0, 0x1E);
             ((CheerPanel *)o)->unk38 = 4;
         }
         goto end;
     c4:
-        SlideGroup_Update(o + 0x930);
+        SlideGroup_Update(((CheerPanel *)o)->obj930);
         if (SlideGroup_IsOver(o + 0x930) != 0) {
             ((CheerPanel *)o)->unk38 = 5;
         }
@@ -383,7 +399,7 @@ s32 CheerPanel_UpdateMotion(float *p) {
 
 /* Cheering character: stays in his place. */
 s32 CheerPanel_MoveStill(u8 *p) {
-    Pane_SetPosXY(p + 0x470, 0.0f, 0.0f);
+    Pane_SetPosXY(((CheerPanel *)p)->obj470, 0.0f, 0.0f);
     return 1;
 }
 
@@ -393,22 +409,22 @@ s32 CheerPanel_MoveHop(void *arg0) {
     u8 *p = arg0;
     f32 k;
     f32 t;
-    f32 x = *(f32 *)(p + 0x40);
+    f32 x = ((CheerPanel *)p)->unk40;
     f32 m = (x > 60.0f) ? 60.0f : x;
     f32 step = 20.0f;
 
     if (m <= step) {
-        Pane_SetPosXY(p + 0x470, 0.0f, -(10.0f * (m / step)));
+        Pane_SetPosXY(((CheerPanel *)p)->obj470, 0.0f, -(10.0f * (m / step)));
     } else if (m <= 40.0f) {
         t = (m - step) / step;
         k = 10.0f;
         t = k * t;
-        Pane_SetPosXY(p + 0x470, 0.0f, -(k - t));
+        Pane_SetPosXY(((CheerPanel *)p)->obj470, 0.0f, -(k - t));
     } else {
-        Pane_SetPosXY(p + 0x470, 0.0f, 0.0f);
+        Pane_SetPosXY(((CheerPanel *)p)->obj470, 0.0f, 0.0f);
     }
     if (m >= 60.0f) {
-        *(f32 *)(p + 0x40) = 0.0f;
+        ((CheerPanel *)p)->unk40 = 0.0f;
         return 1;
     }
     return 0;
@@ -417,17 +433,17 @@ s32 CheerPanel_MoveHop(void *arg0) {
 /* Cheering character: goes ten dots to the left and back. */
 s32 CheerPanel_MoveNudge(void *arg0) {
     u8 *p = arg0;
-    f32 x = *(f32 *)(p + 0x40);
+    f32 x = ((CheerPanel *)p)->unk40;
     f32 m = (x > 20.0f) ? 20.0f : x;
     f32 t;
     if (m <= 10.0f) {
-        Pane_SetPosXY(p + 0x470, -(10.0f * (m / 10.0f)), 0.0f);
+        Pane_SetPosXY(((CheerPanel *)p)->obj470, -(10.0f * (m / 10.0f)), 0.0f);
     } else {
         t = 10.0f * ((m - 10.0f) / 10.0f);
-        Pane_SetPosXY(p + 0x470, -(10.0f - t), 0.0f);
+        Pane_SetPosXY(((CheerPanel *)p)->obj470, -(10.0f - t), 0.0f);
     }
     if (m >= 20.0f) {
-        *(f32 *)(p + 0x40) = 0.0f;
+        ((CheerPanel *)p)->unk40 = 0.0f;
         return 1;
     }
     return 0;
@@ -438,7 +454,7 @@ s32 CheerPanel_MoveNudge(void *arg0) {
 s32 CheerPanel_MoveIn(u8 *p) {
     f32 t = ((CheerPanel *)p)->unk40 > 60.0f ? 60.0f : ((CheerPanel *)p)->unk40;
     f32 rate = t / 60.0f;
-    Pane_SetX(p + 0x470, 256.0f - 256.0f * rate);
+    Pane_SetX(((CheerPanel *)p)->obj470, 256.0f - 256.0f * rate);
     Pane_SetY(p + 0x470, 0.0f);
     return 1.0f == rate;
 }
@@ -447,10 +463,10 @@ s32 CheerPanel_MoveIn(u8 *p) {
 /* Cheering character: leaves to the left in one second. */
 s32 CheerPanel_MoveOut(void *arg0) {
     u8 *p = arg0;
-    f32 x = *(f32 *)(p + 0x40);
+    f32 x = ((CheerPanel *)p)->unk40;
     f32 m = (x > 60.0f) ? 60.0f : x;
     f32 v = m / 60.0f;
-    Pane_SetX(p + 0x470, -(256.0f * v));
+    Pane_SetX(((CheerPanel *)p)->obj470, -(256.0f * v));
     Pane_SetY(p + 0x470, 0.0f);
     return 1.0f == v;
 }
@@ -462,7 +478,7 @@ s32 CheerPanel_FadeInText(u8 *arg0, f32 arg1) {
     if (t > 1.0f) {
         t = 1.0f;
     }
-    Node_SetAlpha((u8 *)self + 0x360, t);
+    Node_SetAlpha(((CheerPanel *)self)->obj360, t);
     Node_SetAlpha(self->unk460, t);
     return 1.0f == t;
 }
@@ -474,7 +490,7 @@ s32 CheerPanel_FadeOutText(u8 *arg0, f32 arg1) {
     if (t < 0.0f) {
         t = 0.0f;
     }
-    Node_SetAlpha((u8 *)self + 0x360, t);
+    Node_SetAlpha(((CheerPanel *)self)->obj360, t);
     Node_SetAlpha(self->unk460, t);
     return 0.0f == t;
 }
@@ -490,11 +506,11 @@ void CheerPanel_Build(void * self_) {
     f32 x, y;
     int box[4];
     f32 rc[4];
-    Screen_AttachNode(self + 0x60, (void *)(*(s32 *)(self + 0x5C)));
-    Screen_AttachNode(self + 0x140, (void *)((self + 0x60)));
+    Screen_AttachNode(((CheerPanel *)self)->obj60, (void *)(((CheerPanel *)self)->unk5C));
+    Screen_AttachNode(((CheerPanel *)self)->obj140, (void *)((self + 0x60)));
     Pane_SetRoot(self + 0x140, 0);
     Picture_Load(self + 0x140, FILE_env_chara_cheer, 0x40000554);
-    Screen_AttachNode(self + 0x550, (void *)((self + 0x60)));
+    Screen_AttachNode(((CheerPanel *)self)->obj550, (void *)((self + 0x60)));
     Pane_SetRoot(self + 0x550, 0);
     Pane_SetRectTransformed(self + 0x550, 1);
     Pane_SetClipping(self + 0x550, 1);
@@ -503,31 +519,31 @@ void CheerPanel_Build(void * self_) {
     y = v[1];
     v = Layout_GetPlace(FILE_env_chara_cheer, 0x40000084);
     Pane_SetTreeRect(self + 0x550, Math_SetRect(rc, x, y, v[0], v[1]));
-    Screen_AttachNode(self + 0x470, (void *)((self + 0x550)));
+    Screen_AttachNode(((CheerPanel *)self)->obj470, (void *)((self + 0x550)));
     Pane_SetRoot(self + 0x470, 0);
     ((V9183CObj *)(self + 0x470))->vf10(1);
-    Screen_AttachNode(self + 0x630, (void *)((self + 0x470)));
+    Screen_AttachNode(((CheerPanel *)self)->obj630, (void *)((self + 0x470)));
     Pane_SetRoot(self + 0x630, 0);
-    Screen_AttachNode(self + 0x730, (void *)((self + 0x470)));
+    Screen_AttachNode(((CheerPanel *)self)->obj730, (void *)((self + 0x470)));
     Pane_SetRoot(self + 0x730, 0);
-    Screen_AttachNode(self + 0x830, (void *)((self + 0x470)));
+    Screen_AttachNode(((CheerPanel *)self)->obj830, (void *)((self + 0x470)));
     Pane_SetRoot(self + 0x830, 0);
-    *(void **)(self + 0x240) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(self + 0x240), FILE_env_chara_cheer, 0x40000954);
-    Screen_AttachNode(self + 0x250, (void *)((self + 0x60)));
+    ((CheerPanel *)self)->unk240 = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup(((CheerPanel *)self)->unk240, FILE_env_chara_cheer, 0x40000954);
+    Screen_AttachNode(((CheerPanel *)self)->obj250, (void *)((self + 0x60)));
     Pane_SetRoot(self + 0x250, 0);
-    Picture_SetData(self + 0x250, SurfBuilder_Build(*(void **)(self + 0x240), 1));
-    *(void **)(self + 0x350) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(self + 0x350), FILE_env_chara_cheer, 0x40000A58);
-    Screen_AttachNode(self + 0x360, (void *)((self + 0x60)));
+    Picture_SetData(self + 0x250, SurfBuilder_Build(((CheerPanel *)self)->unk240, 1));
+    ((CheerPanel *)self)->unk350 = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup(((CheerPanel *)self)->unk350, FILE_env_chara_cheer, 0x40000A58);
+    Screen_AttachNode(((CheerPanel *)self)->obj360, (void *)((self + 0x60)));
     Pane_SetRoot(self + 0x360, 0);
-    Picture_SetData(self + 0x360, SurfBuilder_Build(*(void **)(self + 0x350), 1));
+    Picture_SetData(self + 0x360, SurfBuilder_Build(((CheerPanel *)self)->unk350, 1));
     Node_SetAlpha(self + 0x360, 0.0f);
-    *(void **)(self + 0x460) = Label_Add(self + 0x60, 0x49, 0x24);
-    Pane_SetRoot(*(void **)(self + 0x460), 0);
-    Node_SetAlpha(*(void **)(self + 0x460), 0.0f);
+    ((CheerPanel *)self)->unk460 = Label_Add(self + 0x60, 0x49, 0x24);
+    Pane_SetRoot(((CheerPanel *)self)->unk460, 0);
+    Node_SetAlpha(((CheerPanel *)self)->unk460, 0.0f);
     v = Layout_GetPlace(FILE_env_chara_cheer, 0x40000070);
-    Pane_SetPosXY(*(void **)(self + 0x460), v[0], v[1]);
+    Pane_SetPosXY(((CheerPanel *)self)->unk460, v[0], v[1]);
     Math_SetIntRect(box, 0, 0, 0x200, 0x1C0);
     SlideGroup_AddWithBox(self + 0x930, self + 0x60, box);
     SlideGroup_StartAll(self + 0x930, 1, 3, 0, 0x1E);
@@ -542,13 +558,13 @@ void Math_SetIntRect(int *p, int a, int b, int c, int d) { p[0] = a; p[1] = b; p
 /* Picks who cheers and with which pose. */
 extern "C" void CheerPanel_SetPose(u8 *arg0, s32 arg1, s32 arg2) {
     s32 id = lbl_1_data_9C50[arg1][arg2].file;
-    Picture_Load(arg0 + 0x630, id, lbl_1_data_9C50[arg1][arg2].picture1);
-    Picture_Load(arg0 + 0x730, id, lbl_1_data_9C50[arg1][arg2].picture2);
+    Picture_Load(((CheerPanel *)arg0)->obj630, id, lbl_1_data_9C50[arg1][arg2].picture1);
+    Picture_Load(((CheerPanel *)arg0)->obj730, id, lbl_1_data_9C50[arg1][arg2].picture2);
     if (lbl_1_data_9C50[arg1][arg2].picture3 != 0) {
-        Picture_Load(arg0 + 0x830, id, lbl_1_data_9C50[arg1][arg2].picture3);
+        Picture_Load(((CheerPanel *)arg0)->obj830, id, lbl_1_data_9C50[arg1][arg2].picture3);
         ((VObjB8094Cls *)(arg0 + 0x830))->vf10(1);
     } else {
-        ((VObjB8094Cls *)(arg0 + 0x830))->vf10(0);
+        ((VObjB8094Cls *)(((CheerPanel *)arg0)->obj830))->vf10(0);
     }
 }
 #pragma use_lmw_stmw reset

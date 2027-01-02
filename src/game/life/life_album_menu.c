@@ -32,14 +32,19 @@
 
 /* Life Album Menu: 0x2C70 bytes. */
 typedef struct LifeAlbumMenu {
-    u8 pad0[0x2BD0];
+    /* 0000 */ u8 pad0[0x2BA0];
+    /* 2BA0 */ u8 obj2BA0[0x30];
     /* 2BD0 */ u8 unk2BD0;
     u8 pad2BD1[0x3];
     /* 2BD4 */ s32 unk2BD4;
-    u8 pad2BD8[0x6C];
+    /* 2BD8 */ u8 obj2BD8[0x6C];
     /* 2C44 */ void *cursorFrame;
     /* 2C48 */ void *unk2C48;
-    u8 pad2C4C[0x24];
+    /* 2C4C */ u8 pad2C4C[0xC];
+    /* 2C58 */ u8 obj2C58[0x4];
+    /* 2C5C */ u8 obj2C5C[0x4];
+    /* 2C60 */ u8 obj2C60[0x4];
+    /* 2C64 */ u8 pad2C64[0xC];
 } LifeAlbumMenu;
 #pragma cplusplus on
 struct D890C_Holder {
@@ -443,15 +448,15 @@ void *LifeAlbumMenu_Create(void *arg0) {
     u8 *p;
     SeasonScreen_Create(arg0);
     *(void **)arg0 = lbl_1_data_134660;
-    p = (u8 *)arg0 + 0x2BA0;
+    p = ((LifeAlbumMenu *)arg0)->obj2BA0;
     do {
         Math_ClearVec4(p);
         p += 0x10;
-    } while (p < (u8 *)arg0 + 0x2BD0);
-    ListCursor_Create((u8 *)arg0 + 0x2BD8);
-    *(s32 *)((u8 *)arg0 + 0x2C44) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2C48) = 0;
-    __construct_array((u8 *)arg0 + 0x2C58, LifeCareerCardHolder_InitNull, LifeCareerCardHolder_Destroy, 4, 3);
+    } while (p < (u8 *)&((LifeAlbumMenu *)arg0)->unk2BD0);
+    ListCursor_Create(((LifeAlbumMenu *)arg0)->obj2BD8);
+    *(s32 *)((u8 *)&((LifeAlbumMenu *)arg0)->cursorFrame) = 0;
+    *(s32 *)((u8 *)&((LifeAlbumMenu *)arg0)->unk2C48) = 0;
+    __construct_array(((LifeAlbumMenu *)arg0)->obj2C58, LifeCareerCardHolder_InitNull, LifeCareerCardHolder_Destroy, 4, 3);
     return arg0;
 }
 
@@ -463,8 +468,8 @@ void LifeCareerCardHolder_InitNull(void *arg0) {
 /* Deletes the screen of the finished careers. */
 void *LifeAlbumMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        __destroy_arr((u8 *)arg0 + 0x2C58, LifeCareerCardHolder_Destroy, 4, 3);
-        ListCursor_Destroy((u8 *)arg0 + 0x2BD8, -1);
+        __destroy_arr(((LifeAlbumMenu *)arg0)->obj2C58, LifeCareerCardHolder_Destroy, 4, 3);
+        ListCursor_Destroy(((LifeAlbumMenu *)arg0)->obj2BD8, -1);
         SeasonScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -485,12 +490,12 @@ void LifeAlbumMenu_Init(LifeAlbumMenu *self) {
 #pragma cplusplus on
 /* Frees the cursor and the title of the screen of finished careers. */
 extern "C" void LifeAlbumMenu_Release(LifeAlbumMenu *self) {
-    Obj2C44 *p = *(Obj2C44 **)((u8 *)self + 0x2C44);
+    Obj2C44 *p = ((Obj2C44 *)((LifeAlbumMenu *)self)->cursorFrame);
     if (p != 0) {
         delete p;
         self->cursorFrame = 0;
     }
-    p = *(Obj2C44 **)((u8 *)self + 0x2C48);
+    p = ((Obj2C44 *)((LifeAlbumMenu *)self)->unk2C48);
     if (p != 0) {
         delete p;
         self->unk2C48 = 0;
@@ -504,14 +509,14 @@ extern "C" void LifeAlbumMenu_Release(LifeAlbumMenu *self) {
 /* Hides the cursor while the screen of finished careers comes in. */
 extern "C" void LifeAlbumMenu_OnEnter(void *arg0) {
     fn_1_14348(arg0);
-    (*(Obj2C44 **)((u8 *)arg0 + 0x2C44))->vf10(0);
+    (((Obj2C44 *)((LifeAlbumMenu *)arg0)->cursorFrame))->vf10(0);
 }
 
 #pragma cplusplus on
 /* Shows the cursor when the screen of finished careers is in and lets the reading start. */
 extern "C" void LifeAlbumMenu_EndEnter(void *arg0) {
     SeasonScreen_Refresh(arg0);
-    (*(Obj2C44 **)((u8 *)arg0 + 0x2C44))->vf10(1);
+    (((Obj2C44 *)((LifeAlbumMenu *)arg0)->cursorFrame))->vf10(1);
     LifePastFile_StartLoad(LifePastFile_Get(), 1);
 }
 
@@ -519,7 +524,7 @@ extern "C" void fn_1_17308(void *);
 /* Hides the cursor when the screen of finished careers leaves. */
 extern "C" void LifeAlbumMenu_OnLeave(void *arg0) {
     fn_1_17308(arg0);
-    (*(Obj2C44 **)((u8 *)arg0 + 0x2C44))->vf10(0);
+    (((Obj2C44 *)((LifeAlbumMenu *)arg0)->cursorFrame))->vf10(0);
 }
 
 #pragma cplusplus reset
@@ -595,22 +600,22 @@ extern "C" void LifeAlbumMenu_WaitLoad(u8 *self) {
         p = (u8 *)LifePastFile_Get();
         if (((s32 (*)(s32))LifeAlbumLoader_HasSucceeded)((s32)(p))) {
             if (((s32 (*)(s32))LifeAlbumLoader_HasCareers)((s32)(p))) {
-                LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(self + 0x2C58), 0, (u8 *)((s32)LifePastFile_GetCareer(p, 0)), 0);
-                LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(self + 0x2C5C), 1, (u8 *)((s32)LifePastFile_GetCareer(p, 1)), 0);
-                LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(self + 0x2C60), 2, (u8 *)((s32)LifePastFile_GetCareer(p, 2)), 0);
+                LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(((LifeAlbumMenu *)self)->obj2C58), 0, (u8 *)((s32)LifePastFile_GetCareer(p, 0)), 0);
+                LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(((LifeAlbumMenu *)self)->obj2C5C), 1, (u8 *)((s32)LifePastFile_GetCareer(p, 1)), 0);
+                LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(((LifeAlbumMenu *)self)->obj2C60), 2, (u8 *)((s32)LifePastFile_GetCareer(p, 2)), 0);
             } else {
-                LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(self + 0x2C58), 0, 0, 0);
-                LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(self + 0x2C5C), 1, 0, 0);
-                LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(self + 0x2C60), 2, 0, 0);
+                LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(((LifeAlbumMenu *)self)->obj2C58), 0, 0, 0);
+                LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(((LifeAlbumMenu *)self)->obj2C5C), 1, 0, 0);
+                LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(((LifeAlbumMenu *)self)->obj2C60), 2, 0, 0);
             }
         } else if (((s32 (*)(s32))fn_1_416E00)((s32)(p))) {
-            LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(self + 0x2C58), 0, (u8 *)((s32)LifePastFile_GetCareer(p, 0)), 1);
-            LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(self + 0x2C5C), 1, (u8 *)((s32)LifePastFile_GetCareer(p, 1)), 1);
-            LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(self + 0x2C60), 2, (u8 *)((s32)LifePastFile_GetCareer(p, 2)), 1);
+            LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(((LifeAlbumMenu *)self)->obj2C58), 0, (u8 *)((s32)LifePastFile_GetCareer(p, 0)), 1);
+            LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(((LifeAlbumMenu *)self)->obj2C5C), 1, (u8 *)((s32)LifePastFile_GetCareer(p, 1)), 1);
+            LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(((LifeAlbumMenu *)self)->obj2C60), 2, (u8 *)((s32)LifePastFile_GetCareer(p, 2)), 1);
         } else if (!((s32 (*)(s32))fn_1_416E0C)((s32)(p))) {
-            LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(self + 0x2C58), 0, 0, 0);
-            LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(self + 0x2C5C), 1, 0, 0);
-            LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(self + 0x2C60), 2, 0, 0);
+            LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(((LifeAlbumMenu *)self)->obj2C58), 0, 0, 0);
+            LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(((LifeAlbumMenu *)self)->obj2C5C), 1, 0, 0);
+            LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(((LifeAlbumMenu *)self)->obj2C60), 2, 0, 0);
         }
         LifeAlbumMenu_SetState(self, 1);
     }
@@ -656,19 +661,19 @@ extern s16 lbl_1_bss_13700;
 extern "C" void LifeAlbumMenu_UpdateChoice(u8 *arg0) {
     if (((s32 (*)(void *))LifeAlbumLoader_MustReload)(LifePastFile_Get()) != 0) {
         LifeCareers_ClearAll();
-        LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(arg0 + 0x2C58), 0, 0, 0);
-        LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(arg0 + 0x2C5C), 1, 0, 0);
-        LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(arg0 + 0x2C60), 2, 0, 0);
+        LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(((LifeAlbumMenu *)arg0)->obj2C58), 0, 0, 0);
+        LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(((LifeAlbumMenu *)arg0)->obj2C5C), 1, 0, 0);
+        LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(((LifeAlbumMenu *)arg0)->obj2C60), 2, 0, 0);
         CursorFrame_SetStill(((LifeAlbumMenu *)arg0)->cursorFrame, 1);
         LifeAlbumMenu_SetState(arg0, 0);
     } else if (Input_IsUpPressed(0)) {
-        ListCursor_MoveUp(arg0 + 0x2BD8);
+        ListCursor_MoveUp(((LifeAlbumMenu *)arg0)->obj2BD8);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsDownPressed(0)) {
-        ListCursor_MoveDown(arg0 + 0x2BD8);
+        ListCursor_MoveDown(((LifeAlbumMenu *)arg0)->obj2BD8);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsAcceptPressed(0)) {
-        if (LifeCareerCard_HasCareer(LifeCareerCardHolder_Get(arg0 + ListCursor_GetIndex(arg0 + 0x2BD8) * 4 + 0x2C58)) != 0) {
+        if (LifeCareerCard_HasCareer(LifeCareerCardHolder_Get(arg0 + ListCursor_GetIndex(((LifeAlbumMenu *)arg0)->obj2BD8) * 4 + 0x2C58)) != 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             lbl_1_bss_13700 = ListCursor_GetIndex(arg0 + 0x2BD8);
             ((VObjC0 *)arg0)->vfC0(0x186, 0);
@@ -733,9 +738,9 @@ M2C_UNK LifeAlbumMenu_BuildParts(void *arg0) {
 extern "C" void LifeAlbumMenu_BuildTitle(void *self) {
     u8 *arg0 = (u8 *)self;
     Obj2C44 *obj = (Obj2C44 *)Picture_AddEmpty((void *)Screen_GetLayer(arg0, 0xC));
-    *(Obj2C44 **)(arg0 + 0x2C48) = obj;
+    *(Obj2C44 **)((u8 *)&((LifeAlbumMenu *)arg0)->unk2C48) = obj;
     Picture_Load(obj, lbl_1_data_134618[0], lbl_1_data_134650[0]);
-    (*(Obj2C44 **)(arg0 + 0x2C48))->vf10(1);
+    (((Obj2C44 *)((LifeAlbumMenu *)arg0)->unk2C48))->vf10(1);
 }
 
 #pragma cplusplus on
@@ -764,12 +769,12 @@ extern "C" void LifeAlbumMenu_BuildCards(void *arg0) {
 extern "C" void LifeAlbumMenu_BuildCursor(void *self) {
     u8 *arg0 = (u8 *)self;
     Obj2C44 *obj = (Obj2C44 *)CursorFrame_New((void *)Screen_GetLayer(arg0, 0xD), 0);
-    *(Obj2C44 **)(arg0 + 0x2C44) = obj;
+    *(Obj2C44 **)((u8 *)&((LifeAlbumMenu *)arg0)->cursorFrame) = obj;
     Pane_SetRoot(obj, 0);
-    Pane_SetPos(*(void **)(arg0 + 0x2C44), arg0 + 0x2BA0);
-    CursorFrame_SetSize(*(void **)(arg0 + 0x2C44), 492.0f, (*(f32 *)lbl_1_rodata_29F60));
-    CursorFrame_SetStill(*(void **)(arg0 + 0x2C44), 1);
-    (*(Obj2C44 **)(arg0 + 0x2C44))->vf10(1);
+    Pane_SetPos(((LifeAlbumMenu *)arg0)->cursorFrame, ((LifeAlbumMenu *)arg0)->obj2BA0);
+    CursorFrame_SetSize(((LifeAlbumMenu *)arg0)->cursorFrame, 492.0f, (*(f32 *)lbl_1_rodata_29F60));
+    CursorFrame_SetStill(((LifeAlbumMenu *)arg0)->cursorFrame, 1);
+    (((Obj2C44 *)((LifeAlbumMenu *)arg0)->cursorFrame))->vf10(1);
 }
 #pragma cplusplus reset
 
@@ -777,13 +782,13 @@ void *LifeCareer_Create(u8 *arg0);
 void *LifeCareer_Copy(u8 *arg0, u8 *arg1);
 /* Puts the cursor on the chosen career. */
 void LifeAlbumMenu_PlaceCursor(u8 *arg0) {
-    Pane_SetPos(((LifeAlbumMenu *)arg0)->cursorFrame, arg0 + 0x2BA0 + ListCursor_GetIndex(arg0 + 0x2BD8) * 0x10);
+    Pane_SetPos(((LifeAlbumMenu *)arg0)->cursorFrame, arg0 + 0x2BA0 + ListCursor_GetIndex(((LifeAlbumMenu *)arg0)->obj2BD8) * 0x10);
 }
 
 /* Prepares the choice among three careers. */
 void LifeAlbumMenu_InitCursor(void *self) {
     u8 *arg0 = self;
-    ListCursor_SetOrientation(arg0 + 0x2BD8, 0);
+    ListCursor_SetOrientation(((LifeAlbumMenu *)arg0)->obj2BD8, 0);
     fn_1_C7D24(arg0 + 0x2BD8, 0);
     fn_1_C7D2C(arg0 + 0x2BD8, 0);
     ListCursor_SetCount(arg0 + 0x2BD8, 3);
@@ -822,34 +827,50 @@ void *LifeCareer_Create(u8 *arg0) {
 static inline void ctorA417418(u8 *p, u8 *end) { do { LifeYearStats_Create(p); p += 0x1AC; } while (p < end); }
 static inline void ctorB417418(u8 *p, u8 *end) { do { LifeVersusPlayer_Create(p); p += 0xC; } while (p < end); }
 static inline void ctorC417418(u8 *p, u8 *end) { do { LifeStatPair_Create((s32)p); p += 8; } while (p < end); }
+typedef struct LifeCareerStats {
+    /* 0000 */ u8 pad0[0x2170];
+    /* 2170 */ u8 obj2170[0xA0];
+    /* 2210 */ u8 obj2210[0x12C0];
+    /* 34D0 */ u8 obj34D0[0x28];
+    /* 34F8 */ u8 obj34F8[0x40];
+    /* 3538 */ u8 obj3538[0x4];
+} LifeCareerStats;
 /* Starts empty the statistics of a career: years, matches and records. */
 void *LifeCareerStats_Create(u8 *self) {
     ctorA417418(self, self + 0x2170);
-    ctorB417418(self + 0x2210, self + 0x34D0);
-    ctorC417418(self + 0x34D0, self + 0x34F8);
-    LifeStreaks_Create((s32)(self + 0x3538));
-    memset(self + 0x2170, 0, 0xA0);
+    ctorB417418(((LifeCareerStats *)self)->obj2210, self + 0x34D0);
+    ctorC417418(((LifeCareerStats *)self)->obj34D0, self + 0x34F8);
+    LifeStreaks_Create((s32)(((LifeCareerStats *)self)->obj3538));
+    memset(((LifeCareerStats *)self)->obj2170, 0, 0xA0);
     memset(self + 0x2210, 0, 0x12C0);
     memset(self + 0x34D0, 0, 0x28);
-    memset(self + 0x34F8, 0, 0x40);
+    memset(((LifeCareerStats *)self)->obj34F8, 0, 0x40);
     memset(self + 0x3538, 0, 0x24);
     return self;
 }
 
 s32 LifeStatPair_Create(s32 arg0);
 void LifeYearStats_ClearAwards(s32 *arg0);
+typedef struct LifeYearStats {
+    /* 0000 */ u8 pad0[0xA0];
+    /* 00A0 */ u8 objA0[0xF0];
+    /* 0190 */ u8 obj190[0x8];
+    /* 0198 */ u8 obj198[0x8];
+    /* 01A0 */ u8 obj1A0[0x8];
+    /* 01A8 */ u8 obj1A8[0x4];
+} LifeYearStats;
 /* Starts empty the statistics of one year of a career. */
 void *LifeYearStats_Create(u8 *arg0) {
-    u8 *end = arg0 + 0x190;
-    u8 *p = arg0 + 0xA0;
+    u8 *end = ((LifeYearStats *)arg0)->obj190;
+    u8 *p = ((LifeYearStats *)arg0)->objA0;
     do {
         LifeStatPair_Create((s32)p);
         p += 8;
     } while (p < end);
     LifeStatPair_Create((s32)end);
-    LifeStatPair_Create((s32)(arg0 + 0x198));
-    LifeStatPair_Create((s32)(arg0 + 0x1A0));
-    LifeYearStats_ClearAwards((s32 *)(arg0 + 0x1A8));
+    LifeStatPair_Create((s32)(((LifeYearStats *)arg0)->obj198));
+    LifeStatPair_Create((s32)(((LifeYearStats *)arg0)->obj1A0));
+    LifeYearStats_ClearAwards((s32 *)(((LifeYearStats *)arg0)->obj1A8));
     memset(arg0, 0, 0xA0);
     memset(arg0 + 0xA0, 0, 0xF0);
     memset(arg0 + 0x190, 0, 8);

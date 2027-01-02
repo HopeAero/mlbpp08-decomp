@@ -444,13 +444,13 @@ extern void *lbl_1_data_155220[];
 void *BracketDatePanel_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_155220);
-    *(s32 *)((u8 *)arg0 + 0xDC) = 0;
-    *(s32 *)((u8 *)arg0 + 0xEC) = 0;
-    *(s32 *)((u8 *)arg0 + 0xF0) = 0;
-    *(s32 *)((u8 *)arg0 + 0xF4) = 0;
-    *(s32 *)((u8 *)arg0 + 0xE0) = 0;
-    *(s32 *)((u8 *)arg0 + 0xE4) = 0;
-    *(s32 *)((u8 *)arg0 + 0xE8) = 0;
+    *(s32 *)((u8 *)&((BracketDatePanel *)arg0)->window) = 0;
+    *(s32 *)((u8 *)&((BracketDatePanel *)arg0)->unkEC) = 0;
+    *(s32 *)((u8 *)&((BracketDatePanel *)arg0)->empty) = 0;
+    *(s32 *)((u8 *)&((BracketDatePanel *)arg0)->unkF4) = 0;
+    *(s32 *)((u8 *)&((BracketDatePanel *)arg0)->unkE0) = 0;
+    *(s32 *)((u8 *)&((BracketDatePanel *)arg0)->unkE4) = 0;
+    *(s32 *)((u8 *)&((BracketDatePanel *)arg0)->unkE8) = 0;
     return arg0;
 }
 
@@ -469,21 +469,21 @@ extern "C" void *BracketDatePanel_Destroy(u8 *arg0, s32 arg1) {
                 *(VObjDel44E4D4 **)(arg0 + off + 0xE0) = 0;
             }
         }
-        if (*(VObjDel44E4D4 **)(arg0 + 0xF4)) {
-            delete *(VObjDel44E4D4 **)(arg0 + 0xF4);
-            *(VObjDel44E4D4 **)(arg0 + 0xF4) = 0;
+        if (((VObjDel44E4D4 *)((BracketDatePanel *)arg0)->unkF4)) {
+            delete ((VObjDel44E4D4 *)((BracketDatePanel *)arg0)->unkF4);
+            *(VObjDel44E4D4 **)((u8 *)&((BracketDatePanel *)arg0)->unkF4) = 0;
         }
-        if (*(VObjDel44E4D4 **)(arg0 + 0xEC)) {
-            delete *(VObjDel44E4D4 **)(arg0 + 0xEC);
-            *(VObjDel44E4D4 **)(arg0 + 0xEC) = 0;
+        if (((VObjDel44E4D4 *)((BracketDatePanel *)arg0)->unkEC)) {
+            delete ((VObjDel44E4D4 *)((BracketDatePanel *)arg0)->unkEC);
+            *(VObjDel44E4D4 **)((u8 *)&((BracketDatePanel *)arg0)->unkEC) = 0;
         }
-        if (*(VObjDel44E4D4 **)(arg0 + 0xF0)) {
-            delete *(VObjDel44E4D4 **)(arg0 + 0xF0);
-            *(VObjDel44E4D4 **)(arg0 + 0xF0) = 0;
+        if (((VObjDel44E4D4 *)((BracketDatePanel *)arg0)->empty)) {
+            delete ((VObjDel44E4D4 *)((BracketDatePanel *)arg0)->empty);
+            *(VObjDel44E4D4 **)((u8 *)&((BracketDatePanel *)arg0)->empty) = 0;
         }
-        if (*(VObjDel44E4D4 **)(arg0 + 0xDC)) {
-            delete *(VObjDel44E4D4 **)(arg0 + 0xDC);
-            *(VObjDel44E4D4 **)(arg0 + 0xDC) = 0;
+        if (((VObjDel44E4D4 *)((BracketDatePanel *)arg0)->window)) {
+            delete ((VObjDel44E4D4 *)((BracketDatePanel *)arg0)->window);
+            *(VObjDel44E4D4 **)((u8 *)&((BracketDatePanel *)arg0)->window) = 0;
         }
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -572,12 +572,12 @@ void BracketDatePanel_SetDate(BracketDatePanel *self, s32 arg1, s32 arg2, s32 ar
 extern void SeasonValueDisplay_SetTargetValue(s32);
 #pragma dont_inline on
 void BracketDatePanel_SetValue(u8 *arg0) {
-    SeasonValueDisplay_SetTargetValue(*(s32 *)(arg0 + 0xEC));
+    SeasonValueDisplay_SetTargetValue(*(s32 *)((u8 *)&((BracketDatePanel *)arg0)->unkEC));
 }
 
 #pragma cplusplus on
 extern "C" void BracketDatePanel_ShowStopMark(s32 arg0) {
-    (*(VObj625740 **)(arg0 + 0xF4))->vf10(1);
+    (((VObj625740 *)((BracketDatePanel *)arg0)->unkF4))->vf10(1);
 }
 
 extern "C" void Pane_Update(void *);

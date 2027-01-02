@@ -18,21 +18,28 @@
 
 /* Particle Emitter: 0x2D0 bytes. */
 typedef struct ParticleEmitter {
-    u8 pad0[0x34];
+    /* 0000 */ u8 pad0[0xC];
+    /* 000C */ int unkC;
+    /* 0010 */ u8 pad10[0x24];
     /* 034 */ void *unk34;
-    u8 pad38[0x4];
+    /* 0038 */ int unk38;
     /* 03C */ void *unk3C;
-    u8 pad40[0x4];
+    /* 0040 */ float unk40;
     /* 044 */ s32 unk44;
-    u8 pad48[0xD];
+    /* 0048 */ int unk48;
+    /* 004C */ u8 pad4C[0x4];
+    /* 0050 */ int unk50;
+    /* 0054 */ u8 pad54[0x1];
     /* 055 */ u8 unk55;
     u8 pad56[0x2];
     /* 058 */ f32 unk58;
-    u8 pad5C[0x18];
+    /* 005C */ u8 obj5C[0x18];
     /* 074 */ void *unk74;
     u8 pad78[0x108];
     /* 180 */ s32 unk180;
-    u8 pad184[0x14C];
+    /* 0184 */ u8 pad184[0xC];
+    /* 0190 */ int unk190;
+    /* 0194 */ u8 pad194[0x13C];
 } ParticleEmitter;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
@@ -182,30 +189,30 @@ void *ParticleEmitter_Create(void *arg0, void *arg1_, u32 arg2, u32 arg3, u32 ar
     char *p = arg0;
     Task_Init(arg0);
     *(void **)p = ((char *)lbl_1_data_145490);
-    *(int *)(p + 0x34) = 0;
-    *(int *)(p + 0x38) = 0;
-    *(int *)(p + 0x3C) = arg1;
-    *(float *)(p + 0x40) = 0.0f;
-    *(int *)(p + 0x44) = arg2;
-    *(int *)(p + 0x48) = 0;
-    *(int *)(p + 0x50) = 0;
-    *(char *)(p + 0x55) = 0;
-    *(float *)(p + 0x58) = (1.0f / 60.0f);
-    PieceMesh_Init(p + 0x5C);
-    *(int *)(p + 0x74) = 0;
-    *(int *)(p + 0xC) = 0x13000000;
-    memset(p + 0x180, 0, 0x10);
+    *(int *)((u8 *)&((ParticleEmitter *)p)->unk34) = 0;
+    ((ParticleEmitter *)p)->unk38 = 0;
+    *(int *)((u8 *)&((ParticleEmitter *)p)->unk3C) = arg1;
+    ((ParticleEmitter *)p)->unk40 = 0.0f;
+    *(int *)((u8 *)&((ParticleEmitter *)p)->unk44) = arg2;
+    ((ParticleEmitter *)p)->unk48 = 0;
+    ((ParticleEmitter *)p)->unk50 = 0;
+    *(char *)((u8 *)&((ParticleEmitter *)p)->unk55) = 0;
+    *(float *)((u8 *)&((ParticleEmitter *)p)->unk58) = (1.0f / 60.0f);
+    PieceMesh_Init(((ParticleEmitter *)p)->obj5C);
+    *(int *)((u8 *)&((ParticleEmitter *)p)->unk74) = 0;
+    ((ParticleEmitter *)p)->unkC = 0x13000000;
+    memset((u8 *)&((ParticleEmitter *)p)->unk180, 0, 0x10);
     memset(p + 0x190, 0, 0x10);
     if (arg3 != 0) {
         *(int *)(p + 0x180) = arg3;
-        *(int *)(p + 0x190) = arg4;
+        ((ParticleEmitter *)p)->unk190 = arg4;
     }
     return arg0;
 }
 
 void *ParticleEmitter_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        PieceMesh_Destroy((u8 *)arg0 + 0x5C, -1);
+        PieceMesh_Destroy(((ParticleEmitter *)arg0)->obj5C, -1);
         Task_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -258,15 +265,15 @@ extern "C" s32 ParticleEmitter_Build(u8 *self) {
         obj = ModelNode_Init(obj);
     }
     ((ParticleEmitter *)self)->unk74 = obj;
-    PieceMesh_SetPieceCount(self + 0x5C, 1);
+    PieceMesh_SetPieceCount(((ParticleEmitter *)self)->obj5C, 1);
     Screen_AttachNode(((ParticleEmitter *)self)->unk74, ((ParticleEmitter *)self)->unk3C);
     color[0] = 0.0f;
     color[1] = 0.0f;
     color[2] = 0.0f;
     color[3] = 1.0f;
     Node3D_SetPosition(((ParticleEmitter *)self)->unk74, color);
-    ModelNode_SetShader(((ParticleEmitter *)self)->unk74, self + 0x5C);
-    o = (VObj526550 *)PieceMesh_GetPiece(self + 0x5C, 0);
+    ModelNode_SetShader(((ParticleEmitter *)self)->unk74, ((ParticleEmitter *)self)->obj5C);
+    o = (VObj526550 *)PieceMesh_GetPiece(((ParticleEmitter *)self)->obj5C, 0);
     MeshPiece_SetTexture(o, 0);
     MeshPiece_AllocVertices(o, 0, ((ParticleEmitter *)self)->unk44 << 2);
     o = (VObj526550 *)RenderState_Create();
@@ -282,8 +289,8 @@ extern "C" s32 ParticleEmitter_Build(u8 *self) {
     }
     if (((ParticleEmitter *)self)->unk180 != 0) {
         o = (VObj526550 *)TextureTable_Create(1);
-        TextureTable_SetTextures(o, self + 0x180);
-        TextureTable_SetPalettes(o, self + 0x190);
+        TextureTable_SetTextures(o, (u8 *)&((ParticleEmitter *)self)->unk180);
+        TextureTable_SetPalettes(o, (u8 *)&((ParticleEmitter *)self)->unk190);
         ModelNode_SetTextureSet(((ParticleEmitter *)self)->unk74, o);
         if (o != 0) {
             o->vf08();
@@ -295,7 +302,7 @@ extern "C" s32 ParticleEmitter_Build(u8 *self) {
             o->vf08();
         }
     }
-    (*(VObj526550 **)(self + 0x74))->vf10(0);
+    (((VObj526550 *)((ParticleEmitter *)self)->unk74))->vf10(0);
     n = ((ParticleEmitter *)self)->unk44;
     *(bool *)(self + 0x54) = false;
     ((ParticleEmitter *)self)->unk34 = __construct_new_array(Memory_NewArray(n * 0x90 + 0x10), (void *)Particle_Create, 0, 0x90, n);
@@ -495,16 +502,16 @@ extern "C" void ParticleEmitter_Stop(void *arg0) {
     u8 *self = (u8 *)arg0;
     Obj528464 *p;
     self[0x54] = 1;
-    *(s32 *)(self + 0x38) = 0;
-    p = *(Obj528464 **)(self + 0x74);
+    *(s32 *)((u8 *)&((ParticleEmitter *)self)->unk38) = 0;
+    p = ((Obj528464 *)((ParticleEmitter *)self)->unk74);
     if (p != 0) {
         delete p;
-        *(Obj528464 **)(self + 0x74) = 0;
+        *(Obj528464 **)((u8 *)&((ParticleEmitter *)self)->unk74) = 0;
     }
 }
 
 extern "C" void ParticleEmitter_SetVisible(void *arg0, s32 arg1) {
-    (*(Obj528464 **)((u8 *)arg0 + 0x74))->vf10();
+    (((Obj528464 *)((ParticleEmitter *)arg0)->unk74))->vf10();
 }
 
 #pragma function_align 4
@@ -519,7 +526,7 @@ s32 ParticleEmitter_AddParticle(u8 *self, struct ParticleC5284E0 *src) {
 
     ((ParticleEmitter *)self)->unk55 = 1;
     result = 0;
-    p = *(struct ParticleC5284E0 **)(self + 0x34);
+    p = ((struct ParticleC5284E0 *)((ParticleEmitter *)self)->unk34);
     for (i = 0; i < ((ParticleEmitter *)self)->unk44; i++, p++) {
         if (p->unk84 <= 0.0f) {
             p->v0.raw[0] = src->v0.raw[0];

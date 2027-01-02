@@ -218,18 +218,32 @@ void *SeasonCreatedPlayerMenu_New(void *arg0) {
 extern void *SeasonCreatedPlayerMenu_Create(void *);
 extern MenuCallback lbl_1_data_159760[];
 
+typedef struct SeasonCreatedPlayerMenu {
+    /* 0000 */ u8 pad0[0x2B98];
+    /* 2B98 */ s32 unk2B98;
+    /* 2B9C */ s32 unk2B9C;
+    /* 2BA0 */ u8 pad2BA0[0x4];
+    /* 2BA4 */ void *unk2BA4;
+    /* 2BA8 */ void *unk2BA8;
+    /* 2BAC */ void *unk2BAC;
+    /* 2BB0 */ void *unk2BB0;
+    /* 2BB4 */ s32 unk2BB4;
+    /* 2BB8 */ u8 unk2BB8;
+    /* 2BB9 */ u8 pad2BB9[0x3];
+    /* 2BBC */ void *unk2BBC;
+} SeasonCreatedPlayerMenu;
 /* Prepares the created player selection. */
 #pragma dont_inline on
 void *SeasonCreatedPlayerMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_159760);
-    *(s32 *)((u8 *)arg0 + 0x2B9C) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2BA8) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2BB4) = 0;
-    *(u8 *)((u8 *)arg0 + 0x2BB8) = 1;
-    *(s32 *)((u8 *)arg0 + 0x2BAC) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2BB0) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2B98) = 0;
+    ((SeasonCreatedPlayerMenu *)arg0)->unk2B9C = 0;
+    *(s32 *)((u8 *)&((SeasonCreatedPlayerMenu *)arg0)->unk2BA8) = 0;
+    ((SeasonCreatedPlayerMenu *)arg0)->unk2BB4 = 0;
+    ((SeasonCreatedPlayerMenu *)arg0)->unk2BB8 = 1;
+    *(s32 *)((u8 *)&((SeasonCreatedPlayerMenu *)arg0)->unk2BAC) = 0;
+    *(s32 *)((u8 *)&((SeasonCreatedPlayerMenu *)arg0)->unk2BB0) = 0;
+    ((SeasonCreatedPlayerMenu *)arg0)->unk2B98 = 0;
     return arg0;
 }
 #pragma dont_inline reset
@@ -292,8 +306,8 @@ void SeasonCreatedPlayerMenu_BuildParts(void *arg0) {
     s32 Screen_GetLayer(void *, s32);
     Math_ClearVec4(a);
     Math_ClearVec4(b);
-    *(void **)((char *)arg0 + 0x2BBC) = Season_GetUserTeam();
-    *(void **)((char *)arg0 + 0x2BA8) = SeasonRegisterHeader_New(arg0, (void *)Screen_GetLayer(arg0, 3));
+    ((SeasonCreatedPlayerMenu *)arg0)->unk2BBC = Season_GetUserTeam();
+    ((SeasonCreatedPlayerMenu *)arg0)->unk2BA8 = SeasonRegisterHeader_New(arg0, (void *)Screen_GetLayer(arg0, 3));
     SeasonCreatedPlayerMenu_BuildRosterPanels(arg0);
     SeasonCreatedPlayerMenu_RefreshPlayerLists(arg0);
     SeasonCreatedPlayerMenu_RefreshRosterControls(arg0);
@@ -343,7 +357,7 @@ void *SeasonRegisterPanel_GetNode(void *arg0) {
 void SeasonCreatedPlayerMenu_RefreshPlayerLists(void *arg0) {
     u8 *p = arg0;
     SeasonCreatedPlayerMenu_LoadCurrentPlayers(p);
-    if (*(s32 *)(p + 0x2B98) == 0) {
+    if (((SeasonCreatedPlayerMenu *)p)->unk2B98 == 0) {
         SeasonCreatedPlayerMenu_BuildEligiblePlayerList(p);
     } else {
         SeasonCreatedPlayerMenu_BuildTeamPlayerList(p);
@@ -357,17 +371,17 @@ void SeasonCreatedPlayerMenu_RefreshRosterSummary(void *self) {
     u8 *arg0 = self;
     s32 a;
     s32 sum;
-    a = SeasonRegisterPanel_GetFielderCount(*(void **)(arg0 + 0x2BAC));
-    SeasonRegisterHeader_SetNumber(*(void **)(arg0 + 0x2BA8), 0, (u16)a);
-    a = SeasonRegisterPanel_GetPitcherCount(*(void **)(arg0 + 0x2BAC));
-    SeasonRegisterHeader_SetNumber(*(void **)(arg0 + 0x2BA8), 1, (u16)a);
-    a = SeasonRegisterPanel_GetPlayerCount(*(void **)(arg0 + 0x2BAC));
-    SeasonRegisterHeader_SetNumber(*(void **)(arg0 + 0x2BA8), 2, (u16)a);
-    SeasonRegisterHeader_SetNumber(*(void **)(arg0 + 0x2BA8), 3, (u16)SeasonRegisterPanel_GetRoomLeft(*(void **)(arg0 + 0x2BAC)));
-    SeasonRegisterHeader_SetNumber(*(void **)(arg0 + 0x2BA8), 4, Finance_GetMoney());
-    sum = *(s32 *)(arg0 + 0x2B9C) + Finance_CalcPayroll();
-    SeasonRegisterHeader_SetNumber(*(void **)(arg0 + 0x2BA8), 5, sum);
-    SeasonRegisterHeader_SetButtonDisabled(*(void **)(arg0 + 0x2BA8), 4, (void *)((u16)a == 0));
+    a = SeasonRegisterPanel_GetFielderCount(((SeasonCreatedPlayerMenu *)arg0)->unk2BAC);
+    SeasonRegisterHeader_SetNumber(((SeasonCreatedPlayerMenu *)arg0)->unk2BA8, 0, (u16)a);
+    a = SeasonRegisterPanel_GetPitcherCount(((SeasonCreatedPlayerMenu *)arg0)->unk2BAC);
+    SeasonRegisterHeader_SetNumber(((SeasonCreatedPlayerMenu *)arg0)->unk2BA8, 1, (u16)a);
+    a = SeasonRegisterPanel_GetPlayerCount(((SeasonCreatedPlayerMenu *)arg0)->unk2BAC);
+    SeasonRegisterHeader_SetNumber(((SeasonCreatedPlayerMenu *)arg0)->unk2BA8, 2, (u16)a);
+    SeasonRegisterHeader_SetNumber(((SeasonCreatedPlayerMenu *)arg0)->unk2BA8, 3, (u16)SeasonRegisterPanel_GetRoomLeft(((SeasonCreatedPlayerMenu *)arg0)->unk2BAC));
+    SeasonRegisterHeader_SetNumber(((SeasonCreatedPlayerMenu *)arg0)->unk2BA8, 4, Finance_GetMoney());
+    sum = ((SeasonCreatedPlayerMenu *)arg0)->unk2B9C + Finance_CalcPayroll();
+    SeasonRegisterHeader_SetNumber(((SeasonCreatedPlayerMenu *)arg0)->unk2BA8, 5, sum);
+    SeasonRegisterHeader_SetButtonDisabled(((SeasonCreatedPlayerMenu *)arg0)->unk2BA8, 4, (void *)((u16)a == 0));
 }
 
 /* Loads current players into the roster panel and marks rookies by pro years. */
@@ -376,7 +390,7 @@ void SeasonCreatedPlayerMenu_LoadCurrentPlayers(void *arg0) {
     void *obj;
     s32 i;
     void *p;
-    obj = *(void **)((u8 *)arg0 + 0x2BB0);
+    obj = ((SeasonCreatedPlayerMenu *)arg0)->unk2BB0;
     for (i = 0; i < 200; i++) {
         if (Match_IsLoadedPlayerUsed(i) != 0) {
             p = Match_GetLoadedPlayer(i);
@@ -399,7 +413,7 @@ void SeasonCreatedPlayerMenu_LoadCurrentPlayers(void *arg0) {
 void SeasonCreatedPlayerMenu_BuildEligiblePlayerList(void *self) {
     u8 *arg0 = self;
     u8 buf[0xE4];
-    void *obj = *(void **)(arg0 + 0x2BAC);
+    void *obj = ((SeasonCreatedPlayerMenu *)arg0)->unk2BAC;
     u32 count;
     u32 id;
     u32 i;
@@ -444,14 +458,14 @@ extern void *memset(void *, int, u32);
 void SeasonCreatedPlayerMenu_BuildTeamPlayerList(void *self) {
     u8 *arg0 = self;
     u8 buf[0xE4];
-    void *obj = *(void **)(arg0 + 0x2BAC);
+    void *obj = ((SeasonCreatedPlayerMenu *)arg0)->unk2BAC;
     u32 count;
     u32 id;
     u16 i;
     SeasonRegisterPanel_SetRoomShown(obj, 1);
-    count = Roster_CountPlayers(*(void **)(arg0 + 0x2BBC));
+    count = Roster_CountPlayers(((SeasonCreatedPlayerMenu *)arg0)->unk2BBC);
     for (i = 0; i < count; i++) {
-        id = fn_1_107A00(*(void **)(arg0 + 0x2BBC), i, 0x2C);
+        id = fn_1_107A00(((SeasonCreatedPlayerMenu *)arg0)->unk2BBC, i, 0x2C);
         Player_Create(buf);
         memset(buf, 0, 0xE4);
         Player_Unpack(buf, PlayerTable_GetById((u16)id));
@@ -461,7 +475,7 @@ void SeasonCreatedPlayerMenu_BuildTeamPlayerList(void *self) {
     SeasonRegisterRoster_SetRoom((u8 *)obj + 0x2938, (void *)(0x2C - count));
     SeasonRegisterRoster_KeepStartCount((void *)((s32)obj + 0x2938));
     SeasonRegisterPanel_Refresh(obj);
-    SeasonRegisterPanel_ShowTitle(obj, 0, *(s32 *)(arg0 + 0x2BBC));
+    SeasonRegisterPanel_ShowTitle(obj, 0, *(s32 *)((u8 *)&((SeasonCreatedPlayerMenu *)arg0)->unk2BBC));
 }
 
 /* Refreshes the roster totals and enables list actions when both groups are available. */
@@ -469,9 +483,9 @@ void SeasonCreatedPlayerMenu_RefreshRosterControls(void *arg0) {
     s32 a;
     u16 b;
     SeasonCreatedPlayerMenu_RefreshRosterSummary(arg0);
-    a = SeasonRegisterPanel_GetPlayerCount(*(void **)((u8 *)arg0 + 0x2BB0));
-    b = SeasonRegisterPanel_GetRoomLeft(*(void **)((u8 *)arg0 + 0x2BAC));
-    SeasonRegisterHeader_SetButtonDisabled(*(void **)((u8 *)arg0 + 0x2BA8), 1, (void *)(((u16)a == 0 || b == 0) ? 1 : 0));
+    a = SeasonRegisterPanel_GetPlayerCount(((SeasonCreatedPlayerMenu *)arg0)->unk2BB0);
+    b = SeasonRegisterPanel_GetRoomLeft(((SeasonCreatedPlayerMenu *)arg0)->unk2BAC);
+    SeasonRegisterHeader_SetButtonDisabled(((SeasonCreatedPlayerMenu *)arg0)->unk2BA8, 1, (void *)(((u16)a == 0 || b == 0) ? 1 : 0));
 }
 void SeasonRegisterPanel_Reset(void *);
 s32 SeasonRegisterHeader_IsButtonDisabled(void *, s32);
@@ -480,7 +494,7 @@ s32 SeasonRegisterHeader_IsButtonDisabled(void *, s32);
 void SeasonCreatedPlayerMenu_PressHeaderButton(u8 *p) {
     void SeasonCreatedPlayerMenu_SaveChanges(u8 *arg0);
     void *SeasonRegisterHeader_GetSelectedButton(u8 *arg0);
-    s32 r = (s32)SeasonRegisterHeader_GetSelectedButton(*(u8 **)(p + 0x2BA8));
+    s32 r = (s32)SeasonRegisterHeader_GetSelectedButton(((u8 *)((SeasonCreatedPlayerMenu *)p)->unk2BA8));
     u32 i;
     if (r == 0) goto c0;
     if (r == 1) goto c1;
@@ -493,35 +507,35 @@ c0:
     SeasonScreen_FinishWithSound(p, 0, 0);
     return;
 c1:
-    if (SeasonRegisterHeader_IsButtonDisabled(*(void **)(p + 0x2BA8), 1) != 0) {
+    if (SeasonRegisterHeader_IsButtonDisabled(((SeasonCreatedPlayerMenu *)p)->unk2BA8, 1) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1003);
     } else {
-        SeasonRegisterPanel_SetCursorState(*(void **)(p + 0x2BB0), 0, 1);
-        SeasonRegisterHeader_SetCursorStill(*(void **)(p + 0x2BA8), 1);
-        *(s32 *)(p + 0x2BB4) = 1;
-        SeasonRegisterPanel_ShowCard(*(void **)(p + 0x2BB0));
+        SeasonRegisterPanel_SetCursorState(((SeasonCreatedPlayerMenu *)p)->unk2BB0, 0, 1);
+        SeasonRegisterHeader_SetCursorStill(((SeasonCreatedPlayerMenu *)p)->unk2BA8, 1);
+        ((SeasonCreatedPlayerMenu *)p)->unk2BB4 = 1;
+        SeasonRegisterPanel_ShowCard(((SeasonCreatedPlayerMenu *)p)->unk2BB0);
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
     }
     return;
 c4:
-    if (SeasonRegisterHeader_IsButtonDisabled(*(void **)(p + 0x2BA8), 4) != 0) {
+    if (SeasonRegisterHeader_IsButtonDisabled(((SeasonCreatedPlayerMenu *)p)->unk2BA8, 4) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1003);
     } else {
-        SeasonRegisterPanel_SetCursorState(*(void **)(p + 0x2BAC), 0, 1);
-        SeasonRegisterHeader_SetCursorStill(*(void **)(p + 0x2BA8), 1);
-        *(s32 *)(p + 0x2BB4) = 2;
-        SeasonRegisterPanel_ShowCard(*(void **)(p + 0x2BAC));
+        SeasonRegisterPanel_SetCursorState(((SeasonCreatedPlayerMenu *)p)->unk2BAC, 0, 1);
+        SeasonRegisterHeader_SetCursorStill(((SeasonCreatedPlayerMenu *)p)->unk2BA8, 1);
+        ((SeasonCreatedPlayerMenu *)p)->unk2BB4 = 2;
+        SeasonRegisterPanel_ShowCard(((SeasonCreatedPlayerMenu *)p)->unk2BAC);
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
     }
     return;
 c2:
-    if (SeasonRegisterHeader_IsButtonDisabled(*(void **)(p + 0x2BA8), 2) != 0) {
+    if (SeasonRegisterHeader_IsButtonDisabled(((SeasonCreatedPlayerMenu *)p)->unk2BA8, 2) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1003);
     } else {
         for (i = 0; i < 2; i++) {
             SeasonRegisterPanel_Reset(*(void **)(p + 0x2BAC + (u16)i * 4));
         }
-        *(s32 *)(p + 0x2B9C) = 0;
+        ((SeasonCreatedPlayerMenu *)p)->unk2B9C = 0;
         SeasonCreatedPlayerMenu_RefreshPlayerLists(p);
         SeasonCreatedPlayerMenu_RefreshRosterControls(p);
         Sound_PlayEffect(Engine_GetSound(), 0x100B);
@@ -535,15 +549,15 @@ void *SeasonRegisterHeader_GetSelectedButton(u8 *arg0) {
 /* Moves editing focus to the roster list when selection is available. */
 #pragma dont_inline reset
 void SeasonCreatedPlayerMenu_OpenRosterSelection(u8 *arg0) {
-    if (SeasonCreatedPlayerMenu_HasRosterEntries(*(u8 **)(arg0 + 0x2BB0) + 0x2938)) {
-        if (SeasonRegisterPanel_IsSelectedMarked(*(void **)(arg0 + 0x2BB0)) != 0) {
+    if (SeasonCreatedPlayerMenu_HasRosterEntries(((u8 *)((SeasonCreatedPlayerMenu *)arg0)->unk2BB0) + 0x2938)) {
+        if (SeasonRegisterPanel_IsSelectedMarked(((SeasonCreatedPlayerMenu *)arg0)->unk2BB0) != 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1003);
         } else {
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
-            SeasonRegisterPanel_ShowCard(*(void **)(arg0 + 0x2BAC));
-            SeasonRegisterPanel_SetCursorState(*(void **)(arg0 + 0x2BB0), 1, 1);
-            SeasonRegisterPanel_SetCursorState(*(void **)(arg0 + 0x2BAC), 0, 1);
-            *(s32 *)(arg0 + 0x2BB4) = 2;
+            SeasonRegisterPanel_ShowCard(((SeasonCreatedPlayerMenu *)arg0)->unk2BAC);
+            SeasonRegisterPanel_SetCursorState(((SeasonCreatedPlayerMenu *)arg0)->unk2BB0, 1, 1);
+            SeasonRegisterPanel_SetCursorState(((SeasonCreatedPlayerMenu *)arg0)->unk2BAC, 0, 1);
+            ((SeasonCreatedPlayerMenu *)arg0)->unk2BB4 = 2;
         }
     }
 }
@@ -564,14 +578,14 @@ void SeasonCreatedPlayerMenu_StageSelectedPlayer(u8 *self) {
     u32 v;
     u8 a[8];
     u8 b[0xB0];
-    switch ((s32)SeasonRegisterHeader_GetSelectedButton(*(u8 **)(self + 0x2BA8))) {
+    switch ((s32)SeasonRegisterHeader_GetSelectedButton(((u8 *)((SeasonCreatedPlayerMenu *)self)->unk2BA8))) {
     case 1:
-        v = ((s32 (*)())SeasonRegisterPanel_GetSelected)(*(void **)(self + 0x2BB0));
-        switch (SeasonRegisterPanel_PlacePlayer(*(void **)(self + 0x2BAC), v, -1)) {
+        v = ((s32 (*)())SeasonRegisterPanel_GetSelected)(((SeasonCreatedPlayerMenu *)self)->unk2BB0);
+        switch (SeasonRegisterPanel_PlacePlayer(((SeasonCreatedPlayerMenu *)self)->unk2BAC, v, -1)) {
         case 0:
             return;
         case 1:
-            if (*(s32 *)(self + 0x2B98) == 1) {
+            if (((SeasonCreatedPlayerMenu *)self)->unk2B98 == 1) {
                 memset(a, 0, 8);
                 memset(b, 0, 0xB0);
                 Player_Pack(b, (void *)v);
@@ -579,7 +593,7 @@ void SeasonCreatedPlayerMenu_StageSelectedPlayer(u8 *self) {
                 v = Roster_RegisterPlayer(Roster_GetManager(), a, b, 1);
                 Roster_PutPlayerInTeam(Roster_GetManager(), 0x20, v, a, 1);
                 if ((u16)v != 0) {
-                    *(s32 *)(self + 0x2B9C) += Contract_CalcSalaryByValue((void *)((u16)v), 0);
+                    ((SeasonCreatedPlayerMenu *)self)->unk2B9C += Contract_CalcSalaryByValue((void *)((u16)v), 0);
                     Roster_DeletePlayer(Roster_GetManager(), (u16)v);
                 }
             }
@@ -587,16 +601,16 @@ void SeasonCreatedPlayerMenu_StageSelectedPlayer(u8 *self) {
         case 2:
             return;
         }
-        SeasonRegisterPanel_SetCursorState(*(void **)(self + 0x2BB0), 0, 1);
-        SeasonRegisterPanel_SetCursorState(*(void **)(self + 0x2BAC), 1, 0);
-        *(s32 *)(self + 0x2BB4) = 1;
+        SeasonRegisterPanel_SetCursorState(((SeasonCreatedPlayerMenu *)self)->unk2BB0, 0, 1);
+        SeasonRegisterPanel_SetCursorState(((SeasonCreatedPlayerMenu *)self)->unk2BAC, 1, 0);
+        ((SeasonCreatedPlayerMenu *)self)->unk2BB4 = 1;
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
         break;
     case 4:
-        if (((s32 (*)())SeasonRegisterPanel_GetSelected)(*(void **)(self + 0x2BAC)) != 0) {
-            YesNoWindow_Open(*(void **)(self + 0x2BA4), 1, 1);
-            *(u8 *)(self + 0x2BB8) = 0;
-            SeasonRegisterPanel_SetPaused(*(u8 **)(self + 0x2BAC), 1);
+        if (((s32 (*)())SeasonRegisterPanel_GetSelected)(((SeasonCreatedPlayerMenu *)self)->unk2BAC) != 0) {
+            YesNoWindow_Open(((SeasonCreatedPlayerMenu *)self)->unk2BA4, 1, 1);
+            ((SeasonCreatedPlayerMenu *)self)->unk2BB8 = 0;
+            SeasonRegisterPanel_SetPaused(((u8 *)((SeasonCreatedPlayerMenu *)self)->unk2BAC), 1);
         }
         break;
     }
@@ -611,12 +625,12 @@ extern void SeasonCreatedPlayerMenu_SaveChanges(u8 *);
 
 void SeasonCreatedPlayerMenu_CancelHeaderFocus(u8 *arg0) {
     Sound_PlayEffect(Engine_GetSound(), 0x1002);
-    if (SeasonRegisterHeader_IsButtonSelected(*(void **)(arg0 + 0x2BA8), 0) != 0) {
+    if (SeasonRegisterHeader_IsButtonSelected(((SeasonCreatedPlayerMenu *)arg0)->unk2BA8, 0) != 0) {
         SeasonCreatedPlayerMenu_SaveChanges(arg0);
         SeasonScreen_FinishWithSound(arg0, 0, 1);
     } else {
-        SeasonRegisterHeader_SelectButton(*(void **)(arg0 + 0x2BA8), 0);
-        SeasonRegisterHeader_SetCursorStill(*(void **)(arg0 + 0x2BA8), 0);
+        SeasonRegisterHeader_SelectButton(((SeasonCreatedPlayerMenu *)arg0)->unk2BA8, 0);
+        SeasonRegisterHeader_SetCursorStill(((SeasonCreatedPlayerMenu *)arg0)->unk2BA8, 0);
     }
 }
 
@@ -627,9 +641,9 @@ s32 SeasonRegisterHeader_IsButtonSelected(void *arg0, s32 arg1) {
 void SeasonCreatedPlayerMenu_CancelTeamListFocus(u8 *arg0) {
     u16 i;
     Sound_PlayEffect(Engine_GetSound(), 0x1002);
-    SeasonRegisterPanel_SetCursorState(*(void **)(arg0 + 0x2BB0), 1, 0);
-    SeasonRegisterHeader_SetCursorStill(*(void **)(arg0 + 0x2BA8), 0);
-    *(s32 *)(arg0 + 0x2BB4) = 0;
+    SeasonRegisterPanel_SetCursorState(((SeasonCreatedPlayerMenu *)arg0)->unk2BB0, 1, 0);
+    SeasonRegisterHeader_SetCursorStill(((SeasonCreatedPlayerMenu *)arg0)->unk2BA8, 0);
+    ((SeasonCreatedPlayerMenu *)arg0)->unk2BB4 = 0;
     for (i = 0; i < 2; i++) {
         SeasonRegisterPanel_HideCard(*(void **)(arg0 + 0x2BAC + i * 4));
     }
@@ -638,25 +652,25 @@ extern void *SeasonRegisterHeader_GetSelectedButton(u8 *);
 
 void SeasonCreatedPlayerMenu_CancelEligibleListFocus(u8 *arg0) {
     Sound_PlayEffect(Engine_GetSound(), 0x1002);
-    switch ((s32)SeasonRegisterHeader_GetSelectedButton(*(void **)(arg0 + 0x2BA8))) {
+    switch ((s32)SeasonRegisterHeader_GetSelectedButton(((SeasonCreatedPlayerMenu *)arg0)->unk2BA8)) {
     case 1:
-        SeasonRegisterPanel_SetCursorState(*(void **)(arg0 + 0x2BB0), 0, 1);
-        SeasonRegisterPanel_SetCursorState(*(void **)(arg0 + 0x2BAC), 1, 0);
-        *(s32 *)(arg0 + 0x2BB4) = 1;
+        SeasonRegisterPanel_SetCursorState(((SeasonCreatedPlayerMenu *)arg0)->unk2BB0, 0, 1);
+        SeasonRegisterPanel_SetCursorState(((SeasonCreatedPlayerMenu *)arg0)->unk2BAC, 1, 0);
+        ((SeasonCreatedPlayerMenu *)arg0)->unk2BB4 = 1;
         break;
     case 4:
-        SeasonRegisterHeader_SetCursorStill(*(void **)(arg0 + 0x2BA8), 0);
-        SeasonRegisterPanel_SetCursorState(*(void **)(arg0 + 0x2BAC), 1, 0);
-        *(s32 *)(arg0 + 0x2BB4) = 0;
+        SeasonRegisterHeader_SetCursorStill(((SeasonCreatedPlayerMenu *)arg0)->unk2BA8, 0);
+        SeasonRegisterPanel_SetCursorState(((SeasonCreatedPlayerMenu *)arg0)->unk2BAC, 1, 0);
+        ((SeasonCreatedPlayerMenu *)arg0)->unk2BB4 = 0;
         break;
     }
-    SeasonRegisterPanel_HideCard(*(void **)(arg0 + 0x2BAC));
+    SeasonRegisterPanel_HideCard(((SeasonCreatedPlayerMenu *)arg0)->unk2BAC);
 }
 
 /* Updates the option that depends on the current roster selection. */
 void SeasonCreatedPlayerMenu_RefreshSelectionAvailability(void *arg0) {
-    s32 r = SeasonRegisterRoster_HasChanges((u8 *)*(void **)((u8 *)arg0 + 0x2BAC) + 0x2938);
-    SeasonRegisterHeader_SetButtonDisabled(*(void **)((u8 *)arg0 + 0x2BA8), 2, (void *)((r ^ 1) != 0));
+    s32 r = SeasonRegisterRoster_HasChanges((u8 *)((SeasonCreatedPlayerMenu *)arg0)->unk2BAC + 0x2938);
+    SeasonRegisterHeader_SetButtonDisabled(((SeasonCreatedPlayerMenu *)arg0)->unk2BA8, 2, (void *)((r ^ 1) != 0));
 }
 
 #pragma cplusplus on
@@ -769,11 +783,11 @@ u32 fn_1_65C004(u8 *arg0) {
 }
 
 void SeasonCreatedPlayerMenu_SaveChanges(u8 *arg0) {
-    SeasonRegisterRoster_DeleteReplaced(*(u8 **)(arg0 + 0x2BAC) + 0x2938);
-    if (*(s32 *)(arg0 + 0x2B98) == 0) {
-        SeasonRegisterRoster_SaveToFreeAgents(*(u8 **)(arg0 + 0x2BAC) + 0x2938);
+    SeasonRegisterRoster_DeleteReplaced(((u8 *)((SeasonCreatedPlayerMenu *)arg0)->unk2BAC) + 0x2938);
+    if (((SeasonCreatedPlayerMenu *)arg0)->unk2B98 == 0) {
+        SeasonRegisterRoster_SaveToFreeAgents(((u8 *)((SeasonCreatedPlayerMenu *)arg0)->unk2BAC) + 0x2938);
     } else {
-        SeasonRegisterRoster_SaveToTeam(*(u8 **)(arg0 + 0x2BAC) + 0x2938, *(s32 *)(arg0 + 0x2BBC));
+        SeasonRegisterRoster_SaveToTeam(((u8 *)((SeasonCreatedPlayerMenu *)arg0)->unk2BAC) + 0x2938, *(s32 *)((u8 *)&((SeasonCreatedPlayerMenu *)arg0)->unk2BBC));
     }
 }
 

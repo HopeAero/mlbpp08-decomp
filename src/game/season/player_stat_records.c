@@ -2366,14 +2366,22 @@ void *StatKind_GetEntry(s32 arg0) {
     return ((u8 *)gStatKinds) + arg0 * 32;
 }
 
+typedef struct TabbedRowList {
+    /* 0000 */ u8 pad0[0x954];
+    /* 0954 */ u8 obj954[0x120];
+    /* 0A74 */ void *unkA74;
+    /* 0A78 */ u8 objA78[0x128];
+    /* 0BA0 */ u8 objBA0[0x270];
+    /* 0E10 */ void *unkE10;
+} TabbedRowList;
 u8 *TabbedRowList_Create(u8 *arg0) {
     TabbedScrollList_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_14F240);
-    ScrollNodeList_Init(arg0 + 0x954);
-    *(s32 *)(arg0 + 0xA74) = 0;
-    RowWidgetList_Create(arg0 + 0xA78);
-    StatsListDisplay_Create(arg0 + 0xBA0);
-    *(s32 *)(arg0 + 0xE10) = 0;
+    ScrollNodeList_Init(((TabbedRowList *)arg0)->obj954);
+    *(s32 *)((u8 *)&((TabbedRowList *)arg0)->unkA74) = 0;
+    RowWidgetList_Create(((TabbedRowList *)arg0)->objA78);
+    StatsListDisplay_Create(((TabbedRowList *)arg0)->objBA0);
+    *(s32 *)((u8 *)&((TabbedRowList *)arg0)->unkE10) = 0;
     return arg0;
 }
 
@@ -2387,9 +2395,9 @@ void *TabbedScrollList_Destroy(void *, s32);
 void *RowWidgetList_Create(void *arg0);
 u8 *TabbedRowList_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
-        StatsListDisplay_ReleaseParts(arg0 + 0xBA0, -1);
-        LifeStatsCells_DestroyTextList(arg0 + 0xA78, -1);
-        LifeStatsCells_DestroyRowList(arg0 + 0x954, -1);
+        StatsListDisplay_ReleaseParts(((TabbedRowList *)arg0)->objBA0, -1);
+        LifeStatsCells_DestroyTextList(((TabbedRowList *)arg0)->objA78, -1);
+        LifeStatsCells_DestroyRowList(((TabbedRowList *)arg0)->obj954, -1);
         TabbedScrollList_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -2400,15 +2408,15 @@ u8 *TabbedRowList_Destroy(u8 *arg0, s32 arg1) {
 extern "C" void TabbedRowList_Release(u8 *arg0) {
     Pair8 it1, it2, end1, end2;
     fn_1_547984(arg0);
-    if (*(V5AECAC **)(arg0 + 0xE10) != 0) {
-        delete *(V5AECAC **)(arg0 + 0xE10);
-        *(V5AECAC **)(arg0 + 0xE10) = 0;
+    if (((V5AECAC *)((TabbedRowList *)arg0)->unkE10) != 0) {
+        delete ((V5AECAC *)((TabbedRowList *)arg0)->unkE10);
+        *(V5AECAC **)((u8 *)&((TabbedRowList *)arg0)->unkE10) = 0;
     }
-    if (*(V5AECAC **)(arg0 + 0xA74) != 0) {
-        delete *(V5AECAC **)(arg0 + 0xA74);
-        *(V5AECAC **)(arg0 + 0xA74) = 0;
+    if (((V5AECAC *)((TabbedRowList *)arg0)->unkA74) != 0) {
+        delete ((V5AECAC *)((TabbedRowList *)arg0)->unkA74);
+        *(V5AECAC **)((u8 *)&((TabbedRowList *)arg0)->unkA74) = 0;
     }
-    RowWidgetList_Begin(&it1, (s32)(arg0 + 0xA78));
+    RowWidgetList_Begin(&it1, (s32)(((TabbedRowList *)arg0)->objA78));
     while (RowWidgetList_End(&end1, arg0 + 0xA78), RowWidgetListIter_NotEqual(&it1, &end1)) {
         if (*(V5AECAC **)RowWidgetListIter_Deref((s32 *)&it1) != 0) {
             delete *(V5AECAC **)RowWidgetListIter_Deref((s32 *)&it1);
@@ -2416,7 +2424,7 @@ extern "C" void TabbedRowList_Release(u8 *arg0) {
         }
         RowWidgetListIter_Next((s32 *)&it1);
     }
-    ScrollNodeList_Begin(&it2, arg0 + 0x954);
+    ScrollNodeList_Begin(&it2, ((TabbedRowList *)arg0)->obj954);
     while (ScrollNodeList_End(&end2, arg0 + 0x954), ScrollNodeListIter_NotEqual(&it2, &end2)) {
         if (*(V5AECAC **)ScrollNodeListIter_Deref(&it2) != 0) {
             delete *(V5AECAC **)ScrollNodeListIter_Deref(&it2);
@@ -2542,7 +2550,7 @@ extern "C" void TabbedRowList_DrawVisibleRows(u8 *arg0) {
     void *list;
     s32 flag;
     s32 obj;
-    count = RowWidgetList_GetCount((int *)(arg0 + 0xa78));
+    count = RowWidgetList_GetCount((int *)(((TabbedRowList *)arg0)->objA78));
     for (i = 0; i < count; i++) {
         ((V5AEFF8Obj *)TabbedRowList_GetRow(arg0, i))->vf10(0);
     }
@@ -2564,7 +2572,7 @@ void ScrollRangeListIter_Copy(s32 *arg0, const s32 *arg1) {
 }
 
 s32 TabbedRowList_GetRow(void *arg0, u32 arg1) {
-    s32 *p = RowWidgetList_GetAt((char *)arg0 + 0xa78, arg1);
+    s32 *p = RowWidgetList_GetAt(((TabbedRowList *)arg0)->objA78, arg1);
     return *p;
 }
 
@@ -2574,11 +2582,11 @@ s32 *RowWidgetList_GetAt(void *arg0, u32 arg1) {
 }
 
 void *StatsListDisplay_Copy(void *, void *);
-s32 TabbedRowList_GetPanel(u8 *arg0) { return *(s32 *)(arg0 + 0xA74); }
+s32 TabbedRowList_GetPanel(u8 *arg0) { return *(s32 *)((u8 *)&((TabbedRowList *)arg0)->unkA74); }
 
 void *TabbedRowList_SetDisplay(u8 *arg0, void *arg1) {
     extern void *StatsListDisplay_Copy(void *, void *);
-    return StatsListDisplay_Copy(arg0 + 0xBA0, arg1);
+    return StatsListDisplay_Copy(((TabbedRowList *)arg0)->objBA0, arg1);
 }
 
 void *StatsListDisplay_Copy(void *arg0, void *arg1) {

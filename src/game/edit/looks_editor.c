@@ -323,31 +323,61 @@ void Math_FillVec4(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
 extern void *lbl_1_data_1EB0[];
 void *LookPreview_Create(void *);
 void *SlideGroup_Create(void *);
+typedef struct LooksEditor {
+    /* 0000 */ u8 pad0[0x293C];
+    /* 293C */ u8 obj293C[0xE4];
+    /* 2A20 */ s32 unk2A20;
+    /* 2A24 */ u8 pad2A24[0x15C];
+    /* 2B80 */ u8 obj2B80[0xA00];
+    /* 3580 */ u8 obj3580[0xB00];
+    /* 4080 */ u8 obj4080[0x4A00];
+    /* 8A80 */ u8 obj8A80[0x4C50];
+    /* D6D0 */ u8 objD6D0[0x6C10];
+    /* 142E0 */ u8 obj142E0[0x200];
+    /* 144E0 */ u8 obj144E0[0xA00];
+    /* 14EE0 */ u8 obj14EE0[0x100];
+    /* 14FE0 */ u8 obj14FE0[0x100];
+    /* 150E0 */ u8 obj150E0[0x300];
+    /* 153E0 */ u8 obj153E0[0x100];
+    /* 154E0 */ u8 obj154E0[0xA00];
+    /* 15EE0 */ u8 obj15EE0[0xA30];
+    /* 16910 */ u8 obj16910[0xB4];
+    /* 169C4 */ s32 unk169C4;
+    /* 169C8 */ s32 unk169C8;
+    /* 169CC */ s32 unk169CC;
+    /* 169D0 */ s32 unk169D0;
+    /* 169D4 */ u8 pad169D4[0x4];
+    /* 169D8 */ s32 unk169D8;
+    /* 169DC */ u8 pad169DC[0x8];
+    /* 169E4 */ s32 unk169E4;
+    /* 169E8 */ u8 pad169E8[0x20];
+    /* 16A08 */ s32 unk16A08;
+} LooksEditor;
 /* Starts the screen where the look of a player is chosen. */
 void *LooksEditor_Create(void *arg0) {
     MenuScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_1EB0);
-    Player_Create((u8 *)arg0 + 0x293C);
-    __construct_array((u8 *)arg0 + 0x2B80, Picture_Create, Picture_Destroy, 0x100, 10);
-    __construct_array((u8 *)arg0 + 0x3580, Picture_Create, Picture_Destroy, 0x100, 11);
-    __construct_array((u8 *)arg0 + 0x4080, Picture_Create, Picture_Destroy, 0x100, 74);
-    __construct_array((u8 *)arg0 + 0x8A80, Picture_Create, Picture_Destroy, 0x100, 74);
-    LookPreview_Create((u8 *)arg0 + 0xD6D0);
-    __construct_array((u8 *)arg0 + 0x142E0, Picture_Create, Picture_Destroy, 0x100, 2);
-    __construct_array((u8 *)arg0 + 0x144E0, Picture_Create, Picture_Destroy, 0x100, 10);
-    Picture_Create((u8 *)arg0 + 0x14EE0);
-    Picture_Create((u8 *)arg0 + 0x14FE0);
-    __construct_array((u8 *)arg0 + 0x150E0, Picture_Create, Picture_Destroy, 0x100, 3);
-    Picture_Create((u8 *)arg0 + 0x153E0);
-    __construct_array((u8 *)arg0 + 0x154E0, Picture_Create, Picture_Destroy, 0x100, 10);
-    __construct_array((u8 *)arg0 + 0x15EE0, Picture_Create, Picture_Destroy, 0x100, 10);
-    SlideGroup_Create((u8 *)arg0 + 0x16910);
-    *(s32 *)((u8 *)arg0 + 0x2A20) = 0;
-    *(s32 *)((u8 *)arg0 + 0x169CC) = 0;
-    *(s32 *)((u8 *)arg0 + 0x169E4) = 0;
-    *(s32 *)((u8 *)arg0 + 0x169D8) = -1;
-    *(s32 *)((u8 *)arg0 + 0x169D0) = -1;
-    *(s32 *)((u8 *)arg0 + 0x16A08) = 0;
+    Player_Create(((LooksEditor *)arg0)->obj293C);
+    __construct_array(((LooksEditor *)arg0)->obj2B80, Picture_Create, Picture_Destroy, 0x100, 10);
+    __construct_array(((LooksEditor *)arg0)->obj3580, Picture_Create, Picture_Destroy, 0x100, 11);
+    __construct_array(((LooksEditor *)arg0)->obj4080, Picture_Create, Picture_Destroy, 0x100, 74);
+    __construct_array(((LooksEditor *)arg0)->obj8A80, Picture_Create, Picture_Destroy, 0x100, 74);
+    LookPreview_Create(((LooksEditor *)arg0)->objD6D0);
+    __construct_array(((LooksEditor *)arg0)->obj142E0, Picture_Create, Picture_Destroy, 0x100, 2);
+    __construct_array(((LooksEditor *)arg0)->obj144E0, Picture_Create, Picture_Destroy, 0x100, 10);
+    Picture_Create(((LooksEditor *)arg0)->obj14EE0);
+    Picture_Create(((LooksEditor *)arg0)->obj14FE0);
+    __construct_array(((LooksEditor *)arg0)->obj150E0, Picture_Create, Picture_Destroy, 0x100, 3);
+    Picture_Create(((LooksEditor *)arg0)->obj153E0);
+    __construct_array(((LooksEditor *)arg0)->obj154E0, Picture_Create, Picture_Destroy, 0x100, 10);
+    __construct_array(((LooksEditor *)arg0)->obj15EE0, Picture_Create, Picture_Destroy, 0x100, 10);
+    SlideGroup_Create(((LooksEditor *)arg0)->obj16910);
+    ((LooksEditor *)arg0)->unk2A20 = 0;
+    ((LooksEditor *)arg0)->unk169CC = 0;
+    ((LooksEditor *)arg0)->unk169E4 = 0;
+    ((LooksEditor *)arg0)->unk169D8 = -1;
+    ((LooksEditor *)arg0)->unk169D0 = -1;
+    ((LooksEditor *)arg0)->unk16A08 = 0;
     return arg0;
 }
 
@@ -1906,8 +1936,8 @@ extern "C" void LooksEditor_DrawSummary(void *arg0) {
 
 /* Tells the appearance screen which colours to offer and how many. */
 void LooksEditor_SetColorList(u8 *arg0, s32 arg1, s32 arg2) {
-    *(s32 *)(arg0 + 0x169C4) = arg1;
-    *(s32 *)(arg0 + 0x169C8) = arg2;
+    ((LooksEditor *)arg0)->unk169C4 = arg1;
+    ((LooksEditor *)arg0)->unk169C8 = arg2;
 }
 
 #pragma cplusplus on

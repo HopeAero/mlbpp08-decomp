@@ -22,11 +22,20 @@
 
 /* Home Stadium Menu: 0x55B0 bytes. */
 typedef struct HomeStadiumMenu {
-    u8 pad0[0x2B90];
+    /* 0000 */ u8 pad0[0x2A20];
+    /* 2A20 */ u8 obj2A20[0xF0];
+    /* 2B10 */ u8 obj2B10[0x80];
     /* 2B90 */ u8 unk2B90;
     u8 pad2B91[0xD];
     /* 2B9E */ s16 unk2B9E;
-    u8 pad2BA0[0x2A10];
+    /* 2BA0 */ u8 pad2BA0[0xC];
+    /* 2BAC */ void *unk2BAC;
+    /* 2BB0 */ u8 pad2BB0[0x2760];
+    /* 5310 */ s32 unk5310;
+    /* 5314 */ u8 pad5314[0x224];
+    /* 5538 */ u8 obj5538[0x6C];
+    /* 55A4 */ void *unk55A4;
+    /* 55A8 */ u8 pad55A8[0x8];
 } HomeStadiumMenu;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
@@ -326,7 +335,7 @@ void HomeStadiumMenu_Release(void) {
 /* Asks for the files of the Home Stadium screen and for the photo of the chosen stadium. */
 void HomeStadiumMenu_LoadFiles(u8* arg0) {
     Scene_SetFiles(Scene_GetManager(), lbl_1_rodata_3598, 1);
-    HomeStadiumMenu_DrawPhoto(arg0, *(s32*)(arg0 + 0x5250 + ListCursor_GetIndex(arg0 + 0x5538) * 4), 1);
+    HomeStadiumMenu_DrawPhoto(arg0, *(s32*)(arg0 + 0x5250 + ListCursor_GetIndex(((HomeStadiumMenu *)arg0)->obj5538) * 4), 1);
     Screen_SetState(arg0, 2);
 }
 
@@ -421,7 +430,7 @@ extern "C" void HomeStadiumMenu_UpdateScroll(u8* arg0) {
     extern void fn_1_14344(void);
     fn_1_14344();
     if (arg0[0x2B90] != 0) {
-        if (((VObj52108*)(arg0 + 0x2B10))->vf1C() != 0) {
+        if (((VObj52108*)(((HomeStadiumMenu *)arg0)->obj2B10))->vf1C() != 0) {
             arg0[0x2B90] = 0;
         }
     }
@@ -433,7 +442,7 @@ extern "C" void HomeStadiumMenu_UpdateScroll(u8* arg0) {
 extern "C" void HomeStadiumMenu_Refresh(u8* arg0) {
     extern void MenuScreen_Refresh();
     MenuScreen_Refresh();
-    (*(VObj52164**)(arg0 + 0x55A4))->vf10(1);
+    (((VObj52164*)((HomeStadiumMenu *)arg0)->unk55A4))->vf10(1);
 }
 #pragma cplusplus reset
 
@@ -767,9 +776,9 @@ extern "C" void HomeStadiumMenu_DrawPhoto(void* arg0, s32 arg1, s32 arg2) {
                 Scene_AddFile(Scene_GetManager(), lbl_1_data_4D10[i]);
                 self[0x52E8 + i] = 1;
             } else if (Scene_IsFileLoaded(Scene_GetManager(), lbl_1_data_4D10[i]) != 0) {
-                if (i != *(s32*)(self + 0x5310)) {
-                    StadiumPicture_Show(*(void**)(self + 0x2BAC), 1, arg1);
-                    *(s32*)(self + 0x5310) = i;
+                if (i != ((HomeStadiumMenu *)self)->unk5310) {
+                    StadiumPicture_Show(((HomeStadiumMenu *)self)->unk2BAC, 1, arg1);
+                    ((HomeStadiumMenu *)self)->unk5310 = i;
                 }
             }
         }
@@ -779,10 +788,10 @@ extern "C" void HomeStadiumMenu_DrawPhoto(void* arg0, s32 arg1, s32 arg2) {
 #pragma cplusplus on
 /* Slides the list of stadiums until the chosen one can be seen. */
 extern "C" void HomeStadiumMenu_ScrollList(u8 *arg0) {
-    f32 y = Pane_GetY(arg0 + 0x2A20);
-    f32 v = -y - (f32)(((HomeStadiumMenu *)arg0)->unk2B9E * ListCursor_GetFirstRow(arg0 + 0x5538));
+    f32 y = Pane_GetY(((HomeStadiumMenu *)arg0)->obj2A20);
+    f32 v = -y - (f32)(((HomeStadiumMenu *)arg0)->unk2B9E * ListCursor_GetFirstRow(((HomeStadiumMenu *)arg0)->obj5538));
     if (v) {
-        ((VObj5309C *)(arg0 + 0x2B10))->vf28();
+        ((VObj5309C *)(((HomeStadiumMenu *)arg0)->obj2B10))->vf28();
         ((VObj5309C *)(arg0 + 0x2B10))->vf10(8, 0.0f, v);
         ((VObj5309C *)(arg0 + 0x2B10))->vf18(arg0 + 0x2A20);
         ((HomeStadiumMenu *)arg0)->unk2B90 = 1;
@@ -795,8 +804,8 @@ extern "C" void HomeStadiumMenu_ScrollList(u8 *arg0) {
 
 /* Puts the list at once where the chosen stadium can be seen. */
 void HomeStadiumMenu_PlaceList(s32 arg0) {
-    f32 f = Pane_GetY((void*)(arg0 + 0x2A20));
-    f32 m = (f32)(*(s16*)(arg0 + 0x2B9E) * ListCursor_GetFirstRow((void*)(arg0 + 0x5538)));
+    f32 f = Pane_GetY((void*)((s32)((HomeStadiumMenu *)arg0)->obj2A20));
+    f32 m = (f32)(((HomeStadiumMenu *)arg0)->unk2B9E * ListCursor_GetFirstRow((void*)((s32)((HomeStadiumMenu *)arg0)->obj5538)));
     if (-f - m) {
         Pane_AddY((void*)(arg0 + 0x2A20));
     }

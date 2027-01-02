@@ -399,16 +399,27 @@ s32 TropicanaField_Open(s32 arg0, s32 arg1, s32 arg2) {
     return result;
 }
 
+typedef struct TropicanaField {
+    /* 0000 */ u8 pad0[0x40];
+    /* 0040 */ u8 obj40[0x590];
+    /* 05D0 */ u8 obj5D0[0xCC];
+    /* 069C */ void *unk69C;
+    /* 06A0 */ u8 pad6A0[0x138];
+    /* 07D8 */ u8 unk7D8;
+    /* 07D9 */ u8 unk7D9;
+    /* 07DA */ u8 unk7DA;
+    /* 07DB */ u8 unk7DB;
+} TropicanaField;
 /* Gives Tropicana Field (Tampa Bay) its fixed indoor light, whatever the weather or the hour. */
 void TropicanaField_SetTimeOfDay(void *arg0) {
-    if (*((u8 *)arg0 + 0x5D0) == 0) {
-        StadiumView_SetLight((u8 *)arg0 + 0x40, 0xD);
-        *((u8 *)arg0 + 0x7DA) = 1;
-        *((u8 *)arg0 + 0x7DB) = 1;
-        *((u8 *)arg0 + 0x7D8) = 1;
-        *((u8 *)arg0 + 0x7D9) = 1;
-        if (*(void **)((u8 *)arg0 + 0x69C) != 0) {
-            LampGlare_Show(*(void **)((u8 *)arg0 + 0x69C), 1);
+    if (*(((TropicanaField *)arg0)->obj5D0) == 0) {
+        StadiumView_SetLight(((TropicanaField *)arg0)->obj40, 0xD);
+        *((u8 *)&((TropicanaField *)arg0)->unk7DA) = 1;
+        *((u8 *)&((TropicanaField *)arg0)->unk7DB) = 1;
+        *((u8 *)&((TropicanaField *)arg0)->unk7D8) = 1;
+        *((u8 *)&((TropicanaField *)arg0)->unk7D9) = 1;
+        if (((TropicanaField *)arg0)->unk69C != 0) {
+            LampGlare_Show(((TropicanaField *)arg0)->unk69C, 1);
         }
         Stadium_ShowLampPieces(arg0);
     }
@@ -416,11 +427,11 @@ void TropicanaField_SetTimeOfDay(void *arg0) {
 
 /* Gives Tropicana Field (Tampa Bay) its indoor light in a replay; its roof never moves. */
 void TropicanaField_SetRoofFrame(void *arg0) {
-    StadiumView_SetLight((u8 *)arg0 + 0x40, 0xD);
-    M2C_FIELD(arg0, u8 *, 0x7DA) = 1;
-    M2C_FIELD(arg0, u8 *, 0x7DB) = 1;
-    M2C_FIELD(arg0, u8 *, 0x7D8) = 1;
-    M2C_FIELD(arg0, u8 *, 0x7D9) = 1;
+    StadiumView_SetLight(((TropicanaField *)arg0)->obj40, 0xD);
+    ((TropicanaField *)arg0)->unk7DA = 1;
+    ((TropicanaField *)arg0)->unk7DB = 1;
+    ((TropicanaField *)arg0)->unk7D8 = 1;
+    ((TropicanaField *)arg0)->unk7D9 = 1;
 }
 
 /* Removes Tropicana Field (Tampa Bay) from memory. */

@@ -296,39 +296,48 @@ extern "C" void SeasonLayout_GetPicturePosition(void *, void *, s32);
 
 #pragma cplusplus on
 
+typedef struct DreamDraftWindow {
+    /* 0000 */ u8 pad0[0x158];
+    /* 0158 */ s32 unk158;
+    /* 015C */ u8 pad15C[0x24];
+    /* 0180 */ Obj5712E4 *unk180;
+    /* 0184 */ Obj5712E4 *unk184;
+    /* 0188 */ Obj5712E4 *unk188;
+    /* 018C */ Vt570318 *unk18C;
+} DreamDraftWindow;
 /* Cleans up the Dream Draft window. */
 extern "C" void *DreamDraftWindow_Destroy(void *arg0, s32 arg1) {
     u8 *p = (u8 *)arg0;
     Vt570318 *o;
     if (arg0 != NULL) {
         *(void **)arg0 = ((u8 *)lbl_1_data_149F68);
-        o = *(Vt570318 **)(p + 0x180);
+        o = ((Vt570318 *)((DreamDraftWindow *)p)->unk180);
         if (o != NULL) {
             if (o != NULL) {
                 o->vf08(1);
             }
-            *(s32 *)(p + 0x180) = 0;
+            *(s32 *)((u8 *)&((DreamDraftWindow *)p)->unk180) = 0;
         }
-        o = *(Vt570318 **)(p + 0x184);
+        o = ((Vt570318 *)((DreamDraftWindow *)p)->unk184);
         if (o != NULL) {
             if (o != NULL) {
                 o->vf08(1);
             }
-            *(s32 *)(p + 0x184) = 0;
+            *(s32 *)((u8 *)&((DreamDraftWindow *)p)->unk184) = 0;
         }
-        o = *(Vt570318 **)(p + 0x188);
+        o = ((Vt570318 *)((DreamDraftWindow *)p)->unk188);
         if (o != NULL) {
             if (o != NULL) {
                 o->vf08(1);
             }
-            *(s32 *)(p + 0x188) = 0;
+            *(s32 *)((u8 *)&((DreamDraftWindow *)p)->unk188) = 0;
         }
-        o = *(Vt570318 **)(p + 0x18C);
+        o = ((DreamDraftWindow *)p)->unk18C;
         if (o != NULL) {
             if (o != NULL) {
                 o->vf08(1);
             }
-            *(s32 *)(p + 0x18C) = 0;
+            *(s32 *)((u8 *)&((DreamDraftWindow *)p)->unk18C) = 0;
         }
         WindowBox_Destroy(arg0, 0);
         if (arg1 > 0) {
@@ -459,13 +468,13 @@ extern "C" s32 DreamDraftWindow_Build(S570F48 *self) {
 /* Shows the player details once the draft window has opened. */
 extern "C" s32 DreamDraftWindow_ShowOpenedContents(u8 *arg0) {
     s32 r = 0;
-    if (*(s32 *)(arg0 + 0x158) == 2 && arg0[0x17D] == 0) {
+    if (((DreamDraftWindow *)arg0)->unk158 == 2 && arg0[0x17D] == 0) {
         r = 1;
     }
     if (r != 0) {
-        (*(Obj5712E4 **)(arg0 + 0x188))->vf10(1);
-        (*(Obj5712E4 **)(arg0 + 0x180))->vf10(1);
-        (*(Obj5712E4 **)(arg0 + 0x184))->vf10(1);
+        (((DreamDraftWindow *)arg0)->unk188)->vf10(1);
+        (((DreamDraftWindow *)arg0)->unk180)->vf10(1);
+        (((DreamDraftWindow *)arg0)->unk184)->vf10(1);
         return 1;
     }
     return 0;
@@ -486,21 +495,21 @@ extern "C" void Picture_GetLocalRect(void);
 extern "C" void DreamDraftWindow_HideDraftContents(u8 *arg0) {
     arg0[0x17D] = 1;
     WindowBox_SetScale(arg0, 1.0f, 1.0f);
-    (*(Obj5712E4 **)(arg0 + 0x188))->vf10(0);
-    (*(Obj5712E4 **)(arg0 + 0x18C))->vf10(0);
-    (*(Obj5712E4 **)(arg0 + 0x180))->vf10(0);
-    (*(Obj5712E4 **)(arg0 + 0x184))->vf10(0);
+    (((DreamDraftWindow *)arg0)->unk188)->vf10(0);
+    (((Obj5712E4 *)((DreamDraftWindow *)arg0)->unk18C))->vf10(0);
+    (((DreamDraftWindow *)arg0)->unk180)->vf10(0);
+    (((DreamDraftWindow *)arg0)->unk184)->vf10(0);
 }
 #pragma cplusplus reset
 
 extern void PlayerNameCard_ShowPlayer(void *);
 void DreamDraftWindow_ShowPickedPlayer(u8 *arg0, u16 arg1) {
-    PlayerNameCard_ShowPlayer(*(void **)(arg0 + 0x180));
+    PlayerNameCard_ShowPlayer(((void *)((DreamDraftWindow *)arg0)->unk180));
 }
 
 /* Updates the draft window's team emblem with the club about to pick. */
 void DreamDraftWindow_ShowPickingTeam(u8 *arg0, s32 arg1) {
-    SeasonTeamCell_SetTeam(*(void **)(arg0 + 0x184), arg1, 2, 0);
+    SeasonTeamCell_SetTeam(((void *)((DreamDraftWindow *)arg0)->unk184), arg1, 2, 0);
 }
 
 #pragma cplusplus on

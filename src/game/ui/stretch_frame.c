@@ -17,13 +17,21 @@ typedef struct StretchFrame {
     u8 pad0[0xDC];
     /* 0DC */ void *unkDC;
     /* 0E0 */ u8 *surf;
-    u8 padE4[0x4];
+    /* 00E4 */ s32 unkE4;
     /* 0E8 */ s32 unkE8;
-    u8 padEC[0x4];
+    /* 00EC */ s32 unkEC;
     /* 0F0 */ s32 unkF0;
-    u8 padF4[0x19];
+    /* 00F4 */ f32 unkF4;
+    /* 00F8 */ f32 unkF8;
+    /* 00FC */ f32 unkFC;
+    /* 0100 */ f32 unk100;
+    /* 0104 */ u8 pad104[0x4];
+    /* 0108 */ s32 unk108;
+    /* 010C */ u8 pad10C[0x1];
     /* 10D */ u8 unk10D;
-    u8 pad10E[0x12];
+    /* 010E */ u8 pad10E[0x2];
+    /* 0110 */ void *unk110;
+    /* 0114 */ u8 pad114[0xC];
 } StretchFrame;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
@@ -744,18 +752,18 @@ extern "C" void *StretchFrame_Create(void *, s32, s32);
 extern "C" void *StretchFrame_Create(void *arg0, s32 arg1, s32 arg2) {
     Pane_Create(arg0);
     *(void ***)arg0 = lbl_1_data_8958;
-    *(s32 *)((u8 *)arg0 + 0xE8) = arg1;
-    *(s32 *)((u8 *)arg0 + 0xEC) = -1;
-    *(s32 *)((u8 *)arg0 + 0xF0) = -1;
-    *(f32 *)((u8 *)arg0 + 0xF4) = 0.0f;
-    *(f32 *)((u8 *)arg0 + 0xF8) = 0.0f;
-    *(f32 *)((u8 *)arg0 + 0xFC) = 0.0f;
-    *(f32 *)((u8 *)arg0 + 0x100) = 0.0f;
+    ((StretchFrame *)arg0)->unkE8 = arg1;
+    ((StretchFrame *)arg0)->unkEC = -1;
+    ((StretchFrame *)arg0)->unkF0 = -1;
+    ((StretchFrame *)arg0)->unkF4 = 0.0f;
+    ((StretchFrame *)arg0)->unkF8 = 0.0f;
+    ((StretchFrame *)arg0)->unkFC = 0.0f;
+    ((StretchFrame *)arg0)->unk100 = 0.0f;
     ((u8 *)arg0)[0x104] = 0;
-    *(s32 *)((u8 *)arg0 + 0x108) = 0;
+    ((StretchFrame *)arg0)->unk108 = 0;
     ((u8 *)arg0)[0x10C] = 1;
     ((u8 *)arg0)[0x10D] = 0;
-    *(Info71F98 **)((u8 *)arg0 + 0x110) = 0;
+    *(Info71F98 **)((u8 *)&((StretchFrame *)arg0)->unk110) = 0;
     if ((Info71F98 *)arg2 != 0) {
         Info71F98 *info = (Info71F98 *)Memory_NewInHeap(0x40, 1);
         if (info != 0) {
@@ -777,7 +785,7 @@ extern "C" void *StretchFrame_Create(void *arg0, s32 arg1, s32 arg2) {
             info->x34.v[1] = 0;
             info->x3C = 0;
         }
-        *(Info71F98 **)((u8 *)arg0 + 0x110) = info;
+        *(Info71F98 **)((u8 *)&((StretchFrame *)arg0)->unk110) = info;
         *info = *(Info71F98 *)arg2;
     }
     StretchFrame_AddUser();
@@ -794,20 +802,20 @@ extern "C" void *StretchFrame_Destroy(void *arg0, s32 arg1) {
 
         *(void ***)arg0 = lbl_1_data_8958;
         StretchFrame_RemoveUser();
-        obj = *(VObj73E20 **)((u8 *)arg0 + 0xE0);
+        obj = ((VObj73E20 *)((StretchFrame *)arg0)->surf);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(VObj73E20 **)((u8 *)arg0 + 0xE0) = 0;
+            *(VObj73E20 **)((u8 *)&((StretchFrame *)arg0)->surf) = 0;
         }
-        buffer = *(void **)((u8 *)arg0 + 0x110);
+        buffer = ((StretchFrame *)arg0)->unk110;
         if (buffer != 0) {
             Memory_Delete(buffer);
-            *(void **)((u8 *)arg0 + 0x110) = 0;
+            ((StretchFrame *)arg0)->unk110 = 0;
         }
-        obj = *(VObj73E20 **)((u8 *)arg0 + 0xDC);
+        obj = ((VObj73E20 *)((StretchFrame *)arg0)->unkDC);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(VObj73E20 **)((u8 *)arg0 + 0xDC) = 0;
+            *(VObj73E20 **)((u8 *)&((StretchFrame *)arg0)->unkDC) = 0;
         }
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -900,7 +908,7 @@ extern "C" void StretchFrame_Build(u8 *self) {
     ((StretchFrame *)self)->unkDC = x;
     Screen_AttachNode(x, self);
     Pane_SetRoot(((StretchFrame *)self)->unkDC, 0);
-    *(void **)(self + 0xE0) = Surf_Create(1, 0, 1, 0, 9);
+    *(void **)((u8 *)&((StretchFrame *)self)->surf) = Surf_Create(1, 0, 1, 0, 9);
     setWindow722D8(self, ((StretchFrame *)self)->unkE8);
     ((StretchFrame *)self)->unkF0 = 0;
     showPicture722D8(self, 0);
@@ -961,17 +969,17 @@ void StretchFrame_SetKind(void *arg0, s32 kind) {
     u8 *e;
     s16 *r;
     s32 i;
-    *(s32 *)(self + 0xe8) = kind;
+    ((StretchFrame *)self)->unkE8 = kind;
     ((void (*)(s32))StretchFrame_LoadColors)(kind);
     for (i = 0; i < 9; i++) {
         e = Pick7250C(self, i);
-        ((void (*)(void *, s32, s32))Surf_SetTextures)(*(void **)(self + 0xe0), (*(s32 **)(e + 0x1c))[0], (*(s32 **)(e + 0x1c))[1]);
-        ((void (*)(void *, s32, s32))Surf_SetPalettes)(*(void **)(self + 0xe0), (*(s32 **)(e + 0x20))[0], (*(s32 **)(e + 0x20))[1]);
+        ((void (*)(void *, s32, s32))Surf_SetTextures)(((void *)((StretchFrame *)self)->surf), (*(s32 **)(e + 0x1c))[0], (*(s32 **)(e + 0x1c))[1]);
+        ((void (*)(void *, s32, s32))Surf_SetPalettes)(((void *)((StretchFrame *)self)->surf), (*(s32 **)(e + 0x20))[0], (*(s32 **)(e + 0x20))[1]);
         r = *(s16 **)(e + 0x18);
-        ((void (*)(void *, s32, s32, s32, s32, s32, s16, s16, s32))Surf_SetQuadArea)(*(void **)(self + 0xe0), i, r[2], r[3], r[6], r[7], r[8] - r[6], r[9] - r[7], 0);
+        ((void (*)(void *, s32, s32, s32, s32, s32, s16, s16, s32))Surf_SetQuadArea)(((void *)((StretchFrame *)self)->surf), i, r[2], r[3], r[6], r[7], r[8] - r[6], r[9] - r[7], 0);
     }
-    Picture_SetData(*(void **)(self + 0xdc), *(u8 **)(self + 0xe0) + 0x1c);
-    ((void (*)(void *, s32, void *))Surf_SetPalettes)(*(void **)(self + 0xe0), 1, self + 0xe4);
+    Picture_SetData(((StretchFrame *)self)->unkDC, ((StretchFrame *)self)->surf + 0x1c);
+    ((void (*)(void *, s32, void *))Surf_SetPalettes)(((void *)((StretchFrame *)self)->surf), 1, (u8 *)&((StretchFrame *)self)->unkE4);
 }
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
@@ -980,7 +988,7 @@ void StretchFrame_SetKind(void *arg0, s32 kind) {
 #pragma dont_inline off
 #pragma inline_depth(8)
 extern "C" void StretchFrame_SetOwnPicture(u8 *self, void *src) {
-    if (src != 0 && *(Info71F98 **)(self + 0x110) == 0) {
+    if (src != 0 && ((Info71F98 *)((StretchFrame *)self)->unk110) == 0) {
         Info71F98 *p = (Info71F98 *)Memory_NewInHeap(0x40, 1);
         if (p != 0) {
             p->x0 = 0;
@@ -1001,9 +1009,9 @@ extern "C" void StretchFrame_SetOwnPicture(u8 *self, void *src) {
             p->x34.v[1] = 0;
             p->x3C = 0;
         }
-        *(Info71F98 **)(self + 0x110) = p;
+        *(Info71F98 **)((u8 *)&((StretchFrame *)self)->unk110) = p;
     }
-    **(Info71F98 **)(self + 0x110) = *(Info71F98 *)src;
+    **(Info71F98 **)((u8 *)&((StretchFrame *)self)->unk110) = *(Info71F98 *)src;
     setWindow722D8(self, 5);
 }
 #pragma inline_depth(smart)
@@ -1138,34 +1146,34 @@ void StretchFrame_StretchWidth(void *arg0, f32 arg1) {
     f32 left;
     f32 width;
     s32 i;
-    *(f32 *)(p + 0xF4) = arg1;
-    switch (*(s32 *)(p + 0xEC)) {
+    ((StretchFrame *)p)->unkF4 = arg1;
+    switch (((StretchFrame *)p)->unkEC) {
     case 0:
-        *(f32 *)(p + 0xFC) = *(f32 *)(p + 0xF4);
+        ((StretchFrame *)p)->unkFC = ((StretchFrame *)p)->unkF4;
         break;
     case 1:
     case 2:
-        *(f32 *)(p + 0xFC) = 0.5f * *(f32 *)(p + 0xF4);
+        ((StretchFrame *)p)->unkFC = 0.5f * ((StretchFrame *)p)->unkF4;
         break;
     default:
         return;
     }
-    r = *(s16 **)(*(u8 **)(p + 0xE0) + 0x18);
+    r = *(s16 **)(((StretchFrame *)p)->surf + 0x18);
     l = r[2];
     left = l;
     width = r[4] - l;
     width2 = r[0x58] - r[0x56];
-    if (*(s32 *)(p + 0xEC) == 2) {
+    if (((StretchFrame *)p)->unkEC == 2) {
         x = *(f32 *)(p + 0xFC) + (left + width);
     } else {
         x = left + width;
     }
     for (i = 3; i <= 5; i++) {
-        Surf_SetQuadX(*(void **)(p + 0xE0), i, x, x + *(f32 *)(p + 0xFC));
+        Surf_SetQuadX(((void *)((StretchFrame *)p)->surf), i, x, x + *(f32 *)(p + 0xFC));
     }
     y = x + *(f32 *)(p + 0xFC);
     for (i = 6; i <= 8; i++) {
-        Surf_SetQuadX(*(void **)(p + 0xE0), i, y, y + width2);
+        Surf_SetQuadX(((void *)((StretchFrame *)p)->surf), i, y, y + width2);
     }
 }
 #pragma optimization_level reset
@@ -1194,20 +1202,20 @@ void StretchFrame_StretchHeight(void *arg0, f32 arg1) {
     f32 top;
     f32 height;
     s32 i;
-    *(f32 *)(p + 0xF8) = arg1;
-    *(f32 *)(p + 0x100) = *(f32 *)(p + 0xF8);
-    r = *(s16 **)(*(u8 **)(p + 0xE0) + 0x18);
+    ((StretchFrame *)p)->unkF8 = arg1;
+    ((StretchFrame *)p)->unk100 = ((StretchFrame *)p)->unkF8;
+    r = *(s16 **)(((StretchFrame *)p)->surf + 0x18);
     t = r[3];
     top = t;
     height = r[5] - t;
     height2 = r[0x21] - r[0x1F];
     y = top + height;
     for (i = 0; i < 3; i++) {
-        Surf_SetQuadY(*(void **)(p + 0xE0), i * 3 + 1, y, y + *(f32 *)(p + 0x100));
+        Surf_SetQuadY(((void *)((StretchFrame *)p)->surf), i * 3 + 1, y, y + ((StretchFrame *)p)->unk100);
     }
-    y2 = y + *(f32 *)(p + 0x100);
+    y2 = y + ((StretchFrame *)p)->unk100;
     for (i = 0; i < 3; i++) {
-        Surf_SetQuadY(*(void **)(p + 0xE0), i * 3 + 2, y2, y2 + height2);
+        Surf_SetQuadY(((void *)((StretchFrame *)p)->surf), i * 3 + 2, y2, y2 + height2);
     }
 }
 #pragma opt_strength_reduction off
@@ -1262,7 +1270,7 @@ void StretchFrame_SetColorStep(void *arg0, s32 arg1) {
     u8 *r = StretchFrame_GetColorStep(arg0, arg1);
     if (r != NULL) {
         ((u8 *)arg0)[0x104] = arg1;
-        *(s32 *)((u8 *)arg0 + 0xE4) = **(s32 **)(r + 4);
+        ((StretchFrame *)arg0)->unkE4 = **(s32 **)(r + 4);
     }
 }
 #pragma cplusplus on
@@ -1289,13 +1297,13 @@ extern "C" void StretchFrame_Animate(void *arg0)
                     void *e = StretchFrame_GetColorStep(o, (u8)i);
                     if (e != 0) {
                         o[0x104] = i;
-                        *(s32 *)(o + 0xE4) = **(s32 **)((u8 *)e + 4);
+                        ((StretchFrame *)o)->unkE4 = **(s32 **)((u8 *)e + 4);
                     }
                 }
             }
         }
     } else {
-        if (++*(s32 *)(o + 0x108) >= 8) {
+        if (++((StretchFrame *)o)->unk108 >= 8) {
             if (o[0x10C] != 0) {
                 u32 i = (u8)(o[0x104] + 1);
                 void *e;
@@ -1305,10 +1313,10 @@ extern "C" void StretchFrame_Animate(void *arg0)
                 e = StretchFrame_GetColorStep(o, i);
                 if (e != 0) {
                     o[0x104] = i;
-                    *(s32 *)(o + 0xE4) = **(s32 **)((u8 *)e + 4);
+                    ((StretchFrame *)o)->unkE4 = **(s32 **)((u8 *)e + 4);
                 }
             }
-            *(s32 *)(o + 0x108) = 0;
+            ((StretchFrame *)o)->unk108 = 0;
         }
     }
 }

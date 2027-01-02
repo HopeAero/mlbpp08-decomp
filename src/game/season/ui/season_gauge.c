@@ -287,19 +287,30 @@ static inline u8 Low592924(Self59269C *self, s32 i) {
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
+typedef struct SeasonGauge {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ s32 unkDC;
+    /* 00E0 */ VDel592E6C *unkE0;
+    /* 00E4 */ VDel592E6C *unkE4;
+    /* 00E8 */ s32 unkE8;
+    /* 00EC */ s32 unkEC;
+    /* 00F0 */ s32 unkF0;
+    /* 00F4 */ f32 unkF4;
+    /* 00F8 */ f32 unkF8;
+} SeasonGauge;
 void *SeasonGauge_Create(void *arg0, s32 arg1) {
     f32 zero;
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_14CC70);
     zero = 0.0f;
-    *(s32 *)((u8 *)arg0 + 0xDC) = arg1;
-    *(s32 *)((u8 *)arg0 + 0xE0) = 0;
-    *(s32 *)((u8 *)arg0 + 0xE4) = 0;
-    *(f32 *)((u8 *)arg0 + 0xF4) = zero;
-    *(f32 *)((u8 *)arg0 + 0xF8) = zero;
-    *(s32 *)((u8 *)arg0 + 0xE8) = 0;
-    *(s32 *)((u8 *)arg0 + 0xEC) = 0;
-    *(s32 *)((u8 *)arg0 + 0xF0) = 0;
+    ((SeasonGauge *)arg0)->unkDC = arg1;
+    *(s32 *)((u8 *)&((SeasonGauge *)arg0)->unkE0) = 0;
+    *(s32 *)((u8 *)&((SeasonGauge *)arg0)->unkE4) = 0;
+    ((SeasonGauge *)arg0)->unkF4 = zero;
+    ((SeasonGauge *)arg0)->unkF8 = zero;
+    ((SeasonGauge *)arg0)->unkE8 = 0;
+    ((SeasonGauge *)arg0)->unkEC = 0;
+    ((SeasonGauge *)arg0)->unkF0 = 0;
     return arg0;
 }
 
@@ -318,17 +329,17 @@ void *SeasonGauge_Destroy(void *arg0, int arg1) {
                 *(VDel592E6C **)((u8 *)arg0 + off + 0xE8) = 0;
             }
         }
-        if (*(VDel592E6C **)((u8 *)arg0 + 0xE4) != 0) {
-            if (*(VDel592E6C **)((u8 *)arg0 + 0xE4) != 0) {
-                (*(VDel592E6C **)((u8 *)arg0 + 0xE4))->vf08(1);
+        if (((SeasonGauge *)arg0)->unkE4 != 0) {
+            if (((SeasonGauge *)arg0)->unkE4 != 0) {
+                (((SeasonGauge *)arg0)->unkE4)->vf08(1);
             }
-            *(VDel592E6C **)((u8 *)arg0 + 0xE4) = 0;
+            ((SeasonGauge *)arg0)->unkE4 = 0;
         }
-        if (*(VDel592E6C **)((u8 *)arg0 + 0xE0) != 0) {
-            if (*(VDel592E6C **)((u8 *)arg0 + 0xE0) != 0) {
-                (*(VDel592E6C **)((u8 *)arg0 + 0xE0))->vf08(1);
+        if (((SeasonGauge *)arg0)->unkE0 != 0) {
+            if (((SeasonGauge *)arg0)->unkE0 != 0) {
+                (((SeasonGauge *)arg0)->unkE0)->vf08(1);
             }
-            *(VDel592E6C **)((u8 *)arg0 + 0xE0) = 0;
+            ((SeasonGauge *)arg0)->unkE0 = 0;
         }
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) {
@@ -556,12 +567,12 @@ void SeasonGauge_Update(void *arg0) { Pane_Draw(); }
 
 #pragma cplusplus on
 extern "C" void SeasonGauge_SetBarVisible(u8 *arg0, s32 arg1, s32 arg2) {
-    ((Vt593Obj *)((void **)(arg0 + 0xE8))[arg1])->vf10(arg2);
+    ((Vt593Obj *)((void **)((u8 *)&((SeasonGauge *)arg0)->unkE8))[arg1])->vf10(arg2);
 }
 #pragma cplusplus reset
 
 s32 SeasonGauge_IsBarVisible(u8 *arg0, s32 arg1) {
-    u8 *p = (u8 *)((void **)(arg0 + 0xE8))[arg1];
+    u8 *p = (u8 *)((void **)((u8 *)&((SeasonGauge *)arg0)->unkE8))[arg1];
     return (p[0x24] >> 6) & 1;
 }
 extern f32 lbl_1_data_14CC58[];
@@ -600,13 +611,13 @@ void SeasonGauge_SetValue(void *arg0, f32 arg1) {
     }
     p = (u8 *)arg0;
     for (i = 0; i < 3; i++, p += 4) {
-        f32 t = (1.0f - *(f32 *)((u8 *)arg0 + 0xF4)) * arg1;
-        f32 v = *(f32 *)((u8 *)arg0 + 0xF8) * t;
+        f32 t = (1.0f - ((SeasonGauge *)arg0)->unkF4) * arg1;
+        f32 v = ((SeasonGauge *)arg0)->unkF8 * t;
         u8 *obj;
         if (v > 0.0f && v < 1.0f) {
             v = 1.0f;
         }
-        obj = *(u8 **)(p + 0xE8);
+        obj = *(u8 **)((u8 *)&((SeasonGauge *)p)->unkE8);
         if (*(s32 *)(obj + 0x150) == 0) {
             *(f32 *)(obj + 0x154) = v;
             StretchBar_Layout(obj, t);
@@ -619,9 +630,9 @@ void SeasonGauge_SetBarValue(void *arg0, int arg1, f32 arg2) {
     f32 full = 1.0f;
     f32 v;
     u8 *obj;
-    rest = full - *(f32 *)((u8 *)arg0 + 0xF4);
+    rest = full - ((SeasonGauge *)arg0)->unkF4;
     v = rest * arg2;
-    v = *(f32 *)((u8 *)arg0 + 0xF8) * v;
+    v = ((SeasonGauge *)arg0)->unkF8 * v;
     if (v > 0.0f && v < full) {
         v = full;
     }

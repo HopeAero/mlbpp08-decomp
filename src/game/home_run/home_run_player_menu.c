@@ -46,11 +46,63 @@ inline void operator delete(void *p) { Memory_Delete(p); }
 typedef struct HomeRunPlayerMenu {
     u8 pad0[0x2938];
     /* 2938 */ s32 unk2938;
-    u8 pad293C[0x10];
+    /* 293C */ s32 unk293C;
+    /* 2940 */ s32 unk2940;
+    /* 2944 */ s32 unk2944;
+    /* 2948 */ u8 pad2948[0x4];
     /* 294C */ s32 unk294C;
-    u8 pad2950[0x2B0];
+    /* 2950 */ s32 unk2950;
+    /* 2954 */ u8 obj2954[0xEC];
+    /* 2A40 */ u8 obj2A40[0xE0];
+    /* 2B20 */ u8 obj2B20[0xE0];
     /* 2C00 */ s32 unk2C00;
-    u8 pad2C04[0xBC];
+    /* 2C04 */ void *unk2C04;
+    /* 2C08 */ void *unk2C08;
+    /* 2C0C */ void *unk2C0C;
+    /* 2C10 */ void *unk2C10;
+    /* 2C14 */ void *unk2C14;
+    /* 2C18 */ s32 unk2C18;
+    /* 2C1C */ s32 unk2C1C;
+    /* 2C20 */ s32 unk2C20;
+    /* 2C24 */ s32 unk2C24;
+    /* 2C28 */ s32 unk2C28;
+    /* 2C2C */ s32 unk2C2C;
+    /* 2C30 */ s32 unk2C30;
+    /* 2C34 */ s32 unk2C34;
+    /* 2C38 */ s32 unk2C38;
+    /* 2C3C */ s32 unk2C3C;
+    /* 2C40 */ s32 unk2C40;
+    /* 2C44 */ s32 unk2C44;
+    /* 2C48 */ s32 unk2C48;
+    /* 2C4C */ s32 unk2C4C;
+    /* 2C50 */ s32 unk2C50;
+    /* 2C54 */ s32 unk2C54;
+    /* 2C58 */ s32 unk2C58;
+    /* 2C5C */ s32 unk2C5C;
+    /* 2C60 */ s32 unk2C60;
+    /* 2C64 */ s32 unk2C64;
+    /* 2C68 */ s32 unk2C68;
+    /* 2C6C */ s32 unk2C6C;
+    /* 2C70 */ s32 unk2C70;
+    /* 2C74 */ s32 unk2C74;
+    /* 2C78 */ s32 unk2C78;
+    /* 2C7C */ s32 unk2C7C;
+    /* 2C80 */ s32 unk2C80;
+    /* 2C84 */ s32 unk2C84;
+    /* 2C88 */ s32 unk2C88;
+    /* 2C8C */ s32 unk2C8C;
+    /* 2C90 */ s32 unk2C90;
+    /* 2C94 */ s32 unk2C94;
+    /* 2C98 */ s32 unk2C98;
+    /* 2C9C */ s32 unk2C9C;
+    /* 2CA0 */ s32 unk2CA0;
+    /* 2CA4 */ s32 unk2CA4;
+    /* 2CA8 */ s32 unk2CA8;
+    /* 2CAC */ s32 unk2CAC;
+    /* 2CB0 */ s32 unk2CB0;
+    /* 2CB4 */ void *unk2CB4;
+    /* 2CB8 */ s32 unk2CB8;
+    /* 2CBC */ s32 unk2CBC;
 } HomeRunPlayerMenu;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
@@ -164,66 +216,66 @@ void *HomeRunPlayerMenu_Create(void *arg0) {
     u8 v;
     MenuScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_125E10);
-    *(s32 *)(p + 0x294C) = 0;
-    *(s32 *)(p + 0x2950) = 2;
-    Player_Create(p + 0x2954);
-    Pane_Create(p + 0x2A40);
-    Pane_Create(p + 0x2B20);
-    *(s32 *)(p + 0x2C00) = 0;
-    *(s32 *)(p + 0x2C04) = 0;
-    *(s32 *)(p + 0x2C08) = 0;
-    *(s32 *)(p + 0x2C0C) = 0;
-    *(s32 *)(p + 0x2C10) = 0;
-    *(s32 *)(p + 0x2CB4) = 0;
-    *(s32 *)(p + 0x2CB8) = 0;
+    ((HomeRunPlayerMenu *)p)->unk294C = 0;
+    ((HomeRunPlayerMenu *)p)->unk2950 = 2;
+    Player_Create(((HomeRunPlayerMenu *)p)->obj2954);
+    Pane_Create(((HomeRunPlayerMenu *)p)->obj2A40);
+    Pane_Create(((HomeRunPlayerMenu *)p)->obj2B20);
+    ((HomeRunPlayerMenu *)p)->unk2C00 = 0;
+    *(s32 *)((u8 *)&((HomeRunPlayerMenu *)p)->unk2C04) = 0;
+    *(s32 *)((u8 *)&((HomeRunPlayerMenu *)p)->unk2C08) = 0;
+    *(s32 *)((u8 *)&((HomeRunPlayerMenu *)p)->unk2C0C) = 0;
+    *(s32 *)((u8 *)&((HomeRunPlayerMenu *)p)->unk2C10) = 0;
+    *(s32 *)((u8 *)&((HomeRunPlayerMenu *)p)->unk2CB4) = 0;
+    ((HomeRunPlayerMenu *)p)->unk2CB8 = 0;
     if (HomeRunMode_GetSettings()[1] == 0) {
         v = Team_GetByListPlace(1);
         HomeRunMode_GetSettings()[1] = v;
     }
-    *(s32 *)(p + 0x2938) = HomeRunMode_GetSettings()[1];
-    *(s32 *)(p + 0x293C) = HomeRunMode_GetSettings()[2];
+    ((HomeRunPlayerMenu *)p)->unk2938 = HomeRunMode_GetSettings()[1];
+    ((HomeRunPlayerMenu *)p)->unk293C = HomeRunMode_GetSettings()[2];
     v = Team_GetHomeStadium(Team_GetByListPlace(1));
     HomeRunMode_GetSettings()[3] = v;
-    *(s32 *)(p + 0x2C14) = 0;
-    *(s32 *)(p + 0x2C18) = 0;
-    *(s32 *)(p + 0x2C1C) = 0;
-    *(s32 *)(p + 0x2C20) = 0;
-    *(s32 *)(p + 0x2C24) = 0;
-    *(s32 *)(p + 0x2C28) = 0;
-    *(s32 *)(p + 0x2C2C) = 0;
-    *(s32 *)(p + 0x2C30) = 0;
-    *(s32 *)(p + 0x2C34) = 0;
-    *(s32 *)(p + 0x2C38) = 0;
-    *(s32 *)(p + 0x2C3C) = 0;
-    *(s32 *)(p + 0x2C40) = 0;
-    *(s32 *)(p + 0x2C44) = 0;
-    *(s32 *)(p + 0x2C48) = 0;
-    *(s32 *)(p + 0x2C4C) = 0;
-    *(s32 *)(p + 0x2C50) = 0;
-    *(s32 *)(p + 0x2C54) = 0;
-    *(s32 *)(p + 0x2C58) = 0;
-    *(s32 *)(p + 0x2C5C) = 0;
-    *(s32 *)(p + 0x2C60) = 0;
-    *(s32 *)(p + 0x2C64) = 0;
-    *(s32 *)(p + 0x2C68) = 0;
-    *(s32 *)(p + 0x2C6C) = 0;
-    *(s32 *)(p + 0x2C70) = 0;
-    *(s32 *)(p + 0x2C74) = 0;
-    *(s32 *)(p + 0x2C78) = 0;
-    *(s32 *)(p + 0x2C7C) = 0;
-    *(s32 *)(p + 0x2C80) = 0;
-    *(s32 *)(p + 0x2C84) = 0;
-    *(s32 *)(p + 0x2C88) = 0;
-    *(s32 *)(p + 0x2C8C) = 0;
-    *(s32 *)(p + 0x2C90) = 0;
-    *(s32 *)(p + 0x2C94) = 0;
-    *(s32 *)(p + 0x2C98) = 0;
-    *(s32 *)(p + 0x2C9C) = 0;
-    *(s32 *)(p + 0x2CA0) = 0;
-    *(s32 *)(p + 0x2CA4) = 0;
-    *(s32 *)(p + 0x2CA8) = 0;
-    *(s32 *)(p + 0x2CAC) = 0;
-    *(s32 *)(p + 0x2CB0) = 0;
+    *(s32 *)((u8 *)&((HomeRunPlayerMenu *)p)->unk2C14) = 0;
+    ((HomeRunPlayerMenu *)p)->unk2C18 = 0;
+    ((HomeRunPlayerMenu *)p)->unk2C1C = 0;
+    ((HomeRunPlayerMenu *)p)->unk2C20 = 0;
+    ((HomeRunPlayerMenu *)p)->unk2C24 = 0;
+    ((HomeRunPlayerMenu *)p)->unk2C28 = 0;
+    ((HomeRunPlayerMenu *)p)->unk2C2C = 0;
+    ((HomeRunPlayerMenu *)p)->unk2C30 = 0;
+    ((HomeRunPlayerMenu *)p)->unk2C34 = 0;
+    ((HomeRunPlayerMenu *)p)->unk2C38 = 0;
+    ((HomeRunPlayerMenu *)p)->unk2C3C = 0;
+    ((HomeRunPlayerMenu *)p)->unk2C40 = 0;
+    ((HomeRunPlayerMenu *)p)->unk2C44 = 0;
+    ((HomeRunPlayerMenu *)p)->unk2C48 = 0;
+    ((HomeRunPlayerMenu *)p)->unk2C4C = 0;
+    ((HomeRunPlayerMenu *)p)->unk2C50 = 0;
+    ((HomeRunPlayerMenu *)p)->unk2C54 = 0;
+    ((HomeRunPlayerMenu *)p)->unk2C58 = 0;
+    ((HomeRunPlayerMenu *)p)->unk2C5C = 0;
+    ((HomeRunPlayerMenu *)p)->unk2C60 = 0;
+    ((HomeRunPlayerMenu *)p)->unk2C64 = 0;
+    ((HomeRunPlayerMenu *)p)->unk2C68 = 0;
+    ((HomeRunPlayerMenu *)p)->unk2C6C = 0;
+    ((HomeRunPlayerMenu *)p)->unk2C70 = 0;
+    ((HomeRunPlayerMenu *)p)->unk2C74 = 0;
+    ((HomeRunPlayerMenu *)p)->unk2C78 = 0;
+    ((HomeRunPlayerMenu *)p)->unk2C7C = 0;
+    ((HomeRunPlayerMenu *)p)->unk2C80 = 0;
+    ((HomeRunPlayerMenu *)p)->unk2C84 = 0;
+    ((HomeRunPlayerMenu *)p)->unk2C88 = 0;
+    ((HomeRunPlayerMenu *)p)->unk2C8C = 0;
+    ((HomeRunPlayerMenu *)p)->unk2C90 = 0;
+    ((HomeRunPlayerMenu *)p)->unk2C94 = 0;
+    ((HomeRunPlayerMenu *)p)->unk2C98 = 0;
+    ((HomeRunPlayerMenu *)p)->unk2C9C = 0;
+    ((HomeRunPlayerMenu *)p)->unk2CA0 = 0;
+    ((HomeRunPlayerMenu *)p)->unk2CA4 = 0;
+    ((HomeRunPlayerMenu *)p)->unk2CA8 = 0;
+    ((HomeRunPlayerMenu *)p)->unk2CAC = 0;
+    ((HomeRunPlayerMenu *)p)->unk2CB0 = 0;
     return arg0;
 }
 
@@ -235,25 +287,25 @@ extern "C" void *HomeRunPlayerMenu_Destroy(void *arg0, s32 arg1) {
     s32 i;
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_125E10);
-        if (*(VObjDel3311A0 **)((u8 *)arg0 + 0x2C04) != 0) {
-            delete *(VObjDel3311A0 **)((u8 *)arg0 + 0x2C04);
-            *(VObjDel3311A0 **)((u8 *)arg0 + 0x2C04) = 0;
+        if (((VObjDel3311A0 *)((HomeRunPlayerMenu *)arg0)->unk2C04) != 0) {
+            delete ((VObjDel3311A0 *)((HomeRunPlayerMenu *)arg0)->unk2C04);
+            *(VObjDel3311A0 **)((u8 *)&((HomeRunPlayerMenu *)arg0)->unk2C04) = 0;
         }
-        if (*(VObjDel3311A0 **)((u8 *)arg0 + 0x2C08) != 0) {
-            delete *(VObjDel3311A0 **)((u8 *)arg0 + 0x2C08);
-            *(VObjDel3311A0 **)((u8 *)arg0 + 0x2C08) = 0;
+        if (((VObjDel3311A0 *)((HomeRunPlayerMenu *)arg0)->unk2C08) != 0) {
+            delete ((VObjDel3311A0 *)((HomeRunPlayerMenu *)arg0)->unk2C08);
+            *(VObjDel3311A0 **)((u8 *)&((HomeRunPlayerMenu *)arg0)->unk2C08) = 0;
         }
-        if (*(VObjDel3311A0 **)((u8 *)arg0 + 0x2C0C) != 0) {
-            delete *(VObjDel3311A0 **)((u8 *)arg0 + 0x2C0C);
-            *(VObjDel3311A0 **)((u8 *)arg0 + 0x2C0C) = 0;
+        if (((VObjDel3311A0 *)((HomeRunPlayerMenu *)arg0)->unk2C0C) != 0) {
+            delete ((VObjDel3311A0 *)((HomeRunPlayerMenu *)arg0)->unk2C0C);
+            *(VObjDel3311A0 **)((u8 *)&((HomeRunPlayerMenu *)arg0)->unk2C0C) = 0;
         }
-        if (*(VObjDel3311A0 **)((u8 *)arg0 + 0x2C10) != 0) {
-            delete *(VObjDel3311A0 **)((u8 *)arg0 + 0x2C10);
-            *(VObjDel3311A0 **)((u8 *)arg0 + 0x2C10) = 0;
+        if (((VObjDel3311A0 *)((HomeRunPlayerMenu *)arg0)->unk2C10) != 0) {
+            delete ((VObjDel3311A0 *)((HomeRunPlayerMenu *)arg0)->unk2C10);
+            *(VObjDel3311A0 **)((u8 *)&((HomeRunPlayerMenu *)arg0)->unk2C10) = 0;
         }
-        if (*(VObjDel3311A0 **)((u8 *)arg0 + 0x2CB4) != 0) {
-            delete *(VObjDel3311A0 **)((u8 *)arg0 + 0x2CB4);
-            *(VObjDel3311A0 **)((u8 *)arg0 + 0x2CB4) = 0;
+        if (((VObjDel3311A0 *)((HomeRunPlayerMenu *)arg0)->unk2CB4) != 0) {
+            delete ((VObjDel3311A0 *)((HomeRunPlayerMenu *)arg0)->unk2CB4);
+            *(VObjDel3311A0 **)((u8 *)&((HomeRunPlayerMenu *)arg0)->unk2CB4) = 0;
         }
         for (i = 0, off = 0; i < 40; i++, off += 4) {
             if (*(VObjDel3311A0 **)((u8 *)((u32)arg0 + off) + 0x2C14) != 0) {
@@ -261,9 +313,9 @@ extern "C" void *HomeRunPlayerMenu_Destroy(void *arg0, s32 arg1) {
                 *(VObjDel3311A0 **)((u8 *)((u32)arg0 + i * 4) + 0x2C14) = 0;
             }
         }
-        Pane_Destroy((u8 *)arg0 + 0x2B20, -1);
-        Pane_Destroy((u8 *)arg0 + 0x2A40, -1);
-        Player_Destroy((u8 *)arg0 + 0x2954, -1);
+        Pane_Destroy(((HomeRunPlayerMenu *)arg0)->obj2B20, -1);
+        Pane_Destroy(((HomeRunPlayerMenu *)arg0)->obj2A40, -1);
+        Player_Destroy(((HomeRunPlayerMenu *)arg0)->obj2954, -1);
         MenuScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -738,9 +790,9 @@ extern "C" void HomeRunPlayerMenu_FillGrid(Scene_330FAC *self) {
         for (i = 0; i < self->count; cell += 4, i++) {
             Player_Copy(&player, (void *)&self->readPlayer(self->team, i));
             if (mask == (mask & Player_GetSavedNameLetter(&player, 0))) {
-                (*(Part_330FAC **)(cell + 0x2C14))->setText(0, 17, 6);
+                (((Part_330FAC *)((HomeRunPlayerMenu *)cell)->unk2C14))->setText(0, 17, 6);
             } else {
-                (*(Part_330FAC **)(cell + 0x2C14))->setPlayer(&player);
+                (((Part_330FAC *)((HomeRunPlayerMenu *)cell)->unk2C14))->setPlayer(&player);
             }
             (*(Part_330FAC **)(cell + 0x2C14))->show(1);
         }
@@ -811,12 +863,12 @@ extern "C" void HomeRunPlayerMenu_FillGrid(Scene_330FAC *self) {
 /* Shows the cursor when the screen has come in. */
 extern "C" void HomeRunPlayerMenu_ShowCursor(u8 *arg0) {
     s16 *p;
-    (*(VObj3858A4 **)(arg0 + 0x2CB4))->vf10(1);
-    p = Layout_GetPlace(FILE_env_homerun_playerselect, *(s32 *)(arg0 + 0x2CBC));
-    StretchFrame_SetPos(*(void **)(arg0 + 0x2CB4),
-               (f32)p[0] + 100.0f * (f32)*(s32 *)(arg0 + 0x2940),
-               (f32)p[1] + 30.0f * (f32)*(s32 *)(arg0 + 0x2944));
-    PlayerCard_SetInputLocked(*(void **)(arg0 + 0x2CB8), 0);
+    (((VObj3858A4 *)((HomeRunPlayerMenu *)arg0)->unk2CB4))->vf10(1);
+    p = Layout_GetPlace(FILE_env_homerun_playerselect, ((HomeRunPlayerMenu *)arg0)->unk2CBC);
+    StretchFrame_SetPos(((HomeRunPlayerMenu *)arg0)->unk2CB4,
+               (f32)p[0] + 100.0f * (f32)((HomeRunPlayerMenu *)arg0)->unk2940,
+               (f32)p[1] + 30.0f * (f32)((HomeRunPlayerMenu *)arg0)->unk2944);
+    PlayerCard_SetInputLocked(*(void **)((u8 *)&((HomeRunPlayerMenu *)arg0)->unk2CB8), 0);
 }
 #pragma fp_contract reset
 #pragma cplusplus reset

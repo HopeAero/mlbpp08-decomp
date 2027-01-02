@@ -83,28 +83,55 @@ extern void __construct_array(void *, void *, void *, int, int);
 extern void *memset(void *, int, unsigned long);
 extern void *lbl_1_data_13DF30[];
 
+typedef struct LifeAmountInput {
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ u8 obj38[0xC];
+    /* 0044 */ s32 unk44;
+    /* 0048 */ u8 unk48;
+    /* 0049 */ u8 pad49[0x6B];
+    /* 00B4 */ int unkB4;
+    /* 00B8 */ s32 unkB8;
+    /* 00BC */ s32 unkBC;
+    /* 00C0 */ s32 unkC0;
+    /* 00C4 */ int unkC4;
+    /* 00C8 */ int unkC8;
+    /* 00CC */ int unkCC;
+    /* 00D0 */ s32 unkD0;
+    /* 00D4 */ s32 unkD4;
+    /* 00D8 */ s32 unkD8;
+    /* 00DC */ s32 unkDC;
+    /* 00E0 */ int unkE0;
+    /* 00E4 */ int unkE4;
+    /* 00E8 */ void *unkE8;
+    /* 00EC */ void *unkEC;
+    /* 00F0 */ u8 objF0[0x2A0];
+    /* 0390 */ void *unk390;
+    /* 0394 */ u8 pad394[0x8];
+    /* 039C */ void *unk39C;
+    /* 03A0 */ void *unk3A0;
+} LifeAmountInput;
 /* Gives the number that is changed digit by digit its starting values. */
 void *LifeAmountInput_Create(void *arg0, void *arg1, void *arg2, void *arg3) {
     UpdateTask_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_13DF30);
-    *(s32 *)((u8 *)arg0 + 0x44) = 1;
-    ListCursor_Create((u8 *)arg0 + 0x48);
-    *(void **)((u8 *)arg0 + 0xB4) = arg1;
-    *(s32 *)((u8 *)arg0 + 0xB8) = 0;
-    *(s32 *)((u8 *)arg0 + 0xBC) = 0;
-    *(s32 *)((u8 *)arg0 + 0xC0) = 0;
-    *(s32 *)((u8 *)arg0 + 0xC4) = 0;
-    *(s32 *)((u8 *)arg0 + 0xD0) = 0;
-    *(void **)((u8 *)arg0 + 0xD8) = arg2;
-    *(void **)((u8 *)arg0 + 0xDC) = arg3;
-    *(s32 *)((u8 *)arg0 + 0xE0) = 0;
-    *(s32 *)((u8 *)arg0 + 0xE8) = 0;
-    *(s32 *)((u8 *)arg0 + 0xEC) = 0;
-    __construct_array((u8 *)arg0 + 0xF0, Pane_Create, Pane_Destroy, 0xE0, 3);
-    *(s32 *)((u8 *)arg0 + 0x39C) = 0;
-    memset((u8 *)arg0 + 0xC8, 0, 8);
-    memset((u8 *)arg0 + 0x3A0, 0, 8);
-    memset((u8 *)arg0 + 0x390, 0, 0xC);
+    ((LifeAmountInput *)arg0)->unk44 = 1;
+    ListCursor_Create((u8 *)&((LifeAmountInput *)arg0)->unk48);
+    *(void **)((u8 *)&((LifeAmountInput *)arg0)->unkB4) = arg1;
+    ((LifeAmountInput *)arg0)->unkB8 = 0;
+    ((LifeAmountInput *)arg0)->unkBC = 0;
+    ((LifeAmountInput *)arg0)->unkC0 = 0;
+    *(s32 *)((u8 *)&((LifeAmountInput *)arg0)->unkC4) = 0;
+    ((LifeAmountInput *)arg0)->unkD0 = 0;
+    *(void **)((u8 *)&((LifeAmountInput *)arg0)->unkD8) = arg2;
+    *(void **)((u8 *)&((LifeAmountInput *)arg0)->unkDC) = arg3;
+    *(s32 *)((u8 *)&((LifeAmountInput *)arg0)->unkE0) = 0;
+    *(s32 *)((u8 *)&((LifeAmountInput *)arg0)->unkE8) = 0;
+    *(s32 *)((u8 *)&((LifeAmountInput *)arg0)->unkEC) = 0;
+    __construct_array(((LifeAmountInput *)arg0)->objF0, Pane_Create, Pane_Destroy, 0xE0, 3);
+    *(s32 *)((u8 *)&((LifeAmountInput *)arg0)->unk39C) = 0;
+    memset((u8 *)&((LifeAmountInput *)arg0)->unkC8, 0, 8);
+    memset((u8 *)&((LifeAmountInput *)arg0)->unk3A0, 0, 8);
+    memset((u8 *)&((LifeAmountInput *)arg0)->unk390, 0, 0xC);
     return arg0;
 }
 
@@ -130,20 +157,20 @@ extern "C" void *LifeAmountInput_Destroy(u8 *arg0, s32 arg1) {
                 *(L4BDE78_Del **)(arg0 + joff + 0x390) = 0;
             }
         }
-        if (*(L4BDE78_Del **)(arg0 + 0xE8)) {
-            delete *(L4BDE78_Del **)(arg0 + 0xE8);
-            *(L4BDE78_Del **)(arg0 + 0xE8) = 0;
+        if (((L4BDE78_Del *)((LifeAmountInput *)arg0)->unkE8)) {
+            delete ((L4BDE78_Del *)((LifeAmountInput *)arg0)->unkE8);
+            *(L4BDE78_Del **)((u8 *)&((LifeAmountInput *)arg0)->unkE8) = 0;
         }
-        if (*(L4BDE78_Del **)(arg0 + 0xEC)) {
-            delete *(L4BDE78_Del **)(arg0 + 0xEC);
-            *(L4BDE78_Del **)(arg0 + 0xEC) = 0;
+        if (((L4BDE78_Del *)((LifeAmountInput *)arg0)->unkEC)) {
+            delete ((L4BDE78_Del *)((LifeAmountInput *)arg0)->unkEC);
+            *(L4BDE78_Del **)((u8 *)&((LifeAmountInput *)arg0)->unkEC) = 0;
         }
-        if (*(L4BDE78_Del **)(arg0 + 0x39C)) {
-            delete *(L4BDE78_Del **)(arg0 + 0x39C);
-            *(L4BDE78_Del **)(arg0 + 0x39C) = 0;
+        if (((L4BDE78_Del *)((LifeAmountInput *)arg0)->unk39C)) {
+            delete ((L4BDE78_Del *)((LifeAmountInput *)arg0)->unk39C);
+            *(L4BDE78_Del **)((u8 *)&((LifeAmountInput *)arg0)->unk39C) = 0;
         }
-        __destroy_arr(arg0 + 0xF0, (void *)Pane_Destroy, 0xE0, 3);
-        ListCursor_Destroy(arg0 + 0x48, -1);
+        __destroy_arr(((LifeAmountInput *)arg0)->objF0, (void *)Pane_Destroy, 0xE0, 3);
+        ListCursor_Destroy((u8 *)&((LifeAmountInput *)arg0)->unk48, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -163,7 +190,7 @@ extern "C" void LifeAmountInput_Update(Obj6928D8 *self) { (self->*self->m38)(); 
 void LifeAmountInput_SetStep(void *arg0, int arg1) {
     L4BE9A0_Tbl tbl;
     L4BE9A0_Tri v;
-    M2C_FIELD(arg0, s32 *, 0x44) = arg1;
+    ((LifeAmountInput *)arg0)->unk44 = arg1;
     tbl = *(L4BE9A0_Tbl *)lbl_1_rodata_2EA68;
     v = tbl.e[arg1];
     LifeAmountInput_CopyStep(arg0, (s32 *)&v);
@@ -171,7 +198,7 @@ void LifeAmountInput_SetStep(void *arg0, int arg1) {
 
 /* Copies which work goes with a step of the number. */
 void LifeAmountInput_CopyStep(void *__restrict arg0, s32 *__restrict arg1) {
-    s32 *__restrict dst = (s32 *)((u8 *)arg0 + 0x38);
+    s32 *__restrict dst = (s32 *)(((LifeAmountInput *)arg0)->obj38);
     dst[0] = arg1[0];
     dst[1] = arg1[1];
     dst[2] = arg1[2];
@@ -214,31 +241,31 @@ void LifeAmountInput_StepChange(void *arg0) {
     f32 v[4] __attribute__((aligned(16)));
     int n;
     Math_SetFourFloats(v, 1.0f, 1.0f, 0.0f, 0.5f);
-    v[1] = 0.75 + 0.25 * Math_SinOfFrame(M2C_FIELD(arg0, int *, 0xCC));
-    if (M2C_FIELD(arg0, int *, 0xC8) % 2 == 0) {
-        M2C_FIELD(arg0, int *, 0xCC)++;
+    v[1] = 0.75 + 0.25 * Math_SinOfFrame(((LifeAmountInput *)arg0)->unkCC);
+    if (((LifeAmountInput *)arg0)->unkC8 % 2 == 0) {
+        ((LifeAmountInput *)arg0)->unkCC++;
     }
-    M2C_FIELD(arg0, int *, 0xC8)++;
-    Node_SetColor(M2C_FIELD(arg0, void **, 0xEC), v);
-    n = M2C_FIELD(arg0, int *, 0xB4) - 1 - ListCursor_GetIndex((char *)arg0 + 0x48);
+    ((LifeAmountInput *)arg0)->unkC8++;
+    Node_SetColor(((LifeAmountInput *)arg0)->unkEC, v);
+    n = ((LifeAmountInput *)arg0)->unkB4 - 1 - ListCursor_GetIndex((u8 *)&((LifeAmountInput *)arg0)->unk48);
     if (Input_IsUpPressed(0)) {
-        LifeAmountInput_SetValue(arg0, LifeAmountInput_StepDigit(arg0, M2C_FIELD(arg0, int *, 0xB8), n, 1));
+        LifeAmountInput_SetValue(arg0, LifeAmountInput_StepDigit(arg0, ((int)((LifeAmountInput *)arg0)->unkB8), n, 1));
     } else if (Input_IsDownPressed(0)) {
-        LifeAmountInput_SetValue(arg0, LifeAmountInput_StepDigit(arg0, M2C_FIELD(arg0, int *, 0xB8), n, 0));
+        LifeAmountInput_SetValue(arg0, LifeAmountInput_StepDigit(arg0, ((int)((LifeAmountInput *)arg0)->unkB8), n, 0));
     } else if (Input_IsLeftPressed(0)) {
-        if (ListCursor_MoveLeft((char *)arg0 + 0x48)) {
+        if (ListCursor_MoveLeft((u8 *)&((LifeAmountInput *)arg0)->unk48)) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
-        if (M2C_FIELD(arg0, int *, 0xE0) == 1 && ListCursor_DidWrap((char *)arg0 + 0x48)) {
+        if (((LifeAmountInput *)arg0)->unkE0 == 1 && ListCursor_DidWrap((u8 *)&((LifeAmountInput *)arg0)->unk48)) {
             LifeAmountInput_Close(arg0, 3);
         } else {
             LifeAmountInput_PlaceMark(arg0);
         }
     } else if (Input_IsRightPressed(0)) {
-        if (ListCursor_MoveRight((char *)arg0 + 0x48)) {
+        if (ListCursor_MoveRight((u8 *)&((LifeAmountInput *)arg0)->unk48)) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
-        if (M2C_FIELD(arg0, int *, 0xE0) == 1 && ListCursor_DidWrap((char *)arg0 + 0x48)) {
+        if (((LifeAmountInput *)arg0)->unkE0 == 1 && ListCursor_DidWrap((u8 *)&((LifeAmountInput *)arg0)->unk48)) {
             LifeAmountInput_Close(arg0, 3);
         } else {
             LifeAmountInput_PlaceMark(arg0);
@@ -271,20 +298,20 @@ void LifeAmountInput_PlaceMark(void *self_) {
     f32 x;
     s32 i;
 
-    ((void (*)(void *, void *))Math_CopyPoint)(&v, *(s32 *)(self + 0xdc) == 1 ? &lbl_1_bss_1DFA0 : &lbl_1_bss_1DF90);
+    ((void (*)(void *, void *))Math_CopyPoint)(&v, ((LifeAmountInput *)self)->unkDC == 1 ? &lbl_1_bss_1DFA0 : &lbl_1_bss_1DF90);
     ((void (*)(void *))Math_ClearVec4)(&pos);
-    k = (f32)((*(s32 *)(self + 0xb4) - 1 - ListCursor_GetIndex(self + 0x48)) / 3 * 13);
+    k = (f32)((((s32)((LifeAmountInput *)self)->unkB4) - 1 - ListCursor_GetIndex((u8 *)&((LifeAmountInput *)self)->unk48)) / 3 * 13);
 
-    x = -v.x - (f32)(*(s32 *)(self + 0xd4) * (*(s32 *)(self + 0xb4) - 1 - ListCursor_GetIndex(self + 0x48))) - k;
+    x = -v.x - (f32)(((LifeAmountInput *)self)->unkD4 * (((s32)((LifeAmountInput *)self)->unkB4) - 1 - ListCursor_GetIndex((u8 *)&((LifeAmountInput *)self)->unk48))) - k;
     pos.y = -v.y;
     pos.x = x;
-    ((void (*)(void *, void *))Pane_SetPos)(*(void **)(self + 0xec), &pos);
-    if (*(s32 *)(self + 0xdc) == 1) {
-        ((void (*)(void *, f32))Pane_AddX)(*(void **)(self + 0xec), 3.0f);
-        ((void (*)(void *, f32))Pane_AddY)(*(void **)(self + 0xec), 1.0f);
+    ((void (*)(void *, void *))Pane_SetPos)(((LifeAmountInput *)self)->unkEC, &pos);
+    if (((LifeAmountInput *)self)->unkDC == 1) {
+        ((void (*)(void *, f32))Pane_AddX)(((LifeAmountInput *)self)->unkEC, 3.0f);
+        ((void (*)(void *, f32))Pane_AddY)(((LifeAmountInput *)self)->unkEC, 1.0f);
         pos.x += 3.0f;
     } else {
-        ((void (*)(void *, f32))Pane_AddX)(*(void **)(self + 0xec), 1.0f);
+        ((void (*)(void *, f32))Pane_AddX)(((LifeAmountInput *)self)->unkEC, 1.0f);
         pos.x += 1.0f;
     }
     for (i = 0; i < 2; i++) {
@@ -308,7 +335,7 @@ int LifeAmountInput_StepDigit(void *arg0, int arg1, int arg2, int arg3) {
         x = a;
     }
     base = (arg1 / b) * b;
-    lo = *(s32 *)((u8 *)arg0 + 0xC0);
+    lo = ((LifeAmountInput *)arg0)->unkC0;
     { int off;
     off = arg1;
     off -= base;
@@ -316,7 +343,7 @@ int LifeAmountInput_StepDigit(void *arg0, int arg1, int arg2, int arg3) {
     if (res < lo) {
         res = lo;
     }
-    hi = *(s32 *)((u8 *)arg0 + 0xBC);
+    hi = ((LifeAmountInput *)arg0)->unkBC;
     if (res > hi) {
         res = hi;
     }
@@ -325,9 +352,9 @@ int LifeAmountInput_StepDigit(void *arg0, int arg1, int arg2, int arg3) {
     } else if (arg1 == res && res == hi) {
         res = lo;
     }
-    if (res != *(s32 *)((u8 *)arg0 + 0xD0)) {
+    if (res != ((LifeAmountInput *)arg0)->unkD0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        *(s32 *)((u8 *)arg0 + 0xD0) = res;
+        ((LifeAmountInput *)arg0)->unkD0 = res;
     } else {
         Sound_PlayEffect(Engine_GetSound(), 0x1003);
     }
@@ -340,24 +367,24 @@ int LifeAmountInput_StepDigit(void *arg0, int arg1, int arg2, int arg3) {
 extern "C" void LifeAmountInput_Open(void *arg0) {
     int i;
     u8 *p;
-    M2C_FIELD(arg0, int *, 0xC4) = M2C_FIELD(arg0, int *, 0xB8);
-    M2C_FIELD(arg0, int *, 0xC8) = 0;
-    M2C_FIELD(arg0, int *, 0xCC) = 0;
+    ((LifeAmountInput *)arg0)->unkC4 = ((int)((LifeAmountInput *)arg0)->unkB8);
+    ((LifeAmountInput *)arg0)->unkC8 = 0;
+    ((LifeAmountInput *)arg0)->unkCC = 0;
     p = (u8 *)arg0;
     for (i = 0; i < 2; i++) {
-        (*(L4BF0C8_VObj **)(p + 0x3A0))->vf10(1);
+        (((L4BF0C8_VObj *)((LifeAmountInput *)p)->unk3A0))->vf10(1);
         p += 4;
     }
     p = (u8 *)arg0;
     for (i = 0; i < 3; i++) {
-        (*(L4BF0C8_VObj **)(p + 0x390))->vf10(1);
+        (((L4BF0C8_VObj *)((LifeAmountInput *)p)->unk390))->vf10(1);
         p += 4;
     }
-    (*(L4BF0C8_VObj **)((u8 *)arg0 + 0xEC))->vf10(1);
+    (((L4BF0C8_VObj *)((LifeAmountInput *)arg0)->unkEC))->vf10(1);
     M2C_FIELD(arg0, int *, 0x44) = 1;
     LifeAmountInput_PlaceMark(arg0);
-    M2C_FIELD(arg0, int *, 0xE4) = 0;
-    ListCursor_SetIndex(&M2C_FIELD(arg0, u8 *, 0x48), M2C_FIELD(arg0, int *, 0xB4) - 3);
+    ((LifeAmountInput *)arg0)->unkE4 = 0;
+    ListCursor_SetIndex(&((LifeAmountInput *)arg0)->unk48, ((LifeAmountInput *)arg0)->unkB4 - 3);
     LifeAmountInput_PlaceMark(arg0);
 }
 
@@ -366,18 +393,18 @@ extern "C" void LifeAmountInput_Open(void *arg0) {
 extern "C" void LifeAmountInput_Close(void *arg0, int arg1) {
     u8 *p;
     int i;
-    if (*(int *)((u8 *)arg0 + 0xE0) != 1 && arg1 == 2) {
-        LifeAmountInput_SetValue(arg0, *(int *)((u8 *)arg0 + 0xC4));
-        *(int *)((u8 *)arg0 + 0xD0) = *(int *)((u8 *)arg0 + 0xB8) = *(int *)((u8 *)arg0 + 0xC4);
+    if (((LifeAmountInput *)arg0)->unkE0 != 1 && arg1 == 2) {
+        LifeAmountInput_SetValue(arg0, ((LifeAmountInput *)arg0)->unkC4);
+        *(int *)((u8 *)&((LifeAmountInput *)arg0)->unkD0) = *(int *)((u8 *)&((LifeAmountInput *)arg0)->unkB8) = ((LifeAmountInput *)arg0)->unkC4;
     }
-    ListCursor_SetIndex((char *)arg0 + 0x48, *(int *)((u8 *)arg0 + 0xB4) - 1);
+    ListCursor_SetIndex((u8 *)&((LifeAmountInput *)arg0)->unk48, ((LifeAmountInput *)arg0)->unkB4 - 1);
     LifeAmountInput_PlaceMark(arg0);
     p = (u8 *)arg0;
     for (i = 0; i < 2; i++, p += 4) {
-        (*(L4BF0C8_VObj **)(p + 0x3A0))->vf10(0);
+        (((L4BF0C8_VObj *)((LifeAmountInput *)p)->unk3A0))->vf10(0);
     }
-    (*(L4BF0C8_VObj **)((u8 *)arg0 + 0xEC))->vf10(0);
-    *(int *)((u8 *)arg0 + 0xE4) = arg1;
+    (((L4BF0C8_VObj *)((LifeAmountInput *)arg0)->unkEC))->vf10(0);
+    ((LifeAmountInput *)arg0)->unkE4 = arg1;
     LifeAmountInput_SetStep(arg0, 0);
 }
 #pragma cplusplus reset
@@ -388,24 +415,24 @@ void LifeAmountInput_SetValue(void *arg0, int arg1) {
     u8 *p = (u8 *)arg0;
     u8 i;
     s32 mode;
-    if (arg1 < *(s32 *)(p + 0xC0)) {
-        arg1 = *(s32 *)(p + 0xC0);
+    if (arg1 < ((LifeAmountInput *)p)->unkC0) {
+        arg1 = ((LifeAmountInput *)p)->unkC0;
     }
-    if (arg1 > *(s32 *)(p + 0xBC)) {
-        arg1 = *(s32 *)(p + 0xBC);
+    if (arg1 > ((LifeAmountInput *)p)->unkBC) {
+        arg1 = ((LifeAmountInput *)p)->unkBC;
     }
-    mode = *(s32 *)(p + 0xD8);
-    *(s32 *)(p + 0xB8) = arg1;
-    *(s32 *)(p + 0xD0) = arg1;
+    mode = ((LifeAmountInput *)p)->unkD8;
+    ((LifeAmountInput *)p)->unkB8 = arg1;
+    ((LifeAmountInput *)p)->unkD0 = arg1;
     if (mode == 0 || mode == 2) {
         for (i = 0; i < 3; i++) {
-            NumberText_SetValue(*(void **)(p + i * 4 + 0x390), *(s32 *)(p + 0xB8), 1, 0);
+            NumberText_SetValue(*(void **)(p + i * 4 + 0x390), ((LifeAmountInput *)p)->unkB8, 1, 0);
         }
     }
-    if (*(s32 *)(p + 0xD8) == 1) {
-        GradeIcon_SetPicture(*(void **)(p + 0x39C), lbl_1_rodata_2EA48[*(s32 *)(p + 0xB8)]);
-    } else if (*(s32 *)(p + 0xD8) == 2) {
-        GradeIcon_SetPicture(*(void **)(p + 0x39C), lbl_1_rodata_2EA38[*(s32 *)(p + 0xB8) - 1]);
+    if (((LifeAmountInput *)p)->unkD8 == 1) {
+        GradeIcon_SetPicture(((LifeAmountInput *)p)->unk39C, lbl_1_rodata_2EA48[((LifeAmountInput *)p)->unkB8]);
+    } else if (((LifeAmountInput *)p)->unkD8 == 2) {
+        GradeIcon_SetPicture(((LifeAmountInput *)p)->unk39C, lbl_1_rodata_2EA38[((LifeAmountInput *)p)->unkB8 - 1]);
     }
 }
 

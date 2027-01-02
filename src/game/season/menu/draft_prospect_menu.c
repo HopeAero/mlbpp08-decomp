@@ -1459,33 +1459,60 @@ extern "C" inline void Math_ClearVec4(void *arg) {
 }
 #pragma cplusplus reset
 
+typedef struct DraftProspectMenu {
+    /* 0000 */ u8 pad0[0x2B98];
+    /* 2B98 */ u8 obj2B98[0xC];
+    /* 2BA4 */ s32 unk2BA4;
+    /* 2BA8 */ u8 obj2BA8[0x6C];
+    /* 2C14 */ s32 unk2C14;
+    /* 2C18 */ u8 unk2C18;
+    /* 2C19 */ u8 pad2C19[0x3];
+    /* 2C1C */ s32 unk2C1C;
+    /* 2C20 */ s32 unk2C20;
+    /* 2C24 */ s32 unk2C24;
+    /* 2C28 */ s32 unk2C28;
+    /* 2C2C */ s32 unk2C2C;
+    /* 2C30 */ s32 unk2C30;
+    /* 2C34 */ s32 unk2C34;
+    /* 2C38 */ s32 unk2C38;
+    /* 2C3C */ u8 obj2C3C[0xF4];
+    /* 2D30 */ u8 obj2D30[0xAA0];
+    /* 37D0 */ s32 unk37D0;
+    /* 37D4 */ u8 obj37D4[0x14];
+    /* 37E8 */ s32 unk37E8;
+    /* 37EC */ s32 unk37EC;
+    /* 37F0 */ void *unk37F0;
+    /* 37F4 */ s32 unk37F4;
+    /* 37F8 */ s32 unk37F8;
+    /* 37FC */ s32 unk37FC;
+} DraftProspectMenu;
 /* Prepares the draft prospect selection screen. */
 void *DraftProspectMenu_Create(void *arg0) {
     u8 *p = (u8 *)arg0;
     SeasonScreen_Create(arg0);
     *(void **)p = ((u8 *)lbl_1_data_156EB8);
-    *(s32 *)(p + 0x2BA4) = -1;
-    ListCursor_Create(p + 0x2BA8);
-    *(s32 *)(p + 0x2C14) = 0;
-    *(u8 *)(p + 0x2C18) = 0;
-    *(s32 *)(p + 0x2C1C) = 0;
-    *(s32 *)(p + 0x2C20) = 0;
-    *(s32 *)(p + 0x2C24) = 0;
-    *(s32 *)(p + 0x2C28) = 0;
-    *(s32 *)(p + 0x2C2C) = 0;
-    *(s32 *)(p + 0x2C30) = 0;
-    *(s32 *)(p + 0x2C34) = 0;
-    *(s32 *)(p + 0x2C38) = 0;
-    __construct_array(p + 0x2C3C, PieceMesh_Init, PieceMesh_Destroy, 0x18, 0xA);
-    __construct_array(p + 0x2D30, ModelNode_Init, ModelNode_Destroy, 0x110, 0xA);
-    *(s32 *)(p + 0x37D0) = 0;
-    *(s32 *)(p + 0x37E8) = 0;
-    *(s32 *)(p + 0x37EC) = 0;
-    *(s32 *)(p + 0x37F0) = 0;
-    *(s32 *)(p + 0x37F4) = 0;
-    *(s32 *)(p + 0x37F8) = 0;
-    *(s32 *)(p + 0x37FC) = 0;
-    memset(p + 0x37D4, 0, 0x14);
+    ((DraftProspectMenu *)p)->unk2BA4 = -1;
+    ListCursor_Create(((DraftProspectMenu *)p)->obj2BA8);
+    ((DraftProspectMenu *)p)->unk2C14 = 0;
+    ((DraftProspectMenu *)p)->unk2C18 = 0;
+    ((DraftProspectMenu *)p)->unk2C1C = 0;
+    ((DraftProspectMenu *)p)->unk2C20 = 0;
+    ((DraftProspectMenu *)p)->unk2C24 = 0;
+    ((DraftProspectMenu *)p)->unk2C28 = 0;
+    ((DraftProspectMenu *)p)->unk2C2C = 0;
+    ((DraftProspectMenu *)p)->unk2C30 = 0;
+    ((DraftProspectMenu *)p)->unk2C34 = 0;
+    ((DraftProspectMenu *)p)->unk2C38 = 0;
+    __construct_array(((DraftProspectMenu *)p)->obj2C3C, PieceMesh_Init, PieceMesh_Destroy, 0x18, 0xA);
+    __construct_array(((DraftProspectMenu *)p)->obj2D30, ModelNode_Init, ModelNode_Destroy, 0x110, 0xA);
+    ((DraftProspectMenu *)p)->unk37D0 = 0;
+    ((DraftProspectMenu *)p)->unk37E8 = 0;
+    ((DraftProspectMenu *)p)->unk37EC = 0;
+    *(s32 *)((u8 *)&((DraftProspectMenu *)p)->unk37F0) = 0;
+    ((DraftProspectMenu *)p)->unk37F4 = 0;
+    ((DraftProspectMenu *)p)->unk37F8 = 0;
+    ((DraftProspectMenu *)p)->unk37FC = 0;
+    memset(((DraftProspectMenu *)p)->obj37D4, 0, 0x14);
     return arg0;
 }
 
@@ -1493,9 +1520,9 @@ void *DraftProspectMenu_Create(void *arg0) {
 void *DraftProspectMenu_Destroy(void *arg0, s32 arg1) {
     extern void *ListCursor_Destroy(void *, s32);
     if (arg0 != 0) {
-        __destroy_arr((u8 *)arg0 + 0x2D30, ModelNode_Destroy, 0x110, 10);
-        __destroy_arr((u8 *)arg0 + 0x2C3C, PieceMesh_Destroy, 0x18, 10);
-        ListCursor_Destroy((u8 *)arg0 + 0x2BA8, -1);
+        __destroy_arr(((DraftProspectMenu *)arg0)->obj2D30, ModelNode_Destroy, 0x110, 10);
+        __destroy_arr(((DraftProspectMenu *)arg0)->obj2C3C, PieceMesh_Destroy, 0x18, 10);
+        ListCursor_Destroy(((DraftProspectMenu *)arg0)->obj2BA8, -1);
         SeasonScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1535,7 +1562,7 @@ extern "C" void DraftProspectMenu_Release(u8 *self) {
 extern "C" void DraftProspectMenu_StartEnter(u8 *arg0) {
     extern void fn_1_14348(void *);
     fn_1_14348(arg0);
-    (*(VObj625740 **)(arg0 + 0x37F0))->vf10(0);
+    (((VObj625740 *)((DraftProspectMenu *)arg0)->unk37F0))->vf10(0);
 }
 #pragma cplusplus reset
 
@@ -1543,7 +1570,7 @@ extern "C" void DraftProspectMenu_StartEnter(u8 *arg0) {
 extern "C" void DraftProspectMenu_Refresh(u8 *arg0) {
     extern void SeasonScreen_Refresh(void *);
     SeasonScreen_Refresh(arg0);
-    (*(VObj625740 **)(arg0 + 0x37F0))->vf10(1);
+    (((VObj625740 *)((DraftProspectMenu *)arg0)->unk37F0))->vf10(1);
 }
 
 #pragma dont_inline off
@@ -1564,7 +1591,7 @@ extern "C" void DraftProspectMenu_StartLeave(u8 *arg0) {
     DraftScreen644 *self = (DraftScreen644 *)arg0;
     s32 i;
     fn_1_17308(arg0);
-    (*(VObj625740 **)(arg0 + 0x37F0))->vf10(0);
+    (((VObj625740 *)((DraftProspectMenu *)arg0)->unk37F0))->vf10(0);
     for (i = 0; i < 5; i++) {
         self->shape(i, 0)->show(0);
         self->shape(i, 1)->show(0);
@@ -1606,7 +1633,7 @@ __declspec(section ".rodata") static Unk54CB10Tbl stateMethods644 = { { { { 0, -
 /* Chooses how the prospect picker will respond next. */
 void DraftProspectMenu_SetStep(void *arg0, int arg1) {
     Unk54CB10Tbl tbl;
-    *(int *)((char *)arg0 + 0x2ba4) = arg1;
+    *(int *)((u8 *)&((DraftProspectMenu *)arg0)->unk2BA4) = arg1;
     tbl = stateMethods644;
     DraftProspectMenu_InstallStepMethod(arg0, tbl.e[arg1]);
 }
@@ -1614,7 +1641,7 @@ void DraftProspectMenu_SetStep(void *arg0, int arg1) {
 /* Installs the active prospect picker behavior. */
 void DraftProspectMenu_InstallStepMethod(void *__restrict arg0, Unk54CB10 arg1) {
     s32 *__restrict src = (s32 *)&arg1;
-    s32 *__restrict dst = (s32 *)((u8 *)arg0 + 0x2B98);
+    s32 *__restrict dst = (s32 *)(((DraftProspectMenu *)arg0)->obj2B98);
     dst[0] = src[0];
     dst[1] = src[1];
     dst[2] = src[2];
@@ -1746,8 +1773,8 @@ class VObj64160C;
 
 /* Restores prospect list input when the message stops moving. */
 void DraftProspectMenu_FinishProspectPrompt(u8 *arg0) {
-    if (Window_IsMoving(*(void **)(arg0 + 0x37FC)) == 0) {
-        CandidateList_SetCursorStill(*(void **)(arg0 + 0x2C2C), 0);
+    if (Window_IsMoving(*(void **)((u8 *)&((DraftProspectMenu *)arg0)->unk37FC)) == 0) {
+        CandidateList_SetCursorStill(*(void **)((u8 *)&((DraftProspectMenu *)arg0)->unk2C2C), 0);
         DraftProspectMenu_SetStep(arg0, 0);
     }
 }

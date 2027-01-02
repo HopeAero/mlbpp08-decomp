@@ -1013,30 +1013,60 @@ extern void MatchIntro_StartWarmUp(void *);
 
 extern void *lbl_1_data_1259F0[];
 
+typedef struct MatchIntro {
+    /* 0000 */ u8 pad0[0x24];
+    /* 0024 */ u8 obj24[0x14];
+    /* 0038 */ s32 unk38;
+    /* 003C */ u8 pad3C[0x18];
+    /* 0054 */ void *unk54;
+    /* 0058 */ u8 pad58[0x70];
+    /* 00C8 */ s32 unkC8;
+    /* 00CC */ s32 unkCC;
+    /* 00D0 */ u8 padD0[0x1934];
+    /* 1A04 */ void *unk1A04;
+    /* 1A08 */ u8 pad1A08[0x8];
+    /* 1A10 */ void *unk1A10;
+    /* 1A14 */ u8 pad1A14[0x38];
+    /* 1A4C */ void *unk1A4C;
+    /* 1A50 */ void *unk1A50;
+    /* 1A54 */ void *unk1A54;
+    /* 1A58 */ void *unk1A58;
+    /* 1A5C */ u8 *unk1A5C;
+    /* 1A60 */ void *unk1A60;
+    /* 1A64 */ u8 pad1A64[0xC];
+    /* 1A70 */ u8 obj1A70[0xE0];
+    /* 1B50 */ s32 unk1B50;
+    /* 1B54 */ s32 unk1B54;
+    /* 1B58 */ s32 unk1B58;
+    /* 1B5C */ s32 unk1B5C;
+    /* 1B60 */ u32 unk1B60;
+    /* 1B64 */ u8 pad1B64[0x1C];
+    /* 1B80 */ s32 unk1B80;
+} MatchIntro;
 /* Prepares the scene that opens a match. */
 void *MatchIntro_Create(void *arg0, void *arg1) {
     u8 *p = (u8 *)arg0;
     FieldScene_Create(arg0, (s32)arg1);
     *(void **)p = ((u8 *)lbl_1_data_1259F0);
-    *(s32 *)(p + 0x1A4C) = 0;
-    *(s32 *)(p + 0x1A50) = 0;
-    *(s32 *)(p + 0x1A54) = 0;
-    *(s32 *)(p + 0x1A58) = 0;
-    *(s32 *)(p + 0x1A5C) = 0;
-    MatchIntroCamera_Create(p + 0x1A70);
-    *(s32 *)(p + 0x1B58) = 0xF;
-    *(s32 *)(p + 0x1B50) = 0;
-    *(s32 *)(p + 0x1B54) = 0;
-    *(s32 *)(p + 0x1B5C) = 0;
+    *(s32 *)((u8 *)&((MatchIntro *)p)->unk1A4C) = 0;
+    *(s32 *)((u8 *)&((MatchIntro *)p)->unk1A50) = 0;
+    *(s32 *)((u8 *)&((MatchIntro *)p)->unk1A54) = 0;
+    *(s32 *)((u8 *)&((MatchIntro *)p)->unk1A58) = 0;
+    *(s32 *)((u8 *)&((MatchIntro *)p)->unk1A5C) = 0;
+    MatchIntroCamera_Create(((MatchIntro *)p)->obj1A70);
+    ((MatchIntro *)p)->unk1B58 = 0xF;
+    ((MatchIntro *)p)->unk1B50 = 0;
+    ((MatchIntro *)p)->unk1B54 = 0;
+    ((MatchIntro *)p)->unk1B5C = 0;
     p[0x1B78] = 0;
-    *(s32 *)(p + 0x1B80) = 0;
+    ((MatchIntro *)p)->unk1B80 = 0;
     {
         s32 i;
         for (i = 0; i < 15; i++) {
-            ((s32 *)(p + 0x1A10))[i] = 0;
+            ((s32 *)((u8 *)&((MatchIntro *)p)->unk1A10))[i] = 0;
         }
     }
-    *(s32 *)(p + 0x38) = 1;
+    ((MatchIntro *)p)->unk38 = 1;
     return p;
 }
 
@@ -1047,23 +1077,23 @@ extern "C" void MatchIntro_DestroyParts(void *self) {
     s32 i;
     ObjVt31F114 *p;
     char *arg0 = (char *)self;
-    if (*(int *)(arg0 + 0x1A58) != 0) {
-        IntroModels_Destroy(*(void **)(arg0 + 0x1A58), 1);
-        *(void **)(arg0 + 0x1A58) = 0;
+    if (*(int *)((u8 *)&((MatchIntro *)arg0)->unk1A58) != 0) {
+        IntroModels_Destroy(((MatchIntro *)arg0)->unk1A58, 1);
+        ((MatchIntro *)arg0)->unk1A58 = 0;
     }
-    p = *(ObjVt31F114 **)(arg0 + 0x1A4C);
+    p = ((ObjVt31F114 *)((MatchIntro *)arg0)->unk1A4C);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        *(void **)(arg0 + 0x1A4C) = 0;
+        ((MatchIntro *)arg0)->unk1A4C = 0;
     }
-    p = *(ObjVt31F114 **)(arg0 + 0x1A50);
+    p = ((ObjVt31F114 *)((MatchIntro *)arg0)->unk1A50);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        *(void **)(arg0 + 0x1A50) = 0;
+        ((MatchIntro *)arg0)->unk1A50 = 0;
     }
-    if (*(int *)(arg0 + 0x1A54) != 0) {
-        RecordedModel_Destroy(*(void **)(arg0 + 0x1A54), 1);
-        *(void **)(arg0 + 0x1A54) = 0;
+    if (*(int *)((u8 *)&((MatchIntro *)arg0)->unk1A54) != 0) {
+        RecordedModel_Destroy(((MatchIntro *)arg0)->unk1A54, 1);
+        ((MatchIntro *)arg0)->unk1A54 = 0;
     }
     q = arg0;
     for (i = 0; i < 15; i++) {
@@ -1082,22 +1112,22 @@ extern "C" void MatchIntro_DestroyParts(void *self) {
 /* Asks for the files of the opening scene. */
 void MatchIntro_RequestFiles(u8 *arg0) {
     FieldScene_RequestFiles(arg0);
-    FileList_AddFile(*(void **)(arg0 + 0x1A04), FILE_gamestartdemo);
-    FileList_SetLoading(*(void **)(arg0 + 0x1A04), 1);
+    FileList_AddFile(((MatchIntro *)arg0)->unk1A04, FILE_gamestartdemo);
+    FileList_SetLoading(((MatchIntro *)arg0)->unk1A04, 1);
     MatchTitle_RequestFiles();
 }
 
 /* Waits until the files of the opening scene are loaded. */
 void MatchIntro_WaitFiles(u8 *arg0) {
     MatchLooks_Get();
-    if (MatchLooks_IsAllDone() != 0 && FileList_IsLoading(*(void **)(arg0 + 0x1A04)) == 0 && MatchTitle_AreFilesLoaded() != 0) {
-        *(s32 *)(arg0 + 0x38) = 3;
+    if (MatchLooks_IsAllDone() != 0 && FileList_IsLoading(((MatchIntro *)arg0)->unk1A04) == 0 && MatchTitle_AreFilesLoaded() != 0) {
+        ((MatchIntro *)arg0)->unk38 = 3;
     }
 }
 
 /* Tells whether the files of the opening scene are loaded. */
 s32 MatchIntro_IsLoaded(u8 *arg0) {
-    if (FileList_IsLoading(*(void **)(arg0 + 0x1A04)) == 0 && MatchTitle_AreFilesLoaded() != 0) {
+    if (FileList_IsLoading(((MatchIntro *)arg0)->unk1A04) == 0 && MatchTitle_AreFilesLoaded() != 0) {
         return 1;
     }
     return 0;
@@ -1413,10 +1443,10 @@ void MatchIntro_Update(u8 *arg0) {
     if (MatchIntro_ShouldEnd(arg0)) {
         MatchIntro_Leave(arg0);
     }
-    MatchIntroCamera_Update(arg0 + 0x1A70, Scene_GetCamera(*(void **)(arg0 + 0x54), 0));
-    CameraDirector_UseCamera(Stadium_Get(), Scene_GetCamera(*(void **)(arg0 + 0x54), 0));
-    Camera_SaveProjection(Scene_GetCamera(*(void **)(arg0 + 0x54), 0));
-    switch (*(s32 *)(arg0 + 0x1B50)) {
+    MatchIntroCamera_Update(((MatchIntro *)arg0)->obj1A70, Scene_GetCamera(((MatchIntro *)arg0)->unk54, 0));
+    CameraDirector_UseCamera(Stadium_Get(), Scene_GetCamera(((MatchIntro *)arg0)->unk54, 0));
+    Camera_SaveProjection(Scene_GetCamera(((MatchIntro *)arg0)->unk54, 0));
+    switch (((MatchIntro *)arg0)->unk1B50) {
     case 0:
         MatchIntro_UpdateRunOut(arg0);
         break;
@@ -1436,7 +1466,7 @@ void MatchIntro_Update(u8 *arg0) {
         MatchIntro_UpdateWarmUp(arg0);
         break;
     }
-    ++*(s32 *)(arg0 + 0x1B54);
+    ++((MatchIntro *)arg0)->unk1B54;
 }
 
 /* Opening scene: general view, and the fielders run out to their places. */
@@ -1446,34 +1476,34 @@ void MatchIntro_UpdateRunOut(u8 *arg0) {
     u8 *q;
     u8 *p;
     s32 i;
-    if (MatchIntro_IsShotOver(arg0 + 0x1A70) != 0) {
+    if (MatchIntro_IsShotOver(((MatchIntro *)arg0)->obj1A70) != 0) {
         MatchIntro_StartSecondView(arg0);
     }
-    if (*(s32 *)(arg0 + 0x1B54) == 400) {
-        IntroBoard_CloseTitle(*(u8 **)(arg0 + 0x1A5C));
+    if (((MatchIntro *)arg0)->unk1B54 == 400) {
+        IntroBoard_CloseTitle(((MatchIntro *)arg0)->unk1A5C);
         type = MatchTitle_GetKind();
         if ((u32)(type - 12) > 5 && (u32)(type - 9) > 1 && type != 21) {
             Sound_PlayEffect(Engine_GetSound(), 0x2054);
         }
     }
-    if (*(s32 *)(arg0 + 0x1B54) > 0x212) {
+    if (((MatchIntro *)arg0)->unk1B54 > 0x212) {
         p = arg0;
         for (i = 0; i < 9; i++, p += 4) {
-            if (fn_1_2AB34C(*(void **)(p + 0x1A10)) == 1 &&
-                fn_1_2AB354((s32 *)(*(void **)(p + 0x1A10))) == 0) {
-                SceneMan_TurnTo(*(void **)(p + 0x1A10),
+            if (fn_1_2AB34C(((MatchIntro *)p)->unk1A10) == 1 &&
+                fn_1_2AB354((s32 *)(((MatchIntro *)p)->unk1A10)) == 0) {
+                SceneMan_TurnTo(((MatchIntro *)p)->unk1A10,
                             Math_SetVec4(vec, 0.0f, 0.0f, 0.0f));
             }
-            SceneMan_SetVisible(*(u8 **)(p + 0x1A10), 1);
-            SceneMan_Update(*(void **)(p + 0x1A10));
+            SceneMan_SetVisible(((u8 *)((MatchIntro *)p)->unk1A10), 1);
+            SceneMan_Update(((MatchIntro *)p)->unk1A10);
         }
     }
-    q = arg0 + 0x24;
+    q = ((MatchIntro *)arg0)->obj24;
     for (i = 9; i < 15; i++, q += 4) {
         SceneMan_Update(*(void **)(q + 0x1A10));
     }
-    if (*(void **)(arg0 + 0x1A58) != 0) {
-        IntroModels_Update(*(void **)(arg0 + 0x1A58));
+    if (((MatchIntro *)arg0)->unk1A58 != 0) {
+        IntroModels_Update(((MatchIntro *)arg0)->unk1A58);
     }
 }
 
@@ -1482,7 +1512,7 @@ void IntroBoard_Close(u8 *arg0);
 void MatchIntro_StartLineupView(u8 *arg0);
 /* Tells whether the present camera shot has ended. */
 s32 MatchIntro_IsShotOver(u8 *arg0) {
-    return *(s32 *)(arg0 + 0xC8) >= *(s32 *)(arg0 + 0xCC);
+    return ((MatchIntro *)arg0)->unkC8 >= ((MatchIntro *)arg0)->unkCC;
 }
 
 extern void CameraDirector_UseCamera(void *, void *);
@@ -1494,37 +1524,37 @@ void IntroBoard_CloseTitle(u8 *arg0) {
 /* Opening scene: goes to the second camera view. */
 void MatchIntro_StartSecondView(u8 *arg0) {
     void *p;
-    *(s32 *)(arg0 + 0x1B50) = 1;
-    MatchIntroCamera_StartSecondView(arg0 + 0x1A70);
-    p = Scene_GetCamera(*(void **)(arg0 + 0x54), 0);
+    ((MatchIntro *)arg0)->unk1B50 = 1;
+    MatchIntroCamera_StartSecondView(((MatchIntro *)arg0)->obj1A70);
+    p = Scene_GetCamera(((MatchIntro *)arg0)->unk54, 0);
     CameraDirector_UseCamera(Stadium_Get(), p);
-    Camera_SaveProjection(Scene_GetCamera(*(void **)(arg0 + 0x54), 0));
-    *(s32 *)(arg0 + 0x1B54) = 0;
+    Camera_SaveProjection(Scene_GetCamera(((MatchIntro *)arg0)->unk54, 0));
+    ((MatchIntro *)arg0)->unk1B54 = 0;
 }
 
 /* Opening scene: second view, with the men getting to their places. */
 void MatchIntro_UpdateSecondView(u8 *arg0) {
     f32 vec[4] __attribute__((aligned(16)));
     s32 i;
-    if (MatchIntro_IsShotOver(arg0 + 0x1A70) != 0) {
+    if (MatchIntro_IsShotOver(((MatchIntro *)arg0)->obj1A70) != 0) {
         MatchIntro_StartLineupView(arg0);
     }
-    if (MatchIntro_GetShotFramesLeft(arg0 + 0x1A70) == 20) {
-        IntroBoard_Close(*(u8 **)(arg0 + 0x1A5C));
+    if (MatchIntro_GetShotFramesLeft(((MatchIntro *)arg0)->obj1A70) == 20) {
+        IntroBoard_Close(((MatchIntro *)arg0)->unk1A5C);
     }
     for (i = 0; i < 15; i++, arg0 += 4) {
-        if (fn_1_2AB34C(*(void **)(arg0 + 0x1A10)) == 1 &&
-            fn_1_2AB354((s32 *)(*(void **)(arg0 + 0x1A10))) == 0) {
-            SceneMan_TurnTo(*(void **)(arg0 + 0x1A10),
+        if (fn_1_2AB34C(((MatchIntro *)arg0)->unk1A10) == 1 &&
+            fn_1_2AB354((s32 *)(((MatchIntro *)arg0)->unk1A10)) == 0) {
+            SceneMan_TurnTo(((MatchIntro *)arg0)->unk1A10,
                         Math_SetVec4(vec, 0.0f, 0.0f, 0.0f));
         }
-        SceneMan_Update(*(void **)(arg0 + 0x1A10));
+        SceneMan_Update(((MatchIntro *)arg0)->unk1A10);
     }
 }
 
 /* Tells how many frames the present camera shot still has. */
 s32 MatchIntro_GetShotFramesLeft(u8 *arg0) {
-    return *(s32 *)(arg0 + 0xCC) - *(s32 *)(arg0 + 0xC8);
+    return ((MatchIntro *)arg0)->unkCC - ((MatchIntro *)arg0)->unkC8;
 }
 
 /* Tells the panel of the opening scene to go away. */
@@ -1540,18 +1570,18 @@ extern s32 LineupIntro_New(void *, void *, s32);
 /* Opening scene: shows the starting lineup over a view of the stadium. */
 void MatchIntro_StartLineupView(u8 *arg0) {
     void *p;
-    *(s32 *)(arg0 + 0x1B50) = 2;
-    MatchIntroCamera_StartLineupView(arg0 + 0x1A70);
+    ((MatchIntro *)arg0)->unk1B50 = 2;
+    MatchIntroCamera_StartLineupView(((MatchIntro *)arg0)->obj1A70);
     if (fn_1_2AB80C(Stadium_Get()) == 12) {
         Stadium_SetCrowdLevel(Ballpark_GetStadium(), 3);
     } else {
         Stadium_SetCrowdLevel(Ballpark_GetStadium(), 1);
     }
-    p = Scene_GetCamera(*(void **)(arg0 + 0x54), 0);
+    p = Scene_GetCamera(((MatchIntro *)arg0)->unk54, 0);
     CameraDirector_UseCamera(Stadium_Get(), p);
-    Camera_SaveProjection(Scene_GetCamera(*(void **)(arg0 + 0x54), 0));
-    *(s32 *)(arg0 + 0x1B80) = LineupIntro_New(arg0, GameRoot_GetFrontLayer(fn_1_2AB800()), 1);
-    *(s32 *)(arg0 + 0x1B54) = 0;
+    Camera_SaveProjection(Scene_GetCamera(((MatchIntro *)arg0)->unk54, 0));
+    ((MatchIntro *)arg0)->unk1B80 = LineupIntro_New(arg0, GameRoot_GetFrontLayer(fn_1_2AB800()), 1);
+    ((MatchIntro *)arg0)->unk1B54 = 0;
     if (CommentaryTask_Get() != 0) {
         CommentaryTask_CallFirstLineup(CommentaryTask_Get());
     }
@@ -1563,18 +1593,18 @@ extern void MatchIntro_ShowFielder(void *);
 void MatchIntro_UpdateLineupView(u8 *arg0) {
     f32 vec[4] __attribute__((aligned(16)));
     s32 i;
-    if (MatchIntro_IsShotOver(arg0 + 0x1A70) != 0) {
-        LineupIntro_SetVisible(*(void **)(arg0 + 0x1B80), 0);
+    if (MatchIntro_IsShotOver(((MatchIntro *)arg0)->obj1A70) != 0) {
+        LineupIntro_SetVisible(*(void **)((u8 *)&((MatchIntro *)arg0)->unk1B80), 0);
         MatchIntro_PickNextFielder(arg0);
         MatchIntro_ShowFielder(arg0);
     }
     for (i = 0; i < 15; i++, arg0 += 4) {
-        if (fn_1_2AB34C(*(void **)(arg0 + 0x1A10)) == 1 &&
-            fn_1_2AB354((s32 *)(*(void **)(arg0 + 0x1A10))) == 0) {
-            SceneMan_TurnTo(*(void **)(arg0 + 0x1A10),
+        if (fn_1_2AB34C(((MatchIntro *)arg0)->unk1A10) == 1 &&
+            fn_1_2AB354((s32 *)(((MatchIntro *)arg0)->unk1A10)) == 0) {
+            SceneMan_TurnTo(((MatchIntro *)arg0)->unk1A10,
                         Math_SetVec4(vec, 0.0f, 0.0f, 0.0f));
         }
-        SceneMan_Update(*(void **)(arg0 + 0x1A10));
+        SceneMan_Update(((MatchIntro *)arg0)->unk1A10);
     }
 }
 /* Starts the shot of one batter: picks a camera move, places him and announces his spot in the order. */
@@ -1705,43 +1735,43 @@ void MatchIntro_UpdateFielders(u8 *arg0) {
     u8 *p;
     s32 i;
 
-    if (MatchIntro_IsShotOver(arg0 + 0x1A70) != 0) {
+    if (MatchIntro_IsShotOver(((MatchIntro *)arg0)->obj1A70) != 0) {
         if (MatchIntro_PickNextFielder(arg0) != 0) {
             MatchIntro_ShowFielder(arg0);
         } else {
             MatchIntro_StartMoundView(arg0);
         }
     }
-    if (*(s32 *)(arg0 + 0x1B5C) != 0 && *(s32 *)(arg0 + 0x1B54) == 0x34) {
+    if (((MatchIntro *)arg0)->unk1B5C != 0 && ((MatchIntro *)arg0)->unk1B54 == 0x34) {
         MatchIntro_ShowPlayerName(arg0);
     }
-    if (MatchIntro_GetShotFramesLeft(arg0 + 0x1A70) == 10) {
-        IntroCard_Hide(*(void **)(arg0 + 0x1A60));
+    if (MatchIntro_GetShotFramesLeft(((MatchIntro *)arg0)->obj1A70) == 10) {
+        IntroCard_Hide(((MatchIntro *)arg0)->unk1A60);
     }
     p = arg0;
     for (i = 0; i < 15; i++, p += 4) {
-        SceneMan_Update(*(void **)(p + 0x1A10));
+        SceneMan_Update(((MatchIntro *)p)->unk1A10);
     }
-    if (Node_IsVisible(*(void **)(arg0 + 0x1A4C)) != 0) {
-        Model_GetBoneTransform(mtx, (void *)fn_1_2AA894(*(void **)(arg0 + *(s32 *)(arg0 + 0x1B58) * 4 + 0x1A10)), 0x12);
+    if (Node_IsVisible(((MatchIntro *)arg0)->unk1A4C) != 0) {
+        Model_GetBoneTransform(mtx, (void *)fn_1_2AA894(*(void **)(arg0 + ((MatchIntro *)arg0)->unk1B58 * 4 + 0x1A10)), 0x12);
         Mtx_ScaleColumnsXYZ(mtx, 0.87f, 0.87f, 0.87f);
-        Node3D_SetLocalMatrix(*(void **)(arg0 + 0x1A4C), mtx);
-        Model_GetBonePosition(vec, (void *)fn_1_2AA894(*(void **)(arg0 + *(s32 *)(arg0 + 0x1B58) * 4 + 0x1A10)), 0x12);
+        Node3D_SetLocalMatrix(((MatchIntro *)arg0)->unk1A4C, mtx);
+        Model_GetBonePosition(vec, (void *)fn_1_2AA894(*(void **)(arg0 + ((MatchIntro *)arg0)->unk1B58 * 4 + 0x1A10)), 0x12);
         vec[1] = 0.05f;
-        Node3D_SetPosition(*(void **)(arg0 + 0x1A50), vec);
+        Node3D_SetPosition(((MatchIntro *)arg0)->unk1A50, vec);
     }
 }
 
 /* Opening scene: turns to the mound after the fielders. */
 void MatchIntro_StartMoundView(void *arg0) {
-    *(s32 *)((u8 *)arg0 + 0x1b50) = 4;
-    MatchIntroCamera_StartMoundView((u8 *)arg0 + 0x1a70);
-    *(s32 *)((u8 *)arg0 + 0x1b54) = 0;
+    ((MatchIntro *)arg0)->unk1B50 = 4;
+    MatchIntroCamera_StartMoundView(((MatchIntro *)arg0)->obj1A70);
+    ((MatchIntro *)arg0)->unk1B54 = 0;
 }
 
 /* Opening scene: waits for the end of the view before the pitcher. */
 void MatchIntro_UpdateMoundView(u8 *arg0) {
-    if (MatchIntro_IsShotOver(arg0 + 0x1A70) != 0) {
+    if (MatchIntro_IsShotOver(((MatchIntro *)arg0)->obj1A70) != 0) {
         MatchIntro_StartWarmUp(arg0);
     }
 }
@@ -1928,23 +1958,23 @@ extern "C" s32 MatchIntro_PickNextFielder(u8 *self) {
     }
     if (self[0x1b78] == 0) {
         s32 m, r;
-        if (*(s32 *)(self + 0x1b5c) >= 2) return 0;
+        if (((MatchIntro *)self)->unk1B5C >= 2) return 0;
         m = rand() % 4;
         r = -1;
         if (Match_IsLifeMode() != 0) r = MatchIntro_FindFielder(self, (u16)Life_GetPlayerId());
-        if (*(s32 *)(self + 0x1b5c) == 0) {
-            *(s32 *)(self + 0x1b58) = m + 2;
-            if ((u32)(r - 2) <= 3) *(s32 *)(self + 0x1b58) = r;
+        if (((MatchIntro *)self)->unk1B5C == 0) {
+            ((MatchIntro *)self)->unk1B58 = m + 2;
+            if ((u32)(r - 2) <= 3) ((MatchIntro *)self)->unk1B58 = r;
         } else {
-            *(s32 *)(self + 0x1b58) = m + 6;
-            if (m + 6 >= 9) *(s32 *)(self + 0x1b58) = 1;
-            if ((u32)(r - 6) <= 2 || r == 1) *(s32 *)(self + 0x1b58) = r;
+            ((MatchIntro *)self)->unk1B58 = m + 6;
+            if (m + 6 >= 9) ((MatchIntro *)self)->unk1B58 = 1;
+            if ((u32)(r - 6) <= 2 || r == 1) ((MatchIntro *)self)->unk1B58 = r;
         }
     } else {
-        if (*(s32 *)(self + 0x1b58) == 1) return 0;
-        if (*(s32 *)(self + 0x1b5c) == 0) *(s32 *)(self + 0x1b58) = 2;
-        else *(s32 *)(self + 0x1b58) = *(s32 *)(self + 0x1b58) + 1;
-        if (*(s32 *)(self + 0x1b58) >= 9) *(s32 *)(self + 0x1b58) = 1;
+        if (((MatchIntro *)self)->unk1B58 == 1) return 0;
+        if (((MatchIntro *)self)->unk1B5C == 0) ((MatchIntro *)self)->unk1B58 = 2;
+        else ((MatchIntro *)self)->unk1B58 = ((MatchIntro *)self)->unk1B58 + 1;
+        if (((MatchIntro *)self)->unk1B58 >= 9) ((MatchIntro *)self)->unk1B58 = 1;
     }
     *(s32 *)(self + 0x1b5c) = *(s32 *)(self + 0x1b5c) + 1;
     return 1;
@@ -1962,7 +1992,7 @@ void MatchIntro_PickShot(u8 *arg0, s32 arg1) {
     if (arg0[0x1B78] != 0) {
         s32 *order = (s32 *)FileData_GetAddress(FILE_gamestartdemo, 0x40033D80);
         table = (S322D3C *)FileData_GetAddress(FILE_gamestartdemo, 0x40033B80);
-        MatchIntro_CopyShot((S322D3C *)(arg0 + 0x1B60), &table[order[arg1 - 1]]);
+        MatchIntro_CopyShot((S322D3C *)((u8 *)&((MatchIntro *)arg0)->unk1B60), &table[order[arg1 - 1]]);
     } else {
         count = 2;
         base = 0;
@@ -2003,7 +2033,7 @@ void MatchIntro_PickShot(u8 *arg0, s32 arg1) {
             variant = 0;
         }
         table = (S322D3C *)FileData_GetAddress(FILE_gamestartdemo, 0x40033B80);
-        if (*(u32 *)(arg0 + 0x1B60) == *(u32 *)&table[base + variant]) {
+        if (((MatchIntro *)arg0)->unk1B60 == *(u32 *)&table[base + variant]) {
             variant++;
             if (variant >= count) {
                 variant = 0;
@@ -2037,7 +2067,7 @@ s32 MatchIntro_ShouldEnd(u8 *arg0) {
     extern s8 *gGameState;
     s32 result;
 
-    if (*(s32 *)(arg0 + 0x38) != 5) {
+    if (((MatchIntro *)arg0)->unk38 != 5) {
         return 0;
     }
     result = 0;
@@ -2051,7 +2081,7 @@ s32 MatchIntro_ShouldEnd(u8 *arg0) {
             result = 1;
         }
     }
-    if (*(s32 *)(arg0 + 0x1B50) == 6) {
+    if (((MatchIntro *)arg0)->unk1B50 == 6) {
         if (CommentaryTask_Get() != 0) {
             if (CommentaryTask_GetFramesLeft(CommentaryTask_Get()) == 0) {
                 result = 1;
@@ -2074,16 +2104,16 @@ void MatchIntro_ShowPlayerName(u8 *arg0) {
     for (i = 0; i < 10; i++) {
         T322EC4 *t = *(T322EC4 **)(gMatch + 0x19EFC);
         if (t->e[i].id != 0xff) {
-            s32 n = t->e[i].num; if (n == *(s32 *)(arg0 + 0x1b58) + 1) { found = i; break; }
+            s32 n = t->e[i].num; if (n == ((MatchIntro *)arg0)->unk1B58 + 1) { found = i; break; }
         }
     }
     if (found >= 10) found = 0;
-    IntroCard_ShowPlayer(*(s32 *)(arg0 + 0x1a60), (void *)((MatchState *)gMatch)->home, found);
+    IntroCard_ShowPlayer(*(s32 *)((u8 *)&((MatchIntro *)arg0)->unk1A60), (void *)((MatchState *)gMatch)->home, found);
 }
 
 /* Starts to close the opening scene. */
 void MatchIntro_Leave(u8 *arg0) {
-    *(s32 *)(arg0 + 0x38) = 6;
+    ((MatchIntro *)arg0)->unk38 = 6;
     if (CommentaryTask_Get() != 0) {
         CommentaryTask_StopSpeech(CommentaryTask_Get());
     }
@@ -2094,7 +2124,7 @@ void MatchIntro_Leave(u8 *arg0) {
 #pragma dont_inline on
 /* Cuts the opening scene short. */
 void MatchIntro_Cut(u8 *arg0) {
-    if (*(s32 *)(arg0 + 0x38) == 5) {
+    if (((MatchIntro *)arg0)->unk38 == 5) {
         MatchIntro_Leave(arg0);
     }
 }
@@ -2104,7 +2134,7 @@ extern void *FieldScene_Destroy(void *, int);
 /* Destroys the scene that opens a match. */
 void *MatchIntro_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        MatchIntroCamera_Destroy((u8 *)arg0 + 0x1A70, -1);
+        MatchIntroCamera_Destroy(((MatchIntro *)arg0)->obj1A70, -1);
         FieldScene_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);

@@ -197,6 +197,22 @@ void OptionsRow_Build(void *);
 #pragma cplusplus on
 
 struct V69FBB8 { virtual void vf08(); virtual void vf0C(); virtual void vf10(u8); };
+typedef struct OptionsRow {
+    /* 0000 */ u8 pad0[0xE0];
+    /* 00E0 */ u32 unkE0;
+    /* 00E4 */ s32 unkE4;
+    /* 00E8 */ s32 unkE8;
+    /* 00EC */ s32 unkEC;
+    /* 00F0 */ u8 unkF0;
+    /* 00F1 */ u8 padF1[0x3];
+    /* 00F4 */ s32 unkF4;
+    /* 00F8 */ s32 unkF8;
+    /* 00FC */ s32 unkFC;
+    /* 0100 */ s32 unk100;
+    /* 0104 */ s32 unk104;
+    /* 0108 */ void *unk108;
+    /* 010C */ s32 unk10C;
+} OptionsRow;
 extern "C" void OptionsRow_RefreshArtwork(void *);
 extern s32 lbl_1_data_15FD30[26];
 extern void *lbl_1_data_15FDB4[];
@@ -208,15 +224,15 @@ extern "C" void OptionRow_SetValue(void *, void *);
 void *OptionsRow_Init(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_15FDB4);
-    *(s32 *)((u8 *)arg0 + 0xE4) = 0;
-    *(s32 *)((u8 *)arg0 + 0xE8) = 0;
-    *(s32 *)((u8 *)arg0 + 0xEC) = 2;
-    *(u8 *)((u8 *)arg0 + 0xF0) = 0;
-    *(s32 *)((u8 *)arg0 + 0xF4) = 0;
-    *(s32 *)((u8 *)arg0 + 0xF8) = 0;
-    *(s32 *)((u8 *)arg0 + 0xFC) = 0;
-    *(s32 *)((u8 *)arg0 + 0x100) = 0;
-    *(s32 *)((u8 *)arg0 + 0x10C) = 0;
+    ((OptionsRow *)arg0)->unkE4 = 0;
+    ((OptionsRow *)arg0)->unkE8 = 0;
+    ((OptionsRow *)arg0)->unkEC = 2;
+    ((OptionsRow *)arg0)->unkF0 = 0;
+    ((OptionsRow *)arg0)->unkF4 = 0;
+    ((OptionsRow *)arg0)->unkF8 = 0;
+    ((OptionsRow *)arg0)->unkFC = 0;
+    ((OptionsRow *)arg0)->unk100 = 0;
+    ((OptionsRow *)arg0)->unk10C = 0;
     return arg0;
 }
 
@@ -226,33 +242,33 @@ extern "C" void *OptionsRow_Destroy(void *arg0, s32 arg1) {
     V69A464Obj *o;
     if (arg0 != NULL) {
         *(void **)arg0 = ((u8 *)lbl_1_data_15FDB4);
-        o = *(V69A464Obj **)(p + 0xF4);
+        o = *(V69A464Obj **)((u8 *)&((OptionsRow *)p)->unkF4);
         if (o != NULL) {
             if (o != NULL) {
                 o->vf8(1);
             }
-            *(s32 *)(p + 0xF4) = 0;
+            ((OptionsRow *)p)->unkF4 = 0;
         }
-        o = *(V69A464Obj **)(p + 0xF8);
+        o = *(V69A464Obj **)((u8 *)&((OptionsRow *)p)->unkF8);
         if (o != NULL) {
             if (o != NULL) {
                 o->vf8(1);
             }
-            *(s32 *)(p + 0xF8) = 0;
+            ((OptionsRow *)p)->unkF8 = 0;
         }
-        o = *(V69A464Obj **)(p + 0xFC);
+        o = *(V69A464Obj **)((u8 *)&((OptionsRow *)p)->unkFC);
         if (o != NULL) {
             if (o != NULL) {
                 o->vf8(1);
             }
-            *(s32 *)(p + 0xFC) = 0;
+            ((OptionsRow *)p)->unkFC = 0;
         }
-        o = *(V69A464Obj **)(p + 0x100);
+        o = *(V69A464Obj **)((u8 *)&((OptionsRow *)p)->unk100);
         if (o != NULL) {
             if (o != NULL) {
                 o->vf8(1);
             }
-            *(s32 *)(p + 0x100) = 0;
+            ((OptionsRow *)p)->unk100 = 0;
         }
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) {
@@ -267,18 +283,18 @@ extern "C" void *OptionsRow_Destroy(void *arg0, s32 arg1) {
 extern "C" void OptionsRow_Build(void *p) {
     OptionValues *t = (OptionValues *)lbl_1_data_15F990;
     u8 *arg0 = (u8 *)p;
-    *(void **)(arg0 + 0x10C) = FileData_LoadPalette(FILE_season_option, t->colors[0]);
-    *(void **)(arg0 + 0x108) = arg0 + 0x10C;
-    *(s32 *)(arg0 + 0x104) = 1;
-    *(void **)(arg0 + 0xF4) = Picture_AddFromFile(arg0, FILE_season_option, ((s32 *)t)[0], 0);
-    Pane_SetRoot(*(void **)(arg0 + 0xF4), 0);
-    *(void **)(arg0 + 0xF8) = Picture_AddEmpty(arg0);
-    Pane_SetRoot(*(void **)(arg0 + 0xF8), 0);
-    *(void **)(arg0 + 0xFC) = Picture_AddEmpty(arg0);
-    Pane_SetRoot(*(void **)(arg0 + 0xFC), 0);
-    *(void **)(arg0 + 0x100) = Picture_AddFromFile(arg0, FILE_season_option, ((s32 *)t)[1], 0);
-    Pane_SetRoot(*(void **)(arg0 + 0x100), 0);
-    (*(F7D0V **)(arg0 + 0x100))->v2(0);
+    *(void **)((u8 *)&((OptionsRow *)arg0)->unk10C) = FileData_LoadPalette(FILE_season_option, t->colors[0]);
+    ((OptionsRow *)arg0)->unk108 = arg0 + 0x10C;
+    ((OptionsRow *)arg0)->unk104 = 1;
+    *(void **)((u8 *)&((OptionsRow *)arg0)->unkF4) = Picture_AddFromFile(arg0, FILE_season_option, ((s32 *)t)[0], 0);
+    Pane_SetRoot(*(void **)((u8 *)&((OptionsRow *)arg0)->unkF4), 0);
+    *(void **)((u8 *)&((OptionsRow *)arg0)->unkF8) = Picture_AddEmpty(arg0);
+    Pane_SetRoot(*(void **)((u8 *)&((OptionsRow *)arg0)->unkF8), 0);
+    *(void **)((u8 *)&((OptionsRow *)arg0)->unkFC) = Picture_AddEmpty(arg0);
+    Pane_SetRoot(*(void **)((u8 *)&((OptionsRow *)arg0)->unkFC), 0);
+    *(void **)((u8 *)&((OptionsRow *)arg0)->unk100) = Picture_AddFromFile(arg0, FILE_season_option, ((s32 *)t)[1], 0);
+    Pane_SetRoot(*(void **)((u8 *)&((OptionsRow *)arg0)->unk100), 0);
+    (*(F7D0V **)((u8 *)&((OptionsRow *)arg0)->unk100))->v2(0);
 }
 #pragma pool_data reset
 u8 lbl_1_bss_22B30[16];
@@ -334,24 +350,24 @@ extern "C" s32 OptionsRow_NextValue(void *arg0) {
 /* Steps the options row backward through its available values. */
 extern "C" int OptionsRow_PreviousValue(void *arg0) {
     u8 *p = (u8 *)arg0;
-    s32 old = *(s32 *)(p + 0xE8);
-    if (*(u8 *)(p + 0xF0) == 0 && *(u32 *)(p + 0xE0) - 13 <= 1) {
+    s32 old = ((OptionsRow *)p)->unkE8;
+    if (((OptionsRow *)p)->unkF0 == 0 && ((OptionsRow *)p)->unkE0 - 13 <= 1) {
         if (1 <= old && old <= 5) {
-            *(s32 *)(p + 0xE8) = old + 1;
-            if (*(s32 *)(p + 0xE8) >= 6) {
-                *(s32 *)(p + 0xE8) = 1;
+            ((OptionsRow *)p)->unkE8 = old + 1;
+            if (((OptionsRow *)p)->unkE8 >= 6) {
+                ((OptionsRow *)p)->unkE8 = 1;
             }
-            *(s32 *)(p + 0xEC) = *(s32 *)(p + 0xE8);
+            ((OptionsRow *)p)->unkEC = ((OptionsRow *)p)->unkE8;
         } else if (6 <= old && old <= 10) {
-            *(s32 *)(p + 0xE8) = *(s32 *)(p + 0xE8) + 1;
-            if (*(s32 *)(p + 0xE8) >= 11) {
-                *(s32 *)(p + 0xE8) = 6;
+            ((OptionsRow *)p)->unkE8 = ((OptionsRow *)p)->unkE8 + 1;
+            if (((OptionsRow *)p)->unkE8 >= 11) {
+                ((OptionsRow *)p)->unkE8 = 6;
             }
-            *(s32 *)(p + 0xEC) = *(s32 *)(p + 0xE8) - 5;
+            ((OptionsRow *)p)->unkEC = ((OptionsRow *)p)->unkE8 - 5;
         }
         OptionsRow_RefreshArtwork(arg0);
     }
-    return old != *(s32 *)(p + 0xE8);
+    return old != ((OptionsRow *)p)->unkE8;
 }
 
 /* Changes the value shown in a row of OPTIONS. */
@@ -362,8 +378,8 @@ void OptionRow_SetValue(void *arg0, void *arg1) {
 
 /* Stores the lock flag and toggles its indicator on the row. */
 extern "C" void OptionsRow_SetLockIndicator(void *arg0, s32 arg1) {
-    *(u8 *)((u8 *)arg0 + 0xF0) = arg1;
-    (*(V69FBB8 **)((u8 *)arg0 + 0x100))->vf10(arg1);
+    ((OptionsRow *)arg0)->unkF0 = arg1;
+    (*(V69FBB8 **)((u8 *)&((OptionsRow *)arg0)->unk100))->vf10(arg1);
 }
 
 /* Tells how many choices a row of the season options has. */

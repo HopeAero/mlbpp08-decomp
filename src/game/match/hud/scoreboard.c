@@ -448,30 +448,65 @@ extern "C" void *lbl_1_data_D930[];
 
 #pragma use_lmw_stmw on
 
+typedef struct Scoreboard {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ void *unk4;
+    /* 0008 */ void *unk8;
+    /* 000C */ u8 padC[0x4];
+    /* 0010 */ u8 obj10[0xE0];
+    /* 00F0 */ u8 objF0[0xE0];
+    /* 01D0 */ void *unk1D0;
+    /* 01D4 */ void *unk1D4;
+    /* 01D8 */ u8 pad1D8[0x8];
+    /* 01E0 */ u8 obj1E0[0x100];
+    /* 02E0 */ u8 obj2E0[0x100];
+    /* 03E0 */ void *unk3E0;
+    /* 03E4 */ u8 pad3E4[0xC];
+    /* 03F0 */ u8 obj3F0[0x100];
+    /* 04F0 */ s32 unk4F0;
+    /* 04F4 */ s32 unk4F4;
+    /* 04F8 */ u8 pad4F8[0x8];
+    /* 0500 */ u8 obj500[0x100];
+    /* 0600 */ s32 unk600;
+    /* 0604 */ s32 unk604;
+    /* 0608 */ u8 pad608[0x8];
+    /* 0610 */ u8 obj610[0x200];
+    /* 0810 */ u8 obj810[0x300];
+    /* 0B10 */ u8 objB10[0x200];
+    /* 0D10 */ void *unkD10;
+    /* 0D14 */ u8 padD14[0xC];
+    /* 0D20 */ u8 objD20[0x100];
+    /* 0E20 */ u8 objE20[0x100];
+    /* 0F20 */ u8 objF20[0x100];
+    /* 1020 */ u8 obj1020[0x100];
+    /* 1120 */ void *unk1120;
+    /* 1124 */ s32 unk1124;
+    /* 1128 */ s32 unk1128;
+} Scoreboard;
 /* Prepares the empty small scoreboard. */
 void *Scoreboard_Create(void *arg0, void *arg1, void *arg2, void *arg3) {
     u8 *p = (u8 *)arg0;
     *(void **)p = lbl_1_data_D930;
-    *(void **)(p + 4) = arg1;
-    *(void **)(p + 8) = arg2;
-    Pane_Create(p + 0x10);
-    Pane_Create(p + 0xF0);
-    *(s32 *)(p + 0x1D0) = 0;
-    *(s32 *)(p + 0x1D4) = 0;
-    Picture_Create(p + 0x1E0);
-    Picture_Create(p + 0x2E0);
-    *(s32 *)(p + 0x3E0) = 0;
-    Picture_Create(p + 0x3F0);
-    Picture_Create(p + 0x500);
-    __construct_array(p + 0x610, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 2);
-    __construct_array(p + 0x810, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 3);
-    __construct_array(p + 0xB10, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 2);
-    *(s32 *)(p + 0xD10) = 0;
-    Picture_Create(p + 0xD20);
-    __construct_array(p + 0xE20, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 3);
-    *(s32 *)(p + 0x1120) = 0;
-    *(s32 *)(p + 0x1124) = 0;
-    *(s32 *)(p + 0x1128) = 0;
+    ((Scoreboard *)p)->unk4 = arg1;
+    ((Scoreboard *)p)->unk8 = arg2;
+    Pane_Create(((Scoreboard *)p)->obj10);
+    Pane_Create(((Scoreboard *)p)->objF0);
+    *(s32 *)((u8 *)&((Scoreboard *)p)->unk1D0) = 0;
+    *(s32 *)((u8 *)&((Scoreboard *)p)->unk1D4) = 0;
+    Picture_Create(((Scoreboard *)p)->obj1E0);
+    Picture_Create(((Scoreboard *)p)->obj2E0);
+    *(s32 *)((u8 *)&((Scoreboard *)p)->unk3E0) = 0;
+    Picture_Create(((Scoreboard *)p)->obj3F0);
+    Picture_Create(((Scoreboard *)p)->obj500);
+    __construct_array(((Scoreboard *)p)->obj610, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 2);
+    __construct_array(((Scoreboard *)p)->obj810, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 3);
+    __construct_array(((Scoreboard *)p)->objB10, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 2);
+    *(s32 *)((u8 *)&((Scoreboard *)p)->unkD10) = 0;
+    Picture_Create(((Scoreboard *)p)->objD20);
+    __construct_array(((Scoreboard *)p)->objE20, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 3);
+    *(s32 *)((u8 *)&((Scoreboard *)p)->unk1120) = 0;
+    ((Scoreboard *)p)->unk1124 = 0;
+    ((Scoreboard *)p)->unk1128 = 0;
     p[0x112C] = 0xFF;
     p[0x112D] = 0xFF;
     p[0x112E] = 0xFF;
@@ -487,10 +522,10 @@ void *Scoreboard_Create(void *arg0, void *arg1, void *arg2, void *arg3) {
     p[0x1138] = 0xFF;
     p[0x1139] = 0xFF;
     p[0x113A] = (u32)arg3;
-    *(s32 *)(p + 0x4F0) = 0;
-    *(s32 *)(p + 0x4F4) = 0;
-    *(s32 *)(p + 0x600) = 0;
-    *(s32 *)(p + 0x604) = 0;
+    ((Scoreboard *)p)->unk4F0 = 0;
+    ((Scoreboard *)p)->unk4F4 = 0;
+    ((Scoreboard *)p)->unk600 = 0;
+    ((Scoreboard *)p)->unk604 = 0;
     return arg0;
 }
 
@@ -505,17 +540,17 @@ extern "C" void *Scoreboard_Destroy(u8 *arg0, s32 arg1) {
 
     if (arg0 != 0) {
         *(void ***)arg0 = lbl_1_data_D930;
-        if (*(VDelAE368 **)(arg0 + 0x1D0) != 0) {
-            delete *(VDelAE368 **)(arg0 + 0x1D0);
-            *(VDelAE368 **)(arg0 + 0x1D0) = 0;
+        if (((VDelAE368 *)((Scoreboard *)arg0)->unk1D0) != 0) {
+            delete ((VDelAE368 *)((Scoreboard *)arg0)->unk1D0);
+            *(VDelAE368 **)((u8 *)&((Scoreboard *)arg0)->unk1D0) = 0;
         }
-        if (*(VDelAE368 **)(arg0 + 0x1D4) != 0) {
-            delete *(VDelAE368 **)(arg0 + 0x1D4);
-            *(VDelAE368 **)(arg0 + 0x1D4) = 0;
+        if (((VDelAE368 *)((Scoreboard *)arg0)->unk1D4) != 0) {
+            delete ((VDelAE368 *)((Scoreboard *)arg0)->unk1D4);
+            *(VDelAE368 **)((u8 *)&((Scoreboard *)arg0)->unk1D4) = 0;
         }
-        if (*(VDelAE368 **)(arg0 + 0x3E0) != 0) {
-            delete *(VDelAE368 **)(arg0 + 0x3E0);
-            *(VDelAE368 **)(arg0 + 0x3E0) = 0;
+        if (((VDelAE368 *)((Scoreboard *)arg0)->unk3E0) != 0) {
+            delete ((VDelAE368 *)((Scoreboard *)arg0)->unk3E0);
+            *(VDelAE368 **)((u8 *)&((Scoreboard *)arg0)->unk3E0) = 0;
         }
         for (i = 0, off = 0; i < 2; i++, off += 4) {
             VDelAE368 *o = *(VDelAE368 **)(arg0 + off + 0x4F0);
@@ -531,22 +566,22 @@ extern "C" void *Scoreboard_Destroy(u8 *arg0, s32 arg1) {
                 *(VDelAE368 **)(arg0 + (s32)off2 + 0x600) = 0;
             }
         }
-        if (*(VDelAE368 **)(arg0 + 0xD10) != 0) {
-            delete *(VDelAE368 **)(arg0 + 0xD10);
-            *(VDelAE368 **)(arg0 + 0xD10) = 0;
+        if (((VDelAE368 *)((Scoreboard *)arg0)->unkD10) != 0) {
+            delete ((VDelAE368 *)((Scoreboard *)arg0)->unkD10);
+            *(VDelAE368 **)((u8 *)&((Scoreboard *)arg0)->unkD10) = 0;
         }
         Scoreboard_FreeWindPanel(arg0);
-        __destroy_arr(arg0 + 0xE20, (void *)Picture_Destroy, 0x100, 3);
-        Picture_Destroy(arg0 + 0xD20, -1);
-        __destroy_arr(arg0 + 0xB10, (void *)Picture_Destroy, 0x100, 2);
-        __destroy_arr(arg0 + 0x810, (void *)Picture_Destroy, 0x100, 3);
-        __destroy_arr(arg0 + 0x610, (void *)Picture_Destroy, 0x100, 2);
-        Picture_Destroy(arg0 + 0x500, -1);
-        Picture_Destroy(arg0 + 0x3F0, -1);
-        Picture_Destroy(arg0 + 0x2E0, -1);
-        Picture_Destroy(arg0 + 0x1E0, -1);
-        Pane_Destroy(arg0 + 0xF0, -1);
-        Pane_Destroy(arg0 + 0x10, -1);
+        __destroy_arr(((Scoreboard *)arg0)->objE20, (void *)Picture_Destroy, 0x100, 3);
+        Picture_Destroy(((Scoreboard *)arg0)->objD20, -1);
+        __destroy_arr(((Scoreboard *)arg0)->objB10, (void *)Picture_Destroy, 0x100, 2);
+        __destroy_arr(((Scoreboard *)arg0)->obj810, (void *)Picture_Destroy, 0x100, 3);
+        __destroy_arr(((Scoreboard *)arg0)->obj610, (void *)Picture_Destroy, 0x100, 2);
+        Picture_Destroy(((Scoreboard *)arg0)->obj500, -1);
+        Picture_Destroy(((Scoreboard *)arg0)->obj3F0, -1);
+        Picture_Destroy(((Scoreboard *)arg0)->obj2E0, -1);
+        Picture_Destroy(((Scoreboard *)arg0)->obj1E0, -1);
+        Pane_Destroy(((Scoreboard *)arg0)->objF0, -1);
+        Pane_Destroy(((Scoreboard *)arg0)->obj10, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -569,13 +604,13 @@ public:
 };
 /* Frees the wind sign that hangs from the scoreboard. */
 extern "C" void Scoreboard_FreeWindPanel(u8 *arg0) {
-    VDelAE5B8 *p = *(VDelAE5B8 **)(arg0 + 0x1120);
+    VDelAE5B8 *p = ((VDelAE5B8 *)((Scoreboard *)arg0)->unk1120);
     if (p != 0) {
         if (p != 0) {
             delete p;
-            *(VDelAE5B8 **)(arg0 + 0x1120) = 0;
+            *(VDelAE5B8 **)((u8 *)&((Scoreboard *)arg0)->unk1120) = 0;
         }
-        *(VDelAE5B8 **)(arg0 + 0x1120) = 0;
+        *(VDelAE5B8 **)((u8 *)&((Scoreboard *)arg0)->unk1120) = 0;
     }
 }
 /* images of the scoreboard: an image and its place, or both with their own file; a list ends with 0 */
@@ -999,9 +1034,9 @@ extern "C" void Scoreboard_UpdateView(u8 *arg0, u8 arg1) {
         arg0[0x1139] = arg1;
     }
     if (arg0[0x1139] == 2) {
-        (*(VObjAF18C **)(arg0 + 0x1120))->vf10(0);
+        (((VObjAF18C *)((Scoreboard *)arg0)->unk1120))->vf10(0);
     } else {
-        (*(VObjAF18C **)(arg0 + 0x1120))->vf10(1);
+        (((VObjAF18C *)((Scoreboard *)arg0)->unk1120))->vf10(1);
     }
 }
 #pragma cplusplus reset
@@ -1012,7 +1047,7 @@ void fn_1_AF1D8(void *arg0) {
 #pragma cplusplus on
 /* Shows or hides the small scoreboard. */
 extern "C" void Scoreboard_SetVisible(void *arg0) {
-    ((VCallObjB0660 *)((u8 *)arg0 + 0x10))->vf10();
+    ((VCallObjB0660 *)(((Scoreboard *)arg0)->obj10))->vf10();
 }
 #pragma cplusplus on
 extern "C" {
@@ -1195,16 +1230,16 @@ extern "C" void Scoreboard_SetRuns(u8 *arg0, s32 index, u32 value, s32 msg, s32 
 
     if (value < 10) {
         xy = Layout_GetPlace(FILE_env_game, msg);
-        Pane_SetPosXY(((void **)(arg0 + 0x4F0))[index], xy[0], xy[1]);
-        fn_1_A4334(((void **)(arg0 + 0x4F0))[index], 0x1B);
-        fn_1_A433C(((u8 **)(arg0 + 0x4F0))[index], 0x1B);
-        NumberText_SetValue(((void **)(arg0 + 0x4F0))[index], value, 1, 0);
+        Pane_SetPosXY(((void **)((u8 *)&((Scoreboard *)arg0)->unk4F0))[index], xy[0], xy[1]);
+        fn_1_A4334(((void **)((u8 *)&((Scoreboard *)arg0)->unk4F0))[index], 0x1B);
+        fn_1_A433C(((u8 **)((u8 *)&((Scoreboard *)arg0)->unk4F0))[index], 0x1B);
+        NumberText_SetValue(((void **)((u8 *)&((Scoreboard *)arg0)->unk4F0))[index], value, 1, 0);
     } else {
         xy = Layout_GetPlace(FILE_env_game, overMsg);
-        Pane_SetPosXY(((void **)(arg0 + 0x4F0))[index], xy[0], xy[1]);
-        fn_1_A4334(((void **)(arg0 + 0x4F0))[index], 0x11);
-        fn_1_A433C(((u8 **)(arg0 + 0x4F0))[index], 0xE);
-        NumberText_SetValue(((void **)(arg0 + 0x4F0))[index], value, 1, 0);
+        Pane_SetPosXY(((void **)((u8 *)&((Scoreboard *)arg0)->unk4F0))[index], xy[0], xy[1]);
+        fn_1_A4334(((void **)((u8 *)&((Scoreboard *)arg0)->unk4F0))[index], 0x11);
+        fn_1_A433C(((u8 **)((u8 *)&((Scoreboard *)arg0)->unk4F0))[index], 0xE);
+        NumberText_SetValue(((void **)((u8 *)&((Scoreboard *)arg0)->unk4F0))[index], value, 1, 0);
     }
 }
 #pragma dont_inline reset
@@ -1263,10 +1298,10 @@ extern "C" void Scoreboard_SetLamp(void *arg0, s32 arg1, u8 *arg2, s16 *arg3, s3
 
 /* Shows the little diamond of the small scoreboard with the bases that are taken. */
 extern "C" void Scoreboard_SetBases(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    ((VCallObjB0660 *)(arg0 + 0xD20))->vf10();
-    ((VCallObjB05B8 *)(arg0 + 0xE20))->vf10(arg2);
-    ((VCallObjB05B8 *)(arg0 + 0xF20))->vf10(arg3);
-    ((VCallObjB05B8 *)(arg0 + 0x1020))->vf10(arg4);
+    ((VCallObjB0660 *)(((Scoreboard *)arg0)->objD20))->vf10();
+    ((VCallObjB05B8 *)(((Scoreboard *)arg0)->objE20))->vf10(arg2);
+    ((VCallObjB05B8 *)(((Scoreboard *)arg0)->objF20))->vf10(arg3);
+    ((VCallObjB05B8 *)(((Scoreboard *)arg0)->obj1020))->vf10(arg4);
 }
 #pragma cplusplus reset
 

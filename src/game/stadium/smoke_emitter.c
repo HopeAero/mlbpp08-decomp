@@ -451,6 +451,23 @@ extern "C" void *SmokeEmitter_New(void *self, void *a, P2ED31C *p, s32 d) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
+typedef struct SmokeEmitter {
+    /* 0000 */ u8 pad0[0x58];
+    /* 0058 */ f32 unk58;
+    /* 005C */ u8 pad5C[0x18];
+    /* 0074 */ u8 *unk74;
+    /* 0078 */ u8 pad78[0x13C];
+    /* 01B4 */ f32 unk1B4;
+    /* 01B8 */ u8 pad1B8[0x48];
+    /* 0200 */ f32 unk200;
+    /* 0204 */ f32 unk204;
+    /* 0208 */ f32 unk208;
+    /* 020C */ f32 unk20C;
+    /* 0210 */ u8 pad210[0xB0];
+    /* 02C0 */ f32 unk2C0;
+    /* 02C4 */ f32 unk2C4;
+    /* 02C8 */ f32 unk2C8;
+} SmokeEmitter;
 #pragma optimize_for_size on
 #pragma optimize_for_size on
 void SmokeEmitter_Update(u8 *arg0) {
@@ -458,15 +475,15 @@ void SmokeEmitter_Update(u8 *arg0) {
         ParticleEmitter_UpdateParticles(arg0);
     }
     if (arg0[0x1AC] != 0) {
-        if (*(f32 *)(arg0 + 0x2C4) > *(f32 *)(arg0 + 0x1B4)) {
-            *(f32 *)(arg0 + 0x2C4) = 0.0f;
+        if (((SmokeEmitter *)arg0)->unk2C4 > ((SmokeEmitter *)arg0)->unk1B4) {
+            ((SmokeEmitter *)arg0)->unk2C4 = 0.0f;
             SmokeEmitter_Emit(arg0);
         }
-        *(f32 *)(arg0 + 0x2C4) += *(f32 *)(arg0 + 0x58);
-        *(f32 *)(arg0 + 0x2C0) += *(f32 *)(arg0 + 0x58);
-        if (*(f32 *)(arg0 + 0x2C8) > 0.0f && *(f32 *)(arg0 + 0x2C8) < *(f32 *)(arg0 + 0x2C0)) {
+        ((SmokeEmitter *)arg0)->unk2C4 += ((SmokeEmitter *)arg0)->unk58;
+        ((SmokeEmitter *)arg0)->unk2C0 += ((SmokeEmitter *)arg0)->unk58;
+        if (((SmokeEmitter *)arg0)->unk2C8 > 0.0f && ((SmokeEmitter *)arg0)->unk2C8 < ((SmokeEmitter *)arg0)->unk2C0) {
             arg0[0x1AC] = 0;
-            *(f32 *)(arg0 + 0x2C8) = -1.0f;
+            ((SmokeEmitter *)arg0)->unk2C8 = -1.0f;
         }
     }
     ParticleEmitter_UpdateLife(arg0);
@@ -565,14 +582,14 @@ void SmokeEmitter_Stop(u8 *arg0) {
 
 void SmokeEmitter_MoveTo(u8 *arg0, f32 *arg1) {
     f32 v[4] __attribute__((aligned(16)));
-    Vec_Subtract(v, *(u8 **)(arg0 + 0x74) + 0x40, arg1);
+    Vec_Subtract(v, ((SmokeEmitter *)arg0)->unk74 + 0x40, arg1);
     ParticleEmitter_MoveParticles(arg0, v);
-    Node3D_SetPosition(*(void **)(arg0 + 0x74), arg1);
+    Node3D_SetPosition(((void *)((SmokeEmitter *)arg0)->unk74), arg1);
     if (lbl_1_bss_11F40 != 0) {
-        *(f32 *)(arg0 + 0x200) = arg1[0];
-        *(f32 *)(arg0 + 0x204) = arg1[1];
-        *(f32 *)(arg0 + 0x208) = arg1[2];
-        *(f32 *)(arg0 + 0x20C) = arg1[3];
+        ((SmokeEmitter *)arg0)->unk200 = arg1[0];
+        ((SmokeEmitter *)arg0)->unk204 = arg1[1];
+        ((SmokeEmitter *)arg0)->unk208 = arg1[2];
+        ((SmokeEmitter *)arg0)->unk20C = arg1[3];
     }
 }
 #pragma cplusplus on
@@ -725,16 +742,27 @@ void SmokeSettings_SetGrowth(u8 *__restrict arg0, f32 *__restrict arg1, f32 *__r
     *(f32 *)(arg0 + 0xFC) = arg2[3];
 }
 
+typedef struct SmokeSettings {
+    /* 0000 */ u8 pad0[0x100];
+    /* 0100 */ f32 unk100;
+    /* 0104 */ f32 unk104;
+    /* 0108 */ f32 unk108;
+    /* 010C */ f32 unk10C;
+    /* 0110 */ f32 unk110;
+    /* 0114 */ f32 unk114;
+    /* 0118 */ f32 unk118;
+    /* 011C */ f32 unk11C;
+} SmokeSettings;
 void SmokeSettings_SetGrowthAcceleration(u8 *__restrict arg0, f32 *__restrict arg1, f32 *__restrict arg2)
 {
-    *(f32 *)(arg0 + 0x100) = arg1[0];
-    *(f32 *)(arg0 + 0x104) = arg1[1];
-    *(f32 *)(arg0 + 0x108) = arg1[2];
-    *(f32 *)(arg0 + 0x10C) = arg1[3];
-    *(f32 *)(arg0 + 0x110) = arg2[0];
-    *(f32 *)(arg0 + 0x114) = arg2[1];
-    *(f32 *)(arg0 + 0x118) = arg2[2];
-    *(f32 *)(arg0 + 0x11C) = arg2[3];
+    ((SmokeSettings *)arg0)->unk100 = arg1[0];
+    ((SmokeSettings *)arg0)->unk104 = arg1[1];
+    ((SmokeSettings *)arg0)->unk108 = arg1[2];
+    ((SmokeSettings *)arg0)->unk10C = arg1[3];
+    ((SmokeSettings *)arg0)->unk110 = arg2[0];
+    ((SmokeSettings *)arg0)->unk114 = arg2[1];
+    ((SmokeSettings *)arg0)->unk118 = arg2[2];
+    ((SmokeSettings *)arg0)->unk11C = arg2[3];
 }
 
 void *lbl_1_data_74218[8] = {

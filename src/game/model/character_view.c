@@ -465,7 +465,32 @@ extern "C" void CharacterView_SetPose(void *arg0, void *kind, void *looks) {
 typedef struct CharacterView {
     u8 pad0[0x35];
     /* 0035 */ u8 unk35;
-    u8 pad36[0x47EA];
+    /* 0036 */ u8 pad36[0x2];
+    /* 0038 */ s32 unk38;
+    /* 003C */ s32 unk3C;
+    /* 0040 */ u8 obj40[0x100];
+    /* 0140 */ u8 obj140[0x2C0];
+    /* 0400 */ u8 obj400[0x40];
+    /* 0440 */ u8 obj440[0x40];
+    /* 0480 */ u8 obj480[0x20];
+    /* 04A0 */ u8 obj4A0[0x40];
+    /* 04E0 */ u8 obj4E0[0x20];
+    /* 0500 */ u8 obj500[0xE0];
+    /* 05E0 */ u8 obj5E0[0x1990];
+    /* 1F70 */ u8 obj1F70[0x2290];
+    /* 4200 */ u8 obj4200[0x40];
+    /* 4240 */ u8 obj4240[0x110];
+    /* 4350 */ u8 obj4350[0x110];
+    /* 4460 */ u8 obj4460[0x110];
+    /* 4570 */ u8 obj4570[0x110];
+    /* 4680 */ u8 obj4680[0x110];
+    /* 4790 */ u8 obj4790[0x74];
+    /* 4804 */ s32 unk4804;
+    /* 4808 */ u8 *unk4808;
+    /* 480C */ s32 unk480C;
+    /* 4810 */ f32 unk4810;
+    /* 4814 */ f32 unk4814;
+    /* 4818 */ u8 pad4818[0x8];
     /* 4820 */ f32 unk4820;
     /* 4824 */ f32 unk4824;
     /* 4828 */ f32 unk4828;
@@ -478,9 +503,16 @@ typedef struct CharacterView {
     /* 4844 */ f32 unk4844;
     /* 4848 */ f32 unk4848;
     /* 484C */ f32 unk484C;
-    u8 pad4850[0x20];
+    /* 4850 */ u8 obj4850[0x10];
+    /* 4860 */ void *unk4860;
+    /* 4864 */ s32 unk4864;
+    /* 4868 */ s32 unk4868;
+    /* 486C */ s32 unk486C;
     /* 4870 */ s32 unk4870;
-    u8 pad4874[0x2C];
+    /* 4874 */ u8 obj4874[0xC];
+    /* 4880 */ u8 obj4880[0xC];
+    /* 488C */ u8 obj488C[0x4];
+    /* 4890 */ u8 pad4890[0x10];
 } CharacterView;
 #pragma cplusplus on
 extern "C" void Vec_AddSelf(void *, void *);
@@ -1252,65 +1284,65 @@ void *CharacterView_Construct(void *arg0) {
     UpdateTask_Create(p);
     *(void **)p = ((u8 *)lbl_1_data_1EB88);
     p[0x35] = 0;
-    *(s32 *)(p + 0x38) = 0;
-    *(s32 *)(p + 0x3C) = 0;
-    Scene_Init(p + 0x40);
-    Camera_Create(p + 0x140);
-    AmbientLight_Init(p + 0x400);
-    __construct_array(p + 0x440, (void *)DirectionalLight_Init, (void *)DirectionalLight_Destroy, 0x60, 2);
-    Pane_Create(p + 0x500);
-    ModelSet_Create(p + 0x5E0);
-    CharacterViewModel_Create(p + 0x1F70);
-    Node_Init(p + 0x4200);
-    ModelNode_Init(p + 0x4240);
-    ModelNode_Init(p + 0x4350);
-    ModelNode_Init(p + 0x4460);
-    ModelNode_Init(p + 0x4570);
-    ModelNode_Init(p + 0x4680);
-    CharacterViewAnim_Create(p + 0x4790);
-    *(s32 *)(p + 0x4804) = -1;
-    *(s32 *)(p + 0x4808) = 0;
-    *(s32 *)(p + 0x480C) = 0;
-    *(f32 *)(p + 0x4810) = 0.0f;
-    *(f32 *)(p + 0x4814) = 0.0f;
-    *(f32 *)(p + 0x4820) = *(f32 *)(p + 0x4824) = *(f32 *)(p + 0x4828) = 0.0f;
-    *(f32 *)(p + 0x482C) = 1.0f;
-    Quat_Create(p + 0x4830);
-    *(f32 *)(p + 0x4840) = *(f32 *)(p + 0x4844) = *(f32 *)(p + 0x4848) = 0.0f;
-    *(f32 *)(p + 0x484C) = 1.0f;
-    Quat_Create(p + 0x4850);
-    *(s32 *)(p + 0x4870) = -1;
+    ((CharacterView *)p)->unk38 = 0;
+    ((CharacterView *)p)->unk3C = 0;
+    Scene_Init(((CharacterView *)p)->obj40);
+    Camera_Create(((CharacterView *)p)->obj140);
+    AmbientLight_Init(((CharacterView *)p)->obj400);
+    __construct_array(((CharacterView *)p)->obj440, (void *)DirectionalLight_Init, (void *)DirectionalLight_Destroy, 0x60, 2);
+    Pane_Create(((CharacterView *)p)->obj500);
+    ModelSet_Create(((CharacterView *)p)->obj5E0);
+    CharacterViewModel_Create(((CharacterView *)p)->obj1F70);
+    Node_Init(((CharacterView *)p)->obj4200);
+    ModelNode_Init(((CharacterView *)p)->obj4240);
+    ModelNode_Init(((CharacterView *)p)->obj4350);
+    ModelNode_Init(((CharacterView *)p)->obj4460);
+    ModelNode_Init(((CharacterView *)p)->obj4570);
+    ModelNode_Init(((CharacterView *)p)->obj4680);
+    CharacterViewAnim_Create(((CharacterView *)p)->obj4790);
+    ((CharacterView *)p)->unk4804 = -1;
+    *(s32 *)((u8 *)&((CharacterView *)p)->unk4808) = 0;
+    ((CharacterView *)p)->unk480C = 0;
+    ((CharacterView *)p)->unk4810 = 0.0f;
+    ((CharacterView *)p)->unk4814 = 0.0f;
+    ((CharacterView *)p)->unk4820 = ((CharacterView *)p)->unk4824 = ((CharacterView *)p)->unk4828 = 0.0f;
+    ((CharacterView *)p)->unk482C = 1.0f;
+    Quat_Create((u8 *)&((CharacterView *)p)->unk4830);
+    ((CharacterView *)p)->unk4840 = ((CharacterView *)p)->unk4844 = ((CharacterView *)p)->unk4848 = 0.0f;
+    ((CharacterView *)p)->unk484C = 1.0f;
+    Quat_Create(((CharacterView *)p)->obj4850);
+    ((CharacterView *)p)->unk4870 = -1;
     for (i = 0; i < 3; i++) {
-        ((s32 *)(p + 0x4874))[i] = -1;
-        ((s32 *)(p + 0x4880))[i] = 0;
-        ((s32 *)(p + 0x488C))[i] = -1;
+        ((s32 *)(((CharacterView *)p)->obj4874))[i] = -1;
+        ((s32 *)(((CharacterView *)p)->obj4880))[i] = 0;
+        ((s32 *)(((CharacterView *)p)->obj488C))[i] = -1;
     }
-    *(void **)(p + 0x4860) = p;
-    *(s32 *)(p + 0x4864) = 0;
-    *(s32 *)(p + 0x4868) = 0;
-    *(s32 *)(p + 0x486C) = 0;
+    ((CharacterView *)p)->unk4860 = p;
+    ((CharacterView *)p)->unk4864 = 0;
+    ((CharacterView *)p)->unk4868 = 0;
+    ((CharacterView *)p)->unk486C = 0;
     return p;
 }
 
 /* Destroys the scene that shows a single character. */
 void *CharacterView_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Quat_Destroy((u8 *)arg0 + 0x4850, -1);
-        Quat_Destroy((u8 *)arg0 + 0x4830, -1);
-        CharacterViewAnim_Destroy((u8 *)arg0 + 0x4790, -1);
-        ModelNode_Destroy((u8 *)arg0 + 0x4680, -1);
-        ModelNode_Destroy((u8 *)arg0 + 0x4570, -1);
-        ModelNode_Destroy((u8 *)arg0 + 0x4460, -1);
-        ModelNode_Destroy((u8 *)arg0 + 0x4350, -1);
-        ModelNode_Destroy((u8 *)arg0 + 0x4240, -1);
-        Node_Destroy((u8 *)arg0 + 0x4200, -1);
-        CharacterViewModel_Destroy((u8 *)arg0 + 0x1F70, -1);
-        ModelSet_Destroy((u8 *)arg0 + 0x5E0, -1);
-        Pane_Destroy((u8 *)arg0 + 0x500, -1);
-        __destroy_arr((u8 *)arg0 + 0x440, DirectionalLight_Destroy, 0x60, 2);
-        AmbientLight_Destroy((u8 *)arg0 + 0x400, -1);
-        Camera_Destroy((u8 *)arg0 + 0x140, -1);
-        Scene_Destroy((u8 *)arg0 + 0x40, -1);
+        Quat_Destroy(((CharacterView *)arg0)->obj4850, -1);
+        Quat_Destroy((u8 *)&((CharacterView *)arg0)->unk4830, -1);
+        CharacterViewAnim_Destroy(((CharacterView *)arg0)->obj4790, -1);
+        ModelNode_Destroy(((CharacterView *)arg0)->obj4680, -1);
+        ModelNode_Destroy(((CharacterView *)arg0)->obj4570, -1);
+        ModelNode_Destroy(((CharacterView *)arg0)->obj4460, -1);
+        ModelNode_Destroy(((CharacterView *)arg0)->obj4350, -1);
+        ModelNode_Destroy(((CharacterView *)arg0)->obj4240, -1);
+        Node_Destroy(((CharacterView *)arg0)->obj4200, -1);
+        CharacterViewModel_Destroy(((CharacterView *)arg0)->obj1F70, -1);
+        ModelSet_Destroy(((CharacterView *)arg0)->obj5E0, -1);
+        Pane_Destroy(((CharacterView *)arg0)->obj500, -1);
+        __destroy_arr(((CharacterView *)arg0)->obj440, DirectionalLight_Destroy, 0x60, 2);
+        AmbientLight_Destroy(((CharacterView *)arg0)->obj400, -1);
+        Camera_Destroy(((CharacterView *)arg0)->obj140, -1);
+        Scene_Destroy(((CharacterView *)arg0)->obj40, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -1334,7 +1366,7 @@ extern "C" void CharacterView_RunStep(u8 *arg0) {
     tmp.pad2 = lbl_1_data_1EAD0.pad2[0];
     tmp.v = lbl_1_data_1EAAC;
     tmp.w = lbl_1_data_1EAB8;
-    ((VObj108C00 *)(arg0 + 0x500))->vf10(0);
+    ((VObj108C00 *)(((CharacterView *)arg0)->obj500))->vf10(0);
     o->index++;
     v = o->tbl[o->index];
     o->cnt[o->index] = v;
@@ -1386,41 +1418,41 @@ extern "C" void CharacterView_Build(void *arg0) {
     f32 g[4] __attribute__((aligned(16)));
     f32 *set;
     Actor14CB60 *state;
-    Screen_AttachNode(p + 0x40, (void *)(*(s32 *)(p + 0x38)));
-    Screen_AttachNode(p + 0x140, (void *)((p + 0x40)));
-    Camera_SetMode(p + 0x140, 1);
-    Camera_SetEye(p + 0x140, setVec14CB60(a, 0.0f, 10.0f, 100.0f, 1.0f));
-    Camera_SetTarget(p + 0x140, setVec14CB60(b, 0.0f, 10.0f, 0.0f, 1.0f));
-    Camera_SetUp(p + 0x140, setVec14CB60(c, 0.0f, 1.0f, 0.0f, 1.0f));
-    Camera_SetFov(p + 0x140, 0.38397247f);
-    Screen_AttachNode(p + 0x400, (void *)((p + 0x40)));
+    Screen_AttachNode(((CharacterView *)p)->obj40, (void *)(((CharacterView *)p)->unk38));
+    Screen_AttachNode(((CharacterView *)p)->obj140, (void *)((((CharacterView *)p)->obj40)));
+    Camera_SetMode(((CharacterView *)p)->obj140, 1);
+    Camera_SetEye(((CharacterView *)p)->obj140, setVec14CB60(a, 0.0f, 10.0f, 100.0f, 1.0f));
+    Camera_SetTarget(((CharacterView *)p)->obj140, setVec14CB60(b, 0.0f, 10.0f, 0.0f, 1.0f));
+    Camera_SetUp(((CharacterView *)p)->obj140, setVec14CB60(c, 0.0f, 1.0f, 0.0f, 1.0f));
+    Camera_SetFov(((CharacterView *)p)->obj140, 0.38397247f);
+    Screen_AttachNode(((CharacterView *)p)->obj400, (void *)((((CharacterView *)p)->obj40)));
     set = (f32 *)((u8 *)FileData_GetAddress(FILE_PWM_light_desc, 0x40000020) + 0xC70);
-    Node_SetColor(p + 0x400, setVec14CB60(d, set[0], set[1], set[2], 1.0f));
-    Screen_AttachNode(p + 0x440, (void *)((p + 0x40)));
-    Node_SetColor(p + 0x440, setVec14CB60(e, set[3], set[4], set[5], 1.0f));
-    Vec4_Set(p + 0x480, set[6], set[7], set[8], 1.0f);
-    Vec_NormalizeSelf(p + 0x480);
-    Node_SetColor(p + 0x4A0, setVec14CB60(g, set[9], set[10], set[11], 1.0f));
-    Vec4_Set(p + 0x4E0, set[12], set[13], set[14], 1.0f);
-    Vec_NormalizeSelf(p + 0x4E0);
-    Screen_AttachNode(p + 0x500, (void *)((p + 0x40)));
-    ((Actor14CB60 *)(p + 0x500))->vf10(0);
-    ModelSet_Init(p + 0x5E0, p + 0x500, 0);
-    Screen_AttachNode(p + 0x4200, (void *)((p + 0x500)));
-    ((Actor14CB60 *)(p + 0x1F70))->vf58(p + 0x5E0);
-    Model_SetLoadsOwnFiles(p + 0x1F70, 1);
+    Node_SetColor(((CharacterView *)p)->obj400, setVec14CB60(d, set[0], set[1], set[2], 1.0f));
+    Screen_AttachNode(((CharacterView *)p)->obj440, (void *)((((CharacterView *)p)->obj40)));
+    Node_SetColor(((CharacterView *)p)->obj440, setVec14CB60(e, set[3], set[4], set[5], 1.0f));
+    Vec4_Set(((CharacterView *)p)->obj480, set[6], set[7], set[8], 1.0f);
+    Vec_NormalizeSelf(((CharacterView *)p)->obj480);
+    Node_SetColor(((CharacterView *)p)->obj4A0, setVec14CB60(g, set[9], set[10], set[11], 1.0f));
+    Vec4_Set(((CharacterView *)p)->obj4E0, set[12], set[13], set[14], 1.0f);
+    Vec_NormalizeSelf(((CharacterView *)p)->obj4E0);
+    Screen_AttachNode(((CharacterView *)p)->obj500, (void *)((((CharacterView *)p)->obj40)));
+    ((Actor14CB60 *)(((CharacterView *)p)->obj500))->vf10(0);
+    ModelSet_Init(((CharacterView *)p)->obj5E0, ((CharacterView *)p)->obj500, 0);
+    Screen_AttachNode(((CharacterView *)p)->obj4200, (void *)((((CharacterView *)p)->obj500)));
+    ((Actor14CB60 *)(((CharacterView *)p)->obj1F70))->vf58(((CharacterView *)p)->obj5E0);
+    Model_SetLoadsOwnFiles(((CharacterView *)p)->obj1F70, 1);
     state = (Actor14CB60 *)RenderState_Create();
     RenderState_SetLighting(state, 1);
     RenderState_SetCulling(state, 1);
-    ModelNode_SetRenderState(p + 0x4240, state);
-    ModelNode_SetRenderState(p + 0x4350, state);
-    ModelNode_SetRenderState(p + 0x4460, state);
-    ModelNode_SetRenderState(p + 0x4570, state);
-    ModelNode_SetRenderState(p + 0x4680, state);
+    ModelNode_SetRenderState(((CharacterView *)p)->obj4240, state);
+    ModelNode_SetRenderState(((CharacterView *)p)->obj4350, state);
+    ModelNode_SetRenderState(((CharacterView *)p)->obj4460, state);
+    ModelNode_SetRenderState(((CharacterView *)p)->obj4570, state);
+    ModelNode_SetRenderState(((CharacterView *)p)->obj4680, state);
     if (state) {
         state->vf08();
     }
-    CharacterViewAnim_SetModel(p + 0x4790, p + 0x1F70);
+    CharacterViewAnim_SetModel(((CharacterView *)p)->obj4790, ((CharacterView *)p)->obj1F70);
 }
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -1469,17 +1501,17 @@ extern "C" void CharacterView_FitFrame(void *arg0) {
     f32 at[4] __attribute__((aligned(16)));
     f32 high;
     f32 wide;
-    Frame14CE2C *frame = &sFrames[*(s32 *)(p + 0x480C)];
+    Frame14CE2C *frame = &sFrames[((CharacterView *)p)->unk480C];
     rect[0] = 0.0f;
     rect[1] = 0.0f;
     rect[2] = 0.0f;
     rect[3] = 0.0f;
-    rect[0] = *(f32 *)(p + 0x4810);
+    rect[0] = ((CharacterView *)p)->unk4810;
     rect[2] = rect[0] + frame->wide;
-    rect[1] = *(f32 *)(p + 0x4814);
+    rect[1] = ((CharacterView *)p)->unk4814;
     rect[3] = rect[1] + frame->high;
-    Pane_SetClipping(p + 0x500, 1);
-    Pane_SetRect(p + 0x500, rect);
+    Pane_SetClipping(((CharacterView *)p)->obj500, 1);
+    Pane_SetRect(((CharacterView *)p)->obj500, rect);
     wide = 1.0f + (rect[2] - rect[0]);
     high = 1.0f + (rect[3] - rect[1]);
     at[2] = 0.0f;
@@ -1496,7 +1528,7 @@ extern "C" void CharacterView_FitFrame(void *arg0) {
         s32 n = gGraphics->height;
         at[1] *= (f32)Layout_GetHeight() / (f32)n;
     }
-    Camera_SetOffsetPoint(p + 0x140, at);
+    Camera_SetOffsetPoint(((CharacterView *)p)->obj140, at);
 }
 #pragma fp_contract reset
 #pragma cplusplus reset
@@ -1518,9 +1550,9 @@ extern "C" void CharacterView_Update(u8 *arg0) {
     steps = s_names14D070;
     steps.v = lbl_1_data_1EB10;
     steps.w = lbl_1_data_1EB1C;
-    CharacterViewAnim_Update(arg0 + 0x4790);
-    if (((CharacterView *)arg0)->unk35 && CharacterViewAnim_IsMoving(arg0 + 0x4790) && Model_IsFaceReady(arg0 + 0x1F70) && Model_IsUniformReady(arg0 + 0x1F70)) {
-        ((Actor14CB60 *)(arg0 + 0x500))->vf10(1);
+    CharacterViewAnim_Update(((CharacterView *)arg0)->obj4790);
+    if (((CharacterView *)arg0)->unk35 && CharacterViewAnim_IsMoving(arg0 + 0x4790) && Model_IsFaceReady(((CharacterView *)arg0)->obj1F70) && Model_IsUniformReady(arg0 + 0x1F70)) {
+        ((Actor14CB60 *)(((CharacterView *)arg0)->obj500))->vf10(1);
     }
     o->index++;
     v = o->tbl[o->index];
@@ -1542,14 +1574,14 @@ void CharacterView_PlaceObjects(u8 *arg0) {
     u8 b[0x30];
     u8 c[0x30];
     u8 d[0x30];
-    Model_GetRightHandTransform(a, arg0 + 0x1F70);
-    Node3D_SetLocalMatrix(arg0 + 0x4350, a);
+    Model_GetRightHandTransform(a, ((CharacterView *)arg0)->obj1F70);
+    Node3D_SetLocalMatrix(((CharacterView *)arg0)->obj4350, a);
     Model_GetLeftHandTransform(b, arg0 + 0x1F70);
-    Node3D_SetLocalMatrix(arg0 + 0x4460, b);
+    Node3D_SetLocalMatrix(((CharacterView *)arg0)->obj4460, b);
     Model_GetBoneTransform(c, arg0 + 0x1F70, 0x12);
-    Node3D_SetLocalMatrix(arg0 + 0x4570, c);
+    Node3D_SetLocalMatrix(((CharacterView *)arg0)->obj4570, c);
     Model_GetChestTransform(d, arg0 + 0x1F70);
-    Node3D_SetLocalMatrix(arg0 + 0x4680, d);
+    Node3D_SetLocalMatrix(((CharacterView *)arg0)->obj4680, d);
 }
 #pragma cplusplus on
 extern "C" f32 Vec_GetLength(void *);
@@ -1592,12 +1624,12 @@ extern "C" void CharacterView_StepMain(u8 *arg0) {
         turn[1] = 0.0f;
         turn[0] = 0.0f;
         turn[3] = 1.0f;
-        Model_GetBonePosition(side, arg0 + 0x1F70, 6);
+        Model_GetBonePosition(side, ((CharacterView *)arg0)->obj1F70, 6);
         turn[0] = side[0];
         turn[2] = side[2];
         turn[3] = side[3];
         turn[1] = 0.0f;
-        ((Actor14CB60 *)(arg0 + 0x1F70))->vf44(0.1f * -Vec_GetLength(turn));
+        ((Actor14CB60 *)(((CharacterView *)arg0)->obj1F70))->vf44(0.1f * -Vec_GetLength(turn));
     }
 }
 #pragma cplusplus reset
@@ -1654,9 +1686,9 @@ struct Mtx14D7B0 { u32 m[12]; };
 extern "C" void CharacterView_ThrowBat(u8 *p) {
     Mtx14D7B0 m __attribute__((aligned(16)));
     Mtx14D7B0 hand __attribute__((aligned(16)));
-    Model_GetBoneTransform(&hand, p + 0x1F70, 0x12);
-    Node3D_SetLocalMatrix(p + 0x4570, &hand);
-    if (CharacterViewAnim_IsReleaseFrame(p + 0x4790)) {
+    Model_GetBoneTransform(&hand, ((CharacterView *)p)->obj1F70, 0x12);
+    Node3D_SetLocalMatrix(((CharacterView *)p)->obj4570, &hand);
+    if (CharacterViewAnim_IsReleaseFrame(((CharacterView *)p)->obj4790)) {
         f32 q[4] __attribute__((aligned(16)));
         f32 axis[4] __attribute__((aligned(16)));
         f32 to[4] __attribute__((aligned(16)));
@@ -1672,7 +1704,7 @@ extern "C" void CharacterView_ThrowBat(u8 *p) {
         to[1] = 10.0f;
         to[2] = 100.0f;
         to[3] = 1.0f;
-        t = Model_GetRotation(p + 0x1F70);
+        t = Model_GetRotation(((CharacterView *)p)->obj1F70);
         turn[0] = t[0];
         turn[1] = t[1];
         turn[2] = t[2];
@@ -1686,7 +1718,7 @@ extern "C" void CharacterView_ThrowBat(u8 *p) {
             to[2] = r[2];
             to[3] = r[3];
         }
-        m = *(Mtx14D7B0 *)Node3D_GetLocalMatrix(p + 0x4570);
+        m = *(Mtx14D7B0 *)Node3D_GetLocalMatrix(((CharacterView *)p)->obj4570);
         {
             f32 r[4] __attribute__((aligned(16)));
             Mtx_GetTranslation(r, &m);
@@ -1697,25 +1729,25 @@ extern "C" void CharacterView_ThrowBat(u8 *p) {
         }
         {
             f32 r[4] __attribute__((aligned(16)));
-            Vec_Subtract(r, to, (f32 *)(p + 0x4820));
+            Vec_Subtract(r, to, (f32 *)((u8 *)&((CharacterView *)p)->unk4820));
             ((CharacterView *)p)->unk4840 = r[0];
             ((CharacterView *)p)->unk4844 = r[1];
             ((CharacterView *)p)->unk4848 = r[2];
             ((CharacterView *)p)->unk484C = r[3];
         }
-        Vec_SetLength((f32 *)(p + 0x4840), 6.4814816f);
-        Quat_FromMatrix(p + 0x4830, &m);
-        Quat_Normalize(p + 0x4830);
+        Vec_SetLength((f32 *)((u8 *)&((CharacterView *)p)->unk4840), 6.4814816f);
+        Quat_FromMatrix((u8 *)&((CharacterView *)p)->unk4830, &m);
+        Quat_Normalize((u8 *)&((CharacterView *)p)->unk4830);
         {
             f32 r[4] __attribute__((aligned(16)));
-            Mtx_MultVec4(r, Mtx_MakeRotationY(&m, -1.5707964f), (f32 *)(p + 0x4840));
+            Mtx_MultVec4(r, Mtx_MakeRotationY(&m, -1.5707964f), (f32 *)((u8 *)&((CharacterView *)p)->unk4840));
             axis[0] = r[0];
             axis[1] = r[1];
             axis[2] = r[2];
             axis[3] = r[3];
         }
-        Quat_FromAxisAngle(p + 0x4850, axis, 0.62831855f);
-        Quat_Normalize(p + 0x4850);
+        Quat_FromAxisAngle(((CharacterView *)p)->obj4850, axis, 0.62831855f);
+        Quat_Normalize(((CharacterView *)p)->obj4850);
         *(s32 *)(p + ((CharacterView *)p)->unk4870 * 4 + 0x4864) += 1;
         for (i = ((CharacterView *)p)->unk4870 + 1; i < 3; i++) {
             *(s32 *)(p + i * 4 + 0x4864) = 0;
@@ -1735,7 +1767,7 @@ extern "C" void CharacterView_UpdateFlyingBat(u8 *p) {
     Mtx_SetIdentity(&m);
     {
         VecS14DACC q;
-        Quat_Multiply(&q, p + 0x4850, p + 0x4830);
+        Quat_Multiply(&q, ((CharacterView *)p)->obj4850, p + 0x4830);
         ((CharacterView *)p)->unk4830 = q.x;
         ((CharacterView *)p)->unk4834 = q.y;
         ((CharacterView *)p)->unk4838 = q.z;
@@ -1745,9 +1777,9 @@ extern "C" void CharacterView_UpdateFlyingBat(u8 *p) {
     Quat_Normalize(p + 0x4830);
     Quat_ToMatrix(p + 0x4830, &m);
     ((CharacterView *)p)->unk4844 -= 0.01f;
-    Vec_AddSelf(p + 0x4820, p + 0x4840);
+    Vec_AddSelf((u8 *)&((CharacterView *)p)->unk4820, (u8 *)&((CharacterView *)p)->unk4840);
     Mtx_SetTranslation(&m, p + 0x4820);
-    Node3D_SetLocalMatrix(p + 0x4570, &m);
+    Node3D_SetLocalMatrix(((CharacterView *)p)->obj4570, &m);
     if (((CharacterView *)p)->unk4828 > 100.0f) {
         *(s32 *)(p + ((CharacterView *)p)->unk4870 * 4 + 0x4864) += 1;
         for (i = ((CharacterView *)p)->unk4870 + 1; i < 3; i++) {
@@ -1762,7 +1794,7 @@ extern "C" void Vec_AddSelf(void *, void *);
 /* Waits for the moment of the motion in which the object is let go. */
 extern "C" void CharacterView_WaitThrowMotion(u8 *arg0) {
     s32 i;
-    if (CharacterViewAnim_IsThrowStarting(arg0 + 0x4790)) {
+    if (CharacterViewAnim_IsThrowStarting(((CharacterView *)arg0)->obj4790)) {
         *(s32 *)(arg0 + ((CharacterView *)arg0)->unk4870 * 4 + 0x4864) = 1;
         for (i = ((CharacterView *)arg0)->unk4870 + 1; i < 3; i += 1) {
             *(s32 *)(arg0 + i * 4 + 0x4864) = 0;

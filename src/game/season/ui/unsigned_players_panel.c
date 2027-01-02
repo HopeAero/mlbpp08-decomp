@@ -64,6 +64,11 @@ extern void Window_AddText(void *, u32, u32, s32, s32);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 extern void Pane_SetPos(void *, void *);
 
+typedef struct UnsignedPlayersPanel {
+    /* 0000 */ u8 pad0[0x19C];
+    /* 019C */ u8 obj19C[0x3C];
+    /* 01D8 */ u8 obj1D8[0x4];
+} UnsignedPlayersPanel;
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void EventPanel_Create();
@@ -84,15 +89,15 @@ void UnsignedPlayersPanel_New(void *arg0, int arg1, int arg2) {
 void *UnsignedPlayersPanel_Create(void *arg0, int arg1, int arg2) {
     EventPanel_Create(arg0);
     *(void **)arg0 = ((u32 *)lbl_1_data_152838);
-    __construct_array((u8 *)arg0 + 0x19C, PlayerRowHolder_InitNull, PlayerRowHolder_Destroy, 4, 0xF);
-    __construct_array((u8 *)arg0 + 0x1D8, WindowHolder_InitNull, WindowHolder_Destroy, 4, 0xF);
+    __construct_array(((UnsignedPlayersPanel *)arg0)->obj19C, PlayerRowHolder_InitNull, PlayerRowHolder_Destroy, 4, 0xF);
+    __construct_array(((UnsignedPlayersPanel *)arg0)->obj1D8, WindowHolder_InitNull, WindowHolder_Destroy, 4, 0xF);
     return arg0;
 }
 
 void *UnsignedPlayersPanel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        __destroy_arr((u8 *)arg0 + 0x1D8, WindowHolder_Destroy, 4, 0xF);
-        __destroy_arr((u8 *)arg0 + 0x19C, PlayerRowHolder_Destroy, 4, 0xF);
+        __destroy_arr(((UnsignedPlayersPanel *)arg0)->obj1D8, WindowHolder_Destroy, 4, 0xF);
+        __destroy_arr(((UnsignedPlayersPanel *)arg0)->obj19C, PlayerRowHolder_Destroy, 4, 0xF);
         EventPanel_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }

@@ -332,6 +332,23 @@ typedef struct { f32 r, g, b, a; } V704F10 __attribute__((aligned(16)));
 
 #pragma dont_inline reset
 
+typedef struct Org05Stadium {
+    /* 0000 */ u8 pad0[0x40];
+    /* 0040 */ u8 *unk40;
+    /* 0044 */ u8 pad44[0x7F8];
+    /* 083C */ u8 obj83C[0x20];
+    /* 085C */ s32 unk85C;
+    /* 0860 */ s32 unk860;
+    /* 0864 */ s32 unk864;
+    /* 0868 */ s32 unk868;
+    /* 086C */ f32 unk86C;
+    /* 0870 */ f32 unk870;
+    /* 0874 */ u8 pad874[0xC];
+    /* 0880 */ f32 unk880;
+    /* 0884 */ f32 unk884;
+    /* 0888 */ f32 unk888;
+    /* 088C */ f32 unk88C;
+} Org05Stadium;
 /* Sets up the invented stadium with the ferris wheel (file org05) with its ferris wheel and its ship still
    unknown. */
 void *Org05Stadium_Create(void *arg0, s32 arg1) {
@@ -339,18 +356,18 @@ void *Org05Stadium_Create(void *arg0, s32 arg1) {
     s32 i = 0;
     Stadium_Create(arg0, arg1);
     *(u8 **)self = ((u8 *)lbl_1_data_1667F0);
-    *(u8 **)(self + 0x40) = ((u8 *)lbl_1_data_1667F0) + 0x1C;
-    *(f32 *)(self + 0x86C) = 0.0f;
-    *(f32 *)(self + 0x870) = 0.001f;
-    *(f32 *)(self + 0x888) = 0.0f;
-    *(f32 *)(self + 0x884) = 0.0f;
-    *(f32 *)(self + 0x880) = 0.0f;
-    *(f32 *)(self + 0x88C) = 1.0f;
-    *(s32 *)(self + 0x85C) = -1;
-    *(s32 *)(self + 0x860) = -1;
-    *(s32 *)(self + 0x864) = -1;
-    *(s32 *)(self + 0x868) = -1;
-    while (i < 8) ((s32 *)(self + 0x83C))[i++] = -1;
+    ((Org05Stadium *)self)->unk40 = ((u8 *)lbl_1_data_1667F0) + 0x1C;
+    ((Org05Stadium *)self)->unk86C = 0.0f;
+    ((Org05Stadium *)self)->unk870 = 0.001f;
+    ((Org05Stadium *)self)->unk888 = 0.0f;
+    ((Org05Stadium *)self)->unk884 = 0.0f;
+    ((Org05Stadium *)self)->unk880 = 0.0f;
+    ((Org05Stadium *)self)->unk88C = 1.0f;
+    ((Org05Stadium *)self)->unk85C = -1;
+    ((Org05Stadium *)self)->unk860 = -1;
+    ((Org05Stadium *)self)->unk864 = -1;
+    ((Org05Stadium *)self)->unk868 = -1;
+    while (i < 8) ((s32 *)(((Org05Stadium *)self)->obj83C))[i++] = -1;
     return arg0;
 }
 

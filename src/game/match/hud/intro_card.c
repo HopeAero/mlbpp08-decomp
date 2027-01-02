@@ -130,47 +130,89 @@ struct VC1228 {
 extern "C" void IntroCard_SetPlayer(VC1228 *arg0, void *team, u8 player);
 #pragma cplusplus reset
 
+typedef struct IntroCard {
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ void *unk38;
+    /* 003C */ u8 pad3C[0x4];
+    /* 0040 */ u8 obj40[0xE0];
+    /* 0120 */ void *unk120;
+    /* 0124 */ u8 pad124[0xC];
+    /* 0130 */ u8 obj130[0x100];
+    /* 0230 */ void *unk230;
+    /* 0234 */ void *unk234;
+    /* 0238 */ void *unk238;
+    /* 023C */ void *unk23C;
+    /* 0240 */ void *unk240;
+    /* 0244 */ void *unk244;
+    /* 0248 */ void *unk248;
+    /* 024C */ u8 pad24C[0x4];
+    /* 0250 */ u8 obj250[0x100];
+    /* 0350 */ void *unk350;
+    /* 0354 */ void *unk354;
+    /* 0358 */ void *unk358;
+    /* 035C */ void *unk35C;
+    /* 0360 */ u8 obj360[0x100];
+    /* 0460 */ void *unk460;
+    /* 0464 */ void *unk464;
+    /* 0468 */ void *unk468;
+    /* 046C */ void *unk46C;
+    /* 0470 */ void *unk470;
+    /* 0474 */ void *unk474;
+    /* 0478 */ u8 pad478[0x8];
+    /* 0480 */ u8 obj480[0x100];
+    /* 0580 */ void *unk580;
+    /* 0584 */ void *unk584;
+    /* 0588 */ void *unk588;
+    /* 058C */ s32 unk58C;
+    /* 0590 */ u8 obj590[0x58];
+    /* 05E8 */ s32 unk5E8;
+    /* 05EC */ u8 pad5EC[0x4];
+    /* 05F0 */ s32 unk5F0;
+    /* 05F4 */ s32 unk5F4;
+    /* 05F8 */ s32 unk5F8;
+    /* 05FC */ s32 unk5FC;
+} IntroCard;
 extern void *lbl_1_data_10B18[];
 /* Prepares the empty card of the opening. */
 void *IntroCard_Create(void *self, void *arg1) {
     u8 *arg0 = (u8 *)self;
     UpdateTask_Create(arg0);
-    *(void **)(arg0 + 0x38) = arg1;
+    ((IntroCard *)arg0)->unk38 = arg1;
     *(void **)arg0 = lbl_1_data_10B18;
-    Pane_Create(arg0 + 0x40);
-    *(s32 *)(arg0 + 0x120) = 0;
-    Picture_Create(arg0 + 0x130);
-    *(s32 *)(arg0 + 0x230) = 0;
-    *(s32 *)(arg0 + 0x234) = 0;
-    *(s32 *)(arg0 + 0x238) = 0;
-    *(s32 *)(arg0 + 0x23C) = 0;
-    *(s32 *)(arg0 + 0x240) = 0;
-    *(s32 *)(arg0 + 0x244) = 0;
-    *(s32 *)(arg0 + 0x248) = 0;
-    Picture_Create(arg0 + 0x250);
-    *(s32 *)(arg0 + 0x350) = 0;
-    *(s32 *)(arg0 + 0x354) = 0;
-    *(s32 *)(arg0 + 0x358) = 0;
-    *(s32 *)(arg0 + 0x35C) = 0;
-    Picture_Create(arg0 + 0x360);
-    *(s32 *)(arg0 + 0x460) = 0;
-    *(s32 *)(arg0 + 0x464) = 0;
-    *(s32 *)(arg0 + 0x468) = 0;
-    *(s32 *)(arg0 + 0x46C) = 0;
-    *(s32 *)(arg0 + 0x470) = 0;
-    *(s32 *)(arg0 + 0x474) = 0;
-    Picture_Create(arg0 + 0x480);
-    *(s32 *)(arg0 + 0x580) = 0;
-    *(s32 *)(arg0 + 0x584) = 0;
-    *(s32 *)(arg0 + 0x588) = 0;
-    *(s32 *)(arg0 + 0x58C) = 2;
-    Fader_Create(arg0 + 0x590);
-    *(s32 *)(arg0 + 0x5E8) = 0;
+    Pane_Create(((IntroCard *)arg0)->obj40);
+    *(s32 *)((u8 *)&((IntroCard *)arg0)->unk120) = 0;
+    Picture_Create(((IntroCard *)arg0)->obj130);
+    *(s32 *)((u8 *)&((IntroCard *)arg0)->unk230) = 0;
+    *(s32 *)((u8 *)&((IntroCard *)arg0)->unk234) = 0;
+    *(s32 *)((u8 *)&((IntroCard *)arg0)->unk238) = 0;
+    *(s32 *)((u8 *)&((IntroCard *)arg0)->unk23C) = 0;
+    *(s32 *)((u8 *)&((IntroCard *)arg0)->unk240) = 0;
+    *(s32 *)((u8 *)&((IntroCard *)arg0)->unk244) = 0;
+    *(s32 *)((u8 *)&((IntroCard *)arg0)->unk248) = 0;
+    Picture_Create(((IntroCard *)arg0)->obj250);
+    *(s32 *)((u8 *)&((IntroCard *)arg0)->unk350) = 0;
+    *(s32 *)((u8 *)&((IntroCard *)arg0)->unk354) = 0;
+    *(s32 *)((u8 *)&((IntroCard *)arg0)->unk358) = 0;
+    *(s32 *)((u8 *)&((IntroCard *)arg0)->unk35C) = 0;
+    Picture_Create(((IntroCard *)arg0)->obj360);
+    *(s32 *)((u8 *)&((IntroCard *)arg0)->unk460) = 0;
+    *(s32 *)((u8 *)&((IntroCard *)arg0)->unk464) = 0;
+    *(s32 *)((u8 *)&((IntroCard *)arg0)->unk468) = 0;
+    *(s32 *)((u8 *)&((IntroCard *)arg0)->unk46C) = 0;
+    *(s32 *)((u8 *)&((IntroCard *)arg0)->unk470) = 0;
+    *(s32 *)((u8 *)&((IntroCard *)arg0)->unk474) = 0;
+    Picture_Create(((IntroCard *)arg0)->obj480);
+    *(s32 *)((u8 *)&((IntroCard *)arg0)->unk580) = 0;
+    *(s32 *)((u8 *)&((IntroCard *)arg0)->unk584) = 0;
+    *(s32 *)((u8 *)&((IntroCard *)arg0)->unk588) = 0;
+    ((IntroCard *)arg0)->unk58C = 2;
+    Fader_Create(((IntroCard *)arg0)->obj590);
+    ((IntroCard *)arg0)->unk5E8 = 0;
     arg0[0x5EC] = 0;
-    *(s32 *)(arg0 + 0x5F0) = 0;
-    *(s32 *)(arg0 + 0x5F4) = 0;
-    *(s32 *)(arg0 + 0x5F8) = 0;
-    *(s32 *)(arg0 + 0x5FC) = 0;
+    ((IntroCard *)arg0)->unk5F0 = 0;
+    ((IntroCard *)arg0)->unk5F4 = 0;
+    ((IntroCard *)arg0)->unk5F8 = 0;
+    ((IntroCard *)arg0)->unk5FC = 0;
     return arg0;
 }
 #pragma cplusplus on
@@ -183,138 +225,138 @@ extern "C" void *IntroCard_Destroy(u8 *self, s16 flag)
 {
     if (self != 0) {
         *(void **)self = lbl_1_data_10B18;
-        if (*(VDBF55C **)(self + 0x120)) {
-            if (*(VDBF55C **)(self + 0x120)) {
-                delete *(VDBF55C **)(self + 0x120);
-                *(VDBF55C **)(self + 0x120) = 0;
+        if (((VDBF55C *)((IntroCard *)self)->unk120)) {
+            if (((VDBF55C *)((IntroCard *)self)->unk120)) {
+                delete ((VDBF55C *)((IntroCard *)self)->unk120);
+                *(VDBF55C **)((u8 *)&((IntroCard *)self)->unk120) = 0;
             }
         }
-        if (*(VDBF55C **)(self + 0x230)) {
-            if (*(VDBF55C **)(self + 0x230)) {
-                delete *(VDBF55C **)(self + 0x230);
-                *(VDBF55C **)(self + 0x230) = 0;
+        if (((VDBF55C *)((IntroCard *)self)->unk230)) {
+            if (((VDBF55C *)((IntroCard *)self)->unk230)) {
+                delete ((VDBF55C *)((IntroCard *)self)->unk230);
+                *(VDBF55C **)((u8 *)&((IntroCard *)self)->unk230) = 0;
             }
         }
-        if (*(VDBF55C **)(self + 0x234)) {
-            if (*(VDBF55C **)(self + 0x234)) {
-                delete *(VDBF55C **)(self + 0x234);
-                *(VDBF55C **)(self + 0x234) = 0;
+        if (((VDBF55C *)((IntroCard *)self)->unk234)) {
+            if (((VDBF55C *)((IntroCard *)self)->unk234)) {
+                delete ((VDBF55C *)((IntroCard *)self)->unk234);
+                *(VDBF55C **)((u8 *)&((IntroCard *)self)->unk234) = 0;
             }
         }
-        if (*(VDBF55C **)(self + 0x238)) {
-            if (*(VDBF55C **)(self + 0x238)) {
-                delete *(VDBF55C **)(self + 0x238);
-                *(VDBF55C **)(self + 0x238) = 0;
+        if (((VDBF55C *)((IntroCard *)self)->unk238)) {
+            if (((VDBF55C *)((IntroCard *)self)->unk238)) {
+                delete ((VDBF55C *)((IntroCard *)self)->unk238);
+                *(VDBF55C **)((u8 *)&((IntroCard *)self)->unk238) = 0;
             }
         }
-        if (*(VDBF55C **)(self + 0x23C)) {
-            if (*(VDBF55C **)(self + 0x23C)) {
-                delete *(VDBF55C **)(self + 0x23C);
-                *(VDBF55C **)(self + 0x23C) = 0;
+        if (((VDBF55C *)((IntroCard *)self)->unk23C)) {
+            if (((VDBF55C *)((IntroCard *)self)->unk23C)) {
+                delete ((VDBF55C *)((IntroCard *)self)->unk23C);
+                *(VDBF55C **)((u8 *)&((IntroCard *)self)->unk23C) = 0;
             }
         }
-        if (*(VDBF55C **)(self + 0x240)) {
-            if (*(VDBF55C **)(self + 0x240)) {
-                delete *(VDBF55C **)(self + 0x240);
-                *(VDBF55C **)(self + 0x240) = 0;
+        if (((VDBF55C *)((IntroCard *)self)->unk240)) {
+            if (((VDBF55C *)((IntroCard *)self)->unk240)) {
+                delete ((VDBF55C *)((IntroCard *)self)->unk240);
+                *(VDBF55C **)((u8 *)&((IntroCard *)self)->unk240) = 0;
             }
         }
-        if (*(VDBF55C **)(self + 0x244)) {
-            if (*(VDBF55C **)(self + 0x244)) {
-                delete *(VDBF55C **)(self + 0x244);
-                *(VDBF55C **)(self + 0x244) = 0;
+        if (((VDBF55C *)((IntroCard *)self)->unk244)) {
+            if (((VDBF55C *)((IntroCard *)self)->unk244)) {
+                delete ((VDBF55C *)((IntroCard *)self)->unk244);
+                *(VDBF55C **)((u8 *)&((IntroCard *)self)->unk244) = 0;
             }
         }
-        if (*(VDBF55C **)(self + 0x248)) {
-            if (*(VDBF55C **)(self + 0x248)) {
-                delete *(VDBF55C **)(self + 0x248);
-                *(VDBF55C **)(self + 0x248) = 0;
+        if (((VDBF55C *)((IntroCard *)self)->unk248)) {
+            if (((VDBF55C *)((IntroCard *)self)->unk248)) {
+                delete ((VDBF55C *)((IntroCard *)self)->unk248);
+                *(VDBF55C **)((u8 *)&((IntroCard *)self)->unk248) = 0;
             }
         }
-        if (*(VDBF55C **)(self + 0x350)) {
-            if (*(VDBF55C **)(self + 0x350)) {
-                delete *(VDBF55C **)(self + 0x350);
-                *(VDBF55C **)(self + 0x350) = 0;
+        if (((VDBF55C *)((IntroCard *)self)->unk350)) {
+            if (((VDBF55C *)((IntroCard *)self)->unk350)) {
+                delete ((VDBF55C *)((IntroCard *)self)->unk350);
+                *(VDBF55C **)((u8 *)&((IntroCard *)self)->unk350) = 0;
             }
         }
-        if (*(VDBF55C **)(self + 0x354)) {
-            if (*(VDBF55C **)(self + 0x354)) {
-                delete *(VDBF55C **)(self + 0x354);
-                *(VDBF55C **)(self + 0x354) = 0;
+        if (((VDBF55C *)((IntroCard *)self)->unk354)) {
+            if (((VDBF55C *)((IntroCard *)self)->unk354)) {
+                delete ((VDBF55C *)((IntroCard *)self)->unk354);
+                *(VDBF55C **)((u8 *)&((IntroCard *)self)->unk354) = 0;
             }
         }
-        if (*(VDBF55C **)(self + 0x358)) {
-            if (*(VDBF55C **)(self + 0x358)) {
-                delete *(VDBF55C **)(self + 0x358);
-                *(VDBF55C **)(self + 0x358) = 0;
+        if (((VDBF55C *)((IntroCard *)self)->unk358)) {
+            if (((VDBF55C *)((IntroCard *)self)->unk358)) {
+                delete ((VDBF55C *)((IntroCard *)self)->unk358);
+                *(VDBF55C **)((u8 *)&((IntroCard *)self)->unk358) = 0;
             }
         }
-        if (*(VDBF55C **)(self + 0x35C)) {
-            if (*(VDBF55C **)(self + 0x35C)) {
-                delete *(VDBF55C **)(self + 0x35C);
-                *(VDBF55C **)(self + 0x35C) = 0;
+        if (((VDBF55C *)((IntroCard *)self)->unk35C)) {
+            if (((VDBF55C *)((IntroCard *)self)->unk35C)) {
+                delete ((VDBF55C *)((IntroCard *)self)->unk35C);
+                *(VDBF55C **)((u8 *)&((IntroCard *)self)->unk35C) = 0;
             }
         }
-        if (*(VDBF55C **)(self + 0x460)) {
-            if (*(VDBF55C **)(self + 0x460)) {
-                delete *(VDBF55C **)(self + 0x460);
-                *(VDBF55C **)(self + 0x460) = 0;
+        if (((VDBF55C *)((IntroCard *)self)->unk460)) {
+            if (((VDBF55C *)((IntroCard *)self)->unk460)) {
+                delete ((VDBF55C *)((IntroCard *)self)->unk460);
+                *(VDBF55C **)((u8 *)&((IntroCard *)self)->unk460) = 0;
             }
         }
-        if (*(VDBF55C **)(self + 0x464)) {
-            if (*(VDBF55C **)(self + 0x464)) {
-                delete *(VDBF55C **)(self + 0x464);
-                *(VDBF55C **)(self + 0x464) = 0;
+        if (((VDBF55C *)((IntroCard *)self)->unk464)) {
+            if (((VDBF55C *)((IntroCard *)self)->unk464)) {
+                delete ((VDBF55C *)((IntroCard *)self)->unk464);
+                *(VDBF55C **)((u8 *)&((IntroCard *)self)->unk464) = 0;
             }
         }
-        if (*(VDBF55C **)(self + 0x468)) {
-            if (*(VDBF55C **)(self + 0x468)) {
-                delete *(VDBF55C **)(self + 0x468);
-                *(VDBF55C **)(self + 0x468) = 0;
+        if (((VDBF55C *)((IntroCard *)self)->unk468)) {
+            if (((VDBF55C *)((IntroCard *)self)->unk468)) {
+                delete ((VDBF55C *)((IntroCard *)self)->unk468);
+                *(VDBF55C **)((u8 *)&((IntroCard *)self)->unk468) = 0;
             }
         }
-        if (*(VDBF55C **)(self + 0x46C)) {
-            if (*(VDBF55C **)(self + 0x46C)) {
-                delete *(VDBF55C **)(self + 0x46C);
-                *(VDBF55C **)(self + 0x46C) = 0;
+        if (((VDBF55C *)((IntroCard *)self)->unk46C)) {
+            if (((VDBF55C *)((IntroCard *)self)->unk46C)) {
+                delete ((VDBF55C *)((IntroCard *)self)->unk46C);
+                *(VDBF55C **)((u8 *)&((IntroCard *)self)->unk46C) = 0;
             }
         }
-        if (*(VDBF55C **)(self + 0x470)) {
-            if (*(VDBF55C **)(self + 0x470)) {
-                delete *(VDBF55C **)(self + 0x470);
-                *(VDBF55C **)(self + 0x470) = 0;
+        if (((VDBF55C *)((IntroCard *)self)->unk470)) {
+            if (((VDBF55C *)((IntroCard *)self)->unk470)) {
+                delete ((VDBF55C *)((IntroCard *)self)->unk470);
+                *(VDBF55C **)((u8 *)&((IntroCard *)self)->unk470) = 0;
             }
         }
-        if (*(VDBF55C **)(self + 0x474)) {
-            if (*(VDBF55C **)(self + 0x474)) {
-                delete *(VDBF55C **)(self + 0x474);
-                *(VDBF55C **)(self + 0x474) = 0;
+        if (((VDBF55C *)((IntroCard *)self)->unk474)) {
+            if (((VDBF55C *)((IntroCard *)self)->unk474)) {
+                delete ((VDBF55C *)((IntroCard *)self)->unk474);
+                *(VDBF55C **)((u8 *)&((IntroCard *)self)->unk474) = 0;
             }
         }
-        if (*(VDBF55C **)(self + 0x580)) {
-            if (*(VDBF55C **)(self + 0x580)) {
-                delete *(VDBF55C **)(self + 0x580);
-                *(VDBF55C **)(self + 0x580) = 0;
+        if (((VDBF55C *)((IntroCard *)self)->unk580)) {
+            if (((VDBF55C *)((IntroCard *)self)->unk580)) {
+                delete ((VDBF55C *)((IntroCard *)self)->unk580);
+                *(VDBF55C **)((u8 *)&((IntroCard *)self)->unk580) = 0;
             }
         }
-        if (*(VDBF55C **)(self + 0x584)) {
-            if (*(VDBF55C **)(self + 0x584)) {
-                delete *(VDBF55C **)(self + 0x584);
-                *(VDBF55C **)(self + 0x584) = 0;
+        if (((VDBF55C *)((IntroCard *)self)->unk584)) {
+            if (((VDBF55C *)((IntroCard *)self)->unk584)) {
+                delete ((VDBF55C *)((IntroCard *)self)->unk584);
+                *(VDBF55C **)((u8 *)&((IntroCard *)self)->unk584) = 0;
             }
         }
-        if (*(VDBF55C **)(self + 0x588)) {
-            if (*(VDBF55C **)(self + 0x588)) {
-                delete *(VDBF55C **)(self + 0x588);
-                *(VDBF55C **)(self + 0x588) = 0;
+        if (((VDBF55C *)((IntroCard *)self)->unk588)) {
+            if (((VDBF55C *)((IntroCard *)self)->unk588)) {
+                delete ((VDBF55C *)((IntroCard *)self)->unk588);
+                *(VDBF55C **)((u8 *)&((IntroCard *)self)->unk588) = 0;
             }
         }
-        Fader_Destroy(self + 0x590, -1);
-        Picture_Destroy(self + 0x480, -1);
-        Picture_Destroy(self + 0x360, -1);
-        Picture_Destroy(self + 0x250, -1);
-        Picture_Destroy(self + 0x130, -1);
-        Pane_Destroy(self + 0x40, -1);
+        Fader_Destroy(((IntroCard *)self)->obj590, -1);
+        Picture_Destroy(((IntroCard *)self)->obj480, -1);
+        Picture_Destroy(((IntroCard *)self)->obj360, -1);
+        Picture_Destroy(((IntroCard *)self)->obj250, -1);
+        Picture_Destroy(((IntroCard *)self)->obj130, -1);
+        Pane_Destroy(((IntroCard *)self)->obj40, -1);
         UpdateTask_Destroy(self, 0);
         if (flag > 0) Memory_Delete(self);
     }

@@ -160,11 +160,17 @@ void *SeasonMapMenu_New(void *arg0) {
 
 extern MenuCallback lbl_1_data_158BD0[];
 
+typedef struct SeasonMapMenu {
+    /* 0000 */ u8 pad0[0x2B98];
+    /* 2B98 */ u8 obj2B98[0xC];
+    /* 2BA4 */ s32 unk2BA4;
+    /* 2BA8 */ void *unk2BA8;
+} SeasonMapMenu;
 /* Prepares the Season map screen. */
 void *SeasonMapMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_158BD0);
-    *(s32 *)((u8 *)arg0 + 0x2ba4) = -1;
+    ((SeasonMapMenu *)arg0)->unk2BA4 = -1;
     return arg0;
 }
 
@@ -225,7 +231,7 @@ void SeasonMapMenu_InstallStepMethod(void *, Unk55CDA8);
 /* Selects the active step for the season map screen. */
 void SeasonMapMenu_SetStep(void *arg0, s32 arg1) {
     Unk55CDA8 tbl[1];
-    M2C_FIELD(arg0, s32 *, 0x2BA4) = arg1;
+    ((SeasonMapMenu *)arg0)->unk2BA4 = arg1;
     tbl[0] = ((Unk55CDA8 *)lbl_1_rodata_40108)[0];
     SeasonMapMenu_InstallStepMethod(arg0, tbl[arg1]);
 }
@@ -233,7 +239,7 @@ void SeasonMapMenu_SetStep(void *arg0, s32 arg1) {
 /* Stores the current input action for the season map. */
 void SeasonMapMenu_InstallStepMethod(void *__restrict arg0, Unk55CDA8 arg1) {
     Unk55CDA8 *__restrict src = &arg1;
-    Unk55CDA8 *__restrict dst = (Unk55CDA8 *)((u8 *)arg0 + 0x2B98);
+    Unk55CDA8 *__restrict dst = (Unk55CDA8 *)(((SeasonMapMenu *)arg0)->obj2B98);
     dst->unk0 = src->unk0;
     dst->unk4 = src->unk4;
     dst->unk8 = src->unk8;
@@ -243,10 +249,10 @@ void SeasonMapMenu_InstallStepMethod(void *__restrict arg0, Unk55CDA8 arg1) {
 void SeasonMapMenu_HandleMapInput(void *arg0) {
     if (Input_IsAcceptPressed(0) != 0) {
         SeasonScreen_FinishWithSound(arg0, 1, 1);
-        TravelMap_SetViewStep(*(void **)((u8 *)arg0 + 0x2BA8), 2);
+        TravelMap_SetViewStep(((SeasonMapMenu *)arg0)->unk2BA8, 2);
     } else if (Input_IsCancelPressed(0) != 0) {
         SeasonScreen_FinishWithSound(arg0, 0, 1);
-        TravelMap_SetViewStep(*(void **)((u8 *)arg0 + 0x2BA8), 2);
+        TravelMap_SetViewStep(((SeasonMapMenu *)arg0)->unk2BA8, 2);
     } else if (Input_IsHelpPressed() != 0) {
         SeasonScreen_OpenHelpOverlay(arg0);
     }
@@ -277,7 +283,7 @@ void SeasonMapMenu_CreateLeagueMap(void *arg0) {
     }
     Season_GetCalendar();
     if (Season_IsPreseason() != 0) flags |= 0x20;
-    *(void **)((u8 *)arg0 + 0x2BA8) = TravelMap_New(arg0, (void *)Screen_GetLayer(arg0, 1), 1, flags);
+    ((SeasonMapMenu *)arg0)->unk2BA8 = TravelMap_New(arg0, (void *)Screen_GetLayer(arg0, 1), 1, flags);
 }
 
 /* Shows where the user’s team is on the map. */
@@ -288,7 +294,7 @@ void SeasonMapMenu_ShowCurrentLocation(void *arg0) {
     if (v == 0) {
         v = Season_GetTeamStadium(Season_GetUserTeam());
     }
-    TravelMap_ShowPlace(*(void **)((u8 *)arg0 + 0x2BA8), v, 1);
+    TravelMap_ShowPlace(((SeasonMapMenu *)arg0)->unk2BA8, v, 1);
 }
 
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) Vec658E98;

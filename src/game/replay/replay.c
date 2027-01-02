@@ -3071,9 +3071,14 @@ void fn_1_5329E4(void)
 void fn_1_5329E8(void) {
 }
 
+typedef struct ReplayShots {
+    /* 0000 */ u8 pad0[0x104];
+    /* 0104 */ u8 obj104[0x104];
+    /* 0208 */ u8 obj208[0x4];
+} ReplayShots;
 /* Empties the list of camera shots a replay can use. */
 void ReplayShots_Clear(char *arg0) {
-    short *a = (short *)(arg0 + 0x208);
+    short *a = (short *)(((ReplayShots *)arg0)->obj208);
     int i;
     for (i = 0; i < 50; i++) a[i] = -1;
 }

@@ -46,13 +46,33 @@ typedef struct HomeRunMenu {
     /* 2940 */ s32 unk2940;
     /* 2944 */ u32 unk2944;
     /* 2948 */ s32 unk2948;
-    u8 pad294C[0x304];
+    /* 294C */ u8 pad294C[0x4];
+    /* 2950 */ u8 obj2950[0x300];
     /* 2C50 */ void *unk2C50;
     /* 2C54 */ void *unk2C54;
     /* 2C58 */ void *unk2C58;
-    u8 pad2C5C[0x1118];
+    /* 2C5C */ u8 pad2C5C[0x4];
+    /* 2C60 */ u8 obj2C60[0x500];
+    /* 3160 */ u8 obj3160[0x100];
+    /* 3260 */ u8 obj3260[0x100];
+    /* 3360 */ u8 obj3360[0x100];
+    /* 3460 */ u8 obj3460[0x100];
+    /* 3560 */ u8 obj3560[0x100];
+    /* 3660 */ u8 obj3660[0x200];
+    /* 3860 */ u8 obj3860[0x100];
+    /* 3960 */ u8 obj3960[0x100];
+    /* 3A60 */ u8 obj3A60[0x100];
+    /* 3B60 */ u8 obj3B60[0x100];
+    /* 3C60 */ u8 obj3C60[0x114];
     /* 3D74 */ s32 unk3D74;
-    u8 pad3D78[0x28];
+    /* 3D78 */ s32 unk3D78;
+    /* 3D7C */ s32 unk3D7C;
+    /* 3D80 */ s32 unk3D80;
+    /* 3D84 */ s32 unk3D84;
+    /* 3D88 */ u8 obj3D88[0x8];
+    /* 3D90 */ u8 obj3D90[0x8];
+    /* 3D98 */ s32 unk3D98;
+    /* 3D9C */ s32 unk3D9C;
     /* 3DA0 */ void *unk3DA0;
     /* 3DA4 */ void *unk3DA4;
     u8 pad3DA8[0x8];
@@ -1812,28 +1832,28 @@ void * HomeRunMenu_Create(void * self_) {
     u8 * self = (u8 *)self_;
     ((s32 (*)(s32))MenuScreen_Create)((s32)(self));
     *(u8 **)self = lbl_1_data_125D30;
-    *(s32 *)(self + 0x2940) = 0;
-    *(s32 *)(self + 0x2944) = 0;
-    __construct_array(self + 0x2950, Picture_Create, Picture_Destroy, 0x100, 3);
-    __construct_array(self + 0x2C60, Picture_Create, Picture_Destroy, 0x100, 5);
-    __construct_array(self + 0x3160, Picture_Create, Picture_Destroy, 0x100, 5);
-    __construct_array(self + 0x3660, Picture_Create, Picture_Destroy, 0x100, 2);
-    __construct_array(self + 0x3860, Picture_Create, Picture_Destroy, 0x100, 2);
-    Picture_Create(self + 0x3A60);
-    Picture_Create(self + 0x3B60);
-    Picture_Create(self + 0x3C60);
+    ((HomeRunMenu *)self)->unk2940 = 0;
+    *(s32 *)((u8 *)&((HomeRunMenu *)self)->unk2944) = 0;
+    __construct_array(((HomeRunMenu *)self)->obj2950, Picture_Create, Picture_Destroy, 0x100, 3);
+    __construct_array(((HomeRunMenu *)self)->obj2C60, Picture_Create, Picture_Destroy, 0x100, 5);
+    __construct_array(((HomeRunMenu *)self)->obj3160, Picture_Create, Picture_Destroy, 0x100, 5);
+    __construct_array(((HomeRunMenu *)self)->obj3660, Picture_Create, Picture_Destroy, 0x100, 2);
+    __construct_array(((HomeRunMenu *)self)->obj3860, Picture_Create, Picture_Destroy, 0x100, 2);
+    Picture_Create(((HomeRunMenu *)self)->obj3A60);
+    Picture_Create(((HomeRunMenu *)self)->obj3B60);
+    Picture_Create(((HomeRunMenu *)self)->obj3C60);
     switch (((s32 (*)(void *))Scene_GetPrevious)(Scene_GetManager())) {
     case 0x38:
-        *(s32 *)(self + 0x2948) = 0;
+        ((HomeRunMenu *)self)->unk2948 = 0;
         break;
     case 0x3B:
-        *(s32 *)(self + 0x2948) = 1;
+        ((HomeRunMenu *)self)->unk2948 = 1;
         break;
     case 0x27:
-        *(s32 *)(self + 0x2948) = 4;
+        ((HomeRunMenu *)self)->unk2948 = 4;
         break;
     default:
-        *(s32 *)(self + 0x2948) = 0;
+        ((HomeRunMenu *)self)->unk2948 = 0;
         break;
     }
     if (*HomeRunMode_GetRankingEntry(0) == 0) {
@@ -1844,22 +1864,22 @@ void * HomeRunMenu_Create(void * self_) {
         HomeRunMode_GetPlayerData()[4] = 0xFF;
         HomeRunMode_GetPlayerData()[5] = 0xFF;
         Player_SetSavedNameLetter(HomeRunMode_GetPlayerData() + 8, 0, 0xFFFF);
-        *(s32 *)(self + 0x2944) |= 1;
+        *(s32 *)((u8 *)&((HomeRunMenu *)self)->unk2944) |= 1;
     }
     gGameState[0x22] = (*HomeRunMode_GetSettings() >> 1) & 1;
     gGameState[0x24] = *HomeRunMode_GetSettings() & 1;
-    *(s32 *)(self + 0x2C50) = 0;
-    *(s32 *)(self + 0x2C54) = 0;
-    *(s32 *)(self + 0x2C58) = 0;
-    *(s32 *)(self + 0x3D74) = 0;
-    *(s32 *)(self + 0x3D78) = 0;
-    *(s32 *)(self + 0x3D7C) = 0;
-    *(s32 *)(self + 0x3D80) = 0;
-    *(s32 *)(self + 0x3D84) = 0;
-    *(s32 *)(self + 0x3D98) = 0;
-    *(s32 *)(self + 0x3D9C) = 0;
-    *(s32 *)(self + 0x3DA0) = 0;
-    *(s32 *)(self + 0x3DA4) = 0;
+    *(s32 *)((u8 *)&((HomeRunMenu *)self)->unk2C50) = 0;
+    *(s32 *)((u8 *)&((HomeRunMenu *)self)->unk2C54) = 0;
+    *(s32 *)((u8 *)&((HomeRunMenu *)self)->unk2C58) = 0;
+    ((HomeRunMenu *)self)->unk3D74 = 0;
+    ((HomeRunMenu *)self)->unk3D78 = 0;
+    ((HomeRunMenu *)self)->unk3D7C = 0;
+    ((HomeRunMenu *)self)->unk3D80 = 0;
+    ((HomeRunMenu *)self)->unk3D84 = 0;
+    ((HomeRunMenu *)self)->unk3D98 = 0;
+    ((HomeRunMenu *)self)->unk3D9C = 0;
+    *(s32 *)((u8 *)&((HomeRunMenu *)self)->unk3DA0) = 0;
+    *(s32 *)((u8 *)&((HomeRunMenu *)self)->unk3DA4) = 0;
     return self;
 }
 #pragma cplusplus reset
@@ -1894,14 +1914,14 @@ extern "C" void *HomeRunMenu_Destroy(void *arg0, s32 arg1) {
                 *(ObjVt31F114 **)(self + (u32)off2 + 0x3DA0) = 0;
             }
         }
-        Picture_Destroy(self + 0x3C60, -1);
-        Picture_Destroy(self + 0x3B60, -1);
-        Picture_Destroy(self + 0x3A60, -1);
-        __destroy_arr(self + 0x3860, (void *)Picture_Destroy, 0x100, 2);
-        __destroy_arr(self + 0x3660, (void *)Picture_Destroy, 0x100, 2);
-        __destroy_arr(self + 0x3160, (void *)Picture_Destroy, 0x100, 5);
-        __destroy_arr(self + 0x2C60, (void *)Picture_Destroy, 0x100, 5);
-        __destroy_arr(self + 0x2950, (void *)Picture_Destroy, 0x100, 3);
+        Picture_Destroy(((HomeRunMenu *)self)->obj3C60, -1);
+        Picture_Destroy(((HomeRunMenu *)self)->obj3B60, -1);
+        Picture_Destroy(((HomeRunMenu *)self)->obj3A60, -1);
+        __destroy_arr(((HomeRunMenu *)self)->obj3860, (void *)Picture_Destroy, 0x100, 2);
+        __destroy_arr(((HomeRunMenu *)self)->obj3660, (void *)Picture_Destroy, 0x100, 2);
+        __destroy_arr(((HomeRunMenu *)self)->obj3160, (void *)Picture_Destroy, 0x100, 5);
+        __destroy_arr(((HomeRunMenu *)self)->obj2C60, (void *)Picture_Destroy, 0x100, 5);
+        __destroy_arr(((HomeRunMenu *)self)->obj2950, (void *)Picture_Destroy, 0x100, 3);
         MenuScreen_Destroy(self, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -1954,23 +1974,23 @@ void HomeRunMenu_Update(u8 *self) {
     s16 *p;
     Screen_Update(self);
     if (((u32)Engine_GetFrameCount() >> 3) & 1) {
-        Picture_SetPalettes(self + 0x3c60, self + 0x3d88);
+        Picture_SetPalettes(((HomeRunMenu *)self)->obj3C60, ((HomeRunMenu *)self)->obj3D88);
     } else {
-        Picture_SetPalettes(self + 0x3c60, self + 0x3d90);
+        Picture_SetPalettes(((HomeRunMenu *)self)->obj3C60, ((HomeRunMenu *)self)->obj3D90);
     }
     if (Input_IsLeftPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
         if (--((HomeRunMenu *)self)->unk2948 < 0) {
             ((HomeRunMenu *)self)->unk2948 = 4;
         }
-        p = Layout_GetPlace(FILE_env_homerun_mainmenu, ((s32 *)(self + 0x3d74))[((HomeRunMenu *)self)->unk2948]);
+        p = Layout_GetPlace(FILE_env_homerun_mainmenu, ((s32 *)((u8 *)&((HomeRunMenu *)self)->unk3D74))[((HomeRunMenu *)self)->unk2948]);
         Pane_SetPosXY(self + 0x3c60, p[0], p[1]);
     } else if (Input_IsRightPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
         if (++((HomeRunMenu *)self)->unk2948 >= 5) {
             ((HomeRunMenu *)self)->unk2948 = 0;
         }
-        p = Layout_GetPlace(FILE_env_homerun_mainmenu, ((s32 *)(self + 0x3d74))[((HomeRunMenu *)self)->unk2948]);
+        p = Layout_GetPlace(FILE_env_homerun_mainmenu, ((s32 *)((u8 *)&((HomeRunMenu *)self)->unk3D74))[((HomeRunMenu *)self)->unk2948]);
         Pane_SetPosXY(self + 0x3c60, p[0], p[1]);
     } else if (Input_IsAcceptPressed(0) != 0) {
         switch (((HomeRunMenu *)self)->unk2948) {
@@ -1987,7 +2007,7 @@ void HomeRunMenu_Update(u8 *self) {
             Screen_SetState(self, 7);
             break;
         case 2:
-            if (Node_IsVisible(self + 0x3860) == 0) {
+            if (Node_IsVisible(((HomeRunMenu *)self)->obj3860) == 0) {
                 ((HomeRunMenu *)self)->unk2940 = 1;
                 ((HomeRunMenu *)self)->unk293C = 0;
                 Screen_SetState(self, 0xf);
@@ -1996,7 +2016,7 @@ void HomeRunMenu_Update(u8 *self) {
             }
             break;
         case 3:
-            if (Node_IsVisible(self + 0x3960) == 0) {
+            if (Node_IsVisible(((HomeRunMenu *)self)->obj3960) == 0) {
                 ((HomeRunMenu *)self)->unk293C = 3;
                 YesNoWindow_Open(((HomeRunMenu *)self)->unk3DA4, 1, 1);
                 Screen_SetState(self, 0xf);
@@ -2105,7 +2125,7 @@ void HomeRunMenu_UpdateSave(u8 *self) {
         NumberText_SetValue(((HomeRunMenu *)self)->unk2C58, *(s32 *)(HomeRunMode_GetPointsRow(0) + 0x20), 1, 0);
         ((HomeRunMenu *)self)->unk2948 = 0;
         p = Layout_GetPlace(FILE_env_homerun_mainmenu, ((HomeRunMenu *)self)->unk3D74);
-        Pane_SetPosXY(self + 0x3c60, p[0], p[1]);
+        Pane_SetPosXY(((HomeRunMenu *)self)->obj3C60, p[0], p[1]);
         HomeRunMode_GetSettings()[0x14] = 1;
         HomeRunMenu_ShadeOptions(self);
         break;
@@ -2297,20 +2317,20 @@ extern "C" void HomeRunMenu_BuildParts(void *self_) {
 extern "C" int Node_IsVisible(void *);
 /* Darkens the options that cannot be used: save without changes and erase without records. */
 extern "C" void HomeRunMenu_ShadeOptions(u8 *arg0) {
-    ((V3186A8 *)(arg0 + 0x3860))->vf10(HomeRunMode_GetSettings()[0x14] == 0);
-    ((V3186A8 *)(arg0 + 0x3960))->vf10(HomeRunMode_GetRanking()[0] == 0);
-    Screen_AttachNode(arg0 + 0x3160, arg0 + 0x3A60);
-    Screen_AttachNode(arg0 + 0x3260, arg0 + 0x3A60);
-    Screen_AttachNode(arg0 + 0x3560, arg0 + 0x3A60);
+    ((V3186A8 *)(((HomeRunMenu *)arg0)->obj3860))->vf10(HomeRunMode_GetSettings()[0x14] == 0);
+    ((V3186A8 *)(((HomeRunMenu *)arg0)->obj3960))->vf10(HomeRunMode_GetRanking()[0] == 0);
+    Screen_AttachNode(((HomeRunMenu *)arg0)->obj3160, ((HomeRunMenu *)arg0)->obj3A60);
+    Screen_AttachNode(((HomeRunMenu *)arg0)->obj3260, arg0 + 0x3A60);
+    Screen_AttachNode(((HomeRunMenu *)arg0)->obj3560, arg0 + 0x3A60);
     if (Node_IsVisible(arg0 + 0x3860)) {
-        Screen_AttachNode(arg0 + 0x3360, arg0 + 0x3B60);
+        Screen_AttachNode(((HomeRunMenu *)arg0)->obj3360, ((HomeRunMenu *)arg0)->obj3B60);
     } else {
-        Screen_AttachNode(arg0 + 0x3360, arg0 + 0x3A60);
+        Screen_AttachNode(((HomeRunMenu *)arg0)->obj3360, arg0 + 0x3A60);
     }
     if (Node_IsVisible(arg0 + 0x3960)) {
-        Screen_AttachNode(arg0 + 0x3460, arg0 + 0x3B60);
+        Screen_AttachNode(((HomeRunMenu *)arg0)->obj3460, ((HomeRunMenu *)arg0)->obj3B60);
     } else {
-        Screen_AttachNode(arg0 + 0x3460, arg0 + 0x3A60);
+        Screen_AttachNode(((HomeRunMenu *)arg0)->obj3460, arg0 + 0x3A60);
     }
 }
 

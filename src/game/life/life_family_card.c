@@ -107,64 +107,78 @@ extern "C" void NumberText_SetAlign(void *, s32);
 extern void Pane_SetPos(void *, void *);
 #pragma cplusplus on
 
+typedef struct LifeFamilyCard {
+    /* 0000 */ u8 pad0[0xE0];
+    /* 00E0 */ void *unkE0;
+    /* 00E4 */ void *unkE4;
+    /* 00E8 */ void *unkE8;
+    /* 00EC */ void *unkEC;
+    /* 00F0 */ void *unkF0;
+    /* 00F4 */ void *unkF4;
+    /* 00F8 */ void *unkF8;
+    /* 00FC */ u8 padFC[0x4];
+    /* 0100 */ u8 obj100[0x100];
+    /* 0200 */ u8 obj200[0x100];
+    /* 0300 */ u8 obj300[0x4];
+} LifeFamilyCard;
 extern "C" void *LifeFamilyCard_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_13B1A8);
-    *(s32 *)((u8 *)arg0 + 0xE0) = 0;
-    *(s32 *)((u8 *)arg0 + 0xE4) = 0;
-    *(s32 *)((u8 *)arg0 + 0xE8) = 0;
-    *(s32 *)((u8 *)arg0 + 0xEC) = 0;
-    *(s32 *)((u8 *)arg0 + 0xF0) = 0;
-    *(s32 *)((u8 *)arg0 + 0xF4) = 0;
-    *(s32 *)((u8 *)arg0 + 0xF8) = 0;
-    Picture_Create((u8 *)arg0 + 0x100);
-    Picture_Create((u8 *)arg0 + 0x200);
-    Picture_Create((u8 *)arg0 + 0x300);
+    *(s32 *)((u8 *)&((LifeFamilyCard *)arg0)->unkE0) = 0;
+    *(s32 *)((u8 *)&((LifeFamilyCard *)arg0)->unkE4) = 0;
+    *(s32 *)((u8 *)&((LifeFamilyCard *)arg0)->unkE8) = 0;
+    *(s32 *)((u8 *)&((LifeFamilyCard *)arg0)->unkEC) = 0;
+    *(s32 *)((u8 *)&((LifeFamilyCard *)arg0)->unkF0) = 0;
+    *(s32 *)((u8 *)&((LifeFamilyCard *)arg0)->unkF4) = 0;
+    *(s32 *)((u8 *)&((LifeFamilyCard *)arg0)->unkF8) = 0;
+    Picture_Create(((LifeFamilyCard *)arg0)->obj100);
+    Picture_Create(((LifeFamilyCard *)arg0)->obj200);
+    Picture_Create(((LifeFamilyCard *)arg0)->obj300);
     return arg0;
 }
 
 #pragma cplusplus on
 extern "C" void *LifeFamilyCard_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Child47D1E8 *obj = *(Child47D1E8 **)((char *)arg0 + 0xE0);
+        Child47D1E8 *obj = ((Child47D1E8 *)((LifeFamilyCard *)arg0)->unkE0);
         *(void **)arg0 = ((u8 *)lbl_1_data_13B1A8);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((char *)arg0 + 0xE0) = 0;
+            ((LifeFamilyCard *)arg0)->unkE0 = 0;
         }
-        obj = *(Child47D1E8 **)((char *)arg0 + 0xE4);
+        obj = ((Child47D1E8 *)((LifeFamilyCard *)arg0)->unkE4);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((char *)arg0 + 0xE4) = 0;
+            ((LifeFamilyCard *)arg0)->unkE4 = 0;
         }
-        obj = *(Child47D1E8 **)((char *)arg0 + 0xE8);
+        obj = ((Child47D1E8 *)((LifeFamilyCard *)arg0)->unkE8);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((char *)arg0 + 0xE8) = 0;
+            ((LifeFamilyCard *)arg0)->unkE8 = 0;
         }
-        obj = *(Child47D1E8 **)((char *)arg0 + 0xEC);
+        obj = ((Child47D1E8 *)((LifeFamilyCard *)arg0)->unkEC);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((char *)arg0 + 0xEC) = 0;
+            ((LifeFamilyCard *)arg0)->unkEC = 0;
         }
-        obj = *(Child47D1E8 **)((char *)arg0 + 0xF0);
+        obj = ((Child47D1E8 *)((LifeFamilyCard *)arg0)->unkF0);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((char *)arg0 + 0xF0) = 0;
+            ((LifeFamilyCard *)arg0)->unkF0 = 0;
         }
-        obj = *(Child47D1E8 **)((char *)arg0 + 0xF4);
+        obj = ((Child47D1E8 *)((LifeFamilyCard *)arg0)->unkF4);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((char *)arg0 + 0xF4) = 0;
+            ((LifeFamilyCard *)arg0)->unkF4 = 0;
         }
-        obj = *(Child47D1E8 **)((char *)arg0 + 0xF8);
+        obj = ((Child47D1E8 *)((LifeFamilyCard *)arg0)->unkF8);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((char *)arg0 + 0xF8) = 0;
+            ((LifeFamilyCard *)arg0)->unkF8 = 0;
         }
-        Screen_DetachNode((char *)arg0 + 0x100);
-        Screen_DetachNode((char *)arg0 + 0x200);
-        Screen_DetachNode((char *)arg0 + 0x300);
+        Screen_DetachNode(((LifeFamilyCard *)arg0)->obj100);
+        Screen_DetachNode(((LifeFamilyCard *)arg0)->obj200);
+        Screen_DetachNode(((LifeFamilyCard *)arg0)->obj300);
         Picture_Destroy((void *)((s32)arg0 + 0x300), -1);
         Picture_Destroy((void *)((s32)arg0 + 0x200), -1);
         Picture_Destroy((void *)((s32)arg0 + 0x100), -1);
@@ -200,17 +214,17 @@ void LifeFamilyCard_BuildName(void *arg0, void *arg1) {
     u8 buf[16] __attribute__((aligned(16)));
     Math_ClearVec4(buf);
     Layout_LoadPoint((f32 *)buf, (s32)s00_47D[0], (s32)lbl_1_data_13B184[0]);
-    M2C_FIELD(arg0, void **, 0xF8) = PlayerPlate_New(arg0, 1);
-    Pane_SetRoot(M2C_FIELD(arg0, void **, 0xF8), 0);
-    Pane_SetPos(M2C_FIELD(arg0, void **, 0xF8), (f32 *)buf);
+    ((LifeFamilyCard *)arg0)->unkF8 = PlayerPlate_New(arg0, 1);
+    Pane_SetRoot(((LifeFamilyCard *)arg0)->unkF8, 0);
+    Pane_SetPos(((LifeFamilyCard *)arg0)->unkF8, (f32 *)buf);
     if (M2C_FIELD(arg1, s32 *, 0) == 3) {
-        PlayerPlate_SetBack(M2C_FIELD(arg0, void **, 0xF8), 0x15);
+        PlayerPlate_SetBack(((LifeFamilyCard *)arg0)->unkF8, 0x15);
     } else if (M2C_FIELD(arg1, s32 *, 0) == 1) {
-        PlayerPlate_SetBack(M2C_FIELD(arg0, void **, 0xF8), 0x16);
+        PlayerPlate_SetBack(((LifeFamilyCard *)arg0)->unkF8, 0x16);
     } else {
-        PlayerPlate_SetBack(M2C_FIELD(arg0, void **, 0xF8), 0x15);
+        PlayerPlate_SetBack(((LifeFamilyCard *)arg0)->unkF8, 0x15);
     }
-    PlayerPlate_SetName(M2C_FIELD(arg0, void **, 0xF8), (u8 *)arg1 + 4);
+    PlayerPlate_SetName(((LifeFamilyCard *)arg0)->unkF8, (u8 *)arg1 + 4);
 }
 
 
@@ -221,14 +235,14 @@ public:
 extern "C" void LifeFamilyCard_BuildFrame(void *arg0) {
     u8 *p = (u8 *)arg0;
     u8 i;
-    *(void **)(p + 0xE4) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(p + 0xE4), (s32)s00_47D[0], 0x400008C4);
+    ((LifeFamilyCard *)p)->unkE4 = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup(((LifeFamilyCard *)p)->unkE4, (s32)s00_47D[0], 0x400008C4);
     for (i = 0; i < 4; i++) {
-        SurfBuilder_AddFromFile(*(void **)(p + 0xE4), (s32)s00_47D[0], (s32)s20_47D[i]);
+        SurfBuilder_AddFromFile(((LifeFamilyCard *)p)->unkE4, (s32)s00_47D[0], (s32)s20_47D[i]);
     }
-    ((void (*)(void *, s32))Pane_SetRoot)(p + 0x100, 0);
+    ((void (*)(void *, s32))Pane_SetRoot)(((LifeFamilyCard *)p)->obj100, 0);
     Screen_AttachNode(p + 0x100, arg0);
-    Picture_SetData(p + 0x100, SurfBuilder_Build(*(void **)(p + 0xE4), 1));
+    Picture_SetData(p + 0x100, SurfBuilder_Build(((LifeFamilyCard *)p)->unkE4, 1));
     ((Unk47D820 *)(p + 0x100))->vf10(1);
 }
 #pragma use_lmw_stmw on
@@ -246,33 +260,33 @@ void LifeFamilyCard_BuildBirthDate(void *arg0, void *arg1) {
     Math_ClearVec4(&v);
     PackedDate_CopyFrom(&t, (u8 *)arg1 + 0x18);
     Layout_LoadPoint(v.v, s00_47D[0], s68_47D[3]);
-    *(void **)((u8 *)arg0 + 0xF4) = NumberText_Create(arg0, 2, 0x10);
-    Pane_SetRoot(*(void **)((u8 *)arg0 + 0xF4), 0);
-    NumberText_SetAlign(*(void **)((u8 *)arg0 + 0xF4), 1);
-    NumberText_SetPlaces(*(void **)((u8 *)arg0 + 0xF4), 2);
-    NumberText_SetValue(*(void **)((u8 *)arg0 + 0xF4), 0x7D7 - (((D47D8F4 *)((u8 *)arg1 + 0x18))->y + 0x76C), 1, 0);
-    Pane_SetPos(*(void **)((u8 *)arg0 + 0xF4), v.v);
+    ((LifeFamilyCard *)arg0)->unkF4 = NumberText_Create(arg0, 2, 0x10);
+    Pane_SetRoot(((LifeFamilyCard *)arg0)->unkF4, 0);
+    NumberText_SetAlign(((LifeFamilyCard *)arg0)->unkF4, 1);
+    NumberText_SetPlaces(((LifeFamilyCard *)arg0)->unkF4, 2);
+    NumberText_SetValue(((LifeFamilyCard *)arg0)->unkF4, 0x7D7 - (((D47D8F4 *)((u8 *)arg1 + 0x18))->y + 0x76C), 1, 0);
+    Pane_SetPos(((LifeFamilyCard *)arg0)->unkF4, v.v);
     Layout_LoadPoint(v.v, s00_47D[0], s68_47D[0]);
-    *(void **)((u8 *)arg0 + 0xE8) = NumberText_Create(arg0, 2, 0x10);
-    Pane_SetRoot(*(void **)((u8 *)arg0 + 0xE8), 0);
-    NumberText_SetAlign(*(void **)((u8 *)arg0 + 0xE8), 1);
-    NumberText_SetPlaces(*(void **)((u8 *)arg0 + 0xE8), 4);
-    NumberText_SetValue(*(void **)((u8 *)arg0 + 0xE8), t.y + 0x76C, 1, 0);
-    Pane_SetPos(*(void **)((u8 *)arg0 + 0xE8), v.v);
+    ((LifeFamilyCard *)arg0)->unkE8 = NumberText_Create(arg0, 2, 0x10);
+    Pane_SetRoot(((LifeFamilyCard *)arg0)->unkE8, 0);
+    NumberText_SetAlign(((LifeFamilyCard *)arg0)->unkE8, 1);
+    NumberText_SetPlaces(((LifeFamilyCard *)arg0)->unkE8, 4);
+    NumberText_SetValue(((LifeFamilyCard *)arg0)->unkE8, t.y + 0x76C, 1, 0);
+    Pane_SetPos(((LifeFamilyCard *)arg0)->unkE8, v.v);
     Layout_LoadPoint(v.v, s00_47D[0], s68_47D[1]);
-    *(void **)((u8 *)arg0 + 0xEC) = NumberText_Create(arg0, 2, 0x10);
-    Pane_SetRoot(*(void **)((u8 *)arg0 + 0xEC), 0);
-    NumberText_SetAlign(*(void **)((u8 *)arg0 + 0xEC), 1);
-    NumberText_SetPlaces(*(void **)((u8 *)arg0 + 0xEC), 2);
-    NumberText_SetValue(*(void **)((u8 *)arg0 + 0xEC), t.m, 1, 0);
-    Pane_SetPos(*(void **)((u8 *)arg0 + 0xEC), v.v);
+    ((LifeFamilyCard *)arg0)->unkEC = NumberText_Create(arg0, 2, 0x10);
+    Pane_SetRoot(((LifeFamilyCard *)arg0)->unkEC, 0);
+    NumberText_SetAlign(((LifeFamilyCard *)arg0)->unkEC, 1);
+    NumberText_SetPlaces(((LifeFamilyCard *)arg0)->unkEC, 2);
+    NumberText_SetValue(((LifeFamilyCard *)arg0)->unkEC, t.m, 1, 0);
+    Pane_SetPos(((LifeFamilyCard *)arg0)->unkEC, v.v);
     Layout_LoadPoint(v.v, s00_47D[0], s68_47D[2]);
-    *(void **)((u8 *)arg0 + 0xF0) = NumberText_Create(arg0, 2, 0x10);
-    Pane_SetRoot(*(void **)((u8 *)arg0 + 0xF0), 0);
-    NumberText_SetAlign(*(void **)((u8 *)arg0 + 0xF0), 1);
-    NumberText_SetPlaces(*(void **)((u8 *)arg0 + 0xF0), 2);
-    NumberText_SetValue(*(void **)((u8 *)arg0 + 0xF0), t.d, 1, 0);
-    Pane_SetPos(*(void **)((u8 *)arg0 + 0xF0), v.v);
+    ((LifeFamilyCard *)arg0)->unkF0 = NumberText_Create(arg0, 2, 0x10);
+    Pane_SetRoot(((LifeFamilyCard *)arg0)->unkF0, 0);
+    NumberText_SetAlign(((LifeFamilyCard *)arg0)->unkF0, 1);
+    NumberText_SetPlaces(((LifeFamilyCard *)arg0)->unkF0, 2);
+    NumberText_SetValue(((LifeFamilyCard *)arg0)->unkF0, t.d, 1, 0);
+    Pane_SetPos(((LifeFamilyCard *)arg0)->unkF0, v.v);
 }
 #pragma opt_common_subs reset
 #pragma use_lmw_stmw reset
@@ -283,19 +297,19 @@ extern "C" void LifeFamilyCard_BuildKind(void *arg0, void *arg1) {
     
     Math_ClearVec4(buf);
     Layout_LoadPoint(buf, s00_47D[0], s78_47D[0]);
-    ((void (*)(void *, s32))Pane_SetRoot)(p + 0x300, 0);
-    Screen_AttachNode(p + 0x300, arg0);
+    ((void (*)(void *, s32))Pane_SetRoot)(((LifeFamilyCard *)p)->obj300, 0);
+    Screen_AttachNode(((LifeFamilyCard *)p)->obj300, arg0);
     if (M2C_FIELD(arg1, s32 *, 0) == 3) {
-        Picture_Load(p + 0x300, s00_47D[0], s30_47D[0]);
+        Picture_Load(((LifeFamilyCard *)p)->obj300, s00_47D[0], s30_47D[0]);
     } else if (M2C_FIELD(arg1, s32 *, 0) == 1) {
 
-        Picture_Load(p + 0x300, s00_47D[0], s34_47D[M2C_FIELD(arg1, u8 *, 0x1D)]);
+        Picture_Load(((LifeFamilyCard *)p)->obj300, s00_47D[0], s34_47D[M2C_FIELD(arg1, u8 *, 0x1D)]);
     } else {
 
-        Picture_Load(p + 0x300, s00_47D[0], s48_47D[M2C_FIELD(arg1, u8 *, 0x1D)]);
+        Picture_Load(((LifeFamilyCard *)p)->obj300, s00_47D[0], s48_47D[M2C_FIELD(arg1, u8 *, 0x1D)]);
     }
-    Pane_SetPos(p + 0x300, buf);
-    ((Unk47D820 *)(p + 0x300))->vf10(1);
+    Pane_SetPos(((LifeFamilyCard *)p)->obj300, buf);
+    ((Unk47D820 *)(((LifeFamilyCard *)p)->obj300))->vf10(1);
 }
 #pragma cplusplus on
 struct O47DC08 { virtual void v08(); virtual void v0C(); virtual void v10(s32); };
@@ -355,7 +369,7 @@ extern "C" void LifeFamilyCard_BuildPanel(void *arg0, void *arg1) {
     Layout_LoadPoint(a, (s32)s00_47D[0], (s32)s60_47D[0]);
     Layout_LoadPoint(b, (s32)s00_47D[0], (s32)s60_47D[1]);
     obj = Screen_CreatePanel(arg0, 0);
-    M2C_FIELD(arg0, void **, 0xE0) = obj;
+    ((LifeFamilyCard *)arg0)->unkE0 = obj;
     if (M2C_FIELD(arg1, s32 *, 0) == 3) {
         Panel_SetPalette(obj, 2);
     } else if (M2C_FIELD(arg1, s32 *, 0) == 1) {
@@ -363,10 +377,10 @@ extern "C" void LifeFamilyCard_BuildPanel(void *arg0, void *arg1) {
     } else {
         Panel_SetPalette(obj, 6);
     }
-    Pane_SetRoot(M2C_FIELD(arg0, void **, 0xE0), 0);
-    M2C_FIELD(arg0, VObj47D2D4 **, 0xE0)->vf3C(b[0] - a[0], b[1] - a[1]);
-    Pane_SetPos(M2C_FIELD(arg0, void **, 0xE0), a);
-    M2C_FIELD(arg0, VObj47D2D4 **, 0xE0)->vf10(1);
+    Pane_SetRoot(((LifeFamilyCard *)arg0)->unkE0, 0);
+    ((VObj47D2D4 *)((LifeFamilyCard *)arg0)->unkE0)->vf3C(b[0] - a[0], b[1] - a[1]);
+    Pane_SetPos(((LifeFamilyCard *)arg0)->unkE0, a);
+    ((VObj47D2D4 *)((LifeFamilyCard *)arg0)->unkE0)->vf10(1);
 }
 #pragma cplusplus on
 #pragma use_lmw_stmw on
@@ -380,14 +394,14 @@ extern "C" void LifeFamilyCard_Refresh(void *selfv, void *dv) {
     age = 2007 - (((D47DC08 *)dv)->year + 1900);
     Layout_LoadPoint(v, s00_47D[0], s78_47D[0]);
     if (((D47DC08 *)dv)->type == 3) {
-        Picture_Load((u8 *)selfv + 0x300, s00_47D[0], s30_47D[0]);
+        Picture_Load(((LifeFamilyCard *)selfv)->obj300, s00_47D[0], s30_47D[0]);
     } else if (((D47DC08 *)dv)->type == 1) {
-        Picture_Load((u8 *)selfv + 0x300, s00_47D[0], s34_47D[((D47DC08 *)dv)->x1d]);
+        Picture_Load(((LifeFamilyCard *)selfv)->obj300, s00_47D[0], s34_47D[((D47DC08 *)dv)->x1d]);
     } else {
-        Picture_Load((u8 *)selfv + 0x300, s00_47D[0], s48_47D[((D47DC08 *)dv)->x1d]);
+        Picture_Load(((LifeFamilyCard *)selfv)->obj300, s00_47D[0], s48_47D[((D47DC08 *)dv)->x1d]);
     }
-    Pane_SetPos((u8 *)selfv + 0x300, v);
-    ((O47DC08 *)((u8 *)selfv + 0x300))->v10(1);
+    Pane_SetPos(((LifeFamilyCard *)selfv)->obj300, v);
+    ((O47DC08 *)(((LifeFamilyCard *)selfv)->obj300))->v10(1);
     Layout_LoadPoint(v, s00_47D[0], s7C_47D[0]);
     if (((D47DC08 *)dv)->type == 3) {
         Picture_Load(((u8 *)selfv) + 0x200, s04_47D[0], LifeFace_GetWife(((D47DC08 *)dv)->x1c));
@@ -412,23 +426,23 @@ extern "C" void LifeFamilyCard_Refresh(void *selfv, void *dv) {
             Picture_Load(((u8 *)selfv) + 0x200, s04_47D[0], LifeFace_GetAdultDaughter(((D47DC08 *)dv)->x1c));
         }
     }
-    Pane_SetPos((u8 *)selfv + 0x200, v);
-    ((O47DC08 *)((u8 *)selfv + 0x200))->v10(1);
+    Pane_SetPos(((LifeFamilyCard *)selfv)->obj200, v);
+    ((O47DC08 *)(((LifeFamilyCard *)selfv)->obj200))->v10(1);
     Layout_LoadPoint(v, s00_47D[0], s68_47D[0]);
-    NumberText_SetValue(*(void **)((u8 *)selfv + 0xE8), ((D47DC08 *)dv)->year, 1, 0);
-    Pane_SetPos(*(void **)((u8 *)selfv + 0xE8), v);
+    NumberText_SetValue(((LifeFamilyCard *)selfv)->unkE8, ((D47DC08 *)dv)->year, 1, 0);
+    Pane_SetPos(((LifeFamilyCard *)selfv)->unkE8, v);
     Layout_LoadPoint(v, s00_47D[0], s68_47D[1]);
-    NumberText_SetValue(*(void **)((u8 *)selfv + 0xEC), ((D47DC08 *)dv)->month, 1, 0);
-    Pane_SetPos(*(void **)((u8 *)selfv + 0xEC), v);
+    NumberText_SetValue(((LifeFamilyCard *)selfv)->unkEC, ((D47DC08 *)dv)->month, 1, 0);
+    Pane_SetPos(((LifeFamilyCard *)selfv)->unkEC, v);
     Layout_LoadPoint(v, s00_47D[0], s68_47D[2]);
-    NumberText_SetValue(*(void **)((u8 *)selfv + 0xF0), ((D47DC08 *)dv)->day, 1, 0);
-    Pane_SetPos(*(void **)((u8 *)selfv + 0xF0), v);
+    NumberText_SetValue(((LifeFamilyCard *)selfv)->unkF0, ((D47DC08 *)dv)->day, 1, 0);
+    Pane_SetPos(((LifeFamilyCard *)selfv)->unkF0, v);
     Layout_LoadPoint(v, s00_47D[0], s68_47D[0]);
-    NumberText_SetValue(*(void **)((u8 *)selfv + 0xE8), ((D47DC08 *)dv)->year + 1900, 1, 0);
-    Pane_SetPos(*(void **)((u8 *)selfv + 0xE8), v);
+    NumberText_SetValue(((LifeFamilyCard *)selfv)->unkE8, ((D47DC08 *)dv)->year + 1900, 1, 0);
+    Pane_SetPos(((LifeFamilyCard *)selfv)->unkE8, v);
     Layout_LoadPoint(v, s00_47D[0], s68_47D[3]);
-    NumberText_SetValue(*(void **)((u8 *)selfv + 0xF4), age, 1, 0);
-    Pane_SetPos(*(void **)((u8 *)selfv + 0xF4), v);
+    NumberText_SetValue(((LifeFamilyCard *)selfv)->unkF4, age, 1, 0);
+    Pane_SetPos(((LifeFamilyCard *)selfv)->unkF4, v);
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset

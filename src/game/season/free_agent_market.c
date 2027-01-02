@@ -195,6 +195,22 @@ extern s32 RosterPlan_GetRole(void *, void *);
 #pragma dont_inline on
 #pragma dont_inline reset
 
+typedef struct BracketSegment {
+    /* 0000 */ u8 pad0[0xF0];
+    /* 00F0 */ f32 unkF0;
+    /* 00F4 */ f32 unkF4;
+    /* 00F8 */ f32 unkF8;
+    /* 00FC */ f32 unkFC;
+    /* 0100 */ void *unk100;
+    /* 0104 */ void *unk104;
+    /* 0108 */ void *unk108;
+    /* 010C */ u8 pad10C[0x4];
+    /* 0110 */ f32 unk110;
+    /* 0114 */ f32 unk114;
+    /* 0118 */ f32 unk118;
+    /* 011C */ f32 unk11C;
+    /* 0120 */ f32 unk120;
+} BracketSegment;
 #pragma dont_inline on
 #pragma cplusplus on
 extern "C" void Contract_CountFutureFreeAgents(u8 *arg0);
@@ -247,9 +263,9 @@ extern "C" void *BracketSegment_Destroy(void *arg0, s32 arg1) {
                 *(VObjDel44E4D4 **)((u8 *)arg0 + off + 0x104) = 0;
             }
         }
-        if (*(VObjDel44E4D4 **)((u8 *)arg0 + 0x100)) {
-            delete *(VObjDel44E4D4 **)((u8 *)arg0 + 0x100);
-            *(VObjDel44E4D4 **)((u8 *)arg0 + 0x100) = 0;
+        if (((VObjDel44E4D4 *)((BracketSegment *)arg0)->unk100)) {
+            delete ((VObjDel44E4D4 *)((BracketSegment *)arg0)->unk100);
+            *(VObjDel44E4D4 **)((u8 *)&((BracketSegment *)arg0)->unk100) = 0;
         }
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -304,15 +320,15 @@ extern s32 SeasonLayout_MeasurePictureStripWidth();
 
 extern "C" void BracketSegment_Build(void *arg0) {
     u32 i;
-    M2C_FIELD(arg0, void **, 0x100) = Node_AddChild(arg0);
+    ((BracketSegment *)arg0)->unk100 = Node_AddChild(arg0);
     for (i = 0; i < 2; i++) {
-        Obj5C9E40 *q = (Obj5C9E40 *)BracketPiece_New(M2C_FIELD(arg0, void **, 0x100));
+        Obj5C9E40 *q = (Obj5C9E40 *)BracketPiece_New(((BracketSegment *)arg0)->unk100);
         ((void **)arg0)[0x41 + i] = q;
         Pane_SetRoot(q, 0);
         q->vf10(0);
     }
-    BracketPiece_GetPictureData(M2C_FIELD(arg0, void **, 0x104));
-    M2C_FIELD(arg0, f32 *, 0x120) = SeasonLayout_MeasurePictureStripWidth();
+    BracketPiece_GetPictureData(((BracketSegment *)arg0)->unk104);
+    ((BracketSegment *)arg0)->unk120 = SeasonLayout_MeasurePictureStripWidth();
 }
 
 #pragma cplusplus on
@@ -325,19 +341,19 @@ extern "C" void BracketSegment_PlaceFirst(u8 *arg0, s32 arg1, s32 arg2) {
     f32 b[4] __attribute__((aligned(16)));
     f32 d[4] __attribute__((aligned(16)));
     SeasonLayout_GetPicturePosition(a, FILE_season_playoff, lbl_1_data_150560[0]);
-    *(f32 *)(arg0 + 0xF0) = a[0];
-    *(f32 *)(arg0 + 0xF4) = a[1];
-    *(f32 *)(arg0 + 0xF8) = a[2];
-    *(f32 *)(arg0 + 0xFC) = a[3];
+    ((BracketSegment *)arg0)->unkF0 = a[0];
+    ((BracketSegment *)arg0)->unkF4 = a[1];
+    ((BracketSegment *)arg0)->unkF8 = a[2];
+    ((BracketSegment *)arg0)->unkFC = a[3];
     SeasonLayout_GetPicturePosition(b, FILE_season_playoff, lbl_1_data_150560[arg1]);
-    Vec_Subtract(c, b, arg0 + 0xF0);
-    Pane_SetPos(*(void **)(arg0 + 0x100), c);
-    *(f32 *)(arg0 + 0x114) = SeasonLayout_GetMarkerHeight(FILE_season_playoff, lbl_1_data_150528[0], lbl_1_data_150528[1]);
-    *(f32 *)(arg0 + 0x11C) = *(f32 *)(arg0 + 0x114) / *(f32 *)(arg0 + 0x120);
+    Vec_Subtract(c, b, (u8 *)&((BracketSegment *)arg0)->unkF0);
+    Pane_SetPos(((BracketSegment *)arg0)->unk100, c);
+    ((BracketSegment *)arg0)->unk114 = SeasonLayout_GetMarkerHeight(FILE_season_playoff, lbl_1_data_150528[0], lbl_1_data_150528[1]);
+    ((BracketSegment *)arg0)->unk11C = ((BracketSegment *)arg0)->unk114 / ((BracketSegment *)arg0)->unk120;
     SeasonLayout_GetPicturePosition(d, FILE_season_playoff, lbl_1_data_150590[arg2]);
-    Pane_SetPos(*(void **)(arg0 + 0x108), d);
+    Pane_SetPos(((BracketSegment *)arg0)->unk108, d);
     if ((u32)(arg1 - 2) <= 1) {
-        BracketPiece_SetFlipY(*(void **)(arg0 + 0x108), 1);
+        BracketPiece_SetFlipY(((BracketSegment *)arg0)->unk108, 1);
     }
 }
 
@@ -354,50 +370,50 @@ extern "C" void BracketSegment_Place(u8 *arg0, s32 arg1, s32 arg2) {
         pos = lbl_1_data_150598;
         f32 v[4] __attribute__((aligned(16)));
         SeasonLayout_GetPicturePosition(v, FILE_season_playoff, lbl_1_data_150570[0]);
-        *(f32 *)(arg0 + 0xF0) = v[0];
-        *(f32 *)(arg0 + 0xF4) = v[1];
-        *(f32 *)(arg0 + 0xF8) = v[2];
-        *(f32 *)(arg0 + 0xFC) = v[3];
+        ((BracketSegment *)arg0)->unkF0 = v[0];
+        ((BracketSegment *)arg0)->unkF4 = v[1];
+        ((BracketSegment *)arg0)->unkF8 = v[2];
+        ((BracketSegment *)arg0)->unkFC = v[3];
     } else {
         ends = lbl_1_data_150558;
         pos = lbl_1_data_1505A0;
         f32 v[4] __attribute__((aligned(16)));
         SeasonLayout_GetPicturePosition(v, FILE_season_playoff, lbl_1_data_150570[4]);
-        *(f32 *)(arg0 + 0xF0) = v[0];
-        *(f32 *)(arg0 + 0xF4) = v[1];
-        *(f32 *)(arg0 + 0xF8) = v[2];
-        *(f32 *)(arg0 + 0xFC) = v[3];
+        ((BracketSegment *)arg0)->unkF0 = v[0];
+        ((BracketSegment *)arg0)->unkF4 = v[1];
+        ((BracketSegment *)arg0)->unkF8 = v[2];
+        ((BracketSegment *)arg0)->unkFC = v[3];
     }
     f32 c[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
     SeasonLayout_GetPicturePosition(b, FILE_season_playoff, lbl_1_data_150570[arg1]);
-    Vec_Subtract(c, b, arg0 + 0xF0);
-    Pane_SetPos(*(void **)(arg0 + 0x100), c);
-    *(f32 *)(arg0 + 0x110) = SeasonLayout_GetMarkerWidth(FILE_season_playoff, ends[0][0], ends[0][1]);
-    *(f32 *)(arg0 + 0x114) = SeasonLayout_GetMarkerHeight(FILE_season_playoff, ends[1][0], ends[1][1]);
-    *(f32 *)(arg0 + 0x118) = *(f32 *)(arg0 + 0x110) / *(f32 *)(arg0 + 0x120);
-    *(f32 *)(arg0 + 0x11C) = *(f32 *)(arg0 + 0x114) / *(f32 *)(arg0 + 0x120);
+    Vec_Subtract(c, b, (u8 *)&((BracketSegment *)arg0)->unkF0);
+    Pane_SetPos(((BracketSegment *)arg0)->unk100, c);
+    ((BracketSegment *)arg0)->unk110 = SeasonLayout_GetMarkerWidth(FILE_season_playoff, ends[0][0], ends[0][1]);
+    ((BracketSegment *)arg0)->unk114 = SeasonLayout_GetMarkerHeight(FILE_season_playoff, ends[1][0], ends[1][1]);
+    ((BracketSegment *)arg0)->unk118 = ((BracketSegment *)arg0)->unk110 / ((BracketSegment *)arg0)->unk120;
+    ((BracketSegment *)arg0)->unk11C = ((BracketSegment *)arg0)->unk114 / ((BracketSegment *)arg0)->unk120;
     p = arg0;
     for (i = 0; i < 2; i++) {
         f32 v[4] __attribute__((aligned(16)));
         SeasonLayout_GetPicturePosition(v, FILE_season_playoff, **ends);
-        Pane_SetPos(*(void **)(p + 0x104), v);
+        Pane_SetPos(((BracketSegment *)p)->unk104, v);
         ends++;
         p += 4;
     }
     if (arg2 == 1) {
         f32 v[4] __attribute__((aligned(16)));
         SeasonLayout_GetPicturePosition(v, FILE_season_playoff, pos[arg2]);
-        Pane_SetPos(*(void **)(arg0 + 0x104), v);
+        Pane_SetPos(((BracketSegment *)arg0)->unk104, v);
     } else if (arg2 == 0) {
         f32 v[4] __attribute__((aligned(16)));
         SeasonLayout_GetPicturePosition(v, FILE_season_playoff, pos[arg2]);
-        Pane_SetPos(*(void **)(arg0 + 0x104), v);
-        BracketPiece_SetFlipX(*(void **)(arg0 + 0x104), 1);
+        Pane_SetPos(((BracketSegment *)arg0)->unk104, v);
+        BracketPiece_SetFlipX(((BracketSegment *)arg0)->unk104, 1);
     }
     if (arg1 == 2 || arg1 == 3 || arg1 == 5) {
-        BracketPiece_SetFlipY(*(void **)(arg0 + 0x108), 1);
-        Pane_AddY(*(void **)(arg0 + 0x108), -*(f32 *)(arg0 + 0x120));
+        BracketPiece_SetFlipY(((BracketSegment *)arg0)->unk108, 1);
+        Pane_AddY(((BracketSegment *)arg0)->unk108, -((BracketSegment *)arg0)->unk120);
     }
 }
 #pragma cplusplus reset
@@ -443,19 +459,19 @@ void fn_1_5CA404(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void BracketSegment_GrowAcross(u8 *arg0) {
-    Pane_AddScaleX(*(void **)(arg0 + 0x104), (*(const f32 *)lbl_1_rodata_3D180));
-    if (Pane_GetScaleX(*(void **)(arg0 + 0x104)) >= *(f32 *)(arg0 + 0x118)) {
-        (*(Virt5CA408 **)(arg0 + 0x108))->v2(1);
-        Pane_SetScaleX(*(void **)(arg0 + 0x104), *(f32 *)(arg0 + 0x118));
+    Pane_AddScaleX(((BracketSegment *)arg0)->unk104, (*(const f32 *)lbl_1_rodata_3D180));
+    if (Pane_GetScaleX(((BracketSegment *)arg0)->unk104) >= ((BracketSegment *)arg0)->unk118) {
+        (((Virt5CA408 *)((BracketSegment *)arg0)->unk108))->v2(1);
+        Pane_SetScaleX(((BracketSegment *)arg0)->unk104, ((BracketSegment *)arg0)->unk118);
         *(Pmf5CA408 *)(arg0 + 0xDC) = (*(Pmf5CA408 *)lbl_1_data_1505D8);
     }
 }
 #pragma cplusplus reset
 
 void BracketSegment_GrowDown(u8 *arg0) {
-    Pane_AddScaleY(*(void **)(arg0 + 0x108), (*(const f32 *)lbl_1_rodata_3D180));
-    if (Pane_GetScaleY(*(void **)(arg0 + 0x108)) >= *(f32 *)(arg0 + 0x11C)) {
-        Pane_SetScaleY(*(void **)(arg0 + 0x108), *(f32 *)(arg0 + 0x11C));
+    Pane_AddScaleY(((BracketSegment *)arg0)->unk108, (*(const f32 *)lbl_1_rodata_3D180));
+    if (Pane_GetScaleY(((BracketSegment *)arg0)->unk108) >= ((BracketSegment *)arg0)->unk11C) {
+        Pane_SetScaleY(((BracketSegment *)arg0)->unk108, ((BracketSegment *)arg0)->unk11C);
         *(Pmf5CA408 *)(arg0 + 0xDC) = (*(Pmf5CA408 *)lbl_1_data_1505E4);
         arg0[0x124] = 0;
         Sound_PlayEffect(Engine_GetSound(), 0x21BC);
@@ -471,6 +487,10 @@ void fn_1_5CA524(void *arg0, void *arg1) {
     }
 }
 
+typedef struct FreeAgentNeeds {
+    /* 0000 */ u8 pad0[0x78];
+    /* 0078 */ u8 obj78[0x4];
+} FreeAgentNeeds;
 void *FreeAgentNeeds_Create(void *arg0) {
     typedef struct { u8 pad[0x78]; u8 m78[4]; } Obj;
     extern void *RosterIdList_Create(void *);
@@ -498,7 +518,7 @@ int fn_1_5CA5D0(void *arg0) {
 }
 
 s32 FreeAgentNeeds_CountReplaced(u8 *arg0) {
-    return NumberMap_GetCount(arg0 + 0x78);
+    return NumberMap_GetCount(((FreeAgentNeeds *)arg0)->obj78);
 }
 
 #pragma dont_inline on
@@ -516,20 +536,29 @@ void *RosterIdList_Destroy(void *, int);
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 
+typedef struct FreeAgentMarket {
+    /* 0000 */ u8 pad0[0x4C24];
+    /* 4C24 */ u8 obj4C24[0x1100];
+    /* 5D24 */ u8 obj5D24[0x10];
+    /* 5D34 */ u8 obj5D34[0x10];
+    /* 5D44 */ u8 obj5D44[0x1ADC];
+    /* 7820 */ u8 obj7820[0x1ADC];
+    /* 92FC */ u8 obj92FC[0x4];
+} FreeAgentMarket;
 void *FreeAgentMarket_Create(void *arg0) {
     PlayerOffers_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_150630);
-    __construct_array((u8 *)arg0 + 0x4C24, FreeAgentNeeds_Create, FreeAgentNeeds_Destroy, 0x88, 0x20);
-    FreeAgentMap_Create((u8 *)arg0 + 0x5D24);
-    FreeAgentMap_Create((u8 *)arg0 + 0x5D34);
-    PlayerRanking_Create((s32)((u8 *)arg0 + 0x5D44));
-    PlayerRanking_Create((s32)((u8 *)arg0 + 0x7820));
+    __construct_array(((FreeAgentMarket *)arg0)->obj4C24, FreeAgentNeeds_Create, FreeAgentNeeds_Destroy, 0x88, 0x20);
+    FreeAgentMap_Create(((FreeAgentMarket *)arg0)->obj5D24);
+    FreeAgentMap_Create(((FreeAgentMarket *)arg0)->obj5D34);
+    PlayerRanking_Create((s32)(((FreeAgentMarket *)arg0)->obj5D44));
+    PlayerRanking_Create((s32)(((FreeAgentMarket *)arg0)->obj7820));
     return arg0;
 }
 
 void *FreeAgentNeeds_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        NumberMap_Destroy((u8 *)arg0 + 0x78, -1);
+        NumberMap_Destroy(((FreeAgentNeeds *)arg0)->obj78, -1);
         RosterIdList_Destroy(arg0, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -540,11 +569,11 @@ void *FreeAgentNeeds_Destroy(void *arg0, s32 arg1) {
 
 void *FreeAgentMarket_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        PlayerRanking_Destroy((u8 *)arg0 + 0x7820, -1);
-        PlayerRanking_Destroy((u8 *)arg0 + 0x5D44, -1);
-        FreeAgentMap_Destroy((u8 *)arg0 + 0x5D34, -1);
-        FreeAgentMap_Destroy((u8 *)arg0 + 0x5D24, -1);
-        __destroy_arr((u8 *)arg0 + 0x4C24, FreeAgentNeeds_Destroy, 0x88, 0x20);
+        PlayerRanking_Destroy(((FreeAgentMarket *)arg0)->obj7820, -1);
+        PlayerRanking_Destroy(((FreeAgentMarket *)arg0)->obj5D44, -1);
+        FreeAgentMap_Destroy(((FreeAgentMarket *)arg0)->obj5D34, -1);
+        FreeAgentMap_Destroy(((FreeAgentMarket *)arg0)->obj5D24, -1);
+        __destroy_arr(((FreeAgentMarket *)arg0)->obj4C24, FreeAgentNeeds_Destroy, 0x88, 0x20);
         PlayerOffers_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -558,7 +587,7 @@ void FreeAgentMarket_LoadRows(u8 *arg0, void *arg1, void *arg2) {
     int end;
     void *a;
     void *b;
-    FreeAgentMap_GetCount(arg0 + 0x5D24);
+    FreeAgentMap_GetCount(((FreeAgentMarket *)arg0)->obj5D24);
     FreeAgentMap_Clear(arg0 + 0x5D24);
     for (RosterRowIter_Copy(&it, arg1); RosterRowIter_AreDifferent(&it, arg2); RosterRowIter_Next((s32 *)&it)) {
         a = RosterRowIter_Get(&it);
@@ -603,7 +632,7 @@ void RosterRowIter_Next(s32 *arg0) {
 void *FreeAgentMarket_FindRow(u8 *arg0, u32 arg1) {
     int it;
     int end;
-    for (FreeAgentMap_Begin(&it, arg0 + 0x5D24); FreeAgentMap_End(&end, arg0 + 0x5D24), FreeAgentMapIter_AreDifferent(&it, &end); FreeAgentMapIter_Next(&it)) {
+    for (FreeAgentMap_Begin(&it, ((FreeAgentMarket *)arg0)->obj5D24); FreeAgentMap_End(&end, arg0 + 0x5D24), FreeAgentMapIter_AreDifferent(&it, &end); FreeAgentMapIter_Next(&it)) {
         if (arg1 == *(u16 *)FreeAgentMapIter_GetNode(&it)) {
             return (u8 *)FreeAgentMapIter_GetNode(&it) + 4;
         }
@@ -677,7 +706,7 @@ void FreeAgentMarket_ListRows(u8 *arg0, void *arg1) {
     int it;
     int end;
     fn_1_81B80(arg1);
-    for (FreeAgentMap_Begin(&it, arg0 + 0x5D24); FreeAgentMap_End(&end, arg0 + 0x5D24), FreeAgentMapIter_AreDifferent(&it, &end); FreeAgentMapIter_Next(&it)) {
+    for (FreeAgentMap_Begin(&it, ((FreeAgentMarket *)arg0)->obj5D24); FreeAgentMap_End(&end, arg0 + 0x5D24), FreeAgentMapIter_AreDifferent(&it, &end); FreeAgentMapIter_Next(&it)) {
         fn_1_81B84(arg1, (u8 *)FreeAgentMapIter_GetNode(&it) + 4);
     }
 }
@@ -719,7 +748,7 @@ void FreeAgentMarket_MakeOffers(u8 *arg0) {
     FreeAgentMarket_AddNewFreeAgents(arg0);
     NumberMap_Create(a);
     NumberMap_Create(b);
-    for (FreeAgentMap_Begin(&it, arg0 + 0x5D24); FreeAgentMap_End(&end, arg0 + 0x5D24), FreeAgentMapIter_AreDifferent(&it, &end); FreeAgentMapIter_Next(&it)) {
+    for (FreeAgentMap_Begin(&it, ((FreeAgentMarket *)arg0)->obj5D24); FreeAgentMap_End(&end, arg0 + 0x5D24), FreeAgentMapIter_AreDifferent(&it, &end); FreeAgentMapIter_Next(&it)) {
         v = *(u16 *)(FreeAgentMapIter_GetNode(&it) + 0x10);
         if (RosterRow_HasNewTeam((u8 *)(FreeAgentMapIter_GetNode(&it) + 4)) == 0) {
             *(s32 *)(FreeAgentMapIter_GetNode(&it) + 0x1C) = 0;
@@ -768,7 +797,7 @@ void *NumberMap_Assign(u8 *, void *);
 extern s32 FreeAgentMarket_PickFielder(u8 *, void *);
 extern void FreeAgentMarket_PickPitcher(void *, void *);
 s32 FreeAgentMarket_HasYearRoom(void *arg0, s32 arg1) {
-    return ((s32 *)((u8 *)arg0 + 0x92FC))[arg1] < 500;
+    return ((s32 *)(((FreeAgentMarket *)arg0)->obj92FC))[arg1] < 500;
 }
 
 #pragma dont_inline on
@@ -866,7 +895,7 @@ void Contract_CountFutureFreeAgents(u8 *arg0) {
 s32 fn_1_5CB2E0(s32);
 void *FreeAgentNeeds_Copy(void *arg0, void *arg1) {
     fn_1_5CB2E0((s32)arg0);
-    NumberMap_Assign((u8 *)arg0 + 0x78, (u8 *)arg1 + 0x78);
+    NumberMap_Assign(((FreeAgentNeeds *)arg0)->obj78, (u8 *)arg1 + 0x78);
     return arg0;
 }
 
@@ -990,7 +1019,7 @@ void FreeAgentMarket_AddOffer(u8 *arg0, u16 id, void *arg2) {
         void *m = ((void *(*)(void))RosterPlan_GetShared)();
         void *t = ((void *(*)(void))RosterPlan_GetTeam)();
         s32 r;
-        ((void (*)(int *, void *, void *))FreeAgentMap_Find)(&obj, arg0 + 0x5D24, &id);
+        ((void (*)(int *, void *, void *))FreeAgentMap_Find)(&obj, ((FreeAgentMarket *)arg0)->obj5D24, &id);
         ((void (*)(void *, void *, s32))RosterRow_SetOfferingTeam)((u8 *)FreeAgentMapIter_GetNode(&obj) + 4, t, 1);
         r = RosterPlan_GetRole(m, arg2);
         if (r >= 1 && r <= 8) {
@@ -1007,9 +1036,9 @@ void FreeAgentMarket_AddOffer(u8 *arg0, u16 id, void *arg2) {
             ((void (*)(void *, void *, s32))RosterRow_SetTeamRole)((u8 *)FreeAgentMapIter_GetNode(&obj) + 4, t, 4);
         }
         if (((int (*)(u16))PlayerTable_IsFielder)(id)) {
-            PlayerSearch_RemoveCandidate(arg0 + 0x5D44, id);
+            PlayerSearch_RemoveCandidate(((FreeAgentMarket *)arg0)->obj5D44, id);
         } else {
-            PlayerSearch_RemoveCandidate(arg0 + 0x7820, id);
+            PlayerSearch_RemoveCandidate(((FreeAgentMarket *)arg0)->obj7820, id);
         }
     }
 }
@@ -1118,7 +1147,7 @@ extern "C" void *FreeAgentMarket_FindBatter(u8 *arg0, s32 arg1, s32 arg2, s32 ar
     void *manager = RosterPlan_GetShared();
     void *result = 0;
     void *entry;
-    CObj5CBC04 *obj = (CObj5CBC04 *)(arg0 + 0x5D44);
+    CObj5CBC04 *obj = (CObj5CBC04 *)(((FreeAgentMarket *)arg0)->obj5D44);
 
     obj->vf0C();
     PlayerSearch_SetPositionFilter(arg0 + 0x5D44, arg1);
@@ -1137,7 +1166,7 @@ extern "C" void *FreeAgentMarket_FindPitcher(u8 *arg0, s32 arg1, s32 arg2, s32 a
     void *r31 = RosterPlan_GetShared();
     void *r30 = 0;
     void *r6;
-    CObj5CBC04 *o = (CObj5CBC04 *)(arg0 + 0x7820);
+    CObj5CBC04 *o = (CObj5CBC04 *)(((FreeAgentMarket *)arg0)->obj7820);
     o->vf0C();
     switch (arg2) {
     case 15:
@@ -1233,9 +1262,13 @@ void FreeAgentMapIter_Set(int* arg0, int arg1) { *arg0 = arg1; }
 
 int FreeAgentTree_GetCount(int* arg0) { return arg0[1]; }
 
+typedef struct FreeAgentTree {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ s32 unk4;
+} FreeAgentTree;
 void FreeAgentTree_Init(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((FreeAgentTree *)arg0)->unk0 = 0;
+    ((FreeAgentTree *)arg0)->unk4 = 0;
 }
 
 extern void FreeAgentTree_Clear(void *);

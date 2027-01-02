@@ -162,42 +162,92 @@ extern "C" void *SeasonPracticeMen_New(void *arg0) {
 }
 #pragma cplusplus reset
 
+typedef struct SeasonPracticeMen {
+    /* 0000 */ u8 pad0[0x40];
+    /* 0040 */ u8 obj40[0x10];
+    /* 0050 */ void *unk50;
+    /* 0054 */ s32 unk54;
+    /* 0058 */ u8 pad58[0x8];
+    /* 0060 */ u8 obj60[0x20];
+    /* 0080 */ s32 unk80;
+    /* 0084 */ u8 obj84[0x68];
+    /* 00EC */ u8 objEC[0x34];
+    /* 0120 */ u8 obj120[0x38];
+    /* 0158 */ void *unk158;
+    /* 015C */ s32 unk15C;
+    /* 0160 */ u8 pad160[0x4];
+    /* 0164 */ s32 unk164;
+    /* 0168 */ u8 pad168[0x8];
+    /* 0170 */ u8 unk170;
+    /* 0171 */ u8 pad171[0x107];
+    /* 0278 */ void *unk278;
+    /* 027C */ s32 unk27C;
+    /* 0280 */ u8 pad280[0x4];
+    /* 0284 */ s32 unk284;
+    /* 0288 */ u8 pad288[0x110];
+    /* 0398 */ void *unk398;
+    /* 039C */ s32 unk39C;
+    /* 03A0 */ u8 pad3A0[0x4];
+    /* 03A4 */ s32 unk3A4;
+    /* 03A8 */ u8 pad3A8[0x110];
+    /* 04B8 */ void *unk4B8;
+    /* 04BC */ s32 unk4BC;
+    /* 04C0 */ u8 pad4C0[0x4];
+    /* 04C4 */ s32 unk4C4;
+    /* 04C8 */ u8 pad4C8[0x18];
+    /* 04E0 */ u8 unk4E0;
+} SeasonPracticeMen;
 /* Readies the four places of the practice scene of the season. */
 void *SeasonPracticeMen_Create(void *arg0) {
     u8 *p = arg0;
     UpdateTask_Create(arg0);
     *(void **)p = ((u32 *)lbl_1_data_161850);
-    Math_ClearVec4(p + 0x40);
-    *(s32 *)(p + 0x50) = 0;
-    *(s32 *)(p + 0x54) = 0;
-    __construct_array(p + 0x60, SeasonPracticeMan_Create, SeasonPracticeMan_Destroy, 0x120, 4);
-    *(u8 *)(p + 0x4E0) = 0;
+    Math_ClearVec4(((SeasonPracticeMen *)p)->obj40);
+    *(s32 *)((u8 *)&((SeasonPracticeMen *)p)->unk50) = 0;
+    ((SeasonPracticeMen *)p)->unk54 = 0;
+    __construct_array(((SeasonPracticeMen *)p)->obj60, SeasonPracticeMan_Create, SeasonPracticeMan_Destroy, 0x120, 4);
+    ((SeasonPracticeMen *)p)->unk4E0 = 0;
     return arg0;
 }
 
+typedef struct SeasonPracticeMan {
+    /* 0000 */ u8 pad0[0x10];
+    /* 0010 */ u8 obj10[0x10];
+    /* 0020 */ s32 unk20;
+    /* 0024 */ u8 obj24[0x68];
+    /* 008C */ u8 obj8C[0x6C];
+    /* 00F8 */ s32 unkF8;
+    /* 00FC */ s32 unkFC;
+    /* 0100 */ u8 pad100[0x4];
+    /* 0104 */ s32 unk104;
+    /* 0108 */ s32 unk108;
+    /* 010C */ s32 unk10C;
+    /* 0110 */ u8 unk110;
+    /* 0111 */ u8 unk111;
+} SeasonPracticeMan;
 /* Readies one of the people of the practice scene. */
 void *SeasonPracticeMan_Create(void *arg0) {
     u8 *p = arg0;
     *(f32 *)p = 1.0f;
-    Math_ClearVec4(p + 0x10);
-    *(s32 *)(p + 0x20) = 3;
-    MenuBatterAnim_Create(p + 0x24);
-    MenuPitcherAnim_Create(p + 0x8C);
-    *(s32 *)(p + 0xF8) = 0;
-    *(s32 *)(p + 0xFC) = 0;
-    *(s32 *)(p + 0x104) = 0;
-    *(s32 *)(p + 0x108) = 0;
-    *(s32 *)(p + 0x10C) = 0;
-    *(u8 *)(p + 0x110) = 0;
-    *(u8 *)(p + 0x111) = 0;
+    Math_ClearVec4(((SeasonPracticeMan *)p)->obj10);
+    ((SeasonPracticeMan *)p)->unk20 = 3;
+    MenuBatterAnim_Create(((SeasonPracticeMan *)p)->obj24);
+    MenuPitcherAnim_Create(((SeasonPracticeMan *)p)->obj8C);
+    ((SeasonPracticeMan *)p)->unkF8 = 0;
+    ((SeasonPracticeMan *)p)->unkFC = 0;
+    ((SeasonPracticeMan *)p)->unk104 = 0;
+    ((SeasonPracticeMan *)p)->unk108 = 0;
+    ((SeasonPracticeMan *)p)->unk10C = 0;
+    ((SeasonPracticeMan *)p)->unk110 = 0;
+    ((SeasonPracticeMan *)p)->unk111 = 0;
     return arg0;
 }
 
 /* Puts away one of the people of the practice scene. */
 void *SeasonPracticeMan_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        MenuPitcherAnim_Destroy((u8 *)arg0 + 0x8c, -1);
-        MenuBatterAnim_Destroy((u8 *)arg0 + 0x24, -1);
+        MenuPitcherAnim_Destroy(((SeasonPracticeMan *)arg0)->obj8C, -1);
+        MenuBatterAnim_Destroy(((SeasonPracticeMan *)arg0)->obj24, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -208,7 +258,7 @@ void *SeasonPracticeMan_Destroy(void *arg0, int arg1) {
 /* Puts away the people of the practice scene of the season. */
 void *SeasonPracticeMen_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        __destroy_arr((u8 *)arg0 + 0x60, SeasonPracticeMan_Destroy, 0x120, 4);
+        __destroy_arr(((SeasonPracticeMen *)arg0)->obj60, SeasonPracticeMan_Destroy, 0x120, 4);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -234,21 +284,21 @@ void SeasonPracticeMen_SetModels(void *arg0, void *arg1, void *arg2, void *arg3,
     u8 *q;
     s32 j;
     p = arg0;
-    *(void **)((u8 *)arg0 + 0x50) = arg1;
-    *(void **)((u8 *)arg0 + 0x158) = arg2;
-    *(void **)((u8 *)arg0 + 0x278) = arg3;
-    *(void **)((u8 *)arg0 + 0x398) = arg4;
-    *(void **)((u8 *)arg0 + 0x4B8) = arg5;
+    ((SeasonPracticeMen *)arg0)->unk50 = arg1;
+    ((SeasonPracticeMen *)arg0)->unk158 = arg2;
+    ((SeasonPracticeMen *)arg0)->unk278 = arg3;
+    ((SeasonPracticeMen *)arg0)->unk398 = arg4;
+    ((SeasonPracticeMen *)arg0)->unk4B8 = arg5;
     for (i = 0; i < 4; i++) {
-        SeasonPracticeMen_StartMotion(arg0, *(void **)(p + 0x158), 0xD);
+        SeasonPracticeMen_StartMotion(arg0, ((SeasonPracticeMen *)p)->unk158, 0xD);
         p += 0x120;
     }
-    q = (u8 *)arg0 + 0x84;
-    r = (u8 *)arg0 + 0xEC;
+    q = ((SeasonPracticeMen *)arg0)->obj84;
+    r = ((SeasonPracticeMen *)arg0)->objEC;
     for (j = 0; j < 4; j++) {
-        MenuBatterAnim_SetModel(q, *(void **)((u8 *)arg0 + 0x158));
-        MenuPitcherAnim_SetModel(r, *(void **)((u8 *)arg0 + 0x158));
-        arg0 = (u8 *)arg0 + 0x120;
+        MenuBatterAnim_SetModel(q, ((SeasonPracticeMen *)arg0)->unk158);
+        MenuPitcherAnim_SetModel(r, ((SeasonPracticeMen *)arg0)->unk158);
+        arg0 = ((SeasonPracticeMen *)arg0)->obj120;
         q += 0x120;
         r += 0x120;
     }
@@ -290,25 +340,25 @@ void SeasonPracticeMen_SetPlayer(u8 *arg0, u8 arg1, s32 arg2) {
 #pragma cplusplus on
 /* Puts the camera, the lights and the direction of the shadows that suit the practice chosen. */
 extern "C" void SeasonPracticeMen_SetView(u8 *arg0) {
-    u8 *a = *(u8 **)(arg0 + 0x15C);
+    u8 *a = *(u8 **)((u8 *)&((SeasonPracticeMen *)arg0)->unk15C);
     u8 *b = (u8 *)SeasonPracticeView_GetCamera(a);
     u8 *c = (u8 *)SeasonPracticeView_GetLight(a);
     u8 *d;
     u8 *e;
     s32 i;
-    Camera_SetEye(*(void **)(arg0 + 0x50), b);
-    Camera_SetTarget(*(void **)(arg0 + 0x50), (f32 *)(b + 0x10));
-    Camera_SetFov(*(void **)(arg0 + 0x50), *(f32 *)(b + 0x20));
+    Camera_SetEye(((SeasonPracticeMen *)arg0)->unk50, b);
+    Camera_SetTarget(((SeasonPracticeMen *)arg0)->unk50, (f32 *)(b + 0x10));
+    Camera_SetFov(((SeasonPracticeMen *)arg0)->unk50, *(f32 *)(b + 0x20));
     d = (u8 *)FieldViews_GetAmbientLight(FieldViews_Get(), 3);
     e = (u8 *)FieldViews_GetDirectionalLight(FieldViews_Get(), 3);
     Node_SetColor(d, c);
     Node_SetColor(e, c + 0x10);
     Math_CopyVec4_F118(e + 0x40, c + 0x20);
     for (i = 0; i < 4; i++) {
-        L6B2E10_VObj *obj = *(L6B2E10_VObj **)(arg0 + 0x158);
+        L6B2E10_VObj *obj = ((L6B2E10_VObj *)((SeasonPracticeMen *)arg0)->unk158);
         if (obj != 0) {
             obj->vf4C(c + 0x20);
-            MenuBall_SetShadowDirection(fn_1_6A086C(*(void **)(arg0 + 0x158)), c + 0x20);
+            MenuBall_SetShadowDirection(fn_1_6A086C(((SeasonPracticeMen *)arg0)->unk158), c + 0x20);
         }
         arg0 += 0x120;
     }
@@ -377,7 +427,7 @@ extern "C" void SeasonPracticeMen_PlaceJogger(u8 *arg0, s32 arg1, s32 arg2, s32 
 
 /* Makes the jogger start again from the first of his two ways. */
 void SeasonPracticeMan_ResetJogSide(u8 *arg0) {
-    *(s32 *)(arg0 + 0x10C) = 0;
+    ((SeasonPracticeMan *)arg0)->unk10C = 0;
 }
 
 #pragma dont_inline on
@@ -398,17 +448,17 @@ extern "C" void SeasonPracticeMen_SetPitcher(u8 *arg0, int arg1, int *arg2);
 extern "C" void SeasonPracticeMen_SetFirstMan(u8 *arg0, int arg1) {
     L6B3178_VObjB *obj;
     SeasonPracticeMen_PlaceMan(arg0, 0, arg1, 0);
-    obj = *(L6B3178_VObjB **)(arg0 + 0x158);
+    obj = ((L6B3178_VObjB *)((SeasonPracticeMen *)arg0)->unk158);
     obj->vf50(1);
-    if (*(s32 *)(arg0 + 0x54) == 0) {
+    if (((SeasonPracticeMen *)arg0)->unk54 == 0) {
         SeasonPracticeMen_HideMan(arg0, 0);
         SeasonPracticeModel_SetCoachFieldDisplay(obj);
     } else {
         switch (arg1) {
         case 7:
         case 8:
-            *(s32 *)(arg0 + 0x80) = 0;
-            *(u8 *)(arg0 + 0x170) = 0;
+            ((SeasonPracticeMen *)arg0)->unk80 = 0;
+            ((SeasonPracticeMen *)arg0)->unk170 = 0;
             break;
         case 0:
             SeasonPracticeMen_SetThrower(arg0, 0, &arg1);
@@ -529,21 +579,21 @@ void SeasonPracticeMen_SetWaitingMan(u8 *arg0, int arg1, int arg2) {
 extern "C" void SeasonPracticeMen_SetSecondMan(u8 *arg0, int arg1) {
     L6B3178_VObjB *obj;
     SeasonPracticeMen_PlaceMan(arg0, 1, arg1, 0);
-    obj = *(L6B3178_VObjB **)(arg0 + 0x278);
+    obj = ((L6B3178_VObjB *)((SeasonPracticeMen *)arg0)->unk278);
     obj->vf50(1);
     obj->vf44(0.0f);
-    if (*(s32 *)(arg0 + 0x54) == 0) {
+    if (((SeasonPracticeMen *)arg0)->unk54 == 0) {
         SeasonPracticeMen_HideMan(arg0, 1);
-    } else if (*(s32 *)(arg0 + 0x54) == 1) {
+    } else if (((SeasonPracticeMen *)arg0)->unk54 == 1) {
         SeasonPracticeMen_HideMan(arg0, 1);
-    } else if (*(s32 *)(arg0 + 0x54) == 2) {
+    } else if (((SeasonPracticeMen *)arg0)->unk54 == 2) {
         switch (arg1) {
         case 7:
         case 8:
             SeasonPracticeMen_StartMotion(arg0, obj, 0xF);
-            *(s32 *)(arg0 + 0x27C) = 0xF;
+            ((SeasonPracticeMen *)arg0)->unk27C = 0xF;
             SeasonPracticeModel_SetCoachFieldDisplay(obj);
-            *(s32 *)(arg0 + 0x284) = 0;
+            ((SeasonPracticeMen *)arg0)->unk284 = 0;
             break;
         case 0:
             SeasonPracticeMen_SetThrower(arg0, 1, &arg1);
@@ -556,30 +606,30 @@ extern "C" void SeasonPracticeMen_SetSecondMan(u8 *arg0, int arg1) {
             break;
         case 9:
             SeasonPracticeMen_StartMotion(arg0, obj, 0xA);
-            *(s32 *)(arg0 + 0x27C) = 0xA;
+            ((SeasonPracticeMen *)arg0)->unk27C = 0xA;
             SeasonPracticeModel_SetCoachFieldDisplay(obj);
             break;
         case 17:
             SeasonPracticeMen_StartMotion(arg0, obj, 0x13);
-            *(s32 *)(arg0 + 0x27C) = 0x13;
+            ((SeasonPracticeMen *)arg0)->unk27C = 0x13;
             SeasonPracticeMen_PlaceJogger(arg0, 1, 0x13, 1);
             SeasonPracticeModel_SetCoachFieldDisplay(obj);
             break;
         default:
             SeasonPracticeMen_StartMotion(arg0, obj, 0xD);
-            *(s32 *)(arg0 + 0x27C) = 0xD;
+            ((SeasonPracticeMen *)arg0)->unk27C = 0xD;
             SeasonPracticeMen_SetWaitingMan(arg0, 1, arg1);
             SeasonPracticeMen_PlaceMan(arg0, 1, arg1, 1);
             break;
         }
-    } else if (*(s32 *)(arg0 + 0x54) >= 3) {
+    } else if (((SeasonPracticeMen *)arg0)->unk54 >= 3) {
         switch (arg1) {
         case 7:
         case 8:
             SeasonPracticeMen_StartMotion(arg0, obj, 0xF);
-            *(s32 *)(arg0 + 0x27C) = 0xF;
+            ((SeasonPracticeMen *)arg0)->unk27C = 0xF;
             SeasonPracticeModel_SetCoachFieldDisplay(obj);
-            *(s32 *)(arg0 + 0x284) = 0;
+            ((SeasonPracticeMen *)arg0)->unk284 = 0;
             break;
         case 0:
             SeasonPracticeMen_SetThrower(arg0, 1, &arg1);
@@ -592,18 +642,18 @@ extern "C" void SeasonPracticeMen_SetSecondMan(u8 *arg0, int arg1) {
             break;
         case 9:
             SeasonPracticeMen_StartMotion(arg0, obj, 0xA);
-            *(s32 *)(arg0 + 0x27C) = 0xA;
+            ((SeasonPracticeMen *)arg0)->unk27C = 0xA;
             SeasonPracticeModel_SetCoachFieldDisplay(obj);
             break;
         case 17:
             SeasonPracticeMen_StartMotion(arg0, obj, 0x13);
-            *(s32 *)(arg0 + 0x27C) = 0x13;
+            ((SeasonPracticeMen *)arg0)->unk27C = 0x13;
             SeasonPracticeMen_PlaceJogger(arg0, 1, 0x13, 1);
             SeasonPracticeModel_SetCoachFieldDisplay(obj);
             break;
         default:
             SeasonPracticeMen_StartMotion(arg0, obj, 0xD);
-            *(s32 *)(arg0 + 0x27C) = 0xD;
+            ((SeasonPracticeMen *)arg0)->unk27C = 0xD;
             SeasonPracticeMen_SetWaitingMan(arg0, 1, arg1);
             break;
         }
@@ -619,35 +669,35 @@ extern void SeasonPracticeMen_PlaceMan(void *, int, int, int);
 extern "C" void SeasonPracticeMen_SetThirdMan(u8 *arg0, int arg1) {
     L6B3178_VObjB *obj;
     SeasonPracticeMen_PlaceMan(arg0, 2, arg1, 0);
-    obj = *(L6B3178_VObjB **)(arg0 + 0x398);
+    obj = ((L6B3178_VObjB *)((SeasonPracticeMen *)arg0)->unk398);
     obj->vf50(1);
-    if (*(s32 *)(arg0 + 0x54) < 3) {
+    if (((SeasonPracticeMen *)arg0)->unk54 < 3) {
         SeasonPracticeMen_HideMan(arg0, 2);
     } else {
         switch (arg1) {
         case 7:
         case 8:
             SeasonPracticeMen_StartMotion(arg0, obj, 0x10);
-            *(s32 *)(arg0 + 0x39C) = 0x10;
+            ((SeasonPracticeMen *)arg0)->unk39C = 0x10;
             SeasonPracticeModel_SetCoachFieldDisplay(obj);
-            *(s32 *)(arg0 + 0x3A4) = 0;
+            ((SeasonPracticeMen *)arg0)->unk3A4 = 0;
             break;
         case 5:
             SeasonPracticeMen_SetSprinter((Scene6B34F4 *)arg0, 2);
             break;
         case 9:
             SeasonPracticeMen_StartMotion(arg0, obj, 0xB);
-            *(s32 *)(arg0 + 0x39C) = 0xB;
+            ((SeasonPracticeMen *)arg0)->unk39C = 0xB;
             SeasonPracticeModel_SetCoachFieldDisplay(obj);
             break;
         case 17:
             SeasonPracticeMen_StartMotion(arg0, obj, 0x12);
-            *(s32 *)(arg0 + 0x39C) = 0x12;
+            ((SeasonPracticeMen *)arg0)->unk39C = 0x12;
             SeasonPracticeModel_SetCoachFieldDisplay(obj);
             break;
         default:
             SeasonPracticeMen_StartMotion(arg0, obj, 0xE);
-            *(s32 *)(arg0 + 0x39C) = 0xE;
+            ((SeasonPracticeMen *)arg0)->unk39C = 0xE;
             SeasonPracticeMen_SetWaitingMan(arg0, 2, arg1);
             break;
         }
@@ -660,28 +710,28 @@ extern "C" void SeasonPracticeModel_DressCoach(void *, int);
 extern "C" void SeasonPracticeMen_SetCoach(u8 *arg0, int arg1) {
     L6B3178_VObjB *obj;
     SeasonPracticeMen_PlaceMan(arg0, 3, arg1, 0);
-    obj = *(L6B3178_VObjB **)(arg0 + 0x4B8);
+    obj = ((L6B3178_VObjB *)((SeasonPracticeMen *)arg0)->unk4B8);
     obj->vf10(1);
-    *(u8 *)(arg0 + 0x4E0) = 0;
-    if (*(s32 *)(arg0 + 0x54) == 0) {
+    ((SeasonPracticeMen *)arg0)->unk4E0 = 0;
+    if (((SeasonPracticeMen *)arg0)->unk54 == 0) {
         SeasonPracticeMen_HideMan(arg0, 3);
     } else {
         switch (arg1) {
         case 9:
             SeasonPracticeMen_StartMotion(arg0, obj, 0xC);
-            *(s32 *)(arg0 + 0x4BC) = 0xC;
+            ((SeasonPracticeMen *)arg0)->unk4BC = 0xC;
             SeasonPracticeModel_SetCoachFieldDisplay(obj);
             SeasonPracticeModel_DressCoach(obj, arg1);
-            *(u8 *)(arg0 + 0x4E0) = 1;
+            ((SeasonPracticeMen *)arg0)->unk4E0 = 1;
             break;
         case 17:
-            if (*(s32 *)(arg0 + 0x54) >= 2) {
+            if (((SeasonPracticeMen *)arg0)->unk54 >= 2) {
                 SeasonPracticeMen_StartMotion(arg0, obj, 0x14);
-                *(s32 *)(arg0 + 0x4BC) = 0x14;
+                ((SeasonPracticeMen *)arg0)->unk4BC = 0x14;
                 SeasonPracticeMen_PlaceJogger(arg0, 3, 0x14, 1);
                 SeasonPracticeModel_SetCoachFieldDisplay(obj);
                 SeasonPracticeModel_DressCoach(obj, arg1);
-                *(u8 *)(arg0 + 0x4E0) = 1;
+                ((SeasonPracticeMen *)arg0)->unk4E0 = 1;
             } else {
                 SeasonPracticeMen_HideMan(arg0, 3);
             }
@@ -733,29 +783,29 @@ extern "C" void SeasonPracticeMen_SetPractice(u8 *arg0, s32 arg1) {
         }
         return;
     }
-    *(s32 *)(arg0 + 0x164) = 0;
-    *(s32 *)(arg0 + 0x284) = 0;
-    *(s32 *)(arg0 + 0x3A4) = 0;
-    *(s32 *)(arg0 + 0x4C4) = 0;
-    SeasonPracticeMen_StartMotion(arg0, *(void **)(arg0 + 0x158), arg1);
-    Anim_Advance(fn_1_B9BD0(*(void **)(arg0 + 0x158)), 1, 0, 2, 1.0f);
-    *(s32 *)(arg0 + 0x15C) = arg1;
-    *(s32 *)(arg0 + 0x27C) = arg1;
-    *(s32 *)(arg0 + 0x39C) = arg1;
-    *(s32 *)(arg0 + 0x4BC) = arg1;
-    if (*(void **)(arg0 + 0x158) != 0) {
+    ((SeasonPracticeMen *)arg0)->unk164 = 0;
+    ((SeasonPracticeMen *)arg0)->unk284 = 0;
+    ((SeasonPracticeMen *)arg0)->unk3A4 = 0;
+    ((SeasonPracticeMen *)arg0)->unk4C4 = 0;
+    SeasonPracticeMen_StartMotion(arg0, ((SeasonPracticeMen *)arg0)->unk158, arg1);
+    Anim_Advance(fn_1_B9BD0(((SeasonPracticeMen *)arg0)->unk158), 1, 0, 2, 1.0f);
+    ((SeasonPracticeMen *)arg0)->unk15C = arg1;
+    ((SeasonPracticeMen *)arg0)->unk27C = arg1;
+    ((SeasonPracticeMen *)arg0)->unk39C = arg1;
+    ((SeasonPracticeMen *)arg0)->unk4BC = arg1;
+    if (((SeasonPracticeMen *)arg0)->unk158 != 0) {
         SeasonPracticeMen_SetFirstMan(arg0, arg1);
     }
-    if (*(void **)(arg0 + 0x278) != 0) {
+    if (((SeasonPracticeMen *)arg0)->unk278 != 0) {
         SeasonPracticeMen_SetSecondMan(arg0, arg1);
     }
-    if (*(void **)(arg0 + 0x398) != 0) {
+    if (((SeasonPracticeMen *)arg0)->unk398 != 0) {
         SeasonPracticeMen_SetThirdMan(arg0, arg1);
     }
-    if (*(void **)(arg0 + 0x4B8) != 0) {
+    if (((SeasonPracticeMen *)arg0)->unk4B8 != 0) {
         SeasonPracticeMen_SetCoach(arg0, arg1);
     }
-    for (s32 i = 0; i < *(s32 *)(arg0 + 0x54); i++) {
+    for (s32 i = 0; i < ((SeasonPracticeMen *)arg0)->unk54; i++) {
         u8 *slot = arg0 + i * 0x120;
         void *player;
         Anim_SetWaistUnmirrored(fn_1_B9BD0(*(void **)(slot + 0x158)), 1);
@@ -1212,14 +1262,14 @@ void SeasonPracticeMen_SetCount(u8 *arg0, s32 arg1) {
     Sound_Post(0x800021AD);
     Sound_Post(0x800021A7);
     Sound_Post(0x800021BF);
-    *(s32 *)(arg0 + 0x54) = arg1;
-    for (i = *(s32 *)(arg0 + 0x54); i < 3; i++) {
+    ((SeasonPracticeMen *)arg0)->unk54 = arg1;
+    for (i = ((SeasonPracticeMen *)arg0)->unk54; i < 3; i++) {
         *(u16 *)(arg0 + i * 0x120 + 0x160) = 0;
     }
-    if (*(s32 *)(arg0 + 0x54) == 0) {
+    if (((SeasonPracticeMen *)arg0)->unk54 == 0) {
         SeasonPracticeMen_SetPractice(arg0, 0x15);
     } else {
-        SeasonPracticeMen_SetPractice(arg0, *(s32 *)(arg0 + 0x15C));
+        SeasonPracticeMen_SetPractice(arg0, ((SeasonPracticeMen *)arg0)->unk15C);
     }
 }
 

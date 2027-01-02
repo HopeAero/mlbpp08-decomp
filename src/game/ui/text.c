@@ -127,29 +127,52 @@ const u16 lbl_1_rodata_14CF2 = 8190;
 const u16 lbl_1_rodata_14CF4 = 8191;
 const s32 lbl_1_rodata_14CF8 = 0;
 const s32 lbl_1_rodata_14CFC = 0;
+typedef struct TextBase {
+    /* 0000 */ u8 pad0[0x130];
+    /* 0130 */ void *unk130;
+    /* 0134 */ void *unk134;
+    /* 0138 */ void *unk138;
+    /* 013C */ s32 unk13C;
+    /* 0140 */ f32 unk140;
+    /* 0144 */ f32 unk144;
+    /* 0148 */ u16 unk148;
+    /* 014A */ u8 pad14A[0x2];
+    /* 014C */ s32 unk14C;
+    /* 0150 */ s32 unk150;
+    /* 0154 */ u8 unk154;
+    /* 0155 */ u8 pad155[0x3];
+    /* 0158 */ s32 unk158;
+    /* 015C */ s32 unk15C;
+    /* 0160 */ s32 unk160;
+    /* 0164 */ s32 unk164;
+    /* 0168 */ s32 unk168;
+    /* 016C */ s32 unk16C;
+    /* 0170 */ s32 unk170;
+    /* 0174 */ s32 unk174;
+} TextBase;
 /* Sets up what every kind of text has. */
 extern "C" void *TextBase_Create(u8 *arg0) {
     Picture_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_44FB0);
-    *(s32 *)(arg0 + 0x130) = 0;
-    *(s32 *)(arg0 + 0x134) = 0;
-    *(s32 *)(arg0 + 0x138) = 0;
-    *(s32 *)(arg0 + 0x13C) = 0;
-    *(f32 *)(arg0 + 0x140) = -2.0f;
-    *(f32 *)(arg0 + 0x144) = -2.0f;
-    *(u16 *)(arg0 + 0x148) = 0x30;
-    *(s32 *)(arg0 + 0x14C) = 0;
-    *(s32 *)(arg0 + 0x150) = 0;
-    *(u8 *)(arg0 + 0x154) = 0;
+    *(s32 *)((u8 *)&((TextBase *)arg0)->unk130) = 0;
+    *(s32 *)((u8 *)&((TextBase *)arg0)->unk134) = 0;
+    *(s32 *)((u8 *)&((TextBase *)arg0)->unk138) = 0;
+    ((TextBase *)arg0)->unk13C = 0;
+    ((TextBase *)arg0)->unk140 = -2.0f;
+    ((TextBase *)arg0)->unk144 = -2.0f;
+    ((TextBase *)arg0)->unk148 = 0x30;
+    ((TextBase *)arg0)->unk14C = 0;
+    ((TextBase *)arg0)->unk150 = 0;
+    ((TextBase *)arg0)->unk154 = 0;
     gTextCount++;
-    *(s32 *)(arg0 + 0x158) = 0;
-    *(s32 *)(arg0 + 0x15C) = 0;
-    *(s32 *)(arg0 + 0x160) = 0;
-    *(s32 *)(arg0 + 0x164) = 0;
-    *(s32 *)(arg0 + 0x168) = 0;
-    *(s32 *)(arg0 + 0x16C) = 0;
-    *(s32 *)(arg0 + 0x170) = 0;
-    *(s32 *)(arg0 + 0x174) = 0;
+    ((TextBase *)arg0)->unk158 = 0;
+    ((TextBase *)arg0)->unk15C = 0;
+    ((TextBase *)arg0)->unk160 = 0;
+    ((TextBase *)arg0)->unk164 = 0;
+    ((TextBase *)arg0)->unk168 = 0;
+    ((TextBase *)arg0)->unk16C = 0;
+    ((TextBase *)arg0)->unk170 = 0;
+    ((TextBase *)arg0)->unk174 = 0;
     Picture_SetLinearFilter(arg0, 1);
     return arg0;
 }
@@ -158,17 +181,17 @@ extern "C" void *TextBase_Create(u8 *arg0) {
 extern "C" void *TextBase_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_44FB0);
-        if (*(void **)((u8 *)arg0 + 0x130) != 0) {
-            Memory_DeleteArray(*(void **)((u8 *)arg0 + 0x130));
-            *(void **)((u8 *)arg0 + 0x130) = 0;
+        if (((TextBase *)arg0)->unk130 != 0) {
+            Memory_DeleteArray(((TextBase *)arg0)->unk130);
+            ((TextBase *)arg0)->unk130 = 0;
         }
-        if (*(void **)((u8 *)arg0 + 0x134) != 0) {
-            Memory_DeleteArray(*(void **)((u8 *)arg0 + 0x134));
-            *(void **)((u8 *)arg0 + 0x134) = 0;
+        if (((TextBase *)arg0)->unk134 != 0) {
+            Memory_DeleteArray(((TextBase *)arg0)->unk134);
+            ((TextBase *)arg0)->unk134 = 0;
         }
-        if (*(void **)((u8 *)arg0 + 0x138) != 0) {
-            Memory_DeleteArray(*(void **)((u8 *)arg0 + 0x138));
-            *(void **)((u8 *)arg0 + 0x138) = 0;
+        if (((TextBase *)arg0)->unk138 != 0) {
+            Memory_DeleteArray(((TextBase *)arg0)->unk138);
+            ((TextBase *)arg0)->unk138 = 0;
         }
         gTextCount--;
         Picture_Destroy(arg0, 0);

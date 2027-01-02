@@ -721,6 +721,16 @@ static s32 backTex3A4[3] = { 0x400215C8, 0x40021374, 0x4002181C };
 static s32 cellTex3A4[3] = { 0x400213B0, 0x4002115C, 0x40021604 };
 static s32 titleTex3A4[4] = { 0x40021C18, 0x40021B60, 0x40021CD0, 0x40021D88 };
 
+typedef struct LeagueTableHeader {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ void *unkDC;
+    /* 00E0 */ void *unkE0;
+    /* 00E4 */ u8 padE4[0x8];
+    /* 00EC */ s32 unkEC;
+    /* 00F0 */ s32 unkF0;
+    /* 00F4 */ s32 unkF4;
+    /* 00F8 */ s32 unkF8;
+} LeagueTableHeader;
 void *LeagueTableHeader_Create(void *p) {
     O3A *arg0 = (O3A *)p;
     Pane_Create(arg0);
@@ -729,10 +739,10 @@ void *LeagueTableHeader_Create(void *p) {
     arg0->f_e0 = 0;
     arg0->f_e4 = 0;
     arg0->f_e8 = 0;
-    *(s32 *)((u8 *)arg0 + 0xEC) = 0;
-    *(s32 *)((u8 *)arg0 + 0xF0) = 0;
-    *(s32 *)((u8 *)arg0 + 0xF4) = 0;
-    *(s32 *)((u8 *)arg0 + 0xF8) = 0;
+    ((LeagueTableHeader *)arg0)->unkEC = 0;
+    ((LeagueTableHeader *)arg0)->unkF0 = 0;
+    ((LeagueTableHeader *)arg0)->unkF4 = 0;
+    ((LeagueTableHeader *)arg0)->unkF8 = 0;
     return arg0;
 }
 
@@ -744,20 +754,20 @@ extern "C" void *LeagueTableHeader_Destroy(void *arg0, s32 arg1) {
     s32 i;
     u8 *self = (u8 *)arg0;
     if (arg0 != 0) {
-        Obj3979C4 *a = *(Obj3979C4 **)(self + 0xDC);
+        Obj3979C4 *a = ((Obj3979C4 *)((LeagueTableHeader *)self)->unkDC);
         *(void **)self = ((u32 *)lbl_1_data_12BAB0);
         if (a != 0) {
             if (a != 0) {
                 a->v08(1);
             }
-            *(void **)(self + 0xDC) = 0;
+            ((LeagueTableHeader *)self)->unkDC = 0;
         }
-        Obj3979C4 *p = *(Obj3979C4 **)(self + 0xE0);
+        Obj3979C4 *p = ((Obj3979C4 *)((LeagueTableHeader *)self)->unkE0);
         if (p != 0) {
             if (p != 0) {
                 p->v08(1);
             }
-            *(void **)(self + 0xE0) = 0;
+            ((LeagueTableHeader *)self)->unkE0 = 0;
         }
         for (i = 0, off = 0; i < 6; i++, off += 4) {
             Obj3979C4 *q = *(Obj3979C4 **)(self + off + 0xE4);

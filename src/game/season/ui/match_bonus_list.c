@@ -21,7 +21,8 @@
 /* Match Bonus List: 0xA90 bytes. */
 typedef struct MatchBonusList {
     /* 000 */ void *vtable;
-    u8 pad4[0xA70];
+    /* 0004 */ u8 pad4[0x950];
+    /* 0954 */ u8 obj954[0x120];
     /* A74 */ void *bonusMarkEffect;
     /* A78 */ void *bonusLevelFade;
     /* A7C */ s32 unkA7C;
@@ -184,7 +185,7 @@ extern void *MatchBonusRowList_Create(void *);
 void *MatchBonusList_Create(MatchBonusList *self) {
     TabbedScrollList_Create(self);
     self->vtable = ((u8 *)lbl_1_data_160158);
-    MatchBonusRowList_Create((char *)self + 0x954);
+    MatchBonusRowList_Create(((MatchBonusList *)self)->obj954);
     M2C_FIELD(self, s32 *, 0xA74) = 0;
     M2C_FIELD(self, s32 *, 0xA78) = 0;
     self->unkA7C = 0;
@@ -193,9 +194,20 @@ void *MatchBonusList_Create(MatchBonusList *self) {
     return self;
 }
 
+typedef struct MatchBonusRowList {
+    /* 0000 */ void *unk0;
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ u8 obj10[0x4];
+    /* 0014 */ void *unk14;
+    /* 0018 */ void *unk18;
+    /* 001C */ u8 pad1C[0x100];
+    /* 011C */ u32 unk11C;
+} MatchBonusRowList;
 extern void *MatchBonusRowList_Init(void *);
 void *MatchBonusRowList_Create(void *arg0) {
-    M2C_FIELD(arg0, u32 *, 0x11C) = (u32)((u8 *)lbl_1_data_1601CC);
+    ((MatchBonusRowList *)arg0)->unk11C = (u32)((u8 *)lbl_1_data_1601CC);
     MatchBonusRowList_Init(arg0);
     return arg0;
 }
@@ -214,7 +226,7 @@ void *MatchBonusRowList_Destroy(register void *arg0, register int arg1) {
 #pragma dont_inline on
 void *MatchBonusList_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        MatchBonusRowList_Destroy((u8 *)arg0 + 0x954, -1);
+        MatchBonusRowList_Destroy(((MatchBonusList *)arg0)->obj954, -1);
         TabbedScrollList_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -387,7 +399,7 @@ void MatchBonusList_FinishBars(T6A385C *arg0) {
 void MatchBonusList_ShowLevelChanges(u8 *arg0) {
     s32 it[2];
     s32 end[2];
-    for (MatchBonusRowList_Begin(it, (u32)(arg0 + 0x954)); MatchBonusRowList_End(end, arg0 + 0x954), MatchBonusRowIter_NotEqual(it, end); MatchBonusRowIter_Next(it)) {
+    for (MatchBonusRowList_Begin(it, (u32)(((MatchBonusList *)arg0)->obj954)); MatchBonusRowList_End(end, arg0 + 0x954), MatchBonusRowIter_NotEqual(it, end); MatchBonusRowIter_Next(it)) {
         if (MatchBonusRow_ShowLevelChange(*MatchBonusRowIter_Get(it))) {
             s32 flag = 0;
             void *a;
@@ -399,10 +411,10 @@ void MatchBonusList_ShowLevelChanges(u8 *arg0) {
             a = MatchBonusRow_GetLevelNumber((u8 *)*MatchBonusRowIter_Get(it), 0);
             b = MatchBonusRow_GetLevelNumber((u8 *)*MatchBonusRowIter_Get(it), 1);
             if (a) {
-                BonusLevelFade_AddNumber(*(Slot6A4250 **)(arg0 + 0xA78), a, 0);
+                BonusLevelFade_AddNumber(((Slot6A4250 *)((MatchBonusList *)arg0)->bonusLevelFade), a, 0);
             }
             if (b) {
-                BonusLevelFade_AddNumber(*(Slot6A4250 **)(arg0 + 0xA78), b, 1);
+                BonusLevelFade_AddNumber(((Slot6A4250 *)((MatchBonusList *)arg0)->bonusLevelFade), b, 1);
             }
         }
     }
@@ -410,12 +422,12 @@ void MatchBonusList_ShowLevelChanges(u8 *arg0) {
 
 #pragma opt_common_subs reset
 int MatchBonusList_GetRowCount(int *arg0) {
-    return MatchBonusRowList_GetSize((int *)((char *)arg0 + 0x954));
+    return MatchBonusRowList_GetSize((int *)(((MatchBonusList *)arg0)->obj954));
 }
 
 void MatchBonusList_AddRow(void *arg0, void *arg1) {
     void *local = arg1;
-    MatchBonusRowList_Add((char *)arg0 + 0x954, &local);
+    MatchBonusRowList_Add(((MatchBonusList *)arg0)->obj954, &local);
 }
 
 void MatchBonusRowList_Add(void *arg0, void *arg1) {
@@ -426,7 +438,7 @@ void MatchBonusRowList_Add(void *arg0, void *arg1) {
 extern "C" void MatchBonusList_AttachRows(u8 *arg0) {
     s32 it[2];
     s32 end[2];
-    ScrollList_SetCount(arg0, MatchBonusRowList_GetSize((int *)(arg0 + 0x954)), -1);
+    ScrollList_SetCount(arg0, MatchBonusRowList_GetSize((int *)(((MatchBonusList *)arg0)->obj954)), -1);
     for (MatchBonusRowList_Begin(it, (u32)(arg0 + 0x954)); MatchBonusRowList_End(end, arg0 + 0x954), MatchBonusRowIter_NotEqual(it, end); MatchBonusRowIter_Next(it)) {
         ScrollListBase_AddRowNode(arg0, (void *)*MatchBonusRowIter_Get(it), 1);
     }
@@ -441,7 +453,7 @@ void MatchBonusList_StartEffects(MatchBonusList *self) {
 
 extern void TabbedScrollList_Update(void *);
 void MatchBonusList_Update(MatchBonusList *self) {
-    if (MatchBonusRowList_GetSize((int *)((u8 *)self + 0x954)) == 0) {
+    if (MatchBonusRowList_GetSize((int *)(((MatchBonusList *)self)->obj954)) == 0) {
         return;
     }
     if (((s32 (*)(void *))BonusMarkEffect_IsActive)(self->bonusMarkEffect) != 0) {
@@ -466,25 +478,25 @@ extern "C" void MatchBonusList_Release(u8 *arg0) {
             *MatchBonusRowList_At(arg0 + 0x954, i) = 0;
         }
     }
-    if (*(VObjDel44E4D4 **)(arg0 + 0xA84) != 0) {
-        delete *(VObjDel44E4D4 **)(arg0 + 0xA84);
-        *(VObjDel44E4D4 **)(arg0 + 0xA84) = 0;
+    if (*(VObjDel44E4D4 **)((u8 *)&((MatchBonusList *)arg0)->unkA84) != 0) {
+        delete *(VObjDel44E4D4 **)((u8 *)&((MatchBonusList *)arg0)->unkA84);
+        *(VObjDel44E4D4 **)((u8 *)&((MatchBonusList *)arg0)->unkA84) = 0;
     }
-    if (*(VObjDel44E4D4 **)(arg0 + 0xA74) != 0) {
-        delete *(VObjDel44E4D4 **)(arg0 + 0xA74);
-        *(VObjDel44E4D4 **)(arg0 + 0xA74) = 0;
+    if (((VObjDel44E4D4 *)((MatchBonusList *)arg0)->bonusMarkEffect) != 0) {
+        delete ((VObjDel44E4D4 *)((MatchBonusList *)arg0)->bonusMarkEffect);
+        *(VObjDel44E4D4 **)((u8 *)&((MatchBonusList *)arg0)->bonusMarkEffect) = 0;
     }
-    if (*(VObjDel44E4D4 **)(arg0 + 0xA78) != 0) {
-        delete *(VObjDel44E4D4 **)(arg0 + 0xA78);
-        *(VObjDel44E4D4 **)(arg0 + 0xA78) = 0;
+    if (((VObjDel44E4D4 *)((MatchBonusList *)arg0)->bonusLevelFade) != 0) {
+        delete ((VObjDel44E4D4 *)((MatchBonusList *)arg0)->bonusLevelFade);
+        *(VObjDel44E4D4 **)((u8 *)&((MatchBonusList *)arg0)->bonusLevelFade) = 0;
     }
-    if (*(VObjDel44E4D4 **)(arg0 + 0xA7C) != 0) {
-        delete *(VObjDel44E4D4 **)(arg0 + 0xA7C);
-        *(VObjDel44E4D4 **)(arg0 + 0xA7C) = 0;
+    if (*(VObjDel44E4D4 **)((u8 *)&((MatchBonusList *)arg0)->unkA7C) != 0) {
+        delete *(VObjDel44E4D4 **)((u8 *)&((MatchBonusList *)arg0)->unkA7C);
+        *(VObjDel44E4D4 **)((u8 *)&((MatchBonusList *)arg0)->unkA7C) = 0;
     }
-    if (*(VObjDel44E4D4 **)(arg0 + 0xA80) != 0) {
-        delete *(VObjDel44E4D4 **)(arg0 + 0xA80);
-        *(VObjDel44E4D4 **)(arg0 + 0xA80) = 0;
+    if (*(VObjDel44E4D4 **)((u8 *)&((MatchBonusList *)arg0)->unkA80) != 0) {
+        delete *(VObjDel44E4D4 **)((u8 *)&((MatchBonusList *)arg0)->unkA80);
+        *(VObjDel44E4D4 **)((u8 *)&((MatchBonusList *)arg0)->unkA80) = 0;
     }
     fn_1_547984(arg0);
 }
@@ -503,7 +515,7 @@ void *MatchBonusRowList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    MatchBonusRowList_InitBlock((char *)arg0 + 0x10);
+    MatchBonusRowList_InitBlock(((MatchBonusRowList *)arg0)->obj10);
     return arg0;
 }
 
@@ -513,9 +525,9 @@ void *MatchBonusRowList_Free(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_1601D8);
         MatchBonusRowList_FreeBlocks(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        MatchBonusRowList_DestroyBlock((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((MatchBonusRowList *)arg0)->unk18) + 4) = 0;
+        *(int *)((u8 *)&((MatchBonusRowList *)arg0)->unk18) = 0;
+        MatchBonusRowList_DestroyBlock(((MatchBonusRowList *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -561,17 +573,17 @@ int MatchBonusRowList_GetCount(int* arg0) { return arg0[1]; }
 #pragma cplusplus on
 extern "C" int MatchBonusRowList_FreeBlocks(void *arg0) {
     VObj08 *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(VObj08 **)((char *)arg0 + 0x14);
+    *(s32 *)(((char *)((MatchBonusRowList *)arg0)->unk18) + 4) = 0;
+    *(s32 *)((u8 *)&((MatchBonusRowList *)arg0)->unk18) = 0;
+    p = ((VObj08 *)((MatchBonusRowList *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((MatchBonusRowList *)arg0)->unk18 = ((MatchBonusRowList *)arg0)->obj10;
+    ((MatchBonusRowList *)arg0)->unk14 = ((MatchBonusRowList *)arg0)->obj10;
+    ((MatchBonusRowList *)arg0)->unk4 = 0;
+    ((MatchBonusRowList *)arg0)->unk8 = 1;
+    ((MatchBonusRowList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -584,32 +596,32 @@ int MatchBonusRowList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)node + 8) = ((MatchBonusRowList *)arg0)->unk18;
+    *(void **)((char *)node + 4) = ((MatchBonusRowList *)arg0)->obj10;
+    *(void **)((char *)((MatchBonusRowList *)arg0)->unk18 + 4) = node;
+    ((MatchBonusRowList *)arg0)->unk18 = node;
+    ((MatchBonusRowList *)arg0)->unk8 += 1;
+    ((MatchBonusRowList *)arg0)->unkC = 0;
     return 1;
 }
 
 extern void *lbl_1_data_1601E4[];
 void MatchBonusRowList_InitBlock(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_1601E4);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((MatchBonusRowList *)arg0)->unk0 = ((u32 *)lbl_1_data_1601E4);
+    ((MatchBonusRowList *)arg0)->unk8 = (s32)arg0;
+    ((MatchBonusRowList *)arg0)->unk4 = (s32)arg0;
 }
 
 #pragma cplusplus on
 extern "C" void *MatchBonusRowList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VObj08 *obj = *(VObj08 **)((char *)arg0 + 4);
+        VObj08 *obj = *(VObj08 **)((u8 *)&((MatchBonusRowList *)arg0)->unk4);
         *(void **)arg0 = ((u32 *)lbl_1_data_1601E4);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(VObj08 **)((char *)arg0 + 4) = 0;
+            *(VObj08 **)((u8 *)&((MatchBonusRowList *)arg0)->unk4) = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }

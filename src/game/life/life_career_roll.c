@@ -56,18 +56,38 @@ void *LifeCareerRoll_New(void *arg0) {
     return p;
 }
 
+typedef struct LifeCareerRoll {
+    /* 0000 */ u8 pad0[0x2B98];
+    /* 2B98 */ u16 unk2B98;
+    /* 2B9A */ u16 unk2B9A;
+    /* 2B9C */ u16 unk2B9C;
+    /* 2B9E */ u16 unk2B9E;
+    /* 2BA0 */ s32 unk2BA0;
+    /* 2BA4 */ u8 pad2BA4[0x68];
+    /* 2C0C */ u8 unk2C0C;
+    /* 2C0D */ u8 pad2C0D[0x3];
+    /* 2C10 */ void *unk2C10;
+    /* 2C14 */ void *unk2C14;
+    /* 2C18 */ void *unk2C18;
+    /* 2C1C */ void *unk2C1C;
+    /* 2C20 */ u8 pad2C20[0x940];
+    /* 3560 */ void *unk3560;
+    /* 3564 */ void *unk3564;
+    /* 3568 */ void *unk3568;
+    /* 356C */ void *unk356C;
+} LifeCareerRoll;
 /* Starts the screen where the history of the career goes by. */
 void *LifeCareerRoll_Create(void *arg0) {
     s32 i;
     u8 *p = (u8 *)arg0;
     SeasonScreen_Create(arg0);
     *(void **)arg0 = ((s32 *)lbl_1_data_134A78);
-    *(s32 *)((u8 *)arg0 + 0x2C14) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2C18) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2C1C) = 0;
-    *(s32 *)((u8 *)arg0 + 0x3560) = 0;
-    *(s32 *)((u8 *)arg0 + 0x3564) = 0;
-    *(s32 *)((u8 *)arg0 + 0x356C) = 0;
+    *(s32 *)((u8 *)&((LifeCareerRoll *)arg0)->unk2C14) = 0;
+    *(s32 *)((u8 *)&((LifeCareerRoll *)arg0)->unk2C18) = 0;
+    *(s32 *)((u8 *)&((LifeCareerRoll *)arg0)->unk2C1C) = 0;
+    *(s32 *)((u8 *)&((LifeCareerRoll *)arg0)->unk3560) = 0;
+    *(s32 *)((u8 *)&((LifeCareerRoll *)arg0)->unk3564) = 0;
+    *(s32 *)((u8 *)&((LifeCareerRoll *)arg0)->unk356C) = 0;
     for (i = 0; i < 4; i++) {
         s32 *a = (s32 *)(p + i * 0x10);
         s32 *b = (s32 *)(p + i * 0x50);
@@ -182,7 +202,7 @@ void LifeCareerRoll_OnLeave(void *arg0) {
 void LifeCareerRoll_RequestFiles(u8 *arg0) {
     Scene_SetFiles(Scene_GetManager(), (void *)pageFiles419F5C, 1);
     Life_GetPlayerTeam();
-    *(void **)(arg0 + 0x2C10) = Season_GetTeamStadium();
+    ((LifeCareerRoll *)arg0)->unk2C10 = Season_GetTeamStadium();
     TodayParkPicture_AddFile();
     Screen_SetState(arg0, 2);
 }
@@ -190,7 +210,7 @@ void LifeCareerRoll_RequestFiles(u8 *arg0) {
 /* Counts the facts of the career and builds the screen. */
 void LifeCareerRoll_BuildStep(u8 *arg0) {
     SeasonScreen_Build();
-    *(u16 *)(arg0 + 0x2B98) = Life_GetHistoryCount();
+    ((LifeCareerRoll *)arg0)->unk2B98 = Life_GetHistoryCount();
     LifeCareerRoll_Build(arg0);
     Scene_GetManager();
     Scene_HideBackground();
@@ -286,37 +306,37 @@ extern "C" void LifeCareerRoll_Build(void *arg0) {
     s32 i;
     u16 r;
 
-    *(void **)((u8 *)arg0 + 0x3560) = TodayParkPicture_New((void *)Screen_GetLayer(arg0, 1));
-    Pane_SetRoot(*(void **)((u8 *)arg0 + 0x3560), 0);
-    TodayParkPicture_Show(*(void **)((u8 *)arg0 + 0x3560), *(s32 *)((u8 *)arg0 + 0x2C10), 1);
-    *(void **)((u8 *)arg0 + 0x3564) = ScreenShade_Add((void *)Screen_GetLayer(arg0, 1));
-    Pane_SetRoot(*(void **)((u8 *)arg0 + 0x3564), 0);
-    (*(C41Show **)((u8 *)arg0 + 0x3564))->show(1);
-    *(void **)((u8 *)arg0 + 0x2C14) = Picture_AddEmpty((void *)Screen_GetLayer(arg0, 13));
-    Pane_SetRoot(*(void **)((u8 *)arg0 + 0x2C14), 0);
-    *(s32 *)((u8 *)arg0 + 0x2BA0) = 0;
-    *(u16 *)((u8 *)arg0 + 0x2B9C) = ((u32)*(u16 *)((u8 *)arg0 + 0x2B98) >> 4) + 1;
-    *(u16 *)((u8 *)arg0 + 0x2B9E) = 0;
-    *(u8 *)((u8 *)arg0 + 0x2C0C) = 1;
-    for (i = 0; i < *(u16 *)((u8 *)arg0 + 0x2B98); i++) {
+    ((LifeCareerRoll *)arg0)->unk3560 = TodayParkPicture_New((void *)Screen_GetLayer(arg0, 1));
+    Pane_SetRoot(((LifeCareerRoll *)arg0)->unk3560, 0);
+    TodayParkPicture_Show(((LifeCareerRoll *)arg0)->unk3560, *(s32 *)((u8 *)&((LifeCareerRoll *)arg0)->unk2C10), 1);
+    ((LifeCareerRoll *)arg0)->unk3564 = ScreenShade_Add((void *)Screen_GetLayer(arg0, 1));
+    Pane_SetRoot(((LifeCareerRoll *)arg0)->unk3564, 0);
+    (((C41Show *)((LifeCareerRoll *)arg0)->unk3564))->show(1);
+    ((LifeCareerRoll *)arg0)->unk2C14 = Picture_AddEmpty((void *)Screen_GetLayer(arg0, 13));
+    Pane_SetRoot(((LifeCareerRoll *)arg0)->unk2C14, 0);
+    ((LifeCareerRoll *)arg0)->unk2BA0 = 0;
+    ((LifeCareerRoll *)arg0)->unk2B9C = ((u32)((LifeCareerRoll *)arg0)->unk2B98 >> 4) + 1;
+    ((LifeCareerRoll *)arg0)->unk2B9E = 0;
+    ((LifeCareerRoll *)arg0)->unk2C0C = 1;
+    for (i = 0; i < ((LifeCareerRoll *)arg0)->unk2B98; i++) {
         *(void **)((u8 *)arg0 + i * 4 + 0x2C20) = Life_GetHistoryEntry(i);
     }
     r = LifeCareerRoll_BuildLines(arg0, 0, 0);
-    *(u16 *)((u8 *)arg0 + 0x2B9A) = r;
-    if (*(u16 *)((u8 *)arg0 + 0x2B9C) > 1) {
+    ((LifeCareerRoll *)arg0)->unk2B9A = r;
+    if (((LifeCareerRoll *)arg0)->unk2B9C > 1) {
         r = LifeCareerRoll_BuildLines(arg0, r, 1);
-        *(u16 *)((u8 *)arg0 + 0x2B9A) = r;
-        if (r < *(u16 *)((u8 *)arg0 + 0x2B98)) {
-            *(u8 *)((u8 *)arg0 + 0x2C0C) = 0;
+        ((LifeCareerRoll *)arg0)->unk2B9A = r;
+        if (r < ((LifeCareerRoll *)arg0)->unk2B98) {
+            ((LifeCareerRoll *)arg0)->unk2C0C = 0;
         }
     }
-    Pane_SetY(*(void **)((u8 *)arg0 + 0x2C14), 480.0f);
+    Pane_SetY(((LifeCareerRoll *)arg0)->unk2C14, 480.0f);
     LifeCareerRoll_BuildStats((u8 *)arg0);
-    if (*(u8 *)((u8 *)arg0 + 0x2C0C)) {
+    if (((LifeCareerRoll *)arg0)->unk2C0C) {
         LifeCareerRoll_ShowStats((u8 *)arg0);
     }
     LifeCareerRoll_BuildEndSign((u8 *)arg0);
-    if (*(u8 *)((u8 *)arg0 + 0x2C0C)) {
+    if (((LifeCareerRoll *)arg0)->unk2C0C) {
         LifeCareerRoll_ShowEndSign((u8 *)arg0);
     }
 }
@@ -413,34 +433,34 @@ struct C41B { virtual void p0(); virtual void p1(); virtual void s2(s32); virtua
 extern "C" void LifeCareerRoll_BuildStats(u8 *arg0) {
     s32 buf[2];
     f32 pos[4] __attribute__((aligned(16)));
-    *(void **)(arg0 + 0x2C18) = Picture_AddEmpty((void *)Screen_GetLayer(arg0, 13));
-    Pane_SetRoot(*(void **)(arg0 + 0x2C18), 0);
-    (*(C41B **)(arg0 + 0x2C18))->s2(0);
+    ((LifeCareerRoll *)arg0)->unk2C18 = Picture_AddEmpty((void *)Screen_GetLayer(arg0, 13));
+    Pane_SetRoot(((LifeCareerRoll *)arg0)->unk2C18, 0);
+    (((C41B *)((LifeCareerRoll *)arg0)->unk2C18))->s2(0);
     LifeStatsKind_Clear(buf);
     buf[0] = 0xb;
     SeasonLayout_GetPicturePosition(pos, FILE_mylife_ending, (*(u32 *)lbl_1_data_134A70));
-    *(void **)(arg0 + 0x3568) = LifeStatsTable_New(arg0, *(void **)(arg0 + 0x2C18), buf);
-    (*(C41B **)(arg0 + 0x3568))->s5(0);
-    (*(C41B **)(arg0 + 0x3568))->s8(pos[0], pos[1]);
+    ((LifeCareerRoll *)arg0)->unk3568 = LifeStatsTable_New(arg0, ((LifeCareerRoll *)arg0)->unk2C18, buf);
+    (((C41B *)((LifeCareerRoll *)arg0)->unk3568))->s5(0);
+    (((C41B *)((LifeCareerRoll *)arg0)->unk3568))->s8(pos[0], pos[1]);
 }
 
 /* Places the statistics of the career under the last line and shows them. */
 extern "C" void LifeCareerRoll_ShowStats(u8 *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
     SeasonLayout_GetPicturePosition(pos, FILE_mylife_ending, rowStep41A3A8[0]);
-    *(s32 *)(arg0 + 0x2BA0) = (s32)((f32)*(s32 *)(arg0 + 0x2BA0) + pos[1]);
-    (*(C41B **)(arg0 + 0x2C18))->s2(1);
+    ((LifeCareerRoll *)arg0)->unk2BA0 = (s32)((f32)((LifeCareerRoll *)arg0)->unk2BA0 + pos[1]);
+    (((C41B *)((LifeCareerRoll *)arg0)->unk2C18))->s2(1);
     {
-        f32 f = Pane_GetY(*(void **)(arg0 + 0x2C14));
-        Pane_SetY(*(void **)(arg0 + 0x2C18), (f32)*(s32 *)(arg0 + 0x2BA0) + f);
+        f32 f = Pane_GetY(((LifeCareerRoll *)arg0)->unk2C14);
+        Pane_SetY(((LifeCareerRoll *)arg0)->unk2C18, (f32)((LifeCareerRoll *)arg0)->unk2BA0 + f);
     }
-    *(s32 *)(arg0 + 0x2BA0) += (s32)LifeStatsTable_GetHeight(*(void **)(arg0 + 0x3568));
+    ((LifeCareerRoll *)arg0)->unk2BA0 += (s32)LifeStatsTable_GetHeight(((LifeCareerRoll *)arg0)->unk3568);
 }
 #pragma cplusplus reset
 
 /* Moves up the statistics of the career. */
 void LifeCareerRoll_MoveStats(u8 *arg0, s32 arg1) {
-    Pane_AddY(*(void **)(arg0 + 0x2C18), (f32)arg1);
+    Pane_AddY(((LifeCareerRoll *)arg0)->unk2C18, (f32)arg1);
 }
 
 #pragma cplusplus on
@@ -449,27 +469,27 @@ extern "C" void LifeCareerRoll_BuildEndSign(u8 *arg0);
 /* Builds the last part, under the statistics. */
 extern "C" void LifeCareerRoll_BuildEndSign(u8 *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
-    *(C41A **)(arg0 + 0x2C1C) = (C41A *)Picture_AddEmpty((void *)Screen_GetLayer(arg0, 13));
-    Pane_SetRoot(*(void **)(arg0 + 0x2C1C), 0);
-    (*(C41A **)(arg0 + 0x2C1C))->v2(0);
-    *(void **)(arg0 + 0x356C) = LifeProfileSheet_New(*(void **)(arg0 + 0x2C1C), 1);
-    Pane_SetRoot(*(void **)(arg0 + 0x356C), 0);
-    (*(C41A **)(arg0 + 0x356C))->v2(1);
+    *(C41A **)((u8 *)&((LifeCareerRoll *)arg0)->unk2C1C) = (C41A *)Picture_AddEmpty((void *)Screen_GetLayer(arg0, 13));
+    Pane_SetRoot(((LifeCareerRoll *)arg0)->unk2C1C, 0);
+    (((C41A *)((LifeCareerRoll *)arg0)->unk2C1C))->v2(0);
+    ((LifeCareerRoll *)arg0)->unk356C = LifeProfileSheet_New(((LifeCareerRoll *)arg0)->unk2C1C, 1);
+    Pane_SetRoot(((LifeCareerRoll *)arg0)->unk356C, 0);
+    (((C41A *)((LifeCareerRoll *)arg0)->unk356C))->v2(1);
     SeasonLayout_GetPicturePosition(pos, FILE_mylife_ending, (*(u32 *)lbl_1_data_134A70));
-    Pane_SetPosXY(*(void **)(arg0 + 0x356C), pos[0], pos[1]);
+    Pane_SetPosXY(((LifeCareerRoll *)arg0)->unk356C, pos[0], pos[1]);
 }
 
 extern "C" void LifeCareerRoll_ShowEndSign(u8 *arg0);
 /* Places the last part under the statistics and shows it. */
 extern "C" void LifeCareerRoll_ShowEndSign(u8 *arg0) {
     f32 pos[4] __attribute__((aligned(16)));
-    (*(C41A **)(arg0 + 0x2C1C))->v2(1);
+    (((C41A *)((LifeCareerRoll *)arg0)->unk2C1C))->v2(1);
     {
-        f32 f = Pane_GetY(*(void **)(arg0 + 0x2C14));
-        Pane_SetY(*(void **)(arg0 + 0x2C1C), (f32)*(s32 *)(arg0 + 0x2BA0) + f);
+        f32 f = Pane_GetY(((LifeCareerRoll *)arg0)->unk2C14);
+        Pane_SetY(((LifeCareerRoll *)arg0)->unk2C1C, (f32)((LifeCareerRoll *)arg0)->unk2BA0 + f);
     }
-    fn_1_41AAB8(pos, *(u8 **)(arg0 + 0x356C));
-    *(s32 *)(arg0 + 0x2BA0) = (s32)((f32)*(s32 *)(arg0 + 0x2BA0) + pos[1]);
+    fn_1_41AAB8(pos, ((u8 *)((LifeCareerRoll *)arg0)->unk356C));
+    ((LifeCareerRoll *)arg0)->unk2BA0 = (s32)((f32)((LifeCareerRoll *)arg0)->unk2BA0 + pos[1]);
 }
 
 #pragma cplusplus reset
@@ -480,7 +500,7 @@ void fn_1_41AAB8(void *arg0, u8 *arg1) {
 
 /* Moves up the last part of the history. */
 void LifeCareerRoll_MoveEndSign(void *arg0, s32 arg1) {
-    Pane_AddY(M2C_FIELD(arg0, void **, 0x2C1C), (f32)arg1);
+    Pane_AddY(((LifeCareerRoll *)arg0)->unk2C1C, (f32)arg1);
 }
 
 f32 lbl_1_data_134A70[2] = { 2.000021f, 0.0f };

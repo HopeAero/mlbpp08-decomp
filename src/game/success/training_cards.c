@@ -32,11 +32,22 @@
 
 /* Training Cards: 0x280 bytes. */
 typedef struct TrainingCards {
-    u8 pad0[0x48];
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ void *unk38;
+    /* 003C */ u8 pad3C[0xC];
     /* 048 */ void *unk48;
     u8 pad4C[0x4];
     /* 050 */ void *unk50;
-    u8 pad54[0xF0];
+    /* 0054 */ void *unk54;
+    /* 0058 */ u8 pad58[0xC];
+    /* 0064 */ void *unk64;
+    /* 0068 */ u8 pad68[0x24];
+    /* 008C */ void *unk8C;
+    /* 0090 */ s8 unk90;
+    /* 0091 */ u8 pad91[0x2];
+    /* 0093 */ s8 unk93;
+    /* 0094 */ u8 pad94[0xAC];
+    /* 0140 */ void *unk140;
     /* 144 */ s32 unk144;
     /* 148 */ void *unk148;
     u8 pad14C[0x24];
@@ -81,12 +92,15 @@ typedef struct TrainingCards {
     /* 208 */ f32 unk208;
     /* 20C */ u32 unk20C;
     /* 210 */ u8 unk210;
-    u8 pad211[0x13];
+    /* 0211 */ u8 pad211[0xF];
+    /* 0220 */ u8 obj220[0x4];
     /* 224 */ f32 unk224;
     u8 pad228[0x8];
     /* 230 */ f32 unk230;
     /* 234 */ f32 unk234;
-    u8 pad238[0x2C];
+    /* 0238 */ u8 pad238[0x8];
+    /* 0240 */ u8 obj240[0x10];
+    /* 0250 */ u8 obj250[0x14];
     /* 264 */ f32 unk264;
     /* 268 */ s32 unk268;
     /* 26C */ f32 unk26C;
@@ -637,7 +651,7 @@ s32 TrainingCards_PlayLastCard(u8 *self) {
         break;
     case 2:
         if (++((TrainingCards *)self)->unk274 > 0x14) {
-            *(s32 *)(self + 0x274) = 0;
+            *(s32 *)((u8 *)&((TrainingCards *)self)->unk274) = 0;
             ((TrainingCards *)self)->unk1E8 = 2.0f;
             TrainingCards_SetLastCardStep(self, 4);
         }
@@ -650,7 +664,7 @@ s32 TrainingCards_PlayLastCard(u8 *self) {
         break;
     case 5:
         if (++((TrainingCards *)self)->unk274 > 0x28) {
-            *(s32 *)(self + 0x274) = 0;
+            *(s32 *)((u8 *)&((TrainingCards *)self)->unk274) = 0;
             ((TrainingCards *)self)->unk1E8 = 2.0f;
             ((TrainingCards *)self)->unk1EC = 0;
             ((TrainingCards *)self)->unk1F0 = 0;
@@ -666,7 +680,7 @@ s32 TrainingCards_PlayLastCard(u8 *self) {
         break;
     case 13:
         if (++((TrainingCards *)self)->unk274 > 0x28) {
-            *(s32 *)(self + 0x274) = 0;
+            *(s32 *)((u8 *)&((TrainingCards *)self)->unk274) = 0;
             TrainingCards_SetLastCardStep(self, 15);
         }
         break;
@@ -680,7 +694,7 @@ s32 TrainingCards_PlayLastCard(u8 *self) {
         if (++((TrainingCards *)self)->unk274 > 0x14) TrainingCards_SetLastCardStep(self, 18);
         break;
     case 18:
-        *(s32 *)(self + 0x274) = 0;
+        *(s32 *)((u8 *)&((TrainingCards *)self)->unk274) = 0;
         return 1;
     }
     return 0;
@@ -939,15 +953,15 @@ s32 Screen_GetHalfWidth(void) {
 
 #pragma cplusplus on
 extern "C" void TrainingCards_SetFailureSignVisible(u8 *arg0, s32 arg1) {
-    V228A_A *a = *(V228A_A **)(arg0 + 0x54);
+    V228A_A *a = ((V228A_A *)((TrainingCards *)arg0)->unk54);
     if (a != 0) {
         a->vf10();
     }
-    V228A_B *b = *(V228A_B **)(arg0 + 0x140);
+    V228A_B *b = ((V228A_B *)((TrainingCards *)arg0)->unk140);
     if (b != 0) {
         b->vf10(arg1);
     }
-    b = *(V228A_B **)(arg0 + 0x144);
+    b = *(V228A_B **)((u8 *)&((TrainingCards *)arg0)->unk144);
     if (b != 0) {
         b->vf10(arg1);
     }
@@ -970,7 +984,7 @@ void TrainingCards_PulseFailureSign(u8 *arg0) {
         self->unk200 = 0.05f;
     }
     self->unk1FC = self->unk1FC + self->unk200;
-    Pane_SetScaleXY(*(void **)((u8 *)self + 0x144), self->unk1FC, self->unk1FC);
+    Pane_SetScaleXY(*(void **)((u8 *)&((TrainingCards *)self)->unk144), self->unk1FC, self->unk1FC);
 }
 #pragma cplusplus on
 struct V228AF8 { virtual void v08(); virtual void v0C(); virtual void v10(s32); };
@@ -993,9 +1007,9 @@ extern "C" void TrainingCards_UpdateBonusSign(u8 *self) {
                 ((TrainingCards *)self)->unk208 = 0.03f;
             }
             if (TrainingCards_HasLosses(self) != 0 && ((TrainingCards *)self)->unk170 >= 9) {
-                (*(V228AF8 **)(self + 0x148))->v10(0);
-                if (*(V228AF8 **)(self + 0x64) != 0) {
-                    (*(V228AF8 **)(self + 0x64))->v10(1);
+                (((V228AF8 *)((TrainingCards *)self)->unk148))->v10(0);
+                if (((V228AF8 *)((TrainingCards *)self)->unk64) != 0) {
+                    (((V228AF8 *)((TrainingCards *)self)->unk64))->v10(1);
                 }
             } else {
                 f32 g = ((TrainingCards *)self)->unk204 + ((TrainingCards *)self)->unk208;
@@ -1113,8 +1127,8 @@ extern "C" void TrainingCards_SetNumbersVisible(void *arg0, s32 arg1) {
     u8 *p = (u8 *)arg0;
     s32 i;
     for (i = 0; i < 3; i++) {
-        if (*(V228A_B **)(p + 0x8C) != 0) {
-            (*(V228A_B **)(p + 0x8C))->vf10(arg1);
+        if (((V228A_B *)((TrainingCards *)p)->unk8C) != 0) {
+            (((V228A_B *)((TrainingCards *)p)->unk8C))->vf10(arg1);
         }
         p += 0x44;
     }
@@ -1257,15 +1271,15 @@ extern "C" void TrainingCards_CreateCards(u8 *arg0) {
     other = Player_GetMainPosition(lbl_1_bss_BA58) != 1;
     self->unk1B5 = other != 0;
     self->unk1B6 = SuccessEvent_IsFlagSet(0);
-    self->unk1B8 = ((Flags190 *)((u8 *)self + 0x190))->b0 != 0;
-    self->unk1B9 = ((Flags190 *)((u8 *)self + 0x190))->b1 != 0;
+    self->unk1B8 = ((Flags190 *)((u8 *)&((TrainingCards *)self)->unk190))->b0 != 0;
+    self->unk1B9 = ((Flags190 *)((u8 *)&((TrainingCards *)self)->unk190))->b1 != 0;
     tbl = ballJoints_227468_5FC78;
     p = ((u8 *)self);
     for (i = 0; i < 5; i++, p += 4, tbl++) {
         self->unk1B4 = i;
         self->unk1B7 = *(s32 *)(p + 0x1A0) != 0;
         Layout_LoadPoint(v, (s32)(*(void **)sceneFiles_227468_5FB30), (s32)*tbl);
-        *(void **)(p + 0x38) = TrainingCard_New(self->unk50, (u8 *)self + 0x1B4);
+        *(void **)(p + 0x38) = TrainingCard_New(self->unk50, (u8 *)&((TrainingCards *)self)->unk1B4);
         Pane_SetPos(*(void **)(p + 0x38), v);
     }
 }
@@ -1283,14 +1297,14 @@ void TrainingCards_FinishCards(u8 *arg0) {
     tbl = ballJoints_227468_5FC78;
     p = arg0;
     for (i = 0; i < 5; i++, p += 4, tbl++) {
-        if (*(void **)(p + 0x38) != 0) {
+        if (((TrainingCards *)p)->unk38 != 0) {
             Layout_LoadPoint(v, (s32)(*(void **)sceneFiles_227468_5FB30), (s32)*tbl);
-            Pane_SetPos(*(void **)(p + 0x38), v);
-            Pane_SetScaleXY(*(void **)(p + 0x38), 1.0f, 1.0f);
+            Pane_SetPos(((TrainingCards *)p)->unk38, v);
+            Pane_SetScaleXY(((TrainingCards *)p)->unk38, 1.0f, 1.0f);
             if (((TrainingCards *)arg0)->unk1CC != 0 && i == 4) {
-                Pane_SetRotZ(*(void **)(p + 0x38), 0.0f);
-                if (TrainingCard_IsFaceDown(*(u8 **)(p + 0x38)) != 0) {
-                    TrainingCard_ShowResult(*(void **)(p + 0x38));
+                Pane_SetRotZ(((TrainingCards *)p)->unk38, 0.0f);
+                if (TrainingCard_IsFaceDown(((u8 *)((TrainingCards *)p)->unk38)) != 0) {
+                    TrainingCard_ShowResult(((TrainingCards *)p)->unk38);
                 }
             }
         }
@@ -1510,7 +1524,7 @@ s32 TrainingCards_SpinLastCard(u8 *self, f32 step) {
     case 1:
         if (TrainingCards_WidenLastCard(self, step, 2.0f)) {
             ((TrainingCards *)self)->unk1EC = 0;
-            if (++*(u32 *)(self + 0x1F0) >= n) {
+            if (++*(u32 *)((u8 *)&((TrainingCards *)self)->unk1F0) >= n) {
                 ((TrainingCards *)self)->unk1EC = 2;
             }
             if (((TrainingCards *)self)->unk1F0 % 2 == 0) {
@@ -1550,7 +1564,7 @@ void TrainingCards_StartReveal(u8 *arg0) {
 #pragma opt_optimizecontrolflow off
 s32 TrainingCards_RevealLastCard(u8 *self) {
     s32 state;
-    if (*(s32 *)(self + 0x48) == 0) {
+    if (*(s32 *)((u8 *)&((TrainingCards *)self)->unk48) == 0) {
         return 1;
     }
     state = ((TrainingCards *)self)->unk1F8;
@@ -1656,7 +1670,7 @@ done:
 void TrainingCards_PlayResultSound(u8 *arg0) {
     s32 obj;
     s8 kind;
-    obj = *(s32 *)(arg0 + 0x48);
+    obj = *(s32 *)((u8 *)&((TrainingCards *)arg0)->unk48);
     if (obj != 0) {
         if (TrainingCard_IsSuccessShown(obj) != 0) {
             Sound_Post(0x23BB);
@@ -1680,15 +1694,15 @@ void TrainingCards_CalcLastCardPath(u8 *arg0) {
     f32 v2[4] __attribute__((aligned(16)));
     f32 f;
 
-    Layout_LoadPoint((f32 *)((u8 *)self + 0x220), (s32)(*(void **)sceneFiles_227468_5FB30), (s32)ballJoints_227468_5FC78[4]);
+    Layout_LoadPoint((f32 *)(((TrainingCards *)self)->obj220), (s32)(*(void **)sceneFiles_227468_5FB30), (s32)ballJoints_227468_5FC78[4]);
     f = 2.0f * self->unk1D0;
     f *= 0.5f;
     self->unk230 = 10.0f + (256.0f - f);
     self->unk234 = self->unk224 - 20.0f;
-    Vec_Subtract(v1, (u8 *)self + 0x230, (u8 *)self + 0x220);
-    Math_CopyVec4_F118((u8 *)self + 0x240, v1);
-    Vec_Divide(v2, (u8 *)self + 0x240, 20.0f);
-    Math_CopyVec4_F118((u8 *)self + 0x250, v2);
+    Vec_Subtract(v1, (u8 *)&((TrainingCards *)self)->unk230, ((TrainingCards *)self)->obj220);
+    Math_CopyVec4_F118(((TrainingCards *)self)->obj240, v1);
+    Vec_Divide(v2, ((TrainingCards *)self)->obj240, 20.0f);
+    Math_CopyVec4_F118(((TrainingCards *)self)->obj250, v2);
     self->unk264 = 0.05f;
 }
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V22A684;
@@ -1709,7 +1723,7 @@ s32 TrainingCards_MoveLastCard(u8 *self, s32 dir) {
         Pane_SetScaleXY(((TrainingCards *)self)->unk48, 2.0f, 2.0f);
         return 1;
     }
-    Vec_Scale2(&v, self + 0x250, (f32)sign);
+    Vec_Scale2(&v, ((TrainingCards *)self)->obj250, (f32)sign);
     Pane_AddPos(((TrainingCards *)self)->unk48, &v);
     Pane_AddScaleXY(((TrainingCards *)self)->unk48, (f32)sign * ((TrainingCards *)self)->unk264, (f32)sign * ((TrainingCards *)self)->unk264);
     Pane_AddRotZ(((TrainingCards *)self)->unk48, Math_DegreesToRadians((f32)(-(sign * 19))));
@@ -1914,7 +1928,7 @@ s32 TrainingCards_HasLosses(u8 *arg0) {
     s32 ret = 0;
     s32 i;
     for (i = 0; i < 3; i++) {
-        if (*(s8 *)(arg0 + 0x90) != 0 && *(s8 *)(arg0 + 0x93) != 0) {
+        if (((TrainingCards *)arg0)->unk90 != 0 && ((TrainingCards *)arg0)->unk93 != 0) {
             ret = 1;
             break;
         }

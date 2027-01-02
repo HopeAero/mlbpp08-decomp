@@ -1533,13 +1533,13 @@ void DayGames_Update(O62DDC4 *o) {
 
 #pragma cplusplus on
 extern "C" void DayGames_End(u8 *arg0) {
-    if (*(V6344C4 **)(arg0 + 0x3C) != 0) {
-        delete *(V6344C4 **)(arg0 + 0x3C);
-        *(V6344C4 **)(arg0 + 0x3C) = 0;
+    if (*(V6344C4 **)((u8 *)&((DayGames *)arg0)->unk3C) != 0) {
+        delete *(V6344C4 **)((u8 *)&((DayGames *)arg0)->unk3C);
+        *(V6344C4 **)((u8 *)&((DayGames *)arg0)->unk3C) = 0;
     }
-    if (*(V6344C4 **)(arg0 + 0x38) != 0) {
-        delete *(V6344C4 **)(arg0 + 0x38);
-        *(V6344C4 **)(arg0 + 0x38) = 0;
+    if (*(V6344C4 **)((u8 *)&((DayGames *)arg0)->unk38) != 0) {
+        delete *(V6344C4 **)((u8 *)&((DayGames *)arg0)->unk38);
+        *(V6344C4 **)((u8 *)&((DayGames *)arg0)->unk38) = 0;
     }
 }
 #pragma cplusplus reset

@@ -46,7 +46,9 @@
 /* Roster Check: 0x174 bytes. */
 typedef struct RosterCheck {
     /* 000 */ void *vtable;
-    u8 pad4[0x168];
+    /* 0004 */ u8 pad4[0x40];
+    /* 0044 */ u8 obj44[0x120];
+    /* 0164 */ u8 obj164[0x8];
     /* 16C */ void *levelTask;
     /* 170 */ u8 unk170;
     u8 pad171[0x3];
@@ -1588,25 +1590,25 @@ extern "C" void *SeasonDatePanel_Destroy(u8 *arg0, s32 arg1) {
                 *(VObjDel44E4D4 **)(arg0 + off + 0xE4) = 0;
             }
         }
-        if (*(VObjDel44E4D4 **)(arg0 + 0xF8)) {
-            delete *(VObjDel44E4D4 **)(arg0 + 0xF8);
-            *(VObjDel44E4D4 **)(arg0 + 0xF8) = 0;
+        if (*(VObjDel44E4D4 **)((u8 *)&((SeasonDatePanel *)arg0)->unkF8)) {
+            delete *(VObjDel44E4D4 **)((u8 *)&((SeasonDatePanel *)arg0)->unkF8);
+            *(VObjDel44E4D4 **)((u8 *)&((SeasonDatePanel *)arg0)->unkF8) = 0;
         }
-        if (*(VObjDel44E4D4 **)(arg0 + 0xF4)) {
-            delete *(VObjDel44E4D4 **)(arg0 + 0xF4);
-            *(VObjDel44E4D4 **)(arg0 + 0xF4) = 0;
+        if (*(VObjDel44E4D4 **)((u8 *)&((SeasonDatePanel *)arg0)->unkF4)) {
+            delete *(VObjDel44E4D4 **)((u8 *)&((SeasonDatePanel *)arg0)->unkF4);
+            *(VObjDel44E4D4 **)((u8 *)&((SeasonDatePanel *)arg0)->unkF4) = 0;
         }
-        if (*(VObjDel44E4D4 **)(arg0 + 0xF0)) {
-            delete *(VObjDel44E4D4 **)(arg0 + 0xF0);
-            *(VObjDel44E4D4 **)(arg0 + 0xF0) = 0;
+        if (*(VObjDel44E4D4 **)((u8 *)&((SeasonDatePanel *)arg0)->unkF0)) {
+            delete *(VObjDel44E4D4 **)((u8 *)&((SeasonDatePanel *)arg0)->unkF0);
+            *(VObjDel44E4D4 **)((u8 *)&((SeasonDatePanel *)arg0)->unkF0) = 0;
         }
-        if (*(VObjDel44E4D4 **)(arg0 + 0xE0)) {
-            delete *(VObjDel44E4D4 **)(arg0 + 0xE0);
-            *(VObjDel44E4D4 **)(arg0 + 0xE0) = 0;
+        if (*(VObjDel44E4D4 **)((u8 *)&((SeasonDatePanel *)arg0)->unkE0)) {
+            delete *(VObjDel44E4D4 **)((u8 *)&((SeasonDatePanel *)arg0)->unkE0);
+            *(VObjDel44E4D4 **)((u8 *)&((SeasonDatePanel *)arg0)->unkE0) = 0;
         }
-        if (*(VObjDel44E4D4 **)(arg0 + 0xDC)) {
-            delete *(VObjDel44E4D4 **)(arg0 + 0xDC);
-            *(VObjDel44E4D4 **)(arg0 + 0xDC) = 0;
+        if (*(VObjDel44E4D4 **)((u8 *)&((SeasonDatePanel *)arg0)->unkDC)) {
+            delete *(VObjDel44E4D4 **)((u8 *)&((SeasonDatePanel *)arg0)->unkDC);
+            *(VObjDel44E4D4 **)((u8 *)&((SeasonDatePanel *)arg0)->unkDC) = 0;
         }
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -1713,17 +1715,21 @@ void SeasonDatePanel_SetGauge(void *arg0, f32 arg1) {
 
 #pragma cplusplus on
 extern "C" void SeasonDatePanel_ShowStopMark(void *arg0, int arg1) {
-    (*(L62E_VObj **)((char *)arg0 + 0xF4))->vf10(arg1);
+    (*(L62E_VObj **)((u8 *)&((SeasonDatePanel *)arg0)->unkF4))->vf10(arg1);
 }
+typedef struct SeasonValuePanel {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ void *unkDC;
+} SeasonValuePanel;
 extern "C" void *SeasonValuePanel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        L62E_VObj *obj = *(L62E_VObj **)((u8 *)arg0 + 0xDC);
+        L62E_VObj *obj = ((L62E_VObj *)((SeasonValuePanel *)arg0)->unkDC);
         *(void **)arg0 = ((u8 *)lbl_1_data_1560A0);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(void **)((u8 *)arg0 + 0xDC) = 0;
+            ((SeasonValuePanel *)arg0)->unkDC = 0;
         }
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -1747,13 +1753,13 @@ extern "C" void *SeasonValuePanel_New(void *arg0) {
 
 #pragma cplusplus reset
 void SeasonValuePanel_Build(void *arg0) {
-    *(void **)((u8 *)arg0 + 0xDC) = SeasonValueDisplay_New();
-    SeasonValueDisplay_SetLabelAndPosition(*(void **)((u8 *)arg0 + 0xDC), FILE_season_simulation,
+    ((SeasonValuePanel *)arg0)->unkDC = SeasonValueDisplay_New();
+    SeasonValueDisplay_SetLabelAndPosition(((SeasonValuePanel *)arg0)->unkDC, FILE_season_simulation,
         ((u8 *)lbl_1_data_156090), (*(u32 *)lbl_1_data_156098));
 }
 
 void SeasonValuePanel_SetTargetValue(u8 *arg0) {
-    SeasonValueDisplay_SetTargetValue(*(s32 *)(arg0 + 0xdc));
+    SeasonValueDisplay_SetTargetValue(*(s32 *)((u8 *)&((SeasonValuePanel *)arg0)->unkDC));
 }
 
 extern void *lbl_1_data_156128[];
@@ -2157,8 +2163,8 @@ void *RosterCheck_Create(void *arg0) {
     UpdateTask_Create(arg0);
     ((RosterCheck *)arg0)->vtable = ((u8 *)lbl_1_data_156224);
     *(fn_1_1B812C_vec *)((u8 *)arg0 + 0x38) = *(fn_1_1B812C_vec *)((u8 *)lbl_1_data_1561A0);
-    TeamIdList_Create((u8 *)arg0 + 0x44);
-    TeamIdListIter_Init((u8 *)arg0 + 0x164);
+    TeamIdList_Create(((RosterCheck *)arg0)->obj44);
+    TeamIdListIter_Init(((RosterCheck *)arg0)->obj164);
     M2C_FIELD(arg0, s32 *, 0x16C) = 0;
     ((RosterCheck *)arg0)->unk170 = 0;
     return arg0;
@@ -2167,7 +2173,7 @@ void *RosterCheck_Create(void *arg0) {
 /* Puts away the task that puts the teams in order. */
 void *RosterCheck_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        TeamIdList_Destroy((u8 *)arg0 + 0x44, -1);
+        TeamIdList_Destroy(((RosterCheck *)arg0)->obj44, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -2209,7 +2215,7 @@ extern void *lbl_1_data_1561AC[];
 extern void *lbl_1_data_1561B8[];
 /* Takes the next team, or skips it if it is the user's and is in order. */
 void RosterCheck_StepLoadTeam(u8 *arg0) {
-    void **p = (void **)TeamIdListIter_GetItem(arg0 + 0x164);
+    void **p = (void **)TeamIdListIter_GetItem(((RosterCheck *)arg0)->obj164);
     if (PlayerFilter_Get()->vf10(*p) == 0 && Roster_CheckValidity(*(void **)TeamIdListIter_GetItem(arg0 + 0x164)) == 0) {
         *(fn_1_1B812C_vec *)(arg0 + 0x38) = *(fn_1_1B812C_vec *)((u8 *)lbl_1_data_1561AC);
     } else {
@@ -2285,11 +2291,11 @@ void RosterCheck_Start(Obj5C7114 *arg0) {
         TeamIdList_Add(arg0->list44, &idx);
     }
     if (fn_1_476F4C(arg0->list44)) {
-        *((u8 *)arg0 + 0x170) = 0;
+        *((u8 *)&((RosterCheck *)arg0)->unk170) = 0;
     } else {
         TeamIdList_Begin(tmp, arg0->list44);
         TeamIdListIter_Assign(arg0->teamIter, tmp);
-        *((u8 *)arg0 + 0x170) = 1;
+        *((u8 *)&((RosterCheck *)arg0)->unk170) = 1;
         arg0->vec38 = *(fn_1_1B812C_vec *)((u8 *)lbl_1_data_156218);
     }
 }

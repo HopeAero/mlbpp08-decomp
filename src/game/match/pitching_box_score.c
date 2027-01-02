@@ -28,10 +28,21 @@
 
 /* Pitching Box Score: 0x43C0 bytes. */
 typedef struct PitchingBoxScore {
-    u8 pad0[0x2CF8];
+    /* 0000 */ u8 pad0[0x2B3C];
+    /* 2B3C */ u8 unk2B3C;
+    /* 2B3D */ u8 pad2B3D[0x1B3];
+    /* 2CF0 */ s32 unk2CF0;
+    /* 2CF4 */ u8 pad2CF4[0x4];
     /* 2CF8 */ s32 unk2CF8;
     /* 2CFC */ s32 unk2CFC;
-    u8 pad2D00[0x16C0];
+    /* 2D00 */ u8 pad2D00[0xA80];
+    /* 3780 */ u8 obj3780[0x1C];
+    /* 379C */ u8 obj379C[0x1C];
+    /* 37B8 */ u8 obj37B8[0xCC];
+    /* 3884 */ u8 obj3884[0x1C];
+    /* 38A0 */ u8 obj38A0[0x20];
+    /* 38C0 */ u8 obj38C0[0x4];
+    /* 38C4 */ u8 pad38C4[0xAFC];
 } PitchingBoxScore;
 
 extern void BoxScoreTable_Update(void);
@@ -286,21 +297,29 @@ void *InningFractionList_Create(void *);
 void *PitchingBoxScore_Create(void *arg0) {
     BoxScoreTable_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_403A8);
-    InningFractionList_Create((char *)arg0 + 0x3884);
-    PictureList_Create((char *)arg0 + 0x38A0);
-    __construct_array((char *)arg0 + 0x38C0, Picture_Create, Picture_Destroy, 0x100, 11);
+    InningFractionList_Create(((PitchingBoxScore *)arg0)->obj3884);
+    PictureList_Create(((PitchingBoxScore *)arg0)->obj38A0);
+    __construct_array(((PitchingBoxScore *)arg0)->obj38C0, Picture_Create, Picture_Destroy, 0x100, 11);
     Scene_GetManager();
     if (Scene_GetPrevious() == 0x21) {
-        *(u8 *)((char *)arg0 + 0x2B3C) = 1;
+        ((PitchingBoxScore *)arg0)->unk2B3C = 1;
     }
     return arg0;
 }
 
 extern void *lbl_1_data_404C8[];
 void *InningFractionList_CreateItems(void *);
+typedef struct InningFractionList {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ void *unk4;
+    /* 0008 */ void *unk8;
+    /* 000C */ int unkC;
+    /* 0010 */ u8 pad10[0x4];
+    /* 0014 */ int unk14;
+} InningFractionList;
 void *InningFractionList_Create(void *arg0) {
     *(void **)arg0 = ((u8 *)lbl_1_data_404C8);
-    InningFractionList_CreateItems((char *)arg0 + 4);
+    InningFractionList_CreateItems((u8 *)&((InningFractionList *)arg0)->unk4);
     return arg0;
 }
 
@@ -308,8 +327,8 @@ extern void *lbl_1_data_404E8[];
 void *InningFractionList_CreateEnd(void *);
 void *InningFractionList_CreateItems(void *arg0) {
     *(void **)arg0 = ((unsigned int *)lbl_1_data_404E8);
-    InningFractionList_CreateEnd((char *)arg0 + 4);
-    *(int *)((char *)arg0 + 0x14) = 0;
+    InningFractionList_CreateEnd((u8 *)&((InningFractionList *)arg0)->unk4);
+    ((InningFractionList *)arg0)->unk14 = 0;
     return arg0;
 }
 
@@ -318,8 +337,8 @@ void InningFractionList_InitLink(void *);
 void *InningFractionList_CreateEnd(void *arg0) {
     InningFractionList_InitLink(arg0);
     *(void **)arg0 = ((unsigned char *)lbl_1_data_404F8);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    ((InningFractionList *)arg0)->unk8 = arg0;
+    ((InningFractionList *)arg0)->unk4 = arg0;
     return arg0;
 }
 
@@ -345,9 +364,9 @@ void *InningFractionList_DestroyItems(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((unsigned int *)lbl_1_data_404E8);
         InningFractionList_ClearLinks(arg0);
-        *(int *)((char *)arg0 + 8) = 0;
-        *(int *)((char *)arg0 + 0xc) = 0;
-        InningFractionList_DestroyEnd((char *)arg0 + 4, -1);
+        *(int *)((u8 *)&((InningFractionList *)arg0)->unk8) = 0;
+        ((InningFractionList *)arg0)->unkC = 0;
+        InningFractionList_DestroyEnd((u8 *)&((InningFractionList *)arg0)->unk4, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -366,7 +385,7 @@ void InningFractionList_ClearLinks(void *arg0) {
 #pragma cplusplus on
 extern "C" void InningFractionList_RemoveFirst(void *arg0) {
     s32 *list = (s32 *)arg0;
-    u8 *sentinel = (u8 *)list + 4;
+    u8 *sentinel = (u8 *)&((InningFractionList *)list)->unk4;
     u8 *node = (u8 *)list[2];
     *(u8 **)(*(u8 **)(node + 4) + 8) = sentinel;
     list[2] = *(s32 *)(list[2] + 4);
@@ -395,7 +414,7 @@ extern "C" void *InningFractionList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_404C8);
         ((V1AC60 *)arg0)->vf18();
-        InningFractionList_DestroyItems((char *)arg0 + 4, -1);
+        InningFractionList_DestroyItems((u8 *)&((InningFractionList *)arg0)->unk4, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -421,7 +440,7 @@ extern "C" void InningFractionList_Clear(s32 arg0) {
     s32 end;
 
     InningFractionList_ClearPlace(&it);
-    for (InningFractionList_GetFirst(&begin, (void *)(arg0 + 4)), InningFractionList_SetPlace(&it, &begin);
+    for (InningFractionList_GetFirst(&begin, (void *)((s32)&((InningFractionList *)arg0)->unk4)), InningFractionList_SetPlace(&it, &begin);
          InningFractionList_GetEnd(&end, (void *)(arg0 + 4)), InningFractionList_AreDifferent(&it, &end);
          InningFractionList_MoveNext(&next, &it, 0)) {
         VObj1AB164 *obj = *(VObj1AB164 **)InningFractionList_GetEntry(&it);
@@ -461,9 +480,9 @@ extern void *BoxScoreTable_Destroy(void *, s32);
 extern void BoxScoreTable_Init(void);
 void *PitchingBoxScore_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        __destroy_arr((char *)arg0 + 0x38C0, Picture_Destroy, 0x100, 11);
-        PictureList_Destroy((char *)arg0 + 0x38A0, -1);
-        InningFractionList_Destroy((char *)arg0 + 0x3884, -1);
+        __destroy_arr(((PitchingBoxScore *)arg0)->obj38C0, Picture_Destroy, 0x100, 11);
+        PictureList_Destroy(((PitchingBoxScore *)arg0)->obj38A0, -1);
+        InningFractionList_Destroy(((PitchingBoxScore *)arg0)->obj3884, -1);
         BoxScoreTable_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -572,7 +591,7 @@ extern "C" void PitchingBoxScore_BuildTable(u8 *self) {
     Pane_SetRoot(p, 0);
     TableRow_AddCell(p, 0, PlayerPlate_GetWidth(), a.x, a.y);
     TableRow_BuildPicture(p);
-    ((E1AB3FC *)(self + 0x37b8))->v10(p);
+    ((E1AB3FC *)(((PitchingBoxScore *)self)->obj37B8))->v10(p);
     x = a.x + PlayerPlate_GetWidth();
     y = a.y;
     for (s32 j = 0; j < 11; j++) {
@@ -581,7 +600,7 @@ extern "C" void PitchingBoxScore_BuildTable(u8 *self) {
         Pane_SetRoot(p, 0);
         TableRow_AddCell(p, 0, rec->w, x, y);
         TableRow_BuildPicture(p);
-        ((E1AB3FC *)(self + 0x37b8))->v10(p);
+        ((E1AB3FC *)(((PitchingBoxScore *)self)->obj37B8))->v10(p);
         Screen_AttachNode(((B1AB3FC *)self)->obj[j], BoxScore_GetSlidePane(self, 3));
         Pane_SetRoot(((B1AB3FC *)self)->obj[j], 0);
         Picture_Load(((B1AB3FC *)self)->obj[j], FILE_env_result_pitcher_batter, rec->id);
@@ -600,11 +619,11 @@ extern "C" void PitchingBoxScore_BuildTable(u8 *self) {
         Pane_SetRoot(p, 0);
         Pane_SetPosXY(p, x, y);
         ((O1AB3FC *)p)->v44(t);
-        ((E1AB3FC *)(self + 0x3780))->v10(p);
+        ((E1AB3FC *)(((PitchingBoxScore *)self)->obj3780))->v10(p);
         f32 w = Pane_GetX(p);
         f32 nameY = 0.0f;
         void *o = PitchingBoxScore_CreateDecisionMark(self, p, id, (u8 *)h, b.x - w, nameY);
-        ((E1AB3FC *)(self + 0x38a0))->v10(o);
+        ((E1AB3FC *)(((PitchingBoxScore *)self)->obj38A0))->v10(o);
         p = TableRow_New(BoxScore_GetSlidePane(self, 4));
         Pane_SetRoot(p, 0);
         x += PlayerPlate_GetWidth();
@@ -623,20 +642,20 @@ extern "C" void PitchingBoxScore_BuildTable(u8 *self) {
             x += rec->w;
         }
         TableRow_BuildPicture(p);
-        ((E1AB3FC *)(self + 0x379c))->v10(p);
+        ((E1AB3FC *)(((PitchingBoxScore *)self)->obj379C))->v10(p);
         s32 m = h->num % 3;
         void *q = PitchingBoxScore_CreateInningFraction(self, p, m, 1, d.x, d.y);
         if (m == 0) {
             ((O1AB3FC *)q)->v10(0);
         }
-        ((E1AB3FC *)(self + 0x3884))->v10(q);
+        ((E1AB3FC *)(((PitchingBoxScore *)self)->obj3884))->v10(q);
     }
     ((PitchingBoxScore *)self)->unk2CF8 = 0xb;
     ((PitchingBoxScore *)self)->unk2CFC = n + 1;
     void *end = TableRow_New(BoxScore_GetSlidePane(self, 4));
     ((O1AB3FC *)end)->v10(0);
-    ((E1AB3FC *)(self + 0x379c))->v10(end);
-    ((E1AB3FC *)(self + 0x3780))->v10(PlayerPlate_New(BoxScore_GetSlidePane(self, 1), 1));
+    ((E1AB3FC *)(((PitchingBoxScore *)self)->obj379C))->v10(end);
+    ((E1AB3FC *)(((PitchingBoxScore *)self)->obj3780))->v10(PlayerPlate_New(BoxScore_GetSlidePane(self, 1), 1));
     y = rowHeight_1AB3FC + ScrollBar_GetPosY((void *)BoxScore_GetScrollBar((u8 *)self, 1));
     ScrollBar_SetPosY((void *)BoxScore_GetScrollBar((u8 *)self, 1), y);
     ScrollBar_SetPageRows((void *)BoxScore_GetScrollBar((u8 *)self, 1), 8);
@@ -658,7 +677,7 @@ f32 ScrollBar_GetPosY(void *arg0) {
 void InningFractionList_AddLink(void *, void *);
 void InningFractionList_Add(void *arg0, void *arg1) {
     void *local = arg1;
-    InningFractionList_AddLink((char *)arg0 + 4, &local);
+    InningFractionList_AddLink((u8 *)&((InningFractionList *)arg0)->unk4, &local);
 }
 
 void *InningFractionList_CreateLink(void *, void *);
@@ -667,19 +686,19 @@ void InningFractionList_AddLink(void *arg0, void *arg1) {
     if (node != 0) {
         node = InningFractionList_CreateLink(node, *(void **)arg1);
     }
-    *(void **)((char *)node + 4) = *(void **)((char *)arg0 + 8);
-    *(void **)((char *)node + 8) = (char *)arg0 + 4;
-    *(void **)((char *)*(void **)((char *)arg0 + 8) + 8) = node;
-    *(void **)((char *)arg0 + 8) = node;
-    *(unsigned int *)((char *)arg0 + 0x14) += 1;
+    *(void **)((char *)node + 4) = ((InningFractionList *)arg0)->unk8;
+    *(void **)((char *)node + 8) = (u8 *)&((InningFractionList *)arg0)->unk4;
+    *(void **)((char *)((InningFractionList *)arg0)->unk8 + 8) = node;
+    ((InningFractionList *)arg0)->unk8 = node;
+    *(unsigned int *)((u8 *)&((InningFractionList *)arg0)->unk14) += 1;
 }
 
 void *InningFractionList_CreateLink(void *arg0, void *arg1) {
     InningFractionList_InitLink(arg0);
-    *(void **)((char *)arg0 + 0xc) = arg1;
+    *(void **)((u8 *)&((InningFractionList *)arg0)->unkC) = arg1;
     *(void **)arg0 = (void *)((unsigned char *)lbl_1_data_404F8);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    ((InningFractionList *)arg0)->unk8 = arg0;
+    ((InningFractionList *)arg0)->unk4 = arg0;
     return arg0;
 }
 #pragma cplusplus on
@@ -843,12 +862,12 @@ s32 PitchingBoxScore_GetVisibleColumns(void) {
 }
 
 s32 PitchingBoxScore_CanScrollRight(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x2CF0) < 3;
+    return ((PitchingBoxScore *)arg0)->unk2CF0 < 3;
 }
 
 s32 InningFractionList_CountLinks(void *arg0);
 s32 InningFractionList_GetCount(void *arg0) {
-    return InningFractionList_CountLinks((char *)arg0 + 4);
+    return InningFractionList_CountLinks((u8 *)&((InningFractionList *)arg0)->unk4);
 }
 
 #pragma dont_inline on
@@ -861,7 +880,7 @@ s32 InningFractionList_GetAt(s32 arg0, int arg1) {
     s32 next;
     s32 end;
     InningFractionList_ClearPlace(&it);
-    for (InningFractionList_GetFirst(&begin, (void *)(arg0 + 4)), InningFractionList_SetPlace(&it, &begin);
+    for (InningFractionList_GetFirst(&begin, (void *)((s32)&((InningFractionList *)arg0)->unk4)), InningFractionList_SetPlace(&it, &begin);
          InningFractionList_GetEnd(&end, (void *)(arg0 + 4)), InningFractionList_AreDifferent(&it, &end);
          InningFractionList_MoveNext(&next, &it, 0)) {
         s32 value = *(s32 *)InningFractionList_GetEntry(&it);
@@ -879,7 +898,7 @@ extern "C" void InningFractionList_ShowAll(s32 arg0, s32 arg1) {
     s32 end;
 
     InningFractionList_ClearPlace(&it);
-    for (InningFractionList_GetFirst(&begin, (void *)(arg0 + 4)), InningFractionList_SetPlace(&it, &begin);
+    for (InningFractionList_GetFirst(&begin, (void *)((s32)&((InningFractionList *)arg0)->unk4)), InningFractionList_SetPlace(&it, &begin);
          InningFractionList_GetEnd(&end, (void *)(arg0 + 4)), InningFractionList_AreDifferent(&it, &end);
          InningFractionList_MoveNext(&next, &it, 0)) {
         (*(Item1AC33C **)InningFractionList_GetEntry(&it))->vf10(arg1);
@@ -897,11 +916,11 @@ s32 InningFractionList_GetNextLink(void *arg0) {
 }
 
 void *InningFractionList_GetLinkValue(void *arg0) {
-    return (char *)arg0 + 0xC;
+    return (u8 *)&((InningFractionList *)arg0)->unkC;
 }
 
 s32 InningFractionList_CountLinks(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x14);
+    return ((s32)((InningFractionList *)arg0)->unk14);
 }
 
 void *InningFractionList_DestroyLink(void *arg0, int arg1) {

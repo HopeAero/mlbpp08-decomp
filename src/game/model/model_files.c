@@ -89,25 +89,45 @@ static inline void wrap19(f32 *p, f32 *c) {
 /* Gives the keeper of the files of the characters: pieces, faces and uniforms. */
 void* ModelFiles_Get(void) { return lbl_1_bss_90E0[0]; }
 
+typedef struct ModelFiles {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ u8 unk4;
+    /* 0005 */ u8 unk5;
+    /* 0006 */ u8 pad6[0x2];
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ u8 obj10[0x20];
+    /* 0030 */ u8 obj30[0x4];
+    /* 0034 */ u8 obj34[0x4];
+    /* 0038 */ u8 obj38[0x214];
+    /* 024C */ u8 obj24C[0x214];
+    /* 0460 */ void *unk460;
+    /* 0464 */ void *unk464;
+    /* 0468 */ s32 unk468;
+    /* 046C */ s32 unk46C;
+    /* 0470 */ void *unk470;
+    /* 0474 */ s32 unk474;
+    /* 0478 */ u8 obj478[0x4];
+} ModelFiles;
 /* Prepares the keeper of the files of the characters. */
 void *ModelFiles_Create(void *arg0) {
     *(void **)arg0 = ((s32 *)lbl_1_data_26DB0);
-    *(u8 *)((u8 *)arg0 + 4) = 0;
-    *(u8 *)((u8 *)arg0 + 5) = 0;
-    *(s32 *)((u8 *)arg0 + 8) = 0;
-    *(s32 *)((u8 *)arg0 + 0xC) = 0;
-    __construct_array((u8 *)arg0 + 0x10, File_InitRequest, File_DestroyRequest, 4, 8);
-    File_InitRequest((u8 *)arg0 + 0x30);
-    File_InitRequest((u8 *)arg0 + 0x34);
-    FilePool_Create((u8 *)arg0 + 0x38);
-    FilePool_Create((u8 *)arg0 + 0x24C);
-    *(s32 *)((u8 *)arg0 + 0x460) = 0;
-    *(s32 *)((u8 *)arg0 + 0x464) = 0;
-    *(s32 *)((u8 *)arg0 + 0x468) = 0;
-    *(s32 *)((u8 *)arg0 + 0x46C) = 0;
-    *(s32 *)((u8 *)arg0 + 0x470) = 0;
-    *(s32 *)((u8 *)arg0 + 0x474) = 0;
-    File_InitRequest((u8 *)arg0 + 0x478);
+    ((ModelFiles *)arg0)->unk4 = 0;
+    ((ModelFiles *)arg0)->unk5 = 0;
+    ((ModelFiles *)arg0)->unk8 = 0;
+    ((ModelFiles *)arg0)->unkC = 0;
+    __construct_array(((ModelFiles *)arg0)->obj10, File_InitRequest, File_DestroyRequest, 4, 8);
+    File_InitRequest(((ModelFiles *)arg0)->obj30);
+    File_InitRequest(((ModelFiles *)arg0)->obj34);
+    FilePool_Create(((ModelFiles *)arg0)->obj38);
+    FilePool_Create(((ModelFiles *)arg0)->obj24C);
+    *(s32 *)((u8 *)&((ModelFiles *)arg0)->unk460) = 0;
+    *(s32 *)((u8 *)&((ModelFiles *)arg0)->unk464) = 0;
+    ((ModelFiles *)arg0)->unk468 = 0;
+    ((ModelFiles *)arg0)->unk46C = 0;
+    *(s32 *)((u8 *)&((ModelFiles *)arg0)->unk470) = 0;
+    ((ModelFiles *)arg0)->unk474 = 0;
+    File_InitRequest(((ModelFiles *)arg0)->obj478);
     lbl_1_bss_90E0[0] = arg0;
     return arg0;
 }
@@ -116,16 +136,16 @@ void *ModelFiles_Create(void *arg0) {
 void *ModelFiles_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((s32 *)lbl_1_data_26DB0);
-        if (*((u8 *)arg0 + 4) != 0) {
+        if (*((u8 *)&((ModelFiles *)arg0)->unk4) != 0) {
             ModelFiles_ReleaseAll(arg0);
         }
         lbl_1_bss_90E0[0] = 0;
-        File_DestroyRequest((u8 *)arg0 + 0x478, -1);
-        FilePool_Destroy((s32)((u8 *)arg0 + 0x24C), -1);
-        FilePool_Destroy((s32)((u8 *)arg0 + 0x38), -1);
-        File_DestroyRequest((u8 *)arg0 + 0x34, -1);
-        File_DestroyRequest((u8 *)arg0 + 0x30, -1);
-        __destroy_arr((u8 *)arg0 + 0x10, File_DestroyRequest, 4, 8);
+        File_DestroyRequest(((ModelFiles *)arg0)->obj478, -1);
+        FilePool_Destroy((s32)(((ModelFiles *)arg0)->obj24C), -1);
+        FilePool_Destroy((s32)(((ModelFiles *)arg0)->obj38), -1);
+        File_DestroyRequest(((ModelFiles *)arg0)->obj34, -1);
+        File_DestroyRequest(((ModelFiles *)arg0)->obj30, -1);
+        __destroy_arr(((ModelFiles *)arg0)->obj10, File_DestroyRequest, 4, 8);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -136,16 +156,16 @@ s32 ModelFiles_ReserveBasics(u8 *arg0) {
     extern u8 gMem2Heap[32];
     s32 *p = (s32 *)sFileList8;
     s32 v;
-    *(s32 *)(arg0 + 0x474) = 0;
+    ((ModelFiles *)arg0)->unk474 = 0;
     for (;;) {
         v = *p;
         if (v == 0) {
             break;
         }
-        *(s32 *)(arg0 + 0x474) += (FileLoader_GetFileSize((void *)Engine_GetFiles(), v) + 0xFFF) & ~0x7FF;
+        ((ModelFiles *)arg0)->unk474 += (FileLoader_GetFileSize((void *)Engine_GetFiles(), v) + 0xFFF) & ~0x7FF;
         p++;
     }
-    *(void **)(arg0 + 0x470) = Heap_AllocFromTail(gMem2Heap, *(s32 *)(arg0 + 0x474), 0x800);
+    ((ModelFiles *)arg0)->unk470 = Heap_AllocFromTail(gMem2Heap, ((ModelFiles *)arg0)->unk474, 0x800);
     arg0[4] = 1;
     return 1;
 }
@@ -165,19 +185,19 @@ void ModelFiles_ReleaseAll(u8 *arg0) {
     if (arg0[5] != 0) {
         ModelFiles_ReleaseMemory(arg0);
     }
-    p = arg0 + 0x10;
+    p = ((ModelFiles *)arg0)->obj10;
     for (i = 0; i < 8; i++) {
         if (File_HasRequest(p) != 0) {
             File_ReleaseRequest(p);
         }
         p += 4;
     }
-    if (File_HasRequest(arg0 + 0x478) != 0) {
+    if (File_HasRequest(((ModelFiles *)arg0)->obj478) != 0) {
         File_ReleaseRequest(arg0 + 0x478);
     }
-    if (*(void **)(arg0 + 0x470) != 0) {
-        Memory_Free(*(void **)(arg0 + 0x470));
-        *(void **)(arg0 + 0x470) = 0;
+    if (((ModelFiles *)arg0)->unk470 != 0) {
+        Memory_Free(((ModelFiles *)arg0)->unk470);
+        ((ModelFiles *)arg0)->unk470 = 0;
     }
     arg0[4] = 0;
 }
@@ -246,30 +266,30 @@ s32 ModelFiles_CreateMemory(u8 *arg0, s32 arg1, s32 arg2)
 {
     u32 i;
 
-    *(s32 *)(arg0 + 0x8) = arg1;
+    ((ModelFiles *)arg0)->unk8 = arg1;
     switch (arg1) {
     case 0:
-        *(s32 *)(arg0 + 0xC) = 0;
+        ((ModelFiles *)arg0)->unkC = 0;
         break;
     case 1:
-        *(s32 *)(arg0 + 0xC) = 0x1A;
+        ((ModelFiles *)arg0)->unkC = 0x1A;
         break;
     case 2:
-        *(s32 *)(arg0 + 0xC) = arg2;
+        ((ModelFiles *)arg0)->unkC = arg2;
         break;
     }
-    if (*(s32 *)(arg0 + 0xC) != 0) {
-        FilePool_CreateMemory(arg0 + 0x38, 0x7400, *(s32 *)(arg0 + 0xC));
-        FilePool_CreateMemory(arg0 + 0x24C, 0x4400, *(s32 *)(arg0 + 0xC));
-        *(s32 **)(arg0 + 0x460) = Memory_NewArray(*(u32 *)(arg0 + 0xC) << 2);
-        *(s32 **)(arg0 + 0x464) = Memory_NewArray(*(u32 *)(arg0 + 0xC) << 2);
-        for (i = 0; i < *(u32 *)(arg0 + 0xC); i++) {
-            (*(s32 **)(arg0 + 0x460))[i] = -1;
-            (*(s32 **)(arg0 + 0x464))[i] = 0;
+    if (((ModelFiles *)arg0)->unkC != 0) {
+        FilePool_CreateMemory(((ModelFiles *)arg0)->obj38, 0x7400, ((ModelFiles *)arg0)->unkC);
+        FilePool_CreateMemory(((ModelFiles *)arg0)->obj24C, 0x4400, ((ModelFiles *)arg0)->unkC);
+        *(s32 **)((u8 *)&((ModelFiles *)arg0)->unk460) = Memory_NewArray(((u32)((ModelFiles *)arg0)->unkC) << 2);
+        *(s32 **)((u8 *)&((ModelFiles *)arg0)->unk464) = Memory_NewArray(((u32)((ModelFiles *)arg0)->unkC) << 2);
+        for (i = 0; i < ((u32)((ModelFiles *)arg0)->unkC); i++) {
+            (((s32 *)((ModelFiles *)arg0)->unk460))[i] = -1;
+            (((s32 *)((ModelFiles *)arg0)->unk464))[i] = 0;
         }
     }
-    *(s32 *)(arg0 + 0x468) = 0;
-    *(s32 *)(arg0 + 0x46C) = 0;
+    ((ModelFiles *)arg0)->unk468 = 0;
+    ((ModelFiles *)arg0)->unk46C = 0;
     arg0[5] = 1;
     return 1;
 }
@@ -277,7 +297,7 @@ s32 ModelFiles_CreateMemory(u8 *arg0, s32 arg1, s32 arg2)
 
 /* Whether the memory of faces and uniforms is taken. */
 u8 ModelFiles_HasMemory(void *arg0) {
-    return *(u8 *)((u8 *)arg0 + 5);
+    return ((ModelFiles *)arg0)->unk5;
 }
 
 /* Gives back the memory of faces and uniforms. */
@@ -287,28 +307,28 @@ void ModelFiles_ReleaseMemory(u8 *arg0) {
     extern s32 File_HasRequest(void *);
     extern void File_ReleaseRequest(void *);
     extern void Memory_DeleteArray(void *);
-    if (fn_1_E35F8(arg0 + 0x38) != 0) {
+    if (fn_1_E35F8(((ModelFiles *)arg0)->obj38) != 0) {
         FilePool_FreeMemory(arg0 + 0x38);
     }
-    if (fn_1_E35F8(arg0 + 0x24C) != 0) {
+    if (fn_1_E35F8(((ModelFiles *)arg0)->obj24C) != 0) {
         FilePool_FreeMemory(arg0 + 0x24C);
     }
-    if (File_HasRequest(arg0 + 0x30) != 0) {
+    if (File_HasRequest(((ModelFiles *)arg0)->obj30) != 0) {
         File_ReleaseRequest(arg0 + 0x30);
     }
-    if (File_HasRequest(arg0 + 0x34) != 0) {
+    if (File_HasRequest(((ModelFiles *)arg0)->obj34) != 0) {
         File_ReleaseRequest(arg0 + 0x34);
     }
-    if (*(void **)(arg0 + 0x460) != 0) {
-        Memory_DeleteArray(*(void **)(arg0 + 0x460));
-        *(void **)(arg0 + 0x460) = 0;
+    if (((ModelFiles *)arg0)->unk460 != 0) {
+        Memory_DeleteArray(((ModelFiles *)arg0)->unk460);
+        ((ModelFiles *)arg0)->unk460 = 0;
     }
-    if (*(void **)(arg0 + 0x464) != 0) {
-        Memory_DeleteArray(*(void **)(arg0 + 0x464));
-        *(void **)(arg0 + 0x464) = 0;
+    if (((ModelFiles *)arg0)->unk464 != 0) {
+        Memory_DeleteArray(((ModelFiles *)arg0)->unk464);
+        ((ModelFiles *)arg0)->unk464 = 0;
     }
-    *(s32 *)(arg0 + 0x468) = 0;
-    *(s32 *)(arg0 + 0x46C) = 0;
+    ((ModelFiles *)arg0)->unk468 = 0;
+    ((ModelFiles *)arg0)->unk46C = 0;
     arg0[5] = 0;
 }
 
@@ -316,8 +336,8 @@ void ModelFiles_ReleaseMemory(u8 *arg0) {
 void ModelFiles_LoadMenuFace(void *arg0, void *arg1, s16 *arg2_) {
     s32 arg2 = (s32)arg2_;
     extern void FilePool_Load(void *, void *, s32);
-    FilePool_Load((u8 *)arg0 + 0x38, (void *)(*(s32 *)Look_GetFaceEntry((s32)arg1)), arg2);
-    M2C_FIELD(arg0, void ***, 0x460)[arg2] = arg1;
+    FilePool_Load(((ModelFiles *)arg0)->obj38, (void *)(*(s32 *)Look_GetFaceEntry((s32)arg1)), arg2);
+    ((void **)((ModelFiles *)arg0)->unk460)[arg2] = arg1;
     M2C_FIELD(arg0, u32 *, 0x468) |= 1 << (arg2 / 2);
 }
 
@@ -325,70 +345,70 @@ extern void *FilePool_IsReady();
 extern void FilePool_Load(void *, void *, s32);
 /* Whether the face of a place of a menu is loaded. */
 void *ModelFiles_IsMenuFaceReady(void *arg0, s16 *arg1) {
-    return FilePool_IsReady((u8 *)arg0 + 0x38);
+    return FilePool_IsReady(((ModelFiles *)arg0)->obj38);
 }
 
 /* Loads the file of a uniform in a free place, for a character of a menu. */
 void ModelFiles_LoadMenuUniform(void *arg0, s32 *arg1, s32 arg2) {
     extern void FilePool_Load(void *, void *, s32);
-    FilePool_Load((u8 *)arg0 + 0x24C, (void *)*arg1, arg2);
-    M2C_FIELD(arg0, s32 ***, 0x464)[arg2] = arg1;
+    FilePool_Load(((ModelFiles *)arg0)->obj24C, (void *)*arg1, arg2);
+    ((s32 **)((ModelFiles *)arg0)->unk464)[arg2] = arg1;
     M2C_FIELD(arg0, u32 *, 0x46C) |= 1 << (arg2 / 2);
 }
 
 /* Whether the uniform of a place of a menu is loaded. */
 void *ModelFiles_IsMenuUniformReady(void *arg0, s16 *arg1) {
-    return FilePool_IsReady((u8 *)arg0 + 0x24C);
+    return FilePool_IsReady(((ModelFiles *)arg0)->obj24C);
 }
 
 /* Loads the face of a player in his place: ten for each team. */
 void ModelFiles_LoadPlayerFace(void *arg0, s32 *arg1, s32 arg2, s32 arg3) {
     s32 idx = arg3 + arg2 * 10;
-    FilePool_Load((u8 *)arg0 + 0x38, (void *)(*(s32 *)Look_GetFaceEntry((s32)arg1)), idx);
-    (*(s32 ***)((u8 *)arg0 + 0x460))[idx] = arg1;
+    FilePool_Load(((ModelFiles *)arg0)->obj38, (void *)(*(s32 *)Look_GetFaceEntry((s32)arg1)), idx);
+    (((s32 **)((ModelFiles *)arg0)->unk460))[idx] = arg1;
 }
 
 extern void File_DestroyRequest(void *);
 /* Whether the face of a player's place is loaded. */
 void *ModelFiles_IsPlayerFaceReady(void *arg0, s32 arg1, s32 arg2) {
-    return FilePool_IsReady((u8 *)arg0 + 0x38, arg2 + arg1 * 10);
+    return FilePool_IsReady(((ModelFiles *)arg0)->obj38, arg2 + arg1 * 10);
 }
 
 /* Loads the uniform of a player in his place: ten for each team. */
 void ModelFiles_LoadPlayerUniform(void *arg0, s32 *arg1, s32 arg2, s32 arg3) {
     s32 idx = arg3 + arg2 * 10;
-    FilePool_Load((u8 *)arg0 + 0x24C, (void *)*arg1, idx);
-    (*(s32 ***)((u8 *)arg0 + 0x464))[idx] = arg1;
+    FilePool_Load(((ModelFiles *)arg0)->obj24C, (void *)*arg1, idx);
+    (((s32 **)((ModelFiles *)arg0)->unk464))[idx] = arg1;
 }
 
 /* Whether the uniform of a player's place is loaded. */
 void *ModelFiles_IsPlayerUniformReady(void *arg0, s32 arg1, s32 arg2) {
-    return FilePool_IsReady((u8 *)arg0 + 0x24C, arg2 + arg1 * 10);
+    return FilePool_IsReady(((ModelFiles *)arg0)->obj24C, arg2 + arg1 * 10);
 }
 
 /* Loads the face of an umpire or coach, or of someone of a scene, in its place. */
 void ModelFiles_LoadCrewFace(void *arg0, s32 *arg1, s32 arg2) {
     s32 idx = arg2 + 0x14;
-    FilePool_Load((u8 *)arg0 + 0x38, (void *)(*(s32 *)Look_GetFaceEntry((s32)arg1)), idx);
-    (*(s32 ***)((u8 *)arg0 + 0x460))[idx] = arg1;
+    FilePool_Load(((ModelFiles *)arg0)->obj38, (void *)(*(s32 *)Look_GetFaceEntry((s32)arg1)), idx);
+    (((s32 **)((ModelFiles *)arg0)->unk460))[idx] = arg1;
 }
 
 /* Whether the face of an umpire or coach is loaded. */
 void *ModelFiles_IsCrewFaceReady(void *arg0, s32 arg1) {
-    return FilePool_IsReady((u8 *)arg0 + 0x38, arg1 + 0x14);
+    return FilePool_IsReady(((ModelFiles *)arg0)->obj38, arg1 + 0x14);
 }
 
 /* Loads the clothes of an umpire or coach, or of someone of a scene, in its place. */
 void ModelFiles_LoadCrewUniform(void *arg0, s32 *arg1, s32 arg2) {
     extern void FilePool_Load(void *, void *, s32);
     s32 idx = arg2 + 0x14;
-    FilePool_Load((u8 *)arg0 + 0x24C, (void *)*arg1, idx);
-    (*(s32 ***)((u8 *)arg0 + 0x464))[idx] = arg1;
+    FilePool_Load(((ModelFiles *)arg0)->obj24C, (void *)*arg1, idx);
+    (((s32 **)((ModelFiles *)arg0)->unk464))[idx] = arg1;
 }
 
 /* Whether the clothes of an umpire or coach are loaded. */
 void ModelFiles_IsCrewUniformReady(void *arg0, void *arg1) {
-    FilePool_IsReady((u8 *)arg0 + 0x24C, (u8 *)arg1 + 0x14);
+    FilePool_IsReady(((ModelFiles *)arg0)->obj24C, (u8 *)arg1 + 0x14);
 }
 
 /* Finds the first free pair of places for the faces of a character of a menu. */
@@ -396,7 +416,7 @@ s32 ModelFiles_FindFreeFacePair(u8 *arg0) {
     s32 i;
     s32 ret;
     for (i = 0; i < 32; i++) {
-        if (!(*(u32 *)(arg0 + 0x468) & (1 << i))) {
+        if (!(((u32)((ModelFiles *)arg0)->unk468) & (1 << i))) {
             ret = i;
             return ret;
         }
@@ -409,7 +429,7 @@ s32 ModelFiles_FindFreeUniformPair(u8 *arg0) {
     s32 i;
     s32 ret;
     for (i = 0; i < 32; i++) {
-        if (!(*(u32 *)(arg0 + 0x46C) & (1 << i))) {
+        if (!(((u32)((ModelFiles *)arg0)->unk46C) & (1 << i))) {
             ret = i;
             return ret;
         }
@@ -422,10 +442,10 @@ void ModelFiles_RequestBasics(u8 *arg0) {
     extern s32 File_HasRequest(void *);
     extern void File_RequestList(void *, void *);
     extern void Memory_Free(void *);
-    if (File_HasRequest(arg0 + 0x478) == 0) {
-        if (M2C_FIELD(arg0, void **, 0x470) != 0) {
-            Memory_Free(M2C_FIELD(arg0, void **, 0x470));
-            M2C_FIELD(arg0, void **, 0x470) = 0;
+    if (File_HasRequest(((ModelFiles *)arg0)->obj478) == 0) {
+        if (((ModelFiles *)arg0)->unk470 != 0) {
+            Memory_Free(((ModelFiles *)arg0)->unk470);
+            ((ModelFiles *)arg0)->unk470 = 0;
         }
         File_RequestList(arg0 + 0x478, (void *)sFileList8);
     }
@@ -434,7 +454,7 @@ void ModelFiles_RequestBasics(u8 *arg0) {
 /* Whether the four basic files of pieces are loaded. */
 void ModelFiles_IsBasicsReady(void *arg0) {
     extern void File_IsRequestReady(void *);
-    File_IsRequestReady((u8 *)arg0 + 0x478);
+    File_IsRequestReady(((ModelFiles *)arg0)->obj478);
 }
 
 /* Gets what each pose of the characters of the menus is made of. */

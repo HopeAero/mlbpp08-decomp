@@ -369,32 +369,66 @@ void *ControllerNotice_Create(void *self, s32 arg1, s32 arg2, s32 arg3, s32 arg4
     }
     return self;
 }
+typedef struct ControllerNoticePart {
+    /* 0000 */ u8 pad0[0xE0];
+    /* 00E0 */ s32 unkE0;
+    /* 00E4 */ u8 padE4[0xC];
+    /* 00F0 */ u8 objF0[0x100];
+    /* 01F0 */ s32 unk1F0;
+    /* 01F4 */ u8 pad1F4[0xC];
+    /* 0200 */ u8 obj200[0x100];
+    /* 0300 */ s32 unk300;
+    /* 0304 */ u8 pad304[0xC];
+    /* 0310 */ u8 obj310[0x100];
+    /* 0410 */ s32 unk410;
+    /* 0414 */ u8 pad414[0xC];
+    /* 0420 */ u8 obj420[0x4];
+} ControllerNoticePart;
 #pragma opt_common_subs reset
 void *ControllerNoticePart_Create(void *arg0) {
     Pane_Create(arg0);
-    Picture_Create((u8 *)arg0 + 0xF0);
-    Picture_Create((u8 *)arg0 + 0x200);
-    Picture_Create((u8 *)arg0 + 0x310);
-    Picture_Create((u8 *)arg0 + 0x420);
-    M2C_FIELD(arg0, s32 *, 0xE0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1F0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x300) = 0;
-    M2C_FIELD(arg0, s32 *, 0x410) = 0;
+    Picture_Create(((ControllerNoticePart *)arg0)->objF0);
+    Picture_Create(((ControllerNoticePart *)arg0)->obj200);
+    Picture_Create(((ControllerNoticePart *)arg0)->obj310);
+    Picture_Create(((ControllerNoticePart *)arg0)->obj420);
+    ((ControllerNoticePart *)arg0)->unkE0 = 0;
+    ((ControllerNoticePart *)arg0)->unk1F0 = 0;
+    ((ControllerNoticePart *)arg0)->unk300 = 0;
+    ((ControllerNoticePart *)arg0)->unk410 = 0;
     return arg0;
 }
 
 void *ControllerNoticePart_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Picture_Destroy((u8 *)arg0 + 0x420, -1);
-        Picture_Destroy((u8 *)arg0 + 0x310, -1);
-        Picture_Destroy((u8 *)arg0 + 0x200, -1);
-        Picture_Destroy((u8 *)arg0 + 0xF0, -1);
+        Picture_Destroy(((ControllerNoticePart *)arg0)->obj420, -1);
+        Picture_Destroy(((ControllerNoticePart *)arg0)->obj310, -1);
+        Picture_Destroy(((ControllerNoticePart *)arg0)->obj200, -1);
+        Picture_Destroy(((ControllerNoticePart *)arg0)->objF0, -1);
         Pane_Destroy(arg0, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
 }
 
+typedef struct ControllerNotice {
+    /* 0000 */ u8 pad0[0x100];
+    /* 0100 */ u8 obj100[0xE0];
+    /* 01E0 */ void *unk1E0;
+    /* 01E4 */ void *unk1E4;
+    /* 01E8 */ u8 pad1E8[0x8];
+    /* 01F0 */ u8 obj1F0[0x100];
+    /* 02F0 */ void *unk2F0;
+    /* 02F4 */ void *unk2F4;
+    /* 02F8 */ void *unk2F8;
+    /* 02FC */ u8 pad2FC[0x4];
+    /* 0300 */ u8 obj300[0xA40];
+    /* 0D40 */ u8 objD40[0x100];
+    /* 0E40 */ u8 objE40[0x100];
+    /* 0F40 */ u8 objF40[0x100];
+    /* 1040 */ u8 obj1040[0x100];
+    /* 1140 */ u8 obj1140[0x100];
+    /* 1240 */ void *unk1240;
+} ControllerNotice;
 #pragma cplusplus on
 #pragma opt_common_subs off
 #pragma cplusplus on
@@ -414,13 +448,13 @@ extern "C" void *ControllerNotice_Destroy(void *self, s32 flag) {
     u8 *part;
     if (self != 0) {
         *(void **)self = lbl_1_data_72548;
-        if (*(Del28276C **)((u8 *)self + 0x1E0) != 0) {
-            delete *(Del28276C **)((u8 *)self + 0x1E0);
-            *(Del28276C **)((u8 *)self + 0x1E0) = 0;
+        if (((Del28276C *)((ControllerNotice *)self)->unk1E0) != 0) {
+            delete ((Del28276C *)((ControllerNotice *)self)->unk1E0);
+            *(Del28276C **)((u8 *)&((ControllerNotice *)self)->unk1E0) = 0;
         }
-        if (*(Del28276C **)((u8 *)self + 0x1E4) != 0) {
-            delete *(Del28276C **)((u8 *)self + 0x1E4);
-            *(Del28276C **)((u8 *)self + 0x1E4) = 0;
+        if (((Del28276C *)((ControllerNotice *)self)->unk1E4) != 0) {
+            delete ((Del28276C *)((ControllerNotice *)self)->unk1E4);
+            *(Del28276C **)((u8 *)&((ControllerNotice *)self)->unk1E4) = 0;
         }
         for (i1 = 0, off1 = 0, none1 = 0; i1 < 2; i1++, off1 += 0x520) {
             part = (u8 *)self + off1;
@@ -445,30 +479,30 @@ extern "C" void *ControllerNotice_Destroy(void *self, s32 flag) {
                 *(Del28276C **)(part + 0x710) = none1;
             }
         }
-        if (*(Del28276C **)((u8 *)self + 0x2F0) != 0) {
-            delete *(Del28276C **)((u8 *)self + 0x2F0);
-            *(Del28276C **)((u8 *)self + 0x2F0) = 0;
+        if (((Del28276C *)((ControllerNotice *)self)->unk2F0) != 0) {
+            delete ((Del28276C *)((ControllerNotice *)self)->unk2F0);
+            *(Del28276C **)((u8 *)&((ControllerNotice *)self)->unk2F0) = 0;
         }
-        if (*(Del28276C **)((u8 *)self + 0x2F4) != 0) {
-            delete *(Del28276C **)((u8 *)self + 0x2F4);
-            *(Del28276C **)((u8 *)self + 0x2F4) = 0;
+        if (((Del28276C *)((ControllerNotice *)self)->unk2F4) != 0) {
+            delete ((Del28276C *)((ControllerNotice *)self)->unk2F4);
+            *(Del28276C **)((u8 *)&((ControllerNotice *)self)->unk2F4) = 0;
         }
-        if (*(Del28276C **)((u8 *)self + 0x2F8) != 0) {
-            delete *(Del28276C **)((u8 *)self + 0x2F8);
-            *(Del28276C **)((u8 *)self + 0x2F8) = 0;
+        if (((Del28276C *)((ControllerNotice *)self)->unk2F8) != 0) {
+            delete ((Del28276C *)((ControllerNotice *)self)->unk2F8);
+            *(Del28276C **)((u8 *)&((ControllerNotice *)self)->unk2F8) = 0;
         }
-        if (*(Del28276C **)((u8 *)self + 0x1240) != 0) {
-            delete *(Del28276C **)((u8 *)self + 0x1240);
-            *(Del28276C **)((u8 *)self + 0x1240) = 0;
+        if (((Del28276C *)((ControllerNotice *)self)->unk1240) != 0) {
+            delete ((Del28276C *)((ControllerNotice *)self)->unk1240);
+            *(Del28276C **)((u8 *)&((ControllerNotice *)self)->unk1240) = 0;
         }
-        Picture_Destroy((u8 *)self + 0x1140, -1);
-        Picture_Destroy((u8 *)self + 0x1040, -1);
-        Picture_Destroy((u8 *)self + 0xF40, -1);
-        Picture_Destroy((u8 *)self + 0xE40, -1);
-        Picture_Destroy((u8 *)self + 0xD40, -1);
-        __destroy_arr((u8 *)self + 0x300, (void *)ControllerNoticePart_Destroy, 0x520, 2);
-        Picture_Destroy((u8 *)self + 0x1F0, -1);
-        Pane_Destroy((u8 *)self + 0x100, -1);
+        Picture_Destroy(((ControllerNotice *)self)->obj1140, -1);
+        Picture_Destroy(((ControllerNotice *)self)->obj1040, -1);
+        Picture_Destroy(((ControllerNotice *)self)->objF40, -1);
+        Picture_Destroy(((ControllerNotice *)self)->objE40, -1);
+        Picture_Destroy(((ControllerNotice *)self)->objD40, -1);
+        __destroy_arr(((ControllerNotice *)self)->obj300, (void *)ControllerNoticePart_Destroy, 0x520, 2);
+        Picture_Destroy(((ControllerNotice *)self)->obj1F0, -1);
+        Pane_Destroy(((ControllerNotice *)self)->obj100, -1);
         Pane_Destroy(self, 0);
         if (flag > 0) Memory_Delete(self);
     }

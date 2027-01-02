@@ -66,15 +66,23 @@ void *OpeningMovieScene_New(void *arg0) {
     return p;
 }
 
+typedef struct OpeningMovieScene {
+    /* 0000 */ u8 pad0[0x48];
+    /* 0048 */ s32 unk48;
+    /* 004C */ u8 obj4C[0x34];
+    /* 0080 */ u8 obj80[0x100];
+    /* 0180 */ u8 obj180[0x2C0];
+    /* 0440 */ u8 obj440[0x4];
+} OpeningMovieScene;
 void *OpeningMovieScene_Create(void *arg0) {
     extern void *lbl_1_data_167C2C[];
     ScreenBase_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_167C2C);
-    *(s32 *)((u8 *)arg0 + 0x48) = 0;
-    Movie_Create((u8 *)arg0 + 0x4C);
-    Scene_Init((u8 *)arg0 + 0x80);
-    Camera_Create((u8 *)arg0 + 0x180);
-    MovieView_Create((u8 *)arg0 + 0x440);
+    ((OpeningMovieScene *)arg0)->unk48 = 0;
+    Movie_Create(((OpeningMovieScene *)arg0)->obj4C);
+    Scene_Init(((OpeningMovieScene *)arg0)->obj80);
+    Camera_Create(((OpeningMovieScene *)arg0)->obj180);
+    MovieView_Create(((OpeningMovieScene *)arg0)->obj440);
     return arg0;
 }
 
@@ -82,10 +90,10 @@ void *OpeningMovieScene_Destroy(void *arg0, s32 arg1) {
     extern void MovieView_Destroy(void *, s32);
     extern void Camera_Destroy(void *, s32);
     if (arg0 != NULL) {
-        MovieView_Destroy((u8 *)arg0 + 0x440, -1);
-        Camera_Destroy((u8 *)arg0 + 0x180, -1);
-        Scene_Destroy((u8 *)arg0 + 0x80, -1);
-        Movie_Destroy((u8 *)arg0 + 0x4C, -1);
+        MovieView_Destroy(((OpeningMovieScene *)arg0)->obj440, -1);
+        Camera_Destroy(((OpeningMovieScene *)arg0)->obj180, -1);
+        Scene_Destroy(((OpeningMovieScene *)arg0)->obj80, -1);
+        Movie_Destroy(((OpeningMovieScene *)arg0)->obj4C, -1);
         ScreenBase_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -133,29 +141,29 @@ extern "C" void OpeningMovieScene_Update(void *self_) {
     Pad7173E4 *a;
     Pad7173E4 *b;
     u8 *self = (u8 *)self_;
-    switch (*(s32 *)(self + 0x48)) {
+    switch (((OpeningMovieScene *)self)->unk48) {
     case 0:
         if (fn_1_DA32C(Scene_GetManager()) != 0) {
             Scene_HideBackground(Scene_GetManager());
         }
-        if (Movie_InitPlayer(self + 0x4C) != 0) {
-            Screen_AttachNode(self + 0x80, GameRoot_GetScreenLayer());
-            Screen_AttachNode(self + 0x180, self + 0x80);
+        if (Movie_InitPlayer(((OpeningMovieScene *)self)->obj4C) != 0) {
+            Screen_AttachNode(((OpeningMovieScene *)self)->obj80, GameRoot_GetScreenLayer());
+            Screen_AttachNode(((OpeningMovieScene *)self)->obj180, self + 0x80);
             Camera_SetMode(self + 0x180, 3);
-            Screen_AttachNode(self + 0x440, self + 0x80);
+            Screen_AttachNode(((OpeningMovieScene *)self)->obj440, self + 0x80);
             MovieView_SetMovie(self + 0x440, self + 0x4C);
             Fade_SetOpacity(0.0f);
-            *(s32 *)(self + 0x48) = 1;
+            ((OpeningMovieScene *)self)->unk48 = 1;
         }
         break;
     case 1:
-        switch (Movie_UpdateLoad(self + 0x4C, lbl_1_data_167C28)) {
+        switch (Movie_UpdateLoad(((OpeningMovieScene *)self)->obj4C, lbl_1_data_167C28)) {
         case 0:
             Movie_SetPlay(self + 0x4C, 1);
-            *(s32 *)(self + 0x48) = 2;
+            ((OpeningMovieScene *)self)->unk48 = 2;
             break;
         case 1:
-            *(s32 *)(self + 0x48) = 3;
+            ((OpeningMovieScene *)self)->unk48 = 3;
             break;
         }
         break;
@@ -168,15 +176,15 @@ extern "C" void OpeningMovieScene_Update(void *self_) {
                 Movie_SetPlay(self + 0x4C, 0);
             }
         }
-        Movie_StopOnError(self + 0x4C);
+        Movie_StopOnError(((OpeningMovieScene *)self)->obj4C);
         if (Movie_IsPlaying(self + 0x4C) == 0) {
-            *(s32 *)(self + 0x48) = 3;
+            ((OpeningMovieScene *)self)->unk48 = 3;
         }
         break;
     }
     case 3:
         Fade_SetOpacity(1.0f);
-        Movie_Release(self + 0x4C);
+        Movie_Release(((OpeningMovieScene *)self)->obj4C);
         if (fn_1_DA32C(Scene_GetManager()) == 0) {
             Scene_ShowBackground(Scene_GetManager());
         }

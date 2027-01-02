@@ -129,16 +129,27 @@ extern "C" void *ReleaseList_New(void *arg0, void *arg1) {
     return obj;
 }
 
+typedef struct ReleaseList {
+    /* 0000 */ u8 pad0[0xE14];
+    /* 0E14 */ u8 objE14[0xB0];
+    /* 0EC4 */ s32 unkEC4;
+    /* 0EC8 */ VObjDel44E4D4 *unkEC8;
+    /* 0ECC */ u8 objECC[0x28];
+    /* 0EF4 */ u8 objEF4[0x28];
+    /* 0F1C */ u8 objF1C[0x28];
+    /* 0F44 */ u8 objF44[0xA0];
+    /* 0FE4 */ u8 objFE4[0x4];
+} ReleaseList;
 void *ReleaseList_Create(void *arg0) {
     TabbedRowList_Create(arg0);
     *(void **)arg0 = ((char *)lbl_1_data_162258);
-    *(s32 *)((u8 *)arg0 + 0xEC4) = 0;
-    *(s32 *)((u8 *)arg0 + 0xEC8) = 0;
-    memset((u8 *)arg0 + 0xECC, 0, 0x28);
-    memset((u8 *)arg0 + 0xEF4, 0, 0x28);
-    memset((u8 *)arg0 + 0xF44, 0, 0xA0);
-    memset((u8 *)arg0 + 0xF1C, 0, 0x28);
-    memset((u8 *)arg0 + 0xFE4, 0, 0x28);
+    ((ReleaseList *)arg0)->unkEC4 = 0;
+    *(s32 *)((u8 *)&((ReleaseList *)arg0)->unkEC8) = 0;
+    memset(((ReleaseList *)arg0)->objECC, 0, 0x28);
+    memset(((ReleaseList *)arg0)->objEF4, 0, 0x28);
+    memset(((ReleaseList *)arg0)->objF44, 0, 0xA0);
+    memset(((ReleaseList *)arg0)->objF1C, 0, 0x28);
+    memset(((ReleaseList *)arg0)->objFE4, 0, 0x28);
     return arg0;
 }
 
@@ -185,9 +196,9 @@ extern "C" void *ReleaseList_Destroy(u8 *self, s32 arg1) {
                 *(VObjDel44E4D4 **)(self + off + 0xF1C) = 0;
             }
         }
-        if (*(VObjDel44E4D4 **)(self + 0xEC8) != 0) {
-            delete *(VObjDel44E4D4 **)(self + 0xEC8);
-            *(VObjDel44E4D4 **)(self + 0xEC8) = 0;
+        if (((ReleaseList *)self)->unkEC8 != 0) {
+            delete ((ReleaseList *)self)->unkEC8;
+            ((ReleaseList *)self)->unkEC8 = 0;
         }
         TabbedRowList_Destroy(self, 0);
         if (arg1 > 0) {
@@ -309,12 +320,12 @@ extern "C" void ReleaseList_Build(S6C3A14 *self, void *arg) {
 #pragma use_lmw_stmw reset
 
 extern "C" void ReleaseList_AddRow(u8 *arg0, void *arg1) {
-    ((void **)(arg0 + 0xE14))[*(s32 *)(arg0 + 0xEC4)] = arg1;
-    (*(s32 *)(arg0 + 0xEC4))++;
+    ((void **)(((ReleaseList *)arg0)->objE14))[((ReleaseList *)arg0)->unkEC4] = arg1;
+    (((ReleaseList *)arg0)->unkEC4)++;
 }
 
 extern "C" void ReleaseList_ClearRows(u8 *arg0) {
-    *(s32 *)(arg0 + 0xEC4) = 0;
+    ((ReleaseList *)arg0)->unkEC4 = 0;
 }
 
 extern "C" s32 ReleaseList_GetSelectedRow(u8 *arg0) {

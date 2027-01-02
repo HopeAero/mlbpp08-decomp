@@ -384,8 +384,8 @@ void *SeasonEchoEffect_Create(u8 *arg0) {
     SeasonAnimatedPicture_Init(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_14A868);
     *(Words3 *)(arg0 + 0xFC) = (*(Words3 *)&lbl_1_data_14A820);
-    *(s32 *)(arg0 + 0x108) = 0;
-    *(s32 *)(arg0 + 0x10C) = 0;
+    *(s32 *)((u8 *)&((SeasonEchoEffect *)arg0)->unk108) = 0;
+    ((SeasonEchoEffect *)arg0)->unk10C = 0;
     return arg0;
 }
 #pragma pool_data reset
@@ -393,13 +393,13 @@ void *SeasonEchoEffect_Create(u8 *arg0) {
 #pragma cplusplus on
 extern "C" void *SeasonEchoEffect_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        Vt56E490Dtor *obj = *(Vt56E490Dtor **)((u8 *)arg0 + 0x108);
+        Vt56E490Dtor *obj = ((Vt56E490Dtor *)((SeasonEchoEffect *)arg0)->unk108);
         *(void **)arg0 = ((u8 *)lbl_1_data_14A868);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(void **)((u8 *)arg0 + 0x108) = 0;
+            ((SeasonEchoEffect *)arg0)->unk108 = 0;
         }
         SeasonAnimatedPicture_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -425,7 +425,7 @@ extern "C" void SeasonEchoEffect_Build(void *arg0) {
     Unk56093C *q;
     SeasonAnimatedPicture_BuildDefault(arg0);
     p = (Unk56093C *)Picture_AddEmpty(arg0);
-    *(Unk56093C **)((u8 *)arg0 + 0x108) = p;
+    *(Unk56093C **)((u8 *)&((SeasonEchoEffect *)arg0)->unk108) = p;
     p->vf10(0);
     q = (Unk56093C *)RenderState_GetAdditive();
     Picture_SetRenderState(((SeasonEchoEffect *)arg0)->unk108, q);

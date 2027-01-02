@@ -701,35 +701,65 @@ typedef struct Counter11CA54 { u8 pad0[4]; void *anim; u8 pad8[8]; void *form; u
 extern void *lbl_1_data_1AAAC[];
 #pragma dont_inline on
 
+typedef struct MenuBatterAnim {
+    /* 0000 */ void *unk0;
+    /* 0004 */ void *unk4;
+    /* 0008 */ u8 pad8[0x4];
+    /* 000C */ void *unkC;
+    /* 0010 */ s32 unk10;
+    /* 0014 */ s32 unk14;
+    /* 0018 */ u8 unk18;
+    /* 0019 */ u8 pad19[0x3];
+    /* 001C */ s32 unk1C;
+    /* 0020 */ s32 unk20;
+    /* 0024 */ s32 unk24;
+    /* 0028 */ s32 unk28;
+    /* 002C */ u8 unk2C;
+    /* 002D */ u8 pad2D[0x3];
+    /* 0030 */ void *unk30;
+    /* 0034 */ s32 unk34;
+    /* 0038 */ s32 unk38;
+    /* 003C */ s32 unk3C;
+    /* 0040 */ s32 unk40;
+    /* 0044 */ s32 unk44;
+    /* 0048 */ s32 unk48;
+    /* 004C */ s32 unk4C;
+    /* 0050 */ s32 unk50;
+    /* 0054 */ s32 unk54;
+    /* 0058 */ s32 unk58;
+    /* 005C */ s32 unk5C;
+    /* 0060 */ s32 unk60;
+    /* 0064 */ s32 unk64;
+} MenuBatterAnim;
 /* Creates the part that shows a batting form on the character of a menu. */
 void *MenuBatterAnim_Create(void *arg0) {
     s32 zero = 0;
     s32 neg = -1;
     Anim_CreateMover(arg0);
-    M2C_FIELD(arg0, void **, 0x0) = ((s32 *)lbl_1_data_1AAAC);
+    ((MenuBatterAnim *)arg0)->unk0 = ((s32 *)lbl_1_data_1AAAC);
     M2C_FIELD(arg0, s32 *, 0xC) = zero;
-    M2C_FIELD(arg0, s32 *, 0x10) = zero;
-    M2C_FIELD(arg0, s32 *, 0x14) = zero;
-    M2C_FIELD(arg0, u8 *, 0x18) = zero;
-    M2C_FIELD(arg0, s32 *, 0x1C) = neg;
-    M2C_FIELD(arg0, s32 *, 0x20) = neg;
-    M2C_FIELD(arg0, s32 *, 0x24) = zero;
-    M2C_FIELD(arg0, s32 *, 0x28) = zero;
-    M2C_FIELD(arg0, u8 *, 0x2C) = zero;
-    M2C_FIELD(arg0, s32 *, 0x40) = neg;
-    M2C_FIELD(arg0, s32 *, 0x44) = neg;
-    M2C_FIELD(arg0, s32 *, 0x50) = zero;
-    M2C_FIELD(arg0, s32 *, 0x5C) = neg;
-    M2C_FIELD(arg0, s32 *, 0x48) = neg;
-    M2C_FIELD(arg0, s32 *, 0x54) = zero;
-    M2C_FIELD(arg0, s32 *, 0x60) = neg;
-    M2C_FIELD(arg0, s32 *, 0x4C) = neg;
-    M2C_FIELD(arg0, s32 *, 0x58) = zero;
-    M2C_FIELD(arg0, s32 *, 0x64) = neg;
-    M2C_FIELD(arg0, void **, 0x30) = arg0;
-    M2C_FIELD(arg0, s32 *, 0x34) = 1;
-    M2C_FIELD(arg0, s32 *, 0x38) = zero;
-    M2C_FIELD(arg0, s32 *, 0x3C) = zero;
+    ((MenuBatterAnim *)arg0)->unk10 = zero;
+    ((MenuBatterAnim *)arg0)->unk14 = zero;
+    ((MenuBatterAnim *)arg0)->unk18 = zero;
+    ((MenuBatterAnim *)arg0)->unk1C = neg;
+    ((MenuBatterAnim *)arg0)->unk20 = neg;
+    ((MenuBatterAnim *)arg0)->unk24 = zero;
+    ((MenuBatterAnim *)arg0)->unk28 = zero;
+    ((MenuBatterAnim *)arg0)->unk2C = zero;
+    ((MenuBatterAnim *)arg0)->unk40 = neg;
+    ((MenuBatterAnim *)arg0)->unk44 = neg;
+    ((MenuBatterAnim *)arg0)->unk50 = zero;
+    ((MenuBatterAnim *)arg0)->unk5C = neg;
+    ((MenuBatterAnim *)arg0)->unk48 = neg;
+    ((MenuBatterAnim *)arg0)->unk54 = zero;
+    ((MenuBatterAnim *)arg0)->unk60 = neg;
+    ((MenuBatterAnim *)arg0)->unk4C = neg;
+    ((MenuBatterAnim *)arg0)->unk58 = zero;
+    ((MenuBatterAnim *)arg0)->unk64 = neg;
+    ((MenuBatterAnim *)arg0)->unk30 = arg0;
+    ((MenuBatterAnim *)arg0)->unk34 = 1;
+    ((MenuBatterAnim *)arg0)->unk38 = zero;
+    ((MenuBatterAnim *)arg0)->unk3C = zero;
     return arg0;
 }
 #pragma dont_inline reset
@@ -793,50 +823,50 @@ void MenuBatterAnim_Update(Unk11AA64 *arg0) {
 #pragma dont_inline on
 /* Tells which character of the menu shows the batting form. */
 void MenuBatterAnim_SetModel(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, void **, 0xC) = arg1;
+    ((MenuBatterAnim *)arg0)->unkC = arg1;
     Anim_SetMoverControl(arg0, (s32)((u8 *)arg1 + 0x250));
 }
 
 #pragma scheduling 750
 /* Asks for the motions of a batting form to show it in a menu. */
 void MenuBatterAnim_SetForm(void *arg0, s32 arg1, s32 arg2) {
-    *(s32 *)((u8 *)arg0 + 0x14) = arg2;
-    *(s32 *)((u8 *)arg0 + 0x10) = (s32)MotionFiles_GetBattingForm(MotionFiles_Get(), *(s32 *)((u8 *)arg0 + 0x14));
-    *(u8 *)((u8 *)arg0 + 0x18) = 0;
-    MotionFiles_LoadBattingForm(MotionFiles_Get(), arg1, *(s32 *)((u8 *)arg0 + 0x14));
-    *(s32 *)((u8 *)arg0 + 0x38) = 0;
-    *(s32 *)((u8 *)arg0 + 0x3C) = 0;
+    ((MenuBatterAnim *)arg0)->unk14 = arg2;
+    ((MenuBatterAnim *)arg0)->unk10 = (s32)MotionFiles_GetBattingForm(MotionFiles_Get(), ((MenuBatterAnim *)arg0)->unk14);
+    ((MenuBatterAnim *)arg0)->unk18 = 0;
+    MotionFiles_LoadBattingForm(MotionFiles_Get(), arg1, ((MenuBatterAnim *)arg0)->unk14);
+    ((MenuBatterAnim *)arg0)->unk38 = 0;
+    ((MenuBatterAnim *)arg0)->unk3C = 0;
 }
 #pragma scheduling reset
 
 #pragma scheduling on
 /* Shows the whole batting form: settling, stance, step, swing and return. */
 void MenuBatterAnim_StartDemo(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x38) = 1;
-    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x20) = 0;
+    ((MenuBatterAnim *)arg0)->unk38 = 1;
+    ((MenuBatterAnim *)arg0)->unk3C = 0;
+    ((MenuBatterAnim *)arg0)->unk20 = 0;
 }
 
 /* Shows the batting form again from the stance, without settling in. */
 void MenuBatterAnim_RepeatFromStance(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x38) = 1;
-    M2C_FIELD(arg0, s32 *, 0x20) = 0;
-    M2C_FIELD(arg0, s32 *, 0x3C) = 6;
-    M2C_FIELD(arg0, s32 *, 0x20) = 0;
+    ((MenuBatterAnim *)arg0)->unk38 = 1;
+    ((MenuBatterAnim *)arg0)->unk20 = 0;
+    ((MenuBatterAnim *)arg0)->unk3C = 6;
+    ((MenuBatterAnim *)arg0)->unk20 = 0;
 }
 
 /* Shows the batting form again from the stance after changing sides, with no soft change from the pose before. */
 void MenuBatterAnim_RepeatOtherSide(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x38) = 1;
-    M2C_FIELD(arg0, s32 *, 0x20) = 0;
-    M2C_FIELD(arg0, s32 *, 0x3C) = 6;
-    M2C_FIELD(arg0, s32 *, 0x20) = 0;
-    Anim_Clear((u8 *)M2C_FIELD(arg0, void **, 0xC) + 0x250);
+    ((MenuBatterAnim *)arg0)->unk38 = 1;
+    ((MenuBatterAnim *)arg0)->unk20 = 0;
+    ((MenuBatterAnim *)arg0)->unk3C = 6;
+    ((MenuBatterAnim *)arg0)->unk20 = 0;
+    Anim_Clear((u8 *)((MenuBatterAnim *)arg0)->unkC + 0x250);
 }
 
 /* Tells whether the batting form has been shown to the end. */
 s32 MenuBatterAnim_IsDemoOver(void *arg0) {
-    return *(s32 *)((u8 *)arg0 + 0x3C) == 0x11;
+    return ((MenuBatterAnim *)arg0)->unk3C == 0x11;
 }
 
 /* Makes the character of a menu hit a ball, as in the practice of the season. */
@@ -848,7 +878,7 @@ void MenuBatterAnim_StartHitting(s32 *arg0) {
 
 /* Tells whether the character of a menu has finished hitting the ball. */
 s32 MenuBatterAnim_IsHittingOver(void *arg0) {
-    return *(s32 *)((u8 *)arg0 + 0x3C) == 0xC;
+    return ((MenuBatterAnim *)arg0)->unk3C == 0xC;
 }
 
 #pragma scheduling reset
@@ -883,7 +913,7 @@ u8 MenuBatterAnim_IsLoaded(u8 *arg0) {
 #pragma scheduling on
 /* Tells whether the batting form asked for now is loaded. */
 s32 MenuBatterAnim_IsFormReady(u8 *__restrict arg0) {
-    if (arg0[0x2C] != 0 && MotionFiles_IsBattingFormReady(MotionFiles_Get(), *(s32 *)(arg0 + 0x14)) != 0) {
+    if (arg0[0x2C] != 0 && MotionFiles_IsBattingFormReady(MotionFiles_Get(), ((MenuBatterAnim *)arg0)->unk14) != 0) {
         return 1;
     }
     return 0;
@@ -1119,16 +1149,16 @@ extern "C" void MenuBatterAnim_WaitSettle(Unk11C4D8 *arg0) {
 /* Keeps the long gesture of the batter of the menu for three seconds. */
 extern "C" void MenuBatterAnim_LoopSettleGesture(u8 *arg0) {
     s32 i;
-    Anim_Advance(*(void **)(arg0 + 4), 1, 0, 2, 1.0f);
-    if (*(s32 *)(arg0 + 0x24) <= 0) {
-        s32 a = BattingForm_GetMotion(*(void **)(arg0 + 0x10), 2);
-        Anim_StartMotion(*(void **)(arg0 + 4), BattingForm_GetFile(*(void **)(arg0 + 0x10)), a, 0, 2);
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x40) * 4 + 0x34) = 5;
-        for (i = *(s32 *)(arg0 + 0x40) + 1; i < 3; i += 1) {
+    Anim_Advance(((MenuBatterAnim *)arg0)->unk4, 1, 0, 2, 1.0f);
+    if (((MenuBatterAnim *)arg0)->unk24 <= 0) {
+        s32 a = BattingForm_GetMotion(*(void **)((u8 *)&((MenuBatterAnim *)arg0)->unk10), 2);
+        Anim_StartMotion(((MenuBatterAnim *)arg0)->unk4, BattingForm_GetFile(*(void **)((u8 *)&((MenuBatterAnim *)arg0)->unk10)), a, 0, 2);
+        *(s32 *)(arg0 + ((MenuBatterAnim *)arg0)->unk40 * 4 + 0x34) = 5;
+        for (i = ((MenuBatterAnim *)arg0)->unk40 + 1; i < 3; i += 1) {
             *(s32 *)(arg0 + i * 4 + 0x34) = 0;
         }
     } else {
-        *(s32 *)(arg0 + 0x24) -= 1;
+        ((MenuBatterAnim *)arg0)->unk24 -= 1;
     }
 }
 #pragma cplusplus reset

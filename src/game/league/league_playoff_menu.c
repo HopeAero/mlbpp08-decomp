@@ -39,17 +39,42 @@
 
 /* League Playoff Menu: 0x2CB0 bytes. */
 typedef struct LeaguePlayoffMenu {
-    u8 pad0[0x2BAC];
+    /* 0000 */ u8 pad0[0x2BA4];
+    /* 2BA4 */ s32 unk2BA4;
+    /* 2BA8 */ s32 unk2BA8;
     /* 2BAC */ s32 focus;
     /* 2BB0 */ s32 unk2BB0;
     /* 2BB4 */ s32 unk2BB4;
-    u8 pad2BB8[0x4];
+    /* 2BB8 */ u32 unk2BB8;
     /* 2BBC */ u32 unk2BBC;
-    u8 pad2BC0[0x38];
+    /* 2BC0 */ u8 obj2BC0[0x34];
+    /* 2BF4 */ s32 unk2BF4;
     /* 2BF8 */ s32 unk2BF8;
-    u8 pad2BFC[0x18];
+    /* 2BFC */ u8 pad2BFC[0x8];
+    /* 2C04 */ s32 unk2C04;
+    /* 2C08 */ u8 pad2C08[0xC];
     /* 2C14 */ void *unk2C14;
-    u8 pad2C18[0x84];
+    /* 2C18 */ s32 unk2C18;
+    /* 2C1C */ s32 unk2C1C;
+    /* 2C20 */ s32 unk2C20;
+    /* 2C24 */ s32 unk2C24;
+    /* 2C28 */ s32 unk2C28;
+    /* 2C2C */ s32 unk2C2C;
+    /* 2C30 */ s32 unk2C30;
+    /* 2C34 */ s32 unk2C34;
+    /* 2C38 */ u8 pad2C38[0x34];
+    /* 2C6C */ void *unk2C6C;
+    /* 2C70 */ void *unk2C70;
+    /* 2C74 */ s32 unk2C74;
+    /* 2C78 */ s32 unk2C78;
+    /* 2C7C */ s32 unk2C7C;
+    /* 2C80 */ s32 unk2C80;
+    /* 2C84 */ s32 unk2C84;
+    /* 2C88 */ s32 unk2C88;
+    /* 2C8C */ s32 unk2C8C;
+    /* 2C90 */ s32 unk2C90;
+    /* 2C94 */ s32 unk2C94;
+    /* 2C98 */ s32 unk2C98;
     /* 2C9C */ void *yesNoWindow;
     /* 2CA0 */ void *leagueStartWindow;
     u8 pad2CA4[0xC];
@@ -759,42 +784,42 @@ void *LeaguePlayoffMenu_Create(void *arg0, int arg1) {
     s32 i;
     fn_1_CD830(arg0, 1);
     *(void **)p = ((char *)lbl_1_data_12B228);
-    *(s32 *)(p + 0x2BA4) = 0;
-    *(s32 *)(p + 0x2BA8) = arg1;
-    *(s32 *)(p + 0x2BB8) = 0;
-    *(s32 *)(p + 0x2BF4) = 0x2C;
-    *(s32 *)(p + 0x2C04) = 0;
-    *(s32 *)(p + 0x2CA0) = 0;
+    ((LeaguePlayoffMenu *)p)->unk2BA4 = 0;
+    ((LeaguePlayoffMenu *)p)->unk2BA8 = arg1;
+    *(s32 *)((u8 *)&((LeaguePlayoffMenu *)p)->unk2BB8) = 0;
+    ((LeaguePlayoffMenu *)p)->unk2BF4 = 0x2C;
+    ((LeaguePlayoffMenu *)p)->unk2C04 = 0;
+    *(s32 *)((u8 *)&((LeaguePlayoffMenu *)p)->leagueStartWindow) = 0;
     for (i = 0; i < 13; i++) {
         *(s32 *)(p + i * 4 + 0x2BC0) = 0x2C;
     }
     for (i = 0; i < 5; i++) *(u8 *)(p + i + 0x2BFC) = 1;
     for (i = 0; i < 3; i++) *(s32 *)(p + i * 4 + 0x2C08) = 0;
-    *(s32 *)(p + 0x2C1C) = 0;
-    *(s32 *)(p + 0x2C14) = 0;
-    *(s32 *)(p + 0x2C18) = 0;
-    *(s32 *)(p + 0x2C9C) = 0;
-    *(s32 *)(p + 0x2C20) = 0;
-    *(s32 *)(p + 0x2C24) = 0;
-    *(s32 *)(p + 0x2C28) = 0;
-    *(s32 *)(p + 0x2C2C) = 0;
-    *(s32 *)(p + 0x2C30) = 0;
-    *(s32 *)(p + 0x2C34) = 0;
+    ((LeaguePlayoffMenu *)p)->unk2C1C = 0;
+    *(s32 *)((u8 *)&((LeaguePlayoffMenu *)p)->unk2C14) = 0;
+    ((LeaguePlayoffMenu *)p)->unk2C18 = 0;
+    *(s32 *)((u8 *)&((LeaguePlayoffMenu *)p)->yesNoWindow) = 0;
+    ((LeaguePlayoffMenu *)p)->unk2C20 = 0;
+    ((LeaguePlayoffMenu *)p)->unk2C24 = 0;
+    ((LeaguePlayoffMenu *)p)->unk2C28 = 0;
+    ((LeaguePlayoffMenu *)p)->unk2C2C = 0;
+    ((LeaguePlayoffMenu *)p)->unk2C30 = 0;
+    ((LeaguePlayoffMenu *)p)->unk2C34 = 0;
     for (i = 0; i < 13; i++) {
         *(s32 *)(p + i * 4 + 0x2C38) = 0;
     }
-    *(s32 *)(p + 0x2C6C) = 0;
-    *(s32 *)(p + 0x2C70) = 0;
-    *(s32 *)(p + 0x2C74) = 0;
-    *(s32 *)(p + 0x2C78) = 0;
-    *(s32 *)(p + 0x2C7C) = 0;
-    *(s32 *)(p + 0x2C80) = 0;
-    *(s32 *)(p + 0x2C84) = 0;
-    *(s32 *)(p + 0x2C88) = 0;
-    *(s32 *)(p + 0x2C8C) = 0;
-    *(s32 *)(p + 0x2C90) = 0;
-    *(s32 *)(p + 0x2C94) = 0;
-    *(s32 *)(p + 0x2C98) = 0;
+    *(s32 *)((u8 *)&((LeaguePlayoffMenu *)p)->unk2C6C) = 0;
+    *(s32 *)((u8 *)&((LeaguePlayoffMenu *)p)->unk2C70) = 0;
+    ((LeaguePlayoffMenu *)p)->unk2C74 = 0;
+    ((LeaguePlayoffMenu *)p)->unk2C78 = 0;
+    ((LeaguePlayoffMenu *)p)->unk2C7C = 0;
+    ((LeaguePlayoffMenu *)p)->unk2C80 = 0;
+    ((LeaguePlayoffMenu *)p)->unk2C84 = 0;
+    ((LeaguePlayoffMenu *)p)->unk2C88 = 0;
+    ((LeaguePlayoffMenu *)p)->unk2C8C = 0;
+    ((LeaguePlayoffMenu *)p)->unk2C90 = 0;
+    ((LeaguePlayoffMenu *)p)->unk2C94 = 0;
+    ((LeaguePlayoffMenu *)p)->unk2C98 = 0;
     return arg0;
 }
 #pragma opt_unroll_loops reset
@@ -852,14 +877,14 @@ void LeaguePlayoffMenu_InitBracket(void *arg0) {
     u32 n;
     u8 *p = (u8 *)arg0;
     n = LeaguePlayoff_GetTeamCount();
-    *(u32 *)(p + 0x2BB8) = n;
-    *(u32 *)(p + 0x2BBC) = n - 1;
-    *(u32 *)(p + 0x2BF8) = n - 2;
-    for (i = 0; i < *(u32 *)(p + 0x2BB8); i++) {
+    ((LeaguePlayoffMenu *)p)->unk2BB8 = n;
+    ((LeaguePlayoffMenu *)p)->unk2BBC = n - 1;
+    *(u32 *)((u8 *)&((LeaguePlayoffMenu *)p)->unk2BF8) = n - 2;
+    for (i = 0; i < ((LeaguePlayoffMenu *)p)->unk2BB8; i++) {
         *(s32 *)(p + i * 4 + 0x2BC0) = LeaguePlayoff_GetTeam(i);
     }
     LeaguePlayoffMenu_FillWinners(p);
-    *(s32 *)(p + 0x2BF4) = LeaguePlayoff_GetTeam(Random_GetBelow(*(u32 *)(p + 0x2BB8)));
+    ((LeaguePlayoffMenu *)p)->unk2BF4 = LeaguePlayoff_GetTeam(Random_GetBelow(((LeaguePlayoffMenu *)p)->unk2BB8));
     if (LeaguePlayoffMenu_GetMode(p) == 1) {
         p[0x2BFC] = 0;
         p[0x2BFD] = 0;
@@ -869,16 +894,16 @@ void LeaguePlayoffMenu_InitBracket(void *arg0) {
     } else if (League_GetDay() == 0) {
         p[0x2BFE] = 0;
         p[0x2BFC] = 0;
-        *(s32 *)(p + 0x2BB0) = 1;
+        ((LeaguePlayoffMenu *)p)->unk2BB0 = 1;
     }
-    *(s32 *)(p + 0x2BB0) = 0;
-    *(s32 *)(p + 0x2BB4) = LeaguePlayoffMenu_FindNextMatch(p);
+    ((LeaguePlayoffMenu *)p)->unk2BB0 = 0;
+    ((LeaguePlayoffMenu *)p)->unk2BB4 = LeaguePlayoffMenu_FindNextMatch(p);
     Scene_ForgetAfter(Scene_GetManager(), Scene_GetCurrent(Scene_GetManager()));
     League_AreConditionsShown();
 }
 
 s32 LeaguePlayoffMenu_GetMode(void *arg0) {
-    return *(s32*)((u8*)arg0 + 0x2BA8);
+    return ((LeaguePlayoffMenu *)arg0)->unk2BA8;
 }
 
 /* The five brackets of the tournament: 2 (best of), 3, 4, 5 and 6 teams. For each one: where the team marks go, the line that each winner lights up, the wins of both sides and the team names. */
@@ -957,7 +982,7 @@ void LeaguePlayoffMenu_RequestFiles(u8 *arg0) {
     Tbl39EE78 tbl;
     fn_1_230268(arg0);
     tbl = pageFiles39E;
-    tbl.e[8] = LeagueTeam_GetBackdropFile(*(s32 *)(arg0 + 0x2BF4));
+    tbl.e[8] = LeagueTeam_GetBackdropFile(((LeaguePlayoffMenu *)arg0)->unk2BF4);
     Scene_SetFiles(Scene_GetManager(), &tbl, 1);
 }
 
@@ -971,7 +996,7 @@ extern "C" void LeaguePlayoffMenu_Build(char *arg0) {
     LeaguePlayoffMenu_BuildStartWindow(arg0);
     if (LeaguePlayoffMenu_GetMode(arg0) == 1) {
         for (i = 0; i < 2; i++) {
-            (*(Obj3A1048 **)(arg0 + 0x2C6C))->vf10(0);
+            (((Obj3A1048 *)((LeaguePlayoffMenu *)arg0)->unk2C6C))->vf10(0);
             arg0 += 4;
         }
     }
@@ -1020,7 +1045,7 @@ extern "C" void LeaguePlayoffMenu_Update(Obj391 *arg0) {
 
 #pragma cplusplus reset
 
-s32 LeaguePlayoffMenu_GetStep(void* arg0) { return *(s32*)((u8*)arg0 + 0x2BA4); }
+s32 LeaguePlayoffMenu_GetStep(void* arg0) { return ((LeaguePlayoffMenu *)arg0)->unk2BA4; }
 
 void LeaguePlayoffMenu_UpdateInput(void *arg0) {
     extern s32 Input_IsUpPressed(s32);
@@ -1069,7 +1094,7 @@ s32 LeaguePlayoffMenu_GetFocus(void *arg0) {
     return ((LeaguePlayoffMenu *)arg0)->focus;
 }
 
-void LeaguePlayoffMenu_SetFocus(void *arg0, s32 arg1) { *(s32*)((u8*)arg0 + 0x2BAC) = arg1; }
+void LeaguePlayoffMenu_SetFocus(void *arg0, s32 arg1) { ((LeaguePlayoffMenu *)arg0)->focus = arg1; }
 
 void LeaguePlayoffMenu_MoveDown(LeaguePlayoffMenu *self) {
     switch (LeaguePlayoffMenu_GetFocus(self)) {
@@ -1150,10 +1175,10 @@ extern "C" void LeaguePlayoffMenu_PressAccept(void *arg0) {
 
     switch (LeaguePlayoffMenu_GetFocus(self)) {
     case 0:
-        if (self[0x2bfc + *(s32 *)(self + 0x2bb0)] == 0) {
+        if (self[0x2bfc + ((LeaguePlayoffMenu *)self)->unk2BB0] == 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1003);
         } else {
-            switch (*(s32 *)(self + 0x2bb0)) {
+            switch (((LeaguePlayoffMenu *)self)->unk2BB0) {
             case 0:
                 ((V39F424 *)self)->vC0(0x91, 0);
                 break;
@@ -1178,16 +1203,16 @@ extern "C" void LeaguePlayoffMenu_PressAccept(void *arg0) {
         }
         break;
     case 1: {
-        p = (R39F424 *)matchTables39E[*(s32 *)(self + 0x2bf8)] + *(s32 *)(self + 0x2bb4);
+        p = (R39F424 *)matchTables39E[((LeaguePlayoffMenu *)self)->unk2BF8] + ((LeaguePlayoffMenu *)self)->unk2BB4;
         Unk399118 s = { 1, 0, -1, 0, -1, 0x2c, 1 };
-        s.unk4 = ((s32 *)(self + 0x2bc0))[p->c];
+        s.unk4 = ((s32 *)(((LeaguePlayoffMenu *)self)->obj2BC0))[p->c];
         s.unkC = ((s32 *)(self + 0x2bc0))[p->d];
         LeaguePlayoff_SetMatch(p->a, p->b, &s);
         ((void (*)(s32, s32))LeaguePlayoff_SetCurrentMatch)(p->a, p->b);
         League_PrepareMatch();
         if (League_CountUserTeams() != 0) {
             LeaguePlayoffMenu_SetStep(self, 4);
-            LeagueStartWindow_Open(*(void **)(self + 0x2ca0), League_CountUserTeams());
+            LeagueStartWindow_Open(((LeaguePlayoffMenu *)self)->leagueStartWindow, League_CountUserTeams());
         } else {
             ((V39F424 *)self)->vC0(0x8e, 2);
             Screen_SetState(self, 7);
@@ -1203,7 +1228,7 @@ extern "C" void LeaguePlayoffMenu_PressAccept(void *arg0) {
 #pragma cplusplus reset
 
 extern void LeaguePlayoffMenu_SetStep(void *, int);
-void LeaguePlayoffMenu_SetStep(void* arg0, int arg1) { *(s32*)((u8*)arg0 + 0x2BA4) = arg1; }
+void LeaguePlayoffMenu_SetStep(void* arg0, int arg1) { ((LeaguePlayoffMenu *)arg0)->unk2BA4 = arg1; }
 
 #pragma cplusplus on
 extern "C" void LeaguePlayoffMenu_GoToExitScene(Obj391 *arg0);
@@ -1213,7 +1238,7 @@ void LeaguePlayoffMenu_PressCancel(void *arg0) {
     u8 *p = arg0;
     s32 i;
     for (i = 0; i < 2; i++) {
-        CursorFrame_SetStill(*(void **)(p + 0x2C6C), 1);
+        CursorFrame_SetStill(((LeaguePlayoffMenu *)p)->unk2C6C, 1);
         p += 4;
     }
     LeaguePlayoffMenu_AskQuit(arg0);
@@ -1373,30 +1398,30 @@ extern "C" void LeaguePlayoffMenu_PlaceCursor(void *arg0) {
     u8 *self = (u8 *)arg0;
     switch (LeaguePlayoffMenu_GetFocus(self)) {
     case 0: {
-        (*(Obj3B00C0 **)(self + 0x2c6c))->v10(1);
-        (*(Obj3B00C0 **)(self + 0x2c70))->v10(0);
+        (((Obj3B00C0 *)((LeaguePlayoffMenu *)self)->unk2C6C))->v10(1);
+        (((Obj3B00C0 *)((LeaguePlayoffMenu *)self)->unk2C70))->v10(0);
         f32 v[4] __attribute__((aligned(16)));
-        SeasonLayout_GetPicturePosition(v, FILE_league_main, menuPos39E[*(s32 *)(self + 0x2bb0)]);
-        ((s32 (*)(void *, void *))Pane_SetPos)(*(void **)(self + 0x2c6c), v);
+        SeasonLayout_GetPicturePosition(v, FILE_league_main, menuPos39E[((LeaguePlayoffMenu *)self)->unk2BB0]);
+        ((s32 (*)(void *, void *))Pane_SetPos)(((LeaguePlayoffMenu *)self)->unk2C6C, v);
         break;
     }
     case 1: {
         Match39E *p;
         s32 *names;
         Match39E *t;
-        t = matchTables39E[*(s32 *)(self + 0x2bf8)];
-        p = t + *(s32 *)(self + 0x2bb4);
-        names = brackets39E[*(s32 *)(self + 0x2bf8)].markPos;
+        t = matchTables39E[((LeaguePlayoffMenu *)self)->unk2BF8];
+        p = t + ((LeaguePlayoffMenu *)self)->unk2BB4;
+        names = brackets39E[((LeaguePlayoffMenu *)self)->unk2BF8].markPos;
         f32 a[4] __attribute__((aligned(16)));
         f32 b[4] __attribute__((aligned(16)));
         f32 c[4] __attribute__((aligned(16)));
         SeasonLayout_GetPicturePosition(a, FILE_league_playoff, names[p->upper]);
         SeasonLayout_GetPicturePosition(b, FILE_league_playoff, names[p->lower]);
         Vec_Subtract(c, b, a);
-        (*(Obj3B00C0 **)(self + 0x2c6c))->v10(0);
-        (*(Obj3B00C0 **)(self + 0x2c70))->v10(1);
-        ((s32 (*)(void *, void *))Pane_SetPos)(*(void **)(self + 0x2c70), a);
-        CursorFrame_SetSize(*(void **)(self + 0x2c70), 52.0f + c[0], 48.0f + c[1]);
+        (((Obj3B00C0 *)((LeaguePlayoffMenu *)self)->unk2C6C))->v10(0);
+        (((Obj3B00C0 *)((LeaguePlayoffMenu *)self)->unk2C70))->v10(1);
+        ((s32 (*)(void *, void *))Pane_SetPos)(((LeaguePlayoffMenu *)self)->unk2C70, a);
+        CursorFrame_SetSize(((LeaguePlayoffMenu *)self)->unk2C70, 52.0f + c[0], 48.0f + c[1]);
         break;
     }
     }
@@ -1451,7 +1476,7 @@ void LeaguePlayoffMenu_UpdateQuitAnswer(u8 *arg0) {
         }
         p = arg0;
         for (i = 0; i < 2; i++) {
-            CursorFrame_SetStill(*(void **)(p + 0x2C6C), 0);
+            CursorFrame_SetStill(((LeaguePlayoffMenu *)p)->unk2C6C, 0);
             p += 4;
         }
         LeaguePlayoffMenu_SetStep(arg0, 0);
@@ -1507,10 +1532,10 @@ typedef struct R3A02C8 { s32 a, b, c, d, e, f, g; } R3A02C8;
 struct Vec3A02C8 { f32 v[4]; Vec3A02C8() {} } __attribute__((aligned(16)));
 extern "C" void LeaguePlayoffMenu_MoveToMatch(void *arg0, s32 dir) {
     u8 *self = (u8 *)arg0;
-    s32 *names = brackets39E[*(s32 *)(self + 0x2bf8)].markPos;
+    s32 *names = brackets39E[((LeaguePlayoffMenu *)self)->unk2BF8].markPos;
     R3A02C8 *tbl;
-    s32 idx = *(s32 *)(self + 0x2bb4);
-    tbl = (R3A02C8 *)matchTables39E[*(s32 *)(self + 0x2bf8)];
+    s32 idx = ((LeaguePlayoffMenu *)self)->unk2BB4;
+    tbl = (R3A02C8 *)matchTables39E[((LeaguePlayoffMenu *)self)->unk2BF8];
     f32 cur[4] __attribute__((aligned(16)));
     f32 best[4] __attribute__((aligned(16)));
     f32 base[4] __attribute__((aligned(16)));
@@ -1519,10 +1544,10 @@ extern "C" void LeaguePlayoffMenu_MoveToMatch(void *arg0, s32 dir) {
     Math_ClearVec4(base);
     Math_CopyVec4_F118(base, ((void *(*)(void *, const Vec3A02C8 &))Math_CopyVec4_F118)(best, ((Vec3A02C8 (*)(s32,
         s32))SeasonLayout_GetPicturePosition)(FILE_league_playoff, names[tbl[idx].c])));
-    for (u32 i = 0; i < *(u32 *)(self + 0x2bbc); i++) {
+    for (u32 i = 0; i < ((LeaguePlayoffMenu *)self)->unk2BBC; i++) {
         if (i != idx) {
             R3A02C8 *p = tbl + i;
-            if (((s32 *)(self + 0x2bc0))[p->c] != 0x2c && ((s32 *)(self + 0x2bc0))[p->d] != 0x2c && ((s32 *)(self + 0x2bc0))[p->e] == 0x2c) {
+            if (((s32 *)(((LeaguePlayoffMenu *)self)->obj2BC0))[p->c] != 0x2c && ((s32 *)(((LeaguePlayoffMenu *)self)->obj2BC0))[p->d] != 0x2c && ((s32 *)(((LeaguePlayoffMenu *)self)->obj2BC0))[p->e] == 0x2c) {
                 Math_CopyVec4_F118(cur, (void *)&((Vec3A02C8 (*)(s32,
                     s32))SeasonLayout_GetPicturePosition)(FILE_league_playoff, names[p->c]));
                 f32 dx = cur[0] - base[0];
@@ -1533,16 +1558,16 @@ extern "C" void LeaguePlayoffMenu_MoveToMatch(void *arg0, s32 dir) {
                         if (db < 0.0f) {
                             if (dx > db) {
                                 best[0] = cur[0];
-                                *(s32 *)(self + 0x2bb4) = i;
+                                ((LeaguePlayoffMenu *)self)->unk2BB4 = i;
                             }
                         } else {
                             best[0] = cur[0];
-                            *(s32 *)(self + 0x2bb4) = i;
+                            ((LeaguePlayoffMenu *)self)->unk2BB4 = i;
                         }
                     } else if (db >= 0.0f) {
                         if (dx > db) {
                             best[0] = cur[0];
-                            *(s32 *)(self + 0x2bb4) = i;
+                            ((LeaguePlayoffMenu *)self)->unk2BB4 = i;
                         }
                     }
                     break;
@@ -1551,16 +1576,16 @@ extern "C" void LeaguePlayoffMenu_MoveToMatch(void *arg0, s32 dir) {
                         if (db > 0.0f) {
                             if (dx < db) {
                                 best[0] = cur[0];
-                                *(s32 *)(self + 0x2bb4) = i;
+                                ((LeaguePlayoffMenu *)self)->unk2BB4 = i;
                             }
                         } else {
                             best[0] = cur[0];
-                            *(s32 *)(self + 0x2bb4) = i;
+                            ((LeaguePlayoffMenu *)self)->unk2BB4 = i;
                         }
                     } else if (db <= 0.0f) {
                         if (dx < db) {
                             best[0] = cur[0];
-                            *(s32 *)(self + 0x2bb4) = i;
+                            ((LeaguePlayoffMenu *)self)->unk2BB4 = i;
                         }
                     }
                     break;

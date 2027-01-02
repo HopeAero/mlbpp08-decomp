@@ -40,14 +40,22 @@
 
 /* Arrange Menu: 0x5F00 bytes. */
 typedef struct ArrangeMenu {
-    u8 pad0[0x3308];
+    /* 0000 */ u8 pad0[0x2940];
+    /* 2940 */ u8 obj2940[0x9C8];
     /* 3308 */ s32 unk3308;
     /* 330C */ s32 unk330C;
-    u8 pad3310[0x6C];
+    /* 3310 */ u8 obj3310[0x6C];
     /* 337C */ void *unk337C;
-    u8 pad3380[0xF00];
+    /* 3380 */ void *unk3380;
+    /* 3384 */ u8 pad3384[0xC];
+    /* 3390 */ u8 obj3390[0x700];
+    /* 3A90 */ u8 obj3A90[0x700];
+    /* 4190 */ void *unk4190;
+    /* 4194 */ u8 pad4194[0xC];
+    /* 41A0 */ u8 obj41A0[0xE0];
     /* 4280 */ void *chart;
-    u8 pad4284[0x1C7C];
+    /* 4284 */ u8 obj4284[0x4];
+    /* 4288 */ u8 pad4288[0x1C78];
 } ArrangeMenu;
 
 /* Arrange Save: 0x70 bytes. */
@@ -255,10 +263,14 @@ s32 RangeFilter_IsUsed(u8 *arg0) {
     return arg0[8];
 }
 
+typedef struct ShortNameFilter {
+    /* 0000 */ u8 pad0[0x14];
+    /* 0014 */ u8 obj14[0x4];
+} ShortNameFilter;
 /* Leaves a filter of the player search without asking for any short name. */
 void ShortNameFilter_Clear(void *arg0) {
     s32 i;
-    *((u8 *)arg0 + 0x14) = 0;
+    *(((ShortNameFilter *)arg0)->obj14) = 0;
     for (i = 0; i < 10; i++) {
         ((u16 *)arg0)[i] = 0;
     }
@@ -274,7 +286,7 @@ void ShortNameFilter_SetFrom(void *arg0, void *arg1, u8 arg2) {
 #pragma force_active on
 void ShortNameFilter_SetValue(void *arg0, u16 arg1, u8 arg2) {
     *(u16 *)arg0 = arg1;
-    *((u8 *)arg0 + 0x14) = arg2;
+    *(((ShortNameFilter *)arg0)->obj14) = arg2;
 }
 #pragma force_active reset
 
@@ -283,7 +295,7 @@ void ShortNameFilter_SetValue(void *arg0, u16 arg1, u8 arg2) {
 void ShortNameFilter_SetPair(void *arg0, u16 arg1, u16 arg2, u8 arg3) {
     *(u16 *)arg0 = arg1;
     *((u16 *)arg0 + 1) = arg2;
-    *((u8 *)arg0 + 0x14) = arg3;
+    *(((ShortNameFilter *)arg0)->obj14) = arg3;
 }
 #pragma force_active reset
 
@@ -301,13 +313,17 @@ void ShortNameFilter_CopyTo(void *arg0, void *arg1) {
 
 /* Tells whether a filter of the player search asks for a short name. */
 u8 ShortNameFilter_IsUsed(void *arg0) {
-    return *((u8 *)arg0 + 0x14);
+    return *(((ShortNameFilter *)arg0)->obj14);
 }
 
+typedef struct LongNameFilter {
+    /* 0000 */ u8 pad0[0x1C];
+    /* 001C */ u8 obj1C[0x4];
+} LongNameFilter;
 /* Leaves a filter of the player search without asking for any last or first name. */
 void LongNameFilter_Clear(void *arg0) {
     s32 i;
-    *((u8 *)arg0 + 0x1C) = 0;
+    *(((LongNameFilter *)arg0)->obj1C) = 0;
     for (i = 0; i < 14; i++) {
         ((u16 *)arg0)[i] = 0;
     }
@@ -327,7 +343,7 @@ void LongNameFilter_SetFrom(void *arg0, void *arg1, u8 arg2) {
 #pragma force_active on
 void LongNameFilter_SetValue(void *arg0, u16 arg1, u8 arg2) {
     *(u16 *)arg0 = arg1;
-    *((u8 *)arg0 + 0x1c) = arg2;
+    *(((LongNameFilter *)arg0)->obj1C) = arg2;
 }
 #pragma force_active reset
 
@@ -336,7 +352,7 @@ void LongNameFilter_SetValue(void *arg0, u16 arg1, u8 arg2) {
 void LongNameFilter_SetPair(void *arg0, u16 arg1, u16 arg2, u8 arg3) {
     *(u16 *)arg0 = arg1;
     *((u16 *)arg0 + 1) = arg2;
-    *((u8 *)arg0 + 0x1c) = arg3;
+    *(((LongNameFilter *)arg0)->obj1C) = arg3;
 }
 #pragma force_active reset
 
@@ -354,7 +370,7 @@ void LongNameFilter_CopyTo(void *arg0, void *arg1) {
 
 /* Tells whether a filter of the player search asks for a last or first name. */
 u8 LongNameFilter_IsUsed(void *arg0) {
-    return *((u8 *)arg0 + 0x1c);
+    return *(((LongNameFilter *)arg0)->obj1C);
 }
 
 /* Leaves a filter of the player search without asking for any range of letters of an ability. */
@@ -810,11 +826,26 @@ extern "C" int FielderSelectMenu_SelectOption(Obj2EBB8 *arg0, s32 arg1) {
     }
     return 0;
 }
+typedef struct FielderSelectMenu {
+    /* 0000 */ u8 pad0[0x2B34];
+    /* 2B34 */ s32 unk2B34;
+    /* 2B38 */ u8 pad2B38[0x4];
+    /* 2B3C */ s32 unk2B3C;
+    /* 2B40 */ s32 unk2B40;
+    /* 2B44 */ u8 pad2B44[0x8];
+    /* 2B4C */ u8 obj2B4C[0x1D8];
+    /* 2D24 */ u8 obj2D24[0x28];
+    /* 2D4C */ void *unk2D4C;
+    /* 2D50 */ void *unk2D50;
+    /* 2D54 */ u8 pad2D54[0x8];
+    /* 2D5C */ u8 obj2D5C[0x7C74];
+    /* A9D0 */ u8 objA9D0[0x4];
+} FielderSelectMenu;
 #pragma cplusplus reset
 /* Creates the options of Fielder Select, the second one to go to the pitchers. */
 extern "C" void FielderSelectMenu_BuildOptions(u8 *arg0) {
     PlayerPickMenu_BuildOptions(arg0);
-    Picture_Load(((Obj2EC2C *)(arg0 + 0x2D24))->vf14(1), FILE_env_arrange_player, 0x4000051C);
+    Picture_Load(((Obj2EC2C *)(((FielderSelectMenu *)arg0)->obj2D24))->vf14(1), FILE_env_arrange_player, 0x4000051C);
 }
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -843,7 +874,7 @@ extern "C" void FielderSelectMenu_FillOwnTeam(u8 *self, s32 arg1, A2EC80 *a, s32
     good = 0;
     ((s32 (*)(s32))PlayerList_Empty)((s32)(r + 0x504));
     PickPage_Clear(a);
-    n = (s32)((void *(*)(void *))EditTeam_GetPlayerCount)(self + 0xA9D0);
+    n = (s32)((void *(*)(void *))EditTeam_GetPlayerCount)(((FielderSelectMenu *)self)->objA9D0);
     for (i = 0; i < n; i++) {
         Player_CreateCopy(buf, ((void *(*)(void *, s32))EditTeam_GetPlayerAt)(self + 0xA9D0, i));
         if ((u8)Player_GetMainPosition(buf) == 1) {
@@ -1260,14 +1291,14 @@ extern "C" void FielderSelectMenu_FillClub(u8 *self, s32 arg1, A2F84C *a, s32 te
    majors. */
 s32 FielderSelectMenu_CanExchange(u8 *arg0) {
     void *batter = PickSide_GetPlayer(PlayerPickMenu_GetCursorSide(arg0), PlayerPickMenu_GetCursorIndex(arg0));
-    void *pitcher = PickSide_GetPlayer(arg0 + PickHold_GetSide(arg0 + 0x2D5C) * 0x3E30 + 0x2D70, PickHold_GetIndex((int *)(arg0 + 0x2D5C)));
-    if (*(s32 *)(arg0 + 0x2B34) == 1 && PickHold_GetSide(arg0 + 0x2D5C) == 1) {
+    void *pitcher = PickSide_GetPlayer(arg0 + PickHold_GetSide(((FielderSelectMenu *)arg0)->obj2D5C) * 0x3E30 + 0x2D70, PickHold_GetIndex((int *)(arg0 + 0x2D5C)));
+    if (((FielderSelectMenu *)arg0)->unk2B34 == 1 && PickHold_GetSide(arg0 + 0x2D5C) == 1) {
         return 0;
     }
     if (PlayerPickMenu_IsPlaceFree(arg0, batter) != 0 && PlayerPickMenu_IsPlaceFree(arg0, pitcher) != 0) {
         return 0;
     }
-    if (TeamCounts_GetFielders(EditTeam_CountGroups(arg0 + 0x10000 - 0x5630)) <= 9 && *(s32 *)(arg0 + 0x2B34) == PickHold_GetSide(arg0 + 0x2D5C)) {
+    if (TeamCounts_GetFielders(EditTeam_CountGroups(arg0 + 0x10000 - 0x5630)) <= 9 && ((FielderSelectMenu *)arg0)->unk2B34 == PickHold_GetSide(arg0 + 0x2D5C)) {
         if ((PlayerPickMenu_IsPlaceFree(arg0, batter) != 0 && fn_1_16EA4(batter) == 2 && fn_1_16EA4(pitcher) == 1) ||
             (PlayerPickMenu_IsPlaceFree(arg0, pitcher) != 0 && fn_1_16EA4(pitcher) == 2 && fn_1_16EA4(batter) == 1)) {
             return 0;
@@ -1321,30 +1352,36 @@ s32 PickHold_GetSide(void *arg0) {
 /* Tells which player of the list was picked up. */
 int PickHold_GetIndex(int* arg0) { return *arg0; }
 
+typedef struct TeamCounts {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+} TeamCounts;
 /* Tells how many fielders the major league squad has. */
 s32 TeamCounts_GetFielders(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 8);
+    return ((TeamCounts *)arg0)->unk8;
 }
 
 #pragma opt_common_subs off
 #pragma cplusplus on
 /* Runs the option chosen at the left of Fielder Select: OK, pitchers, remove a player or search. */
 extern "C" void FielderSelectMenu_AcceptOption(void *arg0) {
-    if (ListCursor_GetIndex((char *)arg0 + 0x2B4C) == 2) {
+    if (ListCursor_GetIndex(((FielderSelectMenu *)arg0)->obj2B4C) == 2) {
         if (((VObj2FBE4 *)arg0)->vf15C() == 0 && TeamCounts_GetMinorFielders(EditTeam_CountGroups((char *)arg0 + 0x10000 - 0x5630)) == 0) {
             ((VObj2FBE4 *)arg0)->vf160();
             Sound_PlayEffect(Engine_GetSound(), 0x1003);
-            M2C_FIELD(arg0, s32 *, 0x2B40) = M2C_FIELD(arg0, s32 *, 0x2B3C);
-            M2C_FIELD(arg0, s32 *, 0x2B3C) = 5;
+            ((FielderSelectMenu *)arg0)->unk2B40 = ((FielderSelectMenu *)arg0)->unk2B3C;
+            ((FielderSelectMenu *)arg0)->unk2B3C = 5;
         } else {
             PlayerPickMenu_StartRemoving(arg0);
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
         }
-    } else if (ListCursor_GetIndex((char *)arg0 + 0x2B4C) == 3) {
+    } else if (ListCursor_GetIndex(((FielderSelectMenu *)arg0)->obj2B4C) == 3) {
         ((VObj2FBE4 *)arg0)->vf17C();
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
         Screen_SetState(arg0, 7);
-    } else if (((VObj2FBE4 *)arg0)->vfB8(ListCursor_GetIndex((char *)arg0 + 0x2B4C)) != 0) {
+    } else if (((VObj2FBE4 *)arg0)->vfB8(ListCursor_GetIndex(((FielderSelectMenu *)arg0)->obj2B4C)) != 0) {
         ((VObj2FBE4 *)arg0)->vf14C();
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
         Screen_SetState(arg0, 7);
@@ -1355,7 +1392,7 @@ extern "C" void FielderSelectMenu_AcceptOption(void *arg0) {
 
 /* Tells how many fielders the minor league squad has. */
 s32 TeamCounts_GetMinorFielders(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xC);
+    return ((TeamCounts *)arg0)->unkC;
 }
 
 /* Opens the search of fielders, keeping the team as it is. */
@@ -1388,10 +1425,10 @@ extern "C" void FielderSelectMenu_ShowLimitNotice(u8 *arg0) {
     Text2FDA4 text = empty2FDA4;
     Text_Copy((void *)&text, Arrange_GetHelpText(7));
     Text_SetColor((void *)&text, 0x2000);
-    MessageWindow_SetText(*(void **)(arg0 + 0x2D50), (void *)&text, 1);
-    MessageWindow_Open(*(void **)(arg0 + 0x2D50), 0, 0);
-    Window_SetFixed(*(void **)(arg0 + 0x2D50), 1);
-    (*(Obj2FDA4 **)(arg0 + 0x2D50))->vf10(1);
+    MessageWindow_SetText(((FielderSelectMenu *)arg0)->unk2D50, (void *)&text, 1);
+    MessageWindow_Open(((FielderSelectMenu *)arg0)->unk2D50, 0, 0);
+    Window_SetFixed(((FielderSelectMenu *)arg0)->unk2D50, 1);
+    (((Obj2FDA4 *)((FielderSelectMenu *)arg0)->unk2D50))->vf10(1);
 }
 #pragma legacy_struct_alignment reset
 #pragma cplusplus reset
@@ -1470,7 +1507,7 @@ s32 FielderSelectMenu_AddMajorsPlace(void *arg0, void *arg1) {
 
 /* Tells how many players the major league squad has. */
 s32 TeamCounts_GetMajors(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0) + M2C_FIELD(arg0, s32 *, 8);
+    return ((TeamCounts *)arg0)->unk0 + ((TeamCounts *)arg0)->unk8;
 }
 
 /* Sets whether a player is in the major league squad or in the minors. */
@@ -1494,7 +1531,7 @@ void PlayerPickMenu_SetPlaceNumber(void *arg0, void *arg1, s32 arg2) {
 /* Adds a free place of the minors to the table while the team has room: 40 players, 15 in the minors. */
 s32 FielderSelectMenu_AddMinorsPlace(void *arg0, void *arg1) {
     u8 temp[0xE4];
-    void *p = EditTeam_CountGroups((u8 *)arg0 + 0xA9D0);
+    void *p = EditTeam_CountGroups(((FielderSelectMenu *)arg0)->objA9D0);
     if (TeamCounts_GetAll(p) < 40 && TeamCounts_GetMinors(p) < 15 && TeamCounts_GetAllFielders(p) < 39) {
         Player_CreateCopy(temp, PlayerPickMenu_GetEmptyPlayer(arg0));
         Player_SetLevel(temp, 2);
@@ -1518,12 +1555,12 @@ s32 TeamCounts_GetAll(void *arg0) {
 
 /* Tells how many players the minor league squad has. */
 s32 TeamCounts_GetMinors(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 4) + M2C_FIELD(arg0, s32 *, 0xC);
+    return ((TeamCounts *)arg0)->unk4 + ((TeamCounts *)arg0)->unkC;
 }
 
 /* Tells how many fielders the team has. */
 s32 TeamCounts_GetAllFielders(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 8) + M2C_FIELD(arg0, s32 *, 0xC);
+    return ((TeamCounts *)arg0)->unk8 + ((TeamCounts *)arg0)->unkC;
 }
 
 /* Tells how many pitchers the minor league squad has. */
@@ -1609,7 +1646,7 @@ void FielderSelectMenu_AddFreePages(void *arg0) {
         pages = 4;
     }
     for (j = 0; j < pages; j++) {
-        TeamPicker_AddToLeague(M2C_FIELD(arg0, void **, 0x2D4C), 2, j + 0x9C);
+        TeamPicker_AddToLeague(((FielderSelectMenu *)arg0)->unk2D4C, 2, j + 0x9C);
     }
     }
 }
@@ -1635,17 +1672,17 @@ void Scene_ForgetAfter(void *, s32);
 void *ArrangeMenu_Create(void *arg0) {
     TeamListsMenu_Create(arg0);
     *(void **)arg0 = (u8 *)lbl_1_data_3028;
-    ListCursor_Create((u8 *)arg0 + 0x3310);
-    __construct_array((u8 *)arg0 + 0x3390, Picture_Create, Picture_Destroy, 0x100, 7);
-    __construct_array((u8 *)arg0 + 0x3A90, Picture_Create, Picture_Destroy, 0x100, 7);
-    Pane_Create((u8 *)arg0 + 0x41A0);
-    StrengthTable_Create((u8 *)arg0 + 0x4284);
-    *(s32 *)((u8 *)arg0 + 0x337C) = 0;
-    *(s32 *)((u8 *)arg0 + 0x3380) = 0;
-    *(s32 *)((u8 *)arg0 + 0x4190) = 0;
-    *(s32 *)((u8 *)arg0 + 0x4280) = 0;
-    *(s32 *)((u8 *)arg0 + 0x3308) = 0;
-    *(s32 *)((u8 *)arg0 + 0x330C) = 0;
+    ListCursor_Create(((ArrangeMenu *)arg0)->obj3310);
+    __construct_array(((ArrangeMenu *)arg0)->obj3390, Picture_Create, Picture_Destroy, 0x100, 7);
+    __construct_array(((ArrangeMenu *)arg0)->obj3A90, Picture_Create, Picture_Destroy, 0x100, 7);
+    Pane_Create(((ArrangeMenu *)arg0)->obj41A0);
+    StrengthTable_Create(((ArrangeMenu *)arg0)->obj4284);
+    *(s32 *)((u8 *)&((ArrangeMenu *)arg0)->unk337C) = 0;
+    *(s32 *)((u8 *)&((ArrangeMenu *)arg0)->unk3380) = 0;
+    *(s32 *)((u8 *)&((ArrangeMenu *)arg0)->unk4190) = 0;
+    *(s32 *)((u8 *)&((ArrangeMenu *)arg0)->chart) = 0;
+    ((ArrangeMenu *)arg0)->unk3308 = 0;
+    ((ArrangeMenu *)arg0)->unk330C = 0;
     Scene_ForgetAfter(Scene_GetManager(), Scene_GetCurrent(Scene_GetManager()));
     Arrange_MarkIfChanged();
     return arg0;
@@ -1659,11 +1696,11 @@ void Scene_ForgetAfter(void *arg0, s32 arg1) {
 /* Frees the Arrange menu. */
 void *ArrangeMenu_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        StrengthTable_Destroy((u8 *)arg0 + 0x4284, -1);
-        Pane_Destroy((u8 *)arg0 + 0x41A0, -1);
-        __destroy_arr((u8 *)arg0 + 0x3A90, Picture_Destroy, 0x100, 7);
-        __destroy_arr((u8 *)arg0 + 0x3390, Picture_Destroy, 0x100, 7);
-        ListCursor_Destroy((u8 *)arg0 + 0x3310, -1);
+        StrengthTable_Destroy(((ArrangeMenu *)arg0)->obj4284, -1);
+        Pane_Destroy(((ArrangeMenu *)arg0)->obj41A0, -1);
+        __destroy_arr(((ArrangeMenu *)arg0)->obj3A90, Picture_Destroy, 0x100, 7);
+        __destroy_arr(((ArrangeMenu *)arg0)->obj3390, Picture_Destroy, 0x100, 7);
+        ListCursor_Destroy(((ArrangeMenu *)arg0)->obj3310, -1);
         TeamListsMenu_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1679,25 +1716,25 @@ void ArrangeMenu_Init(void *arg0) {
 /* Frees the parts of the Arrange menu when it closes. */
 extern "C" void ArrangeMenu_Release(void *arg0) {
     u8 *self = (u8 *)arg0;
-    VObjDel30620 *p = *(VObjDel30620 **)(self + 0x337C);
+    VObjDel30620 *p = ((VObjDel30620 *)((ArrangeMenu *)self)->unk337C);
     if (p != 0) {
         if (p != 0) p->v08(1);
-        *(VObjDel30620 **)(self + 0x337C) = 0;
+        *(VObjDel30620 **)((u8 *)&((ArrangeMenu *)self)->unk337C) = 0;
     }
-    p = *(VObjDel30620 **)(self + 0x3380);
+    p = ((VObjDel30620 *)((ArrangeMenu *)self)->unk3380);
     if (p != 0) {
         if (p != 0) p->v08(1);
-        *(VObjDel30620 **)(self + 0x3380) = 0;
+        *(VObjDel30620 **)((u8 *)&((ArrangeMenu *)self)->unk3380) = 0;
     }
-    p = *(VObjDel30620 **)(self + 0x4190);
+    p = ((VObjDel30620 *)((ArrangeMenu *)self)->unk4190);
     if (p != 0) {
         if (p != 0) p->v08(1);
-        *(VObjDel30620 **)(self + 0x4190) = 0;
+        *(VObjDel30620 **)((u8 *)&((ArrangeMenu *)self)->unk4190) = 0;
     }
-    p = *(VObjDel30620 **)(self + 0x4280);
+    p = ((VObjDel30620 *)((ArrangeMenu *)self)->chart);
     if (p != 0) {
         if (p != 0) p->v08(1);
-        *(VObjDel30620 **)(self + 0x4280) = 0;
+        *(VObjDel30620 **)((u8 *)&((ArrangeMenu *)self)->chart) = 0;
     }
     TeamListsMenu_Release(arg0);
 }
@@ -1756,7 +1793,7 @@ extern "C" void ArrangeMenu_Refresh(void *arg0) {
     TeamListsMenu_Refresh(arg0);
     id = Scene_GetCurrent(Scene_GetManager());
     if (Scene_HasCursor(Scene_GetManager(), id) != 0) {
-        ListCursor_SetIndex((char *)arg0 + 0x3310, Scene_LoadCursor(Scene_GetManager(), id, 1));
+        ListCursor_SetIndex(((ArrangeMenu *)arg0)->obj3310, Scene_LoadCursor(Scene_GetManager(), id, 1));
     }
     ((VObj30784 *)arg0)->vfDC();
 }
@@ -1799,7 +1836,7 @@ extern "C" void ArrangeMenu_UpdateOptions(void *arg0) {
         return;
     }
     if (Input_IsAcceptPressed(0) != 0) {
-        if (obj->vfB8(ListCursor_GetIndex((u8 *)arg0 + 0x3310)) != 0) {
+        if (obj->vfB8(ListCursor_GetIndex(((ArrangeMenu *)arg0)->obj3310)) != 0) {
             Screen_SetState(arg0, 7);
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
         } else {
@@ -1811,11 +1848,11 @@ extern "C" void ArrangeMenu_UpdateOptions(void *arg0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1002);
         }
     } else if (Input_IsLeftPressed(0) != 0) {
-        ListCursor_MoveLeft((u8 *)arg0 + 0x3310);
+        ListCursor_MoveLeft(((ArrangeMenu *)arg0)->obj3310);
         obj->vfDC();
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsRightPressed(0) != 0) {
-        ListCursor_MoveRight((u8 *)arg0 + 0x3310);
+        ListCursor_MoveRight(((ArrangeMenu *)arg0)->obj3310);
         obj->vfDC();
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsMinusPressed(0) != 0) {
@@ -1835,12 +1872,12 @@ extern "C" void ArrangeMenu_WaitView(void *arg0) {
         ((ArrangeMenu *)arg0)->unk3308 = 0;
         switch (((ArrangeMenu *)arg0)->unk330C) {
         case 0:
-            ((Obj2FDA4 *)((u8 *)arg0 + 0x2940))->vf10(1);
-            ((Obj2FDA4 *)((u8 *)arg0 + 0x41A0))->vf10(0);
+            ((Obj2FDA4 *)(((ArrangeMenu *)arg0)->obj2940))->vf10(1);
+            ((Obj2FDA4 *)(((ArrangeMenu *)arg0)->obj41A0))->vf10(0);
             break;
         case 1:
-            ((Obj2FDA4 *)((u8 *)arg0 + 0x2940))->vf10(0);
-            ((Obj2FDA4 *)((u8 *)arg0 + 0x41A0))->vf10(1);
+            ((Obj2FDA4 *)(((ArrangeMenu *)arg0)->obj2940))->vf10(0);
+            ((Obj2FDA4 *)(((ArrangeMenu *)arg0)->obj41A0))->vf10(1);
             break;
         }
     }
@@ -1953,17 +1990,17 @@ extern "C" void ArrangeMenu_BuildParts(void *arg0) {
     const f32 *c = lbl_1_rodata_B00;
     Math_ClearVec4(v);
     Layout_LoadPoint(v, FILE_env_arrange_main, 0x400000E0);
-    *(void **)(p + 0x3380) = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 0xC), 0);
-    Pane_SetRoot(*(void **)(p + 0x3380), 0);
-    ((Obj30DE0 *)*(void **)(p + 0x3380))->vf3C(c[0], c[1]);
-    Pane_SetPosXY(*(void **)(p + 0x3380), v[0], v[1]);
+    ((ArrangeMenu *)p)->unk3380 = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 0xC), 0);
+    Pane_SetRoot(((ArrangeMenu *)p)->unk3380, 0);
+    ((Obj30DE0 *)((ArrangeMenu *)p)->unk3380)->vf3C(c[0], c[1]);
+    Pane_SetPosXY(((ArrangeMenu *)p)->unk3380, v[0], v[1]);
     ArrangeMenu_BuildOptions(arg0);
-    *(void **)(p + 0x337C) = CursorFrame_New((void *)Screen_GetLayer(arg0, 0xC), 6);
-    Pane_SetRoot(*(void **)(p + 0x337C), 0);
-    ((Obj30DE0 *)*(void **)(p + 0x337C))->vf10(0);
-    CursorFrame_SetSize(*(void **)(p + 0x337C), c[2], c[3]);
-    *(void **)(p + 0x4190) = YesNoWindow_Add((void *)Screen_GetLayer(arg0, 0xD), 1, 5, 0, 0);
-    YesNoWindow_SetText(*(void **)(p + 0x4190), Arrange_GetHelpText(2), 1, 1, 0x19);
+    ((ArrangeMenu *)p)->unk337C = CursorFrame_New((void *)Screen_GetLayer(arg0, 0xC), 6);
+    Pane_SetRoot(((ArrangeMenu *)p)->unk337C, 0);
+    ((Obj30DE0 *)((ArrangeMenu *)p)->unk337C)->vf10(0);
+    CursorFrame_SetSize(((ArrangeMenu *)p)->unk337C, c[2], c[3]);
+    ((ArrangeMenu *)p)->unk4190 = YesNoWindow_Add((void *)Screen_GetLayer(arg0, 0xD), 1, 5, 0, 0);
+    YesNoWindow_SetText(((ArrangeMenu *)p)->unk4190, Arrange_GetHelpText(2), 1, 1, 0x19);
     ArrangeMenu_BuildStrength(arg0);
 }
 #pragma cplusplus reset
@@ -1979,8 +2016,8 @@ extern "C" void ArrangeMenu_DrawCursor(void *arg0) {
     f32 v[2] __attribute__((aligned(16)));
     s32 idx;
     Math_ClearVec4(pos);
-    M2C_FIELD(arg0, Unk30F2CSub **, 0x337C)->vf10(1);
-    idx = ListCursor_GetIndex((char *)arg0 + 0x3310);
+    ((Unk30F2CSub *)((ArrangeMenu *)arg0)->unk337C)->vf10(1);
+    idx = ListCursor_GetIndex(((ArrangeMenu *)arg0)->obj3310);
     Pane_GetWorldPos(v, (char *)arg0 + (idx << 8) + 0x3390);
     Math_CopyVec4_F118(pos, v);
     Pane_SetPosXY(((ArrangeMenu *)arg0)->unk337C, pos[0], pos[1]);
@@ -2118,32 +2155,41 @@ extern const f32 lbl_1_rodata_B10[];
 /* Changes between seeing the players and the strength figure of the team. */
 void ArrangeMenu_SwapView(void * self_) {
     u8 * self = (u8 *)self_;
-    *(s32 *)(self + 0x330C) = !*(s32 *)(self + 0x330C);
-    switch (*(s32 *)(self + 0x330C)) {
+    ((ArrangeMenu *)self)->unk330C = !((ArrangeMenu *)self)->unk330C;
+    switch (((ArrangeMenu *)self)->unk330C) {
     case 0:
-        Pane_SetPosXY(self + 0x2940, (*(const f32 *)lbl_1_rodata_B10), (*(const f32 *)lbl_1_rodata_B10));
+        Pane_SetPosXY(((ArrangeMenu *)self)->obj2940, (*(const f32 *)lbl_1_rodata_B10), (*(const f32 *)lbl_1_rodata_B10));
         SlideGroup_Add(Screen_GetTransitions(self), self + 0x2940);
-        SlideGroup_Add(Screen_GetTransitions(self), self + 0x41A0);
+        SlideGroup_Add(Screen_GetTransitions(self), ((ArrangeMenu *)self)->obj41A0);
         SlideGroup_Start(Screen_GetTransitions(self), self + 0x2940, 1, 2, 0, 5);
         SlideGroup_Start(Screen_GetTransitions(self), self + 0x41A0, 2, 3, 0, 5);
         break;
     case 1:
-        Pane_SetPosXY(self + 0x41A0, (*(const f32 *)lbl_1_rodata_B10), (*(const f32 *)lbl_1_rodata_B10));
-        SlideGroup_Add(Screen_GetTransitions(self), self + 0x2940);
+        Pane_SetPosXY(((ArrangeMenu *)self)->obj41A0, (*(const f32 *)lbl_1_rodata_B10), (*(const f32 *)lbl_1_rodata_B10));
+        SlideGroup_Add(Screen_GetTransitions(self), ((ArrangeMenu *)self)->obj2940);
         SlideGroup_Add(Screen_GetTransitions(self), self + 0x41A0);
         SlideGroup_Start(Screen_GetTransitions(self), self + 0x2940, 2, 2, 0, 5);
         SlideGroup_Start(Screen_GetTransitions(self), self + 0x41A0, 1, 3, 0, 5);
         break;
     }
-    ((Obj2FDA4 *)(self + 0x2940))->vf10(1);
-    ((Obj2FDA4 *)(self + 0x41A0))->vf10(1);
-    *(s32 *)(self + 0x3308) = 1;
+    ((Obj2FDA4 *)(((ArrangeMenu *)self)->obj2940))->vf10(1);
+    ((Obj2FDA4 *)(((ArrangeMenu *)self)->obj41A0))->vf10(1);
+    ((ArrangeMenu *)self)->unk3308 = 1;
 }
 #pragma cplusplus reset
 
 /* Gives the count kept in the table of strengths. */
 int StrengthTable_GetCountField(int* arg0) { return arg0[1]; }
 
+typedef struct ArrangeRosterMenu {
+    /* 0000 */ u8 pad0[0x2B34];
+    /* 2B34 */ s32 unk2B34;
+    /* 2B38 */ u8 pad2B38[0x214];
+    /* 2D4C */ void *unk2D4C;
+    /* 2D50 */ u8 pad2D50[0xC];
+    /* 2D5C */ u8 obj2D5C[0x7C74];
+    /* A9D0 */ u8 objA9D0[0x4];
+} ArrangeRosterMenu;
 /* Prepares the base of Pitcher Select and Fielder Select, with a working copy of the team. */
 void *ArrangeRosterMenu_Create(void *arg0) {
     extern void *lbl_1_data_3118[];
@@ -2153,7 +2199,7 @@ void *ArrangeRosterMenu_Create(void *arg0) {
     void ArrangeRosterMenu_ReadTeam(void *);
     PlayerPickMenu_Create(arg0);
     *(u8 **)arg0 = (u8 *)lbl_1_data_3118;
-    EditTeam_Create((u8 *)arg0 + 0xA9D0);
+    EditTeam_Create(((ArrangeRosterMenu *)arg0)->objA9D0);
     Arrange_GetEditedSlot();
     Arrange_SortPlayers();
     ArrangeRosterMenu_ReadTeam(arg0);
@@ -2164,7 +2210,7 @@ void *ArrangeRosterMenu_Create(void *arg0) {
 void *ArrangeRosterMenu_Destroy(void *arg0, int arg1) {
     extern void PlayerPickMenu_Destroy(void *, int);
     if (arg0 != 0) {
-        EditTeam_Destroy((char *)arg0 + 0xA9D0, -1);
+        EditTeam_Destroy(((ArrangeRosterMenu *)arg0)->objA9D0, -1);
         PlayerPickMenu_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -2200,22 +2246,22 @@ extern "C" void ArrangeRosterMenu_FillTeamBar(u8 *self) {
     fn_1_4F524(self);
     s32 v = Team_GetByListPlace(1);
     for (s32 i = 1; i <= 0xE; i++) {
-        if ((u32)(i - 1) <= 4) TeamPicker_AddTeam(*(void **)(self + 0x2D4C), 0, 0, Team_GetByListPlace(i));
-        else if ((u32)(i - 6) <= 4) TeamPicker_AddTeam(*(void **)(self + 0x2D4C), 0, 1, Team_GetByListPlace(i));
-        else if ((u32)(i - 11) <= 3) TeamPicker_AddTeam(*(void **)(self + 0x2D4C), 0, 2, Team_GetByListPlace(i));
+        if ((u32)(i - 1) <= 4) TeamPicker_AddTeam(((ArrangeRosterMenu *)self)->unk2D4C, 0, 0, Team_GetByListPlace(i));
+        else if ((u32)(i - 6) <= 4) TeamPicker_AddTeam(((ArrangeRosterMenu *)self)->unk2D4C, 0, 1, Team_GetByListPlace(i));
+        else if ((u32)(i - 11) <= 3) TeamPicker_AddTeam(((ArrangeRosterMenu *)self)->unk2D4C, 0, 2, Team_GetByListPlace(i));
     }
     for (s32 i = 0xF; i <= 0x1E; i++) {
-        if ((u32)(i - 0xF) <= 4) TeamPicker_AddTeam(*(void **)(self + 0x2D4C), 1, 0, Team_GetByListPlace(i));
-        else if ((u32)(i - 0x14) <= 5) TeamPicker_AddTeam(*(void **)(self + 0x2D4C), 1, 1, Team_GetByListPlace(i));
-        else if ((u32)(i - 0x1A) <= 4) TeamPicker_AddTeam(*(void **)(self + 0x2D4C), 1, 2, Team_GetByListPlace(i));
+        if ((u32)(i - 0xF) <= 4) TeamPicker_AddTeam(((ArrangeRosterMenu *)self)->unk2D4C, 1, 0, Team_GetByListPlace(i));
+        else if ((u32)(i - 0x14) <= 5) TeamPicker_AddTeam(((ArrangeRosterMenu *)self)->unk2D4C, 1, 1, Team_GetByListPlace(i));
+        else if ((u32)(i - 0x1A) <= 4) TeamPicker_AddTeam(((ArrangeRosterMenu *)self)->unk2D4C, 1, 2, Team_GetByListPlace(i));
     }
-    for (s32 i = 0xA6; i <= 0xAA; i++) TeamPicker_AddToLeague(*(void **)(self + 0x2D4C), 2, i);
+    for (s32 i = 0xA6; i <= 0xAA; i++) TeamPicker_AddToLeague(((ArrangeRosterMenu *)self)->unk2D4C, 2, i);
     ((Scene315F0 *)self)->refresh();
     if (((s32 (*)(void *))ArrangeRosterMenu_HasSearched)(self) != 0) {
-        for (s32 i = 0xAB; i <= 0xAF; i++) TeamPicker_AddToLeague(*(void **)(self + 0x2D4C), 2, i);
+        for (s32 i = 0xAB; i <= 0xAF; i++) TeamPicker_AddToLeague(((ArrangeRosterMenu *)self)->unk2D4C, 2, i);
         v = 0xAB;
     }
-    PlayerPickMenu_ShowTeam(self, 0, ((u8 *)((void *(*)(void *))Arrange_GetEditedSlot)(TeamPicker_SetTeam(*(void **)(self + 0x2D4C), v)))[1] + 0x21);
+    PlayerPickMenu_ShowTeam(self, 0, ((u8 *)((void *(*)(void *))Arrange_GetEditedSlot)(TeamPicker_SetTeam(((ArrangeRosterMenu *)self)->unk2D4C, v)))[1] + 0x21);
     ((Scene315F0 *)self)->setColumn(0, PickSide_GetPage(PlayerPickMenu_GetSide(self, 0)), 1);
     PlayerPickMenu_ShowTeam(self, 1, v);
     ((Scene315F0 *)self)->setRow(1, PickSide_GetPage(PlayerPickMenu_GetSide(self, 1)), v);
@@ -2258,7 +2304,7 @@ void *EditTeam_AddPlayer(void *);
 void ArrangeRosterMenu_ReadTeam(void *arg0) {
     u8 *self = (u8 *)arg0;
 
-    EditTeam_ClearPlayers(self + 0xA9D0);
+    EditTeam_ClearPlayers(((ArrangeRosterMenu *)self)->objA9D0);
     if (gKeptArrangeTeam[1] != 0) {
         s32 i;
         Arrange_SetEditedSlot((u32)Arrange_GetSlot(gKeptArrangeTeam[0]));
@@ -2410,17 +2456,17 @@ extern "C" s32 ArrangeRosterMenu_Exchange(u8 *self) {
     u16 ib;
     if (((V31A64 *)self)->vf178() == 0) return 0;
     a = PickSide_GetPlayer(PlayerPickMenu_GetCursorSide(self), PlayerPickMenu_GetCursorIndex(self));
-    b = PickSide_GetPlayer(self + 0x2D70 + PickHold_GetSide(self + 0x2D5C) * 0x3E30, PickHold_GetIndex((int *)(self + 0x2D5C)));
+    b = PickSide_GetPlayer(self + 0x2D70 + PickHold_GetSide(((ArrangeRosterMenu *)self)->obj2D5C) * 0x3E30, PickHold_GetIndex((int *)(self + 0x2D5C)));
     ia = PickSide_GetPlayerNumber(PlayerPickMenu_GetCursorSide(self), PlayerPickMenu_GetCursorIndex(self));
     ib = PickSide_GetPlayerNumber(self + 0x2D70 + PickHold_GetSide(self + 0x2D5C) * 0x3E30, PickHold_GetIndex((int *)(self + 0x2D5C)));
-    if (*(s32 *)(self + 0x2B34) == PickHold_GetSide(self + 0x2D5C)) {
+    if (((ArrangeRosterMenu *)self)->unk2B34 == PickHold_GetSide(self + 0x2D5C)) {
         if (PlayerPickMenu_IsPlaceFree(self, a) && fn_1_16EA4(a) != fn_1_16EA4(b)) {
             ((V31A64 *)self)->vf180(ib, fn_1_16EA4(a));
         } else if (PlayerPickMenu_IsPlaceFree(self, b) && fn_1_16EA4(a) != fn_1_16EA4(b)) {
             ((V31A64 *)self)->vf180(ia, fn_1_16EA4(b));
         } else if (!PlayerPickMenu_IsPlaceFree(self, a) && !PlayerPickMenu_IsPlaceFree(self, b)) {
             if (fn_1_16EA4(a) != fn_1_16EA4(b)) {
-                EditTeam_SwapPlayers(self + 0xA9D0, ia, ib);
+                EditTeam_SwapPlayers(((ArrangeRosterMenu *)self)->objA9D0, ia, ib);
             } else {
                 return 0;
             }
@@ -2449,8 +2495,8 @@ s32 fn_1_31D60(void) { return 0; }
 #pragma opt_common_subs off
 /* Moves a player of the team to the majors or to the minors. */
 void ArrangeRosterMenu_ChangeLevel(void *arg0, s32 arg1, u32 arg2) {
-    Player_SetLevel(EditTeam_GetPlayer((u8 *)arg0 + 0xA9D0), arg2);
-    EditTeam_MoveToEnd((u8 *)arg0 + 0xA9D0, arg1);
+    Player_SetLevel(EditTeam_GetPlayer(((ArrangeRosterMenu *)arg0)->objA9D0), arg2);
+    EditTeam_MoveToEnd(((ArrangeRosterMenu *)arg0)->objA9D0, arg1);
 }
 
 /* Adds a player of another list to the team; a closer comes in as the pitcher before the closer. */
@@ -2476,7 +2522,7 @@ void ArrangeRosterMenu_ReplacePlayer(void *arg0, void *arg1, void *arg2, void *a
     Player_CreateCopy(temp, arg2);
     v = fn_1_16EA4(arg3);
     Player_SetLevel(temp, v);
-    EditTeam_SetPlayer((u8 *)arg0 + 0xA9D0, arg1, temp);
+    EditTeam_SetPlayer(((ArrangeRosterMenu *)arg0)->objA9D0, arg1, temp);
     Player_Destroy(temp, -1);
 }
 
@@ -2495,8 +2541,8 @@ void ArrangeRosterMenu_RedrawTables(void *);
 #pragma opt_common_subs off
 /* Removes from the team the player held. */
 s32 ArrangeRosterMenu_RemovePlayer(void *arg0) {
-    int v = PickHold_GetIndex((int *)((u8 *)arg0 + 0x2D5C));
-    EditTeam_RemovePlayer((u8 *)arg0 + 0xA9D0, PickSide_GetPlayerNumber((u8 *)arg0 + PickHold_GetSide((u8 *)arg0 + 0x2D5C) * 0x3E30 + 0x2D70, v));
+    int v = PickHold_GetIndex((int *)(((ArrangeRosterMenu *)arg0)->obj2D5C));
+    EditTeam_RemovePlayer(((ArrangeRosterMenu *)arg0)->objA9D0, PickSide_GetPlayerNumber((u8 *)arg0 + PickHold_GetSide(((ArrangeRosterMenu *)arg0)->obj2D5C) * 0x3E30 + 0x2D70, v));
     ArrangeRosterMenu_RedrawTables(arg0);
     return 1;
 }
@@ -2589,7 +2635,7 @@ void ArrangeRosterMenu_KeepTeam(u8 *self) {
     s32 j;
     s32 k;
     d = (D320EC *)((u8 *(*)(void))Arrange_GetEditedSlot)();
-    n = (s32)EditTeam_GetPlayerCount(self + 0xA9D0);
+    n = (s32)EditTeam_GetPlayerCount(((ArrangeRosterMenu *)self)->objA9D0);
     p = d->players;
     for (i = 0; i < n; p++, i++) {
         Player_Copy(p, ((void *(*)(void *, s32))EditTeam_GetPlayerAt)(self + 0xA9D0, i));

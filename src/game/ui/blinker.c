@@ -121,17 +121,21 @@ extern void* gFrameCount[];
 #pragma scheduling on
 #pragma use_lmw_stmw on
 
+typedef struct MenuBackground {
+    /* 0000 */ u8 pad0[0x3C];
+    /* 003C */ V5C620 *unk3C;
+} MenuBackground;
 extern "C" void *MenuBackground_Destroy(void *arg0, s32 arg1) {
     long off;
     int i;
     register u8 *self = (u8 *)arg0;
 
     if (arg0) {
-        V5C620 *p = *(V5C620 **)(self + 0x3C);
+        V5C620 *p = ((MenuBackground *)self)->unk3C;
         *(void **)self = ((u8 *)lbl_1_data_6360);
         if (p) {
             delete p;
-            *(V5C620 **)(self + 0x3C) = 0;
+            ((MenuBackground *)self)->unk3C = 0;
         }
         for (i = 0, off = 0; i < 7; i++, off += 4) {
             V5C620 *q = *(V5C620 **)(self + off + 0x40);

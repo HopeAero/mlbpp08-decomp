@@ -626,116 +626,223 @@ void *ProfileRecord_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
+typedef struct ProfileRecord {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ u8 unk4;
+    /* 0005 */ u8 unk5;
+    /* 0006 */ u8 pad6[0x2];
+    /* 0008 */ s16 unk8;
+    /* 000A */ s16 unkA;
+    /* 000C */ s16 unkC;
+    /* 000E */ s16 unkE;
+    /* 0010 */ s16 unk10;
+    /* 0012 */ s16 unk12;
+    /* 0014 */ s16 unk14;
+    /* 0016 */ s16 unk16;
+    /* 0018 */ s16 unk18;
+    /* 001A */ s16 unk1A;
+    /* 001C */ s16 unk1C;
+    /* 001E */ s16 unk1E;
+    /* 0020 */ s16 unk20;
+    /* 0022 */ s16 unk22;
+    /* 0024 */ u8 pad24[0x2];
+    /* 0026 */ s16 unk26;
+    /* 0028 */ s16 unk28;
+    /* 002A */ s16 unk2A;
+    /* 002C */ u8 pad2C[0x2];
+    /* 002E */ s16 unk2E;
+    /* 0030 */ s16 unk30;
+    /* 0032 */ s16 unk32;
+    /* 0034 */ u8 pad34[0x2];
+    /* 0036 */ s16 unk36;
+    /* 0038 */ s16 unk38;
+    /* 003A */ s16 unk3A;
+    /* 003C */ u8 pad3C[0x2];
+    /* 003E */ s16 unk3E;
+    /* 0040 */ s16 unk40;
+    /* 0042 */ s16 unk42;
+    /* 0044 */ u8 pad44[0x2];
+    /* 0046 */ s16 unk46;
+    /* 0048 */ s16 unk48;
+    /* 004A */ s16 unk4A;
+    /* 004C */ u8 pad4C[0x2];
+    /* 004E */ s16 unk4E;
+    /* 0050 */ s16 unk50;
+    /* 0052 */ s16 unk52;
+    /* 0054 */ u8 pad54[0x2];
+    /* 0056 */ s16 unk56;
+    /* 0058 */ s16 unk58;
+    /* 005A */ s16 unk5A;
+    /* 005C */ u8 pad5C[0x2];
+    /* 005E */ s16 unk5E;
+    /* 0060 */ s16 unk60;
+    /* 0062 */ s16 unk62;
+    /* 0064 */ u8 pad64[0x2];
+    /* 0066 */ s16 unk66;
+    /* 0068 */ s16 unk68;
+    /* 006A */ s16 unk6A;
+    /* 006C */ u8 pad6C[0x2];
+    /* 006E */ s16 unk6E;
+    /* 0070 */ s16 unk70;
+    /* 0072 */ s16 unk72;
+    /* 0074 */ u8 pad74[0x2];
+    /* 0076 */ s16 unk76;
+    /* 0078 */ s16 unk78;
+    /* 007A */ s16 unk7A;
+    /* 007C */ u8 pad7C[0x2];
+    /* 007E */ s16 unk7E;
+    /* 0080 */ s16 unk80;
+    /* 0082 */ s16 unk82;
+    /* 0084 */ u8 pad84[0x2];
+    /* 0086 */ s16 unk86;
+    /* 0088 */ s16 unk88;
+    /* 008A */ s16 unk8A;
+    /* 008C */ u8 pad8C[0x4];
+    /* 0090 */ u8 obj90[0x784];
+    /* 0814 */ u8 obj814[0x880];
+    /* 1094 */ s16 unk1094;
+    /* 1096 */ s16 unk1096;
+    /* 1098 */ s16 unk1098;
+    /* 109A */ s16 unk109A;
+    /* 109C */ s16 unk109C;
+    /* 109E */ s16 unk109E;
+    /* 10A0 */ s16 unk10A0;
+    /* 10A2 */ s16 unk10A2;
+    /* 10A4 */ s16 unk10A4;
+    /* 10A6 */ s16 unk10A6;
+    /* 10A8 */ s16 unk10A8;
+    /* 10AA */ s16 unk10AA;
+    /* 10AC */ s16 unk10AC;
+    /* 10AE */ s16 unk10AE;
+    /* 10B0 */ s16 unk10B0;
+    /* 10B2 */ s16 unk10B2;
+    /* 10B4 */ s16 unk10B4;
+    /* 10B6 */ s16 unk10B6;
+    /* 10B8 */ s16 unk10B8;
+    /* 10BA */ s16 unk10BA;
+    /* 10BC */ s16 unk10BC;
+    /* 10BE */ s16 unk10BE;
+    /* 10C0 */ s16 unk10C0;
+    /* 10C2 */ s16 unk10C2;
+    /* 10C4 */ s16 unk10C4;
+    /* 10C6 */ s16 unk10C6;
+    /* 10C8 */ s16 unk10C8;
+    /* 10CA */ s16 unk10CA;
+    /* 10CC */ s16 unk10CC;
+    /* 10CE */ s16 unk10CE;
+    /* 10D0 */ s16 unk10D0;
+    /* 10D2 */ s16 unk10D2;
+} ProfileRecord;
 /* Clears a player profile's name, flags, match records, and team counts. */
 void ProfileRecord_Clear(void *arg0) {
     u8 *p = (u8 *)arg0;
     p[4] = 0;
     p[6] = 0;
     p[5] = 0;
-    *(s16 *)(p + 0x8) = 0;
-    *(s16 *)(p + 0xA) = 0;
-    *(s16 *)(p + 0xC) = 0;
-    *(s16 *)(p + 0xE) = 0;
-    *(s16 *)(p + 0x10) = 0;
-    *(s16 *)(p + 0x12) = 0;
-    *(s16 *)(p + 0x14) = 0;
-    *(s16 *)(p + 0x16) = 0;
-    *(s16 *)(p + 0x18) = 0;
-    *(s16 *)(p + 0x1A) = 0;
-    *(s16 *)(p + 0x1C) = 0;
-    memset(p + 0x90, 0, 0x784);
-    memset(p + 0x814, 0, 0x880);
-    *(s16 *)(p + 0x2E) = 0;
-    *(s16 *)(p + 0x30) = 0;
-    *(s16 *)(p + 0x32) = 0;
-    *(s16 *)(p + 0x66) = 0;
-    *(s16 *)(p + 0x68) = 0;
-    *(s16 *)(p + 0x6A) = 0;
-    *(s16 *)(p + 0x36) = 0;
-    *(s16 *)(p + 0x38) = 0;
-    *(s16 *)(p + 0x3A) = 0;
-    *(s16 *)(p + 0x6E) = 0;
-    *(s16 *)(p + 0x70) = 0;
-    *(s16 *)(p + 0x72) = 0;
-    *(s16 *)(p + 0x3E) = 0;
-    *(s16 *)(p + 0x40) = 0;
-    *(s16 *)(p + 0x42) = 0;
-    *(s16 *)(p + 0x76) = 0;
-    *(s16 *)(p + 0x78) = 0;
-    *(s16 *)(p + 0x7A) = 0;
-    *(s16 *)(p + 0x46) = 0;
-    *(s16 *)(p + 0x48) = 0;
-    *(s16 *)(p + 0x4A) = 0;
-    *(s16 *)(p + 0x7E) = 0;
-    *(s16 *)(p + 0x80) = 0;
-    *(s16 *)(p + 0x82) = 0;
-    *(s16 *)(p + 0x4E) = 0;
-    *(s16 *)(p + 0x50) = 0;
-    *(s16 *)(p + 0x52) = 0;
-    *(s16 *)(p + 0x86) = 0;
-    *(s16 *)(p + 0x88) = 0;
-    *(s16 *)(p + 0x8A) = 0;
-    *(s16 *)(p + 0x1E) = 0;
-    *(s16 *)(p + 0x20) = 0;
-    *(s16 *)(p + 0x22) = 0;
-    *(s16 *)(p + 0x56) = 0;
-    *(s16 *)(p + 0x58) = 0;
-    *(s16 *)(p + 0x5A) = 0;
-    *(s16 *)(p + 0x26) = 0;
-    *(s16 *)(p + 0x28) = 0;
-    *(s16 *)(p + 0x2A) = 0;
-    *(s16 *)(p + 0x5E) = 0;
-    *(s16 *)(p + 0x60) = 0;
-    *(s16 *)(p + 0x62) = 0;
-    *(s16 *)(p + 0x1094) = 0;
-    *(s16 *)(p + 0x1096) = 0;
-    *(s16 *)(p + 0x1098) = 0;
-    *(s16 *)(p + 0x109A) = 0;
-    *(s16 *)(p + 0x109C) = 0;
-    *(s16 *)(p + 0x109E) = 0;
-    *(s16 *)(p + 0x10A0) = 0;
-    *(s16 *)(p + 0x10A2) = 0;
-    *(s16 *)(p + 0x10A4) = 0;
-    *(s16 *)(p + 0x10A6) = 0;
-    *(s16 *)(p + 0x10A8) = 0;
-    *(s16 *)(p + 0x10AA) = 0;
-    *(s16 *)(p + 0x10AC) = 0;
-    *(s16 *)(p + 0x10AE) = 0;
-    *(s16 *)(p + 0x10B0) = 0;
-    *(s16 *)(p + 0x10B2) = 0;
-    *(s16 *)(p + 0x10B4) = 0;
-    *(s16 *)(p + 0x10B6) = 0;
-    *(s16 *)(p + 0x10B8) = 0;
-    *(s16 *)(p + 0x10BA) = 0;
-    *(s16 *)(p + 0x10BC) = 0;
-    *(s16 *)(p + 0x10BE) = 0;
-    *(s16 *)(p + 0x10C0) = 0;
-    *(s16 *)(p + 0x10C2) = 0;
-    *(s16 *)(p + 0x10C4) = 0;
-    *(s16 *)(p + 0x10C6) = 0;
-    *(s16 *)(p + 0x10C8) = 0;
-    *(s16 *)(p + 0x10CA) = 0;
-    *(s16 *)(p + 0x10CC) = 0;
-    *(s16 *)(p + 0x10CE) = 0;
-    *(s16 *)(p + 0x10D0) = 0;
-    *(s16 *)(p + 0x10D2) = 0;
+    ((ProfileRecord *)p)->unk8 = 0;
+    ((ProfileRecord *)p)->unkA = 0;
+    ((ProfileRecord *)p)->unkC = 0;
+    ((ProfileRecord *)p)->unkE = 0;
+    ((ProfileRecord *)p)->unk10 = 0;
+    ((ProfileRecord *)p)->unk12 = 0;
+    ((ProfileRecord *)p)->unk14 = 0;
+    ((ProfileRecord *)p)->unk16 = 0;
+    ((ProfileRecord *)p)->unk18 = 0;
+    ((ProfileRecord *)p)->unk1A = 0;
+    ((ProfileRecord *)p)->unk1C = 0;
+    memset(((ProfileRecord *)p)->obj90, 0, 0x784);
+    memset(((ProfileRecord *)p)->obj814, 0, 0x880);
+    ((ProfileRecord *)p)->unk2E = 0;
+    ((ProfileRecord *)p)->unk30 = 0;
+    ((ProfileRecord *)p)->unk32 = 0;
+    ((ProfileRecord *)p)->unk66 = 0;
+    ((ProfileRecord *)p)->unk68 = 0;
+    ((ProfileRecord *)p)->unk6A = 0;
+    ((ProfileRecord *)p)->unk36 = 0;
+    ((ProfileRecord *)p)->unk38 = 0;
+    ((ProfileRecord *)p)->unk3A = 0;
+    ((ProfileRecord *)p)->unk6E = 0;
+    ((ProfileRecord *)p)->unk70 = 0;
+    ((ProfileRecord *)p)->unk72 = 0;
+    ((ProfileRecord *)p)->unk3E = 0;
+    ((ProfileRecord *)p)->unk40 = 0;
+    ((ProfileRecord *)p)->unk42 = 0;
+    ((ProfileRecord *)p)->unk76 = 0;
+    ((ProfileRecord *)p)->unk78 = 0;
+    ((ProfileRecord *)p)->unk7A = 0;
+    ((ProfileRecord *)p)->unk46 = 0;
+    ((ProfileRecord *)p)->unk48 = 0;
+    ((ProfileRecord *)p)->unk4A = 0;
+    ((ProfileRecord *)p)->unk7E = 0;
+    ((ProfileRecord *)p)->unk80 = 0;
+    ((ProfileRecord *)p)->unk82 = 0;
+    ((ProfileRecord *)p)->unk4E = 0;
+    ((ProfileRecord *)p)->unk50 = 0;
+    ((ProfileRecord *)p)->unk52 = 0;
+    ((ProfileRecord *)p)->unk86 = 0;
+    ((ProfileRecord *)p)->unk88 = 0;
+    ((ProfileRecord *)p)->unk8A = 0;
+    ((ProfileRecord *)p)->unk1E = 0;
+    ((ProfileRecord *)p)->unk20 = 0;
+    ((ProfileRecord *)p)->unk22 = 0;
+    ((ProfileRecord *)p)->unk56 = 0;
+    ((ProfileRecord *)p)->unk58 = 0;
+    ((ProfileRecord *)p)->unk5A = 0;
+    ((ProfileRecord *)p)->unk26 = 0;
+    ((ProfileRecord *)p)->unk28 = 0;
+    ((ProfileRecord *)p)->unk2A = 0;
+    ((ProfileRecord *)p)->unk5E = 0;
+    ((ProfileRecord *)p)->unk60 = 0;
+    ((ProfileRecord *)p)->unk62 = 0;
+    ((ProfileRecord *)p)->unk1094 = 0;
+    ((ProfileRecord *)p)->unk1096 = 0;
+    ((ProfileRecord *)p)->unk1098 = 0;
+    ((ProfileRecord *)p)->unk109A = 0;
+    ((ProfileRecord *)p)->unk109C = 0;
+    ((ProfileRecord *)p)->unk109E = 0;
+    ((ProfileRecord *)p)->unk10A0 = 0;
+    ((ProfileRecord *)p)->unk10A2 = 0;
+    ((ProfileRecord *)p)->unk10A4 = 0;
+    ((ProfileRecord *)p)->unk10A6 = 0;
+    ((ProfileRecord *)p)->unk10A8 = 0;
+    ((ProfileRecord *)p)->unk10AA = 0;
+    ((ProfileRecord *)p)->unk10AC = 0;
+    ((ProfileRecord *)p)->unk10AE = 0;
+    ((ProfileRecord *)p)->unk10B0 = 0;
+    ((ProfileRecord *)p)->unk10B2 = 0;
+    ((ProfileRecord *)p)->unk10B4 = 0;
+    ((ProfileRecord *)p)->unk10B6 = 0;
+    ((ProfileRecord *)p)->unk10B8 = 0;
+    ((ProfileRecord *)p)->unk10BA = 0;
+    ((ProfileRecord *)p)->unk10BC = 0;
+    ((ProfileRecord *)p)->unk10BE = 0;
+    ((ProfileRecord *)p)->unk10C0 = 0;
+    ((ProfileRecord *)p)->unk10C2 = 0;
+    ((ProfileRecord *)p)->unk10C4 = 0;
+    ((ProfileRecord *)p)->unk10C6 = 0;
+    ((ProfileRecord *)p)->unk10C8 = 0;
+    ((ProfileRecord *)p)->unk10CA = 0;
+    ((ProfileRecord *)p)->unk10CC = 0;
+    ((ProfileRecord *)p)->unk10CE = 0;
+    ((ProfileRecord *)p)->unk10D0 = 0;
+    ((ProfileRecord *)p)->unk10D2 = 0;
 }
 
 #pragma dont_inline on
 /* Returns the slot index of a player profile record. */
 s32 ProfileRecord_GetSlot(void *arg0) {
-    return *(u8 *)((u8 *)arg0 + 5);
+    return ((ProfileRecord *)arg0)->unk5;
 }
 #pragma dont_inline reset
 
 /* Sets the slot index stored in a player profile record. */
 void ProfileRecord_SetSlot(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, u8 *, 0x5) = arg1;
+    ((ProfileRecord *)arg0)->unk5 = arg1;
 }
 
 /* Returns the name string of a player profile record. */
 void* ProfileRecord_GetName(void* arg0) {
-    return (char*)arg0 + 8;
+    return (u8 *)&((ProfileRecord *)arg0)->unk8;
 }
 
 #pragma optimize_for_size on
@@ -783,12 +890,12 @@ extern "C" void ProfileRecord_SetName(Unk10D45C *arg0, u16 *arg1) {
 #pragma optimize_for_size reset
 /* Marks a player profile record as occupied or empty. */
 void ProfileRecord_SetUsed(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, u8 *, 0x4) = arg1;
+    ((ProfileRecord *)arg0)->unk4 = arg1;
 }
 
 /* Checks whether a player profile slot contains a saved profile. */
 s32 ProfileRecord_IsUsed(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x4) != 0;
+    return ((ProfileRecord *)arg0)->unk4 != 0;
 }
 
 void fn_1_10D50C(void *arg0, u8 arg1) {
@@ -802,7 +909,7 @@ s32 fn_1_10D514(void *arg0) {
 /* Increments how many times a profile has played with a specific MLB team. */
 void ProfileRecord_AddTeamPlayCount(void *arg0, s32 arg1) {
     if (Team_IsMlb(arg1) != 0) {
-        u16 *p = (u16 *)((u8 *)arg0 + 0x1094) + (u8)((u8)arg1 - 1);
+        u16 *p = (u16 *)((u8 *)&((ProfileRecord *)arg0)->unk1094) + (u8)((u8)arg1 - 1);
         if (*p < 99999) {
             (*p)++;
         }

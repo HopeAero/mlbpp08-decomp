@@ -162,6 +162,22 @@ s32 SheaStadium_Open(s32 arg0, s32 arg1, s32 arg2) {
     return result;
 }
 
+typedef struct SheaStadium {
+    /* 0000 */ u8 pad0[0x40];
+    /* 0040 */ u8 obj40[0x284];
+    /* 02C4 */ s32 unk2C4;
+    /* 02C8 */ u8 pad2C8[0x2FC];
+    /* 05C4 */ s32 unk5C4;
+    /* 05C8 */ u8 pad5C8[0x28];
+    /* 05F0 */ u8 * *unk5F0;
+    /* 05F4 */ u8 pad5F4[0xC0];
+    /* 06B4 */ s32 unk6B4;
+    /* 06B8 */ u8 pad6B8[0x180];
+    /* 0838 */ s32 *unk838;
+    /* 083C */ u8 unk83C;
+    /* 083D */ u8 pad83D[0x3];
+    /* 0840 */ s32 unk840;
+} SheaStadium;
 #pragma optimize_for_size on
 /* Prepares Shea Stadium (New York) once its files are loaded and finds the apple that rises on home runs. */
 void SheaStadium_Build(void *arg0) {
@@ -169,12 +185,12 @@ void SheaStadium_Build(void *arg0) {
     s32 i;
     Stadium_Build(arg0);
     Ball_SetBounceScale(0.98f, 1.0f);
-    if (M2C_FIELD(arg0, s32 *, 0x5C4) != 7) {
+    if (((SheaStadium *)arg0)->unk5C4 != 7) {
         i = 0;
         off = 0;
-        for (; i < *M2C_FIELD(arg0, s32 **, 0x838); i++) {
-            if (((s8 *)(M2C_FIELD(arg0, s32 *, 0x6B4) + off))[0x53] == 1) {
-                M2C_FIELD(arg0, s32 *, 0x840) = i;
+        for (; i < *((SheaStadium *)arg0)->unk838; i++) {
+            if (((s8 *)(((SheaStadium *)arg0)->unk6B4 + off))[0x53] == 1) {
+                ((SheaStadium *)arg0)->unk840 = i;
             }
             off += 0x54;
         }
@@ -223,8 +239,8 @@ extern "C" void SheaStadium_RunHomeRunShow(u8 *arg0, s32 arg1) {
     extern void Node3D_SetChanged(void *, s32);
     s32 idx;
 
-    if (arg1 == 1 && arg0[0x83C] != 0 && *(s32 *)(arg0 + 0x840) >= 0) {
-        u8 *obj = (*(u8 ***)(arg0 + 0x5F0))[*(s32 *)(arg0 + 0x840)];
+    if (arg1 == 1 && arg0[0x83C] != 0 && ((SheaStadium *)arg0)->unk840 >= 0) {
+        u8 *obj = (((SheaStadium *)arg0)->unk5F0)[((SheaStadium *)arg0)->unk840];
         *(f32 *)(obj + 0x44) += 0.2f;
         if (*(f32 *)(obj + 0x44) >= 46.250999f) *(f32 *)(obj + 0x44) = 46.250999f;
         Node3D_SetChanged(obj, 1);
@@ -234,8 +250,8 @@ extern "C" void SheaStadium_RunHomeRunShow(u8 *arg0, s32 arg1) {
             *(W6F6068 *)(arg0 + 0xFC) = lbl_1_data_166228;
         }
     } else if (arg1 == 2) {
-        if (*(s32 *)(arg0 + 0x840) >= 0) {
-            u8 *obj = (*(u8 ***)(arg0 + 0x5F0))[*(s32 *)(arg0 + 0x840)];
+        if (((SheaStadium *)arg0)->unk840 >= 0) {
+            u8 *obj = (((SheaStadium *)arg0)->unk5F0)[((SheaStadium *)arg0)->unk840];
             *(f32 *)(obj + 0x44) = 0.0f;
             Node3D_SetChanged(obj, 1);
             arg0[0x83C] = 0;
@@ -249,35 +265,35 @@ extern u32 lbl_1_data_166234[3];
 /* After a home run in Shea Stadium (New York), points the camera at its show before following the batter. */
 void SheaStadium_StartHomeRunCamera(void *arg0) {
     f32 v[4] __attribute__((aligned(16)));
-    if (M2C_FIELD(arg0, u8 *, 0x83C) != 0) {
+    if (((SheaStadium *)arg0)->unk83C != 0) {
         f32 k;
-        PlayCamera_UsePlace((u8 *)arg0 + 0x40, 2);
+        PlayCamera_UsePlace(((SheaStadium *)arg0)->obj40, 2);
         v[0] = 200.0f;
         v[1] = 40.0f;
         v[2] = -1280.0f;
         v[3] = 1.0f;
-        M2C_FIELD(arg0, s32 *, 0x2C4) = 0x122;
+        ((SheaStadium *)arg0)->unk2C4 = 0x122;
         ((FieldPlay *)gField)->cameraToX = v[0] / 10.26739f;
         ((FieldPlay *)gField)->cameraToZ = v[2] / 10.26739f;
         ((FieldPlay *)gField)->cameraToY = v[1] / 10.26739f;
         k = 5.5f;
-        ((FieldPlay *)gField)->unk6C = 165.811f * k / PlayCamera_GetDistance((u8 *)arg0 + 0x40);
+        ((FieldPlay *)gField)->unk6C = 165.811f * k / PlayCamera_GetDistance(((SheaStadium *)arg0)->obj40);
         *(Vec3u_6F61B0 *)((u8 *)arg0 + 0xFC) = *(Vec3u_6F61B0 *)lbl_1_data_166234;
     } else {
-        PlayCamera_StartHomeRunTrot((u8 *)arg0 + 0x40);
+        PlayCamera_StartHomeRunTrot(((SheaStadium *)arg0)->obj40);
     }
 }
 
 /* Keeps the camera on the show of Shea Stadium (New York) for some seconds and then goes on to the batter. */
 void SheaStadium_UpdateHomeRunCamera(void *arg0) {
     f32 v[4] __attribute__((aligned(16)));
-    if (M2C_FIELD(arg0, u8 *, 0x83C) == 0) {
-        PlayCamera_UpdateHomeRunTrot((u8 *)arg0 + 0x40);
-    } else if (PlayCamera_TryCutGameEndingTrot((u8 *)arg0 + 0x40) == 0) {
-        if (M2C_FIELD(arg0, s32 *, 0x2C4) > 0) {
+    if (((SheaStadium *)arg0)->unk83C == 0) {
+        PlayCamera_UpdateHomeRunTrot(((SheaStadium *)arg0)->obj40);
+    } else if (PlayCamera_TryCutGameEndingTrot(((SheaStadium *)arg0)->obj40) == 0) {
+        if (((SheaStadium *)arg0)->unk2C4 > 0) {
             f32 k;
-            M2C_FIELD(arg0, s32 *, 0x2C4) -= 1;
-            PlayCamera_Approach((u8 *)arg0 + 0x40, 0.1f);
+            ((SheaStadium *)arg0)->unk2C4 -= 1;
+            PlayCamera_Approach(((SheaStadium *)arg0)->obj40, 0.1f);
             v[0] = 200.0f;
             v[1] = 40.0f;
             v[2] = -1280.0f;
@@ -286,9 +302,9 @@ void SheaStadium_UpdateHomeRunCamera(void *arg0) {
             ((FieldPlay *)gField)->cameraToZ = v[2] / 10.26739f;
             ((FieldPlay *)gField)->cameraToY = v[1] / 10.26739f;
             k = 5.5f;
-            ((FieldPlay *)gField)->unk6C = 165.811f * k / PlayCamera_GetDistance((u8 *)arg0 + 0x40);
-        } else if (M2C_FIELD(arg0, s32 *, 0x2C4) == 0) {
-            PlayCamera_StartHomeRunThirdBase((u8 *)arg0 + 0x40);
+            ((FieldPlay *)gField)->unk6C = 165.811f * k / PlayCamera_GetDistance(((SheaStadium *)arg0)->obj40);
+        } else if (((SheaStadium *)arg0)->unk2C4 == 0) {
+            PlayCamera_StartHomeRunThirdBase(((SheaStadium *)arg0)->obj40);
         }
     }
 }

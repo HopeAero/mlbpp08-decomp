@@ -353,9 +353,16 @@ void *PracticeMenu_Create(void *arg0) {
     return self;
 }
 
+typedef struct PracticeMenu {
+    /* 0000 */ u8 pad0[0x2938];
+    /* 2938 */ void *unk2938;
+    /* 293C */ u8 pad293C[0x24];
+    /* 2960 */ void *unk2960;
+    /* 2964 */ u8 obj2964[0x4];
+} PracticeMenu;
 void *PracticeMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        ListCursor_Destroy((u8 *)arg0 + 0x2964, -1);
+        ListCursor_Destroy(((PracticeMenu *)arg0)->obj2964, -1);
         MenuScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -457,30 +464,30 @@ extern "C" void PracticeMenu_Update(Menu_2A8004 *self) {
 
 #pragma cplusplus on
 extern "C" void PracticeMenu_Release(void *arg0) {
-    VDelObj *p = *(VDelObj **)((u8 *)arg0 + 0x2938);
+    VDelObj *p = ((VDelObj *)((PracticeMenu *)arg0)->unk2938);
     if (p != 0) {
         if (p != 0) {
             p->vf08(1);
         }
-        *(VDelObj **)((u8 *)arg0 + 0x2938) = 0;
+        *(VDelObj **)((u8 *)&((PracticeMenu *)arg0)->unk2938) = 0;
     }
-    p = *(VDelObj **)((u8 *)arg0 + 0x2960);
+    p = ((VDelObj *)((PracticeMenu *)arg0)->unk2960);
     if (p != 0) {
         if (p != 0) {
             p->vf08(1);
         }
-        *(VDelObj **)((u8 *)arg0 + 0x2960) = 0;
+        *(VDelObj **)((u8 *)&((PracticeMenu *)arg0)->unk2960) = 0;
     }
     fn_1_E4D1C(arg0);
 }
 
 extern "C" void PracticeMenu_Refresh(void *arg0) {
     Sound_PlayMusic(Engine_GetSound(), 0x3C01, 0);
-    (*(VDelObj **)((u8 *)arg0 + 0x2938))->vf10(1);
+    (((VDelObj *)((PracticeMenu *)arg0)->unk2938))->vf10(1);
 }
 
 extern "C" void PracticeMenu_StartLeave(void *arg0) {
-    (*(VDelObj **)((u8 *)arg0 + 0x2938))->vf10(0);
+    (((VDelObj *)((PracticeMenu *)arg0)->unk2938))->vf10(0);
 }
 #pragma cplusplus reset
 #pragma cplusplus on

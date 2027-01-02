@@ -104,6 +104,48 @@ void *LifeMarriageMenu_New(void *arg0) {
     return obj;
 }
 
+typedef struct LifeMarriageMenu {
+    /* 0000 */ u8 pad0[0x2B98];
+    /* 2B98 */ s32 *unk2B98;
+    /* 2B9C */ s32 *unk2B9C;
+    /* 2BA0 */ s32 *unk2BA0;
+    /* 2BA4 */ s32 *unk2BA4;
+    /* 2BA8 */ s32 *unk2BA8;
+    /* 2BAC */ s32 *unk2BAC;
+    /* 2BB0 */ u8 unk2BB0;
+    /* 2BB1 */ u8 unk2BB1;
+    /* 2BB2 */ u8 unk2BB2;
+    /* 2BB3 */ u8 pad2BB3[0xD];
+    /* 2BC0 */ u8 obj2BC0[0x10];
+    /* 2BD0 */ u8 obj2BD0[0x10];
+    /* 2BE0 */ u8 obj2BE0[0x60];
+    /* 2C40 */ u8 obj2C40[0x60];
+    /* 2CA0 */ u8 obj2CA0[0x6C];
+    /* 2D0C */ u8 obj2D0C[0x6C];
+    /* 2D78 */ u8 obj2D78[0x6C];
+    /* 2DE4 */ void *unk2DE4;
+    /* 2DE8 */ void *unk2DE8;
+    /* 2DEC */ void *unk2DEC;
+    /* 2DF0 */ void *unk2DF0;
+    /* 2DF4 */ void *unk2DF4;
+    /* 2DF8 */ s32 unk2DF8;
+    /* 2DFC */ s32 unk2DFC;
+    /* 2E00 */ s32 unk2E00;
+    /* 2E04 */ s32 unk2E04;
+    /* 2E08 */ s32 unk2E08;
+    /* 2E0C */ s32 unk2E0C;
+    /* 2E10 */ s32 unk2E10;
+    /* 2E14 */ s32 unk2E14;
+    /* 2E18 */ s32 unk2E18;
+    /* 2E1C */ s32 unk2E1C;
+    /* 2E20 */ s32 unk2E20;
+    /* 2E24 */ s32 unk2E24;
+    /* 2E28 */ u8 obj2E28[0x4];
+    /* 2E2C */ u8 obj2E2C[0x4];
+    /* 2E30 */ u8 obj2E30[0x4];
+    /* 2E34 */ u8 obj2E34[0x4];
+    /* 2E38 */ u8 obj2E38[0x4];
+} LifeMarriageMenu;
 /* Starts the screen that asks if the real player is married and how many children he has. */
 void *LifeMarriageMenu_Create(void *a0) {
     u8 *p;
@@ -112,43 +154,43 @@ void *LifeMarriageMenu_Create(void *a0) {
     u8 *arg0 = (u8 *)a0;
     SeasonScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_135048);
-    p = arg0 + 0x2BC0;
-    mid = arg0 + 0x2BE0;
+    p = ((LifeMarriageMenu *)arg0)->obj2BC0;
+    mid = ((LifeMarriageMenu *)arg0)->obj2BE0;
     do {
         Math_ClearVec4(p);
         p += 0x10;
     } while (p < mid);
-    end = arg0 + 0x2C40;
+    end = ((LifeMarriageMenu *)arg0)->obj2C40;
     do {
         Math_ClearVec4(mid);
         mid += 0x10;
     } while (mid < end);
-    p = arg0 + 0x2CA0;
+    p = ((LifeMarriageMenu *)arg0)->obj2CA0;
     do {
         Math_ClearVec4(end);
         end += 0x10;
     } while (end < p);
     ListCursor_Create(p);
-    ListCursor_Create(arg0 + 0x2D0C);
-    ListCursor_Create(arg0 + 0x2D78);
-    *(s32 *)(arg0 + 0x2DE4) = 0;
-    *(s32 *)(arg0 + 0x2DE8) = 0;
-    *(s32 *)(arg0 + 0x2DEC) = 0;
-    *(s32 *)(arg0 + 0x2DF0) = 0;
-    *(s32 *)(arg0 + 0x2DF4) = 0;
-    __construct_array(arg0 + 0x2E28, LifeChildrenBoxHolder_InitNull, LifeChildrenBoxHolder_Destroy, 4, 5);
-    *(s32 *)(arg0 + 0x2DF8) = 0;
-    *(s32 *)(arg0 + 0x2DFC) = 0;
-    *(s32 *)(arg0 + 0x2E00) = 0;
-    *(s32 *)(arg0 + 0x2E04) = 0;
-    *(s32 *)(arg0 + 0x2E08) = 0;
-    *(s32 *)(arg0 + 0x2E0C) = 0;
-    *(s32 *)(arg0 + 0x2E10) = 0;
-    *(s32 *)(arg0 + 0x2E14) = 0;
-    *(s32 *)(arg0 + 0x2E18) = 0;
-    *(s32 *)(arg0 + 0x2E1C) = 0;
-    *(s32 *)(arg0 + 0x2E20) = 0;
-    *(s32 *)(arg0 + 0x2E24) = 0;
+    ListCursor_Create(((LifeMarriageMenu *)arg0)->obj2D0C);
+    ListCursor_Create(((LifeMarriageMenu *)arg0)->obj2D78);
+    *(s32 *)((u8 *)&((LifeMarriageMenu *)arg0)->unk2DE4) = 0;
+    *(s32 *)((u8 *)&((LifeMarriageMenu *)arg0)->unk2DE8) = 0;
+    *(s32 *)((u8 *)&((LifeMarriageMenu *)arg0)->unk2DEC) = 0;
+    *(s32 *)((u8 *)&((LifeMarriageMenu *)arg0)->unk2DF0) = 0;
+    *(s32 *)((u8 *)&((LifeMarriageMenu *)arg0)->unk2DF4) = 0;
+    __construct_array(((LifeMarriageMenu *)arg0)->obj2E28, LifeChildrenBoxHolder_InitNull, LifeChildrenBoxHolder_Destroy, 4, 5);
+    ((LifeMarriageMenu *)arg0)->unk2DF8 = 0;
+    ((LifeMarriageMenu *)arg0)->unk2DFC = 0;
+    ((LifeMarriageMenu *)arg0)->unk2E00 = 0;
+    ((LifeMarriageMenu *)arg0)->unk2E04 = 0;
+    ((LifeMarriageMenu *)arg0)->unk2E08 = 0;
+    ((LifeMarriageMenu *)arg0)->unk2E0C = 0;
+    ((LifeMarriageMenu *)arg0)->unk2E10 = 0;
+    ((LifeMarriageMenu *)arg0)->unk2E14 = 0;
+    ((LifeMarriageMenu *)arg0)->unk2E18 = 0;
+    ((LifeMarriageMenu *)arg0)->unk2E1C = 0;
+    ((LifeMarriageMenu *)arg0)->unk2E20 = 0;
+    ((LifeMarriageMenu *)arg0)->unk2E24 = 0;
     return arg0;
 }
 
@@ -160,10 +202,10 @@ void LifeChildrenBoxHolder_InitNull(void *arg0) {
 /* Deletes the screen that asks if the real player is married and how many children he has. */
 void *LifeMarriageMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        __destroy_arr((char *)arg0 + 0x2E28, LifeChildrenBoxHolder_Destroy, 4, 5);
-        ListCursor_Destroy((char *)arg0 + 0x2D78, -1);
-        ListCursor_Destroy((char *)arg0 + 0x2D0C, -1);
-        ListCursor_Destroy((char *)arg0 + 0x2CA0, -1);
+        __destroy_arr(((LifeMarriageMenu *)arg0)->obj2E28, LifeChildrenBoxHolder_Destroy, 4, 5);
+        ListCursor_Destroy(((LifeMarriageMenu *)arg0)->obj2D78, -1);
+        ListCursor_Destroy(((LifeMarriageMenu *)arg0)->obj2D0C, -1);
+        ListCursor_Destroy(((LifeMarriageMenu *)arg0)->obj2CA0, -1);
         SeasonScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -175,9 +217,9 @@ void LifeMarriageMenu_Init(void *arg0) {
     u32 *slot;
     u32 i;
     SeasonScreen_Init(arg0);
-    *(u8 *)((char *)arg0 + 0x2BB0) = 1;
-    *(u8 *)((char *)arg0 + 0x2BB1) = 0;
-    *(u8 *)((char *)arg0 + 0x2BB2) = 0;
+    ((LifeMarriageMenu *)arg0)->unk2BB0 = 1;
+    ((LifeMarriageMenu *)arg0)->unk2BB1 = 0;
+    ((LifeMarriageMenu *)arg0)->unk2BB2 = 0;
     for (i = 0; i < 6; i++) {
         slot = (u32 *)((char *)arg0 + (u8)i * 4 + 0x2B98);
         *slot = (u32)Life_GetFamilyMember((u8)i);
@@ -220,18 +262,18 @@ extern "C" void LifeMarriageMenu_Release(S42142C *self) {
 /* Hides the cursor while the screen that asks if the real player is married and how many children he has comes in. */
 extern "C" void LifeMarriageMenu_OnEnter(char *arg0) {
     fn_1_14348(arg0);
-    (*(V421164 **)(arg0 + 0x2DEC))->vf10(0);
-    (*(V421164 **)(arg0 + 0x2DF0))->vf10(0);
-    (*(V421164 **)(arg0 + 0x2DF4))->vf10(0);
+    (((V421164 *)((LifeMarriageMenu *)arg0)->unk2DEC))->vf10(0);
+    (((V421164 *)((LifeMarriageMenu *)arg0)->unk2DF0))->vf10(0);
+    (((V421164 *)((LifeMarriageMenu *)arg0)->unk2DF4))->vf10(0);
 }
 
 extern "C" void SeasonScreen_Refresh(void *);
 /* Ends the entrance of the screen of the marriage; the cursors appear with the first frame. */
 extern "C" void LifeMarriageMenu_EndEnter(char *arg0) {
     SeasonScreen_Refresh(arg0);
-    (*(V421164 **)(arg0 + 0x2DEC))->vf10(0);
-    (*(V421164 **)(arg0 + 0x2DF0))->vf10(0);
-    (*(V421164 **)(arg0 + 0x2DF4))->vf10(0);
+    (((V421164 *)((LifeMarriageMenu *)arg0)->unk2DEC))->vf10(0);
+    (((V421164 *)((LifeMarriageMenu *)arg0)->unk2DF0))->vf10(0);
+    (((V421164 *)((LifeMarriageMenu *)arg0)->unk2DF4))->vf10(0);
 }
 
 #pragma cplusplus reset
@@ -241,9 +283,9 @@ extern "C" void LifeMarriageMenu_EndEnter(char *arg0) {
 extern "C" void LifeMarriageMenu_OnLeave(char *arg0) {
     u32 i;
     fn_1_17308(arg0);
-    (*(V421164 **)(arg0 + 0x2DEC))->vf10(0);
-    (*(V421164 **)(arg0 + 0x2DF0))->vf10(0);
-    (*(V421164 **)(arg0 + 0x2DF4))->vf10(0);
+    (((V421164 *)((LifeMarriageMenu *)arg0)->unk2DEC))->vf10(0);
+    (((V421164 *)((LifeMarriageMenu *)arg0)->unk2DF0))->vf10(0);
+    (((V421164 *)((LifeMarriageMenu *)arg0)->unk2DF4))->vf10(0);
     for (i = 0; i < 5; i++) {
         ((V421164 *)LifeChildrenBoxHolder_Get(arg0 + (u8)i * 4 + 0x2E28))->vf10(0);
     }
@@ -268,9 +310,9 @@ void LifeMarriageMenu_BuildStep(void *arg0) {
 /* Runs one frame: married or not, how many children, and boys or girls. */
 void LifeMarriageMenu_Update(void *arg0) {
     Screen_Update(arg0);
-    if (*(u8 *)((char *)arg0 + 0x2BB0) != 0) {
+    if (((LifeMarriageMenu *)arg0)->unk2BB0 != 0) {
         LifeMarriageMenu_UpdateMarried(arg0);
-    } else if (*(u8 *)((char *)arg0 + 0x2BB1) != 0) {
+    } else if (((LifeMarriageMenu *)arg0)->unk2BB1 != 0) {
         LifeMarriageMenu_UpdateChildCount(arg0);
     } else {
         LifeMarriageMenu_UpdateChildKinds(arg0);
@@ -309,8 +351,8 @@ void LifeMarriageMenu_CalcPlaces(void *self) {
     Math_ClearVec4(c);
     Math_ClearVec4(e);
     Math_ClearVec4(d);
-    Layout_LoadPoint((u8 *)self + 0x2BC0, lbl_1_data_134FC8, a60_4218AC[0]);
-    Layout_LoadPoint((u8 *)self + 0x2BD0, lbl_1_data_134FC8, a60_4218AC[1]);
+    Layout_LoadPoint(((LifeMarriageMenu *)self)->obj2BC0, lbl_1_data_134FC8, a60_4218AC[0]);
+    Layout_LoadPoint(((LifeMarriageMenu *)self)->obj2BD0, lbl_1_data_134FC8, a60_4218AC[1]);
     Layout_LoadPoint(a, lbl_1_data_134FC8, a68_4218AC[0]);
     Layout_LoadPoint(b, lbl_1_data_134FC8, a68_4218AC[1]);
     Math_CopyVec4_F118(pos, a);
@@ -349,17 +391,17 @@ void LifeMarriageMenu_CalcPlaces(void *self) {
 /* Prepares the three choices of the screen of the marriage. */
 void LifeMarriageMenu_InitCursors(void *arg0) {
     u8 *p = arg0;
-    ListCursor_SetOrientation(p + 0x2CA0, 1);
+    ListCursor_SetOrientation(((LifeMarriageMenu *)p)->obj2CA0, 1);
     ListCursor_SetCount(p + 0x2CA0, 2);
     ListCursor_SetColumns(p + 0x2CA0, 2);
     ListCursor_SetIndex(p + 0x2CA0, 0);
-    ListCursor_SetOrientation(p + 0x2D0C, 1);
+    ListCursor_SetOrientation(((LifeMarriageMenu *)p)->obj2D0C, 1);
     fn_1_C7D34(p + 0x2D0C, 0);
     fn_1_C7D3C(p + 0x2D0C, 0);
     ListCursor_SetCount(p + 0x2D0C, 6);
     ListCursor_SetColumns(p + 0x2D0C, 6);
     ListCursor_SetIndex(p + 0x2D0C, 0);
-    ListCursor_SetOrientation(p + 0x2D78, 1);
+    ListCursor_SetOrientation(((LifeMarriageMenu *)p)->obj2D78, 1);
     fn_1_C7D34(p + 0x2D78, 1);
     fn_1_C7D3C(p + 0x2D78, 1);
     ListCursor_SetCount(p + 0x2D78, 6);
@@ -413,19 +455,19 @@ extern "C" void LifeMarriageMenu_BuildFrames(void *arg0) {
     Layout_LoadPoint(a, lbl_1_data_134FC8, s_rect0_421CA0[0]);
     Layout_LoadPoint(b, lbl_1_data_134FC8, s_rect0_421CA0[1]);
     obj = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 8), 0);
-    *(void **)((u8 *)arg0 + 0x2DE4) = obj;
+    ((LifeMarriageMenu *)arg0)->unk2DE4 = obj;
     Pane_SetRoot(obj, 0);
-    (*(V421164 **)((u8 *)arg0 + 0x2DE4))->vf3C(b[0] - a[0], b[1] - a[1]);
-    Pane_SetPos(*(void **)((u8 *)arg0 + 0x2DE4), a);
-    (*(V421164 **)((u8 *)arg0 + 0x2DE4))->vf10(1);
+    (((V421164 *)((LifeMarriageMenu *)arg0)->unk2DE4))->vf3C(b[0] - a[0], b[1] - a[1]);
+    Pane_SetPos(((LifeMarriageMenu *)arg0)->unk2DE4, a);
+    (((V421164 *)((LifeMarriageMenu *)arg0)->unk2DE4))->vf10(1);
     Layout_LoadPoint(a, lbl_1_data_134FC8, s_rect1_421CA0[0]);
     Layout_LoadPoint(b, lbl_1_data_134FC8, s_rect1_421CA0[1]);
     obj = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 8), 1);
-    *(void **)((u8 *)arg0 + 0x2DE8) = obj;
+    ((LifeMarriageMenu *)arg0)->unk2DE8 = obj;
     Pane_SetRoot(obj, 0);
-    (*(V421164 **)((u8 *)arg0 + 0x2DE8))->vf3C(b[0] - a[0], b[1] - a[1]);
-    Pane_SetPos(*(void **)((u8 *)arg0 + 0x2DE8), a);
-    (*(V421164 **)((u8 *)arg0 + 0x2DE8))->vf10(1);
+    (((V421164 *)((LifeMarriageMenu *)arg0)->unk2DE8))->vf3C(b[0] - a[0], b[1] - a[1]);
+    Pane_SetPos(((LifeMarriageMenu *)arg0)->unk2DE8, a);
+    (((V421164 *)((LifeMarriageMenu *)arg0)->unk2DE8))->vf10(1);
 }
 #pragma pool_data reset
 #pragma cplusplus reset
@@ -498,23 +540,23 @@ extern "C" inline void Math_ClearVec4(void *arg0) {
 extern "C" void LifeMarriageMenu_BuildCursors(void *arg0) {
     u8 *p = (u8 *)arg0;
     void *obj = CursorFrame_New((void *)Screen_GetLayer(arg0, 0xD), 0);
-    *(void **)(p + 0x2DEC) = obj;
+    ((LifeMarriageMenu *)p)->unk2DEC = obj;
     Pane_SetRoot(obj, 0);
-    Pane_SetPos(*(void **)(p + 0x2DEC), p + 0x2BC0);
-    CursorFrame_SetSize(*(void **)(p + 0x2DEC), 193.0f, 28.0f);
-    (*(V421164 **)(p + 0x2DEC))->vf10(0);
+    Pane_SetPos(((LifeMarriageMenu *)p)->unk2DEC, ((LifeMarriageMenu *)p)->obj2BC0);
+    CursorFrame_SetSize(((LifeMarriageMenu *)p)->unk2DEC, 193.0f, 28.0f);
+    (((V421164 *)((LifeMarriageMenu *)p)->unk2DEC))->vf10(0);
     obj = CursorFrame_New((void *)Screen_GetLayer(arg0, 0xD), 0);
-    *(void **)(p + 0x2DF0) = obj;
+    ((LifeMarriageMenu *)p)->unk2DF0 = obj;
     Pane_SetRoot(obj, 0);
-    Pane_SetPos(*(void **)(p + 0x2DF0), p + 0x2BE0);
-    CursorFrame_SetSize(*(void **)(p + 0x2DF0), 72.0f, 28.0f);
-    (*(V421164 **)(p + 0x2DF0))->vf10(0);
+    Pane_SetPos(((LifeMarriageMenu *)p)->unk2DF0, ((LifeMarriageMenu *)p)->obj2BE0);
+    CursorFrame_SetSize(((LifeMarriageMenu *)p)->unk2DF0, 72.0f, 28.0f);
+    (((V421164 *)((LifeMarriageMenu *)p)->unk2DF0))->vf10(0);
     obj = CursorFrame_New((void *)Screen_GetLayer(arg0, 0xD), 0);
-    *(void **)(p + 0x2DF4) = obj;
+    ((LifeMarriageMenu *)p)->unk2DF4 = obj;
     Pane_SetRoot(obj, 0);
-    Pane_SetPos(*(void **)(p + 0x2DF4), p + 0x2C40);
-    CursorFrame_SetSize(*(void **)(p + 0x2DF4), 131.0f, 28.0f);
-    (*(V421164 **)(p + 0x2DF4))->vf10(0);
+    Pane_SetPos(((LifeMarriageMenu *)p)->unk2DF4, ((LifeMarriageMenu *)p)->obj2C40);
+    CursorFrame_SetSize(((LifeMarriageMenu *)p)->unk2DF4, 131.0f, 28.0f);
+    (((V421164 *)((LifeMarriageMenu *)p)->unk2DF4))->vf10(0);
 }
 
 #pragma cplusplus reset
@@ -523,10 +565,10 @@ extern "C" void LifeMarriageMenu_BuildCursors(void *arg0) {
 /* Puts the three cursors on their options. */
 extern "C" void LifeMarriageMenu_PlaceCursors(void *arg0) {
     u8 *p = (u8 *)arg0;
-    Pane_SetPos(*(void **)(p + 0x2DEC), p + ListCursor_GetIndex(p + 0x2CA0) * 16 + 0x2BC0);
-    Pane_SetPos(*(void **)(p + 0x2DF0), p + ListCursor_GetIndex(p + 0x2D0C) * 16 + 0x2BE0);
-    Pane_SetPos(*(void **)(p + 0x2DF4), p + ListCursor_GetIndex(p + 0x2D78) * 16 + 0x2C40);
-    (*(V421164 **)(p + 0x2DEC))->vf10(1);
+    Pane_SetPos(((LifeMarriageMenu *)p)->unk2DEC, p + ListCursor_GetIndex(((LifeMarriageMenu *)p)->obj2CA0) * 16 + 0x2BC0);
+    Pane_SetPos(((LifeMarriageMenu *)p)->unk2DF0, p + ListCursor_GetIndex(((LifeMarriageMenu *)p)->obj2D0C) * 16 + 0x2BE0);
+    Pane_SetPos(((LifeMarriageMenu *)p)->unk2DF4, p + ListCursor_GetIndex(((LifeMarriageMenu *)p)->obj2D78) * 16 + 0x2C40);
+    (((V421164 *)((LifeMarriageMenu *)p)->unk2DEC))->vf10(1);
 }
 
 extern "C" s32 Input_IsLeftPressed(s32);
@@ -544,30 +586,30 @@ extern "C" void LifeMarriageMenu_UpdateMarried(void *arg0) {
     u32 *slot;
     u32 i;
     if (Input_IsLeftPressed(0)) {
-        if (ListCursor_MoveLeft(p + 0x2CA0)) {
+        if (ListCursor_MoveLeft(((LifeMarriageMenu *)p)->obj2CA0)) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsRightPressed(0)) {
-        if (ListCursor_MoveRight(p + 0x2CA0)) {
+        if (ListCursor_MoveRight(((LifeMarriageMenu *)p)->obj2CA0)) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsAcceptPressed(0)) {
-        switch (ListCursor_GetIndex(p + 0x2CA0)) {
+        switch (ListCursor_GetIndex(((LifeMarriageMenu *)p)->obj2CA0)) {
         case 0:
-            **(s32 **)(p + 0x2B98) = 3;
-            CursorFrame_SetStill(*(void **)(p + 0x2DEC), 1);
-            (*(V4221B8 **)(p + 0x2DF0))->v10(1);
+            *((LifeMarriageMenu *)p)->unk2B98 = 3;
+            CursorFrame_SetStill(((LifeMarriageMenu *)p)->unk2DEC, 1);
+            (((V4221B8 *)((LifeMarriageMenu *)p)->unk2DF0))->v10(1);
             p[0x2BB0] = 0;
             p[0x2BB1] = 1;
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             break;
         case 1:
-            **(s32 **)(p + 0x2B98) = 0;
-            **(s32 **)(p + 0x2B9C) = 0;
-            **(s32 **)(p + 0x2BA0) = 0;
-            **(s32 **)(p + 0x2BA4) = 0;
-            **(s32 **)(p + 0x2BA8) = 0;
-            **(s32 **)(p + 0x2BAC) = 0;
+            *((LifeMarriageMenu *)p)->unk2B98 = 0;
+            *((LifeMarriageMenu *)p)->unk2B9C = 0;
+            *((LifeMarriageMenu *)p)->unk2BA0 = 0;
+            *((LifeMarriageMenu *)p)->unk2BA4 = 0;
+            *((LifeMarriageMenu *)p)->unk2BA8 = 0;
+            *((LifeMarriageMenu *)p)->unk2BAC = 0;
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             ((V4221B8 *)arg0)->vC0(0x146, 0);
             Screen_SetState(arg0, 7);
@@ -621,13 +663,13 @@ s32 ListCursor_MoveRight(void *);
 void LifeMarriageMenu_UpdateChildCount(void * self_) {
     u8 * self = (u8 *)self_;
     if (Input_IsLeftPressed(0)) {
-        if (ListCursor_MoveLeft(self + 0x2D0C)) Sound_PlayEffect(Engine_GetSound(), 0x1000);
+        if (ListCursor_MoveLeft(((LifeMarriageMenu *)self)->obj2D0C)) Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsRightPressed(0)) {
-        if (ListCursor_MoveRight(self + 0x2D0C)) Sound_PlayEffect(Engine_GetSound(), 0x1000);
+        if (ListCursor_MoveRight(((LifeMarriageMenu *)self)->obj2D0C)) Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsAcceptPressed(0)) {
         s32 n;
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
-        n = ListCursor_GetIndex(self + 0x2D0C);
+        n = ListCursor_GetIndex(((LifeMarriageMenu *)self)->obj2D0C);
         if (n == 0) goto l0;
         if (n == 1) goto l1;
         if (n == 2) goto l2;
@@ -636,54 +678,54 @@ void LifeMarriageMenu_UpdateChildCount(void * self_) {
         if (n == 5) goto l5;
         return;
     l0:
-        CursorFrame_SetStill(*(void **)(self + 0x2DF0), 1);
+        CursorFrame_SetStill(((LifeMarriageMenu *)self)->unk2DF0, 1);
         ((O4223A4 *)self)->vC0(0x145, 0);
         Screen_SetState(self, 7);
         return;
     l1:
-        ((V4223A4 *)LifeChildrenBoxHolder_Get(self + 0x2E28))->v10(1);
-        ((void (*)(void *, s32))ListCursor_SetCount)(self + 0x2D78, 2);
-        CursorFrame_SetStill(*(void **)(self + 0x2DF0), 1);
-        (*(V4223A4 **)(self + 0x2DF4))->v10(1);
+        ((V4223A4 *)LifeChildrenBoxHolder_Get(((LifeMarriageMenu *)self)->obj2E28))->v10(1);
+        ((void (*)(void *, s32))ListCursor_SetCount)(((LifeMarriageMenu *)self)->obj2D78, 2);
+        CursorFrame_SetStill(((LifeMarriageMenu *)self)->unk2DF0, 1);
+        (((V4223A4 *)((LifeMarriageMenu *)self)->unk2DF4))->v10(1);
         self[0x2BB1] = 0;
         self[0x2BB2] = 1;
         return;
     l2:
-        ((V4223A4 *)LifeChildrenBoxHolder_Get(self + 0x2E2C))->v10(1);
-        ((void (*)(void *, s32))ListCursor_SetCount)(self + 0x2D78, 3);
-        CursorFrame_SetStill(*(void **)(self + 0x2DF0), 1);
-        (*(V4223A4 **)(self + 0x2DF4))->v10(1);
+        ((V4223A4 *)LifeChildrenBoxHolder_Get(((LifeMarriageMenu *)self)->obj2E2C))->v10(1);
+        ((void (*)(void *, s32))ListCursor_SetCount)(((LifeMarriageMenu *)self)->obj2D78, 3);
+        CursorFrame_SetStill(((LifeMarriageMenu *)self)->unk2DF0, 1);
+        (((V4223A4 *)((LifeMarriageMenu *)self)->unk2DF4))->v10(1);
         self[0x2BB1] = 0;
         self[0x2BB2] = 1;
         return;
     l3:
-        ((V4223A4 *)LifeChildrenBoxHolder_Get(self + 0x2E30))->v10(1);
-        ((void (*)(void *, s32))ListCursor_SetCount)(self + 0x2D78, 4);
-        CursorFrame_SetStill(*(void **)(self + 0x2DF0), 1);
-        (*(V4223A4 **)(self + 0x2DF4))->v10(1);
+        ((V4223A4 *)LifeChildrenBoxHolder_Get(((LifeMarriageMenu *)self)->obj2E30))->v10(1);
+        ((void (*)(void *, s32))ListCursor_SetCount)(((LifeMarriageMenu *)self)->obj2D78, 4);
+        CursorFrame_SetStill(((LifeMarriageMenu *)self)->unk2DF0, 1);
+        (((V4223A4 *)((LifeMarriageMenu *)self)->unk2DF4))->v10(1);
         self[0x2BB1] = 0;
         self[0x2BB2] = 1;
         return;
     l4:
-        ((V4223A4 *)LifeChildrenBoxHolder_Get(self + 0x2E34))->v10(1);
-        ((void (*)(void *, s32))ListCursor_SetCount)(self + 0x2D78, 5);
-        CursorFrame_SetStill(*(void **)(self + 0x2DF0), 1);
-        (*(V4223A4 **)(self + 0x2DF4))->v10(1);
+        ((V4223A4 *)LifeChildrenBoxHolder_Get(((LifeMarriageMenu *)self)->obj2E34))->v10(1);
+        ((void (*)(void *, s32))ListCursor_SetCount)(((LifeMarriageMenu *)self)->obj2D78, 5);
+        CursorFrame_SetStill(((LifeMarriageMenu *)self)->unk2DF0, 1);
+        (((V4223A4 *)((LifeMarriageMenu *)self)->unk2DF4))->v10(1);
         self[0x2BB1] = 0;
         self[0x2BB2] = 1;
         return;
     l5:
-        ((V4223A4 *)LifeChildrenBoxHolder_Get(self + 0x2E38))->v10(1);
-        ((void (*)(void *, s32))ListCursor_SetCount)(self + 0x2D78, 6);
-        CursorFrame_SetStill(*(void **)(self + 0x2DF0), 1);
-        (*(V4223A4 **)(self + 0x2DF4))->v10(1);
+        ((V4223A4 *)LifeChildrenBoxHolder_Get(((LifeMarriageMenu *)self)->obj2E38))->v10(1);
+        ((void (*)(void *, s32))ListCursor_SetCount)(((LifeMarriageMenu *)self)->obj2D78, 6);
+        CursorFrame_SetStill(((LifeMarriageMenu *)self)->unk2DF0, 1);
+        (((V4223A4 *)((LifeMarriageMenu *)self)->unk2DF4))->v10(1);
         self[0x2BB1] = 0;
         self[0x2BB2] = 1;
         return;
     } else if (Input_IsCancelPressed(0)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
-        CursorFrame_SetStill(*(void **)(self + 0x2DEC), 0);
-        (*(V4223A4 **)(self + 0x2DF0))->v10(0);
+        CursorFrame_SetStill(((LifeMarriageMenu *)self)->unk2DEC, 0);
+        (((V4223A4 *)((LifeMarriageMenu *)self)->unk2DF0))->v10(0);
         self[0x2BB0] = 1;
         self[0x2BB1] = 0;
     }

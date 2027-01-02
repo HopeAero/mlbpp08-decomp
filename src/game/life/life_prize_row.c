@@ -19,7 +19,12 @@
 typedef struct LifePrizeRow {
     u8 pad0[0xDC];
     /* 0DC */ void *surfBuilder;
-    u8 padE0[0x500];
+    /* 00E0 */ u8 objE0[0x100];
+    /* 01E0 */ u8 obj1E0[0x100];
+    /* 02E0 */ u8 obj2E0[0x100];
+    /* 03E0 */ u8 obj3E0[0x100];
+    /* 04E0 */ u8 obj4E0[0x4];
+    /* 04E4 */ u8 pad4E4[0xFC];
 } LifePrizeRow;
 static inline s32 GetMode499BA8(void) { return ((s32 (*)(void))LifeSeason_GetStartKind)(); }
 static inline Flags4ADD94 *PlayerFlags(Fn4A2A60Obj *p) { return (Flags4ADD94 *)&p->pad60[1]; }
@@ -118,11 +123,11 @@ extern void __destroy_arr(void *, void *, s32, s32);
 void *LifePrizeRow_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_13CD08);
-    *(s32 *)((u8 *)arg0 + 0xDC) = 0;
-    Picture_Create((u8 *)arg0 + 0xE0);
-    Picture_Create((u8 *)arg0 + 0x1E0);
-    __construct_array((u8 *)arg0 + 0x2E0, Picture_Create, Picture_Destroy, 0x100, 2);
-    Picture_Create((u8 *)arg0 + 0x4E0);
+    *(s32 *)((u8 *)&((LifePrizeRow *)arg0)->surfBuilder) = 0;
+    Picture_Create(((LifePrizeRow *)arg0)->objE0);
+    Picture_Create(((LifePrizeRow *)arg0)->obj1E0);
+    __construct_array(((LifePrizeRow *)arg0)->obj2E0, Picture_Create, Picture_Destroy, 0x100, 2);
+    Picture_Create(((LifePrizeRow *)arg0)->obj4E0);
     return arg0;
 }
 
@@ -130,11 +135,11 @@ void *LifePrizeRow_Create(void *arg0) {
 #pragma opt_common_subs off
 extern "C" void *LifePrizeRow_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        fn_1_49E8A0_child *obj = *(fn_1_49E8A0_child **)((char *)arg0 + 0xDC);
+        fn_1_49E8A0_child *obj = ((fn_1_49E8A0_child *)((LifePrizeRow *)arg0)->surfBuilder);
         *(void **)arg0 = ((u8 *)lbl_1_data_13CD08);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((char *)arg0 + 0xDC) = 0;
+            ((LifePrizeRow *)arg0)->surfBuilder = 0;
         }
         Screen_DetachNode((void *)((u32)arg0 + 0xE0));
         Screen_DetachNode((void *)((u32)arg0 + 0x1E0));
@@ -178,13 +183,13 @@ extern "C" void LifePrizeRow_Build(u8 *self, u32 kind, s32 n)
     Math_ClearVec4(&e);
     ((LifePrizeRow *)self)->surfBuilder = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(((LifePrizeRow *)self)->surfBuilder, lbl_1_data_13CC78[0], lbl_1_data_13CCF4[0]);
-    Pane_SetRoot(self + 0xE0, 0);
+    Pane_SetRoot(((LifePrizeRow *)self)->objE0, 0);
     Screen_AttachNode(self + 0xE0, self);
     Picture_SetData(self + 0xE0, SurfBuilder_Build(((LifePrizeRow *)self)->surfBuilder, 1));
     ((O49A780 *)(self + 0xE0))->v10(1);
     SurfBuilder_Clear(((LifePrizeRow *)self)->surfBuilder);
     Layout_LoadPoint(&b.x, lbl_1_data_13CC78[0], lbl_1_data_13CD04[0]);
-    Pane_SetRoot(self + 0x1E0, 0);
+    Pane_SetRoot(((LifePrizeRow *)self)->obj1E0, 0);
     Screen_AttachNode(self + 0x1E0, self);
     Picture_Load(self + 0x1E0, lbl_1_data_13CC78[0], lbl_1_data_13CC80[(u8)kind]);
     Pane_SetPos(self + 0x1E0, &b);
@@ -193,23 +198,23 @@ extern "C" void LifePrizeRow_Build(u8 *self, u32 kind, s32 n)
     Layout_LoadPoint(&d.x, lbl_1_data_13CC78[0], lbl_1_data_13CCF8[1]);
     Layout_LoadPoint(&e.x, lbl_1_data_13CC78[0], lbl_1_data_13CD00[0]);
     if ((u32)n <= 9) {
-        Pane_SetRoot(self + 0x2E0, 0);
+        Pane_SetRoot(((LifePrizeRow *)self)->obj2E0, 0);
         Screen_AttachNode(self + 0x2E0, self);
         Picture_Load(self + 0x2E0, lbl_1_data_13CC78[0], lbl_1_data_13CCC8[(u8)n]);
         Pane_SetPos(self + 0x2E0, &c);
         ((O49A780 *)(self + 0x2E0))->v10(1);
-        Pane_SetRoot(self + 0x4E0, 0);
+        Pane_SetRoot(((LifePrizeRow *)self)->obj4E0, 0);
         Screen_AttachNode(self + 0x4E0, self);
         Picture_Load(self + 0x4E0, lbl_1_data_13CC78[0], lbl_1_data_13CCC8[10]);
         Pane_SetPos(self + 0x4E0, &e);
         ((O49A780 *)(self + 0x4E0))->v10(1);
     } else {
-        Pane_SetRoot(self + 0x2E0, 0);
+        Pane_SetRoot(((LifePrizeRow *)self)->obj2E0, 0);
         Screen_AttachNode(self + 0x2E0, self);
         Picture_Load(self + 0x2E0, lbl_1_data_13CC78[0], lbl_1_data_13CCC8[n % 10]);
         Pane_SetPos(self + 0x2E0, &c);
         ((O49A780 *)(self + 0x2E0))->v10(1);
-        Pane_SetRoot(self + 0x3E0, 0);
+        Pane_SetRoot(((LifePrizeRow *)self)->obj3E0, 0);
         Screen_AttachNode(self + 0x3E0, self);
         Picture_Load(self + 0x3E0, lbl_1_data_13CC78[0], lbl_1_data_13CCC8[n / 10]);
         Pane_SetPos(self + 0x3E0, &d);

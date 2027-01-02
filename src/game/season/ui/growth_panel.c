@@ -173,19 +173,34 @@ extern "C" inline void Math_ClearVec4(void *place) {
 }
 #pragma cplusplus reset
 
+typedef struct GrowthPanel {
+    /* 0000 */ u8 pad0[0x154];
+    /* 0154 */ u8 obj154[0x4];
+    /* 0158 */ u8 obj158[0x4];
+    /* 015C */ u8 obj15C[0x4];
+    /* 0160 */ u8 obj160[0x4];
+    /* 0164 */ u8 obj164[0x4];
+    /* 0168 */ u8 obj168[0x78];
+    /* 01E0 */ f32 unk1E0;
+    /* 01E4 */ u8 pad1E4[0xC];
+    /* 01F0 */ f32 unk1F0;
+    /* 01F4 */ u8 pad1F4[0xC];
+    /* 0200 */ s32 unk200;
+    /* 0204 */ u8 obj204[0x4];
+} GrowthPanel;
 void *GrowthPanel_Create(void *arg0) {
     PageArrows_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_15FFD8);
-    fn_1_D8974((s32 *)((u8 *)arg0 + 0x154), 0);
-    NodeHolder_Init((u8 *)arg0 + 0x158, 0);
-    NodeHolder_Init((u8 *)arg0 + 0x15C, 0);
-    NodeHolder_Init((u8 *)arg0 + 0x160, 0);
-    WindowHolder_Init((u8 *)arg0 + 0x164, 0);
-    __construct_array((u8 *)arg0 + 0x168, PlayerRatingDisplayHolder_InitNull, PlayerRatingDisplayHolder_Destroy, 4, 0x1B);
-    Math_ClearVec4((u8 *)arg0 + 0x1E0);
-    Math_ClearVec4((u8 *)arg0 + 0x1F0);
-    *(s32 *)((u8 *)arg0 + 0x200) = 0;
-    *((u8 *)arg0 + 0x204) = 0;
+    fn_1_D8974((s32 *)(((GrowthPanel *)arg0)->obj154), 0);
+    NodeHolder_Init(((GrowthPanel *)arg0)->obj158, 0);
+    NodeHolder_Init(((GrowthPanel *)arg0)->obj15C, 0);
+    NodeHolder_Init(((GrowthPanel *)arg0)->obj160, 0);
+    WindowHolder_Init(((GrowthPanel *)arg0)->obj164, 0);
+    __construct_array(((GrowthPanel *)arg0)->obj168, PlayerRatingDisplayHolder_InitNull, PlayerRatingDisplayHolder_Destroy, 4, 0x1B);
+    Math_ClearVec4((u8 *)&((GrowthPanel *)arg0)->unk1E0);
+    Math_ClearVec4((u8 *)&((GrowthPanel *)arg0)->unk1F0);
+    ((GrowthPanel *)arg0)->unk200 = 0;
+    *(((GrowthPanel *)arg0)->obj204) = 0;
     return arg0;
 }
 #pragma dont_inline reset
@@ -196,12 +211,12 @@ void PlayerRatingDisplayHolder_InitNull(int *arg0) {
 
 void *GrowthPanel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        __destroy_arr((u8 *)arg0 + 0x168, PlayerRatingDisplayHolder_Destroy, 4, 0x1B);
-        WindowHolder_Destroy((u8 *)arg0 + 0x164, -1);
-        Memory_DestroyHolder((u8 *)arg0 + 0x160, -1);
-        Memory_DestroyHolder((u8 *)arg0 + 0x15C, -1);
-        Memory_DestroyHolder((u8 *)arg0 + 0x158, -1);
-        fn_1_D89B4((u8 *)arg0 + 0x154, -1);
+        __destroy_arr(((GrowthPanel *)arg0)->obj168, PlayerRatingDisplayHolder_Destroy, 4, 0x1B);
+        WindowHolder_Destroy(((GrowthPanel *)arg0)->obj164, -1);
+        Memory_DestroyHolder(((GrowthPanel *)arg0)->obj160, -1);
+        Memory_DestroyHolder(((GrowthPanel *)arg0)->obj15C, -1);
+        Memory_DestroyHolder(((GrowthPanel *)arg0)->obj158, -1);
+        fn_1_D89B4(((GrowthPanel *)arg0)->obj154, -1);
         PageArrows_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -330,7 +345,7 @@ extern "C" void GrowthPanel_StepIdle(void) {
 #pragma cplusplus reset
 
 extern "C" void GrowthPanel_StepSlide(Obj6A1254 *arg0) {
-    if (fn_1_D8A78((u8 *)arg0 + 0x154)->v5()) {
+    if (fn_1_D8A78(((GrowthPanel *)arg0)->obj154)->v5()) {
         arg0->state = 0;
     }
 }
@@ -347,9 +362,9 @@ extern "C" void GrowthPanel_MoveLeft(Obj6A12F4 *arg0) {
 
 extern "C" void GrowthPanel_PlacePage(u8 *arg0, s32 arg1) {
     if (arg1 == 1) {
-        Pane_SetX(NodeHolder_Access(arg0 + 0x158), *(f32 *)(arg0 + 0x1f0));
+        Pane_SetX(NodeHolder_Access(((GrowthPanel *)arg0)->obj158), ((GrowthPanel *)arg0)->unk1F0);
     } else if (arg1 == 2) {
-        Pane_SetX(NodeHolder_Access(arg0 + 0x158), *(f32 *)(arg0 + 0x1f0) - *(f32 *)(arg0 + 0x1e0));
+        Pane_SetX(NodeHolder_Access(((GrowthPanel *)arg0)->obj158), ((GrowthPanel *)arg0)->unk1F0 - ((GrowthPanel *)arg0)->unk1E0);
     }
 }
 
@@ -359,24 +374,24 @@ extern "C" s32 PageArrows_GetPreviousIndex(void *);
 extern "C" void Vec_Scale(void *, void *, f32);
 extern "C" void GrowthPanel_StartSlide(void *self) {
     u8 *arg0 = (u8 *)self;
-    fn_1_D8A78(arg0 + 0x154)->v8();
-    void *v = NodeHolder_Get(arg0 + 0x158);
+    fn_1_D8A78(((GrowthPanel *)arg0)->obj154)->v8();
+    void *v = NodeHolder_Get(((GrowthPanel *)arg0)->obj158);
     fn_1_D8A78(arg0 + 0x154)->v4(v);
     if (PageArrows_GetPreviousIndex(arg0) != PageArrows_GetIndex(arg0)) {
         if (PageArrows_GetPreviousIndex(arg0) < PageArrows_GetIndex(arg0)) {
             Rect6A13D8 r;
             Rect6A13D8 t;
-            Vec_Scale(&t, arg0 + 0x1e0, -1.0f);
+            Vec_Scale(&t, (u8 *)&((GrowthPanel *)arg0)->unk1E0, -1.0f);
             r = t;
             fn_1_D8A78(arg0 + 0x154)->v1(&r, 8);
         } else {
             Rect6A13D8 r;
             Rect6A13D8 t;
-            Vec_Scale(&t, arg0 + 0x1e0, 1.0f);
+            Vec_Scale(&t, (u8 *)&((GrowthPanel *)arg0)->unk1E0, 1.0f);
             r = t;
             fn_1_D8A78(arg0 + 0x154)->v1(&r, 8);
         }
-        *(s32 *)(arg0 + 0x200) = 1;
+        ((GrowthPanel *)arg0)->unk200 = 1;
     }
 }
 
@@ -384,7 +399,7 @@ extern "C" void GrowthPanel_StartSlide(void *self) {
 
 #pragma cplusplus reset
 s32 GrowthPanel_IsSliding(void *arg0) {
-    return *(s32 *)((u8 *)arg0 + 0x200) == 1;
+    return ((GrowthPanel *)arg0)->unk200 == 1;
 }
 
 #pragma cplusplus on

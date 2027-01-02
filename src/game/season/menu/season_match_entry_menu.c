@@ -169,13 +169,17 @@ void SeasonMatchEntryBaseMenu_Update(void *arg0) {
     DayGamesMenu_Update(arg0);
 }
 
+typedef struct SeasonMatchEntryMenu {
+    /* 0000 */ u8 pad0[0x2BB4];
+    /* 2BB4 */ void *unk2BB4;
+} SeasonMatchEntryMenu;
 #pragma dont_inline on
 /* Prepares the Season match entry. */
 void *SeasonMatchEntryMenu_Create(void *arg0) {
     SeasonMatchEntryBaseMenu_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_158678);
     *(struct Rod12 *)((u8 *)arg0 + 0x2BA8) = *(struct Rod12 *)((u32 *)lbl_1_data_158650);
-    *(s32 *)((u8 *)arg0 + 0x2BB4) = 0;
+    *(s32 *)((u8 *)&((SeasonMatchEntryMenu *)arg0)->unk2BB4) = 0;
     return arg0;
 }
 #pragma dont_inline reset
@@ -251,10 +255,10 @@ void SeasonMatchEntryMenu_Build(u8 *arg0) {
     SeasonMatchEntryBaseMenu_Build(arg0);
     DayGamesMenu_SetAutoLeave(arg0, 0);
     p = SeasonPicture_New(arg0, (void *)fn_1_CC724(arg0));
-    *(void **)(arg0 + 0x2BB4) = p;
-    SeasonPicture_SetKind(*(void **)(arg0 + 0x2BB4), 0x11, Season_GetUserTeam());
-    fn_1_5EDA00(*(void **)(arg0 + 0x2BB4));
-    SeasonPicture_SetVisible(*(void **)(arg0 + 0x2BB4), 0);
+    ((SeasonMatchEntryMenu *)arg0)->unk2BB4 = p;
+    SeasonPicture_SetKind(((SeasonMatchEntryMenu *)arg0)->unk2BB4, 0x11, Season_GetUserTeam());
+    fn_1_5EDA00(((SeasonMatchEntryMenu *)arg0)->unk2BB4);
+    SeasonPicture_SetVisible(((SeasonMatchEntryMenu *)arg0)->unk2BB4, 0);
 }
 
 s32 fn_1_652C34(void) {
@@ -272,7 +276,7 @@ extern "C" void SeasonMatchEntryMenu_Update(Unk652C3C *self) {
 /* Checks whether the match entry slide and its panel have finished leaving. */
 s32 SeasonMatchEntryMenu_IsLeaveReady(void *arg0) {
     if (Screen_IsLeaveOver(arg0) != 0) {
-        void *p = *(void **)((u8 *)arg0 + 0x2BB4);
+        void *p = ((SeasonMatchEntryMenu *)arg0)->unk2BB4;
         if (p != 0) {
             if (SeasonPicture_IsMoving(p) != 0) {
                 return 0;
@@ -290,8 +294,8 @@ void SeasonMatchEntryMenu_StepNone(void) {
 void SeasonMatchEntryMenu_StartAllStarPanel(u8 *arg0) {
     DayGamesMenu_GetGameList(arg0);
     if (DayGamesBoard_IsSimulationIdle() != 0) {
-        SeasonPicture_StartEnter(*(void **)(arg0 + 0x2BB4));
-        SeasonPicture_SetVisible(*(void **)(arg0 + 0x2BB4), 1);
+        SeasonPicture_StartEnter(((SeasonMatchEntryMenu *)arg0)->unk2BB4);
+        SeasonPicture_SetVisible(((SeasonMatchEntryMenu *)arg0)->unk2BB4, 1);
         *(struct Rod12 *)(arg0 + 0x2BA8) = (*(struct Rod12 *)lbl_1_data_15865C);
     }
 }
@@ -299,8 +303,8 @@ void SeasonMatchEntryMenu_StartAllStarPanel(u8 *arg0) {
 #pragma cplusplus on
 /* Waits for the panel to finish and enters the All-Star flow. */
 extern "C" void SeasonMatchEntryMenu_FinishAllStarPanel(u8 *arg0) {
-    if (SeasonPicture_IsMoving(*(void **)(arg0 + 0x2BB4)) == 0) {
-        SeasonPicture_StartLeave(*(void **)(arg0 + 0x2BB4));
+    if (SeasonPicture_IsMoving(((SeasonMatchEntryMenu *)arg0)->unk2BB4) == 0) {
+        SeasonPicture_StartLeave(((SeasonMatchEntryMenu *)arg0)->unk2BB4);
         DayGamesMenu_GetGameList(arg0);
         DayGamesBoard_ShowCurrentGame();
         SeasonMatchEntryMenu_EnterAllStarFlow(arg0);

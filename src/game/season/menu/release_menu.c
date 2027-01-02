@@ -273,17 +273,37 @@ void ReleaseMenu_New(void *arg0) {
     }
 }
 
+typedef struct ReleaseMenu {
+    /* 0000 */ u8 pad0[0x2B98];
+    /* 2B98 */ u8 obj2B98[0xC];
+    /* 2BA4 */ int unk2BA4;
+    /* 2BA8 */ u8 obj2BA8[0xDA];
+    /* 2C82 */ u16 unk2C82;
+    /* 2C84 */ u8 pad2C84[0xC];
+    /* 2C90 */ u32 unk2C90;
+    /* 2C94 */ u8 unk2C94;
+    /* 2C95 */ u8 pad2C95[0x40B];
+    /* 30A0 */ s32 unk30A0;
+    /* 30A4 */ s32 unk30A4;
+    /* 30A8 */ s32 unk30A8;
+    /* 30AC */ u8 obj30AC[0x4];
+    /* 30B0 */ void *unk30B0;
+    /* 30B4 */ void *unk30B4;
+    /* 30B8 */ void *unk30B8;
+    /* 30BC */ void *unk30BC;
+    /* 30C0 */ void *unk30C0;
+} ReleaseMenu;
 /* Prepares the player release screen. */
 void *ReleaseMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_159A40);
-    *(int *)((u8 *)arg0 + 0x2BA4) = -1;
-    __construct_array((u8 *)arg0 + 0x2BA8, ListCursor_Create, ListCursor_Destroy, 0x6C, 2);
-    *(int *)((u8 *)arg0 + 0x30B4) = 0;
-    *(int *)((u8 *)arg0 + 0x30B8) = 0;
-    *(int *)((u8 *)arg0 + 0x30BC) = 0;
-    *(int *)((u8 *)arg0 + 0x30C0) = 0;
-    memset((u8 *)arg0 + 0x30AC, 0, 8);
+    ((ReleaseMenu *)arg0)->unk2BA4 = -1;
+    __construct_array(((ReleaseMenu *)arg0)->obj2BA8, ListCursor_Create, ListCursor_Destroy, 0x6C, 2);
+    *(int *)((u8 *)&((ReleaseMenu *)arg0)->unk30B4) = 0;
+    *(int *)((u8 *)&((ReleaseMenu *)arg0)->unk30B8) = 0;
+    *(int *)((u8 *)&((ReleaseMenu *)arg0)->unk30BC) = 0;
+    *(int *)((u8 *)&((ReleaseMenu *)arg0)->unk30C0) = 0;
+    memset(((ReleaseMenu *)arg0)->obj30AC, 0, 8);
     return arg0;
 }
 
@@ -294,7 +314,7 @@ void *ReleaseMenu_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_159A40);
         Roster_RefreshCurrentTeam(3);
-        __destroy_arr((u8 *)arg0 + 0x2BA8, ListCursor_Destroy, 0x6C, 2);
+        __destroy_arr(((ReleaseMenu *)arg0)->obj2BA8, ListCursor_Destroy, 0x6C, 2);
         SeasonScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -314,36 +334,36 @@ extern "C" void ReleaseMenu_Release(u8 *arg0) {
             *(Obj657618 **)(arg0 + i * 4 + 0x30AC) = 0;
         }
     }
-    if (*(Obj657618 **)(arg0 + 0x30B8) != 0) {
-        delete *(Obj657618 **)(arg0 + 0x30B8);
-        *(Obj657618 **)(arg0 + 0x30B8) = 0;
+    if (((Obj657618 *)((ReleaseMenu *)arg0)->unk30B8) != 0) {
+        delete ((Obj657618 *)((ReleaseMenu *)arg0)->unk30B8);
+        *(Obj657618 **)((u8 *)&((ReleaseMenu *)arg0)->unk30B8) = 0;
     }
-    if (*(Obj657618 **)(arg0 + 0x30BC) != 0) {
-        delete *(Obj657618 **)(arg0 + 0x30BC);
-        *(Obj657618 **)(arg0 + 0x30BC) = 0;
+    if (((Obj657618 *)((ReleaseMenu *)arg0)->unk30BC) != 0) {
+        delete ((Obj657618 *)((ReleaseMenu *)arg0)->unk30BC);
+        *(Obj657618 **)((u8 *)&((ReleaseMenu *)arg0)->unk30BC) = 0;
     }
-    if (*(Obj657618 **)(arg0 + 0x30C0) != 0) {
-        delete *(Obj657618 **)(arg0 + 0x30C0);
-        *(Obj657618 **)(arg0 + 0x30C0) = 0;
+    if (((Obj657618 *)((ReleaseMenu *)arg0)->unk30C0) != 0) {
+        delete ((Obj657618 *)((ReleaseMenu *)arg0)->unk30C0);
+        *(Obj657618 **)((u8 *)&((ReleaseMenu *)arg0)->unk30C0) = 0;
     }
 }
 
 /* Starts the entrance to the player release screen. */
 extern "C" void ReleaseMenu_StartEnter(u8 *arg0) {
     fn_1_14348(arg0);
-    (*(VObj64B **)(arg0 + 0x30BC))->vf10(0);
+    (((VObj64B *)((ReleaseMenu *)arg0)->unk30BC))->vf10(0);
 }
 
 /* Refreshes the player release screen. */
 extern "C" void ReleaseMenu_Refresh(u8 *arg0) {
     SeasonScreen_Refresh(arg0);
-    (*(VObj64B **)(arg0 + 0x30BC))->vf10(1);
+    (((VObj64B *)((ReleaseMenu *)arg0)->unk30BC))->vf10(1);
 }
 
 /* Starts leaving the player release screen. */
 extern "C" void ReleaseMenu_StartLeave(u8 *arg0) {
     fn_1_17308(arg0);
-    (*(VObj64B **)(arg0 + 0x30BC))->vf10(0);
+    (((VObj64B *)((ReleaseMenu *)arg0)->unk30BC))->vf10(0);
 }
 #pragma cplusplus reset
 
@@ -401,7 +421,7 @@ void ReleaseMenu_SetStep(void *arg0, int arg1) {
 }
 
 void ReleaseMenu_InstallStepMethod(void *__restrict arg0, Unk435214 arg1) {
-    Unk435214 *__restrict dst = (Unk435214 *)((u8 *)arg0 + 0x2B98);
+    Unk435214 *__restrict dst = (Unk435214 *)(((ReleaseMenu *)arg0)->obj2B98);
     Unk435214 *__restrict src = &arg1;
     dst->unk0 = src->unk0;
     dst->unk4 = src->unk4;
@@ -425,22 +445,22 @@ extern "C" void ReleaseMenu_ResetReleaseSelections(u8 *);
 
 extern "C" void ReleaseMenu_HandleListInput(u8 *arg0) {
     s32 r;
-    if (((Obj65C7E4 *)*(void **)(arg0 + 0x30B4))->vf64() != 0) {
+    if (((Obj65C7E4 *)((ReleaseMenu *)arg0)->unk30B4)->vf64() != 0) {
         return;
     }
     if (Input_IsHelpPressed() != 0) {
         SeasonScreen_OpenHelpOverlay(arg0);
     } else if (Input_IsDeletePressed(0) != 0) {
-        RosterPanel_ShowNextPage(*(void **)(arg0 + 0x30C0));
-    } else if (((Obj65C7E4 *)*(void **)(arg0 + 0x30B4))->vf38() != 0) {
+        RosterPanel_ShowNextPage(((ReleaseMenu *)arg0)->unk30C0);
+    } else if (((Obj65C7E4 *)((ReleaseMenu *)arg0)->unk30B4)->vf38() != 0) {
         if (Input_IsAcceptPressed(0) != 0) {
             ReleaseMenu_ShowReleaseWarning(arg0);
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
         } else if (Input_IsDataPressed(0) != 0) {
-            PlayerCard_ShowById(arg0, ReleaseList_GetSelectedRow(*(void **)(arg0 + 0x30B4))[1]);
+            PlayerCard_ShowById(arg0, ReleaseList_GetSelectedRow(((ReleaseMenu *)arg0)->unk30B4)[1]);
         }
     } else {
-        r = ((s32 (*)(void *))TabbedScrollList_GetHeaderIndex)(*(void **)(arg0 + 0x30B4));
+        r = ((s32 (*)(void *))TabbedScrollList_GetHeaderIndex)(((ReleaseMenu *)arg0)->unk30B4);
         if (r == 0) {
             if (Input_IsAcceptPressed(0) != 0) {
                 ReleaseMenu_ApplyReleases(arg0, 0);
@@ -450,7 +470,7 @@ extern "C" void ReleaseMenu_HandleListInput(u8 *arg0) {
             }
         } else if (r == 1) {
             if (Input_IsAcceptPressed(0) != 0) {
-                if (Menu_IsButtonDisabled(*(void **)(arg0 + 0x30B0)) != 0) {
+                if (Menu_IsButtonDisabled(((ReleaseMenu *)arg0)->unk30B0) != 0) {
                     Sound_PlayEffect(Engine_GetSound(), 0x1003);
                 } else {
                     ReleaseMenu_ResetReleaseSelections(arg0);
@@ -468,15 +488,15 @@ extern "C" void ReleaseMenu_ApplyReleases(u8 *arg0, int arg1) {
     int i;
     cur = Season_GetUserTeam();
     p = arg0;
-    for (i = 0; i < *(s32 *)(arg0 + 0x30A8); i++) {
-        if (*(u8 *)(p + 0x2C94) != 0) {
-            u16 id = *(u16 *)(p + 0x2C82);
+    for (i = 0; i < ((ReleaseMenu *)arg0)->unk30A8; i++) {
+        if (((ReleaseMenu *)p)->unk2C94 != 0) {
+            u16 id = ((ReleaseMenu *)p)->unk2C82;
             if (arg1 != 0) {
                 Season_GetPlayerForgetter()->vf08(id);
                 Roster_DeletePlayer(Roster_GetManager(), id);
             } else {
                 s32 r = Roster_FindPlayer(cur, id);
-                Finance_AddExpense(7, *(u32 *)(p + 0x2C90));
+                Finance_AddExpense(7, ((ReleaseMenu *)p)->unk2C90);
                 Roster_SendToFreeAgents(Roster_GetManager(), (s32)cur, (u32)((u16)r));
             }
         }
@@ -493,34 +513,34 @@ void ReleaseMenu_ShowReleaseWarning(u8 *p) {
     u16 code;
     s32 ok = 1;
     s32 r;
-    e = (u8 *)ReleaseList_GetSelectedRow(*(void **)(p + 0x30B4));
+    e = (u8 *)ReleaseList_GetSelectedRow(((ReleaseMenu *)p)->unk30B4);
     code = *(u16 *)(e + 2);
     r = ReleaseMenu_CheckMinimumPositionCounts(p);
     if (r == 1) {
-        MessageWindow_SetText(*(void **)(p + 0x30B8), Text_GetSeasonText(0x1A, 0), 1);
+        MessageWindow_SetText(((ReleaseMenu *)p)->unk30B8, Text_GetSeasonText(0x1A, 0), 1);
     } else if (r == 2) {
-        MessageWindow_SetText(*(void **)(p + 0x30B8), Text_GetSeasonText(0x1A, 1), 1);
+        MessageWindow_SetText(((ReleaseMenu *)p)->unk30B8, Text_GetSeasonText(0x1A, 1), 1);
     } else if (TradeOffer_HasPlayer((s32)code) != 0) {
-        MessageWindow_SetText(*(void **)(p + 0x30B8), Text_GetSeasonText(0x1A, 2), 1);
+        MessageWindow_SetText(((ReleaseMenu *)p)->unk30B8, Text_GetSeasonText(0x1A, 2), 1);
     } else if (fn_1_591B18((void *)code) != 0) {
-        MessageWindow_SetText(*(void **)(p + 0x30B8), Text_GetSeasonText(0x1A, 3), 1);
+        MessageWindow_SetText(((ReleaseMenu *)p)->unk30B8, Text_GetSeasonText(0x1A, 3), 1);
     } else {
-        *(s32 *)(p + 0x30A0) -= *(s32 *)(e + 0xC);
-        *(s32 *)(p + 0x30A4) -= *(s32 *)(e + 0x10);
-        ((u8 *)ReleaseList_GetSelectedRow(*(void **)(p + 0x30B4)))[0x14] = 1;
+        ((ReleaseMenu *)p)->unk30A0 -= *(s32 *)(e + 0xC);
+        ((ReleaseMenu *)p)->unk30A4 -= *(s32 *)(e + 0x10);
+        ((u8 *)ReleaseList_GetSelectedRow(((ReleaseMenu *)p)->unk30B4))[0x14] = 1;
         ReleaseMenu_RefreshReleaseRows(p);
         ok = 0;
     }
     if (ok != 0) {
-        MessageWindow_Open(*(void **)(p + 0x30B8), 1, 1);
-        ScrollList_SetCursorStill(*(void **)(p + 0x30B4), 1);
+        MessageWindow_Open(((ReleaseMenu *)p)->unk30B8, 1, 1);
+        ScrollList_SetCursorStill(((ReleaseMenu *)p)->unk30B4, 1);
         ReleaseMenu_SetStep(p, 1);
     }
 }
 
 void ReleaseMenu_WaitWarningClosed(u8 *arg0) {
-    if (Window_IsMoving(*(void **)(arg0 + 0x30B8)) == 0) {
-        ScrollList_SetCursorStill(*(void **)(arg0 + 0x30B4), 0);
+    if (Window_IsMoving(((ReleaseMenu *)arg0)->unk30B8) == 0) {
+        ScrollList_SetCursorStill(((ReleaseMenu *)arg0)->unk30B4, 0);
         ReleaseMenu_SetStep(arg0, 0);
     }
 }
@@ -528,15 +548,15 @@ void ReleaseMenu_WaitWarningClosed(u8 *arg0) {
 /* Checks whether releasing a player would leave too few pitchers or fielders. */
 s32 ReleaseMenu_CheckMinimumPositionCounts(u8 *p) {
     void *ReleaseList_GetRowCount(u8 *arg0);
-    u16 code = ReleaseList_GetSelectedRow(*(void **)(p + 0x30B4))[1];
-    u8 flag = *(u8 *)ReleaseList_GetSelectedRow(*(void **)(p + 0x30B4));
+    u16 code = ReleaseList_GetSelectedRow(((ReleaseMenu *)p)->unk30B4)[1];
+    u8 flag = *(u8 *)ReleaseList_GetSelectedRow(((ReleaseMenu *)p)->unk30B4);
     u8 kind = PackedPlayer_GetMainPosition(PlayerTable_GetById(code));
-    s32 n = (s32)ReleaseList_GetRowCount(*(u8 **)(p + 0x30B4));
+    s32 n = (s32)ReleaseList_GetRowCount(((u8 *)((ReleaseMenu *)p)->unk30B4));
     s32 a = 0;
     s32 b = 0;
     s32 i;
     for (i = 0; i < n; i++) {
-        u8 *e = (u8 *)ReleaseList_GetRow(*(u8 **)(p + 0x30B4), i);
+        u8 *e = (u8 *)ReleaseList_GetRow(((u8 *)((ReleaseMenu *)p)->unk30B4), i);
         if (e[0] == 0) {
             s32 x = PackedPlayer_GetMainPosition(PlayerTable_GetById(*(u16 *)(e + 2))) == 1;
             if (x) a++;
@@ -635,13 +655,13 @@ void ReleaseMenu_RefreshConfirmButton(u8 *arg0) {
     int i;
     int flag = 1;
     u8 *p = arg0;
-    for (i = 0; i < *(s32 *)(arg0 + 0x30A8); i++) {
-        if (*(u8 *)(p + 0x2C94) != 0) {
+    for (i = 0; i < ((ReleaseMenu *)arg0)->unk30A8; i++) {
+        if (((ReleaseMenu *)p)->unk2C94 != 0) {
             flag = 0;
         }
         p += 0x18;
     }
-    Menu_SetButtonDisabled(*(void **)(arg0 + 0x30B0), flag);
+    Menu_SetButtonDisabled(((ReleaseMenu *)arg0)->unk30B0, flag);
 }
 
 /* Clears all release selections and refreshes starting budget values. */
@@ -649,12 +669,12 @@ void ReleaseMenu_RefreshConfirmButton(u8 *arg0) {
 void ReleaseMenu_ResetReleaseSelections(u8 *arg0) {
     u8 *p = arg0;
     int i;
-    for (i = 0; i < *(s32 *)(arg0 + 0x30A8); i++) {
-        *(u8 *)(p + 0x2C94) = 0;
+    for (i = 0; i < ((ReleaseMenu *)arg0)->unk30A8; i++) {
+        ((ReleaseMenu *)p)->unk2C94 = 0;
         p += 0x18;
     }
-    *(s32 *)(arg0 + 0x30A4) = Finance_GetMoney();
-    *(s32 *)(arg0 + 0x30A0) = Finance_CalcPayroll();
+    ((ReleaseMenu *)arg0)->unk30A4 = Finance_GetMoney();
+    ((ReleaseMenu *)arg0)->unk30A0 = Finance_CalcPayroll();
     ReleaseMenu_RefreshReleaseRows(arg0);
 }
 #pragma cplusplus on

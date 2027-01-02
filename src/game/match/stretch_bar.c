@@ -320,13 +320,45 @@ extern "C" void Picture_GetLocalRect(void);
 #pragma opt_strength_reduction reset
 #pragma cplusplus reset
 
+typedef struct StretchBar {
+    /* 0000 */ void *unk0;
+    /* 0004 */ u8 pad4[0xF0];
+    /* 00F4 */ void *unkF4;
+    /* 00F8 */ s32 unkF8;
+    /* 00FC */ s32 unkFC;
+    /* 0100 */ s32 unk100;
+    /* 0104 */ u8 pad104[0x4];
+    /* 0108 */ s16 unk108;
+    /* 010A */ s16 unk10A;
+    /* 010C */ s16 unk10C;
+    /* 010E */ s16 unk10E;
+    /* 0110 */ u8 pad110[0x2];
+    /* 0112 */ s16 unk112;
+    /* 0114 */ void *unk114;
+    /* 0118 */ void *unk118;
+    /* 011C */ void *unk11C;
+    /* 0120 */ u8 pad120[0x8];
+    /* 0128 */ s32 unk128;
+    /* 012C */ void *unk12C;
+    /* 0130 */ s32 unk130;
+    /* 0134 */ void *unk134;
+    /* 0138 */ u8 obj138[0x4];
+    /* 013C */ void *unk13C;
+    /* 0140 */ f32 unk140;
+    /* 0144 */ f32 unk144;
+    /* 0148 */ f32 unk148;
+    /* 014C */ f32 unk14C;
+    /* 0150 */ s32 unk150;
+    /* 0154 */ f32 unk154;
+    /* 0158 */ f32 unk158;
+} StretchBar;
 extern void *lbl_1_data_61320[];
 void *StretchBar_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        M2C_FIELD(arg0, void **, 0) = lbl_1_data_61320;
-        if (M2C_FIELD(arg0, void **, 0xF4) != 0) {
-            Memory_DeleteArray(M2C_FIELD(arg0, void **, 0xF4));
-            M2C_FIELD(arg0, void **, 0xF4) = 0;
+        ((StretchBar *)arg0)->unk0 = lbl_1_data_61320;
+        if (((StretchBar *)arg0)->unkF4 != 0) {
+            Memory_DeleteArray(((StretchBar *)arg0)->unkF4);
+            ((StretchBar *)arg0)->unkF4 = 0;
         }
         Picture_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -361,38 +393,38 @@ extern "C" void *StretchBar_New(void *arg0) {
 }
 
 extern "C" s32 StretchBar_Init(u8 *arg0) {
-    void *old = *(void **)(arg0 + 0xF4);
+    void *old = ((StretchBar *)arg0)->unkF4;
     if (old != 0) {
         if (old != 0) {
             Memory_DeleteArray(old);
-            *(void **)(arg0 + 0xF4) = 0;
+            ((StretchBar *)arg0)->unkF4 = 0;
         }
-        *(void **)(arg0 + 0xF4) = 0;
+        ((StretchBar *)arg0)->unkF4 = 0;
     }
-    *(s32 *)(arg0 + 0xF8) = 3;
-    *(void **)(arg0 + 0xF4) = Memory_NewArrayInHeap((*(s32 *)(arg0 + 0xF8) + 1) * 0x1C, 1);
-    if (*(void **)(arg0 + 0xF4) == 0) {
+    ((StretchBar *)arg0)->unkF8 = 3;
+    ((StretchBar *)arg0)->unkF4 = Memory_NewArrayInHeap((((StretchBar *)arg0)->unkF8 + 1) * 0x1C, 1);
+    if (((StretchBar *)arg0)->unkF4 == 0) {
         return 0;
     }
-    memset(*(void **)(arg0 + 0xF4), 0, (*(s32 *)(arg0 + 0xF8) + 1) * 0x1C);
+    memset(((StretchBar *)arg0)->unkF4, 0, (((StretchBar *)arg0)->unkF8 + 1) * 0x1C);
     memset(arg0 + 0xFC, 0, 0x2C);
     memset(arg0 + 0x128, 0, 8);
     memset(arg0 + 0x130, 0, 8);
-    *(s32 *)(arg0 + 0xFC) = 0x53555246; /* "SURF" */
-    *(s32 *)(arg0 + 0x100) = 0x2C;
-    *(s16 *)(arg0 + 0x108) = 0;
-    *(s16 *)(arg0 + 0x10A) = 0;
-    *(s16 *)(arg0 + 0x10C) = 100;
-    *(s16 *)(arg0 + 0x10E) = 100;
-    *(void **)(arg0 + 0x114) = *(void **)(arg0 + 0xF4);
-    *(s16 *)(arg0 + 0x112) = *(s32 *)(arg0 + 0xF8);
-    *(void **)(arg0 + 0x118) = arg0 + 0x128;
-    *(void **)(arg0 + 0x11C) = arg0 + 0x130;
+    ((StretchBar *)arg0)->unkFC = 0x53555246; /* "SURF" */
+    ((StretchBar *)arg0)->unk100 = 0x2C;
+    ((StretchBar *)arg0)->unk108 = 0;
+    ((StretchBar *)arg0)->unk10A = 0;
+    ((StretchBar *)arg0)->unk10C = 100;
+    ((StretchBar *)arg0)->unk10E = 100;
+    ((StretchBar *)arg0)->unk114 = ((StretchBar *)arg0)->unkF4;
+    ((StretchBar *)arg0)->unk112 = ((StretchBar *)arg0)->unkF8;
+    ((StretchBar *)arg0)->unk118 = arg0 + 0x128;
+    ((StretchBar *)arg0)->unk11C = arg0 + 0x130;
     Picture_SetData(arg0, arg0 + 0xFC);
-    *(s32 *)(arg0 + 0x128) = 1;
-    *(void **)(arg0 + 0x12C) = arg0 + 0x138;
-    *(s32 *)(arg0 + 0x130) = 1;
-    *(void **)(arg0 + 0x134) = arg0 + 0x13C;
+    ((StretchBar *)arg0)->unk128 = 1;
+    ((StretchBar *)arg0)->unk12C = ((StretchBar *)arg0)->obj138;
+    ((StretchBar *)arg0)->unk130 = 1;
+    ((StretchBar *)arg0)->unk134 = (u8 *)&((StretchBar *)arg0)->unk13C;
     return 1;
 }
 
@@ -460,25 +492,25 @@ void StretchBar_SetPictures(void *arg0, void *arg1, void *arg2, void *arg3) {
 #pragma use_lmw_stmw reset
 
 void StretchBar_SetPalette(u8 *arg0, s32 file, u32 offset) {
-    *(void **)(arg0 + 0x13C) = FileData_LoadPalette(file, offset);
-    *(s32 *)(arg0 + 0x130) = 1;
-    *(void **)(arg0 + 0x134) = arg0 + 0x13C;
+    ((StretchBar *)arg0)->unk13C = FileData_LoadPalette(file, offset);
+    ((StretchBar *)arg0)->unk130 = 1;
+    ((StretchBar *)arg0)->unk134 = arg0 + 0x13C;
 }
 
 void StretchBar_SetWidth(void *arg0, f32 arg1) {
-    f32 t = M2C_FIELD(arg0, f32 *, 0x140);
-    t += M2C_FIELD(arg0, f32 *, 0x148);
+    f32 t = ((StretchBar *)arg0)->unk140;
+    t += ((StretchBar *)arg0)->unk148;
     if (arg1 < t) return;
-    if (M2C_FIELD(arg0, s32 *, 0x150) != 0) return;
-    M2C_FIELD(arg0, f32 *, 0x154) = arg1 - t;
+    if (((StretchBar *)arg0)->unk150 != 0) return;
+    ((StretchBar *)arg0)->unk154 = arg1 - t;
     StretchBar_Layout(arg0);
 }
 
 void StretchBar_SetHeight(void *arg0, f32 arg1) {
-    f32 t = M2C_FIELD(arg0, f32 *, 0x144);
-    t += M2C_FIELD(arg0, f32 *, 0x14C);
-    if (!(arg1 < t) && M2C_FIELD(arg0, s32 *, 0x150) == 1) {
-        M2C_FIELD(arg0, f32 *, 0x158) = arg1 - t;
+    f32 t = ((StretchBar *)arg0)->unk144;
+    t += ((StretchBar *)arg0)->unk14C;
+    if (!(arg1 < t) && ((StretchBar *)arg0)->unk150 == 1) {
+        ((StretchBar *)arg0)->unk158 = arg1 - t;
         StretchBar_Layout(arg0);
     }
 }

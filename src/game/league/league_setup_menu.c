@@ -41,18 +41,37 @@
 
 /* League Setup Menu: 0x2C30 bytes. */
 typedef struct LeagueSetupMenu {
-    u8 pad0[0x2BA8];
+    /* 0000 */ u8 pad0[0x2BA4];
+    /* 2BA4 */ s32 unk2BA4;
     /* 2BA8 */ s32 unk2BA8;
     /* 2BAC */ s32 selected;
-    u8 pad2BB0[0xC];
+    /* 2BB0 */ s32 unk2BB0;
+    /* 2BB4 */ s32 unk2BB4;
+    /* 2BB8 */ s32 unk2BB8;
     /* 2BBC */ void *window;
-    u8 pad2BC0[0x18];
+    /* 2BC0 */ s32 unk2BC0;
+    /* 2BC4 */ s32 unk2BC4;
+    /* 2BC8 */ s32 unk2BC8;
+    /* 2BCC */ s32 unk2BCC;
+    /* 2BD0 */ s32 unk2BD0;
+    /* 2BD4 */ s32 unk2BD4;
     /* 2BD8 */ void *leagueNumberInput;
     /* 2BDC */ void *helpBox;
-    u8 pad2BE0[0x4];
+    /* 2BE0 */ s32 unk2BE0;
     /* 2BE4 */ void *cursorFrame;
     /* 2BE8 */ s32 unk2BE8;
-    u8 pad2BEC[0x30];
+    /* 2BEC */ s32 unk2BEC;
+    /* 2BF0 */ s32 unk2BF0;
+    /* 2BF4 */ s32 unk2BF4;
+    /* 2BF8 */ s32 unk2BF8;
+    /* 2BFC */ s32 unk2BFC;
+    /* 2C00 */ s32 unk2C00;
+    /* 2C04 */ s32 unk2C04;
+    /* 2C08 */ s32 unk2C08;
+    /* 2C0C */ s32 unk2C0C;
+    /* 2C10 */ s32 unk2C10;
+    /* 2C14 */ s32 unk2C14;
+    /* 2C18 */ s32 unk2C18;
     /* 2C1C */ void *yesNoWindow;
     /* 2C20 */ u8 isQuitting;
     u8 pad2C21[0xF];
@@ -1086,40 +1105,40 @@ void *LeagueSetupMenu_Create(void *arg0, s32 arg1) {
     extern void *lbl_1_data_12CB48[];
     fn_1_CD830(arg0, 1);
     *(u32 *)arg0 = (u32)((u8 *)lbl_1_data_12CB48);
-    M2C_FIELD(arg0, s32 *, 0x2BA4) = arg1;
+    ((LeagueSetupMenu *)arg0)->unk2BA4 = arg1;
     row = 0;
     last = -1;
-    M2C_FIELD(arg0, s32 *, 0x2BAC) = last;
-    M2C_FIELD(arg0, s32 *, 0x2BA8) = row;
-    M2C_FIELD(arg0, s32 *, 0x2BB0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BB4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BB8) = 0;
+    ((LeagueSetupMenu *)arg0)->selected = last;
+    ((LeagueSetupMenu *)arg0)->unk2BA8 = row;
+    ((LeagueSetupMenu *)arg0)->unk2BB0 = 0;
+    ((LeagueSetupMenu *)arg0)->unk2BB4 = 0;
+    ((LeagueSetupMenu *)arg0)->unk2BB8 = 0;
     M2C_FIELD(arg0, s32 *, 0x2BBC) = 0;
     M2C_FIELD(arg0, s32 *, 0x2BD8) = 0;
     M2C_FIELD(arg0, s32 *, 0x2BDC) = 0;
     M2C_FIELD(arg0, s32 *, 0x2C1C) = 0;
-    M2C_FIELD(arg0, u8 *, 0x2C20) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BE8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BE0) = 0;
+    ((LeagueSetupMenu *)arg0)->isQuitting = 0;
+    ((LeagueSetupMenu *)arg0)->unk2BE8 = 0;
+    ((LeagueSetupMenu *)arg0)->unk2BE0 = 0;
     M2C_FIELD(arg0, s32 *, 0x2BE4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BC0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BC4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BC8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BCC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BD0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BD4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BEC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BF0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BF4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BF8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BFC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C00) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C04) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C08) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C0C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C10) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C18) = 0;
+    ((LeagueSetupMenu *)arg0)->unk2BC0 = 0;
+    ((LeagueSetupMenu *)arg0)->unk2BC4 = 0;
+    ((LeagueSetupMenu *)arg0)->unk2BC8 = 0;
+    ((LeagueSetupMenu *)arg0)->unk2BCC = 0;
+    ((LeagueSetupMenu *)arg0)->unk2BD0 = 0;
+    ((LeagueSetupMenu *)arg0)->unk2BD4 = 0;
+    ((LeagueSetupMenu *)arg0)->unk2BEC = 0;
+    ((LeagueSetupMenu *)arg0)->unk2BF0 = 0;
+    ((LeagueSetupMenu *)arg0)->unk2BF4 = 0;
+    ((LeagueSetupMenu *)arg0)->unk2BF8 = 0;
+    ((LeagueSetupMenu *)arg0)->unk2BFC = 0;
+    ((LeagueSetupMenu *)arg0)->unk2C00 = 0;
+    ((LeagueSetupMenu *)arg0)->unk2C04 = 0;
+    ((LeagueSetupMenu *)arg0)->unk2C08 = 0;
+    ((LeagueSetupMenu *)arg0)->unk2C0C = 0;
+    ((LeagueSetupMenu *)arg0)->unk2C10 = 0;
+    ((LeagueSetupMenu *)arg0)->unk2C14 = 0;
+    ((LeagueSetupMenu *)arg0)->unk2C18 = 0;
     return arg0;
 }
 #pragma pop
@@ -1315,7 +1334,7 @@ extern "C" void LeagueSetupMenu_InitCursor(void *arg0) {
     LeagueSetupMenu_SetSelected(arg0, v, 0);
     p = (u8 *)arg0;
     for (i = 0; i < 2; i++) {
-        (*(Obj3A1048 **)(p + 0x2BE0))->vf10(0);
+        (*(Obj3A1048 **)((u8 *)&((LeagueSetupMenu *)p)->unk2BE0))->vf10(0);
         p += 4;
     }
     LeagueSetupMenu_LoadOptions(arg0);
@@ -1434,7 +1453,7 @@ void LeagueSetupMenu_StoreOptions(void *arg0) {
     s32 n;
     u8 *obj;
     for (i = 0; i < 12; i++) {
-        *q = LeagueSetupMenu_ToSettingValue((s32)arg0, i + 6, LeagueSetupOption_GetValue(*(void **)(p + 0x2BEC)));
+        *q = LeagueSetupMenu_ToSettingValue((s32)arg0, i + 6, LeagueSetupOption_GetValue(*(void **)((u8 *)&((LeagueSetupMenu *)p)->unk2BEC)));
         p += 4;
         q++;
     }
@@ -1530,7 +1549,7 @@ void LeagueSetupMenu_SetStep(void *arg0, int arg1) {
     }
     p = arg0;
     for (i = 0; i < 2; i++) {
-        CursorFrame_SetStill(*(void **)(p + 0x2BE0), v);
+        CursorFrame_SetStill(*(void **)((u8 *)&((LeagueSetupMenu *)p)->unk2BE0), v);
         p += 4;
     }
 }
@@ -1714,10 +1733,10 @@ extern "C" void LeagueSetupMenu_PlaceCursor(void *arg) {
     u8 *self = (u8 *)arg;
     n = LeagueSetupMenu_GetSelectedGroup(self);
     for (s32 i = 0; i < 2; i++) {
-        ((Sprite3AD554 **)(self + 0x2be0))[i]->show(0);
+        ((Sprite3AD554 **)((u8 *)&((LeagueSetupMenu *)self)->unk2BE0))[i]->show(0);
     }
     s32 which[3] = { 0, 1, 1 };
-    obj = ((Sprite3AD554 **)(self + 0x2be0))[which[n]];
+    obj = ((Sprite3AD554 **)((u8 *)&((LeagueSetupMenu *)self)->unk2BE0))[which[n]];
     obj->show(1);
     Pos3AD554 size[3];
     Pos3AD554 pos;
@@ -2047,10 +2066,10 @@ extern "C" void LeagueSetupMenu_WaitSave(void *arg0) {
 }
 #pragma cplusplus reset
 
-s32 LeagueSetupMenu_GetMode(void* arg0) { return *(s32*)((u8*)arg0 + 0x2BA4); }
+s32 LeagueSetupMenu_GetMode(void* arg0) { return ((LeagueSetupMenu *)arg0)->unk2BA4; }
 
 s32 LeagueSetupMenu_GetStep(void *arg0) {
-    return *(s32*)((u8*)arg0 + 0x2BA8);
+    return ((LeagueSetupMenu *)arg0)->unk2BA8;
 }
 
 s32 LeagueSetupMenu_GetSelectedGroup(void *arg0) {

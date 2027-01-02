@@ -22,7 +22,8 @@
 
 /* Line Score: 0x5A0 bytes. */
 typedef struct LineScore {
-    u8 pad0[0x534];
+    /* 0000 */ u8 pad0[0x3D0];
+    /* 03D0 */ u8 obj3D0[0x164];
     /* 534 */ f32 unk534;
     /* 538 */ f32 unk538;
     /* 53C */ f32 unk53C;

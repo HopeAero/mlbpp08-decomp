@@ -228,14 +228,22 @@ extern "C" void *ShiftPanel_New(void *arg0, void *arg1) {
 }
 #pragma cplusplus reset
 
+typedef struct ShiftPanel {
+    /* 0000 */ u8 pad0[0x10];
+    /* 0010 */ u8 obj10[0xE0];
+    /* 00F0 */ u8 objF0[0x100];
+    /* 01F0 */ u8 obj1F0[0x100];
+    /* 02F0 */ u8 obj2F0[0x700];
+    /* 09F0 */ u8 obj9F0[0x4];
+} ShiftPanel;
 /* Frees the panel of the positions of the fielders. */
 void *ShiftPanel_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        __destroy_arr((u8 *)arg0 + 0x9F0, Picture_Destroy, 0x100, 2);
-        __destroy_arr((u8 *)arg0 + 0x2F0, Picture_Destroy, 0x100, 7);
-        Picture_Destroy((u8 *)arg0 + 0x1F0, -1);
-        Picture_Destroy((u8 *)arg0 + 0xF0, -1);
-        Pane_Destroy((u8 *)arg0 + 0x10, -1);
+        __destroy_arr(((ShiftPanel *)arg0)->obj9F0, Picture_Destroy, 0x100, 2);
+        __destroy_arr(((ShiftPanel *)arg0)->obj2F0, Picture_Destroy, 0x100, 7);
+        Picture_Destroy(((ShiftPanel *)arg0)->obj1F0, -1);
+        Picture_Destroy(((ShiftPanel *)arg0)->objF0, -1);
+        Pane_Destroy(((ShiftPanel *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -492,7 +500,7 @@ extern "C" void ShiftPanel_UpdateHelp(void *arg0) {
 #pragma cplusplus on
 /* Shows or hides the panel of the positions of the fielders. */
 extern "C" void ShiftPanel_SetVisible(void *arg0, s32 arg1) {
-    ((VCallObjB0660 *)((u8 *)arg0 + 0x10))->vf10();
+    ((VCallObjB0660 *)(((ShiftPanel *)arg0)->obj10))->vf10();
 }
 #pragma cplusplus reset
 #pragma cplusplus on

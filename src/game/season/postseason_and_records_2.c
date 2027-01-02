@@ -3498,12 +3498,20 @@ int Roster_FillEmptySlot(void *arg0, s32 arg1, void *arg2) {
     return 0;
 }
 
+typedef struct FreeIdList {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ u8 obj10[0x8];
+    /* 0018 */ void *unk18;
+} FreeIdList;
 int FreeIdList_Add(void *arg0, void *arg1) {
     extern void FreeIdList_CopyEntry(void *, void *);
     extern s32 FreeIdList_AddBlock(void *);
-    FreeIdList_CopyEntry(*(char **)((char *)arg0 + 0x18) + *(s32 *)((char *)arg0 + 0xc) * 8 + 0xc, arg1);
-    *(s32 *)((char *)arg0 + 4) += 1;
-    if (++*(s32 *)((char *)arg0 + 0xc) >= 0x696) {
+    FreeIdList_CopyEntry(((char *)((FreeIdList *)arg0)->unk18) + ((FreeIdList *)arg0)->unkC * 8 + 0xc, arg1);
+    ((FreeIdList *)arg0)->unk4 += 1;
+    if (++((FreeIdList *)arg0)->unkC >= 0x696) {
         FreeIdList_AddBlock(arg0);
     }
     return 1;
@@ -3542,19 +3550,19 @@ s32 FreeIdList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)node + 8) = ((FreeIdList *)arg0)->unk18;
+    *(void **)((char *)node + 4) = ((FreeIdList *)arg0)->obj10;
+    *(void **)((char *)((FreeIdList *)arg0)->unk18 + 4) = node;
+    ((FreeIdList *)arg0)->unk18 = node;
+    ((FreeIdList *)arg0)->unk8 += 1;
+    ((FreeIdList *)arg0)->unkC = 0;
     return 1;
 }
 
 #pragma cplusplus on
 extern "C" int FreeIdList_RemoveBlock(void *arg0) {
-    DCF0Obj *node = *(DCF0Obj **)((char *)arg0 + 0x18);
-    if ((void *)node == (char *)arg0 + 0x10) {
+    DCF0Obj *node = ((DCF0Obj *)((FreeIdList *)arg0)->unk18);
+    if ((void *)node == ((FreeIdList *)arg0)->obj10) {
         return 0;
     }
     node->prev->next = node->next;
@@ -3564,8 +3572,8 @@ extern "C" int FreeIdList_RemoveBlock(void *arg0) {
     if (node != 0) {
         node->vf08(1);
     }
-    *(s32 *)((char *)arg0 + 0xc) = 0x695;
-    *(s32 *)((char *)arg0 + 8) -= 1;
+    ((FreeIdList *)arg0)->unkC = 0x695;
+    ((FreeIdList *)arg0)->unk8 -= 1;
     return 1;
 }
 #pragma cplusplus reset
@@ -3573,12 +3581,16 @@ extern "C" int FreeIdList_RemoveBlock(void *arg0) {
 void FreeIdList_CopyEntry(void *, void *);
 void FreeIdList_CopyEntry(void *arg0, void *__restrict arg1) {
     *(u16 *)arg0 = *(u16 *)arg1;
-    *(s32 *)((char *)arg0 + 4) = *(s32 *)((char *)arg1 + 4);
+    ((FreeIdList *)arg0)->unk4 = *(s32 *)((char *)arg1 + 4);
 }
 
+typedef struct DayEvents {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ s32 unk4;
+} DayEvents;
 void DayEvents_Create(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((DayEvents *)arg0)->unk0 = 0;
+    ((DayEvents *)arg0)->unk4 = 0;
 }
 
 s32 *DayEvents_Destroy(s32 *arg0, s32 arg1) {
@@ -3591,8 +3603,8 @@ s32 *DayEvents_Destroy(s32 *arg0, s32 arg1) {
 }
 
 void DayEvents_Clear(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((DayEvents *)arg0)->unk0 = 0;
+    ((DayEvents *)arg0)->unk4 = 0;
 }
 
 void DayEvents_AddUserFlag(u32 *arg0, u32 arg1) {

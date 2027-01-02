@@ -291,13 +291,21 @@ void *PracticeTeamMenu_New(void *arg0) {
     return p;
 }
 
+typedef struct PracticeTeamMenu {
+    /* 0000 */ u8 pad0[0x2938];
+    /* 2938 */ void *unk2938;
+    /* 293C */ s32 unk293C;
+    /* 2940 */ s32 unk2940;
+    /* 2944 */ u8 pad2944[0x4];
+    /* 2948 */ s32 unk2948;
+} PracticeTeamMenu;
 void *PracticeTeamMenu_Create(void *arg0) {
     MenuScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_6F168);
-    *(s32 *)((u8 *)arg0 + 0x2940) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2938) = 0;
-    *(s32 *)((u8 *)arg0 + 0x293C) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2948) = *(u16 *)(Match_GetPracticeSettings() + 6);
+    ((PracticeTeamMenu *)arg0)->unk2940 = 0;
+    *(s32 *)((u8 *)&((PracticeTeamMenu *)arg0)->unk2938) = 0;
+    ((PracticeTeamMenu *)arg0)->unk293C = 0;
+    ((PracticeTeamMenu *)arg0)->unk2948 = *(u16 *)(Match_GetPracticeSettings() + 6);
     return arg0;
 }
 
@@ -551,12 +559,12 @@ extern "C" void PracticeTeamMenu_Release(void *arg0) {
     u8 *p = (u8 *)arg0;
     s32 i;
     for (i = 0; i < 2; i++) {
-        VDelObj *o = *(VDelObj **)(p + 0x2938);
+        VDelObj *o = ((VDelObj *)((PracticeTeamMenu *)p)->unk2938);
         if (o != 0) {
             if (o != 0) {
                 o->vf08(1);
             }
-            *(VDelObj **)(p + 0x2938) = 0;
+            *(VDelObj **)((u8 *)&((PracticeTeamMenu *)p)->unk2938) = 0;
         }
         p += 4;
     }

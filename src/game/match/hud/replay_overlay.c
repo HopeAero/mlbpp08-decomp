@@ -20,7 +20,18 @@
 typedef struct ReplayOverlay {
     u8 pad0[0x38];
     /* 038 */ u32 unk38;
-    u8 pad3C[0x518];
+    /* 003C */ void *unk3C;
+    /* 0040 */ u8 obj40[0x100];
+    /* 0140 */ u8 obj140[0x100];
+    /* 0240 */ u8 obj240[0x100];
+    /* 0340 */ u8 obj340[0x100];
+    /* 0440 */ u8 obj440[0x100];
+    /* 0540 */ s32 unk540;
+    /* 0544 */ s32 unk544;
+    /* 0548 */ f32 unk548;
+    /* 054C */ f32 unk54C;
+    /* 0550 */ u8 unk550;
+    /* 0551 */ u8 pad551[0x3];
     /* 554 */ u32 unk554;
     u8 pad558[0x8];
 } ReplayOverlay;
@@ -190,18 +201,18 @@ extern void ReplayOverlay_Build(void *, s32);
 void *ReplayOverlay_Create(void *arg0, s32 arg1, s32 arg2) {
     UpdateTask_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_AA14);
-    *(s32 *)((u8 *)arg0 + 0x38) = arg2;
-    *(s32 *)((u8 *)arg0 + 0x3C) = 0;
-    __construct_array((u8 *)arg0 + 0x40, Picture_Create, Picture_Destroy, 0x100, 2);
-    Picture_Create((u8 *)arg0 + 0x240);
-    Picture_Create((u8 *)arg0 + 0x340);
-    Picture_Create((u8 *)arg0 + 0x440);
-    *(s32 *)((u8 *)arg0 + 0x540) = 0;
-    *(s32 *)((u8 *)arg0 + 0x544) = 0;
-    *(f32 *)((u8 *)arg0 + 0x548) = 0.0f;
-    *(f32 *)((u8 *)arg0 + 0x54C) = 8.0f;
-    *(u8 *)((u8 *)arg0 + 0x550) = 0;
-    *(s32 *)((u8 *)arg0 + 0x554) = 0;
+    *(s32 *)((u8 *)&((ReplayOverlay *)arg0)->unk38) = arg2;
+    *(s32 *)((u8 *)&((ReplayOverlay *)arg0)->unk3C) = 0;
+    __construct_array(((ReplayOverlay *)arg0)->obj40, Picture_Create, Picture_Destroy, 0x100, 2);
+    Picture_Create(((ReplayOverlay *)arg0)->obj240);
+    Picture_Create(((ReplayOverlay *)arg0)->obj340);
+    Picture_Create(((ReplayOverlay *)arg0)->obj440);
+    ((ReplayOverlay *)arg0)->unk540 = 0;
+    ((ReplayOverlay *)arg0)->unk544 = 0;
+    ((ReplayOverlay *)arg0)->unk548 = 0.0f;
+    ((ReplayOverlay *)arg0)->unk54C = 8.0f;
+    ((ReplayOverlay *)arg0)->unk550 = 0;
+    *(s32 *)((u8 *)&((ReplayOverlay *)arg0)->unk554) = 0;
     ReplayOverlay_Build(arg0, arg1);
     return arg0;
 }
@@ -210,16 +221,16 @@ void *ReplayOverlay_Create(void *arg0, s32 arg1, s32 arg2) {
 /* Frees what is drawn over a replay. */
 extern "C" void *ReplayOverlay_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VCallObj89274 *obj = *(VCallObj89274 **)((char *)arg0 + 0x3C);
+        VCallObj89274 *obj = ((VCallObj89274 *)((ReplayOverlay *)arg0)->unk3C);
         *(void **)arg0 = ((u8 *)lbl_1_data_AA14);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(VCallObj89274 **)((char *)arg0 + 0x3C) = 0;
+            *(VCallObj89274 **)((u8 *)&((ReplayOverlay *)arg0)->unk3C) = 0;
         }
-        Picture_Destroy((char *)arg0 + 0x440, -1);
-        Picture_Destroy((char *)arg0 + 0x340, -1);
-        Picture_Destroy((char *)arg0 + 0x240, -1);
-        __destroy_arr((char *)arg0 + 0x40, (void *)Picture_Destroy, 0x100, 2);
+        Picture_Destroy(((ReplayOverlay *)arg0)->obj440, -1);
+        Picture_Destroy(((ReplayOverlay *)arg0)->obj340, -1);
+        Picture_Destroy(((ReplayOverlay *)arg0)->obj240, -1);
+        __destroy_arr(((ReplayOverlay *)arg0)->obj40, (void *)Picture_Destroy, 0x100, 2);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -233,7 +244,7 @@ extern "C" void ReplayOverlay_Update(u8 *arg0) {
     if (((ReplayOverlay *)arg0)->unk38 == 0) {
         ReplayOverlay_UpdateTitle(arg0);
     }
-    ((VCallObjA9020 *)(arg0 + 0x240))->vf10((((ReplayOverlay *)arg0)->unk554 >> 5) & 1);
+    ((VCallObjA9020 *)(((ReplayOverlay *)arg0)->obj240))->vf10((((ReplayOverlay *)arg0)->unk554 >> 5) & 1);
     ((ReplayOverlay *)arg0)->unk554 = ((ReplayOverlay *)arg0)->unk554 + 1;
 }
 #pragma cplusplus reset
@@ -242,28 +253,28 @@ void ReplayOverlay_Build(void * self_, s32 parent) {
     u8 * self = (u8 *)self_;
     s16 *p;
     s16 *q;
-    if (*(s32 *)(self + 0x38) == 0) {
-        Screen_AttachNode(self + 0x40, (void *)parent);
+    if (((s32)((ReplayOverlay *)self)->unk38) == 0) {
+        Screen_AttachNode(((ReplayOverlay *)self)->obj40, (void *)parent);
         Picture_Load(self + 0x40, FILE_herodemo, 0x400108B0);
-        Node_SetAlpha(self + 0x40, *(f32 *)(self + 0x548));
-        *(void **)(self + 0x3C) = SurfBuilder_Create(0x40);
-        SurfBuilder_AddGroup(*(void **)(self + 0x3C), FILE_herodemo, 0x40010808);
-        Screen_AttachNode(self + 0x140, (void *)parent);
-        Picture_SetData(self + 0x140, SurfBuilder_Build(*(void **)(self + 0x3C), 1));
+        Node_SetAlpha(self + 0x40, ((ReplayOverlay *)self)->unk548);
+        ((ReplayOverlay *)self)->unk3C = SurfBuilder_Create(0x40);
+        SurfBuilder_AddGroup(((ReplayOverlay *)self)->unk3C, FILE_herodemo, 0x40010808);
+        Screen_AttachNode(((ReplayOverlay *)self)->obj140, (void *)parent);
+        Picture_SetData(self + 0x140, SurfBuilder_Build(((ReplayOverlay *)self)->unk3C, 1));
         Pane_SetX(self + 0x140, 800.0f);
     }
-    Screen_AttachNode(self + 0x240, (void *)parent);
-    if (*(u32 *)(self + 0x38) <= 1) {
+    Screen_AttachNode(((ReplayOverlay *)self)->obj240, (void *)parent);
+    if (((ReplayOverlay *)self)->unk38 <= 1) {
         Picture_Load(self + 0x240, FILE_herodemo, 0x40010844);
     } else {
         Picture_Load(self + 0x240, FILE_env_game, 0x40009E24);
     }
-    Screen_AttachNode(self + 0x340, (void *)parent);
+    Screen_AttachNode(((ReplayOverlay *)self)->obj340, (void *)parent);
     Picture_Load(self + 0x340, FILE_env_game, 0x400D7C50);
     p = Layout_GetPlace(FILE_env_game, 0x400D7BA4);
     Pane_SetX(self + 0x340, p[0]);
     Pane_SetY(self + 0x340, p[1]);
-    Screen_AttachNode(self + 0x440, (void *)((self + 0x340)));
+    Screen_AttachNode(((ReplayOverlay *)self)->obj440, (void *)((self + 0x340)));
     Pane_SetRoot(self + 0x440, 0);
     if (Input_GetControllerType(0) == 0) {
         Picture_Load(self + 0x440, FILE_env_common, 0x400A8A94);

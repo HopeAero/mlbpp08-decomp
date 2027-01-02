@@ -371,6 +371,12 @@ extern "C" void *SeasonWork_New(void *arg0) {
 #pragma cplusplus reset
 
 Unk8003E330* SeasonPlayerTables_Create(Unk8003E330* arg0);
+typedef struct SeasonWork {
+    /* 0000 */ u8 pad0[0x44];
+    /* 0044 */ Unk8003E330 *unk44;
+    /* 0048 */ u8 pad48[0x14];
+    /* 005C */ u8 obj5C[0x4];
+} SeasonWork;
 void SeasonWork_CreateParts(void *arg0) {
     Unk8003E330 *p;
     fn_1_63AC80();
@@ -379,8 +385,8 @@ void SeasonWork_CreateParts(void *arg0) {
     if (p != 0) {
         p = SeasonPlayerTables_Create(p);
     }
-    *(Unk8003E330 **)((u8 *)arg0 + 0x44) = p;
-    gSeasonWorkData[0] = (u8 *)arg0 + 0x5C;
+    ((SeasonWork *)arg0)->unk44 = p;
+    gSeasonWorkData[0] = ((SeasonWork *)arg0)->obj5C;
 }
 
 extern u8 lbl_1_data_160060[32];
@@ -396,13 +402,13 @@ void *SeasonWork_Create(void *arg0)
     SeasonDataBase_Create(arg0);
     *(void ***)arg0 = lbl_1_data_1630D4;
     *(LoadState6D2660 *)((u8 *)arg0 + 0x50) = firstState_6D2660;
-    SeasonData_Clear((u8 *)arg0 + 0x5C);
+    SeasonData_Clear(((SeasonWork *)arg0)->obj5C);
     return arg0;
 }
 
 void *SeasonWork_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        SeasonData_Destroy((u8 *)arg0 + 0x5C, -1);
+        SeasonData_Destroy(((SeasonWork *)arg0)->obj5C, -1);
         SeasonDataBase_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -588,11 +594,11 @@ void SeasonWork_FillSave(u8 *arg0, u8 *arg1) {
     sum.unk24_minute = date.minute;
     sum.unk24_second = date.second;
     memcpy(arg1, &sum, 0x60);
-    memcpy(arg1 + 0x60, arg0 + 0x5C, 0x119828);
+    memcpy(arg1 + 0x60, ((SeasonWork *)arg0)->obj5C, 0x119828);
 }
 
 void SeasonWork_TakeSave(u8 *dst, u8 *src) {
-    memcpy(dst + 0x5C, src + 0x60, 0x119828);
+    memcpy(((SeasonWork *)dst)->obj5C, src + 0x60, 0x119828);
 }
 
 typedef struct SeasonTableDesc {

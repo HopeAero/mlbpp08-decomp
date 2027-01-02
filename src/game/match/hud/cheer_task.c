@@ -18,7 +18,9 @@ typedef struct CheerTask {
     /* 38 */ void *unk38;
     /* 3C */ s32 unk3C;
     /* 40 */ u8 unk40;
-    u8 pad41[0x3B];
+    /* 0041 */ u8 pad41[0x3];
+    /* 0044 */ u8 obj44[0x4];
+    /* 0048 */ u8 pad48[0x34];
 } CheerTask;
 /* table file loaded by ShopItem_LoadTable: a header, then 0x16F entries */
 static inline void Call6D2448(Tbl6D2448 *t, s32 i) { t->fn[i](); }
@@ -413,7 +415,7 @@ extern "C" void CheerTask_TryShow(u8 *arg0) {
         e = SeasonCheer_GetPose(SeasonCheer_Get(), p);
         CheerPanel_SetMessage(((CheerTask *)arg0)->unk38, b, SeasonCheer_GetCharacter(SeasonCheer_Get(), p), e, d, c, a);
         ((CheerTask *)arg0)->unk40 = 1;
-        CheerTaskSteps_SetLevelStep((s32 *)(arg0 + 0x44), 0, 2);
+        CheerTaskSteps_SetLevelStep((s32 *)(((CheerTask *)arg0)->obj44), 0, 2);
     }
 }
 #pragma opt_propagation reset
@@ -421,17 +423,17 @@ extern "C" void *lbl_1_data_163230[];
 extern "C" void CheerTaskSteps_Init(s32 *);
 extern "C" void CheerTaskSteps_SetOwner(int *, int);
 extern "C" unsigned char CheerTask_IsShown(char *self) {
-    return *(unsigned char *)(self + 0x40);
+    return *(unsigned char *)((u8 *)&((CheerTask *)self)->unk40);
 }
 
 extern "C" void *CheerTask_Create(void *arg0) {
     char *self = (char *)arg0;
     UpdateTask_Create(self);
     *(void **)self = ((char *)lbl_1_data_163230);
-    *(int *)(self + 0x38) = 0;
-    *(int *)(self + 0x3c) = 0;
-    *(unsigned char *)(self + 0x40) = 0;
-    CheerTaskSteps_Init((s32 *)(self + 0x44));
+    *(int *)((u8 *)&((CheerTask *)self)->unk38) = 0;
+    *(int *)((u8 *)&((CheerTask *)self)->unk3C) = 0;
+    *(unsigned char *)((u8 *)&((CheerTask *)self)->unk40) = 0;
+    CheerTaskSteps_Init((s32 *)(((CheerTask *)self)->obj44));
     CheerTaskSteps_SetOwner((int *)(self + 0x44), (int)self);
     return self;
 }
@@ -440,7 +442,7 @@ extern "C" void *CheerTask_Create(void *arg0) {
 
 void *CheerTask_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        CheerTaskSteps_Destroy((u8 *)arg0 + 0x44, -1);
+        CheerTaskSteps_Destroy(((CheerTask *)arg0)->obj44, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -497,7 +499,7 @@ void CheerTask_RunSteps(u8 *arg0) {
         showSteps[3].run = showStep3;
         lbl_1_bss_23110 = 1;
     }
-    CheerTaskSteps_Run(arg0 + 0x44, showSteps, 4);
+    CheerTaskSteps_Run(((CheerTask *)arg0)->obj44, showSteps, 4);
 }
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
@@ -509,7 +511,7 @@ void CheerTask_RunSteps(u8 *arg0) {
 
 void CheerTaskSteps_Next(void *);
 void CheerTask_StepStart(void *arg0) {
-    CheerTaskSteps_Next((u8 *)arg0 + 0x44);
+    CheerTaskSteps_Next(((CheerTask *)arg0)->obj44);
 }
 
 void fn_1_6D32BC(void) {
@@ -543,15 +545,15 @@ void CheerTask_StepShow(u8 *arg0) {
         pictureSteps[3].run = pictureStep3;
         lbl_1_bss_23111 = 1;
     }
-    CheerTaskSteps_Run(arg0 + 0x44, pictureSteps, 4);
+    CheerTaskSteps_Run(((CheerTask *)arg0)->obj44, pictureSteps, 4);
 }
 #pragma dont_inline reset
 #pragma use_lmw_stmw reset
 #pragma dont_reuse_strings reset
 #pragma pool_data reset
 void CheerTask_StepSetWait(u8 *arg0) {
-    *(s32 *)(arg0 + 0x3C) = 0x3C;
-    CheerTaskSteps_Next(arg0 + 0x44);
+    ((CheerTask *)arg0)->unk3C = 0x3C;
+    CheerTaskSteps_Next(((CheerTask *)arg0)->obj44);
 }
 
 s32 CheerPanel_IsRunning(void *arg0);
@@ -559,7 +561,7 @@ void CheerTask_StepWait(u8 *arg0) {
     if (((CheerTask *)arg0)->unk3C <= 0 && CheerPanel_IsRunning(((CheerTask *)arg0)->unk38) == 0) {
         CheerPanel_Start(((CheerTask *)arg0)->unk38);
         CheerPanel_SetVisible(((CheerTask *)arg0)->unk38, 1);
-        CheerTaskSteps_Next(arg0 + 0x44);
+        CheerTaskSteps_Next(((CheerTask *)arg0)->obj44);
     } else {
         ((CheerTask *)arg0)->unk3C -= 1;
     }
@@ -577,10 +579,10 @@ void CheerTask_StepWaitClose(u8 *arg0) {
     if (Input_IsAcceptPressed(0) != 0 || Input_IsCancelPressed(0) != 0 || Input_IsFinishPressed(0) != 0) {
         if (CheerPanel_IsSlideOver(((CheerTask *)arg0)->unk38) != 0) {
             CheerPanel_Finish(((CheerTask *)arg0)->unk38);
-            CheerTaskSteps_Next(arg0 + 0x44);
+            CheerTaskSteps_Next(((CheerTask *)arg0)->obj44);
         }
     } else if (CheerPanel_IsRunning(((CheerTask *)arg0)->unk38) == 0) {
-        CheerTaskSteps_Next(arg0 + 0x44);
+        CheerTaskSteps_Next(((CheerTask *)arg0)->obj44);
     }
 }
 
@@ -593,7 +595,7 @@ void CheerTask_StepEnd(u8 *arg0) {
     if (CheerPanel_IsRunning(((CheerTask *)arg0)->unk38) == 0) {
         CheerPanel_SetVisible(((CheerTask *)arg0)->unk38, 0);
         ((CheerTask *)arg0)->unk40 = 0;
-        CheerTaskSteps_SetLevelStep((s32 *)(arg0 + 0x44), 0, 1);
+        CheerTaskSteps_SetLevelStep((s32 *)(((CheerTask *)arg0)->obj44), 0, 1);
     }
 }
 

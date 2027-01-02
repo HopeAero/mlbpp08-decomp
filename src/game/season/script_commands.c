@@ -900,6 +900,19 @@ void ScriptCmd_GetCheck(void *, void *);
 
 void ScriptCompare_GetTest(void *, void *);
 
+typedef struct SpeechWindow {
+    /* 0000 */ u8 pad0[0x64];
+    /* 0064 */ s32 unk64;
+    /* 0068 */ s32 unk68;
+    /* 006C */ u8 obj6C[0x120];
+    /* 018C */ u8 obj18C[0x6C];
+    /* 01F8 */ s32 unk1F8;
+    /* 01FC */ s32 unk1FC;
+    /* 0200 */ s32 unk200;
+    /* 0204 */ s32 unk204;
+    /* 0208 */ s32 unk208;
+    /* 020C */ s32 unk20C;
+} SpeechWindow;
 extern void *Script_Create(void *);
 extern void *CardEntryList_Create(void *);
 extern void *lbl_1_data_1527F0[];
@@ -907,23 +920,23 @@ extern void *lbl_1_data_152790[];
 void *SpeechWindow_Create(void *arg0) {
     Script_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_1527F0);
-    *(s32 *)((u8 *)arg0 + 0x64) = 0;
-    *(s32 *)((u8 *)arg0 + 0x68) = 0;
-    CardEntryList_Create((u8 *)arg0 + 0x6C);
-    ListCursor_Create((u8 *)arg0 + 0x18C);
-    *(s32 *)((u8 *)arg0 + 0x1F8) = 0;
-    *(s32 *)((u8 *)arg0 + 0x1FC) = 0;
-    *(s32 *)((u8 *)arg0 + 0x200) = 0;
-    *(s32 *)((u8 *)arg0 + 0x204) = 0;
-    *(s32 *)((u8 *)arg0 + 0x208) = 0;
-    *(s32 *)((u8 *)arg0 + 0x20C) = 0;
+    ((SpeechWindow *)arg0)->unk64 = 0;
+    ((SpeechWindow *)arg0)->unk68 = 0;
+    CardEntryList_Create(((SpeechWindow *)arg0)->obj6C);
+    ListCursor_Create(((SpeechWindow *)arg0)->obj18C);
+    ((SpeechWindow *)arg0)->unk1F8 = 0;
+    ((SpeechWindow *)arg0)->unk1FC = 0;
+    ((SpeechWindow *)arg0)->unk200 = 0;
+    ((SpeechWindow *)arg0)->unk204 = 0;
+    ((SpeechWindow *)arg0)->unk208 = 0;
+    ((SpeechWindow *)arg0)->unk20C = 0;
     return arg0;
 }
 
 void *SpeechWindow_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        ListCursor_Destroy((u8 *)arg0 + 0x18C, -1);
-        CardEntryList_Destroy((u8 *)arg0 + 0x6C, -1);
+        ListCursor_Destroy(((SpeechWindow *)arg0)->obj18C, -1);
+        CardEntryList_Destroy(((SpeechWindow *)arg0)->obj6C, -1);
         Script_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -1019,12 +1032,25 @@ s32 ScriptCmd_IsAcceptPressed(void) {
     return 0;
 }
 
+typedef struct ScriptCmd {
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ s32 unk38;
+    /* 003C */ u8 pad3C[0x28];
+    /* 0064 */ void *unk64;
+    /* 0068 */ void *unk68;
+    /* 006C */ u8 obj6C[0x120];
+    /* 018C */ u8 obj18C[0x6C];
+    /* 01F8 */ s32 unk1F8;
+    /* 01FC */ s32 unk1FC;
+    /* 0200 */ u8 pad200[0xC];
+    /* 020C */ s32 unk20C;
+} ScriptCmd;
 #pragma cplusplus on
 extern "C" s32 ScriptCmd_IsCallOver(u8 *arg0) {
-    if ((*(Cls5E4600 **)(arg0 + 0x64))->vf15C() == 0) {
+    if ((((Cls5E4600 *)((ScriptCmd *)arg0)->unk64))->vf15C() == 0) {
         return 0;
     }
-    (*(Cls5E4600 **)(arg0 + 0x64))->vf158();
+    (((Cls5E4600 *)((ScriptCmd *)arg0)->unk64))->vf158();
     return 1;
 }
 #pragma cplusplus reset
@@ -1037,11 +1063,11 @@ void fn_1_5E466C(void) {
 #pragma cplusplus on
 extern "C" s32 ScriptCmd_WaitInsert(u8 *arg0) {
     s32 done;
-    if ((*(Cls5E4670 **)(arg0 + 0x64))->vf14C() == 0) {
+    if ((((Cls5E4670 *)((ScriptCmd *)arg0)->unk64))->vf14C() == 0) {
         return 0;
     }
     done = 0;
-    if ((*(Cls5E4670 **)(arg0 + 0x64))->vf154() == 0) {
+    if ((((Cls5E4670 *)((ScriptCmd *)arg0)->unk64))->vf154() == 0) {
         done = 1;
     } else {
         TextWindow_SetWaiting(((void *(*)(void *))Script_GetWindow)(arg0), 1);
@@ -1054,8 +1080,8 @@ extern "C" s32 ScriptCmd_WaitInsert(u8 *arg0) {
         }
     }
     if (done) {
-        if ((*(Cls5E4670 **)(arg0 + 0x64))->vf150() != 0) {
-            (*(Cls5E4670 **)(arg0 + 0x64))->vf134();
+        if ((((Cls5E4670 *)((ScriptCmd *)arg0)->unk64))->vf150() != 0) {
+            (((Cls5E4670 *)((ScriptCmd *)arg0)->unk64))->vf134();
             return 0;
         }
         return 1;
@@ -1075,15 +1101,15 @@ void fn_1_5E47BC(void) {
 
 #pragma cplusplus on
 extern "C" void ScriptCmd_IsInsertIdle(u8 *arg0) {
-    (*(Cls5E4600 **)(arg0 + 0x64))->vf14C();
+    (((Cls5E4600 *)((ScriptCmd *)arg0)->unk64))->vf14C();
 }
 
 extern "C" s32 ScriptCmd_IsPlaceLoaded(u8 *arg0) {
-    if (SpeechFiles_AreLoaded(*(void **)(arg0 + 0x68)) == 0) {
+    if (SpeechFiles_AreLoaded(((ScriptCmd *)arg0)->unk68) == 0) {
         return 0;
     }
-    (*(Cls5E4CC0 **)(arg0 + 0x64))->vf10C(Script_GetArg(arg0, 1));
-    SpeechFiles_FreeOldest(*(void **)(arg0 + 0x68));
+    (((Cls5E4CC0 *)((ScriptCmd *)arg0)->unk64))->vf10C(Script_GetArg(arg0, 1));
+    SpeechFiles_FreeOldest(((ScriptCmd *)arg0)->unk68);
     return 1;
 }
 
@@ -1099,21 +1125,21 @@ s32 ScriptCmd_UpdateChoice(u8 *self) {
     if (((s32 (*)(s32))Input_IsAcceptPressed)(0)) {
         s32 x;
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
-        ((void (*)(void *, s32))Script_Jump)(self, *((s32 *(*)(void *, s32))ScriptChoiceList_GetJump)(self + 0x6C, ((s32 (*)(void *))ListCursor_GetIndex)(self + 0x18C)));
+        ((void (*)(void *, s32))Script_Jump)(self, *((s32 *(*)(void *, s32))ScriptChoiceList_GetJump)(((ScriptCmd *)self)->obj6C, ((s32 (*)(void *))ListCursor_GetIndex)(((ScriptCmd *)self)->obj18C)));
         ((void (*)(void *, s32))TextWindow_SetSpeed)(((void *(*)(void *))Script_GetWindow)(self), 0);
         ((void (*)(void *, s32))TextWindow_SetWaitMarkEnabled)(((void *(*)(void *))Script_GetWindow)(self), 1);
         ((void (*)(void *, s32))TextWindow_ShowChoiceBar)(((void *(*)(void *))Script_GetWindow)(self), 0);
-        x = *(s32 *)(self + 0x20C);
+        x = ((ScriptCmd *)self)->unk20C;
         if (x > 0) {
             x = x - 1;
-            *(s32 *)(self + 0x20C) = x > 0 ? x : 0;
+            ((ScriptCmd *)self)->unk20C = x > 0 ? x : 0;
         }
         ((void (*)(void *))CardEntryList_Clear)(self + 0x6C);
         return 1;
     }
     if (((s32 (*)(s32, s32))Input_IsRepeating)(0, 0)) {
         if (((void *(*)(void))TalkLog_Get)() && ((s32 (*)(void *))TalkLog_IsVisible)(((void *(*)(void))TalkLog_Get)())) return 0;
-        if (((s32 (*)(void *))ListCursor_MoveUp)(self + 0x18C)) {
+        if (((s32 (*)(void *))ListCursor_MoveUp)(((ScriptCmd *)self)->obj18C)) {
             u8 v;
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
             v = ((s32 (*)(void *))ListCursor_GetIndex)(self + 0x18C);
@@ -1121,7 +1147,7 @@ s32 ScriptCmd_UpdateChoice(u8 *self) {
         }
     } else if (((s32 (*)(s32, s32))Input_IsRepeating)(0, 1)) {
         if (((void *(*)(void))TalkLog_Get)() && ((s32 (*)(void *))TalkLog_IsVisible)(((void *(*)(void))TalkLog_Get)())) return 0;
-        if (((s32 (*)(void *))ListCursor_MoveDown)(self + 0x18C)) {
+        if (((s32 (*)(void *))ListCursor_MoveDown)(((ScriptCmd *)self)->obj18C)) {
             u8 v;
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
             v = ((s32 (*)(void *))ListCursor_GetIndex)(self + 0x18C);
@@ -1226,8 +1252,8 @@ extern "C" void fn_1_5E4C78(u8 *arg0) {
 
 #pragma cplusplus on
 extern "C" void ScriptCmd_LoadPlace(u8 *arg0) {
-    s32 r = (*(Cls5E4CC0 **)(arg0 + 0x64))->vf170(Script_GetArg(arg0, 1));
-    SpeechFiles_Request(*(void **)(arg0 + 0x68), (u32 *)r);
+    s32 r = (((Cls5E4CC0 *)((ScriptCmd *)arg0)->unk64))->vf170(Script_GetArg(arg0, 1));
+    SpeechFiles_Request(((ScriptCmd *)arg0)->unk68, (u32 *)r);
     Script_SetWaiting(arg0, 1);
 }
 #pragma cplusplus reset
@@ -1236,7 +1262,7 @@ extern "C" void ScriptCmd_LoadPlace(u8 *arg0) {
 extern "C" void ScriptCmd_ShowSpeaker(u8 *arg0) {
     s32 a = Script_GetArg(arg0, 2);
     s32 b = Script_GetArg(arg0, 1);
-    (*(Cls5E54C4 **)(arg0 + 0x64))->vfF0(b, a);
+    (((Cls5E54C4 *)((ScriptCmd *)arg0)->unk64))->vfF0(b, a);
 }
 #pragma cplusplus reset
 
@@ -1258,7 +1284,7 @@ extern "C" void fn_1_5E4DCC(u8 *arg0) {
 extern "C" void ScriptCmd_SetSpeaker(u8 *arg0) {
     s32 a = Script_GetArg(arg0, 2);
     s32 b = Script_GetArg(arg0, 1);
-    (*(Cls5E54C4 **)(arg0 + 0x64))->vfF8(b, a);
+    (((Cls5E54C4 *)((ScriptCmd *)arg0)->unk64))->vfF8(b, a);
 }
 #pragma cplusplus reset
 
@@ -1303,7 +1329,7 @@ const Tbl5E4C14 lbl_1_rodata_3D89C = { { 15393, 15374, 15385 } };
 extern "C" void ScriptCmd_FadeOut(u8 *arg0) {
     s32 a = Script_GetArg(arg0, 1);
     s32 b = Script_GetArg(arg0, 2);
-    (*(VObj5E50D0 **)(arg0 + 0x64))->vf124((f32)a / 10.0f, lbl_1_bss_206C0 + b * 16);
+    (((VObj5E50D0 *)((ScriptCmd *)arg0)->unk64))->vf124((f32)a / 10.0f, lbl_1_bss_206C0 + b * 16);
     Script_SetWaiting(arg0, 1);
 }
 #pragma cplusplus reset
@@ -1316,7 +1342,7 @@ void fn_1_5E50CC(void) {
 extern "C" void ScriptCmd_FadeIn(u8 *arg0) {
     s32 a = Script_GetArg(arg0, 1);
     s32 b = Script_GetArg(arg0, 2);
-    (*(VObj5E50D0 **)(arg0 + 0x64))->vf120((f32)a / 10.0f, lbl_1_bss_206C0 + b * 16);
+    (((VObj5E50D0 *)((ScriptCmd *)arg0)->unk64))->vf120((f32)a / 10.0f, lbl_1_bss_206C0 + b * 16);
     Script_SetWaiting(arg0, 1);
 }
 #pragma cplusplus reset
@@ -1357,7 +1383,7 @@ void ScriptCmd_Wait(u8 *arg0) {
 }
 
 void ScriptCmd_WaitChoice(u8 *arg0) {
-    if (*(s32 *)(arg0 + 0x20C) == 0) {
+    if (((ScriptCmd *)arg0)->unk20C == 0) {
         Script_Advance(arg0, 1);
     } else {
         Script_SetWaiting(arg0, 1);
@@ -1393,7 +1419,7 @@ void ScriptCmd_Jump(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void ScriptCmd_StartCall(u8 *arg0) {
-    (*(Cls5E53C8 **)(arg0 + 0x64))->vf128(Script_GetArg(arg0, 1));
+    (((Cls5E53C8 *)((ScriptCmd *)arg0)->unk64))->vf128(Script_GetArg(arg0, 1));
     Script_SetWaiting(arg0, 1);
 }
 #pragma cplusplus reset
@@ -1401,7 +1427,7 @@ void fn_1_5E541C(void) {}
 
 #pragma cplusplus on
 extern "C" void ScriptCmd_PushInsert(u8 *arg0) {
-    (*(Cls5E4ECC **)(arg0 + 0x64))->vf12C(Script_GetArg(arg0, 1));
+    (((Cls5E4ECC *)((ScriptCmd *)arg0)->unk64))->vf12C(Script_GetArg(arg0, 1));
     Script_SetWaiting(arg0, 1);
 }
 #pragma cplusplus reset
@@ -1410,7 +1436,7 @@ void fn_1_5E5474(void) {}
 
 #pragma cplusplus on
 extern "C" void ScriptCmd_CloseInsert(u8 *arg0) {
-    (*(Cls5E4ECC **)(arg0 + 0x64))->vf130();
+    (((Cls5E4ECC *)((ScriptCmd *)arg0)->unk64))->vf130();
     Script_SetWaiting(arg0, 1);
 }
 #pragma cplusplus reset
@@ -1428,7 +1454,7 @@ extern "C" void fn_1_5E54C4(u8 *arg0) {
 #pragma cplusplus reset
 
 void ScriptCmd_BeginChoice(u8 *arg0) {
-    *(s32 *)(arg0 + 0x20c) += 1;
+    ((ScriptCmd *)arg0)->unk20C += 1;
     TextWindow_SetSpeed(Script_GetWindow(arg0), 4);
     TextWindow_SetWaitMarkEnabled(Script_GetWindow(arg0), 0);
     fn_1_5E4E9C(arg0);
@@ -1466,7 +1492,7 @@ struct O5E5594 { virtual void v0(); virtual void v1(); virtual void v2(); virtua
 #pragma dont_inline on
 extern "C" void ScriptCmd_AddChoice(u8 *self) {
     if (((s32 (*)(void *))TextWindow_GetState)(((void *(*)(void *))Script_GetWindow)(self)) == 1) return;
-    if (*(s32 *)(self + 0x20C) == 0) {
+    if (((ScriptCmd *)self)->unk20C == 0) {
         while (((u32 (*)(void *, s32))Script_GetArg)(self, 0) != 0x23) {
             ((void (*)(void *))Script_ReadCommand)(self);
             ((void (*)(void *, s32))Script_Advance)(self, ((s32 (*)(void *))ScriptCmd_GetArgCount)(&gScriptCommands[((s32 (*)(void *))Script_GetCommand)(self)]) + 1);
@@ -1474,10 +1500,10 @@ extern "C" void ScriptCmd_AddChoice(u8 *self) {
     } else {
         s32 x;
         s32 v;
-        if (*(s32 *)(self + 0x1F8) == 0) ((void (*)(void *))CardEntryList_Clear)(self + 0x6C);
-        *(s32 *)(self + 0x1F8) = *(s32 *)(self + 0x1F8) + 1;
+        if (((ScriptCmd *)self)->unk1F8 == 0) ((void (*)(void *))CardEntryList_Clear)(((ScriptCmd *)self)->obj6C);
+        ((ScriptCmd *)self)->unk1F8 = ((ScriptCmd *)self)->unk1F8 + 1;
         x = ((s32 (*)(void *))Script_GetPosition)(self);
-        ((void (*)(void *, s32 *))CardEntryList_Add)(self + 0x6C, &x);
+        ((void (*)(void *, s32 *))CardEntryList_Add)(((ScriptCmd *)self)->obj6C, &x);
         v = ((s32 (*)(void *, s32))Script_GetText)(self, ((s32 (*)(void *, s32))Script_GetArg)(self, 1));
         ((void (*)(void *, s32, s32, s32, s32))TextWindow_SetText)(((void *(*)(void *))Script_GetWindow)(self), v, 0x1F, 1, 0);
         ((void (*)(void *))Script_SkipCommand)(self);
@@ -1487,15 +1513,15 @@ extern "C" void ScriptCmd_AddChoice(u8 *self) {
         } else {
             u8 n;
             ((void (*)(void *, s32))fn_1_5E6D10)(self, 0);
-            ((void (*)(void *, s32))ListCursor_SetOrientation)(self + 0x18C, 0);
-            ((void (*)(void *, s32))ListCursor_SetCount)(self + 0x18C, *(s32 *)(self + 0x1F8));
-            ((void (*)(void *, s32))ListCursor_SetColumns)(self + 0x18C, *(s32 *)(self + 0x1F8));
+            ((void (*)(void *, s32))ListCursor_SetOrientation)(((ScriptCmd *)self)->obj18C, 0);
+            ((void (*)(void *, s32))ListCursor_SetCount)(self + 0x18C, ((ScriptCmd *)self)->unk1F8);
+            ((void (*)(void *, s32))ListCursor_SetColumns)(self + 0x18C, ((ScriptCmd *)self)->unk1F8);
             ((void (*)(void *, s32))ListCursor_SetIndex)(self + 0x18C, 0);
             n = ((s32 (*)(void *))ListCursor_GetIndex)(self + 0x18C);
             ((void (*)(void *, s32))TextWindow_SetChoiceRow)(((void *(*)(void *))Script_GetWindow)(self), n);
-            (*(O5E5594 **)(self + 0x64))->v64();
+            (((O5E5594 *)((ScriptCmd *)self)->unk64))->v64();
             ((void (*)(void *))Script_SkipCommand)(self);
-            *(s32 *)(self + 0x1F8) = 0;
+            ((ScriptCmd *)self)->unk1F8 = 0;
         }
     }
 }
@@ -1507,7 +1533,7 @@ void ScriptCmd_EndChoice(void *arg0) {
 }
 
 void ScriptCmd_CallMessage(u8 *arg0) {
-    *(s32 *)(arg0 + 0x38) = Script_GetArg(arg0, 1);
+    ((ScriptCmd *)arg0)->unk38 = Script_GetArg(arg0, 1);
     Script_SetCalling(arg0, 1);
 }
 
@@ -1515,7 +1541,7 @@ void ScriptCmd_CallMessage(u8 *arg0) {
 extern "C" void ScriptCmd_LeaveScreen(u8 *arg0) {
     s32 idx = Script_GetArg(arg0, 1);
     Tbl5E57A0 tbl = lbl_1_rodata_3D8B8;
-    (*(Cls5E57A0 **)(arg0 + 0x64))->vf16C(tbl.v[idx]);
+    (((Cls5E57A0 *)((ScriptCmd *)arg0)->unk64))->vf16C(tbl.v[idx]);
     Script_SetLeaving(arg0, 1);
 }
 
@@ -1537,7 +1563,7 @@ s32 SpeechWindow_GetValue(void) { return -1; }
 
 void ScriptCmd_RollRandom(u8 *arg0) {
     Script_Advance(arg0, 1);
-    *(s32 *)(arg0 + 0x1fc) = Random_GetBelow(Script_GetArg(arg0, 0));
+    ((ScriptCmd *)arg0)->unk1FC = Random_GetBelow(Script_GetArg(arg0, 0));
     Script_Advance(arg0, 1);
 }
 
@@ -1554,7 +1580,7 @@ void ScriptCmd_RandomCase(void *arg0) {
     if (count == 0) {
         return;
     }
-    if (*(s32 *)((u8 *)arg0 + 0x1FC) < count) {
+    if (((ScriptCmd *)arg0)->unk1FC < count) {
         return;
     }
     while ((u32)Script_GetArg(arg0, 0) != 0x29) {
@@ -1563,7 +1589,7 @@ void ScriptCmd_RandomCase(void *arg0) {
     }
     Script_ReadCommand(arg0);
     Script_Advance(arg0, ScriptCmd_GetArgCount(&gScriptCommands[Script_GetCommand(arg0)]) + 1);
-    *(s32 *)((u8 *)arg0 + 0x1FC) -= count;
+    ((ScriptCmd *)arg0)->unk1FC -= count;
 }
 
 void ScriptCmd_EndRandomCase(void *arg0) {
@@ -1630,28 +1656,33 @@ void ScriptCmd_EndCase(void *arg0) {
     }
 }
 
+typedef struct ScriptCmp {
+    /* 0000 */ u8 pad0[0x200];
+    /* 0200 */ s32 unk200;
+    /* 0204 */ s32 unk204;
+} ScriptCmp;
 int ScriptCmp_Equal(void *arg0) {
-    return *(s32 *)((u8 *)arg0 + 0x204) == *(s32 *)((u8 *)arg0 + 0x200);
+    return ((ScriptCmp *)arg0)->unk204 == ((ScriptCmp *)arg0)->unk200;
 }
 
 int ScriptCmp_NotEqual(void *arg0) {
-    return *(s32 *)((u8 *)arg0 + 0x204) != *(s32 *)((u8 *)arg0 + 0x200);
+    return ((ScriptCmp *)arg0)->unk204 != ((ScriptCmp *)arg0)->unk200;
 }
 
 int ScriptCmp_Greater(void *arg0) {
-    return *(s32 *)((u8 *)arg0 + 0x204) > *(s32 *)((u8 *)arg0 + 0x200);
+    return ((ScriptCmp *)arg0)->unk204 > ((ScriptCmp *)arg0)->unk200;
 }
 
 int ScriptCmp_Less(void *arg0) {
-    return *(s32 *)((u8 *)arg0 + 0x204) < *(s32 *)((u8 *)arg0 + 0x200);
+    return ((ScriptCmp *)arg0)->unk204 < ((ScriptCmp *)arg0)->unk200;
 }
 
 s32 ScriptCmp_GreaterEqual(u8 *arg0) {
-    return *(s32 *)(arg0 + 0x204) >= *(s32 *)(arg0 + 0x200);
+    return ((ScriptCmp *)arg0)->unk204 >= ((ScriptCmp *)arg0)->unk200;
 }
 
 s32 ScriptCmp_LessEqual(u8 *arg0) {
-    return *(s32 *)(arg0 + 0x204) <= *(s32 *)(arg0 + 0x200);
+    return ((ScriptCmp *)arg0)->unk204 <= ((ScriptCmp *)arg0)->unk200;
 }
 
 #pragma cplusplus on
@@ -1661,7 +1692,7 @@ extern "C" void ScriptCmd_EndIf(void *arg0) {
 #pragma cplusplus reset
 
 extern void CardEntryList_FindEntry();
-void SpeechWindow_SetScreen(u8 *arg0, s32 arg1) { *(s32 *)(arg0 + 0x64) = arg1; }
+void SpeechWindow_SetScreen(u8 *arg0, s32 arg1) { ((SpeechWindow *)arg0)->unk64 = arg1; }
 
 void ScriptChoiceList_At(void *arg0) { CardEntryList_FindEntry(arg0); }
 

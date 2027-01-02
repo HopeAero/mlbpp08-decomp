@@ -107,6 +107,12 @@ extern "C" void Window_AddText(void *, s32, void *, s32, void *);
 
 #pragma cplusplus reset
 
+typedef struct SeasonShopRow {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ u8 objDC[0x4];
+    /* 00E0 */ u8 objE0[0x4];
+    /* 00E4 */ u8 objE4[0x4];
+} SeasonShopRow;
 extern void *lbl_1_data_1627D0[];
 extern void NodeHolder_Init(void *, s32);
 extern void WindowHolder_Init(void *, s32);
@@ -115,18 +121,18 @@ extern void NumberTextHolder_Init(void *, s32);
 u8 *SeasonShopRow_Create(u8 *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_1627D0);
-    NodeHolder_Init(arg0 + 0xDC, 0);
-    WindowHolder_Init(arg0 + 0xE0, 0);
-    NumberTextHolder_Init(arg0 + 0xE4, 0);
+    NodeHolder_Init(((SeasonShopRow *)arg0)->objDC, 0);
+    WindowHolder_Init(((SeasonShopRow *)arg0)->objE0, 0);
+    NumberTextHolder_Init(((SeasonShopRow *)arg0)->objE4, 0);
     return arg0;
 }
 #pragma dont_inline reset
 
 u8 *SeasonShopRow_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
-        NumberTextHolder_Destroy(arg0 + 0xE4, -1);
-        WindowHolder_Destroy(arg0 + 0xE0, -1);
-        Memory_DestroyHolder(arg0 + 0xDC, -1);
+        NumberTextHolder_Destroy(((SeasonShopRow *)arg0)->objE4, -1);
+        WindowHolder_Destroy(((SeasonShopRow *)arg0)->objE0, -1);
+        Memory_DestroyHolder(((SeasonShopRow *)arg0)->objDC, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -151,14 +157,14 @@ extern "C" void SeasonShopRow_Build(u8 *arg0) {
     u8 vec[16] __attribute__((aligned(16)));
     u8 buf[16] __attribute__((aligned(16)));
     Pane_SetRoot(arg0, 0);
-    NodeHolder_Set(arg0 + 0xDC, Node_AddChild(arg0));
+    NodeHolder_Set(((SeasonShopRow *)arg0)->objDC, Node_AddChild(arg0));
     SeasonLayout_GetPicturePosition(buf, FILE_season_shop, ((void * *)&lbl_1_data_1627BC)[0]);
     Vec_Scale(vec, buf, (*(f32 *)lbl_1_rodata_44730));
-    Pane_AddPos(NodeHolder_Access(arg0 + 0xDC), vec);
-    NumberTextHolder_Set(arg0 + 0xE4, SeasonLayout_CreateNumberAtMarker(NodeHolder_Get(arg0 + 0xDC), FILE_season_shop,
+    Pane_AddPos(NodeHolder_Access(((SeasonShopRow *)arg0)->objDC), vec);
+    NumberTextHolder_Set(((SeasonShopRow *)arg0)->objE4, SeasonLayout_CreateNumberAtMarker(NodeHolder_Get(((SeasonShopRow *)arg0)->objDC), FILE_season_shop,
         lbl_1_data_1627CC[0], 0));
-    WindowHolder_Set(arg0 + 0xE0, Window_New(NodeHolder_Get(arg0 + 0xDC)));
-    Window_SetImmediateDraw(WindowHolder_Access(arg0 + 0xE0), 0);
+    WindowHolder_Set(((SeasonShopRow *)arg0)->objE0, Window_New(NodeHolder_Get(((SeasonShopRow *)arg0)->objDC)));
+    Window_SetImmediateDraw(WindowHolder_Access(((SeasonShopRow *)arg0)->objE0), 0);
 }
 #pragma pool_data reset
 
@@ -177,8 +183,8 @@ extern "C" void Window_AddPicture(void *arg0, s32 arg1, void *arg2, s32 arg3, vo
 extern "C" void Window_AddText(void *arg0, s32 arg1, void *arg2, s32 arg3, void *arg4);
 #pragma use_lmw_stmw on
 extern "C" void SeasonShopRow_ShowItem(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    NumberText_SetValue(NumberTextHolder_Access(arg0 + 0xE4), arg2, 1, 0);
-    Window_ClearDrawLists(WindowHolder_Access(arg0 + 0xE0));
+    NumberText_SetValue(NumberTextHolder_Access(((SeasonShopRow *)arg0)->objE4), arg2, 1, 0);
+    Window_ClearDrawLists(WindowHolder_Access(((SeasonShopRow *)arg0)->objE0));
     Window_AddPicture(WindowHolder_Access(arg0 + 0xE0), FILE_season_shop, (void *)gSeasonShopItemPictures[arg1].unk_0x0,
         FILE_season_shop, lbl_1_data_1627BC);
     Window_AddPicture(WindowHolder_Access(arg0 + 0xE0), FILE_season_shop, (void *)gSeasonShopItemPictures[arg1].unk_0x4,

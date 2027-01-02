@@ -156,14 +156,23 @@ extern "C" { }
 
 #pragma use_lmw_stmw reset
 
+typedef struct PlayerSearchResultList {
+    /* 0000 */ u8 pad0[0xF58];
+    /* 0F58 */ s32 unkF58;
+    /* 0F5C */ u8 padF5C[0x12C];
+    /* 1088 */ void *unk1088;
+    /* 108C */ void *unk108C;
+    /* 1090 */ u8 obj1090[0x30];
+    /* 10C0 */ u8 obj10C0[0x4];
+} PlayerSearchResultList;
 void *PlayerSearchResultList_Create(u8 *arg0) {
     StatsRowList_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_14D0B0);
-    *(s32 *)(arg0 + 0xF58) = 0;
-    *(s32 *)(arg0 + 0x1088) = 0;
-    *(s32 *)(arg0 + 0x108C) = 0;
-    memset(arg0 + 0x1090, 0, 0x30);
-    memset(arg0 + 0x10C0, 0, 0x50);
+    ((PlayerSearchResultList *)arg0)->unkF58 = 0;
+    *(s32 *)((u8 *)&((PlayerSearchResultList *)arg0)->unk1088) = 0;
+    *(s32 *)((u8 *)&((PlayerSearchResultList *)arg0)->unk108C) = 0;
+    memset(((PlayerSearchResultList *)arg0)->obj1090, 0, 0x30);
+    memset(((PlayerSearchResultList *)arg0)->obj10C0, 0, 0x50);
     return arg0;
 }
 
@@ -193,17 +202,17 @@ extern "C" void *PlayerSearchResultList_Destroy(void *arg0, s32 arg1) {
                 *(Unk59D594Obj **)(self + off + 0x10C0) = 0;
             }
         }
-        if (*(Unk59D594Obj **)(self + 0x108C) != 0) {
-            if (*(Unk59D594Obj **)(self + 0x108C) != 0) {
-                (*(Unk59D594Obj **)(self + 0x108C))->vf08(1);
+        if (((Unk59D594Obj *)((PlayerSearchResultList *)self)->unk108C) != 0) {
+            if (((Unk59D594Obj *)((PlayerSearchResultList *)self)->unk108C) != 0) {
+                (((Unk59D594Obj *)((PlayerSearchResultList *)self)->unk108C))->vf08(1);
             }
-            *(Unk59D594Obj **)(self + 0x108C) = 0;
+            *(Unk59D594Obj **)((u8 *)&((PlayerSearchResultList *)self)->unk108C) = 0;
         }
-        if (*(Unk59D594Obj **)(self + 0x1088) != 0) {
-            if (*(Unk59D594Obj **)(self + 0x1088) != 0) {
-                (*(Unk59D594Obj **)(self + 0x1088))->vf08(1);
+        if (((Unk59D594Obj *)((PlayerSearchResultList *)self)->unk1088) != 0) {
+            if (((Unk59D594Obj *)((PlayerSearchResultList *)self)->unk1088) != 0) {
+                (((Unk59D594Obj *)((PlayerSearchResultList *)self)->unk1088))->vf08(1);
             }
-            *(Unk59D594Obj **)(self + 0x1088) = 0;
+            *(Unk59D594Obj **)((u8 *)&((PlayerSearchResultList *)self)->unk1088) = 0;
         }
         StatsRowList_Destroy(self, 0);
         if (arg1 > 0) {
@@ -382,9 +391,9 @@ void PlayerSearchResultList_DrawVisibleRows(u8 *arg0) {
 }
 
 void PlayerSearchResultList_AppendPlayerRow(u8 *arg0, s32 arg1, s32 arg2) {
-    *(u16 *)(arg0 + *(s32 *)(arg0 + 0xF58) * 2 + 0xF5C) = arg1;
-    *(u8 *)(arg0 + *(s32 *)(arg0 + 0xF58) + 0x1022) = arg2;
-    *(s32 *)(arg0 + 0xF58) += 1;
+    *(u16 *)(arg0 + ((PlayerSearchResultList *)arg0)->unkF58 * 2 + 0xF5C) = arg1;
+    *(u8 *)(arg0 + ((PlayerSearchResultList *)arg0)->unkF58 + 0x1022) = arg2;
+    ((PlayerSearchResultList *)arg0)->unkF58 += 1;
 }
 
 s32 PlayerSearchResultList_GetSelectedPlayer(u8 *arg0) {
@@ -396,7 +405,7 @@ s32 PlayerSearchResultList_IsSelectedBlocked(u8 *arg0) {
 }
 
 void PlayerSearchResultList_ClearPlayerRows(u8 *arg0) {
-    *(s32 *)(arg0 + 0xF58) = 0;
+    ((PlayerSearchResultList *)arg0)->unkF58 = 0;
 }
 
 int StatsListAttachment_Append(s32 *__restrict arg0, s32 *__restrict arg1) {

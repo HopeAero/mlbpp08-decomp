@@ -308,55 +308,111 @@ s32 SuccessScript_GetOverride(void) {
     return lbl_1_bss_93EA;
 }
 
+typedef struct SuccessTalk {
+    /* 0000 */ u8 pad0[0x35];
+    /* 0035 */ s8 unk35;
+    /* 0036 */ u8 pad36[0x2];
+    /* 0038 */ void *unk38;
+    /* 003C */ u8 pad3C[0xB0];
+    /* 00EC */ void *unkEC;
+    /* 00F0 */ void *unkF0;
+    /* 00F4 */ void *unkF4;
+    /* 00F8 */ void *unkF8;
+    /* 00FC */ void *unkFC;
+    /* 0100 */ s32 unk100;
+    /* 0104 */ s32 unk104;
+    /* 0108 */ s16 unk108;
+    /* 010A */ u8 pad10A[0x2];
+    /* 010C */ u8 obj10C[0x18];
+    /* 0124 */ void *unk124;
+    /* 0128 */ u8 pad128[0x20];
+    /* 0148 */ void *unk148;
+    /* 014C */ void *unk14C;
+    /* 0150 */ u8 pad150[0x1];
+    /* 0151 */ s8 unk151;
+    /* 0152 */ u16 unk152;
+    /* 0154 */ s16 unk154;
+    /* 0156 */ u8 pad156[0x2];
+    /* 0158 */ f32 unk158;
+    /* 015C */ u16 unk15C;
+    /* 015E */ u8 pad15E[0x2];
+    /* 0160 */ void *unk160;
+    /* 0164 */ u8 pad164[0xC];
+    /* 0170 */ u8 obj170[0x28];
+    /* 0198 */ u8 obj198[0x674];
+    /* 080C */ s16 unk80C;
+    /* 080E */ s16 unk80E;
+    /* 0810 */ s16 unk810;
+    /* 0812 */ u16 unk812;
+    /* 0814 */ u8 pad814[0x8];
+    /* 081C */ u8 obj81C[0x2];
+    /* 081E */ s16 unk81E;
+    /* 0820 */ s16 unk820;
+    /* 0822 */ s16 unk822;
+    /* 0824 */ s16 unk824;
+    /* 0826 */ u8 pad826[0x4];
+    /* 082A */ s16 unk82A;
+    /* 082C */ s16 unk82C;
+    /* 082E */ s16 unk82E;
+    /* 0830 */ u8 pad830[0x82];
+    /* 08B2 */ u16 unk8B2;
+    /* 08B4 */ s8 unk8B4;
+    /* 08B5 */ u8 pad8B5[0x3];
+    /* 08B8 */ u16 unk8B8;
+    /* 08BA */ s16 unk8BA;
+    /* 08BC */ u8 pad8BC[0x42];
+    /* 08FE */ u16 unk8FE;
+    /* 0900 */ s16 unk900;
+} SuccessTalk;
 /* Clears the conversation window: texts, speakers and choices. */
 void SuccessTalk_Init(void *arg0) {
     typedef struct { u16 a : 3, b : 1, c : 1, d : 11; } B;
     typedef struct { u16 id; u8 r[0x74]; } R;
     u8 *p = (u8 *)arg0;
     s32 i;
-    *(s32 *)(p + 0xF8) = 0;
-    *(s32 *)(p + 0xFC) = 0;
-    *(s32 *)(p + 0x100) = 0;
-    *(s32 *)(p + 0x104) = 0;
+    *(s32 *)((u8 *)&((SuccessTalk *)p)->unkF8) = 0;
+    *(s32 *)((u8 *)&((SuccessTalk *)p)->unkFC) = 0;
+    ((SuccessTalk *)p)->unk100 = 0;
+    ((SuccessTalk *)p)->unk104 = 0;
     for (i = 0; i < 6; i++) {
-        ((s32 *)(p + 0x10C))[i] = 0;
+        ((s32 *)(((SuccessTalk *)p)->obj10C))[i] = 0;
     }
     for (i = 0; i < 6; i++) {
-        ((s32 *)(p + 0x124))[i] = 0;
+        ((s32 *)((u8 *)&((SuccessTalk *)p)->unk124))[i] = 0;
     }
-    *(s32 *)(p + 0x148) = 0;
-    *(s32 *)(p + 0x14C) = 0;
+    *(s32 *)((u8 *)&((SuccessTalk *)p)->unk148) = 0;
+    *(s32 *)((u8 *)&((SuccessTalk *)p)->unk14C) = 0;
     for (i = 0; i < 4; i++) {
-        ((s32 *)(p + 0x160))[i] = 0;
+        ((s32 *)((u8 *)&((SuccessTalk *)p)->unk160))[i] = 0;
     }
     for (i = 0; i < 10; i++) {
-        ((s32 *)(p + 0x170))[i] = 0;
+        ((s32 *)(((SuccessTalk *)p)->obj170))[i] = 0;
     }
     for (i = 0; i < 14; i++) {
-        ((R *)(p + 0x198))[i].id = *(u16 *)&lbl_1_rodata_14CF4;
+        ((R *)(((SuccessTalk *)p)->obj198))[i].id = *(u16 *)&lbl_1_rodata_14CF4;
     }
-    *(s16 *)(p + 0x812) = 0;
+    *(s16 *)((u8 *)&((SuccessTalk *)p)->unk812) = 0;
     p[0x81C] = 0;
-    *(s16 *)(p + 0x820) = 0;
-    *(s16 *)(p + 0x81E) = 0;
-    *(s16 *)(p + 0x822) = 0;
-    *(s16 *)(p + 0x82A) = 0;
-    *(s16 *)(p + 0x82E) = 0;
-    *(s16 *)(p + 0x82C) = 0;
+    ((SuccessTalk *)p)->unk820 = 0;
+    ((SuccessTalk *)p)->unk81E = 0;
+    ((SuccessTalk *)p)->unk822 = 0;
+    ((SuccessTalk *)p)->unk82A = 0;
+    ((SuccessTalk *)p)->unk82E = 0;
+    ((SuccessTalk *)p)->unk82C = 0;
     p[0x150] = 0;
-    ((B *)(p + 0x15C))->b = 0;
-    ((B *)(p + 0x15C))->c = 0;
+    ((B *)((u8 *)&((SuccessTalk *)p)->unk15C))->b = 0;
+    ((B *)((u8 *)&((SuccessTalk *)p)->unk15C))->c = 0;
     p[0x8A7] = 5;
     p[0x8A6] = 5;
     for (i = 0; i < 7; i++) {
         p[0x8A8 + i] = 0;
     }
-    *(s16 *)(p + 0x8B8) = 1;
-    *(s16 *)(p + 0x8BA) = 0;
+    *(s16 *)((u8 *)&((SuccessTalk *)p)->unk8B8) = 1;
+    ((SuccessTalk *)p)->unk8BA = 0;
     for (i = 0; i < 66; i++) {
         p[0x8BC + i] = 0;
     }
-    *(s16 *)(p + 0x8FE) = 0;
+    *(s16 *)((u8 *)&((SuccessTalk *)p)->unk8FE) = 0;
 }
 
 #pragma cplusplus on
@@ -513,17 +569,17 @@ extern "C" void SuccessTalk_Build(void *arg0) {
 
 /* Starts a banner of the story and hides the conversation meanwhile. */
 void SuccessTalk_StartBanner(u8 *arg0, u8 arg1) {
-    SuccessWipe_Start(*(u8 **)(arg0 + 0xEC), arg1);
+    SuccessWipe_Start(((u8 *)((SuccessTalk *)arg0)->unkEC), arg1);
     SuccessTalk_ClearText(arg0);
     SuccessTalk_HideBox(arg0, 1);
-    *(u16 *)(arg0 + 0x15C) |= 0x1000;
+    ((SuccessTalk *)arg0)->unk15C |= 0x1000;
 }
 
 void SuccessTalk_ClearStage(u8 *);
 /* Tells whether the banner is still on and clears the speakers when it ends. */
 s32 SuccessTalk_IsBannerRunning(u8 *arg0) {
     if (((Flags1D8574 *)arg0)->pending) {
-        if (SuccessWipe_GetStep(*(s8 **)(arg0 + 0xEC)) >= 0) {
+        if (SuccessWipe_GetStep(((s8 *)((SuccessTalk *)arg0)->unkEC)) >= 0) {
             return 1;
         }
         SuccessTalk_ClearStage(arg0);
@@ -540,8 +596,8 @@ extern "C" void SuccessTalk_HideCursor(void *arg0)
 {
     u8 *obj = (u8 *)arg0;
     obj[0x150] = 0;
-    (*(Obj1F0AD8 **)(obj + 0x38))->vf10(0);
-    (*(Obj1F0AD8 **)(obj + 0x14C))->vf10(0);
+    (((Obj1F0AD8 *)((SuccessTalk *)obj)->unk38))->vf10(0);
+    (((Obj1F0AD8 *)((SuccessTalk *)obj)->unk14C))->vf10(0);
 }
 
 /* Text window: four lines of up to 58 characters and one for the speaker, each ended by lbl_1_rodata_14CF4. */
@@ -556,12 +612,12 @@ extern "C" void SuccessTalk_ShowCursor(void *arg0, s32 arg1, s32 arg2, s32 arg3)
     f32 f = 1.0f;
     obj[0x151] = arg1;
     obj[0x150] = 1;
-    *(u16 *)(obj + 0x152) = arg2;
-    *(u16 *)(obj + 0x154) = arg3;
+    ((SuccessTalk *)obj)->unk152 = arg2;
+    *(u16 *)((u8 *)&((SuccessTalk *)obj)->unk154) = arg3;
     obj[0x3D] = 100;
     obj[0x3E] = 0;
-    *(f32 *)(obj + 0x158) = f;
-    (*(Obj1F0AD8 **)(obj + 0x14C))->vf10(0);
+    ((SuccessTalk *)obj)->unk158 = f;
+    (((Obj1F0AD8 *)((SuccessTalk *)obj)->unk14C))->vf10(0);
     ((Obj1EF804 *)obj)->vf24();
 }
 extern "C" void Picture_SetAlpha(void *, s32);
@@ -611,23 +667,23 @@ extern "C" void SuccessTalk_UpdateCursor(void *arg0) {
 #pragma cplusplus on
 /* Draws the waiting mark or the mark of the choice. */
 extern "C" void SuccessTalk_DrawCursor(u8 *arg0) {
-    if (*(s8 *)(arg0 + 0x151) == 0) {
-        Picture_Load(*(void **)(arg0 + 0x38), FILE_ScsDispBase1, 0x4002CEC4);
+    if (((SuccessTalk *)arg0)->unk151 == 0) {
+        Picture_Load(((SuccessTalk *)arg0)->unk38, FILE_ScsDispBase1, 0x4002CEC4);
     } else {
-        Picture_Load(*(void **)(arg0 + 0x38), FILE_ScsDispBase1, 0x4000C704);
-        Pane_SetPosXY(*(void **)(arg0 + 0x38), 16.0f, (f32)(*(s16 *)(arg0 + 0x108) + *(s16 *)(arg0 + 0x154) - 5));
+        Picture_Load(((SuccessTalk *)arg0)->unk38, FILE_ScsDispBase1, 0x4000C704);
+        Pane_SetPosXY(((SuccessTalk *)arg0)->unk38, 16.0f, (f32)(((SuccessTalk *)arg0)->unk108 + ((SuccessTalk *)arg0)->unk154 - 5));
     }
     switch (arg0[0x151]) {
     case 1: {
-        Obj1F01B0 *obj = *(Obj1F01B0 **)(arg0 + 0x148);
+        Obj1F01B0 *obj = ((Obj1F01B0 *)((SuccessTalk *)arg0)->unk148);
         if (obj != 0) {
             delete obj;
-            *(void **)(arg0 + 0x148) = 0;
+            ((SuccessTalk *)arg0)->unk148 = 0;
         }
-        *(void **)(arg0 + 0x148) = SurfBuilder_Create(0x40);
-        SurfBuilder_AddGroup(*(void **)(arg0 + 0x148), FILE_ScsDispBase1, 0x4000C6C8);
-        Picture_SetData(*(void **)(arg0 + 0x14C), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + 0x148)), 1)));
-        Pane_SetPosXY(*(void **)(arg0 + 0x14C), 5.0f, (f32)(*(s16 *)(arg0 + 0x108) + *(s16 *)(arg0 + 0x154) - 0x1D));
+        ((SuccessTalk *)arg0)->unk148 = SurfBuilder_Create(0x40);
+        SurfBuilder_AddGroup(((SuccessTalk *)arg0)->unk148, FILE_ScsDispBase1, 0x4000C6C8);
+        Picture_SetData(((SuccessTalk *)arg0)->unk14C, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)((u8 *)&((SuccessTalk *)arg0)->unk148)), 1)));
+        Pane_SetPosXY(((SuccessTalk *)arg0)->unk14C, 5.0f, (f32)(((SuccessTalk *)arg0)->unk108 + ((SuccessTalk *)arg0)->unk154 - 0x1D));
         break;
     }
     }
@@ -678,7 +734,7 @@ extern "C" void SuccessTalk_SetBox(u8 *arg0, s32 arg1) {
 
 /* Points the box also to the character at a place. */
 extern "C" void SuccessTalk_AddSpeaker(u8 *arg0, u32 arg1) {
-    if (arg1 <= 5 && SuccessFaces_GetAtPlace(*(void **)(arg0 + 0xEC), arg1) >= 1) {
+    if (arg1 <= 5 && SuccessFaces_GetAtPlace(((SuccessTalk *)arg0)->unkEC, arg1) >= 1) {
         arg0[0x8A8] = arg0[0x8A8] | (1 << arg1);
     }
 }
@@ -687,7 +743,7 @@ extern "C" void SuccessTalk_AddSpeaker(u8 *arg0, u32 arg1) {
 extern "C" void SuccessTalk_AddAllSpeakers(u8 *arg0) {
     s32 i;
     for (i = 0; i < 4; i++) {
-        u32 value = SuccessFaces_GetPlaceOfEntry(*(void **)(arg0 + 0xEC), i);
+        u32 value = SuccessFaces_GetPlaceOfEntry(((SuccessTalk *)arg0)->unkEC, i);
         if (value - 1 <= 3) {
             SuccessTalk_AddSpeaker(arg0, value);
         }
@@ -716,20 +772,20 @@ extern "C" void SuccessTalk_DrawBox(void *arg0) {
     if (obj[0x8A7] != obj[0x8A6]) {
         obj[0x8A7] = obj[0x8A6];
         SuccessTalk_ResetTails(obj);
-        if (*(Obj1F01B0 **)(obj + 0xF8) != 0) {
-            delete *(Obj1F01B0 **)(obj + 0xF8);
-            *(Obj1F01B0 **)(obj + 0xF8) = 0;
+        if (((Obj1F01B0 *)((SuccessTalk *)obj)->unkF8) != 0) {
+            delete ((Obj1F01B0 *)((SuccessTalk *)obj)->unkF8);
+            *(Obj1F01B0 **)((u8 *)&((SuccessTalk *)obj)->unkF8) = 0;
         }
-        *(void **)(obj + 0xF8) = SurfBuilder_Create(0x40);
-        SurfBuilder_AddGroup(*(void **)(obj + 0xF8), FILE_ScsDispBase1, lbl_1_data_495A8[obj[0x8A6] % 5]);
-        Picture_SetData(*(void **)(obj + 0xFC), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(obj + 0xF8)), 1)));
-        Node_SetAlpha(*(void **)(obj + 0xFC), 0.75f);
-        Pane_SetY(*(void **)(obj + 0xFC), -5.0f);
+        ((SuccessTalk *)obj)->unkF8 = SurfBuilder_Create(0x40);
+        SurfBuilder_AddGroup(((SuccessTalk *)obj)->unkF8, FILE_ScsDispBase1, lbl_1_data_495A8[obj[0x8A6] % 5]);
+        Picture_SetData(((SuccessTalk *)obj)->unkFC, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)((u8 *)&((SuccessTalk *)obj)->unkF8)), 1)));
+        Node_SetAlpha(((SuccessTalk *)obj)->unkFC, 0.75f);
+        Pane_SetY(((SuccessTalk *)obj)->unkFC, -5.0f);
     }
-    (*(Obj1F0AD8 **)(obj + 0xFC))->vf10(1);
+    (((Obj1F0AD8 *)((SuccessTalk *)obj)->unkFC))->vf10(1);
 
     if (obj[0x8A6] < 3) {
-        if (SuccessFaces_AreMoving(*(void **)(obj + 0xEC)) == 1) {
+        if (SuccessFaces_AreMoving(((SuccessTalk *)obj)->unkEC) == 1) {
             SuccessTalk_ResetTails(obj);
         } else {
             for (i = 0; i < 6; i++) {
@@ -865,7 +921,7 @@ extern "C" void SuccessTalk_HideBox(void *arg0, s32 arg1) {
     } else {
         SuccessTalk_ResetTails(p);
     }
-    (*(Obj1F0AD8 **)(p + 0xFC))->vf10(0);
+    (((Obj1F0AD8 *)((SuccessTalk *)p)->unkFC))->vf10(0);
 }
 
 /* Hides text, mark, box and choices. */
@@ -874,7 +930,7 @@ extern "C" void SuccessTalk_Hide(void *arg0) {
     SuccessTalk_ClearText(arg0);
     SuccessTalk_HideCursor(arg0);
     SuccessTalk_HideBox(arg0, 1);
-    (*(Obj1F0AD8 **)(p + 0x104))->vf10(0);
+    (*(Obj1F0AD8 **)((u8 *)&((SuccessTalk *)p)->unk104))->vf10(0);
 }
 
 /* Hides the box after the characters left, if nothing was written. */
@@ -887,10 +943,10 @@ extern "C" void SuccessTalk_ClearAfterScene(u8 *arg0, s32 arg1) {
         if (arg1 == 0) {
             p = arg0;
             for (i = 0; i < 6; i++, p += 4) {
-                (*(Obj1F0AD8 **)(p + 0x124))->vf10(0);
+                (((Obj1F0AD8 *)((SuccessTalk *)p)->unk124))->vf10(0);
                 arg0[0x8A9 + i] = 0;
             }
-            (*(Obj1F0AD8 **)(arg0 + 0xFC))->vf10(0);
+            (((Obj1F0AD8 *)((SuccessTalk *)arg0)->unkFC))->vf10(0);
         }
     }
 }
@@ -1171,37 +1227,37 @@ s32 lbl_1_data_495C0[5][6] = {
 /* Changes the colour of the text, or keeps and gives back the last one. */
 void SuccessTalk_SetColor(void *arg0, s32 arg1) {
     u8 *obj = (u8 *)arg0;
-    s8 *depth = (s8 *)(obj + 0x81C);
+    s8 *depth = (s8 *)(((SuccessTalk *)obj)->obj81C);
 
     switch (arg1) {
     case 0xF005:
-        *(u16 *)(obj + 0x812) = 0x0;
+        ((SuccessTalk *)obj)->unk812 = 0x0;
         return;
     case 0xF006:
-        *(u16 *)(obj + 0x812) = 0x2000;
+        ((SuccessTalk *)obj)->unk812 = 0x2000;
         return;
     case 0xF007:
-        *(u16 *)(obj + 0x812) = 0x4000;
+        ((SuccessTalk *)obj)->unk812 = 0x4000;
         return;
     case 0xF008:
-        *(u16 *)(obj + 0x812) = 0x6000;
+        ((SuccessTalk *)obj)->unk812 = 0x6000;
         return;
     case 0xF009:
-        *(u16 *)(obj + 0x812) = 0x8000;
+        ((SuccessTalk *)obj)->unk812 = 0x8000;
         return;
     case 0xF00A:
-        *(u16 *)(obj + 0x812) = 0xA000;
+        ((SuccessTalk *)obj)->unk812 = 0xA000;
         return;
     case 0xF00B:
-        *(u16 *)(obj + 0x812) = 0xC000;
+        ((SuccessTalk *)obj)->unk812 = 0xC000;
         return;
     case 0xF00C:
-        *(u16 *)(obj + 0x812) = 0xE000;
+        ((SuccessTalk *)obj)->unk812 = 0xE000;
         return;
     case 0xF00D: {
         s8 index = *depth;
         if (index < 8) {
-            (obj + index)[0x814] = *(u16 *)(obj + 0x812) >> 13;
+            (obj + index)[0x814] = ((SuccessTalk *)obj)->unk812 >> 13;
             *depth = index + 1;
         }
         return;
@@ -1209,7 +1265,7 @@ void SuccessTalk_SetColor(void *arg0, s32 arg1) {
     case 0xF00E:
         if (*depth) {
             *depth = *depth - 1;
-            *(u16 *)(obj + 0x812) = (obj + *depth)[0x814] << 13;
+            ((SuccessTalk *)obj)->unk812 = (obj + *depth)[0x814] << 13;
         }
         return;
     }
@@ -1218,7 +1274,7 @@ void SuccessTalk_SetColor(void *arg0, s32 arg1) {
 
 /* Turns on or off writing only in the log, without showing the text. */
 void SuccessTalk_SetLogOnly(u8 *arg0, s32 arg1) {
-    u16 *p = (u16 *)(arg0 + 0x15C);
+    u16 *p = (u16 *)((u8 *)&((SuccessTalk *)arg0)->unk15C);
     if (arg1 == 0xF038) {
         *p = *p | 0x2000;
     } else if (arg1 == 0xF039) {
@@ -1229,8 +1285,8 @@ void SuccessTalk_SetLogOnly(u8 *arg0, s32 arg1) {
 void SuccessTalk_KeepInLog(void *arg0, s32 arg1);
 /* Starts a pause of some frames. */
 void SuccessTalk_StartWait(u8 *arg0, u16 arg1) {
-    *(u16 *)(arg0 + 0x81E) = arg1;
-    *(u16 *)(arg0 + 0x820) = 0;
+    *(u16 *)((u8 *)&((SuccessTalk *)arg0)->unk81E) = arg1;
+    *(u16 *)((u8 *)&((SuccessTalk *)arg0)->unk820) = 0;
 }
 
 /* Counts the pause and tells whether it goes on. */
@@ -1238,9 +1294,9 @@ s32 SuccessTalk_IsWaiting(void *arg0) {
     if (SuccessTalk_IsSkipping(arg0) != 0) {
         return 0;
     }
-    M2C_FIELD(arg0, s16 *, 0x820) = M2C_FIELD(arg0, s16 *, 0x820) + 1;
-    if (M2C_FIELD(arg0, s16 *, 0x820) >= M2C_FIELD(arg0, s16 *, 0x81E)) {
-        M2C_FIELD(arg0, s16 *, 0x820) = 0;
+    ((SuccessTalk *)arg0)->unk820 = ((SuccessTalk *)arg0)->unk820 + 1;
+    if (((SuccessTalk *)arg0)->unk820 >= ((SuccessTalk *)arg0)->unk81E) {
+        ((SuccessTalk *)arg0)->unk820 = 0;
         return 0;
     }
     return 1;
@@ -1248,21 +1304,21 @@ s32 SuccessTalk_IsWaiting(void *arg0) {
 
 /* Holds the script for some frames. */
 void SuccessTalk_SetHold(void *arg0, s16 arg1) {
-    M2C_FIELD(arg0, s16 *, 0x822) = arg1;
+    ((SuccessTalk *)arg0)->unk822 = arg1;
 }
 
 /* Tells whether the script is held. */
 s32 SuccessTalk_IsHeld(void *arg0) {
-    return M2C_FIELD(arg0, s16 *, 0x822) > 0;
+    return ((SuccessTalk *)arg0)->unk822 > 0;
 }
 
 #pragma dont_inline on
 /* Counts down the hold of the script. */
 void SuccessTalk_UpdateHold(void *arg0) {
     if (SuccessTalk_IsSkipping(arg0) != 0) {
-        M2C_FIELD(arg0, s16 *, 0x822) = 0;
-    } else if (M2C_FIELD(arg0, s16 *, 0x822) > 0) {
-        M2C_FIELD(arg0, s16 *, 0x822) = M2C_FIELD(arg0, s16 *, 0x822) - 1;
+        ((SuccessTalk *)arg0)->unk822 = 0;
+    } else if (((SuccessTalk *)arg0)->unk822 > 0) {
+        ((SuccessTalk *)arg0)->unk822 = ((SuccessTalk *)arg0)->unk822 - 1;
     }
 }
 #pragma dont_inline reset
@@ -1270,7 +1326,7 @@ void SuccessTalk_UpdateHold(void *arg0) {
 /* Marks a line to be drawn again. */
 void SuccessTalk_TouchLine(u8 *arg0, s32 arg1, s32 arg2) {
     *(u8 *)(arg0 + arg2 + 0x826) = 1;
-    *(s16 *)(arg0 + 0x824) = *(s16 *)(arg0 + 0x810);
+    ((SuccessTalk *)arg0)->unk824 = ((SuccessTalk *)arg0)->unk810;
     SuccessTalk_KeepInLog(arg0, 0);
 }
 
@@ -1302,12 +1358,12 @@ extern "C" void SuccessTalk_DrawLines(u8 *arg0) {
         u8 *p;
         s32 i;
         u8 *row;
-        row = arg0 + 0x198;
+        row = ((SuccessTalk *)arg0)->obj198;
         p = arg0;
         for (i = 0; i < 4; i++, row += 0x76, p += 4) {
             if (*(arg0 + i + 0x826) != 0) {
-                (*(Obj1F0AD8 **)(p + 0x160))->vf40(row);
-                (*(Obj1F0AD8 **)(p + 0x160))->vf10(1);
+                (((Obj1F0AD8 *)((SuccessTalk *)p)->unk160))->vf40(row);
+                (((Obj1F0AD8 *)((SuccessTalk *)p)->unk160))->vf10(1);
             }
         }
     }
@@ -1315,8 +1371,8 @@ extern "C" void SuccessTalk_DrawLines(u8 *arg0) {
         u8 *p = arg0;
         s32 i;
         for (i = 0; i < 4; i++, p += 4) {
-            s32 index = SuccessTalk_GetLineRow(arg0, i, *(s16 *)(arg0 + 0x824));
-            Pane_SetPosXY(*(void **)(p + 0x160), 41.0f, (f32)(index * 32 + 15));
+            s32 index = SuccessTalk_GetLineRow(arg0, i, ((SuccessTalk *)arg0)->unk824);
+            Pane_SetPosXY(((SuccessTalk *)p)->unk160, 41.0f, (f32)(index * 32 + 15));
         }
     }
 }
@@ -1329,11 +1385,11 @@ extern "C" void SuccessTalk_DrawLines(u8 *arg0) {
 /* Writes the name of the player in the conversation. */
 extern "C" void SuccessTalk_WritePlayerName(u8 *arg0) {
     u16 end;
-    u16 saved = *(u16 *)(arg0 + 0x812);
+    u16 saved = ((SuccessTalk *)arg0)->unk812;
     u16 *p;
     s32 i;
     SuccessTalk_SetColor(arg0, 0xF008);
-    p = (u16 *)SuccessStage_GetPlayerName(*(void **)(arg0 + 0xEC));
+    p = (u16 *)SuccessStage_GetPlayerName(((SuccessTalk *)arg0)->unkEC);
     end = lbl_1_rodata_14CF4;
     for (i = 0; i < 20; i++) {
         u16 v = *p++;
@@ -1342,7 +1398,7 @@ extern "C" void SuccessTalk_WritePlayerName(u8 *arg0) {
         }
         SuccessTalk_AddLetter(arg0, v);
     }
-    *(u16 *)(arg0 + 0x812) = saved;
+    ((SuccessTalk *)arg0)->unk812 = saved;
 }
 
 /* Writes the name the player gave to his own pitch. */
@@ -1353,7 +1409,7 @@ extern "C" void SuccessTalk_WritePitchName(void *arg0) {
     s32 j;
     u8 *p = (u8 *)arg0;
     s32 i;
-    sv = *(u16 *)(p + 0x812);
+    sv = ((SuccessTalk *)p)->unk812;
     SuccessTalk_SetColor(p, 0xF008);
     no = *(u16 *)&lbl_1_rodata_14CF4;
     for (i = 0; i < 9; i++) {
@@ -1371,7 +1427,7 @@ extern "C" void SuccessTalk_WritePitchName(void *arg0) {
         }
         SuccessTalk_AddLetter(p, a[j]);
     }
-    *(u16 *)(p + 0x812) = sv;
+    ((SuccessTalk *)p)->unk812 = sv;
 }
 
 #pragma cplusplus on
@@ -1418,18 +1474,18 @@ typedef struct { u8 pad[0x15C]; u16 hi : 2; u16 flag : 1; u16 rest : 13; } Bits1
 /* Goes to the next line, scrolling when there are four. */
 void SuccessTalk_NewLine(u8 *arg0) {
     if (((Bits1D9AB0 *)arg0)->flag != 0) {
-        *(u16 *)(arg0 + *(s16 *)(arg0 + 0x82C) * 2 + 0x830) = lbl_1_rodata_14CF4;
-        *(s16 *)(arg0 + 0x82C) = 0;
-        *(s16 *)(arg0 + 0x82E) = *(s16 *)(arg0 + 0x82E) ^ 1;
+        *(u16 *)(arg0 + ((SuccessTalk *)arg0)->unk82C * 2 + 0x830) = lbl_1_rodata_14CF4;
+        ((SuccessTalk *)arg0)->unk82C = 0;
+        ((SuccessTalk *)arg0)->unk82E = ((SuccessTalk *)arg0)->unk82E ^ 1;
         SuccessTalk_KeepInLog(arg0, 2);
     } else {
-        *(s16 *)(arg0 + 0x80C) = 0;
-        *(s16 *)(arg0 + 0x80E) = *(s16 *)(arg0 + 0x80E) + 1;
-        *(s16 *)(arg0 + 0x82A) = *(s16 *)(arg0 + 0x82A) + 1;
-        if (*(s16 *)(arg0 + 0x80E) >= 4) {
-            *(s16 *)(arg0 + 0x810) = (s16)(*(s16 *)(arg0 + 0x810) - 1) % 4;
+        ((SuccessTalk *)arg0)->unk80C = 0;
+        ((SuccessTalk *)arg0)->unk80E = ((SuccessTalk *)arg0)->unk80E + 1;
+        ((SuccessTalk *)arg0)->unk82A = ((SuccessTalk *)arg0)->unk82A + 1;
+        if (((SuccessTalk *)arg0)->unk80E >= 4) {
+            ((SuccessTalk *)arg0)->unk810 = (s16)(((SuccessTalk *)arg0)->unk810 - 1) % 4;
         }
-        *(u16 *)(arg0 + (*(s16 *)(arg0 + 0x80E) % 4) * 0x76 + 0x198) = lbl_1_rodata_14CF4;
+        *(u16 *)(arg0 + (((SuccessTalk *)arg0)->unk80E % 4) * 0x76 + 0x198) = lbl_1_rodata_14CF4;
     }
 }
 
@@ -1581,7 +1637,7 @@ s32 SuccessTalk_IsSkipping(void *arg0) {
 void SuccessTalk_ClearChoices(u8 *arg0) {
     arg0[0x8b4] = 0;
     arg0[0x8b6] = 0;
-    *(u16 *)(arg0 + 0x8b2) = 0;
+    ((SuccessTalk *)arg0)->unk8B2 = 0;
 }
 
 /* Adds a choice with its text. */
@@ -1591,7 +1647,7 @@ u16 *SuccessTalk_AddChoice(u8 *p, u16 *s) {
     s32 c;
     s32 n;
     s32 i;
-    if (*(s8 *)(p + 0x8B4) > 10) {
+    if (((SuccessTalk *)p)->unk8B4 > 10) {
         p[0x8B4]--;
     }
     n = 0;
@@ -1613,10 +1669,10 @@ u16 *SuccessTalk_AddChoice(u8 *p, u16 *s) {
             c = 4;
         }
         if (i < 58) {
-            w->line[*(s8 *)(p + 0x8B4)][n++] = c;
+            w->line[((SuccessTalk *)p)->unk8B4][n++] = c;
         }
     }
-    w->line[*(s8 *)(p + 0x8B4)][n] = lbl_1_rodata_14CF4;
+    w->line[((SuccessTalk *)p)->unk8B4][n] = lbl_1_rodata_14CF4;
     p[0x8B4]++;
     return s;
 }
@@ -1789,28 +1845,28 @@ void SuccessTalk_SetSpeaker(u8 *arg0, s32 arg1) {
     extern s32 Success_GetTeamFaceSet();
     u32 index;
 
-    *(u16 *)(arg0 + 0x8B8) = arg1 - 0xF1FF;
+    ((SuccessTalk *)arg0)->unk8B8 = arg1 - 0xF1FF;
     if (Success_GetTeamFaceSet((void *)((MatchState *)gMatch)->unk1A0AC) == 0x36) {
-        switch (*(u16 *)(arg0 + 0x8B8)) {
+        switch (((SuccessTalk *)arg0)->unk8B8) {
         case 1:
-            *(u16 *)(arg0 + 0x8B8) = 0x36;
+            ((SuccessTalk *)arg0)->unk8B8 = 0x36;
             break;
         case 2:
-            *(u16 *)(arg0 + 0x8B8) = 0x37;
+            ((SuccessTalk *)arg0)->unk8B8 = 0x37;
             break;
         case 6:
-            *(u16 *)(arg0 + 0x8B8) = 0x38;
+            ((SuccessTalk *)arg0)->unk8B8 = 0x38;
             break;
         case 0x3A:
-            *(u16 *)(arg0 + 0x8B8) = 0x3C;
+            ((SuccessTalk *)arg0)->unk8B8 = 0x3C;
             break;
         case 0x3B:
-            *(u16 *)(arg0 + 0x8B8) = 0x3D;
+            ((SuccessTalk *)arg0)->unk8B8 = 0x3D;
             break;
         }
     }
     SuccessTalk_SetBox(arg0, 0);
-    index = SuccessFaces_GetPlaceOf(*(void **)(arg0 + 0xEC), *(u16 *)(arg0 + 0x8B8));
+    index = SuccessFaces_GetPlaceOf(((SuccessTalk *)arg0)->unkEC, ((SuccessTalk *)arg0)->unk8B8);
     if (index <= 5) {
         arg0[0x8A8] = 1 << index;
     }
@@ -1824,9 +1880,9 @@ void SuccessTalk_BringSpeaker(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg1 == 0xF105 || arg1 == 0xF107) {
         flag = 0;
     }
-    idx = *(u16 *)(arg0 + 0x8b8);
+    idx = ((SuccessTalk *)arg0)->unk8B8;
     p = arg0 + idx % 66;
-    SuccessFaces_Show(*(void **)(arg0 + 0xec), idx, p[0x8bc], arg2, arg3, flag);
+    SuccessFaces_Show(((SuccessTalk *)arg0)->unkEC, idx, p[0x8bc], arg2, arg3, flag);
     if ((u32)arg3 <= 5) {
         arg0[0x8a8] = 1 << arg3;
     }
@@ -1835,65 +1891,65 @@ void SuccessTalk_BringSpeaker(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 /* Sets a character to stand in for one of the changing ones. */
 void SuccessTalk_SetStandIn(void *arg0, s32 arg1, s32 arg2) {
     u32 value = (arg1 - 0xF241) & 3;
-    M2C_FIELD(arg0, u16 *, 0x8FE) = value;
-    SuccessFaces_SetStandIn(M2C_FIELD(arg0, void **, 0xEC), value, arg2 - 0xF1FF);
+    ((SuccessTalk *)arg0)->unk8FE = value;
+    SuccessFaces_SetStandIn(((SuccessTalk *)arg0)->unkEC, value, arg2 - 0xF1FF);
 }
 
 /* Chooses the look of the stand-in character. */
 void SuccessTalk_SetStandInLook(u8 *arg0, s32 arg1) {
-    fn_1_1CFD60(*(u8 **)(arg0 + 0xEC), *(u16 *)(arg0 + 0x8FE), (arg1 - 0xF250) % 6);
+    fn_1_1CFD60(((u8 *)((SuccessTalk *)arg0)->unkEC), ((SuccessTalk *)arg0)->unk8FE, (arg1 - 0xF250) % 6);
 }
 
 /* Changes the expression of the speaker. */
 void SuccessTalk_SetExpression(u8 *arg0, s32 arg1) {
-    u8 *p = arg0 + *(u16 *)(arg0 + 0x8B8) % 66;
+    u8 *p = arg0 + ((SuccessTalk *)arg0)->unk8B8 % 66;
     p[0x8BC] = arg1 - 0xF120;
-    SuccessFaces_Show(*(void **)(arg0 + 0xEC), *(u16 *)(arg0 + 0x8B8), arg1 - 0xF120, -1, -1, 1);
+    SuccessFaces_Show(((SuccessTalk *)arg0)->unkEC, ((SuccessTalk *)arg0)->unk8B8, arg1 - 0xF120, -1, -1, 1);
 }
 
 /* Takes the speaker off the stage. */
 void SuccessTalk_RemoveSpeaker(u8 *arg0) {
-    u32 index = SuccessFaces_GetPlaceOf(*(void **)(arg0 + 0xEC), *(u16 *)(arg0 + 0x8B8));
+    u32 index = SuccessFaces_GetPlaceOf(((SuccessTalk *)arg0)->unkEC, ((SuccessTalk *)arg0)->unk8B8);
     if (index <= 5) {
         arg0[0x8A8] = arg0[0x8A8] & ((1 << index) ^ 0xFF);
     }
-    SuccessFaces_Remove(*(void **)(arg0 + 0xEC), *(u16 *)(arg0 + 0x8B8));
+    SuccessFaces_Remove(((SuccessTalk *)arg0)->unkEC, ((SuccessTalk *)arg0)->unk8B8);
 }
 
 /* Takes everybody off the stage. */
 void SuccessTalk_ClearStage(u8 *arg0)
 {
         typedef struct { u16 a : 4; u16 on : 1; u16 b : 11; } Flags;
-    ((Flags *)(arg0 + 0x15C))->on = 1;
-    *(s16 *)(arg0 + 0x8BA) = 0;
-    SuccessFaces_Clear(*(void **)(arg0 + 0xEC), 0);
+    ((Flags *)((u8 *)&((SuccessTalk *)arg0)->unk15C))->on = 1;
+    ((SuccessTalk *)arg0)->unk8BA = 0;
+    SuccessFaces_Clear(((SuccessTalk *)arg0)->unkEC, 0);
 }
 
 /* Puts the speaker in front of the others. */
 void SuccessTalk_BringSpeakerToFront(u8 *arg0) {
-    u16 v = *(u16 *)(arg0 + 0x8B8);
-    *(u16 *)(arg0 + 0x8BA) = v;
-    SuccessFaces_BringToFront(*(void **)(arg0 + 0xEC), v);
+    u16 v = ((SuccessTalk *)arg0)->unk8B8;
+    *(u16 *)((u8 *)&((SuccessTalk *)arg0)->unk8BA) = v;
+    SuccessFaces_BringToFront(((SuccessTalk *)arg0)->unkEC, v);
 }
 
 /* Loads the pictures of a character before he comes in. */
 void SuccessTalk_LoadSpeaker(u8 *arg0) {
-    SuccessFaces_Load(*(void **)(arg0 + 0xEC), 1, *(u16 *)(arg0 + 0x8B8));
+    SuccessFaces_Load(((SuccessTalk *)arg0)->unkEC, 1, ((SuccessTalk *)arg0)->unk8B8);
 }
 
 /* Shows a mark of surprise or the like over the speaker. */
 void SuccessTalk_StartMark(u8 *arg0, s32 arg1) {
-    SuccessMark_Start(*(void **)(arg0 + 0xEC), arg1, *(u16 *)(arg0 + 0x8B8));
+    SuccessMark_Start(((SuccessTalk *)arg0)->unkEC, arg1, ((SuccessTalk *)arg0)->unk8B8);
 }
 
 /* Moves the speaker up or down. */
 void SuccessTalk_MoveSpeaker(u8 *arg0, s32 arg1) {
-    SuccessFaces_MoveVertically(*(void **)(arg0 + 0xEC), *(u16 *)(arg0 + 0x8B8), arg1);
+    SuccessFaces_MoveVertically(((SuccessTalk *)arg0)->unkEC, ((SuccessTalk *)arg0)->unk8B8, arg1);
 }
 
 /* Sets how fast the speaker moves. */
 void SuccessTalk_SetSpeakerSpeed(u8 *arg0, s32 arg1) {
-    SuccessFaces_SetSpeed(*(void **)(arg0 + 0xEC), *(u16 *)(arg0 + 0x8B8), arg1);
+    SuccessFaces_SetSpeed(((SuccessTalk *)arg0)->unkEC, ((SuccessTalk *)arg0)->unk8B8, arg1);
 }
 #pragma cplusplus on
 extern "C" u8 Player_GetRunSpeed(void *);
@@ -3045,13 +3101,13 @@ void SuccessTalk_ClearChanges(void *arg0) {
 s32 SuccessTalk_TakeNextChange(void *arg0) {
     M2C_UNK SuccessStatusPanel_Refresh();
     u8 *p = arg0;
-    if (*(s16 *)(p + 0x900) == 0) {
-        *(s16 *)(p + 0x81E) = 0;
+    if (((SuccessTalk *)p)->unk900 == 0) {
+        ((SuccessTalk *)p)->unk81E = 0;
         ((Bits1D9 *)p)->f = 0;
         SuccessTalk_SetBox(p, 3);
     }
-    while (*(s16 *)(p + 0x900) < 0x101) {
-        s16 idx = (*(s16 *)(p + 0x900))++;
+    while (((SuccessTalk *)p)->unk900 < 0x101) {
+        s16 idx = (((SuccessTalk *)p)->unk900)++;
         s16 val = *(s16 *)(p + 0x902 + idx * 2);
         lbl_1_bss_94D6 = val;
         if (val != 0) {
@@ -3132,13 +3188,23 @@ void *SuccessScript_Destroy(u8 *arg0, s32 arg1) {
     return arg0;
 }
 
+typedef struct SuccessScript {
+    /* 0000 */ u8 pad0[0x3C];
+    /* 003C */ void *unk3C;
+    /* 0040 */ void *unk40;
+    /* 0044 */ u8 pad44[0x1];
+    /* 0045 */ u8 obj45[0x7];
+    /* 004C */ u16 *unk4C;
+    /* 0050 */ u8 pad50[0x40];
+    /* 0090 */ u8 obj90[0x4];
+} SuccessScript;
 /* Notes that the script it had started has ended. */
 void SuccessScript_ForgetChild(u8 *arg0, void *arg1) {
     extern void Task_GetCaller(void);
     if (fn_1_B84E0(arg1) == 4) {
         void *cur = ((void *(*)(void))Task_GetCaller)();
-        if (cur == *(void **)(arg0 + 0x40)) {
-            *(u32 *)(arg0 + 0x40) = 0;
+        if (cur == ((SuccessScript *)arg0)->unk40) {
+            *(u32 *)((u8 *)&((SuccessScript *)arg0)->unk40) = 0;
         }
     }
     UpdateTask_OnMessage(arg0, arg1);
@@ -3153,14 +3219,14 @@ void SuccessScript_Update(u8 *arg0) {
     extern void SuccessTalk_ClearAfterScene(u8 *, s32);
     extern u8 lbl_1_bss_BA58[];
     struct Flags45 { u8 b7 : 1; u8 b6 : 1; u8 b5 : 1; u8 rest : 5; };
-    struct Flags45 *f = (struct Flags45 *)(arg0 + 0x45);
+    struct Flags45 *f = (struct Flags45 *)(((SuccessScript *)arg0)->obj45);
     s32 extra;
     s32 i;
     s32 r;
 
-    extra = SuccessTalk_IsSkipping(*(void **)(arg0 + 0x3C)) != 0;
+    extra = SuccessTalk_IsSkipping(((SuccessScript *)arg0)->unk3C) != 0;
     f->b6 = 0;
-    SuccessTalk_ClearTouched(*(u8 **)(arg0 + 0x3C));
+    SuccessTalk_ClearTouched(((u8 *)((SuccessScript *)arg0)->unk3C));
     for (i = 0; i < extra + 2; i++) {
         f->b5 = 0;
         do {
@@ -3171,9 +3237,9 @@ void SuccessScript_Update(u8 *arg0) {
         }
     }
     if (f->b6) {
-        SuccessTalk_DrawLines(*(u8 **)(arg0 + 0x3C));
+        SuccessTalk_DrawLines(((u8 *)((SuccessScript *)arg0)->unk3C));
     }
-    SuccessTalk_ClearAfterScene(*(u8 **)(arg0 + 0x3C), f->b6);
+    SuccessTalk_ClearAfterScene(((u8 *)((SuccessScript *)arg0)->unk3C), f->b6);
     if (!f->b7) {
         UpdateTask_SetFinished(arg0, 1);
     }
@@ -3993,10 +4059,10 @@ extern s32 SuccessScript_ReadValue(void *);
 extern void SuccessScript_ChangeVariable(void *, s32, s32, s32);
 /* Runs an assignment of a script. */
 void SuccessScript_Assign(u8 *arg0, s32 arg1) {
-    u16 *p = *(u16 **)(arg0 + 0x4C);
+    u16 *p = ((SuccessScript *)arg0)->unk4C;
     u16 code;
     s32 value;
-    *(u16 **)(arg0 + 0x4C) = p + 2;
+    ((SuccessScript *)arg0)->unk4C = p + 2;
     code = p[1];
     value = SuccessScript_ReadValue(arg0);
     SuccessScript_ChangeVariable(arg0, arg1, code, value);
@@ -4004,11 +4070,11 @@ void SuccessScript_Assign(u8 *arg0, s32 arg1) {
 
 /* Runs a sum or other operation of two values and keeps the result. */
 void SuccessScript_Calculate(u8 *arg0, s32 arg1) {
-    u16 *p = *(u16 **)(arg0 + 0x4C);
+    u16 *p = ((SuccessScript *)arg0)->unk4C;
     u16 code;
     s32 lhs;
     s32 rhs;
-    *(u16 **)(arg0 + 0x4C) = p + 2;
+    ((SuccessScript *)arg0)->unk4C = p + 2;
     code = p[1];
     lhs = SuccessScript_ReadValue(arg0);
     rhs = SuccessScript_ReadValue(arg0);
@@ -4046,24 +4112,24 @@ void SuccessScript_Calculate(u8 *arg0, s32 arg1) {
 void SuccessScript_CallScript(u8 *arg0) {
     u32 i = arg0[0x46];
     if (i >= 0x10) {
-        *(u8 **)(arg0 + 0x4C) += 4;
+        *(u8 **)((u8 *)&((SuccessScript *)arg0)->unk4C) += 4;
     } else {
-        *(u8 **)(arg0 + i * 4 + 0x50) = *(u8 **)(arg0 + 0x4C) + 4;
+        *(u8 **)(arg0 + i * 4 + 0x50) = ((u8 *)((SuccessScript *)arg0)->unk4C) + 4;
         arg0[0x46] = i + 1;
-        *(s32 *)(arg0 + 0x4C) = Success_GetEventScript(*(void **)(arg0 + 0x3C), *(u16 *)(*(u8 **)(arg0 + 0x4C) + 2));
+        *(s32 *)((u8 *)&((SuccessScript *)arg0)->unk4C) = Success_GetEventScript(((SuccessScript *)arg0)->unk3C, *(u16 *)(((u8 *)((SuccessScript *)arg0)->unk4C) + 2));
     }
 }
 
 /* Runs another script as a child and waits until it ends. */
 s32 SuccessScript_RunChild(u8 *arg0) {
     struct Flags45 { u8 a : 6; u8 b : 1; u8 c : 1; };
-    struct Flags45 *f = (struct Flags45 *)(arg0 + 0x45);
+    struct Flags45 *f = (struct Flags45 *)(((SuccessScript *)arg0)->obj45);
     if (f->b == 0) {
         f->b = 1;
-        *(void **)(arg0 + 0x40) = SuccessScript_Open(arg0, arg0[0x44] + 1, Success_GetEventScript(*(void **)(arg0 + 0x3C), *(u16 *)(*(u8 **)(arg0 + 0x4C) + 2)));
+        ((SuccessScript *)arg0)->unk40 = SuccessScript_Open(arg0, arg0[0x44] + 1, Success_GetEventScript(((SuccessScript *)arg0)->unk3C, *(u16 *)(((u8 *)((SuccessScript *)arg0)->unk4C) + 2)));
     } else if (SuccessScript_Get(arg0[0x44] + 1) == 0) {
         f->b = 0;
-        *(u8 **)(arg0 + 0x4C) += 4;
+        *(u8 **)((u8 *)&((SuccessScript *)arg0)->unk4C) += 4;
         return 0;
     }
     return 1;
@@ -4142,28 +4208,28 @@ void SuccessScript_RunIf(u8 *arg0) {
 /* At the end of an if block, jumps to its end. */
 void SuccessScript_RunElse(u8 *arg0) {
     struct Flags45 { u8 b7 : 1; u8 rest : 7; };
-    u16 *p = *(u16 **)(arg0 + 0x4C);
+    u16 *p = ((SuccessScript *)arg0)->unk4C;
     u16 v;
     u16 lo;
-    *(u16 **)(arg0 + 0x4C) = p + 1;
+    ((SuccessScript *)arg0)->unk4C = p + 1;
     v = *p;
     lo = v & 0x1F;
     if (SuccessScript_FindCode(arg0, 0xFE20 + lo, 0xFFFF) == 0) {
-        ((struct Flags45 *)(arg0 + 0x45))->b7 = 0;
+        ((struct Flags45 *)(((SuccessScript *)arg0)->obj45))->b7 = 0;
     }
 }
 
 /* Goes back to the start of a loop. */
 void SuccessScript_RunLoopEnd(u8 *arg0) {
-    u16 *p = *(u16 **)(arg0 + 0x4C);
-    *(u16 **)(arg0 + 0x4C) = ((u16 **)(arg0 + 0x90))[*p & 0x1F];
+    u16 *p = ((SuccessScript *)arg0)->unk4C;
+    ((SuccessScript *)arg0)->unk4C = ((u16 **)(((SuccessScript *)arg0)->obj90))[*p & 0x1F];
 }
 
 #pragma use_lmw_stmw on
 /* Jumps to the case of a script that matches a value. */
 void SuccessScript_RunSwitch(u8 *arg0) {
     struct Flags45 { u8 b7 : 1; u8 rest : 7; };
-    u16 *p = *(u16 **)(arg0 + 0x4C);
+    u16 *p = ((SuccessScript *)arg0)->unk4C;
     s32 value;
     u16 index;
     u16 *saved;
@@ -4171,16 +4237,16 @@ void SuccessScript_RunSwitch(u8 *arg0) {
     s32 token;
     s32 operand;
 
-    *(u16 **)(arg0 + 0x4C) = p + 1;
+    ((SuccessScript *)arg0)->unk4C = p + 1;
     index = *p;
     index &= 0x1F;
     value = SuccessScript_ReadValue(arg0);
-    saved = *(u16 **)(arg0 + 0x4C);
+    saved = ((SuccessScript *)arg0)->unk4C;
     tokenBase = 0x10000 + index;
     for (;;) {
         token = SuccessScript_FindCode(arg0, (u16)(tokenBase - 0x120), (u16)(tokenBase - 0x180)) & 0xFFE0;
         if (token == 0) {
-            ((struct Flags45 *)(arg0 + 0x45))->b7 = 0;
+            ((struct Flags45 *)(((SuccessScript *)arg0)->obj45))->b7 = 0;
             break;
         }
         if (token == 0xFEE0) {
@@ -4188,9 +4254,9 @@ void SuccessScript_RunSwitch(u8 *arg0) {
         }
         if (token == 0xFE80) {
             if (value < 0) {
-                operand = *(*(s16 **)(arg0 + 0x4C))++;
+                operand = *(((s16 *)((SuccessScript *)arg0)->unk4C))++;
             } else {
-                operand = *(*(u16 **)(arg0 + 0x4C))++;
+                operand = *(((SuccessScript *)arg0)->unk4C)++;
             }
             if (operand == value) {
                 break;
@@ -4198,7 +4264,7 @@ void SuccessScript_RunSwitch(u8 *arg0) {
         }
     }
     if (token == 0xFEE0) {
-        *(u16 **)(arg0 + 0x4C) = saved;
+        ((SuccessScript *)arg0)->unk4C = saved;
         SuccessScript_FindCode(arg0, 0xFEE0 + index, 0xFEA0 + index);
     }
 }
@@ -4208,30 +4274,30 @@ void SuccessScript_RunSwitch(u8 *arg0) {
 void SuccessScript_RunBreak(u8 *arg0) {
     struct Flags45 { u8 b7 : 1; u8 rest : 7; };
     u16 base = 0xFF40;
-    u16 *p = *(u16 **)(arg0 + 0x4C);
+    u16 *p = ((SuccessScript *)arg0)->unk4C;
     u16 v;
     u16 lo;
-    *(u16 **)(arg0 + 0x4C) = p + 1;
+    ((SuccessScript *)arg0)->unk4C = p + 1;
     v = *p;
     lo = v & 0x1F;
     if ((v & 0xFFE0) == 0xFEC0) {
         base = 0xFEE0;
     }
     if (SuccessScript_FindCode(arg0, base + lo, 0) == 0) {
-        ((struct Flags45 *)(arg0 + 0x45))->b7 = 0;
+        ((struct Flags45 *)(((SuccessScript *)arg0)->obj45))->b7 = 0;
     }
 }
 
 #pragma use_lmw_stmw on
 /* Goes on with the script that belongs to the choice made. */
 void SuccessScript_JumpToChoice(u8 *arg0, s32 arg1) {
-    s32 n = SuccessTalk_GetChoiceCount(*(s8 **)(arg0 + 0x3C));
+    s32 n = SuccessTalk_GetChoiceCount(((s8 *)((SuccessScript *)arg0)->unk3C));
     if (arg1 >= 10) {
-        *(u8 **)(arg0 + 0x4C) += (n * 3) << 1;
+        *(u8 **)((u8 *)&((SuccessScript *)arg0)->unk4C) += (n * 3) << 1;
         return;
     }
     {
-        u8 *saved = *(u8 **)(arg0 + 0x4C);
+        u8 *saved = ((u8 *)((SuccessScript *)arg0)->unk4C);
         s32 i;
         for (i = 0; i <= arg1; i++) {
             s32 tok = SuccessScript_FindCode(arg0, 0xFFE6, 0xFFFF);
@@ -4239,24 +4305,24 @@ void SuccessScript_JumpToChoice(u8 *arg0, s32 arg1) {
                 break;
             }
             if (tok == 0xFFE6) {
-                if (**(u16 **)(arg0 + 0x4C) == arg1) {
-                    *(u16 **)(arg0 + 0x4C) += 1;
-                    *(u16 **)(arg0 + 0x4C) = (u16 *)Success_GetEventScript(*(void **)(arg0 + 0x3C), **(u16 **)(arg0 + 0x4C));
+                if (*((SuccessScript *)arg0)->unk4C == arg1) {
+                    ((SuccessScript *)arg0)->unk4C += 1;
+                    ((SuccessScript *)arg0)->unk4C = (u16 *)Success_GetEventScript(((SuccessScript *)arg0)->unk3C, *((SuccessScript *)arg0)->unk4C);
                     return;
                 }
             }
         }
-        *(u8 **)(arg0 + 0x4C) = saved + ((n * 3) << 1);
+        *(u8 **)((u8 *)&((SuccessScript *)arg0)->unk4C) = saved + ((n * 3) << 1);
     }
 }
 #pragma use_lmw_stmw reset
 
 /* Looks forward in a script for one of two codes. */
 int SuccessScript_FindCode(void *arg0, u16 arg1, u16 arg2) {
-    u16 *p = *(u16 **)((u8 *)arg0 + 0x4C);
+    u16 *p = ((SuccessScript *)arg0)->unk4C;
     while (*p != 0xFFFF) {
         if (*p != 0 && (*p == arg1 || *p == arg2)) {
-            *(u16 **)((u8 *)arg0 + 0x4C) = p + 1;
+            ((SuccessScript *)arg0)->unk4C = p + 1;
             return *p;
         }
         p = SuccessScript_SkipCommand(arg0, p);
@@ -4268,12 +4334,12 @@ extern s32 SuccessTalk_TakeNextChange(void *);
 /* Tells the player one by one the changes an event brought. */
 s32 SuccessScript_TellChanges(u8 *arg0) {
     struct Flags45 { u8 a : 6; u8 b : 1; u8 c : 1; };
-    struct Flags45 *flags = (struct Flags45 *)(arg0 + 0x45);
+    struct Flags45 *flags = (struct Flags45 *)(((SuccessScript *)arg0)->obj45);
     if (flags->b == 0) {
-        s32 index = SuccessTalk_TakeNextChange(*(void **)(arg0 + 0x3C));
+        s32 index = SuccessTalk_TakeNextChange(((SuccessScript *)arg0)->unk3C);
         s32 id;
         if (index < 0) {
-            *(u16 **)(arg0 + 0x4C) += 1;
+            ((SuccessScript *)arg0)->unk4C += 1;
             return 0;
         }
         flags->b = 1;
@@ -4287,7 +4353,7 @@ s32 SuccessScript_TellChanges(u8 *arg0) {
                 id = 0x179;
             }
         }
-        *(void **)(arg0 + 0x40) = SuccessScript_Open(arg0, arg0[0x44] + 1, Success_GetEventScript(*(void **)(arg0 + 0x3C), id));
+        ((SuccessScript *)arg0)->unk40 = SuccessScript_Open(arg0, arg0[0x44] + 1, Success_GetEventScript(((SuccessScript *)arg0)->unk3C, id));
     } else if (SuccessScript_Get(arg0[0x44] + 1) == 0) {
         flags->b = 0;
     }
@@ -4324,9 +4390,9 @@ extern "C" void *SuccessTalk_Create(Obj1EA *obj, void *arg1) {
     extern void SuccessStage_KeepPlayerName();
     SuccessBlinkWindow_Create(obj);
     *(void **)obj = ((u8 *)lbl_1_data_4AFF0);
-    *(s32 *)((u8 *)obj + 0xEC) = (s32)SuccessStage_Get();
-    *(void **)((u8 *)obj + 0xF0) = 0;
-    *(void **)((u8 *)obj + 0xF4) = arg1;
+    *(s32 *)((u8 *)&((SuccessTalk *)obj)->unkEC) = (s32)SuccessStage_Get();
+    ((SuccessTalk *)obj)->unkF0 = 0;
+    ((SuccessTalk *)obj)->unkF4 = arg1;
     SuccessStage_KeepPlayerName();
     SuccessTalk_Init(obj);
     obj->vf1C(1);
@@ -4349,8 +4415,8 @@ extern "C" void *SuccessTalk_Destroy(void *arg0, int arg1) {
 extern "C" void SuccessTalk_ForgetChild(void *arg0, void *arg1) {
     extern void Task_GetCaller(void);
     if (fn_1_B84E0(arg1) == 4) {
-        if (((void *(*)(void))Task_GetCaller)() == *(void **)((u8 *)arg0 + 0xF0)) {
-            *(void **)((u8 *)arg0 + 0xF0) = 0;
+        if (((void *(*)(void))Task_GetCaller)() == ((SuccessTalk *)arg0)->unkF0) {
+            ((SuccessTalk *)arg0)->unkF0 = 0;
         }
     }
     UpdateTask_OnMessage(arg0, arg1);
@@ -4372,7 +4438,7 @@ extern "C" void SuccessTalk_Update(void *arg0) {
     extern long SuccessTalk_UpdateUse(void *);
     extern long SuccessTalk_StartFinish(void);
     extern long SuccessTalk_Finish(void *);
-    switch (*(s8 *)((u8 *)arg0 + 0x35)) {
+    switch (((SuccessTalk *)arg0)->unk35) {
     case 1:
         if ((u32)SuccessTalk_StartEntry((unsigned char *)arg0) == 1) ((V1DF354 *)arg0)->vf1C(3);
         break;
@@ -4392,7 +4458,7 @@ extern "C" void SuccessTalk_Update(void *arg0) {
 extern "C" long SuccessTalk_StartEntry(unsigned char *arg0) {
     extern void SuccessTalk_Build(void *);
     extern long Success_StartEvent(unsigned char *);
-    if (SuccessStage_GetFade(*(void **)(arg0 + 0xEC)) != 0) {
+    if (SuccessStage_GetFade(((SuccessTalk *)arg0)->unkEC) != 0) {
         return 0;
     }
     SuccessTalk_Build(arg0);
@@ -4408,12 +4474,12 @@ extern "C" long SuccessTalk_UpdateUse(void *arg0) {
         return 1;
     }
     if (lbl_1_bss_BA58[0x107] == 0) {
-        ((Flags15C *)((u8 *)arg0 + 0x15C))->b1 = 0;
+        ((Flags15C *)((u8 *)&((SuccessTalk *)arg0)->unk15C))->b1 = 0;
         if (Input_IsHeld(0, 7) != 0 || Input_IsHeld(0, 0xE) != 0) {
-            ((Flags15C *)((u8 *)arg0 + 0x15C))->b1 = 1;
+            ((Flags15C *)((u8 *)&((SuccessTalk *)arg0)->unk15C))->b1 = 1;
         }
     } else {
-        ((Flags15C *)((u8 *)arg0 + 0x15C))->b1 = 0;
+        ((Flags15C *)((u8 *)&((SuccessTalk *)arg0)->unk15C))->b1 = 0;
     }
     SuccessTalk_UpdateHold(arg0);
     ((V1DF498 *)arg0)->vf28();

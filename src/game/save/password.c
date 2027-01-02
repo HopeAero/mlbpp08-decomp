@@ -492,14 +492,23 @@ extern "C" void Password_UnpackBytes(u8 *in, u8 *out, u8 len, s32 key) {
 #pragma scheduling 750
 extern void *lbl_1_data_19870[];
 typedef struct { u16 h[235]; u8 x1d6[2]; u8 x1d8; u8 a[238]; u32 x2c8; u16 x2cc; u8 x2ce; u8 pad2cf[0x3BB - 0x2CF]; u8 b[238]; u8 pad4a9[0x548 - 0x4A9]; u8 m548[0xE4]; } S102310;
+typedef struct Password {
+    /* 0000 */ u8 pad0[0x1D9];
+    /* 01D9 */ u8 obj1D9[0xEF];
+    /* 02C8 */ s32 unk2C8;
+    /* 02CC */ u16 unk2CC;
+    /* 02CE */ u8 pad2CE[0x27A];
+    /* 0548 */ u8 obj548[0xE4];
+    /* 062C */ void *unk62C;
+} Password;
 extern "C" int rand(void);
 /* Initializes a player password encoder and decoder object. */
 extern "C" void *Password_Create(void *self_) {
     S102310 *self = (S102310 *)self_;
     s32 i;
-    *(void **)((u8 *)self + 0x62C) = ((u8 *)lbl_1_data_19870);
+    ((Password *)self)->unk62C = ((u8 *)lbl_1_data_19870);
     self->x2cc = 0;
-    Player_Create((u8 *)self + 0x548);
+    Player_Create(((Password *)self)->obj548);
     self->x1d8 = 0;
     self->x2cc = 0;
     for (i = 0; i < 235; i++) self->h[i] = 0xFFFF;
@@ -530,7 +539,7 @@ extern "C" void Password_PickKey(char *arg0) {
 /* Destroys a player password object and its embedded player record. */
 extern "C" void *Password_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        Player_Destroy((char *)arg0 + 0x548, -1);
+        Player_Destroy(((Password *)arg0)->obj548, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -566,7 +575,7 @@ void Password_Reset(S102514 *self) {
     }
     self->x2ce = rand() % 64;
     self->x2ce = Random_GetBelow(0x40);
-    memset((u8 *)self + 0x548, 0, 0xE4);
+    memset(((Password *)self)->obj548, 0, 0xE4);
     self->x2c8 = 2;
 }
 #pragma scheduling reset
@@ -574,7 +583,7 @@ void Password_Reset(S102514 *self) {
 extern void Player_Copy(void *);
 /* Copies the player whose password is going to be made. */
 void Password_SetPlayer(char *arg0) {
-    Player_Copy(arg0 + 0x548);
+    Player_Copy(((Password *)arg0)->obj548);
 }
 
 typedef struct Password10266C {
@@ -624,7 +633,7 @@ unsigned short Password_GetCharAt(unsigned short *arg0, int arg1) {
 
 /* Returns the number of characters in an encoded player password. */
 u16 Password_GetLength(u8 *arg0) {
-    return *(u16 *)(arg0 + 0x2cc);
+    return ((Password *)arg0)->unk2CC;
 }
 
 #pragma scheduling on
@@ -651,13 +660,13 @@ int Password_Decode(void *arg0) {
 /* Checks that the player inside a password object has valid non-empty name fields. */
 int Password_HasValidName(void *arg0) {
     u8 *self = (u8 *)arg0;
-    if (Player_GetSavedNameLetter(self + 0x548, 0) == 0xFFFF) {
+    if (Player_GetSavedNameLetter(((Password *)self)->obj548, 0) == 0xFFFF) {
         return 0;
     }
     if (Player_GetSavedNameLetter(self + 0x548, 0) == 0xFEFE) {
         return 0;
     }
-    if (*(s32 *)(self + 0x2C8) <= 7) {
+    if (((Password *)self)->unk2C8 <= 7) {
         if (Player_GetLastNameLetter(self + 0x548, 0) == 0xFFFF) {
             return 0;
         }
@@ -881,9 +890,9 @@ extern void *lbl_1_data_8BB0[16];
 /* Unpacks a decoded password into a player record according to the password format mode. */
 int Password_UnpackByMode(void *arg0) {
     s32 mode;
-    memset((u8 *)arg0 + 0x548, 0, 0xE4);
-    Player_SetSavedNameLetter((u8 *)arg0 + 0x548, 0, 0xFFFF);
-    mode = *(s32 *)((u8 *)arg0 + 0x2C8);
+    memset(((Password *)arg0)->obj548, 0, 0xE4);
+    Player_SetSavedNameLetter(((Password *)arg0)->obj548, 0, 0xFFFF);
+    mode = ((Password *)arg0)->unk2C8;
     if (mode == 0 || mode == 2 || mode == 4 || mode == 6) {
         if (Password_UnpackRaw(arg0) == 0) {
             return 0;
@@ -1167,8 +1176,8 @@ void Password_UnpackPlayerFields(void *arg0) {
     for (i = 0; i < 0xEB; i++) {
         buf[i] = 0;
     }
-    Save_UnpackFields((u8 *)arg0 + 0x1D9, buf, lbl_1_data_8BB0[*(s32 *)((u8 *)arg0 + 0x2C8)]);
-    Player_ReadCode((u8 *)arg0 + 0x548, buf);
+    Save_UnpackFields(((Password *)arg0)->obj1D9, buf, lbl_1_data_8BB0[((Password *)arg0)->unk2C8]);
+    Player_ReadCode(((Password *)arg0)->obj548, buf);
 }
 
 #pragma cplusplus on
@@ -1196,6 +1205,13 @@ extern "C" void *PasswordGrid_New(void *arg0) {
 struct Del104D90 {
     virtual ~Del104D90();
 };
+typedef struct PasswordGrid {
+    /* 0000 */ u8 pad0[0xE0];
+    /* 00E0 */ u8 objE0[0x100];
+    /* 01E0 */ u8 obj1E0[0x630];
+    /* 0810 */ Del104D90 *unk810;
+    /* 0814 */ VObj1050A4 *unk814;
+} PasswordGrid;
 extern void *lbl_1_data_199D4[];
 extern "C" void *Password_Destroy(void *, int);
 #pragma scheduling on
@@ -1217,15 +1233,15 @@ extern "C" void *PasswordGrid_Destroy(void *arg0, s32 arg1) {
                 *(Del104D90 **)(self + (u32)off + 0x814) = 0;
             }
         }
-        Del104D90 *q = *(Del104D90 **)(self + 0x810);
+        Del104D90 *q = ((PasswordGrid *)self)->unk810;
         if (q != 0) {
             if (q != 0) {
                 delete q;
-                *(Del104D90 **)(self + 0x810) = 0;
+                ((PasswordGrid *)self)->unk810 = 0;
             }
         }
-        Password_Destroy(self + 0x1E0, -1);
-        Picture_Destroy(self + 0xE0, -1);
+        Password_Destroy(((PasswordGrid *)self)->obj1E0, -1);
+        Picture_Destroy(((PasswordGrid *)self)->objE0, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1290,7 +1306,7 @@ extern "C" void PasswordGrid_Clear(u8 *arg0) {
     u8 *p = arg0;
     s32 i;
     for (i = 0; i < 0xEB; i++, p += 4) {
-        (*(VObj1050A4 **)(p + 0x814))->vf3C(lbl_1_data_199D0, 1);
+        (((PasswordGrid *)p)->unk814)->vf3C(lbl_1_data_199D0, 1);
     }
 }
 
@@ -1312,7 +1328,7 @@ extern "C" void PasswordGrid_ShowPlayer(S105110 *self, void *arg1) {
     s32 j;
     Password_SetPlayer((char *)self + 0x1E0);
     Password_PickKey((char *)self + 0x1E0);
-    Password_Encode((char *)self + 0x1E0);
+    Password_Encode(((PasswordGrid *)self)->obj1E0);
     for (i = 0; i < Password_GetLength(self->m1E0); i++) {
         u16 id = Password_GetCharAt((u16 *)self->m1E0, i);
         if (id != 0xFFFF) {
@@ -1339,10 +1355,19 @@ extern "C" void PasswordGrid_ShowPlayer(S105110 *self, void *arg1) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
+typedef struct StaminaBar {
+    /* 0000 */ u8 pad0[0x100];
+    /* 0100 */ u8 obj100[0x100];
+    /* 0200 */ u8 obj200[0x18];
+    /* 0218 */ s16 *unk218;
+    /* 021C */ u8 pad21C[0x10];
+    /* 022C */ u8 obj22C[0x1C];
+    /* 0248 */ u8 obj248[0x4];
+} StaminaBar;
 /* Destroys a stamina bar widget and its fill graphic. */
 void *StaminaBar_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Picture_Destroy((u8 *)arg0 + 0x100, -1);
+        Picture_Destroy(((StaminaBar *)arg0)->obj100, -1);
         Picture_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1352,11 +1377,11 @@ void *StaminaBar_Destroy(void *arg0, s32 arg1) {
 /* Animates the shimmering fill of a stamina bar. */
 void StaminaBar_Update(void *arg0) {
     if (gFrameCount % 5 == 0) {
-        (*((u8 *)arg0 + 0x248))++;
-        if (*((u8 *)arg0 + 0x248) > 4) {
-            *((u8 *)arg0 + 0x248) = 0;
+        (*(((StaminaBar *)arg0)->obj248))++;
+        if (*(((StaminaBar *)arg0)->obj248) > 4) {
+            *(((StaminaBar *)arg0)->obj248) = 0;
         }
-        Picture_SetPaletteOffset((u8 *)arg0 + 0x100, 4 - *((u8 *)arg0 + 0x248));
+        Picture_SetPaletteOffset(((StaminaBar *)arg0)->obj100, 4 - *(((StaminaBar *)arg0)->obj248));
     }
     Pane_Draw(arg0);
 }
@@ -1380,10 +1405,10 @@ void StaminaBar_Build(u8 *self, s32 arg1) {
     Screen_AttachNode(self, (void *)arg1);
     ((void (*)(void *, s32))Pane_SetRoot)(self, 0);
     Picture_Load(self, FILE_env_menu_common, 0x40072808);
-    Screen_AttachNode(self + 0x100, (void *)self);
+    Screen_AttachNode(((StaminaBar *)self)->obj100, (void *)self);
     s = (A105310 *)Picture_ResolveData(FILE_env_menu_common, 0x40072850);
     Copy105310((A105310 *)(self + 0x200), s, (B105310 *)(self + 0x22C));
-    Picture_SetData(self + 0x100, (void *)((self + 0x200)));
+    Picture_SetData(self + 0x100, (void *)((((StaminaBar *)self)->obj200)));
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0x100, 0);
     Picture_SetPaletteOffset(self + 0x100, 0);
 }
@@ -1393,7 +1418,7 @@ void StaminaBar_SetPercent(u8 *arg0, u8 arg1) {
     s16 *p;
     s16 d;
     if (arg1 > 100) arg1 = 100;
-    p = *(s16 **)(arg0 + 0x218);
+    p = ((StaminaBar *)arg0)->unk218;
     d = (s32)((u8)arg1 << 4) / 100;
     p[4] = p[2] + d;
     p[8] = p[6] + d;
@@ -1409,7 +1434,7 @@ void StaminaBar_SetFatigue(u8 *arg0, s32 arg1) {
         t = 100;
     }
     d = (t << 4) / 100;
-    p = *(s16 **)(arg0 + 0x218);
+    p = ((StaminaBar *)arg0)->unk218;
     p[4] = p[2] + d;
     p[8] = p[6] + d;
 }

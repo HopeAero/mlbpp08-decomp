@@ -129,13 +129,31 @@ void PitchChart_AttachTo(void *, s32);
 #pragma cplusplus on
 const f32 kLow5150_28[2][3] = { { 0.0f, 249.0f, 250.0f }, { 38.0f, 14.0f, 255.0f } };
 static const f32 kHigh5150[2][3] = { { 248.0f, 248.0f, 0.0f }, { 160.0f, 0.0f, 0.0f } };
+typedef struct PitchChart {
+    /* 0000 */ u8 pad0[0x14];
+    /* 0014 */ void *unk14;
+    /* 0018 */ void *unk18;
+    /* 001C */ void *unk1C;
+    /* 0020 */ u8 pad20[0x40];
+    /* 0060 */ u8 obj60[0xE0];
+    /* 0140 */ u8 obj140[0x100];
+    /* 0240 */ void *unk240;
+    /* 0244 */ u8 pad244[0xC];
+    /* 0250 */ u8 obj250[0x130];
+    /* 0380 */ u8 obj380[0xC00];
+    /* 0F80 */ s32 unkF80;
+    /* 0F84 */ void *unkF84;
+    /* 0F88 */ s32 unkF88;
+    /* 0F8C */ u8 padF8C[0x4];
+    /* 0F90 */ u8 objF90[0x4];
+} PitchChart;
 #pragma cplusplus reset
 /* Hangs a part from another one; the copy used by the pitch figure and by other panels. */
 void PitchChart_AttachTo(void *arg0, s32 arg1) {
     void *var_r3;
 
     if (arg1 != 0 && (u32)arg1 != (u32)arg0) {
-        if (M2C_FIELD(arg0, void **, 0x14) != NULL) {
+        if (((PitchChart *)arg0)->unk14 != NULL) {
             PitchChart_Detach(arg0);
         }
         M2C_FIELD(arg0, s32 *, 0x14) = arg1;
@@ -147,7 +165,7 @@ void PitchChart_AttachTo(void *arg0, s32 arg1) {
                 var_r3 = M2C_FIELD(var_r3, void **, 0x18);
             }
             M2C_FIELD(var_r3, void **, 0x18) = arg0;
-            M2C_FIELD(arg0, void **, 0x1C) = var_r3;
+            ((PitchChart *)arg0)->unk1C = var_r3;
         }
     }
 }
@@ -158,9 +176,9 @@ void PitchChart_Detach(void *arg0) {
     void *temp_r5;
     void *temp_r6;
 
-    temp_r5 = M2C_FIELD(arg0, void **, 0x1C);
-    temp_r4 = M2C_FIELD(arg0, void **, 0x18);
-    temp_r6 = M2C_FIELD(arg0, void **, 0x14);
+    temp_r5 = ((PitchChart *)arg0)->unk1C;
+    temp_r4 = ((PitchChart *)arg0)->unk18;
+    temp_r6 = ((PitchChart *)arg0)->unk14;
     if ((s32)temp_r5 != 0) {
         M2C_FIELD(temp_r5, void **, 0x18) = temp_r4;
         if ((s32)temp_r4 != 0) {
@@ -172,9 +190,9 @@ void PitchChart_Detach(void *arg0) {
             M2C_FIELD(temp_r4, void **, 0x1C) = temp_r5;
         }
     }
-    M2C_FIELD(arg0, void **, 0x14) = NULL;
-    M2C_FIELD(arg0, void **, 0x1C) = NULL;
-    M2C_FIELD(arg0, void **, 0x18) = NULL;
+    ((PitchChart *)arg0)->unk14 = NULL;
+    ((PitchChart *)arg0)->unk1C = NULL;
+    ((PitchChart *)arg0)->unk18 = NULL;
 }
 
 #pragma dont_inline reset
@@ -254,12 +272,12 @@ extern "C" void *PitchChart_Destroy(void *arg0, s32 arg1) {
     u8 *self = (u8 *)arg0;
     if (arg0 != 0) {
         *(void **)self = ((u8 *)lbl_1_data_460);
-        Obj5024Cls *p = *(Obj5024Cls **)(self + 0x240);
+        Obj5024Cls *p = ((Obj5024Cls *)((PitchChart *)self)->unk240);
         if (p != 0) {
             if (p != 0) {
                 p->vf8(1);
             }
-            *(void **)(self + 0x240) = 0;
+            ((PitchChart *)self)->unk240 = 0;
         }
         for (i = 0, off = 0; i < 12; i++, off += 4) {
             Obj5024Cls *q = *(Obj5024Cls **)(self + off + 0x350);
@@ -270,11 +288,11 @@ extern "C" void *PitchChart_Destroy(void *arg0, s32 arg1) {
                 *(Obj5024Cls **)(self + (u32)off + 0x350) = 0;
             }
         }
-        __destroy_arr(self + 0xF90, (void *)Picture_Destroy, 0x100, 12);
-        __destroy_arr(self + 0x380, (void *)Picture_Destroy, 0x100, 12);
-        Picture_Destroy(self + 0x250, -1);
-        Picture_Destroy(self + 0x140, -1);
-        Pane_Destroy(self + 0x60, -1);
+        __destroy_arr(((PitchChart *)self)->objF90, (void *)Picture_Destroy, 0x100, 12);
+        __destroy_arr(((PitchChart *)self)->obj380, (void *)Picture_Destroy, 0x100, 12);
+        Picture_Destroy(((PitchChart *)self)->obj250, -1);
+        Picture_Destroy(((PitchChart *)self)->obj140, -1);
+        Pane_Destroy(((PitchChart *)self)->obj60, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -350,13 +368,13 @@ void PitchChart_Build(void *arg0, void *arg1) {
     u8 *self = (u8 *)arg0;
     s32 i;
 
-    Screen_AttachNode(self + 0x60, (void *)arg1);
+    Screen_AttachNode(((PitchChart *)self)->obj60, (void *)arg1);
     Pane_SetRoot(self + 0x60, 0);
-    Screen_AttachNode(self + 0x140, (void *)(self + 0x60));
+    Screen_AttachNode(((PitchChart *)self)->obj140, (void *)(self + 0x60));
     Pane_SetRoot(self + 0x140, 0);
     Picture_Load(self + 0x140, FILE_env_ability_block, 0x400243B0);
-    *(void **)(self + 0x240) = SurfBuilder_Create(0x40);
-    Screen_AttachNode(self + 0x250, (void *)(self + 0x60));
+    ((PitchChart *)self)->unk240 = SurfBuilder_Create(0x40);
+    Screen_AttachNode(((PitchChart *)self)->obj250, (void *)(self + 0x60));
     Pane_SetRoot(self + 0x250, 0);
     Picture_SetAutoPos(self + 0x250, 0);
     for (i = 0; i < 12; i++) {
@@ -372,9 +390,9 @@ void PitchChart_Build(void *arg0, void *arg1) {
             Screen_AttachNode(self + 0xF90 + i * 0x100, (void *)(self + 0x60));
             Pane_SetRoot(self + 0xF90 + i * 0x100, 0);
             Picture_SetAutoPos(self + 0xF90 + i * 0x100, 0);
-            *(s32 *)(self + 0xF88) = (s32)FileData_LoadPalette(FILE_env_ability_block, 0x40019CC0);
-            *(s32 *)(self + 0xF80) = 1;
-            *(void **)(self + 0xF84) = self + 0xF88;
+            ((PitchChart *)self)->unkF88 = (s32)FileData_LoadPalette(FILE_env_ability_block, 0x40019CC0);
+            ((PitchChart *)self)->unkF80 = 1;
+            ((PitchChart *)self)->unkF84 = self + 0xF88;
         }
     }
 }
@@ -544,21 +562,26 @@ void PitchChart_SetPlayer(void *arg0, D_55D4 *d) {
 #pragma cplusplus on
 /* Shows or hides the pitch figure. */
 extern "C" void PitchChart_SetVisible(void *arg0, s32 arg1) {
-    VObj5D *p = (VObj5D *)((u8 *)arg0 + 0x60);
+    VObj5D *p = (VObj5D *)(((PitchChart *)arg0)->obj60);
     p->vf08();
 }
 #pragma cplusplus reset
 /* Puts the pitch figure at a place. */
 void *PitchChart_SetPos(void *arg0, f32 arg1, f32 arg2) {
-    return Pane_SetPosXY((u8 *)arg0 + 0x60);
+    return Pane_SetPosXY(((PitchChart *)arg0)->obj60);
 }
 
+typedef struct GradeIcon {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ void *unkDC;
+    /* 00E0 */ s32 unkE0;
+} GradeIcon;
 /* Prepares the badge that shows a letter from A to G, a hand, a position or a trajectory. */
 void *GradeIcon_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_6E0);
-    *(s32 *)((u8 *)arg0 + 0xDC) = 0;
-    *(s32 *)((u8 *)arg0 + 0xE0) = -1;
+    *(s32 *)((u8 *)&((GradeIcon *)arg0)->unkDC) = 0;
+    ((GradeIcon *)arg0)->unkE0 = -1;
     return arg0;
 }
 
@@ -567,13 +590,13 @@ extern "C" void *Picture_ResolveData(s32, uintptr_t);
 /* Frees the badge. */
 extern "C" void *GradeIcon_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        VObj5D *obj = *(VObj5D **)((u8 *)arg0 + 0xDC);
+        VObj5D *obj = ((VObj5D *)((GradeIcon *)arg0)->unkDC);
         *(void **)arg0 = ((u8 *)lbl_1_data_6E0);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf00(1);
             }
-            *(void **)((u8 *)arg0 + 0xDC) = 0;
+            ((GradeIcon *)arg0)->unkDC = 0;
         }
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -600,24 +623,24 @@ extern "C" void *GradeIcon_CreateIn(void *arg0) {
 #pragma dont_inline reset
 /* Creates the empty picture of the badge. */
 extern "C" void GradeIcon_Build(void *arg0) {
-    *(void **)((u8 *)arg0 + 0xDC) = Picture_AddEmpty();
+    ((GradeIcon *)arg0)->unkDC = Picture_AddEmpty();
 }
 
 /* Puts one of the 36 pictures on the badge, or hides it. */
 extern "C" void GradeIcon_SetPicture(void *arg0, s32 arg1) {
     if (arg1 == 0xFE) {
-        (*(UnkA2FCCls **)((u8 *)arg0 + 0xDC))->vf10(0);
+        (((UnkA2FCCls *)((GradeIcon *)arg0)->unkDC))->vf10(0);
     } else if ((u32)arg1 <= 0x23) {
         void *result;
-        *(s32 *)((u8 *)arg0 + 0xE0) = arg1;
+        ((GradeIcon *)arg0)->unkE0 = arg1;
         if ((u32)arg1 > 0x23) {
             result = 0;
         } else {
             Ids5FAC ids = lbl_1_data_480;
             result = Picture_ResolveData(FILE_env_ability_chr, ids.v[*(s8 *)Text_GetLanguage()][arg1]);
         }
-        Picture_SetData(*(void **)((u8 *)arg0 + 0xDC), (void *)result);
-        (*(UnkA2FCCls **)((u8 *)arg0 + 0xDC))->vf10(1);
+        Picture_SetData(((GradeIcon *)arg0)->unkDC, (void *)result);
+        (((UnkA2FCCls *)((GradeIcon *)arg0)->unkDC))->vf10(1);
     }
 }
 
@@ -641,18 +664,18 @@ extern "C" void GradeIcon_ShowPlayerValue(void *arg0, void *arg1, s32 arg2) {
     s32 id;
     id = GradeIcon_GetPlayerPicture(arg1, arg2);
     if (id == 0xFE) {
-        (*(UnkA2FCCls **)((u8 *)arg0 + 0xDC))->vf10(0);
+        (((UnkA2FCCls *)((GradeIcon *)arg0)->unkDC))->vf10(0);
     } else if ((u32)id <= 0x23) {
         void *result;
-        *(s32 *)((u8 *)arg0 + 0xE0) = id;
+        ((GradeIcon *)arg0)->unkE0 = id;
         if ((u32)id > 0x23) {
             result = 0;
         } else {
             Ids5FAC ids = lbl_1_data_480;
             result = Picture_ResolveData(FILE_env_ability_chr, ids.v[*(s8 *)Text_GetLanguage()][id]);
         }
-        Picture_SetData(*(void **)((u8 *)arg0 + 0xDC), (void *)result);
-        (*(UnkA2FCCls **)((u8 *)arg0 + 0xDC))->vf10(1);
+        Picture_SetData(((GradeIcon *)arg0)->unkDC, (void *)result);
+        (((UnkA2FCCls *)((GradeIcon *)arg0)->unkDC))->vf10(1);
     }
 }
 #pragma function_align reset
@@ -708,18 +731,18 @@ extern "C" void GradeIcon_ShowPackedValue(void *arg0, Obj612C *obj, s32 kind) {
         }
     }
     if (id == 0xFE) {
-        (*(UnkA2FCCls **)((u8 *)arg0 + 0xDC))->vf10(0);
+        (((UnkA2FCCls *)((GradeIcon *)arg0)->unkDC))->vf10(0);
     } else if ((u32)id <= 0x23) {
         void *result;
-        *(s32 *)((u8 *)arg0 + 0xE0) = id;
+        ((GradeIcon *)arg0)->unkE0 = id;
         if ((u32)id > 0x23) {
             result = 0;
         } else {
             Ids5FAC ids = lbl_1_data_480;
             result = Picture_ResolveData(FILE_env_ability_chr, ids.v[*(s8 *)Text_GetLanguage()][id]);
         }
-        Picture_SetData(*(void **)((u8 *)arg0 + 0xDC), (void *)result);
-        (*(UnkA2FCCls **)((u8 *)arg0 + 0xDC))->vf10(1);
+        Picture_SetData(((GradeIcon *)arg0)->unkDC, (void *)result);
+        (((UnkA2FCCls *)((GradeIcon *)arg0)->unkDC))->vf10(1);
     }
 }
 #pragma function_align reset
@@ -739,18 +762,18 @@ extern "C" void GradeIcon_ShowValue(void *arg0, s32 v, s32 kind) {
         id = v + add.v[kind];
     }
     if (id == 0xFE) {
-        (*(UnkA2FCCls **)((u8 *)arg0 + 0xDC))->vf10(0);
+        (((UnkA2FCCls *)((GradeIcon *)arg0)->unkDC))->vf10(0);
     } else if ((u32)id <= 0x23) {
         void *result;
-        *(s32 *)((u8 *)arg0 + 0xE0) = id;
+        ((GradeIcon *)arg0)->unkE0 = id;
         if ((u32)id > 0x23) {
             result = 0;
         } else {
             Ids5FAC ids = lbl_1_data_480;
             result = Picture_ResolveData(FILE_env_ability_chr, ids.v[*(s8 *)Text_GetLanguage()][id]);
         }
-        Picture_SetData(*(void **)((u8 *)arg0 + 0xDC), (void *)result);
-        (*(UnkA2FCCls **)((u8 *)arg0 + 0xDC))->vf10(1);
+        Picture_SetData(((GradeIcon *)arg0)->unkDC, (void *)result);
+        (((UnkA2FCCls *)((GradeIcon *)arg0)->unkDC))->vf10(1);
     }
 }
 #pragma function_align reset

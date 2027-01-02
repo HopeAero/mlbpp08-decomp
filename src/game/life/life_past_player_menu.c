@@ -30,11 +30,15 @@
 
 /* Life Past Player Menu: 0x2CB0 bytes. */
 typedef struct LifePastPlayerMenu {
-    u8 pad0[0x2C90];
+    /* 0000 */ u8 pad0[0x2B9C];
+    /* 2B9C */ u8 obj2B9C[0x74];
+    /* 2C10 */ u8 obj2C10[0x80];
     /* 2C90 */ void *unk2C90;
     /* 2C94 */ void *lifeTextFrame;
     /* 2C98 */ void *unk2C98;
-    u8 pad2C9C[0x14];
+    /* 2C9C */ u8 obj2C9C[0x4];
+    /* 2CA0 */ u8 obj2CA0[0x4];
+    /* 2CA4 */ u8 pad2CA4[0xC];
 } LifePastPlayerMenu;
 
 #pragma cplusplus on
@@ -72,18 +76,18 @@ void *LifePastPlayerMenu_Create(u8 *arg0) {
     u8 *p;
     SeasonScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_134808);
-    ListCursor_Create(arg0 + 0x2B9C);
-    p = arg0 + 0x2C10;
-    end = arg0 + 0x2C90;
+    ListCursor_Create(((LifePastPlayerMenu *)arg0)->obj2B9C);
+    p = ((LifePastPlayerMenu *)arg0)->obj2C10;
+    end = (u8 *)&((LifePastPlayerMenu *)arg0)->unk2C90;
     do {
         Math_ClearVec4(p);
         p += 0x10;
     } while (p < end);
     *(s32 *)(arg0 + 0x2C90) = 0;
-    *(s32 *)(arg0 + 0x2C94) = 0;
-    *(s32 *)(arg0 + 0x2C98) = 0;
-    LifeCareerCardHolder_Init((s32 *)(arg0 + 0x2C9C), 0);
-    LifeCareerFrameHolder_Init((int *)(arg0 + 0x2CA0), 0);
+    *(s32 *)((u8 *)&((LifePastPlayerMenu *)arg0)->lifeTextFrame) = 0;
+    *(s32 *)((u8 *)&((LifePastPlayerMenu *)arg0)->unk2C98) = 0;
+    LifeCareerCardHolder_Init((s32 *)(((LifePastPlayerMenu *)arg0)->obj2C9C), 0);
+    LifeCareerFrameHolder_Init((int *)(((LifePastPlayerMenu *)arg0)->obj2CA0), 0);
     return arg0;
 }
 
@@ -92,9 +96,9 @@ void *LifeCareerCardHolder_Destroy(void *, s32);
 /* Deletes the menu of a finished career. */
 void *LifePastPlayerMenu_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
-        LifeCareerFrameHolder_Destroy(arg0 + 0x2CA0, -1);
-        LifeCareerCardHolder_Destroy(arg0 + 0x2C9C, -1);
-        ListCursor_Destroy(arg0 + 0x2B9C, -1);
+        LifeCareerFrameHolder_Destroy(((LifePastPlayerMenu *)arg0)->obj2CA0, -1);
+        LifeCareerCardHolder_Destroy(((LifePastPlayerMenu *)arg0)->obj2C9C, -1);
+        ListCursor_Destroy(((LifePastPlayerMenu *)arg0)->obj2B9C, -1);
         SeasonScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -109,17 +113,17 @@ void LifePastPlayerMenu_Init(void *arg0) {
 #pragma cplusplus on
 /* Frees the cursor, the text and the title of the menu of a finished career. */
 extern "C" void LifePastPlayerMenu_Release(void *arg0) {
-    if (*(VObj417998 **)((char *)arg0 + 0x2C90) != 0) {
-        delete *(VObj417998 **)((char *)arg0 + 0x2C90);
-        *(VObj417998 **)((char *)arg0 + 0x2C90) = 0;
+    if (((VObj417998 *)((LifePastPlayerMenu *)arg0)->unk2C90) != 0) {
+        delete ((VObj417998 *)((LifePastPlayerMenu *)arg0)->unk2C90);
+        *(VObj417998 **)((u8 *)&((LifePastPlayerMenu *)arg0)->unk2C90) = 0;
     }
-    if (*(VObj417998 **)((char *)arg0 + 0x2C94) != 0) {
-        delete *(VObj417998 **)((char *)arg0 + 0x2C94);
-        *(VObj417998 **)((char *)arg0 + 0x2C94) = 0;
+    if (((VObj417998 *)((LifePastPlayerMenu *)arg0)->lifeTextFrame) != 0) {
+        delete ((VObj417998 *)((LifePastPlayerMenu *)arg0)->lifeTextFrame);
+        *(VObj417998 **)((u8 *)&((LifePastPlayerMenu *)arg0)->lifeTextFrame) = 0;
     }
-    if (*(VObj417998 **)((char *)arg0 + 0x2C98) != 0) {
-        delete *(VObj417998 **)((char *)arg0 + 0x2C98);
-        *(VObj417998 **)((char *)arg0 + 0x2C98) = 0;
+    if (((VObj417998 *)((LifePastPlayerMenu *)arg0)->unk2C98) != 0) {
+        delete ((VObj417998 *)((LifePastPlayerMenu *)arg0)->unk2C98);
+        *(VObj417998 **)((u8 *)&((LifePastPlayerMenu *)arg0)->unk2C98) = 0;
     }
     fn_1_E4D1C(arg0);
 }
@@ -128,21 +132,21 @@ extern "C" void fn_1_14348(void *);
 /* Hides the cursor while the menu of a finished career comes in. */
 extern "C" void LifePastPlayerMenu_OnEnter(void *arg0) {
     fn_1_14348(arg0);
-    (*(VObj417998 **)((char *)arg0 + 0x2C90))->vf10(0);
+    (((VObj417998 *)((LifePastPlayerMenu *)arg0)->unk2C90))->vf10(0);
 }
 
 extern "C" void SeasonScreen_Refresh(void *);
 /* Shows the cursor when the menu of a finished career is in. */
 extern "C" void LifePastPlayerMenu_EndEnter(void *arg0) {
     SeasonScreen_Refresh(arg0);
-    (*(VObj417998 **)((char *)arg0 + 0x2C90))->vf10(1);
+    (((VObj417998 *)((LifePastPlayerMenu *)arg0)->unk2C90))->vf10(1);
 }
 
 extern "C" void fn_1_17308(void *);
 /* Hides the cursor when the menu of a finished career leaves. */
 extern "C" void LifePastPlayerMenu_OnLeave(void *arg0) {
     fn_1_17308(arg0);
-    (*(VObj417998 **)((char *)arg0 + 0x2C90))->vf10(0);
+    (((VObj417998 *)((LifePastPlayerMenu *)arg0)->unk2C90))->vf10(0);
 }
 
 #pragma cplusplus reset
@@ -219,28 +223,28 @@ void LifePastPlayerMenu_BuildStep(void *arg0) {
 extern "C" void LifePastPlayerMenu_Update(u8 *arg0) {
     Screen_Update(arg0);
     if (Input_IsUpPressed(0) != 0) {
-        if (ListCursor_MoveUp(arg0 + 0x2B9C) != 0) {
+        if (ListCursor_MoveUp(((LifePastPlayerMenu *)arg0)->obj2B9C) != 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
         LifePastPlayerMenu_ShowHelp(arg0);
     } else if (Input_IsDownPressed(0) != 0) {
-        if (ListCursor_MoveDown(arg0 + 0x2B9C) != 0) {
+        if (ListCursor_MoveDown(((LifePastPlayerMenu *)arg0)->obj2B9C) != 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
         LifePastPlayerMenu_ShowHelp(arg0);
     } else if (Input_IsLeftPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        ListCursor_MoveLeft(arg0 + 0x2B9C);
+        ListCursor_MoveLeft(((LifePastPlayerMenu *)arg0)->obj2B9C);
         LifePastPlayerMenu_ShowHelp(arg0);
     } else if (Input_IsRightPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        ListCursor_MoveRight(arg0 + 0x2B9C);
+        ListCursor_MoveRight(((LifePastPlayerMenu *)arg0)->obj2B9C);
         LifePastPlayerMenu_ShowHelp(arg0);
     } else if (Input_IsAcceptPressed(0) != 0) {
         u8 team = LifeAlbumMenu_GetChosen();
         LifeData_UsePastPlayer(LifeData_Get(), team);
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
-        switch (ListCursor_GetIndex(arg0 + 0x2B9C)) {
+        switch (ListCursor_GetIndex(((LifePastPlayerMenu *)arg0)->obj2B9C)) {
         case 0:
             ((VObj417D30 *)arg0)->vfC0(0x189, 0);
             Screen_SetState(arg0, 7);
@@ -372,7 +376,7 @@ extern "C" void LifePastPlayerMenu_BuildTitle(LifePastPlayerMenu *self) {
     void *obj = Picture_AddEmpty((void *)Screen_GetLayer(self, 0xC));
     self->unk2C98 = obj;
     Picture_Load(obj, lbl_1_data_134750, lbl_1_data_13479C);
-    (*(VObj417998 **)((u8 *)self + 0x2C98))->vf10(1);
+    (((VObj417998 *)((LifePastPlayerMenu *)self)->unk2C98))->vf10(1);
 }
 
 #pragma dont_inline on
@@ -388,11 +392,11 @@ extern "C" void LifePastPlayerMenu_BuildCard(void *arg0) {
     a = LifeAlbumMenu_GetChosen();
     r30 = LifeData_GetPastPlayer(LifeData_Get(), a);
     b = (u16)LifeAlbumMenu_GetChosen();
-    LifeCareerCardHolder_Set((u8 *)arg0 + 0x2C9C, LifeCareerCard_New((void *)Screen_GetLayer(arg0, 8), (void *)b));
-    Pane_SetPos(LifeCareerCardHolder_Get((u8 *)arg0 + 0x2C9C), buf);
-    LifeCareerCardHolder_Get((u8 *)arg0 + 0x2C9C)->vf10(1);
+    LifeCareerCardHolder_Set(((LifePastPlayerMenu *)arg0)->obj2C9C, LifeCareerCard_New((void *)Screen_GetLayer(arg0, 8), (void *)b));
+    Pane_SetPos(LifeCareerCardHolder_Get(((LifePastPlayerMenu *)arg0)->obj2C9C), buf);
+    LifeCareerCardHolder_Get(((LifePastPlayerMenu *)arg0)->obj2C9C)->vf10(1);
     c = (u16)LifeAlbumMenu_GetChosen();
-    LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get((u8 *)arg0 + 0x2C9C), (u16)c, (u8 *)r30, 0);
+    LifeCareerCard_ShowCareer(LifeCareerCardHolder_Get(((LifePastPlayerMenu *)arg0)->obj2C9C), (u16)c, (u8 *)r30, 0);
 }
 #pragma dont_inline reset
 /* Adds the frame with the pictures of the eight options. */
@@ -400,9 +404,9 @@ extern "C" void LifePastPlayerMenu_BuildOptions(void *arg0) {
     u8 buf[16] __attribute__((aligned(16)));
     Math_ClearVec4(buf);
     Layout_LoadPoint(buf, lbl_1_data_134750, lbl_1_data_1347A8[0]);
-    LifeCareerFrameHolder_Set((u8 *)arg0 + 0x2CA0, LifePastPlayerOptions_New((void *)Screen_GetLayer(arg0, 8)));
-    Pane_SetPos(LifeCareerFrameHolder_Get((u8 *)arg0 + 0x2CA0), buf);
-    LifeCareerFrameHolder_Get((u8 *)arg0 + 0x2CA0)->vf10(1);
+    LifeCareerFrameHolder_Set(((LifePastPlayerMenu *)arg0)->obj2CA0, LifePastPlayerOptions_New((void *)Screen_GetLayer(arg0, 8)));
+    Pane_SetPos(LifeCareerFrameHolder_Get(((LifePastPlayerMenu *)arg0)->obj2CA0), buf);
+    LifeCareerFrameHolder_Get(((LifePastPlayerMenu *)arg0)->obj2CA0)->vf10(1);
 }
 
 class VObj418458 {
@@ -437,11 +441,11 @@ extern "C" void LifePastPlayerMenu_BuildHelpText(LifePastPlayerMenu *self) {
     obj = LifeTextFrame_New((void *)Screen_GetLayer(self, 0xB), 0, 0x100, 0x40);
     self->lifeTextFrame = obj;
     Pane_SetRoot(obj, 0);
-    M2C_FIELD(self, VObj418458 **, 0x2C94)->vf3C(b[0] - a[0], b[1] - a[1]);
+    ((VObj418458 *)((LifePastPlayerMenu *)self)->lifeTextFrame)->vf3C(b[0] - a[0], b[1] - a[1]);
     Pane_SetPos(self->lifeTextFrame, a);
     LifeTextFrame_SetLine(self->lifeTextFrame, LifeText_Get(0x22, 1), 0);
     LifeTextFrame_SetLineCount(self->lifeTextFrame, 2);
-    M2C_FIELD(self, VObj418458 **, 0x2C94)->vf10(1);
+    ((VObj418458 *)((LifePastPlayerMenu *)self)->lifeTextFrame)->vf10(1);
 }
 
 /* Adds the cursor of the eight options. */
@@ -449,21 +453,21 @@ extern "C" void LifePastPlayerMenu_BuildCursor(void *arg0) {
     VObj417998 *obj = (VObj417998 *)CursorFrame_New((void *)Screen_GetLayer(arg0, 0xD), 0);
     M2C_FIELD(arg0, VObj417998 **, 0x2C90) = obj;
     Pane_SetRoot(obj, 0);
-    Pane_SetPos(M2C_FIELD(arg0, VObj417998 **, 0x2C90), (u8 *)arg0 + 0x2C10);
-    CursorFrame_SetSize(M2C_FIELD(arg0, VObj417998 **, 0x2C90), 96.0f, 45.0f);
-    M2C_FIELD(arg0, VObj417998 **, 0x2C90)->vf10(1);
+    Pane_SetPos(((VObj417998 *)((LifePastPlayerMenu *)arg0)->unk2C90), ((LifePastPlayerMenu *)arg0)->obj2C10);
+    CursorFrame_SetSize(((VObj417998 *)((LifePastPlayerMenu *)arg0)->unk2C90), 96.0f, 45.0f);
+    ((VObj417998 *)((LifePastPlayerMenu *)arg0)->unk2C90)->vf10(1);
 }
 
 #pragma cplusplus reset
 
 /* Puts the cursor on the chosen option. */
 void LifePastPlayerMenu_PlaceCursor(u8 *arg0) {
-    Pane_SetPos(((LifePastPlayerMenu *)arg0)->unk2C90, arg0 + 0x2C10 + ListCursor_GetIndex(arg0 + 0x2B9C) * 16);
+    Pane_SetPos(((LifePastPlayerMenu *)arg0)->unk2C90, arg0 + 0x2C10 + ListCursor_GetIndex(((LifePastPlayerMenu *)arg0)->obj2B9C) * 16);
 }
 
 /* Prepares the choice among eight options, four in each row. */
 void LifePastPlayerMenu_InitCursor(u8 *arg0) {
-    ListCursor_SetOrientation(arg0 + 0x2B9C, 1);
+    ListCursor_SetOrientation(((LifePastPlayerMenu *)arg0)->obj2B9C, 1);
     fn_1_C7D34(arg0 + 0x2B9C, 0);
     fn_1_C7D3C(arg0 + 0x2B9C, 0);
     ListCursor_SetCount(arg0 + 0x2B9C, 8);
@@ -475,7 +479,7 @@ void LifePastPlayerMenu_InitCursor(u8 *arg0) {
 /* Writes the explanation of the option under the cursor. */
 extern "C" void LifePastPlayerMenu_ShowHelp(u8 *arg0) {
     LifePastPlayerMenu *self = (LifePastPlayerMenu *)arg0;
-    switch (ListCursor_GetIndex((u8 *)self + 0x2B9C)) {
+    switch (ListCursor_GetIndex(((LifePastPlayerMenu *)self)->obj2B9C)) {
     case 0:
         LifeTextFrame_SetLine(self->lifeTextFrame, LifeText_Get(0x22, 1), 0);
         break;

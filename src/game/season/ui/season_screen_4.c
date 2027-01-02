@@ -237,22 +237,46 @@ extern "C" void *SeasonScreenSlotStorage_DestroyBlockChain(void *, s32);
 
 #pragma cplusplus reset
 
+typedef struct SeasonScreen {
+    /* 0000 */ u8 pad0[0x1990];
+    /* 1990 */ u8 obj1990[0xFA8];
+    /* 2938 */ u8 obj2938[0x120];
+    /* 2A58 */ u8 obj2A58[0x120];
+    /* 2B78 */ u8 obj2B78[0xC];
+    /* 2B84 */ s32 unk2B84;
+    /* 2B88 */ u8 obj2B88[0x1];
+    /* 2B89 */ u8 obj2B89[0x3];
+    /* 2B8C */ void *unk2B8C;
+    /* 2B90 */ void *unk2B90;
+    /* 2B94 */ void *unk2B94;
+} SeasonScreen;
 /* Starts any screen of Season or MLB Life: the common base they all share. */
 void *SeasonScreen_Create(void *arg0) {
     MenuScreen_Create(arg0);
     *(void **)arg0 = lbl_1_data_14AFC8;
-    __construct_array((u8 *)arg0 + 0x2938, SeasonScreenSlotStorage_InitWrapper, SeasonScreenSlotStorage_DestroyWrapper, 0x120, 2);
-    *((u8 *)arg0 + 0x2B88) = 0;
-    *((u8 *)arg0 + 0x2B89) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2B8C) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2B90) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2B94) = 0;
+    __construct_array(((SeasonScreen *)arg0)->obj2938, SeasonScreenSlotStorage_InitWrapper, SeasonScreenSlotStorage_DestroyWrapper, 0x120, 2);
+    *(((SeasonScreen *)arg0)->obj2B88) = 0;
+    *(((SeasonScreen *)arg0)->obj2B89) = 0;
+    *(s32 *)((u8 *)&((SeasonScreen *)arg0)->unk2B8C) = 0;
+    *(s32 *)((u8 *)&((SeasonScreen *)arg0)->unk2B90) = 0;
+    *(s32 *)((u8 *)&((SeasonScreen *)arg0)->unk2B94) = 0;
     return arg0;
 }
 
+typedef struct SeasonScreenSlotStorage {
+    /* 0000 */ void *unk0;
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ u8 obj10[0x4];
+    /* 0014 */ void *unk14;
+    /* 0018 */ void *unk18;
+    /* 001C */ u8 pad1C[0x100];
+    /* 011C */ u32 unk11C;
+} SeasonScreenSlotStorage;
 /* Initializes the segmented storage for one of the season screen slots. */
 void *SeasonScreenSlotStorage_InitWrapper(void *arg0) {
-    M2C_FIELD(arg0, u32 *, 0x11C) = (u32)((u8 *)lbl_1_data_14B0B8);
+    ((SeasonScreenSlotStorage *)arg0)->unk11C = (u32)((u8 *)lbl_1_data_14B0B8);
     SeasonScreenSlotStorage_Init(arg0);
     return arg0;
 }
@@ -278,17 +302,17 @@ extern void fn_1_CC7C8(void *, s32);
 /* Releases the common Season screen controls and overlays. */
 extern "C" void *SeasonScreen_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VDelObj575 *obj = *(VDelObj575 **)((u8 *)arg0 + 0x2B90);
+        VDelObj575 *obj = ((VDelObj575 *)((SeasonScreen *)arg0)->unk2B90);
         *(void **)arg0 = lbl_1_data_14AFC8;
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((u8 *)arg0 + 0x2B90) = 0;
+            ((SeasonScreen *)arg0)->unk2B90 = 0;
         }
-        if (*(void **)((u8 *)arg0 + 0x2B8C) != 0) {
-            Task_Kill(*(void **)((u8 *)arg0 + 0x2B8C));
-            *(void **)((u8 *)arg0 + 0x2B8C) = 0;
+        if (((SeasonScreen *)arg0)->unk2B8C != 0) {
+            Task_Kill(((SeasonScreen *)arg0)->unk2B8C);
+            ((SeasonScreen *)arg0)->unk2B8C = 0;
         }
-        __destroy_arr((u8 *)arg0 + 0x2938, (void *)SeasonScreenSlotStorage_DestroyWrapper, 0x120, 2);
+        __destroy_arr(((SeasonScreen *)arg0)->obj2938, (void *)SeasonScreenSlotStorage_DestroyWrapper, 0x120, 2);
         MenuScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -300,7 +324,7 @@ extern "C" void *SeasonScreen_Destroy(void *arg0, s32 arg1) {
 extern "C" void SeasonScreen_Init(V577130 *self) {
     s32 flags;
     MenuScreen_Init(self);
-    *(void **)((u8 *)self + 0x2B8C) = MatchLoad_CreateNode(self);
+    ((SeasonScreen *)self)->unk2B8C = MatchLoad_CreateNode(self);
     PitchChart_Detach();
     fn_1_10C98(self->vfD0(), 1);
     Scene_GetManager();
@@ -400,18 +424,18 @@ extern "C" void SeasonScreen_Build(u8 *arg0) {
     MenuScreen_Build(arg0);
     ((Self *)arg0)->vfE4();
     obj = (Child *)ScreenShade_Add(SeasonScreen_GetOverlayAnchor(arg0));
-    *(Child **)(arg0 + 0x2B90) = obj;
+    *(Child **)((u8 *)&((SeasonScreen *)arg0)->unk2B90) = obj;
     obj->vf10(0);
-    ScreenShade_SetColor(*(s32 *)(arg0 + 0x2B90),
+    ScreenShade_SetColor(*(s32 *)((u8 *)&((SeasonScreen *)arg0)->unk2B90),
         Math_SetFourFloats(color, 0.0f, 0.0f, 0.0f, 1.0f));
     if (((Self *)arg0)->vfE8() != 0) {
         if (Match_IsSeasonMode() != 0) {
-            *(void **)(arg0 + 0x2B94) = HelpTextWindow_New((void *)Screen_GetOverlayTasks(arg0), *(void **)(arg0 + 0x2B90));
+            ((SeasonScreen *)arg0)->unk2B94 = HelpTextWindow_New((void *)Screen_GetOverlayTasks(arg0), ((SeasonScreen *)arg0)->unk2B90);
         } else if (Match_IsLifeMode() != 0) {
-            *(void **)(arg0 + 0x2B94) = LifeHelpTextWindow_New((void *)Screen_GetOverlayTasks(arg0), *(void **)(arg0 + 0x2B90));
+            ((SeasonScreen *)arg0)->unk2B94 = LifeHelpTextWindow_New((void *)Screen_GetOverlayTasks(arg0), ((SeasonScreen *)arg0)->unk2B90);
         }
-        SeasonHelpWindow_SetVisible(*(void **)(arg0 + 0x2B94), 0);
-        Node_SetChildrenDrawPass(*(void **)(arg0 + 0x2B90), 8);
+        SeasonHelpWindow_SetVisible(((SeasonScreen *)arg0)->unk2B94, 0);
+        Node_SetChildrenDrawPass(((SeasonScreen *)arg0)->unk2B90, 8);
     }
     SeasonScreen_SetHelpOverlayStep(arg0, 0);
 }
@@ -422,7 +446,7 @@ extern "C" void SeasonScreen_Build(u8 *arg0) {
 
 /* Retrieves the position used to anchor the Season overlay. */
 void *SeasonScreen_GetOverlayAnchor(void *arg0) {
-    return (u8 *)arg0 + 0x1990;
+    return ((SeasonScreen *)arg0)->obj1990;
 }
 
 void ScreenShade_SetColor(s32 arg0, void *arg1) {
@@ -445,7 +469,7 @@ extern "C" void SeasonScreen_FinishPictureBuild(u8 *self) {
     u8 it[8];
     u8 end[8];
     MenuScreen_CompilePictures(self);
-    for (SeasonPictureList_GetBeginPosition(it, (u32)(self + 0x2A58)); (SeasonPictureList_GetEndPosition(end, self + 0x2A58), SeasonPictureList_ArePositionsDifferent(it, end) != 0); SeasonPictureList_AdvancePosition((s32 *)it)) {
+    for (SeasonPictureList_GetBeginPosition(it, (u32)(((SeasonScreen *)self)->obj2A58)); (SeasonPictureList_GetEndPosition(end, self + 0x2A58), SeasonPictureList_ArePositionsDifferent(it, end) != 0); SeasonPictureList_AdvancePosition((s32 *)it)) {
         VObjC *o = *(VObjC **)SeasonPictureList_GetPictureAtPosition(it);
         o->vf30(0);
     }
@@ -457,9 +481,15 @@ int SeasonPictureList_ArePositionsDifferent(void *arg0, void *arg1) {
     return !SeasonPictureList_ArePositionsEqual(arg0, arg1);
 }
 
+typedef struct SeasonPictureList {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ u32 unk4;
+    /* 0008 */ u8 pad8[0x8];
+    /* 0010 */ u8 obj10[0x4];
+} SeasonPictureList;
 /* Checks whether two positions in the same picture list match. */
 int SeasonPictureList_ArePositionsEqual(void *arg0, void *arg1) {
-    u32 first = *(u32 *)((u8 *)arg0 + 4);
+    u32 first = ((SeasonPictureList *)arg0)->unk4;
     int result = 0;
     if (first == *(u32 *)((u8 *)arg1 + 4) &&
         *(u32 *)arg0 == *(u32 *)arg1) {
@@ -476,7 +506,7 @@ void SeasonPictureList_GetBeginPosition(void *arg0, u32 arg1) {
 
 /* Sets a position in the screen’s registered picture list. */
 void SeasonPictureList_SetPosition(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
+    ((SeasonPictureList *)arg0)->unk0 = arg1;
     M2C_FIELD(arg0, s32 *, 4) = arg2;
 }
 
@@ -526,7 +556,7 @@ extern "C" void SeasonScreen_Refresh(u8 *self) {
     u8 end[8];
     MenuScreen_Refresh(self);
     ((VObj577 *)self)->vfDC();
-    for (SeasonPictureList_GetBeginPosition(it, (u32)(self + 0x2A58)); (SeasonPictureList_GetEndPosition(end, self + 0x2A58), SeasonPictureList_ArePositionsDifferent(it, end)); SeasonPictureList_AdvancePosition((s32 *)it)) {
+    for (SeasonPictureList_GetBeginPosition(it, (u32)(((SeasonScreen *)self)->obj2A58)); (SeasonPictureList_GetEndPosition(end, self + 0x2A58), SeasonPictureList_ArePositionsDifferent(it, end)); SeasonPictureList_AdvancePosition((s32 *)it)) {
         VObjC *o = *(VObjC **)SeasonPictureList_GetPictureAtPosition(it);
         o->vf30(1);
     }
@@ -548,7 +578,7 @@ extern "C" void SeasonScreen_UpdateLeave(u8 *self) {
     u8 it[8];
     u8 end[8];
     Screen_UpdateLeave(self);
-    for (SeasonPictureList_GetBeginPosition(it, (u32)(self + 0x2938)); (SeasonPictureList_GetEndPosition(end, self + 0x2938), SeasonPictureList_ArePositionsDifferent(it, end)); SeasonPictureList_AdvancePosition((s32 *)it)) {
+    for (SeasonPictureList_GetBeginPosition(it, (u32)(((SeasonScreen *)self)->obj2938)); (SeasonPictureList_GetEndPosition(end, self + 0x2938), SeasonPictureList_ArePositionsDifferent(it, end)); SeasonPictureList_AdvancePosition((s32 *)it)) {
         VObjC *o = *(VObjC **)SeasonPictureList_GetPictureAtPosition(it);
         o->vf30(0);
     }
@@ -690,9 +720,9 @@ void SeasonScreen_AddListTransition(void *arg0, void *arg1, s32 arg2) {
 /* Registers a picture for display and refresh on the Season screen. */
 extern "C" void SeasonScreen_RegisterDisplayPicture(u8 *arg0, void *arg1, s32 arg2) {
     VObj577 *p = (VObj577 *)arg1;
-    SeasonPictureList_AppendPicture(arg0 + 0x2938, &p);
+    SeasonPictureList_AppendPicture(((SeasonScreen *)arg0)->obj2938, &p);
     if (arg2 == 0 || p->vf38() != 0) {
-        SeasonPictureList_AppendPicture(arg0 + 0x2a58, &p);
+        SeasonPictureList_AppendPicture(((SeasonScreen *)arg0)->obj2A58, &p);
     }
 }
 
@@ -727,13 +757,13 @@ extern "C" void SeasonScreen_OpenHelpOverlay(u8 *arg0) {
     if (((Self *)arg0)->vfE8() != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1007);
         arg0[0x2B89] = 0;
-        SeasonHelpWindow_ShowTopic((u8 *)(*(void **)(arg0 + 0x2B94)), ((Self *)arg0)->vfEC());
-        SeasonHelpWindow_SetVisible(*(void **)(arg0 + 0x2B94), 1);
+        SeasonHelpWindow_ShowTopic((u8 *)(((SeasonScreen *)arg0)->unk2B94), ((Self *)arg0)->vfEC());
+        SeasonHelpWindow_SetVisible(((SeasonScreen *)arg0)->unk2B94, 1);
         ((Child *)SeasonScreen_GetOverlayAnchor(arg0))->vf10(1);
-        ((Child *)*(void **)(arg0 + 0x2B90))->vf10(1);
-        ScreenShade_Fade(*(void **)(arg0 + 0x2B90), 8, 0.0f, lbl_1_data_14AFC0);
+        ((Child *)((SeasonScreen *)arg0)->unk2B90)->vf10(1);
+        ScreenShade_Fade(((SeasonScreen *)arg0)->unk2B90, 8, 0.0f, lbl_1_data_14AFC0);
         ((Child *)Screen_GetFader(arg0))->vf24();
-        ((Child *)Screen_GetFader(arg0))->vf18(SeasonHelpWindow_GetNode(*(void **)(arg0 + 0x2B94)));
+        ((Child *)Screen_GetFader(arg0))->vf18(SeasonHelpWindow_GetNode(((SeasonScreen *)arg0)->unk2B94));
         ((Child *)Screen_GetFader(arg0))->vf14(0.0f);
         ((Child *)Screen_GetFader(arg0))->vf0C(5, 1.0f);
         SeasonScreen_SetHelpOverlayStep(arg0, 1);
@@ -768,9 +798,9 @@ extern "C" void SeasonScreen_CloseHelpOverlay(u8 *arg0) {
     if (self->vfE8() != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1008);
         ((u8 *)self)[0x2B89] = 1;
-        ScreenShade_Fade(*(void **)((u8 *)self + 0x2B90), 8, lbl_1_data_14AFC0, 0.0f);
+        ScreenShade_Fade(((SeasonScreen *)self)->unk2B90, 8, lbl_1_data_14AFC0, 0.0f);
         ((V577EF8 *)Screen_GetFader((u8 *)self))->vf24();
-        ((V577EF8 *)Screen_GetFader((u8 *)self))->vf18(SeasonHelpWindow_GetNode(*(void **)((u8 *)self + 0x2B94)));
+        ((V577EF8 *)Screen_GetFader((u8 *)self))->vf18(SeasonHelpWindow_GetNode(((SeasonScreen *)self)->unk2B94));
         ((V577EF8 *)Screen_GetFader((u8 *)self))->vf14(1.0f);
         ((V577EF8 *)Screen_GetFader((u8 *)self))->vf0C(5, 0.0f);
         SeasonScreen_SetHelpOverlayStep((u8 *)self, 1);
@@ -804,7 +834,7 @@ __declspec(section ".rodata") static void *lbl_1_rodata_3A810[6] = {
 void SeasonScreen_SetHelpOverlayStep(void *arg0, s32 arg1) {
     T3ATbl tbl;
     T3A v;
-    M2C_FIELD(arg0, s32 *, 0x2B84) = arg1;
+    ((SeasonScreen *)arg0)->unk2B84 = arg1;
     tbl = *(T3ATbl *)lbl_1_rodata_3A810;
     v = tbl.e[arg1];
     SeasonScreen_InstallHelpOverlayMethod(arg0, &v);
@@ -813,7 +843,7 @@ void SeasonScreen_SetHelpOverlayStep(void *arg0, s32 arg1) {
 /* Installs the action for the current help overlay step. */
 void SeasonScreen_InstallHelpOverlayMethod(void *__restrict arg0, void *__restrict arg1) {
     s32 *__restrict src = (s32 *)arg1;
-    s32 *__restrict dst = (s32 *)((u8 *)arg0 + 0x2B78);
+    s32 *__restrict dst = (s32 *)(((SeasonScreen *)arg0)->obj2B78);
     dst[0] = src[0];
     dst[1] = src[1];
     dst[2] = src[2];
@@ -825,7 +855,7 @@ void SeasonScreen_HandleHelpOverlayInput(u8 *arg0) {
     extern s32 Input_IsHelpPressed(void);
     extern int Input_IsCancelPressed(int);
     extern void SeasonScreen_CloseHelpOverlay(u8 *);
-    s32 v = *(s32 *)(arg0 + 0x2B94);
+    s32 v = *(s32 *)((u8 *)&((SeasonScreen *)arg0)->unk2B94);
     if (v != 0) {
         if (SeasonHelpWindow_IsVisible(v) != 0) {
             if (Input_IsHelpPressed() != 0) {
@@ -861,13 +891,13 @@ extern "C" void SeasonScreen_FinishHelpOverlayFade(u8 *arg0) {
     SlideGroup_Update(Screen_GetTransitions(arg0));
     if (SlideGroup_IsOver(Screen_GetTransitions(arg0)) != 0) {
         if (((VObj57817Cb *)Screen_GetFader(arg0))->vf28() == 0) {
-            if (ScreenShade_IsFading(*(u8 **)(arg0 + 0x2B90)) == 0) {
+            if (ScreenShade_IsFading(((u8 *)((SeasonScreen *)arg0)->unk2B90)) == 0) {
                 SeasonScreen_SetHelpOverlayStep(arg0, 0);
                 if (arg0[0x2B89] != 0) {
                     ((VObj57817Cb *)arg0)->vf78();
-                    ((VObj57817Cb *)*(void **)(arg0 + 0x2B90))->vf10(0);
+                    ((VObj57817Cb *)((SeasonScreen *)arg0)->unk2B90)->vf10(0);
                     ((VObj57817Cb *)SeasonScreen_GetOverlayAnchor(arg0))->vf10(0);
-                    SeasonHelpWindow_SetVisible(*(void **)(arg0 + 0x2B94), 0);
+                    SeasonHelpWindow_SetVisible(((SeasonScreen *)arg0)->unk2B94, 0);
                 }
             }
         }
@@ -888,7 +918,7 @@ void *SeasonScreenSlotStorage_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    SeasonScreenSlotStorage_InitBlock((char *)arg0 + 0x10);
+    SeasonScreenSlotStorage_InitBlock(((SeasonScreenSlotStorage *)arg0)->obj10);
     return arg0;
 }
 
@@ -900,9 +930,9 @@ void *SeasonScreenSlotStorage_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_14B0C4);
         SeasonScreenSlotStorage_Clear(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        SeasonScreenSlotStorage_DestroyBlockChain((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((SeasonScreenSlotStorage *)arg0)->unk18) + 4) = 0;
+        *(int *)((u8 *)&((SeasonScreenSlotStorage *)arg0)->unk18) = 0;
+        SeasonScreenSlotStorage_DestroyBlockChain(((SeasonScreenSlotStorage *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -942,17 +972,17 @@ int SeasonScreenSlotStorage_GetCount(int* arg0) { return arg0[1]; }
 /* Deletes the blocks and resets the screen slot list. */
 extern "C" int SeasonScreenSlotStorage_Clear(void *arg0) {
     V578Obj *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(V578Obj **)((char *)arg0 + 0x14);
+    *(s32 *)(((char *)((SeasonScreenSlotStorage *)arg0)->unk18) + 4) = 0;
+    *(s32 *)((u8 *)&((SeasonScreenSlotStorage *)arg0)->unk18) = 0;
+    p = ((V578Obj *)((SeasonScreenSlotStorage *)arg0)->unk14);
     if (p != 0) {
         p->vf8(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((SeasonScreenSlotStorage *)arg0)->unk18 = ((SeasonScreenSlotStorage *)arg0)->obj10;
+    ((SeasonScreenSlotStorage *)arg0)->unk14 = ((SeasonScreenSlotStorage *)arg0)->obj10;
+    ((SeasonScreenSlotStorage *)arg0)->unk4 = 0;
+    ((SeasonScreenSlotStorage *)arg0)->unk8 = 1;
+    ((SeasonScreenSlotStorage *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -966,21 +996,21 @@ int SeasonScreenSlotStorage_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)node + 8) = ((SeasonScreenSlotStorage *)arg0)->unk18;
+    *(void **)((char *)node + 4) = ((SeasonScreenSlotStorage *)arg0)->obj10;
+    *(void **)((char *)((SeasonScreenSlotStorage *)arg0)->unk18 + 4) = node;
+    ((SeasonScreenSlotStorage *)arg0)->unk18 = node;
+    ((SeasonScreenSlotStorage *)arg0)->unk8 += 1;
+    ((SeasonScreenSlotStorage *)arg0)->unkC = 0;
     return 1;
 }
 
 extern void *lbl_1_data_14B0D0[];
 /* Initializes the table and links of a screen slot list block. */
 void SeasonScreenSlotStorage_InitBlock(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_14B0D0);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((SeasonScreenSlotStorage *)arg0)->unk0 = ((u32 *)lbl_1_data_14B0D0);
+    ((SeasonScreenSlotStorage *)arg0)->unk8 = (s32)arg0;
+    ((SeasonScreenSlotStorage *)arg0)->unk4 = (s32)arg0;
 }
 
 #pragma cplusplus on
@@ -989,10 +1019,10 @@ extern "C" void *SeasonScreenSlotStorage_DestroyBlockChain(void *arg0, s32 arg1)
     if (arg0 != 0) {
         V578DtorObj *p;
         *(void **)arg0 = ((u32 *)lbl_1_data_14B0D0);
-        p = *(V578DtorObj **)((char *)arg0 + 4);
+        p = *(V578DtorObj **)((u8 *)&((SeasonScreenSlotStorage *)arg0)->unk4);
         if (p != 0) {
             delete p;
-            *(V578DtorObj **)((char *)arg0 + 4) = 0;
+            *(V578DtorObj **)((u8 *)&((SeasonScreenSlotStorage *)arg0)->unk4) = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }

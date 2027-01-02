@@ -658,17 +658,41 @@ extern f32 lbl_1_rodata_35918[8];
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
+typedef struct MiniMan {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ s32 unk4;
+    /* 0008 */ void *unk8;
+    /* 000C */ void *unkC;
+    /* 0010 */ void *unk10;
+    /* 0014 */ u8 pad14[0x4];
+    /* 0018 */ s32 unk18;
+    /* 001C */ u8 pad1C[0x1E];
+    /* 003A */ u16 unk3A;
+    /* 003C */ u8 pad3C[0x2A];
+    /* 0066 */ u16 unk66;
+    /* 0068 */ u8 pad68[0x78];
+    /* 00E0 */ s16 unkE0;
+    /* 00E2 */ s16 unkE2;
+    /* 00E4 */ u8 padE4[0x4];
+    /* 00E8 */ s16 unkE8;
+    /* 00EA */ s16 unkEA;
+    /* 00EC */ s16 unkEC;
+    /* 00EE */ s16 unkEE;
+    /* 00F0 */ u8 padF0[0xAC];
+    /* 019C */ u8 obj19C[0x28];
+    /* 01C4 */ u8 obj1C4[0x4];
+} MiniMan;
 /* Prepares one of the little men of the small field. */
 u8 *MiniMan_Create(u8 *arg0, void *arg1_, s32 arg2, f32 a, f32 b) {
     s32 arg1 = (s32)arg1_;
     *(void **)arg0 = ((u32 *)lbl_1_data_143ED8);
-    *(s32 *)(arg0 + 4) = arg1;
+    ((MiniMan *)arg0)->unk4 = arg1;
     arg0[0x20] = arg2;
-    PaletteCopy_Init(arg0 + 0x19C);
-    PaletteCopy_Init(arg0 + 0x1C4);
+    PaletteCopy_Init(((MiniMan *)arg0)->obj19C);
+    PaletteCopy_Init(((MiniMan *)arg0)->obj1C4);
     arg0[0x1EC] = 0;
     arg0[0x22] = 0xFF;
-    *(s32 *)(arg0 + 0x18) = 0;
+    ((MiniMan *)arg0)->unk18 = 0;
     MiniMan_Build(arg0, a, b);
     return arg0;
 }
@@ -776,7 +800,7 @@ void MiniMan_Build(void *arg0, f32 a, f32 b) {
 
 /* Puts a little man at a place of the screen. */
 void MiniMan_SetPos(u8 *arg0, f32 a, f32 b) {
-    Pane_SetPosXY(*(void **)(arg0 + 0x10), a, b);
+    Pane_SetPosXY(((MiniMan *)arg0)->unk10, a, b);
     MiniMan_AlignPictures(arg0);
 }
 
@@ -784,12 +808,12 @@ void MiniMan_SetPos(u8 *arg0, f32 a, f32 b) {
 void MiniMan_AlignPictures(void *p) {
     u8 *arg0 = p;
     s16 y, w, h, x;
-    w = *(s16 *)(arg0 + 0xEC) - *(s16 *)(arg0 + 0xE8);
-    h = *(s16 *)(arg0 + 0xEE) - *(s16 *)(arg0 + 0xEA);
-    x = *(s16 *)(arg0 + 0xE0);
-    y = *(s16 *)(arg0 + 0xE2);
-    Pane_SetX(*(void **)(arg0 + 0xC), (f32)x + Pane_GetX(*(void **)(arg0 + 0x10)) + (f32)(w / 2));
-    Pane_SetY(*(void **)(arg0 + 0xC), (f32)y + Pane_GetY(*(void **)(arg0 + 0x10)) + (f32)h);
+    w = ((MiniMan *)arg0)->unkEC - ((MiniMan *)arg0)->unkE8;
+    h = ((MiniMan *)arg0)->unkEE - ((MiniMan *)arg0)->unkEA;
+    x = ((MiniMan *)arg0)->unkE0;
+    y = ((MiniMan *)arg0)->unkE2;
+    Pane_SetX(((MiniMan *)arg0)->unkC, (f32)x + Pane_GetX(((MiniMan *)arg0)->unk10) + (f32)(w / 2));
+    Pane_SetY(((MiniMan *)arg0)->unkC, (f32)y + Pane_GetY(((MiniMan *)arg0)->unk10) + (f32)h);
 }
 
 void MiniMan_AlignPictures(void *arg0);
@@ -807,22 +831,22 @@ void MiniMan_Mirror(u8 *self) {
     u32 i;
     s16 a, b, c, d;
     f32 x;
-    for (i = 0; i < *(u16 *)(self + 0x3A); i++) {
+    for (i = 0; i < ((MiniMan *)self)->unk3A; i++) {
         if (*(u32 *)(self + i * 4 + 0xD0) & 1) *(s32 *)(self + i * 0x1C + 0x7C) = 0;
         else *(s32 *)(self + i * 0x1C + 0x7C) = 0x40;
     }
-    for (i = 1; i < *(u16 *)(self + 0x66); i++) {
+    for (i = 1; i < ((MiniMan *)self)->unk66; i++) {
         if (*(u32 *)(self + i * 4 + 0x184) & 1) *(s32 *)(self + i * 0x1C + 0xDC) = 0;
         else *(s32 *)(self + i * 0x1C + 0xDC) = 0x40;
     }
-    a = -*(s16 *)(self + 0xE0);
-    b = *(s16 *)(self + 0xE2);
-    c = *(s16 *)(self + 0xEC) - *(s16 *)(self + 0xE8);
-    d = *(s16 *)(self + 0xEE) - *(s16 *)(self + 0xEA);
-    x = (f32)a + Pane_GetX(*(void **)(self + 0x10));
-    Pane_SetX(*(void **)(self + 0xC), (f32)(c / 2) + x - (f32)c);
-    x = (f32)b + Pane_GetY(*(void **)(self + 0x10));
-    Pane_SetY(*(void **)(self + 0xC), (f32)d + x);
+    a = -((MiniMan *)self)->unkE0;
+    b = ((MiniMan *)self)->unkE2;
+    c = ((MiniMan *)self)->unkEC - ((MiniMan *)self)->unkE8;
+    d = ((MiniMan *)self)->unkEE - ((MiniMan *)self)->unkEA;
+    x = (f32)a + Pane_GetX(((MiniMan *)self)->unk10);
+    Pane_SetX(((MiniMan *)self)->unkC, (f32)(c / 2) + x - (f32)c);
+    x = (f32)b + Pane_GetY(((MiniMan *)self)->unk10);
+    Pane_SetY(((MiniMan *)self)->unkC, (f32)d + x);
 }
 
 #pragma function_align reset
@@ -872,20 +896,20 @@ void MiniMan_SetPictures(u8 *arg0, u8 *arg1, u8 *arg2) {
    way he faces. */
 void MiniMan_SetDepth(u8 *arg0, u8 arg1, f32 a) {
     if ((u8)(arg1 + 0xFD) <= 2) {
-        Pane_SetZ(*(void **)(arg0 + 0xC), a - 0.1f);
+        Pane_SetZ(((MiniMan *)arg0)->unkC, a - 0.1f);
     } else {
-        Pane_SetZ(*(void **)(arg0 + 0xC), 0.1f + a);
+        Pane_SetZ(((MiniMan *)arg0)->unkC, 0.1f + a);
     }
-    Pane_SetZ(*(void **)(arg0 + 0x10), a);
-    Pane_SetZ(*(void **)(arg0 + 8), 0.1f + a);
+    Pane_SetZ(((MiniMan *)arg0)->unk10, a);
+    Pane_SetZ(((MiniMan *)arg0)->unk8, 0.1f + a);
 }
 
 #pragma cplusplus on
 /* Shows or hides a little man, with his shadow. */
 extern "C" void MiniMan_SetVisible(Obj510E48 *arg0, s32 arg1) {
-    (*(VCls5097CC **)((u8 *)arg0 + 8))->vf10(arg1);
-    (*(VCls5097CC **)((u8 *)arg0 + 0x10))->vf10(arg1);
-    (*(VCls5097CC **)((u8 *)arg0 + 0xC))->vf10(arg1);
+    (((VCls5097CC *)((MiniMan *)arg0)->unk8))->vf10(arg1);
+    (((VCls5097CC *)((MiniMan *)arg0)->unk10))->vf10(arg1);
+    (((VCls5097CC *)((MiniMan *)arg0)->unkC))->vf10(arg1);
     if (arg1 == 0) {
         arg0->mark->vf10(arg1);
     }
@@ -1115,13 +1139,13 @@ extern "C" void MiniMan_SetUniformColors(u8 *self, void *player, s32 batting, s3
         row = 16;
     }
     for (i = 0; i < 6; i++, row++) {
-        Put5111B0(self + 0x19C, row * 16 + 5, colors, 0, 1);
+        Put5111B0(((MiniMan *)self)->obj19C, row * 16 + 5, colors, 0, 1);
         Put5111B0(self + 0x19C, row * 16 + 6, colors, 0, 2);
         Put5111B0(self + 0x19C, row * 16 + 9, colors, 6, 1);
         Put5111B0(self + 0x19C, row * 16 + 10, colors, 6, 2);
         Put5111B0(self + 0x19C, row * 16 + 11, colors, 5, 1);
         Put5111B0(self + 0x19C, row * 16 + 12, colors, 5, 2);
-        Put5111B0(self + 0x1C4, row * 16 + 6, colors, 1, 1);
+        Put5111B0(((MiniMan *)self)->obj1C4, row * 16 + 6, colors, 1, 1);
         Put5111B0(self + 0x1C4, row * 16 + 7, colors, 1, 2);
         Put5111B0(self + 0x1C4, row * 16 + 8, colors, 7, 1);
         Put5111B0(self + 0x1C4, row * 16 + 9, colors, 2, 1);
@@ -1143,8 +1167,8 @@ extern "C" void MiniMan_SetUniformColors(u8 *self, void *player, s32 batting, s3
             break;
         }
     }
-    PaletteCopy_Upload(self + 0x19C);
-    PaletteCopy_Upload(self + 0x1C4);
+    PaletteCopy_Upload(((MiniMan *)self)->obj19C);
+    PaletteCopy_Upload(((MiniMan *)self)->obj1C4);
 }
 #pragma cplusplus reset
 #pragma legacy_struct_alignment reset

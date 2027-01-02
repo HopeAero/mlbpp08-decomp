@@ -280,11 +280,19 @@ void ClippedParts_Clear(void *arg0) {
         ClippedParts_RemoveLast(arg0);
 }
 
+typedef struct ClippedParts {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ void *unk4;
+    /* 0008 */ void *unk8;
+    /* 000C */ int unkC;
+    /* 0010 */ u8 pad10[0x4];
+    /* 0014 */ int unk14;
+} ClippedParts;
 #pragma cplusplus on
 /* Takes the last link out of the list of clipped parts. */
 extern "C" void ClippedParts_RemoveLast(void *arg0) {
     s32 *list = (s32 *)arg0;
-    u8 *sentinel = (u8 *)list + 4;
+    u8 *sentinel = (u8 *)&((ClippedParts *)list)->unk4;
     u8 *node = (u8 *)list[2];
     *(u8 **)(*(u8 **)(node + 4) + 8) = sentinel;
     list[2] = *(s32 *)(list[2] + 4);
@@ -332,8 +340,8 @@ void *SlideGroup_CreatePiece(void *arg0) {
 /* Prepares the empty list of clipped parts of a sliding piece. */
 void *ClippedParts_Create(void *arg0) {
     *(void **)arg0 = ((u8 *)lbl_1_data_60528);
-    ClippedParts_CreateEnd((char *)arg0 + 4);
-    *(int *)((char *)arg0 + 0x14) = 0;
+    ClippedParts_CreateEnd((u8 *)&((ClippedParts *)arg0)->unk4);
+    ((ClippedParts *)arg0)->unk14 = 0;
     return arg0;
 }
 
@@ -346,8 +354,8 @@ void ClippedParts_InitLink(void *);
 void *ClippedParts_CreateEnd(void *arg0) {
     ClippedParts_InitLink(arg0);
     *(void **)arg0 = ((unsigned char *)lbl_1_data_60538);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    ((ClippedParts *)arg0)->unk8 = arg0;
+    ((ClippedParts *)arg0)->unk4 = arg0;
     return arg0;
 }
 
@@ -362,9 +370,9 @@ void *ClippedParts_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_60528);
         ClippedParts_Clear(arg0);
-        *(int *)((char *)arg0 + 8) = 0;
-        *(int *)((char *)arg0 + 0xc) = 0;
-        ClippedParts_DestroyEnd((char *)arg0 + 4, -1);
+        *(int *)((u8 *)&((ClippedParts *)arg0)->unk8) = 0;
+        ((ClippedParts *)arg0)->unkC = 0;
+        ClippedParts_DestroyEnd((u8 *)&((ClippedParts *)arg0)->unk4, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -743,20 +751,20 @@ void ClippedParts_Add(void *arg0, void *arg1) {
     if (node != 0) {
         node = ClippedParts_CreateLink(node, *(void **)arg1);
     }
-    *(void **)((char *)node + 4) = *(void **)((char *)arg0 + 8);
-    *(void **)((char *)node + 8) = (char *)arg0 + 4;
-    *(void **)((char *)*(void **)((char *)arg0 + 8) + 8) = node;
-    *(void **)((char *)arg0 + 8) = node;
-    *(unsigned int *)((char *)arg0 + 0x14) += 1;
+    *(void **)((char *)node + 4) = ((ClippedParts *)arg0)->unk8;
+    *(void **)((char *)node + 8) = (u8 *)&((ClippedParts *)arg0)->unk4;
+    *(void **)((char *)((ClippedParts *)arg0)->unk8 + 8) = node;
+    ((ClippedParts *)arg0)->unk8 = node;
+    *(unsigned int *)((u8 *)&((ClippedParts *)arg0)->unk14) += 1;
 }
 
 /* Prepares a link of the list of clipped parts with its part. */
 void *ClippedParts_CreateLink(void *arg0, void *arg1) {
     ClippedParts_InitLink(arg0);
-    *(void **)((char *)arg0 + 0xc) = arg1;
+    *(void **)((u8 *)&((ClippedParts *)arg0)->unkC) = arg1;
     *(void **)arg0 = (void *)((unsigned char *)lbl_1_data_60538);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    ((ClippedParts *)arg0)->unk8 = arg0;
+    ((ClippedParts *)arg0)->unk4 = arg0;
     return arg0;
 }
 

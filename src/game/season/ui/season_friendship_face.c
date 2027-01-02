@@ -36,10 +36,14 @@ public:
     virtual void v38();
     virtual void v3C();
 };
+typedef struct SeasonFriendshipFace {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ VObjB *unkDC;
+} SeasonFriendshipFace;
 extern "C" void *SeasonFriendshipFace_Destroy(u8 *arg0, int arg1) {
     if (arg0 != 0) {
         VObjB *o;
-        if ((VObjB **)(arg0 + 0xDC) != 0 && (o = *(VObjB **)(arg0 + 0xDC)) != 0 && o != 0) {
+        if ((VObjB **)(arg0 + 0xDC) != 0 && (o = ((SeasonFriendshipFace *)arg0)->unkDC) != 0 && o != 0) {
             o->vf08(1);
         }
         Pane_Destroy(arg0, 0);
@@ -72,14 +76,14 @@ extern "C" void SeasonFriendshipFace_Build(u8 *arg0) {
     VObjB *old;
     Pane_SetRoot(arg0, 0);
     obj = (VObjB *)Picture_AddEmpty(arg0);
-    old = *(VObjB **)(arg0 + 0xDC);
+    old = ((SeasonFriendshipFace *)arg0)->unkDC;
     if (old != 0 && old != obj) {
         if (old != 0) old->vf08(1);
     }
-    *(VObjB **)(arg0 + 0xDC) = obj;
+    ((SeasonFriendshipFace *)arg0)->unkDC = obj;
 }
 #pragma cplusplus reset
-void SeasonFriendshipFace_SetLevel(u8 *arg0, int arg1) { Picture_Load(*(void **)(arg0 + 0xDC), FILE_season_practice,
+void SeasonFriendshipFace_SetLevel(u8 *arg0, int arg1) { Picture_Load(((void *)((SeasonFriendshipFace *)arg0)->unkDC), FILE_season_practice,
     lbl_1_data_161870[arg1]); }
 
 #pragma dont_inline on

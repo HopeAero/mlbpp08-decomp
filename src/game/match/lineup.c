@@ -688,44 +688,67 @@ s32 MatchFiles_AreLoaded(s32 *arg0) {
     return FileLoader_AreLoaded(Engine_GetFiles(), (void *)*arg0);
 }
 
+typedef struct MatchCrew {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ u8 obj4[0x7C];
+    /* 0080 */ u8 obj80[0x68];
+    /* 00E8 */ u8 objE8[0x7C];
+    /* 0164 */ u8 obj164[0x68];
+    /* 01CC */ u8 obj1CC[0x7C];
+    /* 0248 */ u8 obj248[0x68];
+    /* 02B0 */ u8 obj2B0[0x7C];
+    /* 032C */ u8 obj32C[0x68];
+    /* 0394 */ u8 obj394[0x7C];
+    /* 0410 */ u8 obj410[0x68];
+    /* 0478 */ u8 obj478[0x7C];
+    /* 04F4 */ u8 obj4F4[0x68];
+    /* 055C */ u8 obj55C[0x7C];
+    /* 05D8 */ u8 obj5D8[0x68];
+    /* 0640 */ u8 obj640[0x7C];
+    /* 06BC */ u8 obj6BC[0x68];
+    /* 0724 */ s32 unk724;
+    /* 0728 */ s32 unk728;
+    /* 072C */ s32 unk72C;
+    /* 0730 */ s32 unk730;
+} MatchCrew;
 /* Prepares the coaches, umpires and bench players of a match. */
 void *MatchCrew_Create(void *p) {
     u8 *arg0 = p;
     extern void *lbl_1_data_125324[];
     *(void **)arg0 = ((u8 *)lbl_1_data_125324);
-    Player_ClearAbilities(arg0 + 0x80);
-    Player_ClearAbilities(arg0 + 0x164);
-    Player_ClearAbilities(arg0 + 0x248);
-    Player_ClearAbilities(arg0 + 0x32C);
-    Player_ClearAbilities(arg0 + 0x410);
-    Player_ClearAbilities(arg0 + 0x4F4);
-    Player_ClearAbilities(arg0 + 0x5D8);
-    Player_ClearAbilities(arg0 + 0x6BC);
-    *(s32 *)(arg0 + 0x724) = 0;
-    *(s32 *)(arg0 + 0x728) = 0;
-    *(s32 *)(arg0 + 0x72C) = 0;
-    *(s32 *)(arg0 + 0x730) = 0;
+    Player_ClearAbilities(((MatchCrew *)arg0)->obj80);
+    Player_ClearAbilities(((MatchCrew *)arg0)->obj164);
+    Player_ClearAbilities(((MatchCrew *)arg0)->obj248);
+    Player_ClearAbilities(((MatchCrew *)arg0)->obj32C);
+    Player_ClearAbilities(((MatchCrew *)arg0)->obj410);
+    Player_ClearAbilities(((MatchCrew *)arg0)->obj4F4);
+    Player_ClearAbilities(((MatchCrew *)arg0)->obj5D8);
+    Player_ClearAbilities(((MatchCrew *)arg0)->obj6BC);
+    ((MatchCrew *)arg0)->unk724 = 0;
+    ((MatchCrew *)arg0)->unk728 = 0;
+    ((MatchCrew *)arg0)->unk72C = 0;
+    ((MatchCrew *)arg0)->unk730 = 0;
     return arg0;
 }
 
 /* Takes apart the coaches, umpires and bench players. */
 void *MatchCrew_Destroy(void *arg0, s32 deleteFlag) {
     if (arg0 != 0) {
-        u8 *member = (u8 *)arg0 + 0x640;
+        u8 *member = ((MatchCrew *)arg0)->obj640;
         if (member != 0) Traits_Destroy(member + 0x7C, -1);
-        member = (u8 *)arg0 + 0x55C;
+        member = ((MatchCrew *)arg0)->obj55C;
         if (member != 0) Traits_Destroy(member + 0x7C, -1);
-        member = (u8 *)arg0 + 0x478;
+        member = ((MatchCrew *)arg0)->obj478;
         if (member != 0) Traits_Destroy(member + 0x7C, -1);
-        member = (u8 *)arg0 + 0x394;
+        member = ((MatchCrew *)arg0)->obj394;
         if (member != 0) Traits_Destroy(member + 0x7C, -1);
-        member = (u8 *)arg0 + 0x2B0;
+        member = ((MatchCrew *)arg0)->obj2B0;
         if (member != 0) Traits_Destroy(member + 0x7C, -1);
-        member = (u8 *)arg0 + 0x1CC;
+        member = ((MatchCrew *)arg0)->obj1CC;
         if (member != 0) Traits_Destroy(member + 0x7C, -1);
-        member = (u8 *)arg0 + 0xE8;
+        member = ((MatchCrew *)arg0)->objE8;
         if (member != 0) Traits_Destroy(member + 0x7C, -1);
-        member = (u8 *)arg0 + 0x4;
+        member = ((MatchCrew *)arg0)->obj4;
         if (member != 0) Traits_Destroy(member + 0x7C, -1);
         if (deleteFlag > 0) Memory_Delete(arg0);
     }
@@ -851,17 +874,17 @@ u8 *MatchCrew_GetThirdUmpire(u8 *arg0) {
 /* Gives the player a team's first-base coach was copied from. */
 u32 MatchCrew_GetFirstCoachSource(u8 *arg0, int arg1) {
     if (arg1 != 0) {
-        return *(u32 *)(arg0 + 0x72C);
+        return ((u32)((MatchCrew *)arg0)->unk72C);
     }
-    return *(u32 *)(arg0 + 0x724);
+    return ((u32)((MatchCrew *)arg0)->unk724);
 }
 
 /* Gives the player a team's third-base coach was copied from. */
 u32 MatchCrew_GetThirdCoachSource(u8 *arg0, int arg1) {
     if (arg1 != 0) {
-        return *(u32 *)(arg0 + 0x730);
+        return ((u32)((MatchCrew *)arg0)->unk730);
     }
-    return *(u32 *)(arg0 + 0x728);
+    return ((u32)((MatchCrew *)arg0)->unk728);
 }
 
 #pragma scheduling 750

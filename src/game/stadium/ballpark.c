@@ -412,23 +412,34 @@ extern "C" void Stadium_UpdateLoader(void *arg0) {
 }
 #pragma cplusplus reset
 
+typedef struct Ballpark {
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ s32 unk38;
+    /* 003C */ void *unk3C;
+    /* 0040 */ s32 unk40;
+    /* 0044 */ s32 unk44;
+    /* 0048 */ u8 pad48[0x8];
+    /* 0050 */ u8 unk50;
+    /* 0051 */ u8 pad51[0x3];
+    /* 0054 */ s32 unk54;
+} Ballpark;
 /* Asks for a stadium by the number of its files, taking away the one before. */
 void Ballpark_RequestFile(void *arg0, s32 arg1, s32 arg2) {
     void *p;
-    if (M2C_FIELD(arg0, s32 *, 0x40) != 0) {
-        if (M2C_FIELD(arg0, s32 *, 0x44) == arg1) {
+    if (((Ballpark *)arg0)->unk40 != 0) {
+        if (((Ballpark *)arg0)->unk44 == arg1) {
             return;
         }
-        p = M2C_FIELD(arg0, void **, 0x3C);
+        p = ((Ballpark *)arg0)->unk3C;
         if (p != 0) {
             Task_Kill(p);
-            M2C_FIELD(arg0, void **, 0x3C) = 0;
+            ((Ballpark *)arg0)->unk3C = 0;
         }
-        M2C_FIELD(arg0, s32 *, 0x40) = 0;
+        ((Ballpark *)arg0)->unk40 = 0;
     }
-    M2C_FIELD(arg0, s32 *, 0x44) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x40) = 1;
-    M2C_FIELD(arg0, u8 *, 0x50) = arg2;
+    ((Ballpark *)arg0)->unk44 = arg1;
+    ((Ballpark *)arg0)->unk40 = 1;
+    ((Ballpark *)arg0)->unk50 = arg2;
 }
 
 #pragma cplusplus on
@@ -478,28 +489,28 @@ done:
 /* Tells whether the stadium is ready; when its files arrive, builds it. */
 extern "C" s32 Ballpark_IsReady(void *arg0, void *arg1) {
     V7020A0Obj *p;
-    s32 st = M2C_FIELD(arg0, s32 *, 0x40);
+    s32 st = ((Ballpark *)arg0)->unk40;
     if (st == 5 || st == 1) {
         return 1;
     }
-    p = M2C_FIELD(arg0, V7020A0Obj **, 0x3C);
+    p = ((V7020A0Obj *)((Ballpark *)arg0)->unk3C);
     if (M2C_FIELD(p, s32 *, 0x5C4) < 5) {
         return 0;
     }
     if (arg1 != 0) {
         StadiumView_SetLayers((u8 *)p + 0x40, arg1);
     }
-    M2C_FIELD(arg0, V7020A0Obj **, 0x3C)->vf4C();
-    if (M2C_FIELD(arg0, s32 *, 0x38) != 1) {
-        M2C_FIELD(arg0, V7020A0Obj **, 0x3C)->vf54(0);
+    ((V7020A0Obj *)((Ballpark *)arg0)->unk3C)->vf4C();
+    if (((Ballpark *)arg0)->unk38 != 1) {
+        ((V7020A0Obj *)((Ballpark *)arg0)->unk3C)->vf54(0);
     }
-    if (M2C_FIELD(arg0, s32 *, 0x44) == 0x28) {
-        M2C_FIELD(arg0, s32 *, 0x40) = 5;
-    } else if (M2C_FIELD(arg0, s32 *, 0x38) == 1) {
-        M2C_FIELD(arg0, s32 *, 0x40) = 9;
+    if (((Ballpark *)arg0)->unk44 == 0x28) {
+        ((Ballpark *)arg0)->unk40 = 5;
+    } else if (((Ballpark *)arg0)->unk38 == 1) {
+        ((Ballpark *)arg0)->unk40 = 9;
     } else {
-        M2C_FIELD(arg0, s32 *, 0x54) = 0;
-        M2C_FIELD(arg0, s32 *, 0x40) = 7;
+        ((Ballpark *)arg0)->unk54 = 0;
+        ((Ballpark *)arg0)->unk40 = 7;
     }
     return 1;
 }
@@ -507,11 +518,11 @@ extern "C" s32 Ballpark_IsReady(void *arg0, void *arg1) {
 
 /* Removes the stadium but keeps its holder. */
 void Ballpark_FreeStadium(void *arg0) {
-    if (M2C_FIELD(arg0, void **, 0x3C) != 0) {
-        Task_Kill(M2C_FIELD(arg0, void **, 0x3C));
-        M2C_FIELD(arg0, void **, 0x3C) = 0;
+    if (((Ballpark *)arg0)->unk3C != 0) {
+        Task_Kill(((Ballpark *)arg0)->unk3C);
+        ((Ballpark *)arg0)->unk3C = 0;
     }
-    M2C_FIELD(arg0, s32 *, 0x40) = 0;
+    ((Ballpark *)arg0)->unk40 = 0;
 }
 
 /* Gives the stadium in use. */
@@ -527,8 +538,8 @@ void Ballpark_SetVideoBoardParent(void *arg0, s32 arg1) {
     if (gStadium[0] == 0) {
         return;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x40) == 5) {
-        ((void (*)(void *, s32))Stadium_SetVideoBoardParent)(M2C_FIELD(arg0, void **, 0x3C), arg1);
+    if (((Ballpark *)arg0)->unk40 == 5) {
+        ((void (*)(void *, s32))Stadium_SetVideoBoardParent)(((Ballpark *)arg0)->unk3C, arg1);
         return;
     }
 }
@@ -536,27 +547,27 @@ void Ballpark_SetVideoBoardParent(void *arg0, s32 arg1) {
 /* Gives the part of the scene of the stadium to which things of the play can be hung. */
 void *Ballpark_GetNode(void *arg0) {
     if (gStadium[0] != 0) {
-        if (M2C_FIELD(arg0, s32 *, 0x40) != 5) {
+        if (((Ballpark *)arg0)->unk40 != 5) {
             return 0;
         }
-        return M2C_FIELD(M2C_FIELD(arg0, void **, 0x3C), void **, 0x5E0);
+        return M2C_FIELD(((Ballpark *)arg0)->unk3C, void **, 0x5E0);
     }
     return 0;
 }
 
 /* Shows or hides the stadium. */
 s32 Ballpark_Show(void *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, s32 *, 0x40) != 5) {
+    if (((Ballpark *)arg0)->unk40 != 5) {
         return 0;
     }
-    Stadium_Show(M2C_FIELD(arg0, void **, 0x3C));
+    Stadium_Show(((Ballpark *)arg0)->unk3C);
     return 1;
 }
 
 /* Gives the place where the players of a side leave the dugout. */
 Vec2f702290 Ballpark_GetDugoutSpot(void *arg0) {
     Vec2f702290 r;
-    Vec2f702290 *p = M2C_FIELD(arg0, Vec2f702290 **, 0x3C);
+    Vec2f702290 *p = ((Vec2f702290 *)((Ballpark *)arg0)->unk3C);
     if (p != 0) {
         p = ((Vec2f702290 *(*)(void *))Stadium_GetDugoutSpot)(p);
         return *p;
@@ -568,12 +579,12 @@ Vec2f702290 Ballpark_GetDugoutSpot(void *arg0) {
 
 /* Gives the dugout of the team at bat. */
 void Ballpark_GetBattingDugout(void *arg0) {
-    Stadium_GetDugoutSpot(M2C_FIELD(arg0, void **, 0x3C), ((MatchState *)gMatch)->bottom == 0);
+    Stadium_GetDugoutSpot(((Ballpark *)arg0)->unk3C, ((MatchState *)gMatch)->bottom == 0);
 }
 
 /* Gives the dugout of the team in the field. */
 void Ballpark_GetFieldingDugout(void *arg0) {
-    Stadium_GetDugoutSpot(M2C_FIELD(arg0, void **, 0x3C), ((MatchState *)gMatch)->bottom != 0);
+    Stadium_GetDugoutSpot(((Ballpark *)arg0)->unk3C, ((MatchState *)gMatch)->bottom != 0);
 }
 
 void fn_1_702320(void *arg0, void *arg1) {
@@ -587,20 +598,20 @@ void fn_1_702328(void *arg0, void *arg1) {
 /* Tells which show the stadium would make for this home run: 1 train, 2 wall of Fenway,
    3 apple, 4 bell, 5 fountains, 6 sign, 7 fireworks, 8 smoke. */
 s32 Ballpark_GetHomeRunShow(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x40) != 5) {
+    if (((Ballpark *)arg0)->unk40 != 5) {
         return 0;
     }
-    return M2C_FIELD(arg0, struct VC702330 **, 0x3C)->v6C();
+    return ((struct VC702330 *)((Ballpark *)arg0)->unk3C)->v6C();
 }
 
 /* Gives the place where the next batter of a side waits. */
 void Ballpark_GetOnDeckSpot(void *arg0) {
-    Stadium_GetOnDeckSpot(*(s32 *)((u8 *)arg0 + 0x3C));
+    Stadium_GetOnDeckSpot(*(s32 *)((u8 *)&((Ballpark *)arg0)->unk3C));
 }
 
 /* Gives the place where the next batter of the team at bat waits. */
 void Ballpark_GetBattingOnDeckSpot(void *arg0) {
-    ((void (*)(void *, int))Stadium_GetOnDeckSpot)(M2C_FIELD(arg0, void **, 0x3C), ((MatchState *)gMatch)->bottom == 0);
+    ((void (*)(void *, int))Stadium_GetOnDeckSpot)(((Ballpark *)arg0)->unk3C, ((MatchState *)gMatch)->bottom == 0);
 }
 
 #pragma cplusplus on
@@ -638,8 +649,8 @@ extern "C" void Ballpark_SetFieldView(O702380 *arg0, s32 arg1) {
 
 /* Ends the high camera when the ball leaves the field. */
 void Ballpark_EndHighView(void* arg0) {
-    if (*(s32*)((u8*)arg0 + 0x40) == 5) {
-        Stadium_EndHighView(*(void**)((u8*)arg0 + 0x3C));
+    if (((Ballpark *)arg0)->unk40 == 5) {
+        Stadium_EndHighView(((Ballpark *)arg0)->unk3C);
     }
 }
 
@@ -686,8 +697,8 @@ extern "C" void Ballpark_SetCrowdLevel(O702380 *arg0, s32 arg1) {
 /* Tells the crowd of the stadium what has just happened. */
 void *Ballpark_SetCrowdMood(void *arg0, s32 arg1) {
     void *p;
-    if (M2C_FIELD(arg0, s32 *, 0x40) == 5) {
-        p = M2C_FIELD(M2C_FIELD(arg0, void **, 0x3C), void **, 0x6B0);
+    if (((Ballpark *)arg0)->unk40 == 5) {
+        p = M2C_FIELD(((Ballpark *)arg0)->unk3C, void **, 0x6B0);
         if (p == NULL) {
             return p;
         }
@@ -698,7 +709,7 @@ void *Ballpark_SetCrowdMood(void *arg0, s32 arg1) {
 /* Tells in what mood the crowd of the stadium is. */
 s32 Ballpark_GetCrowdMood(void *arg0) {
     void *p;
-    if (M2C_FIELD(arg0, s32 *, 0x40) != 5 || (p = M2C_FIELD(M2C_FIELD(arg0, void **, 0x3C), void **, 0x6B0)) == NULL) {
+    if (((Ballpark *)arg0)->unk40 != 5 || (p = M2C_FIELD(((Ballpark *)arg0)->unk3C, void **, 0x6B0)) == NULL) {
         return 0;
     }
     return M2C_FIELD(p, s32 *, 0x48);
@@ -706,17 +717,17 @@ s32 Ballpark_GetCrowdMood(void *arg0) {
 
 /* Puts the stadium as it was when the recorded play began. */
 void Ballpark_RestoreForReplay(void *arg0, void *arg1) {
-    if (*(s32 *)((u8 *)arg0 + 0x40) == 5) {
-        Stadium_RestoreForReplay(*(void **)((u8 *)arg0 + 0x3C), arg1);
+    if (((Ballpark *)arg0)->unk40 == 5) {
+        Stadium_RestoreForReplay(((Ballpark *)arg0)->unk3C, arg1);
     }
 }
 
 /* Tells whether the stadium is covered: no wind and no rain. */
 u8 Ballpark_IsRoofClosed(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x40) != 5) {
+    if (((Ballpark *)arg0)->unk40 != 5) {
         return 0;
     }
-    return M2C_FIELD(M2C_FIELD(arg0, void **, 0x3C), u8 *, 0x794);
+    return M2C_FIELD(((Ballpark *)arg0)->unk3C, u8 *, 0x794);
 }
 
 #pragma cplusplus on
@@ -731,24 +742,24 @@ extern "C" void Ballpark_ChangeWind(O702380 *arg0, s32 arg1) {
 
 /* Makes it rain in the stadium, or closes its roof. */
 s32 Ballpark_SetRain(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    if (M2C_FIELD(arg0, s32 *, 0x40) != 5) {
+    if (((Ballpark *)arg0)->unk40 != 5) {
         return 0;
     }
-    return Stadium_SetRain(M2C_FIELD(arg0, void **, 0x3C), arg1, arg2, arg3);
+    return Stadium_SetRain(((Ballpark *)arg0)->unk3C, arg1, arg2, arg3);
 }
 
 /* Tells which set of lights the players must have in this stadium at this hour. */
 u8 Ballpark_GetLightSet(void *arg0) {
-    void *p = *(void **)((u8 *)arg0 + 0x3C);
-    if (p == NULL || *(s32 *)((u8 *)arg0 + 0x40) != 5) {
+    void *p = ((Ballpark *)arg0)->unk3C;
+    if (p == NULL || ((Ballpark *)arg0)->unk40 != 5) {
         return 0;
     }
     return Stadium_GetLightSet(p);
 }
 /* Starts or ends what the stadium does to celebrate a home run. */
 void Ballpark_SetHomeRunShow(void *arg0, s32 arg1) {
-    if (*(s32 *)((u8 *)arg0 + 0x40) == 5) {
-        Stadium_SetHomeRunShow(*(void **)((u8 *)arg0 + 0x3C), arg1);
+    if (((Ballpark *)arg0)->unk40 == 5) {
+        Stadium_SetHomeRunShow(((Ballpark *)arg0)->unk3C, arg1);
     }
 }
 

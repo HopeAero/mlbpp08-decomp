@@ -330,6 +330,99 @@ static inline void fn_1_6E5E30_delete_array(void *array) {
 #pragma use_lmw_stmw reset
 extern void *memset(void *, int, u32);
 void *StadiumView_Create(Obj6EBDFC *);
+typedef struct Stadium {
+    /* 0000 */ u8 pad0[0x40];
+    /* 0040 */ void * *unk40;
+    /* 0044 */ u8 pad44[0x23C];
+    /* 0280 */ f32 unk280;
+    /* 0284 */ f32 unk284;
+    /* 0288 */ f32 unk288;
+    /* 028C */ f32 unk28C;
+    /* 0290 */ u8 pad290[0x4C];
+    /* 02DC */ void *unk2DC;
+    /* 02E0 */ u8 pad2E0[0x28];
+    /* 0308 */ s32 unk308;
+    /* 030C */ u8 pad30C[0xD4];
+    /* 03E0 */ u8 obj3E0[0x1E0];
+    /* 05C0 */ s32 unk5C0;
+    /* 05C4 */ int unk5C4;
+    /* 05C8 */ void *unk5C8;
+    /* 05CC */ void *unk5CC;
+    /* 05D0 */ u8 unk5D0;
+    /* 05D1 */ u8 pad5D1[0x3];
+    /* 05D4 */ s32 unk5D4;
+    /* 05D8 */ s32 unk5D8;
+    /* 05DC */ s32 unk5DC;
+    /* 05E0 */ s32 unk5E0;
+    /* 05E4 */ void *unk5E4;
+    /* 05E8 */ void *unk5E8;
+    /* 05EC */ s32 unk5EC;
+    /* 05F0 */ void * *unk5F0;
+    /* 05F4 */ void *unk5F4;
+    /* 05F8 */ s32 unk5F8;
+    /* 05FC */ s32 unk5FC;
+    /* 0600 */ s32 unk600;
+    /* 0604 */ u8 *unk604;
+    /* 0608 */ u8 pad608[0x10];
+    /* 0618 */ s32 unk618;
+    /* 061C */ s32 unk61C;
+    /* 0620 */ s32 unk620;
+    /* 0624 */ s32 unk624;
+    /* 0628 */ s32 unk628;
+    /* 062C */ u8 obj62C[0x68];
+    /* 0694 */ s32 unk694;
+    /* 0698 */ void *unk698;
+    /* 069C */ void *unk69C;
+    /* 06A0 */ void *unk6A0;
+    /* 06A4 */ u8 pad6A4[0x8];
+    /* 06AC */ void *unk6AC;
+    /* 06B0 */ s32 unk6B0;
+    /* 06B4 */ u8 *unk6B4;
+    /* 06B8 */ u8 *unk6B8;
+    /* 06BC */ s32 unk6BC;
+    /* 06C0 */ s32 unk6C0;
+    /* 06C4 */ u8 pad6C4[0xC];
+    /* 06D0 */ u8 obj6D0[0xB0];
+    /* 0780 */ u8 obj780[0x18];
+    /* 0798 */ u8 unk798;
+    /* 0799 */ u8 pad799[0x3];
+    /* 079C */ u8 *unk79C;
+    /* 07A0 */ f32 *unk7A0;
+    /* 07A4 */ f32 unk7A4;
+    /* 07A8 */ s32 unk7A8;
+    /* 07AC */ u8 pad7AC[0x4];
+    /* 07B0 */ s32 unk7B0;
+    /* 07B4 */ u8 pad7B4[0x4];
+    /* 07B8 */ s32 unk7B8;
+    /* 07BC */ u8 obj7BC[0x1];
+    /* 07BD */ u8 unk7BD;
+    /* 07BE */ u8 pad7BE[0x2];
+    /* 07C0 */ s32 unk7C0;
+    /* 07C4 */ s32 unk7C4;
+    /* 07C8 */ s32 unk7C8;
+    /* 07CC */ f32 unk7CC;
+    /* 07D0 */ f32 unk7D0;
+    /* 07D4 */ f32 unk7D4;
+    /* 07D8 */ u8 unk7D8;
+    /* 07D9 */ u8 unk7D9;
+    /* 07DA */ u8 unk7DA;
+    /* 07DB */ u8 unk7DB;
+    /* 07DC */ u8 pad7DC[0x4];
+    /* 07E0 */ s32 unk7E0;
+    /* 07E4 */ s32 unk7E4;
+    /* 07E8 */ u8 pad7E8[0x4];
+    /* 07EC */ u8 obj7EC[0x10];
+    /* 07FC */ u8 obj7FC[0x10];
+    /* 080C */ s32 unk80C;
+    /* 0810 */ s32 unk810;
+    /* 0814 */ s32 unk814;
+    /* 0818 */ s32 unk818;
+    /* 081C */ u8 pad81C[0xC];
+    /* 0828 */ s32 unk828;
+    /* 082C */ s32 unk82C;
+    /* 0830 */ s32 unk830;
+    /* 0834 */ s32 unk834;
+} Stadium;
 extern void *lbl_1_data_164D10[];
 /* Sets up what every stadium has, still without its files. */
 void *Stadium_Create(void *self, s32 simple) {
@@ -338,72 +431,72 @@ void *Stadium_Create(void *self, s32 simple) {
     UpdateTask_Create(arg0);
     StadiumView_Create((Obj6EBDFC *)(arg0 + 0x40));
     *(void ***)arg0 = lbl_1_data_164D10;
-    *(void ***)(arg0 + 0x40) = lbl_1_data_164D10 + 7;
-    *(s32 *)(arg0 + 0x5C4) = 0;
-    *(s32 *)(arg0 + 0x5C8) = 0;
-    *(s32 *)(arg0 + 0x5CC) = 0;
+    ((Stadium *)arg0)->unk40 = lbl_1_data_164D10 + 7;
+    *(s32 *)((u8 *)&((Stadium *)arg0)->unk5C4) = 0;
+    *(s32 *)((u8 *)&((Stadium *)arg0)->unk5C8) = 0;
+    *(s32 *)((u8 *)&((Stadium *)arg0)->unk5CC) = 0;
     arg0[0x5D0] = simple;
-    *(s32 *)(arg0 + 0x5E0) = 0;
-    *(s32 *)(arg0 + 0x5E4) = 0;
-    *(s32 *)(arg0 + 0x5E8) = 0;
-    *(s32 *)(arg0 + 0x5EC) = 0;
-    *(s32 *)(arg0 + 0x5F0) = 0;
-    *(s32 *)(arg0 + 0x5F4) = 0;
-    *(s32 *)(arg0 + 0x5F8) = 0;
-    *(s32 *)(arg0 + 0x5FC) = 0;
-    *(s32 *)(arg0 + 0x604) = 0;
-    CaptureTexture_Init(arg0 + 0x62C);
-    *(s32 *)(arg0 + 0x694) = 0;
-    *(s32 *)(arg0 + 0x698) = 0;
-    *(s32 *)(arg0 + 0x69C) = 0;
-    *(s32 *)(arg0 + 0x6A0) = 0;
-    *(s32 *)(arg0 + 0x6AC) = 0;
-    *(s32 *)(arg0 + 0x6B0) = 0;
-    *(s32 *)(arg0 + 0x6B8) = 0;
-    *(s32 *)(arg0 + 0x6BC) = 0;
-    *(s32 *)(arg0 + 0x6C0) = 0;
-    StadiumMesh_Create(arg0 + 0x6D0);
-    StadiumTree_Create(arg0 + 0x780);
+    ((Stadium *)arg0)->unk5E0 = 0;
+    *(s32 *)((u8 *)&((Stadium *)arg0)->unk5E4) = 0;
+    *(s32 *)((u8 *)&((Stadium *)arg0)->unk5E8) = 0;
+    ((Stadium *)arg0)->unk5EC = 0;
+    *(s32 *)((u8 *)&((Stadium *)arg0)->unk5F0) = 0;
+    *(s32 *)((u8 *)&((Stadium *)arg0)->unk5F4) = 0;
+    ((Stadium *)arg0)->unk5F8 = 0;
+    ((Stadium *)arg0)->unk5FC = 0;
+    *(s32 *)((u8 *)&((Stadium *)arg0)->unk604) = 0;
+    CaptureTexture_Init(((Stadium *)arg0)->obj62C);
+    ((Stadium *)arg0)->unk694 = 0;
+    *(s32 *)((u8 *)&((Stadium *)arg0)->unk698) = 0;
+    *(s32 *)((u8 *)&((Stadium *)arg0)->unk69C) = 0;
+    *(s32 *)((u8 *)&((Stadium *)arg0)->unk6A0) = 0;
+    *(s32 *)((u8 *)&((Stadium *)arg0)->unk6AC) = 0;
+    ((Stadium *)arg0)->unk6B0 = 0;
+    *(s32 *)((u8 *)&((Stadium *)arg0)->unk6B8) = 0;
+    ((Stadium *)arg0)->unk6BC = 0;
+    ((Stadium *)arg0)->unk6C0 = 0;
+    StadiumMesh_Create(((Stadium *)arg0)->obj6D0);
+    StadiumTree_Create(((Stadium *)arg0)->obj780);
     arg0[0x794] = 0;
     arg0[0x795] = 0;
     arg0[0x796] = 1;
     arg0[0x797] = 1;
     arg0[0x798] = 1;
-    *(s32 *)(arg0 + 0x79C) = 0;
-    *(s32 *)(arg0 + 0x7A0) = 0;
-    *(f32 *)(arg0 + 0x7A4) = 0.0f;
-    *(s32 *)(arg0 + 0x7A8) = 0;
+    *(s32 *)((u8 *)&((Stadium *)arg0)->unk79C) = 0;
+    *(s32 *)((u8 *)&((Stadium *)arg0)->unk7A0) = 0;
+    ((Stadium *)arg0)->unk7A4 = 0.0f;
+    ((Stadium *)arg0)->unk7A8 = 0;
     arg0[0x7AC] = 0;
-    *(s32 *)(arg0 + 0x7B0) = 0;
+    ((Stadium *)arg0)->unk7B0 = 0;
     arg0[0x7B4] = 0;
     arg0[0x7B5] = 1;
-    *(s32 *)(arg0 + 0x7B8) = 4;
+    ((Stadium *)arg0)->unk7B8 = 4;
     arg0[0x7BC] = 0;
     arg0[0x7BD] = 0;
     arg0[0x7BE] = 1;
-    *(s32 *)(arg0 + 0x7C0) = 0;
-    *(s32 *)(arg0 + 0x7C4) = 0;
-    *(s32 *)(arg0 + 0x7C8) = 0;
-    *(f32 *)(arg0 + 0x7D0) = 8.0f;
-    *(f32 *)(arg0 + 0x7D4) = 8.0f;
+    ((Stadium *)arg0)->unk7C0 = 0;
+    ((Stadium *)arg0)->unk7C4 = 0;
+    ((Stadium *)arg0)->unk7C8 = 0;
+    ((Stadium *)arg0)->unk7D0 = 8.0f;
+    ((Stadium *)arg0)->unk7D4 = 8.0f;
     arg0[0x7D8] = 0;
     arg0[0x7D9] = 0;
     arg0[0x7DA] = 0;
     arg0[0x7DB] = 0;
-    *(s32 *)(arg0 + 0x80C) = 0;
-    *(s32 *)(arg0 + 0x810) = 0;
-    *(s32 *)(arg0 + 0x814) = 0;
-    *(s32 *)(arg0 + 0x818) = 0;
+    ((Stadium *)arg0)->unk80C = 0;
+    ((Stadium *)arg0)->unk810 = 0;
+    ((Stadium *)arg0)->unk814 = 0;
+    ((Stadium *)arg0)->unk818 = 0;
     arg0[0x824] = 0;
     arg0[0x825] = 0;
-    *(s32 *)(arg0 + 0x5D4) = 0;
-    *(s32 *)(arg0 + 0x5D8) = 0;
-    *(s32 *)(arg0 + 0x5DC) = 0;
+    ((Stadium *)arg0)->unk5D4 = 0;
+    ((Stadium *)arg0)->unk5D8 = 0;
+    ((Stadium *)arg0)->unk5DC = 0;
     for (i = 0; i < 9; i++) {
         *(s32 *)(arg0 + 0x608 + i * 4) = -1;
     }
-    memset(arg0 + 0x7EC, 0, 0x10);
-    memset(arg0 + 0x7FC, 0, 0x10);
+    memset(((Stadium *)arg0)->obj7EC, 0, 0x10);
+    memset(((Stadium *)arg0)->obj7FC, 0, 0x10);
     if (simple != 0) {
         arg0[0x7B5] = 0;
     } else {
@@ -417,10 +510,10 @@ void *Stadium_Create(void *self, s32 simple) {
 /* Removes from memory what every stadium has. */
 void *Stadium_Destroy(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        StadiumTree_Destroy((u8 *)arg0 + 0x780, -1);
-        StadiumMesh_Destroy((u8 *)arg0 + 0x6D0, -1);
-        CaptureTexture_Destroy((u8 *)arg0 + 0x62C, -1);
-        StadiumView_Destroy((u8 *)arg0 + 0x40, 0);
+        StadiumTree_Destroy(((Stadium *)arg0)->obj780, -1);
+        StadiumMesh_Destroy(((Stadium *)arg0)->obj6D0, -1);
+        CaptureTexture_Destroy(((Stadium *)arg0)->obj62C, -1);
+        StadiumView_Destroy((u8 *)&((Stadium *)arg0)->unk40, 0);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -456,49 +549,49 @@ extern "C" void FileList_AddFile(void *, s32);
 /* asks for the files of the model */
 extern "C" void Stadium_RequestFiles(void *self, s32 park) {
     u8 *arg0 = (u8 *)self;
-    *(void **)(arg0 + 0x5C8) = FileList_New();
+    ((Stadium *)arg0)->unk5C8 = FileList_New();
     Tri32F found = Stadium_GetFiles(park);
-    *(Tri32F *)(arg0 + 0x7E0) = found;
-    ((void (*)(void *))PitchChart_Detach)(*(void **)(arg0 + 0x5C8));
-    FileList_SetIgnoreBusy(*(void **)(arg0 + 0x5C8), 1);
+    *(Tri32F *)((u8 *)&((Stadium *)arg0)->unk7E0) = found;
+    ((void (*)(void *))PitchChart_Detach)(((Stadium *)arg0)->unk5C8);
+    FileList_SetIgnoreBusy(((Stadium *)arg0)->unk5C8, 1);
     if (arg0[0x5D0] != 0) {
-        FileList_AddFile(*(void **)(arg0 + 0x5C8), *(s32 *)(arg0 + 0x7E4));
+        FileList_AddFile(((Stadium *)arg0)->unk5C8, ((Stadium *)arg0)->unk7E4);
         return;
     }
-    FileList_AddFile(*(void **)(arg0 + 0x5C8), FILE_stadium_common);
-    FileList_AddFile(*(void **)(arg0 + 0x5C8), *(s32 *)(arg0 + 0x7E0));
-    FileList_AddFile(*(void **)(arg0 + 0x5C8), *(s32 *)(arg0 + 0x7E4));
+    FileList_AddFile(((Stadium *)arg0)->unk5C8, FILE_stadium_common);
+    FileList_AddFile(((Stadium *)arg0)->unk5C8, ((Stadium *)arg0)->unk7E0);
+    FileList_AddFile(((Stadium *)arg0)->unk5C8, ((Stadium *)arg0)->unk7E4);
     if (gGameState[0xD] == 8) {
-        FileList_AddFile(*(void **)(arg0 + 0x5C8), FILE_stadium_sky_dayclear);
-        FileList_AddFile(*(void **)(arg0 + 0x5C8), FILE_stadium_sky_nightclear);
+        FileList_AddFile(((Stadium *)arg0)->unk5C8, FILE_stadium_sky_dayclear);
+        FileList_AddFile(((Stadium *)arg0)->unk5C8, FILE_stadium_sky_nightclear);
         if (TEAM_6E72D8 == 0) {
-            *(s32 *)(arg0 + 0x5C0) = 0;
+            ((Stadium *)arg0)->unk5C0 = 0;
         } else {
-            *(s32 *)(arg0 + 0x5C0) = 3;
+            ((Stadium *)arg0)->unk5C0 = 3;
         }
     } else if (COLOUR_6E72D8 == 0 && arg0[0x796] != 0) {
         arg0[0x797] = 0;
         if (TEAM_6E72D8 == 0) {
-            FileList_AddFile(*(void **)(arg0 + 0x5C8), FILE_stadium_sky_dayclear);
-            *(s32 *)(arg0 + 0x5C0) = 0;
+            FileList_AddFile(((Stadium *)arg0)->unk5C8, FILE_stadium_sky_dayclear);
+            ((Stadium *)arg0)->unk5C0 = 0;
         } else {
-            FileList_AddFile(*(void **)(arg0 + 0x5C8), FILE_stadium_sky_nightclear);
-            *(s32 *)(arg0 + 0x5C0) = 3;
+            FileList_AddFile(((Stadium *)arg0)->unk5C8, FILE_stadium_sky_nightclear);
+            ((Stadium *)arg0)->unk5C0 = 3;
         }
     } else if (COLOUR_6E72D8 == 1 && arg0[0x796] != 0) {
-        FileList_AddFile(*(void **)(arg0 + 0x5C8), FILE_stadium_sky_rainy);
-        *(s32 *)(arg0 + 0x5C0) = 1;
+        FileList_AddFile(((Stadium *)arg0)->unk5C8, FILE_stadium_sky_rainy);
+        ((Stadium *)arg0)->unk5C0 = 1;
     } else if (COLOUR_6E72D8 == 2 && arg0[0x796] != 0) {
-        FileList_AddFile(*(void **)(arg0 + 0x5C8), FILE_stadium_sky_cloudy);
-        *(s32 *)(arg0 + 0x5C0) = 2;
+        FileList_AddFile(((Stadium *)arg0)->unk5C8, FILE_stadium_sky_cloudy);
+        ((Stadium *)arg0)->unk5C0 = 2;
     }
 }
 
 /* Frees the second request of files of the stadium, if there was one. */
 extern "C" void Stadium_FreeSecondLoad(u8 *arg0) {
-    if (*(void **)(arg0 + 0x5CC) != 0) {
-        Task_Kill(*(void **)(arg0 + 0x5CC));
-        *(void **)(arg0 + 0x5CC) = 0;
+    if (((Stadium *)arg0)->unk5CC != 0) {
+        Task_Kill(((Stadium *)arg0)->unk5CC);
+        ((Stadium *)arg0)->unk5CC = 0;
     }
 }
 
@@ -579,31 +672,31 @@ extern "C" void Stadium_Release(void *self) {
 
 /* Waits for the files of the stadium, and moves the stadium once it is built. */
 extern "C" void Stadium_WaitFiles(char* arg0) {
-    switch (*(int*)(arg0 + 0x5C4)) {
+    switch (((Stadium *)arg0)->unk5C4) {
     case 6:
         ((fn_1_6E704C_Cls*)arg0)->v70();
         break;
     case 0:
-        *(int*)(arg0 + 0x5C4) = 1;
+        ((Stadium *)arg0)->unk5C4 = 1;
         break;
     case 1:
-        FileList_SetLoading(*(void **)(arg0 + 0x5C8), 1);
-        *(int*)(arg0 + 0x5C4) = 2;
+        FileList_SetLoading(((Stadium *)arg0)->unk5C8, 1);
+        ((Stadium *)arg0)->unk5C4 = 2;
         break;
     case 2:
-        Task_Update(*(void **)(arg0 + 0x5C8));
-        if (FileList_IsLoading(*(void **)(arg0 + 0x5C8)) == 0) {
-            *(int*)(arg0 + 0x5C4) = 5;
+        Task_Update(((Stadium *)arg0)->unk5C8);
+        if (FileList_IsLoading(((Stadium *)arg0)->unk5C8) == 0) {
+            ((Stadium *)arg0)->unk5C4 = 5;
         }
         break;
     case 3:
-        FileList_SetLoading(*(void **)(arg0 + 0x5CC), 1);
-        *(int*)(arg0 + 0x5C4) = 4;
+        FileList_SetLoading(((Stadium *)arg0)->unk5CC, 1);
+        ((Stadium *)arg0)->unk5C4 = 4;
         break;
     case 4:
-        Task_Update(*(void **)(arg0 + 0x5CC));
-        if (FileList_IsLoading(*(void **)(arg0 + 0x5CC)) == 0) {
-            *(int*)(arg0 + 0x5C4) = 5;
+        Task_Update(((Stadium *)arg0)->unk5CC);
+        if (FileList_IsLoading(((Stadium *)arg0)->unk5CC) == 0) {
+            ((Stadium *)arg0)->unk5C4 = 5;
         }
         break;
     }
@@ -630,7 +723,7 @@ extern "C" void Stadium_Update(void *self) {
     u8 *arg0 = (u8 *)self;
     s32 end;
     s32 i;
-    if (arg0[0x7B4] != 0 && *(s32 *)(arg0 + 0x7B0) != 0) {
+    if (arg0[0x7B4] != 0 && ((Stadium *)arg0)->unk7B0 != 0) {
         i = 0;
         if (arg0[0x7AC] != 0) {
             arg0[0x7AC] = 0;
@@ -642,22 +735,22 @@ extern "C" void Stadium_Update(void *self) {
         end++;
         for (; i < end; i++) {
             f32 length;
-            SkinModel_CalcPose((*(void ***)(arg0 + 0x5F0))[(*(u8 **)(arg0 + 0x79C))[i]], (void *)(*(s32 *)(arg0 + 0x7B0)), (*(f32 **)(arg0 + 0x7A0))[i]);
-            (*(f32 **)(arg0 + 0x7A0))[i] += *(f32 *)(arg0 + 0x7A4);
-            length = Motion_GetLength((void *)(*(s32 *)(arg0 + 0x7B0)));
-            while ((*(f32 **)(arg0 + 0x7A0))[i] >= length) {
-                (*(f32 **)(arg0 + 0x7A0))[i] -= length;
+            SkinModel_CalcPose((((Stadium *)arg0)->unk5F0)[(((Stadium *)arg0)->unk79C)[i]], (void *)(((Stadium *)arg0)->unk7B0), (((Stadium *)arg0)->unk7A0)[i]);
+            (((Stadium *)arg0)->unk7A0)[i] += ((Stadium *)arg0)->unk7A4;
+            length = Motion_GetLength((void *)(((Stadium *)arg0)->unk7B0));
+            while ((((Stadium *)arg0)->unk7A0)[i] >= length) {
+                (((Stadium *)arg0)->unk7A0)[i] -= length;
             }
         }
     }
     if (arg0[0x7BC] != 0) {
         ((VObj6E7140 *)self)->vA0(1);
     }
-    if (*(u8 **)(arg0 + 0x5F4) != 0 && (*(Light_6E7140 **)(arg0 + 0x5F4))->on && gAtBat[0x375D8] != 2) {
-        DepthClear_SetTop(*(void **)(arg0 + 0x5F4), 0.8f);
-        DepthClear_SetBottom(*(void **)(arg0 + 0x5F4), 1.0f);
+    if (((u8 *)((Stadium *)arg0)->unk5F4) != 0 && (((Light_6E7140 *)((Stadium *)arg0)->unk5F4))->on && gAtBat[0x375D8] != 2) {
+        DepthClear_SetTop(((Stadium *)arg0)->unk5F4, 0.8f);
+        DepthClear_SetBottom(((Stadium *)arg0)->unk5F4, 1.0f);
     }
-    Stadium_ShareCamera(arg0 + 0x40);
+    Stadium_ShareCamera((u8 *)&((Stadium *)arg0)->unk40);
 }
 #pragma fp_contract reset
 extern "C" void Node_SetColor(void *, void *);
@@ -678,30 +771,30 @@ extern "C" void Stadium_RestoreForReplay(void *self, u8 *look) {
     u8 *arg0 = (u8 *)self;
     f32 white[4] __attribute__((aligned(16)));
     s32 i;
-    if (*(s32 *)(arg0 + 0x6B0) != 0) {
-        Crowd_SetMood(*(s32 *)(arg0 + 0x6B0), look[0xF]);
+    if (((Stadium *)arg0)->unk6B0 != 0) {
+        Crowd_SetMood(((Stadium *)arg0)->unk6B0, look[0xF]);
     }
-    if (*(void **)(arg0 + 0x6A0) != 0) {
-        StadiumBoard_RefreshForReplay(*(void **)(arg0 + 0x6A0), ((u8 *)gMatch) + 0x19EF0, look);
+    if (((Stadium *)arg0)->unk6A0 != 0) {
+        StadiumBoard_RefreshForReplay(((Stadium *)arg0)->unk6A0, ((u8 *)gMatch) + 0x19EF0, look);
     }
-    ((void (*)(void *, s32, s32, s32, s32))StadiumView_SetTimeOfDay)(arg0 + 0x40, COLOUR_6E72D8, TEAM_6E72D8, look[4], look[5]);
+    ((void (*)(void *, s32, s32, s32, s32))StadiumView_SetTimeOfDay)((u8 *)&((Stadium *)arg0)->unk40, COLOUR_6E72D8, TEAM_6E72D8, look[4], look[5]);
     white[0] = 1.0f;
     white[1] = 1.0f;
     white[2] = 1.0f;
     white[3] = 1.0f;
-    if (*(void **)(arg0 + 0x698) != 0) {
-        Sky_SetTimeOfDay(*(void **)(arg0 + 0x698), COLOUR_6E72D8, TEAM_6E72D8, look[4], look[5]);
-        Sky_GetOutsideTint((u8 *)(*(void **)(arg0 + 0x698)), white);
+    if (((Stadium *)arg0)->unk698 != 0) {
+        Sky_SetTimeOfDay(((Stadium *)arg0)->unk698, COLOUR_6E72D8, TEAM_6E72D8, look[4], look[5]);
+        Sky_GetOutsideTint((u8 *)(((Stadium *)arg0)->unk698), white);
     }
     ((VObj6E72D8 *)self)->v80(COLOUR_6E72D8, TEAM_6E72D8, look[4]);
     ((VObj6E72D8 *)self)->v84(COLOUR_6E72D8, TEAM_6E72D8, look[4]);
     ((VObj6E72D8 *)self)->v88(COLOUR_6E72D8, TEAM_6E72D8, look[4]);
-    if (*(void **)(arg0 + 0x6AC) != 0) {
-        ((void (*)(void *, u8, u8, u8))Rain_Set)(*(void **)(arg0 + 0x6AC), look[0x11], look[0x12], look[0x10]);
+    if (((Stadium *)arg0)->unk6AC != 0) {
+        ((void (*)(void *, u8, u8, u8))Rain_Set)(((Stadium *)arg0)->unk6AC, look[0x11], look[0x12], look[0x10]);
     }
-    for (i = 0; i < *(s32 *)(arg0 + 0x600); i++) {
-        if (*(u16 *)((*(u8 (**)[0x54])(arg0 + 0x6B4))[i] + 0x50) & 0x2000) {
-            Node_SetColor((*(void ***)(arg0 + 0x5F0))[i], white);
+    for (i = 0; i < ((Stadium *)arg0)->unk600; i++) {
+        if (*(u16 *)((*(u8 (**)[0x54])((u8 *)&((Stadium *)arg0)->unk6B4))[i] + 0x50) & 0x2000) {
+            Node_SetColor((((Stadium *)arg0)->unk5F0)[i], white);
         }
     }
     ((VObj6E72D8 *)self)->v8C(*(s32 *)look);
@@ -717,18 +810,18 @@ static inline void setMotion_6E74C4(void *model, void *motion) {
 /* Hangs the video board of the stadium from another part of the scene, or puts it back. */
 extern "C" void Stadium_SetVideoBoardParent(u8 *arg0, void *motion) {
     if (motion != 0) {
-        for (s32 i = 0; i < *(s32 *)(arg0 + 0x600); i++) {
-            if ((*(u8 (**)[0x54])(arg0 + 0x6B4))[i][0x52] == 2) {
-                setMotion_6E74C4((*(void ***)(arg0 + 0x5F0))[i], motion);
+        for (s32 i = 0; i < ((Stadium *)arg0)->unk600; i++) {
+            if ((*(u8 (**)[0x54])((u8 *)&((Stadium *)arg0)->unk6B4))[i][0x52] == 2) {
+                setMotion_6E74C4((((Stadium *)arg0)->unk5F0)[i], motion);
             }
         }
     } else {
-        for (s32 i = 0; i < *(s32 *)(arg0 + 0x600); i++) {
-            if ((*(u8 (**)[0x54])(arg0 + 0x6B4))[i][0x52] == 2) {
-                if (*(void **)(arg0 + 0x5E4) != 0) {
-                    setMotion_6E74C4((*(void ***)(arg0 + 0x5F0))[i], *(void **)(arg0 + 0x5E4));
+        for (s32 i = 0; i < ((Stadium *)arg0)->unk600; i++) {
+            if ((*(u8 (**)[0x54])((u8 *)&((Stadium *)arg0)->unk6B4))[i][0x52] == 2) {
+                if (((Stadium *)arg0)->unk5E4 != 0) {
+                    setMotion_6E74C4((((Stadium *)arg0)->unk5F0)[i], ((Stadium *)arg0)->unk5E4);
                 } else {
-                    setMotion_6E74C4((*(void ***)(arg0 + 0x5F0))[i], *(void **)(arg0 + 0x5DC));
+                    setMotion_6E74C4((((Stadium *)arg0)->unk5F0)[i], *(void **)((u8 *)&((Stadium *)arg0)->unk5DC));
                 }
             }
         }
@@ -743,24 +836,24 @@ extern "C" void Stadium_Show(void *arg0, s32 arg1) {
     char *p = (char *)arg0;
     s32 i;
     for (i = 0; i < 3; i++) {
-        (*(V6E7600 **)(p + 0x5D4))->vf10(arg1);
+        (*(V6E7600 **)((u8 *)&((Stadium *)p)->unk5D4))->vf10(arg1);
         p += 4;
     }
-    if (*(void **)((char *)arg0 + 0x698) != 0) {
-        Sky_Show(*(void **)((char *)arg0 + 0x698), arg1);
+    if (((Stadium *)arg0)->unk698 != 0) {
+        Sky_Show(((Stadium *)arg0)->unk698, arg1);
     }
-    if (*(V6E7600 **)((char *)arg0 + 0x5E8) != 0) {
-        (*(V6E7600 **)((char *)arg0 + 0x5E8))->vf10(arg1);
+    if (((V6E7600 *)((Stadium *)arg0)->unk5E8) != 0) {
+        (((V6E7600 *)((Stadium *)arg0)->unk5E8))->vf10(arg1);
     }
-    *(u8 *)((char *)arg0 + 0x798) = arg1;
+    ((Stadium *)arg0)->unk798 = arg1;
 }
 #pragma cplusplus reset
 
 /* Tells which set of lights the players must have in this stadium at this hour. */
 extern "C" u8 Stadium_GetLightSet(u8 *arg0) {
-    s32 idx = *(s32 *)(arg0 + 0x6BC);
+    s32 idx = ((Stadium *)arg0)->unk6BC;
     if (idx != 0) {
-        return *(u8 *)(idx + *(s32 *)(arg0 + 0x308));
+        return *(u8 *)(idx + ((Stadium *)arg0)->unk308);
     }
     return 0;
 }
@@ -773,17 +866,17 @@ extern "C" u8 *Stadium_GetDugoutSpot(u8 *arg0, s32 arg1) {
 /* Gives the places where the players of a side sit in the dugout. */
 extern "C" s32 Stadium_GetBenchSeats(u8 *arg0, s32 arg1) {
     if (*(float *)(arg0 + arg1 * 8 + 0x7EC) < 0.0f) {
-        return *(s32 *)(arg0 + 0x828);
+        return ((Stadium *)arg0)->unk828;
     }
-    return *(s32 *)(arg0 + 0x82C);
+    return ((Stadium *)arg0)->unk82C;
 }
 
 /* Tells how many players of a side can be seen sitting in the dugout. */
 extern "C" s32 Stadium_GetBenchSeatCount(u8 *arg0, s32 arg1) {
     if (*(float *)(arg0 + arg1 * 8 + 0x7EC) < 0.0f) {
-        return *(s32 *)(arg0 + 0x834);
+        return ((Stadium *)arg0)->unk834;
     }
-    return *(s32 *)(arg0 + 0x830);
+    return ((Stadium *)arg0)->unk830;
 }
 
 /* Gives the place where the next batter of a side waits. */
@@ -813,8 +906,8 @@ extern "C" void Stadium_GetRightFoulPole(f32 *arg0, u8 *arg1) {
 extern "C" void Stadium_SetDistantDrawing(void *arg0, s32 arg1) {
     s32 off;
     s32 i;
-    for (i = 0, off = 0; i < *(s32 *)((u8 *)arg0 + 0x600); off += 0xC, i++) {
-        u8 *base = *(u8 **)((u8 *)arg0 + 0x5F8);
+    for (i = 0, off = 0; i < ((Stadium *)arg0)->unk600; off += 0xC, i++) {
+        u8 *base = *(u8 **)((u8 *)&((Stadium *)arg0)->unk5F8);
         s32 obj = *(s32 *)(base + off);
         if (obj != 0 && (*(u32 *)(base + off + 4) & 0x80) == 0) {
             fn_8001A004((void *)obj, arg1);
@@ -954,7 +1047,7 @@ extern "C" void Stadium_SetAtBatView(void *self, s32 level) {
         frame[3] = MODEL(s32, 0x818);
         frame[1] -= 30;
         frame[3] -= 30;
-        CaptureTexture_SetSource(arg0 + 0x62C, frame);
+        CaptureTexture_SetSource(((Stadium *)arg0)->obj62C, frame);
     }
 }
 
@@ -968,10 +1061,10 @@ extern "C" void Stadium_SetAtBatView(void *self, s32 level) {
 extern "C" void Stadium_ShowMoundAndLines(void *arg0) {
     s32 off;
     s32 i;
-    for (i = 0, off = 0; i < M2C_FIELD(arg0, s32 *, 0x600); off += 0x54, i++) {
-        u8 kind = (M2C_FIELD(arg0, u8 **, 0x6B4) + off)[0x52];
+    for (i = 0, off = 0; i < ((Stadium *)arg0)->unk600; off += 0x54, i++) {
+        u8 kind = (((Stadium *)arg0)->unk6B4 + off)[0x52];
         if (kind == 4) {
-            M2C_FIELD(arg0, u8 **, 0x6B8)[i] = 1;
+            ((Stadium *)arg0)->unk6B8[i] = 1;
         }
     }
 }
@@ -1004,7 +1097,7 @@ extern "C" void Stadium_SetFieldView(void *self, s32 far) {
             fn_8001A004((void *)skin->mode, 1);
         }
     }
-    if (PlayCamera_IsHighView(arg0 + 0x40) != 0) {
+    if (PlayCamera_IsHighView((u8 *)&((Stadium *)arg0)->unk40) != 0) {
         if (far == 0) {
             Stadium_SetHighView(arg0, 1);
         } else {
@@ -1138,35 +1231,35 @@ extern "C" void Stadium_SetHighView(void *self, u8 closeUp) {
         return;
     }
     for (i = 0, modelAt = 0, partAt = 0; i < *(s32 *)(arg0 + 0x600); modelAt += 4, partAt += 0x54, i++) {
-        model = *(void **)(*(u8 **)(arg0 + 0x5F0) + modelAt);
-        id = *(u16 *)(*(u8 **)(arg0 + 0x6B4) + partAt + 0x50);
+        model = *(void **)(((u8 *)((Stadium *)arg0)->unk5F0) + modelAt);
+        id = *(u16 *)(((Stadium *)arg0)->unk6B4 + partAt + 0x50);
         if ((void *)ModelNode_GetRenderState(model) != findSkin_6E7ECC(arg0, id)) {
             ModelNode_SetRenderState(model, findSkin_6E7ECC(arg0, id));
             Node_SetAlpha(model, 1.0f);
         }
     }
-    *(s32 *)(arg0 + 0x7C0) = 0;
-    *(s32 *)(arg0 + 0x7C4) = 0;
-    *(s32 *)(arg0 + 0x7C8) = 0;
+    ((Stadium *)arg0)->unk7C0 = 0;
+    ((Stadium *)arg0)->unk7C4 = 0;
+    ((Stadium *)arg0)->unk7C8 = 0;
     arg0[0x7B5] = closeUp;
     shown = 1;
     if (closeUp != 0) {
         shown = 0;
     }
-    for (s32 i = 0; i < *(s32 *)(arg0 + 0x600); i++) {
-        u16 flags = *(u16 *)((*(u8 (**)[0x54])(arg0 + 0x6B4))[i] + 0x50);
+    for (s32 i = 0; i < ((Stadium *)arg0)->unk600; i++) {
+        u16 flags = *(u16 *)((*(u8 (**)[0x54])((u8 *)&((Stadium *)arg0)->unk6B4))[i] + 0x50);
         u8 kind = (*(u8 (**)[0x54])(arg0 + 0x6B4))[i][0x52];
         if (flags & 0x4000) {
-            (*(u8 **)(arg0 + 0x6B8))[i] = shown;
+            (((Stadium *)arg0)->unk6B8)[i] = shown;
             if (shown != 0) {
                 if (kind == 6) {
-                    (*(u8 **)(arg0 + 0x6B8))[i] = arg0[0x7DA];
+                    (((Stadium *)arg0)->unk6B8)[i] = arg0[0x7DA];
                 } else if (kind == 8) {
-                    (*(u8 **)(arg0 + 0x6B8))[i] = arg0[0x7DB];
+                    (((Stadium *)arg0)->unk6B8)[i] = arg0[0x7DB];
                 } else if (kind == 9) {
-                    (*(u8 **)(arg0 + 0x6B8))[i] = arg0[0x7D8];
+                    (((Stadium *)arg0)->unk6B8)[i] = arg0[0x7D8];
                 } else if (kind == 10) {
-                    (*(u8 **)(arg0 + 0x6B8))[i] = arg0[0x7D9];
+                    (((Stadium *)arg0)->unk6B8)[i] = arg0[0x7D9];
                 }
             }
         }
@@ -1199,19 +1292,19 @@ extern "C" void Stadium_EndHighView(void *self) {
     if (arg0[0x7B5] != 0) {
         for (i = 0, modelAt = 0, partAt = 0; i < *(s32 *)(arg0 + 0x600); modelAt += 4, partAt += 0x54, i++) {
             model = model_6E80EC(arg0, modelAt);
-            id = (u8)*(u16 *)(*(u8 **)(arg0 + 0x6B4) + partAt + 0x50);
+            id = (u8)*(u16 *)(((Stadium *)arg0)->unk6B4 + partAt + 0x50);
             if ((void *)ModelNode_GetRenderState(model) != findSkin_6E7ECC(arg0, id)) {
                 ModelNode_SetRenderState(model, findSkin_6E7ECC(arg0, id));
                 Node_SetAlpha(model, 1.0f);
             }
         }
-        *(s32 *)(arg0 + 0x7C0) = 0;
-        *(s32 *)(arg0 + 0x7C4) = 0;
-        *(s32 *)(arg0 + 0x7C8) = 0;
+        ((Stadium *)arg0)->unk7C0 = 0;
+        ((Stadium *)arg0)->unk7C4 = 0;
+        ((Stadium *)arg0)->unk7C8 = 0;
         arg0[0x7B5] = 0;
     }
-    if (*(void **)(arg0 + 0x698) != 0) {
-        Sky_SetHighView(*(void **)(arg0 + 0x698), 0);
+    if (((Stadium *)arg0)->unk698 != 0) {
+        Sky_SetHighView(((Stadium *)arg0)->unk698, 0);
     }
 }
 #pragma function_align reset
@@ -1224,16 +1317,16 @@ extern "C" void Stadium_EndHighView(void *self) {
 
 /* Starts or ends what the stadium does to celebrate a home run. */
 extern "C" void Stadium_SetHomeRunShow(void *arg0, s32 arg1) {
-    if (arg1 != 0 && *((u8 *)arg0 + 0x7BC) == 0) {
+    if (arg1 != 0 && *(((Stadium *)arg0)->obj7BC) == 0) {
         Stadium_SetHighView(arg0, 0);
-        if (*(void **)((u8 *)arg0 + 0x698) != 0) {
-            Sky_SetHighView(*(void **)((u8 *)arg0 + 0x698), 0);
+        if (((Stadium *)arg0)->unk698 != 0) {
+            Sky_SetHighView(((Stadium *)arg0)->unk698, 0);
         }
         ((VObj6E8250 *)arg0)->v98(0);
     } else if (arg1 == 0) {
         ((VObj6E8250 *)arg0)->v98(2);
     }
-    *((u8 *)arg0 + 0x7BC) = arg1;
+    *(((Stadium *)arg0)->obj7BC) = arg1;
 }
 #pragma cplusplus reset
 
@@ -1259,16 +1352,16 @@ public:
 extern "C" void Stadium_StartSideChange(fn_1_6E82F8_Cls *arg0) {
     void *p;
     arg0->vf64(0, 1);
-    p = M2C_FIELD(arg0, void **, 0x698);
+    p = ((Stadium *)arg0)->unk698;
     if (p != NULL) {
         Sky_Show(p, 1);
     }
-    M2C_FIELD(arg0, u8 *, 0x7BD) = 1;
+    ((Stadium *)arg0)->unk7BD = 1;
 }
 
 /* Ends the change of sides in the stadium: count at zero on the scoreboard. */
 extern "C" void Stadium_EndSideChange(fn_1_6E82F8_Cls *arg0) {
-    M2C_FIELD(arg0, u8 *, 0x7BD) = 0;
+    ((Stadium *)arg0)->unk7BD = 0;
     gMatch->strikes = 0;
     gMatch->balls = 0;
     gMatch->outs = 0;
@@ -1277,17 +1370,17 @@ extern "C" void Stadium_EndSideChange(fn_1_6E82F8_Cls *arg0) {
 
 /* Updates the scoreboard of the stadium. */
 extern "C" void Stadium_UpdateScoreboard(void *arg0, s32 arg1, s32 arg2) {
-    void *p = M2C_FIELD(arg0, void **, 0x6A0);
-    if (p != NULL && !M2C_FIELD(arg0, u8 *, 0x7BD)) {
+    void *p = ((Stadium *)arg0)->unk6A0;
+    if (p != NULL && !((Stadium *)arg0)->unk7BD) {
         StadiumBoard_Refresh(p, ((u8 *)gMatch), ((u8 *)gMatch) + 0x19EF0, arg2);
     }
 }
 
 /* Leaves the final score on the scoreboard of the stadium. */
 extern "C" void Stadium_ShowFinalScore(void *arg0) {
-    switch (*(s32 *)((u8 *)arg0 + 0x5C4)) {
+    switch (((s32)((Stadium *)arg0)->unk5C4)) {
     case 6: {
-        void *p = *(void **)((u8 *)arg0 + 0x6A0);
+        void *p = ((Stadium *)arg0)->unk6A0;
         if (p != 0) {
             StadiumBoard_ShowFinal(p, ((u8 *)gMatch), ((u8 *)gMatch) + 0x19EF0);
         }
@@ -1311,13 +1404,13 @@ extern "C" void Stadium_SetCrowdLevel(void *self, s32 state) {
     s32 c;
     s32 extra;
     s32 i;
-    if (*(s32 *)(arg0 + 0x6B0) == 0) {
+    if (((Stadium *)arg0)->unk6B0 == 0) {
         state = 2;
     }
-    if (*(s32 *)(arg0 + 0x7B8) == state) {
+    if (((Stadium *)arg0)->unk7B8 == state) {
         return;
     }
-    *(s32 *)(arg0 + 0x7B8) = state;
+    ((Stadium *)arg0)->unk7B8 = state;
     a = 1;
     b = 1;
     c = 1;
@@ -1338,17 +1431,17 @@ extern "C" void Stadium_SetCrowdLevel(void *self, s32 state) {
     if (arg0[0x7B5] != 0) {
         extra = 0;
     }
-    for (i = 0; i < *(s32 *)(arg0 + 0x600); i++) {
-        u8 kind = (*(Part_6E83F8 **)(arg0 + 0x6B4))[i].kind;
+    for (i = 0; i < ((Stadium *)arg0)->unk600; i++) {
+        u8 kind = (((Part_6E83F8 *)((Stadium *)arg0)->unk6B4))[i].kind;
         if (kind == 0x13 || kind == 0x17) {
-            (*(u8 **)(arg0 + 0x6B8))[i] = a;
+            (((Stadium *)arg0)->unk6B8)[i] = a;
         } else if (kind == 0x14 || kind == 0x16) {
-            (*(u8 **)(arg0 + 0x6B8))[i] = b;
+            (((Stadium *)arg0)->unk6B8)[i] = b;
         } else if (kind == 0x15) {
-            (*(u8 **)(arg0 + 0x6B8))[i] = c;
+            (((Stadium *)arg0)->unk6B8)[i] = c;
         }
-        if (((*(Part_6E83F8 **)(arg0 + 0x6B4))[i].flags & 0x4000) && (*(u8 **)(arg0 + 0x6B8))[i] != 0) {
-            (*(u8 **)(arg0 + 0x6B8))[i] = extra;
+        if (((((Part_6E83F8 *)((Stadium *)arg0)->unk6B4))[i].flags & 0x4000) && (((Stadium *)arg0)->unk6B8)[i] != 0) {
+            (((Stadium *)arg0)->unk6B8)[i] = extra;
         }
     }
 }
@@ -1357,12 +1450,12 @@ extern "C" void Stadium_SetCrowdLevel(void *self, s32 state) {
 /* Makes it rain in the stadium as hard as asked; one that cannot have rain closes its roof. */
 extern "C" s32 Stadium_SetRain(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     VObj6E8250 *self = (VObj6E8250 *)arg0;
-    void *p = *(void **)((u8 *)self + 0x6AC);
+    void *p = ((Stadium *)self)->unk6AC;
     if (p != 0) {
         Rain_Set(p);
         return 1;
     }
-    if (arg3 != 0 && *((u8 *)self + 0x5D0) == 0 && p == 0) {
+    if (arg3 != 0 && *((u8 *)&((Stadium *)self)->unk5D0) == 0 && p == 0) {
         self->vA0();
         self->vA4(1);
     }
@@ -1468,15 +1561,15 @@ extern "C" void Stadium_SetWind(void *self, u8 way, u8 force) {
     if (force > 4) {
         force = 4;
     }
-    *(void **)(arg0 + 0x7B0) = FileData_LoadMotion(FILE_stadium_common, motions[force]);
-    *(f32 *)(arg0 + 0x7A4) = 2.0f * speeds[force];
+    *(void **)((u8 *)&((Stadium *)arg0)->unk7B0) = FileData_LoadMotion(FILE_stadium_common, motions[force]);
+    ((Stadium *)arg0)->unk7A4 = 2.0f * speeds[force];
     Mtx_SetIdentity(turn);
     Mtx_RotateY(turn, angles[way]);
     angle = angles[way];
-    for (i = 0; i < *(s32 *)(arg0 + 0x600); i++) {
-        if ((*(u8 (**)[0x54])(arg0 + 0x6B4))[i][0x52] == 5) {
-            *(f32 *)((*(u8 ***)(arg0 + 0x5F0))[i] + 0x54) = angle;
-            Node3D_SetChanged((*(u8 ***)(arg0 + 0x5F0))[i], 1);
+    for (i = 0; i < ((Stadium *)arg0)->unk600; i++) {
+        if ((*(u8 (**)[0x54])((u8 *)&((Stadium *)arg0)->unk6B4))[i][0x52] == 5) {
+            *(f32 *)((((u8 **)((Stadium *)arg0)->unk5F0))[i] + 0x54) = angle;
+            Node3D_SetChanged((((u8 **)((Stadium *)arg0)->unk5F0))[i], 1);
         }
     }
     arg0[0x824] = way;
@@ -1489,12 +1582,12 @@ extern "C" void Stadium_SetWind(void *self, u8 way, u8 force) {
 extern "C" void Stadium_SetTimeOfDay(u8 *arg0, s32 arg1, s32 arg2, u8 *arg3) {
     VObj6E898C *o = (VObj6E898C *)arg0;
     if (arg0[0x5D0] == 0) {
-        StadiumView_SetTimeOfDay(arg0 + 0x40, arg1, arg2, arg3[0], arg3[2]);
+        StadiumView_SetTimeOfDay((u8 *)&((Stadium *)arg0)->unk40, arg1, arg2, arg3[0], arg3[2]);
         o->v80(arg1, arg2, arg3[0]);
         o->v84(arg1, arg2, arg3[0]);
         o->v88(arg1, arg2, arg3[0]);
-        if (*(void **)(arg0 + 0x6AC) != 0) {
-            Rain_Set(*(void **)(arg0 + 0x6AC), arg3[0x14], arg3[0x12], arg3[0x16]);
+        if (((Stadium *)arg0)->unk6AC != 0) {
+            Rain_Set(((Stadium *)arg0)->unk6AC, arg3[0x14], arg3[0x12], arg3[0x16]);
         }
         o->vA4(arg1, arg2, arg3);
         Stadium_ShowLampPieces(arg0);
@@ -1512,7 +1605,7 @@ extern "C" void Stadium_GetViewPlane(f32 *arg0, u8 *arg1, s32 arg2) {
 
 /* Turns on the lights and closes the roof, in the stadiums that have one. */
 extern "C" void Stadium_CloseRoof(Obj6E8AC4 *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, u8 *, 0x5D0) == 0 && M2C_FIELD(arg0, s32 *, 0x6AC) == 0) {
+    if (((Stadium *)arg0)->unk5D0 == 0 && M2C_FIELD(arg0, s32 *, 0x6AC) == 0) {
         arg0->vA8();
         arg0->vAC(arg1);
     }
@@ -1520,7 +1613,7 @@ extern "C" void Stadium_CloseRoof(Obj6E8AC4 *arg0, s32 arg1) {
 
 /* Gives the stadium the light it has with the roof closed. */
 extern "C" void Stadium_SetClosedRoofLights(u8 *arg0) {
-    void *p = M2C_FIELD(arg0, void **, 0x69C);
+    void *p = ((Stadium *)arg0)->unk69C;
     s32 v;
     arg0[0x7DA] = 0;
     arg0[0x7D8] = 1;
@@ -1529,11 +1622,11 @@ extern "C" void Stadium_SetClosedRoofLights(u8 *arg0) {
     if (p != NULL) {
         LampGlare_Show(p, 1);
     }
-    v = M2C_FIELD(arg0, s32 *, 0x308);
+    v = ((Stadium *)arg0)->unk308;
     if (v == 2) {
-        StadiumView_SetLight(arg0 + 0x40, 1);
+        StadiumView_SetLight((u8 *)&((Stadium *)arg0)->unk40, 1);
     } else if (v >= 0x1B && v <= 0x21) {
-        StadiumView_SetLight(arg0 + 0x40, 0x14);
+        StadiumView_SetLight((u8 *)&((Stadium *)arg0)->unk40, 0x14);
     }
     Stadium_ShowLampPieces(arg0);
 }
@@ -1543,16 +1636,16 @@ extern "C" void Stadium_SetClosedRoofLights(u8 *arg0) {
 extern "C" void Stadium_ShowLampPieces(void *arg0) {
     s32 off;
     s32 i;
-    for (i = 0, off = 0; i < M2C_FIELD(arg0, s32 *, 0x600); off += 0x54, i++) {
-        u8 kind = (M2C_FIELD(arg0, u8 **, 0x6B4) + off)[0x52];
+    for (i = 0, off = 0; i < ((Stadium *)arg0)->unk600; off += 0x54, i++) {
+        u8 kind = (((Stadium *)arg0)->unk6B4 + off)[0x52];
         if (kind == 6) {
-            M2C_FIELD(arg0, u8 **, 0x6B8)[i] = M2C_FIELD(arg0, u8 *, 0x7DA);
+            ((Stadium *)arg0)->unk6B8[i] = ((Stadium *)arg0)->unk7DA;
         } else if (kind == 8) {
-            M2C_FIELD(arg0, u8 **, 0x6B8)[i] = M2C_FIELD(arg0, u8 *, 0x7DB);
+            ((Stadium *)arg0)->unk6B8[i] = ((Stadium *)arg0)->unk7DB;
         } else if (kind == 9) {
-            M2C_FIELD(arg0, u8 **, 0x6B8)[i] = M2C_FIELD(arg0, u8 *, 0x7D8);
+            ((Stadium *)arg0)->unk6B8[i] = ((Stadium *)arg0)->unk7D8;
         } else if (kind == 10) {
-            M2C_FIELD(arg0, u8 **, 0x6B8)[i] = M2C_FIELD(arg0, u8 *, 0x7D9);
+            ((Stadium *)arg0)->unk6B8[i] = ((Stadium *)arg0)->unk7D9;
         }
     }
 }
@@ -1566,13 +1659,13 @@ extern "C" void Stadium_TintBySky(u8 *arg0, s32 arg1, s32 arg2, u8 *arg3) {
     v[1] = 1.0f;
     v[2] = 1.0f;
     v[3] = 1.0f;
-    if (*(void **)(arg0 + 0x698) != 0) {
-        Sky_SetTimeOfDay(*(void **)(arg0 + 0x698), arg1, arg2, arg3[0], arg3[2]);
-        Sky_GetOutsideTint((u8 *)(*(void **)(arg0 + 0x698)), v);
+    if (((Stadium *)arg0)->unk698 != 0) {
+        Sky_SetTimeOfDay(((Stadium *)arg0)->unk698, arg1, arg2, arg3[0], arg3[2]);
+        Sky_GetOutsideTint((u8 *)(((Stadium *)arg0)->unk698), v);
     }
-    for (i = 0; i < *(s32 *)(arg0 + 0x600); i++) {
-        if (*(u16 *)(*(u8 **)(arg0 + 0x6B4) + i * 0x54 + 0x50) & 0x2000) {
-            Node_SetColor(((void **)*(void **)(arg0 + 0x5F0))[i], v);
+    for (i = 0; i < ((Stadium *)arg0)->unk600; i++) {
+        if (*(u16 *)(((Stadium *)arg0)->unk6B4 + i * 0x54 + 0x50) & 0x2000) {
+            Node_SetColor(((void **)((void *)((Stadium *)arg0)->unk5F0))[i], v);
         }
     }
 }
@@ -1582,18 +1675,18 @@ extern "C" void Stadium_TintBySky(u8 *arg0, s32 arg1, s32 arg2, u8 *arg3) {
 /* Chooses whether the stadium has sun shadows: only by day. */
 extern "C" void Stadium_SetShadowsByTime(void *arg0, s32 a1, s32 a2, s32 a3) {
     if (a2 == 1 || a3 >= 16) {
-        M2C_FIELD(arg0, u8 *, 0x7DA) = 0;
+        ((Stadium *)arg0)->unk7DA = 0;
     } else {
-        M2C_FIELD(arg0, u8 *, 0x7DA) = 1;
+        ((Stadium *)arg0)->unk7DA = 1;
     }
 }
 
 /* Chooses whether the lamps of the stadium glow: only at night. */
 extern "C" void Stadium_SetLampGlowByTime(void *arg0, s32 a1, s32 a2, s32 a3) {
     if (a2 == 1 || a3 >= 16) {
-        M2C_FIELD(arg0, u8 *, 0x7DB) = 1;
+        ((Stadium *)arg0)->unk7DB = 1;
     } else {
-        M2C_FIELD(arg0, u8 *, 0x7DB) = 0;
+        ((Stadium *)arg0)->unk7DB = 0;
     }
 }
 
@@ -1601,21 +1694,21 @@ extern "C" void Stadium_SetLampGlowByTime(void *arg0, s32 a1, s32 a2, s32 a3) {
 extern "C" void Stadium_SetFloodlightsByTime(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     void *p;
     if (arg2 == 1 || arg3 >= 0x10) {
-        p = *(void **)(arg0 + 0x69C);
+        p = ((Stadium *)arg0)->unk69C;
         arg0[0x7D8] = 1;
         arg0[0x7D9] = 1;
         if (p != 0) {
             LampGlare_Show(p, 1);
         }
     } else if (arg1 != 0) {
-        p = *(void **)(arg0 + 0x69C);
+        p = ((Stadium *)arg0)->unk69C;
         arg0[0x7D8] = 1;
         arg0[0x7D9] = 0;
         if (p != 0) {
             LampGlare_Show(p, 0);
         }
     } else {
-        p = *(void **)(arg0 + 0x69C);
+        p = ((Stadium *)arg0)->unk69C;
         arg0[0x7D8] = 0;
         arg0[0x7D9] = 0;
         if (p == 0) {
@@ -1629,12 +1722,12 @@ extern "C" void Stadium_SetFloodlightsByTime(u8 *arg0, s32 arg1, s32 arg2, s32 a
 extern "C" void Stadium_LoadLightSets(u8 *arg0) {
     s32 idx = gStadium->idx - 1;
     u8 *p = (u8 *)FileData_GetAddress(FILE_stadium_common, 0x400003A8);
-    *(void **)(arg0 + 0x6C0) = p;
+    *(void **)((u8 *)&((Stadium *)arg0)->unk6C0) = p;
     if (p != 0) {
         if (p[idx] == 0) {
-            *(void **)(arg0 + 0x6BC) = FileData_GetAddress(FILE_stadium_common, 0x40000360);
+            *(void **)((u8 *)&((Stadium *)arg0)->unk6BC) = FileData_GetAddress(FILE_stadium_common, 0x40000360);
         } else {
-            *(void **)(arg0 + 0x6BC) = FileData_GetAddress(FILE_stadium_common, 0x40000384);
+            *(void **)((u8 *)&((Stadium *)arg0)->unk6BC) = FileData_GetAddress(FILE_stadium_common, 0x40000384);
         }
     }
 }
@@ -1644,9 +1737,9 @@ extern "C" void Stadium_LoadTurfDetail(u8 *arg0) {
     s32 idx = gStadium->idx;
     f32 (*p)[3] = (f32 (*)[3])FileData_GetAddress(FILE_stadium_common, 0x400003E0);
     s32 i = idx - 1;
-    *(f32 *)(arg0 + 0x7CC) = p[i][0];
-    *(f32 *)(arg0 + 0x7D0) = p[i][1];
-    *(f32 *)(arg0 + 0x7D4) = p[i][2];
+    ((Stadium *)arg0)->unk7CC = p[i][0];
+    ((Stadium *)arg0)->unk7D0 = p[i][1];
+    ((Stadium *)arg0)->unk7D4 = p[i][2];
 }
 
 #pragma cplusplus reset
@@ -1737,7 +1830,7 @@ extern "C" void Stadium_BuildPieces(void *self) {
     void *image;
     s32 *scene;
     s32 *slots;
-    StadiumView_CreateLayers((u8 *)self + 0x40);
+    StadiumView_CreateLayers((u8 *)&((Stadium *)self)->unk40);
     arg0 = (u8 *)self;
     scene = (s32 *)FileData_GetAddress(PARK(s32, 0x7E4), PARK(s32, 0x7E8));
     PARK(s32 *, 0x838) = scene;
@@ -1976,7 +2069,7 @@ extern "C" void Stadium_Build(void *self) {
     if (arg0[0x5D0] != 0) {
         PARK(void *, 0x838) = FileData_GetAddress(PARK(s32, 0x7E4), PARK(s32, 0x7E8));
         if (PARK(void *, 0x838) != 0) {
-            StadiumMesh_Load(arg0 + 0x6D0, PARK(s32, 0x7E4), PARK(void *, 0x838));
+            StadiumMesh_Load(((Stadium *)arg0)->obj6D0, PARK(s32, 0x7E4), PARK(void *, 0x838));
         }
         PARK(s32, 0x5C4) = 7;
         return;
@@ -1997,12 +2090,12 @@ extern "C" void Stadium_Build(void *self) {
         PARK(f32, 0x2A8) = data[park].behindHomeLimit;
     }
     Gfx_SetFrameMode(Engine_GetGraphics(), 0);
-    PlayCamera_LoadPaths(arg0 + 0x40, FILE_stadium_common);
+    PlayCamera_LoadPaths((u8 *)&((Stadium *)arg0)->unk40, FILE_stadium_common);
     loadShades_6E9640(arg0);
     loadDepths_6E9640(arg0);
     Stadium_BuildPieces(arg0);
     if (PARK(void *, 0x838) != 0) {
-        StadiumMesh_Load(arg0 + 0x6D0, PARK(s32, 0x7E4), PARK(void *, 0x838));
+        StadiumMesh_Load(((Stadium *)arg0)->obj6D0, PARK(s32, 0x7E4), PARK(void *, 0x838));
     }
     if (arg0[0x796] != 0) {
         PARK(void *, 0x698) = Sky_Open(arg0, PARK(s32, 0x2D4), PARK(s32, 0x2DC), PARK(s32, 0x5C0), -1);
@@ -2018,12 +2111,12 @@ extern "C" void Stadium_Build(void *self) {
     low[1] = 200.0f;
     low[0] += 20.0f;
     low[2] += 20.0f;
-    PlayCamera_SetPlace(arg0 + 0x40, 8, low);
+    PlayCamera_SetPlace((u8 *)&((Stadium *)arg0)->unk40, 8, low);
     high[1] = 200.0f;
     high[0] -= 20.0f;
     high[2] += 20.0f;
-    PlayCamera_SetPlace(arg0 + 0x40, 7, high);
-    StadiumTree_Load(arg0 + 0x780, PARK(s32, 0x7E4), (s32)PARK(void *, 0x838));
+    PlayCamera_SetPlace((u8 *)&((Stadium *)arg0)->unk40, 7, high);
+    StadiumTree_Load(((Stadium *)arg0)->obj780, PARK(s32, 0x7E4), (s32)PARK(void *, 0x838));
     made = (void *)Memory_New(0x100);
     if (made != 0) {
         made = Scene_Init(made);
@@ -2039,7 +2132,7 @@ extern "C" void Stadium_Build(void *self) {
     Camera_SetClearsDepth(PARK(void *, 0x5EC), 0);
     if (*(s32 *)(PARK(u8 *, 0x838) + 0x20) != 0) {
         PARK(void *, 0x69C) = LampGlare_Open(arg0, PARK(s32, 0x7E4), PARK(void *, 0x5DC), *(s32 *)(PARK(u8 *, 0x838) + 0x20), PARK(void *, 0x5E8), -1);
-        copyView_6E9640((View_6E9640 *)(PARK(u8 *, 0x69C) + 0x40), (View_6E9640 *)(arg0 + 0x3E0));
+        copyView_6E9640((View_6E9640 *)(PARK(u8 *, 0x69C) + 0x40), (View_6E9640 *)(((Stadium *)arg0)->obj3E0));
         *(void **)(PARK(u8 *, 0x69C) + 0x3C) = (f32 *)Scene_GetCamera(PARK(void *, 0x2DC), 0);
     }
     Stadium_CreateScoreboard(arg0);
@@ -2088,7 +2181,7 @@ void Stadium_SetPieceDrawMode(u8 *arg0, void *model, u32 flags) {
     Node3D_SetChanged(model, 1);
     Node_SetDrawPass(model, 5);
     found = -1;
-    for (i = 0; i < *(s32 *)(arg0 + 0x600); i++) {
+    for (i = 0; i < ((Stadium *)arg0)->unk600; i++) {
         if (SKIN_6E9C18(i).texture == 0) {
             SKIN_6E9C18(i).texture = RenderState_Create();
             found = i;
@@ -2102,7 +2195,7 @@ void Stadium_SetPieceDrawMode(u8 *arg0, void *model, u32 flags) {
             return;
         }
     }
-    if (found >= *(s32 *)(arg0 + 0x600) || (mode = SKIN_6E9C18(found).texture) == 0) {
+    if (found >= ((Stadium *)arg0)->unk600 || (mode = SKIN_6E9C18(found).texture) == 0) {
         return;
     }
     if (flags & 0x80) {
@@ -2290,14 +2383,14 @@ static inline void frame_6EA38C(u8 *arg0) {
 void Stadium_AimVideoBoard(u8 *arg0, s32 kind) {
     frame_6EA38C(arg0);
     if (kind == 2) {
-        *(s32 *)(arg0 + 0x810) += 30;
-        *(s32 *)(arg0 + 0x818) += 30;
+        ((Stadium *)arg0)->unk810 += 30;
+        ((Stadium *)arg0)->unk818 += 30;
         if (gMatch->leftBatter != 0) {
-            *(s32 *)(arg0 + 0x80C) += 4;
-            *(s32 *)(arg0 + 0x814) += 4;
+            ((Stadium *)arg0)->unk80C += 4;
+            ((Stadium *)arg0)->unk814 += 4;
         } else {
-            *(s32 *)(arg0 + 0x80C) -= 4;
-            *(s32 *)(arg0 + 0x814) -= 4;
+            ((Stadium *)arg0)->unk80C -= 4;
+            ((Stadium *)arg0)->unk814 -= 4;
         }
     }
 }
@@ -2312,31 +2405,31 @@ void Stadium_CreateVideoBoard(u8 *arg0) {
     f32 grey[4] __attribute__((aligned(16)));
     void *image;
     s32 i;
-    if (*(u8 **)(arg0 + 0x604) != 0 && (arg0 + 0x608 == 0 || *(s32 *)(arg0 + 0x618) >= 0)) {
-        image = FileData_LoadTexture(*(s32 *)(arg0 + 0x7E0), *(u32 *)(*(u8 **)(arg0 + 0x604) + *(s32 *)(arg0 + 0x618) * 16));
+    if (((Stadium *)arg0)->unk604 != 0 && (arg0 + 0x608 == 0 || ((Stadium *)arg0)->unk618 >= 0)) {
+        image = FileData_LoadTexture(((Stadium *)arg0)->unk7E0, *(u32 *)(((Stadium *)arg0)->unk604 + ((Stadium *)arg0)->unk618 * 16));
     } else {
         return;
     }
     frame_6EA38C(arg0);
-    for (i = 0; i < *(s32 *)(arg0 + 0x600); i++) {
-        if ((*(u8 (**)[0x54])(arg0 + 0x6B4))[i][0x52] == 2) {
-            if (*(s32 *)(arg0 + 0x694) == 0) {
-                *(s32 *)(arg0 + 0x694) = (s32)TextureSet_Create();
-                frame[0] = *(s32 *)(arg0 + 0x80C);
-                frame[1] = *(s32 *)(arg0 + 0x810);
-                frame[2] = *(s32 *)(arg0 + 0x814);
-                frame[3] = *(s32 *)(arg0 + 0x818);
-                CaptureTexture_SetSource(arg0 + 0x62C, frame);
-                CaptureTexture_SetSize(arg0 + 0x62C, 0x80, 0x40);
-                CaptureTexture_SetTarget(arg0 + 0x62C, image);
-                TextureSet_AddHook((void *)(*(s32 *)(arg0 + 0x694)), arg0 + 0x62C);
+    for (i = 0; i < ((Stadium *)arg0)->unk600; i++) {
+        if ((*(u8 (**)[0x54])((u8 *)&((Stadium *)arg0)->unk6B4))[i][0x52] == 2) {
+            if (((Stadium *)arg0)->unk694 == 0) {
+                ((Stadium *)arg0)->unk694 = (s32)TextureSet_Create();
+                frame[0] = ((Stadium *)arg0)->unk80C;
+                frame[1] = ((Stadium *)arg0)->unk810;
+                frame[2] = ((Stadium *)arg0)->unk814;
+                frame[3] = ((Stadium *)arg0)->unk818;
+                CaptureTexture_SetSource(((Stadium *)arg0)->obj62C, frame);
+                CaptureTexture_SetSize(((Stadium *)arg0)->obj62C, 0x80, 0x40);
+                CaptureTexture_SetTarget(((Stadium *)arg0)->obj62C, image);
+                TextureSet_AddHook((void *)(((Stadium *)arg0)->unk694), ((Stadium *)arg0)->obj62C);
             }
             grey[0] = 0.5019608f;
             grey[1] = 0.5019608f;
             grey[2] = 0.5019608f;
             grey[3] = 1.0f;
-            Node_SetColor((*(void ***)(arg0 + 0x5F0))[i], grey);
-            ModelNode_SetTextureSet((*(void ***)(arg0 + 0x5F0))[i], (void *)(*(s32 *)(arg0 + 0x694)));
+            Node_SetColor((((Stadium *)arg0)->unk5F0)[i], grey);
+            ModelNode_SetTextureSet((((Stadium *)arg0)->unk5F0)[i], (void *)(((Stadium *)arg0)->unk694));
         }
     }
 }
@@ -2372,9 +2465,9 @@ void Stadium_CreateCrowd(u8 *arg0) {
     s32 boardAt;
     u8 now;
     u8 kind;
-    total = *(s32 *)(arg0 + 0x600);
+    total = ((Stadium *)arg0)->unk600;
     for (count = 0, i = 0, boardAt = 0; i < total; i++, boardAt += 0x54) {
-        now = (*(Part_6EA750 *)(*(u8 **)(arg0 + 0x6B4) + boardAt)).kind;
+        now = (*(Part_6EA750 *)(((Stadium *)arg0)->unk6B4 + boardAt)).kind;
         if (IS_BOARD_6EA750(now)) {
             count++;
         }
@@ -2382,27 +2475,27 @@ void Stadium_CreateCrowd(u8 *arg0) {
     if (count == 0) {
         return;
     }
-    *(s32 *)(arg0 + 0x6B0) = Crowd_Open((s32)arg0, count, gMatch->unkD, -1);
-    if (*(s32 *)(arg0 + 0x620) >= 0) {
-        *(void **)(*(u8 **)(arg0 + 0x6B0) + 0x50) = FileData_LoadTexture(*(s32 *)(arg0 + 0x7E0), *(u32 *)(*(u8 **)(arg0 + 0x604) + *(s32 *)(arg0 + 0x620) * 16));
+    ((Stadium *)arg0)->unk6B0 = Crowd_Open((s32)arg0, count, gMatch->unkD, -1);
+    if (((Stadium *)arg0)->unk620 >= 0) {
+        *(void **)(*(u8 **)((u8 *)&((Stadium *)arg0)->unk6B0) + 0x50) = FileData_LoadTexture(((Stadium *)arg0)->unk7E0, *(u32 *)(((Stadium *)arg0)->unk604 + ((Stadium *)arg0)->unk620 * 16));
     }
-    if (*(s32 *)(arg0 + 0x628) >= 0) {
-        *(void **)(*(u8 **)(arg0 + 0x6B0) + 0x58) = FileData_LoadTexture(*(s32 *)(arg0 + 0x7E0), *(u32 *)(*(u8 **)(arg0 + 0x604) + *(s32 *)(arg0 + 0x628) * 16));
+    if (((Stadium *)arg0)->unk628 >= 0) {
+        *(void **)(*(u8 **)((u8 *)&((Stadium *)arg0)->unk6B0) + 0x58) = FileData_LoadTexture(((Stadium *)arg0)->unk7E0, *(u32 *)(((Stadium *)arg0)->unk604 + ((Stadium *)arg0)->unk628 * 16));
     }
-    if (*(s32 *)(arg0 + 0x61C) >= 0) {
-        *(void **)(*(u8 **)(arg0 + 0x6B0) + 0x54) = FileData_LoadTexture(*(s32 *)(arg0 + 0x7E0), *(u32 *)(*(u8 **)(arg0 + 0x604) + *(s32 *)(arg0 + 0x61C) * 16));
+    if (((Stadium *)arg0)->unk61C >= 0) {
+        *(void **)(*(u8 **)((u8 *)&((Stadium *)arg0)->unk6B0) + 0x54) = FileData_LoadTexture(((Stadium *)arg0)->unk7E0, *(u32 *)(((Stadium *)arg0)->unk604 + ((Stadium *)arg0)->unk61C * 16));
     }
-    if (*(s32 *)(arg0 + 0x624) >= 0) {
-        *(void **)(*(u8 **)(arg0 + 0x6B0) + 0x5C) = FileData_LoadTexture(*(s32 *)(arg0 + 0x7E0), *(u32 *)(*(u8 **)(arg0 + 0x604) + *(s32 *)(arg0 + 0x624) * 16));
+    if (((Stadium *)arg0)->unk624 >= 0) {
+        *(void **)(*(u8 **)((u8 *)&((Stadium *)arg0)->unk6B0) + 0x5C) = FileData_LoadTexture(((Stadium *)arg0)->unk7E0, *(u32 *)(((Stadium *)arg0)->unk604 + ((Stadium *)arg0)->unk624 * 16));
     }
-    for (i = 0, partAt = 0, modelAt = 0; i < *(s32 *)(arg0 + 0x600); partAt += 0x54, modelAt += 4, i++) {
+    for (i = 0, partAt = 0, modelAt = 0; i < ((Stadium *)arg0)->unk600; partAt += 0x54, modelAt += 4, i++) {
         Vec4_SetFromVec3(low, PART_6EA750.low, 1.0f);
         Vec4_SetFromVec3(high, PART_6EA750.high, 1.0f);
         kind = PART_6EA750.kind;
         Vec_Add(sum, low, high);
         Vec_Divide(middle, sum, 2.0f);
         if (IS_BOARD_6EA750(kind)) {
-            Crowd_AddPiece(*(void **)(arg0 + 0x6B0), *(void **)(*(u8 **)(arg0 + 0x5F0) + modelAt), kind);
+            Crowd_AddPiece(*(void **)((u8 *)&((Stadium *)arg0)->unk6B0), *(void **)(((u8 *)((Stadium *)arg0)->unk5F0) + modelAt), kind);
         }
     }
 }
@@ -2415,17 +2508,17 @@ void Stadium_CreateFlags(void *arg0) {
     u8 n;
     s32 j;
 
-    if (M2C_FIELD(arg0, s32 *, 0x7A8) > 0) {
-        M2C_FIELD(arg0, f32 **, 0x7A0) = Memory_NewArray(M2C_FIELD(arg0, s32 *, 0x7A8) * 4);
-        M2C_FIELD(arg0, u8 **, 0x79C) = Memory_NewArray(M2C_FIELD(arg0, s32 *, 0x7A8));
-        Motion_GetLength((void *)M2C_FIELD(arg0, s32 *, 0x7B0));
-        for (i = 0; i < M2C_FIELD(arg0, s32 *, 0x7A8); i++) {
-            M2C_FIELD(arg0, f32 **, 0x7A0)[i] = rand() % M2C_FIELD(arg0, s32 *, 0x7A8);
+    if (((Stadium *)arg0)->unk7A8 > 0) {
+        ((Stadium *)arg0)->unk7A0 = Memory_NewArray(((Stadium *)arg0)->unk7A8 * 4);
+        ((Stadium *)arg0)->unk79C = Memory_NewArray(((Stadium *)arg0)->unk7A8);
+        Motion_GetLength((void *)((Stadium *)arg0)->unk7B0);
+        for (i = 0; i < ((Stadium *)arg0)->unk7A8; i++) {
+            ((Stadium *)arg0)->unk7A0[i] = rand() % ((Stadium *)arg0)->unk7A8;
         }
         n = 0;
-        for (j = 0; j < M2C_FIELD(arg0, s32 *, 0x600); j++) {
-            if ((M2C_FIELD(arg0, u8 **, 0x6B4) + j * 0x54)[0x52] == 5) {
-                M2C_FIELD(arg0, u8 **, 0x79C)[n++] = j;
+        for (j = 0; j < ((Stadium *)arg0)->unk600; j++) {
+            if ((((Stadium *)arg0)->unk6B4 + j * 0x54)[0x52] == 5) {
+                ((Stadium *)arg0)->unk79C[n++] = j;
             }
         }
     }
@@ -2555,18 +2648,18 @@ extern "C" u32 Stadium_UpdateWallFading(void *self, void *eye) {
     f32 *place;
     u32 hit;
     u32 walls;
-    from.x = *(f32 *)(arg0 + 0x280);
-    from.y = *(f32 *)(arg0 + 0x284);
-    from.z = *(f32 *)(arg0 + 0x288);
-    from.w = *(f32 *)(arg0 + 0x28C);
-    place = (f32 *)Scene_GetCamera(*(void **)(arg0 + 0x2DC), 0);
+    from.x = ((Stadium *)arg0)->unk280;
+    from.y = ((Stadium *)arg0)->unk284;
+    from.z = ((Stadium *)arg0)->unk288;
+    from.w = ((Stadium *)arg0)->unk28C;
+    place = (f32 *)Scene_GetCamera(((Stadium *)arg0)->unk2DC, 0);
     to.x = place[16];
     to.y = place[17];
     to.z = place[18];
     to.w = place[19];
     hit = 0;
     if (arg0[0x7B5] != 0) {
-        hit = StadiumMesh_FindCoveringWalls(arg0 + 0x6D0, eye, &to, from);
+        hit = StadiumMesh_FindCoveringWalls(((Stadium *)arg0)->obj6D0, eye, &to, from);
         if (hit == 0) {
             from.z += 5.0f;
             if (from.x > 0.0f) {
@@ -2575,7 +2668,7 @@ extern "C" u32 Stadium_UpdateWallFading(void *self, void *eye) {
                 from.x -= 5.0f;
             }
             to.y -= 10.0f;
-            hit = StadiumMesh_FindCoveringWalls(arg0 + 0x6D0, eye, &to, from);
+            hit = StadiumMesh_FindCoveringWalls(((Stadium *)arg0)->obj6D0, eye, &to, from);
         }
         if (hit & 0x8000) {
             HIDE_C--;
@@ -2690,35 +2783,35 @@ extern "C" void Stadium_HideUnseenParts(void *self) {
     if (arg0[0x798] == 0) {
         return;
     }
-    fn_1_7557C8(arg0 + 0x3E0, arg0[0x7B5]);
-    wanted = StadiumTree_FindVisible(arg0 + 0x780, arg0 + 0x3E0);
+    fn_1_7557C8(((Stadium *)arg0)->obj3E0, arg0[0x7B5]);
+    wanted = StadiumTree_FindVisible(((Stadium *)arg0)->obj780, ((Stadium *)arg0)->obj3E0);
     eye[0] = eye[1] = eye[2] = 0.0f;
     eye[3] = 1.0f;
     Stadium_UpdateWallFading(arg0, eye);
-    part = *(u8 **)(arg0 + 0x6B4);
-    for (i = 0; i < *(s32 *)(arg0 + 0x600); part += 0x54, i++, wanted++) {
+    part = ((Stadium *)arg0)->unk6B4;
+    for (i = 0; i < ((Stadium *)arg0)->unk600; part += 0x54, i++, wanted++) {
         shown = 0;
-        if (*wanted > 0 && (*(u8 **)(arg0 + 0x6B8))[i] != 0) {
+        if (*wanted > 0 && (((Stadium *)arg0)->unk6B8)[i] != 0) {
             Vec4_SetFromVec3(centre, (f32 *)(part + 0x40), 1.0f);
             if (arg0[0x7B5] != 0 && !(*(u16 *)(part + 0x50) & 0x400) && eye[2] < centre[2]) {
                 Stadium_FadeWall(arg0, i);
             }
-            if (fn_1_755CA0(arg0 + 0x3E0, centre, *(f32 *)(part + 0x4C)) != 0) {
+            if (fn_1_755CA0(((Stadium *)arg0)->obj3E0, centre, *(f32 *)(part + 0x4C)) != 0) {
                 shown = 1;
             }
         }
-        (*(VObj6EB440 ***)(arg0 + 0x5F0))[i]->v10(shown);
+        (((VObj6EB440 **)((Stadium *)arg0)->unk5F0))[i]->v10(shown);
     }
-    if (*(void **)(arg0 + 0x698) != 0) {
+    if (((Stadium *)arg0)->unk698 != 0) {
         if (arg0[0x7B5] != 0 && gField->overFence == 0) {
-            Sky_Show(*(void **)(arg0 + 0x698), 0);
+            Sky_Show(((Stadium *)arg0)->unk698, 0);
         } else {
-            Sky_Show(*(void **)(arg0 + 0x698), 1);
+            Sky_Show(((Stadium *)arg0)->unk698, 1);
         }
     }
-    if (*(u8 **)(arg0 + 0x79C) != 0) {
-        (*(VObj6EB440 ***)(arg0 + 0x5F0))[(*(u8 **)(arg0 + 0x79C))[0]]->v10(1);
-        (*(VObj6EB440 ***)(arg0 + 0x5F0))[(*(u8 **)(arg0 + 0x79C))[1]]->v10(1);
+    if (((Stadium *)arg0)->unk79C != 0) {
+        (((VObj6EB440 **)((Stadium *)arg0)->unk5F0))[(((Stadium *)arg0)->unk79C)[0]]->v10(1);
+        (((VObj6EB440 **)((Stadium *)arg0)->unk5F0))[(((Stadium *)arg0)->unk79C)[1]]->v10(1);
     }
 }
 #pragma cplusplus reset
@@ -2732,10 +2825,10 @@ void Stadium_SetTurfDetail(void *arg0, f32 arg1) {
     i = 0;
     off = 0;
     off2 = 0;
-    for (; i < *(s32 *)((u8 *)arg0 + 0x600); i++) {
-        u8 *e = *(u8 **)((u8 *)arg0 + 0x6B4) + off;
+    for (; i < ((Stadium *)arg0)->unk600; i++) {
+        u8 *e = ((Stadium *)arg0)->unk6B4 + off;
         if ((*(u16 *)(e + 0x50) & 0x800) && *(u8 *)(e + 0x52) == 0x19) {
-            void *obj = (void *)ModelNode_GetTextureSet(*(void **)(*(u8 **)((u8 *)arg0 + 0x5F0) + off2));
+            void *obj = (void *)ModelNode_GetTextureSet(*(void **)(((u8 *)((Stadium *)arg0)->unk5F0) + off2));
             fn_8005F444(obj, 0);
             fn_8005F454(obj, -arg1);
         }
@@ -2750,23 +2843,23 @@ void Stadium_ShowOutside(void *arg0) {
     s32 off;
     s32 i;
     void *p;
-    for (i = 0, off = 0; i < M2C_FIELD(arg0, s32 *, 0x600); off += 0x54, i++) {
-        u8 *entry = M2C_FIELD(arg0, u8 **, 0x6B4) + off;
+    for (i = 0, off = 0; i < ((Stadium *)arg0)->unk600; off += 0x54, i++) {
+        u8 *entry = ((Stadium *)arg0)->unk6B4 + off;
         u8 kind = entry[0x52];
         if (*(u16 *)(entry + 0x50) & 0x8000) {
-            M2C_FIELD(arg0, u8 **, 0x6B8)[i] = 1;
+            ((Stadium *)arg0)->unk6B8[i] = 1;
         }
         if (kind == 6) {
-            M2C_FIELD(arg0, u8 **, 0x6B8)[i] = M2C_FIELD(arg0, u8 *, 0x7DA);
+            ((Stadium *)arg0)->unk6B8[i] = ((Stadium *)arg0)->unk7DA;
         } else if (kind == 8) {
-            M2C_FIELD(arg0, u8 **, 0x6B8)[i] = M2C_FIELD(arg0, u8 *, 0x7DB);
+            ((Stadium *)arg0)->unk6B8[i] = ((Stadium *)arg0)->unk7DB;
         } else if (kind == 9) {
-            M2C_FIELD(arg0, u8 **, 0x6B8)[i] = M2C_FIELD(arg0, u8 *, 0x7D8);
+            ((Stadium *)arg0)->unk6B8[i] = ((Stadium *)arg0)->unk7D8;
         } else if (kind == 10) {
-            M2C_FIELD(arg0, u8 **, 0x6B8)[i] = M2C_FIELD(arg0, u8 *, 0x7D9);
+            ((Stadium *)arg0)->unk6B8[i] = ((Stadium *)arg0)->unk7D9;
         }
     }
-    p = M2C_FIELD(arg0, void **, 0x698);
+    p = ((Stadium *)arg0)->unk698;
     if (p != NULL) {
         Sky_SetAtBatView(p, 0);
     }
@@ -2797,6 +2890,21 @@ s32 FenwayPark_Open(s32 arg0, s32 arg1, s32 arg2) {
     return result;
 }
 
+typedef struct FenwayPark {
+    /* 0000 */ u8 pad0[0x5C4];
+    /* 05C4 */ s32 unk5C4;
+    /* 05C8 */ u8 pad5C8[0xD8];
+    /* 06A0 */ u8 *unk6A0;
+    /* 06A4 */ u8 pad6A4[0x10];
+    /* 06B4 */ u8 obj6B4[0x4];
+    /* 06B8 */ u8 *unk6B8;
+    /* 06BC */ u8 pad6BC[0x17C];
+    /* 0838 */ s32 *unk838;
+    /* 083C */ u8 pad83C[0x1C];
+    /* 0858 */ s32 unk858;
+    /* 085C */ s32 unk85C;
+    /* 0860 */ u8 unk860;
+} FenwayPark;
 #pragma scheduling off
 #pragma scheduling reset
 #pragma function_align 4
@@ -2805,14 +2913,14 @@ void FenwayPark_Build(void *self) {
     u8 *arg0 = (u8 *)self;
     s32 i;
     ((void (*)(void *))Stadium_Build)(arg0);
-    if (*(s32 *)(arg0 + 0x5C4) == 7) {
+    if (((FenwayPark *)arg0)->unk5C4 == 7) {
         return;
     }
-    for (i = 0; i < **(s32 **)(arg0 + 0x838); i++) {
-        s32 slot = (*(u8 (**)[0x54])(arg0 + 0x6B4))[i][0x53];
+    for (i = 0; i < *((FenwayPark *)arg0)->unk838; i++) {
+        s32 slot = (*(u8 (**)[0x54])(((FenwayPark *)arg0)->obj6B4))[i][0x53];
         if (slot > 0) {
             *(s32 *)(arg0 + slot * 4 + 0x838) = i;
-            (*(u8 **)(arg0 + 0x6B8))[i] = 0;
+            (((FenwayPark *)arg0)->unk6B8)[i] = 0;
         }
     }
     arg0[0x860] = 1;
@@ -2837,31 +2945,31 @@ void FenwayPark_UpdateScoreboard(u8 *arg0, s32 arg1, s32 arg2) {
     s32 strikes;
     s32 outs;
     ((void (*)(void *, s32, s32))Stadium_UpdateScoreboard)(arg0, arg1, arg2);
-    if (arg0[0x860] != 0 && (count = *(u8 **)(arg0 + 0x6A0)) != 0) {
+    if (arg0[0x860] != 0 && (count = ((FenwayPark *)arg0)->unk6A0) != 0) {
         balls = count[0x68];
         strikes = count[0x69];
         outs = count[0x6A];
         light_6EB900(arg0, 0x83C, 3, balls);
         light_6EB900(arg0, 0x848, 2, strikes);
         light_6EB900(arg0, 0x850, 2, outs);
-        (*(u8 **)(arg0 + 0x6B8))[*(s32 *)(arg0 + 0x858)] = 0;
-        (*(u8 **)(arg0 + 0x6B8))[*(s32 *)(arg0 + 0x85C)] = 0;
+        (((FenwayPark *)arg0)->unk6B8)[((FenwayPark *)arg0)->unk858] = 0;
+        (((FenwayPark *)arg0)->unk6B8)[((FenwayPark *)arg0)->unk85C] = 0;
     }
 }
 #pragma dont_inline reset
 
 /* Lights the lamp of hit or the one of error on the scoreboard of Fenway Park (Boston). */
 void FenwayPark_ShowHitLamp(void *arg0, s32 arg1, u32 arg2) {
-    if (M2C_FIELD(arg0, u8 *, 0x860) != 0) {
+    if (((FenwayPark *)arg0)->unk860 != 0) {
         if (arg2 == 0) {
-            M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x6B8), u8 *, M2C_FIELD(arg0, s32 *, 0x858)) = 1;
-            M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x6B8), u8 *, M2C_FIELD(arg0, s32 *, 0x85C)) = 0;
+            M2C_FIELD(((FenwayPark *)arg0)->unk6B8, u8 *, ((FenwayPark *)arg0)->unk858) = 1;
+            M2C_FIELD(((FenwayPark *)arg0)->unk6B8, u8 *, ((FenwayPark *)arg0)->unk85C) = 0;
         } else if (arg2 == 1) {
-            M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x6B8), u8 *, M2C_FIELD(arg0, s32 *, 0x858)) = 0;
-            M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x6B8), u8 *, M2C_FIELD(arg0, s32 *, 0x85C)) = 1;
+            M2C_FIELD(((FenwayPark *)arg0)->unk6B8, u8 *, ((FenwayPark *)arg0)->unk858) = 0;
+            M2C_FIELD(((FenwayPark *)arg0)->unk6B8, u8 *, ((FenwayPark *)arg0)->unk85C) = 1;
         } else {
-            M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x6B8), u8 *, M2C_FIELD(arg0, s32 *, 0x858)) = 0;
-            M2C_FIELD(M2C_FIELD(arg0, u8 **, 0x6B8), u8 *, M2C_FIELD(arg0, s32 *, 0x85C)) = 0;
+            M2C_FIELD(((FenwayPark *)arg0)->unk6B8, u8 *, ((FenwayPark *)arg0)->unk858) = 0;
+            M2C_FIELD(((FenwayPark *)arg0)->unk6B8, u8 *, ((FenwayPark *)arg0)->unk85C) = 0;
         }
     }
 }
@@ -2898,12 +3006,16 @@ s32 BullpenStadium_Open(s32 arg0, s32 arg1, s32 arg2) {
     return result;
 }
 
+typedef struct BullpenStadium {
+    /* 0000 */ u8 pad0[0x5F4];
+    /* 05F4 */ void *unk5F4;
+} BullpenStadium;
 #pragma cplusplus on
 /* Prepares the bullpen, a place without stands once its files are loaded without a high camera or a shadow layer. */
 extern "C" void BullpenStadium_Build(void *arg0) {
     Stadium_Build(arg0);
     Stadium_SetDistantDrawing(arg0, 1);
-    fn_1_6EBC38_Cls *obj = M2C_FIELD(arg0, fn_1_6EBC38_Cls **, 0x5F4);
+    fn_1_6EBC38_Cls *obj = ((fn_1_6EBC38_Cls *)((BullpenStadium *)arg0)->unk5F4);
     if (obj != 0) {
         obj->vf10(0);
     }
@@ -2963,6 +3075,14 @@ void *StadiumView_Create(Obj6EBDFC *self)
 
   return self;
 }
+typedef struct StadiumView {
+    /* 0000 */ u8 pad0[0x294];
+    /* 0294 */ s32 unk294;
+    /* 0298 */ s32 unk298;
+    /* 029C */ s32 unk29C;
+    /* 02A0 */ u8 pad2A0[0x100];
+    /* 03A0 */ u8 obj3A0[0x4];
+} StadiumView;
 #pragma opt_common_subs reset
 #pragma use_lmw_stmw on
 #pragma cplusplus on
@@ -3003,7 +3123,7 @@ extern "C" void *StadiumView_Destroy(void *arg0, s32 arg1) {
                 *(VObj6EBDFC **)(self + koff + 0x2B8) = 0;
             }
         }
-        fn_1_755788(self + 0x3A0, -1);
+        fn_1_755788(((StadiumView *)self)->obj3A0, -1);
         PlayCamera_Destroy((int)arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -3017,9 +3137,9 @@ extern "C" void *StadiumView_Destroy(void *arg0, s32 arg1) {
 
 /* Makes the stadium be drawn in three given layers instead of its own. */
 void StadiumView_SetLayers(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, s32 *, 0x294) = M2C_FIELD(arg1, s32 *, 0);
-    M2C_FIELD(arg0, s32 *, 0x298) = M2C_FIELD(arg1, s32 *, 4);
-    M2C_FIELD(arg0, s32 *, 0x29C) = M2C_FIELD(arg1, s32 *, 8);
+    ((StadiumView *)arg0)->unk294 = M2C_FIELD(arg1, s32 *, 0);
+    ((StadiumView *)arg0)->unk298 = M2C_FIELD(arg1, s32 *, 4);
+    ((StadiumView *)arg0)->unk29C = M2C_FIELD(arg1, s32 *, 8);
 }
 
 const f32 lbl_1_rodata_44FF4[1] = { 0.8f };

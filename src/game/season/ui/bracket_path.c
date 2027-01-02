@@ -1486,11 +1486,18 @@ void BracketPath_SetPicture(u8 *arg0, void *arg1, s32 arg2, s32 arg3) {
 
 #pragma cplusplus on
 class VObj6319C8 { public: virtual void v08(); virtual void v0C(); virtual void v10(s32); };
+typedef struct BracketPath {
+    /* 0000 */ u8 pad0[0x10];
+    /* 0010 */ void *unk10;
+    /* 0014 */ u8 pad14[0x5C];
+    /* 0070 */ u8 obj70[0x18];
+    /* 0088 */ s32 unk88;
+} BracketPath;
 extern "C" void BracketPath_Start(u8 *arg0) {
     arg0[0x90] = 1;
-    *(s32 *)(arg0 + 0x88) = 0;
-    Pane_SetPos(*(void **)(arg0 + 0x10), arg0 + 0x70);
-    (*(VObj6319C8 **)(arg0 + 0x10))->v10(1);
+    ((BracketPath *)arg0)->unk88 = 0;
+    Pane_SetPos(((BracketPath *)arg0)->unk10, ((BracketPath *)arg0)->obj70);
+    (((VObj6319C8 *)((BracketPath *)arg0)->unk10))->v10(1);
 }
 #pragma cplusplus reset
 typedef struct {

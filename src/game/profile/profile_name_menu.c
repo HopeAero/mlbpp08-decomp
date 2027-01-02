@@ -28,14 +28,19 @@
 
 /* Profile Name Menu: 0x2DE0 bytes. */
 typedef struct ProfileNameMenu {
-    u8 pad0[0x2BBC];
+    /* 0000 */ u8 pad0[0x2B50];
+    /* 2B50 */ u8 obj2B50[0x6C];
     /* 2BBC */ void *unk2BBC;
-    u8 pad2BC0[0x4];
+    /* 2BC0 */ void *unk2BC0;
     /* 2BC4 */ void *unk2BC4;
     /* 2BC8 */ void *unk2BC8;
-    u8 pad2BCC[0x200];
+    /* 2BCC */ u8 pad2BCC[0x4];
+    /* 2BD0 */ u8 obj2BD0[0x100];
+    /* 2CD0 */ u8 obj2CD0[0xE0];
+    /* 2DB0 */ u8 obj2DB0[0x1C];
     /* 2DCC */ s32 unk2DCC;
-    u8 pad2DD0[0x10];
+    /* 2DD0 */ u8 obj2DD0[0x4];
+    /* 2DD4 */ u8 pad2DD4[0xC];
 } ProfileNameMenu;
 
 s32 Input_IsCancelPressed(s32);
@@ -125,25 +130,25 @@ extern "C" void *ProfileRecord_GetName(void *);
 void *ProfileNameMenu_Create(void *arg0) {
     KeyboardScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_145344);
-    ListCursor_Create((u8 *)arg0 + 0x2B50);
-    Picture_Create((u8 *)arg0 + 0x2BD0);
-    Pane_Create((u8 *)arg0 + 0x2CD0);
-    PictureList_Create((u8 *)arg0 + 0x2DB0);
-    *(s32 *)((u8 *)arg0 + 0x2BBC) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2BC4) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2BC0) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2BC8) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2DCC) = 0;
-    *((u8 *)arg0 + 0x2DD0) = 0;
+    ListCursor_Create(((ProfileNameMenu *)arg0)->obj2B50);
+    Picture_Create(((ProfileNameMenu *)arg0)->obj2BD0);
+    Pane_Create(((ProfileNameMenu *)arg0)->obj2CD0);
+    PictureList_Create(((ProfileNameMenu *)arg0)->obj2DB0);
+    *(s32 *)((u8 *)&((ProfileNameMenu *)arg0)->unk2BBC) = 0;
+    *(s32 *)((u8 *)&((ProfileNameMenu *)arg0)->unk2BC4) = 0;
+    *(s32 *)((u8 *)&((ProfileNameMenu *)arg0)->unk2BC0) = 0;
+    *(s32 *)((u8 *)&((ProfileNameMenu *)arg0)->unk2BC8) = 0;
+    ((ProfileNameMenu *)arg0)->unk2DCC = 0;
+    *(((ProfileNameMenu *)arg0)->obj2DD0) = 0;
     return arg0;
 }
 
 void *ProfileNameMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        PictureList_Destroy((u8 *)arg0 + 0x2DB0, -1);
-        Pane_Destroy((u8 *)arg0 + 0x2CD0, -1);
-        Picture_Destroy((u8 *)arg0 + 0x2BD0, -1);
-        ListCursor_Destroy((u8 *)arg0 + 0x2B50, -1);
+        PictureList_Destroy(((ProfileNameMenu *)arg0)->obj2DB0, -1);
+        Pane_Destroy(((ProfileNameMenu *)arg0)->obj2CD0, -1);
+        Picture_Destroy(((ProfileNameMenu *)arg0)->obj2BD0, -1);
+        ListCursor_Destroy(((ProfileNameMenu *)arg0)->obj2B50, -1);
         KeyboardScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -175,33 +180,33 @@ extern "C" void ProfileNameMenu_Init(Obj5269D4 *arg0) {
 #pragma cplusplus on
 extern "C" void ProfileNameMenu_Release(void *arg0) {
     u8 *self = (u8 *)arg0;
-    VObjDel526A1C *p = *(VObjDel526A1C **)(self + 0x2BBC);
+    VObjDel526A1C *p = ((VObjDel526A1C *)((ProfileNameMenu *)self)->unk2BBC);
     if (p != 0) {
         if (p != 0) {
             p->v08(1);
         }
-        *(VObjDel526A1C **)(self + 0x2BBC) = 0;
+        *(VObjDel526A1C **)((u8 *)&((ProfileNameMenu *)self)->unk2BBC) = 0;
     }
-    p = *(VObjDel526A1C **)(self + 0x2BC4);
+    p = ((VObjDel526A1C *)((ProfileNameMenu *)self)->unk2BC4);
     if (p != 0) {
         if (p != 0) {
             p->v08(1);
         }
-        *(VObjDel526A1C **)(self + 0x2BC4) = 0;
+        *(VObjDel526A1C **)((u8 *)&((ProfileNameMenu *)self)->unk2BC4) = 0;
     }
-    p = *(VObjDel526A1C **)(self + 0x2BC0);
+    p = ((VObjDel526A1C *)((ProfileNameMenu *)self)->unk2BC0);
     if (p != 0) {
         if (p != 0) {
             p->v08(1);
         }
-        *(VObjDel526A1C **)(self + 0x2BC0) = 0;
+        *(VObjDel526A1C **)((u8 *)&((ProfileNameMenu *)self)->unk2BC0) = 0;
     }
-    p = *(VObjDel526A1C **)(self + 0x2BC8);
+    p = ((VObjDel526A1C *)((ProfileNameMenu *)self)->unk2BC8);
     if (p != 0) {
         if (p != 0) {
             p->v08(1);
         }
-        *(VObjDel526A1C **)(self + 0x2BC8) = 0;
+        *(VObjDel526A1C **)((u8 *)&((ProfileNameMenu *)self)->unk2BC8) = 0;
     }
     KeyboardScreen_Release(arg0);
 }
@@ -221,7 +226,7 @@ void ProfileNameMenu_Build(void *arg0) {
     Screen_AddHelpItem(arg0, 0);
     Screen_AddHelpItem(arg0, 1);
     Screen_AddHelpItem(arg0, 4);
-    *((u8 *)arg0 + 0x2DD0) = ProfileNameMenu_StartNewProfile(arg0);
+    *(((ProfileNameMenu *)arg0)->obj2DD0) = ProfileNameMenu_StartNewProfile(arg0);
     ProfileNameMenu_BuildParts(arg0);
     ProfileNameMenu_ShowProfile(arg0);
     Screen_SetState(arg0, 5);
@@ -318,7 +323,7 @@ extern "C" void ProfileNameMenu_Update(VObj526BF4 *arg0) {
 #pragma cplusplus on
 extern "C" void ProfileNameMenu_UpdateList(void *arg0) {
     u8 *self = (u8 *)arg0;
-    s32 sel = ListCursor_GetIndex(self + 0x2B50);
+    s32 sel = ListCursor_GetIndex(((ProfileNameMenu *)self)->obj2B50);
     if (Input_IsAcceptPressed(0) != 0) {
         switch (sel) {
         case 0:
@@ -341,7 +346,7 @@ extern "C" void ProfileNameMenu_UpdateList(void *arg0) {
                     if (ProfileTable_GetSelectedRecord() == (void *)id) {
                         Screen_SetState(self, 7);
                     } else {
-                        YesNoWindow_Open(*(void **)(self + 0x2BC8), 1, 1);
+                        YesNoWindow_Open(((ProfileNameMenu *)self)->unk2BC8, 1, 1);
                         ProfileNameMenu_SetFocus(self, 2);
                     }
                 }
@@ -438,13 +443,13 @@ extern "C" void ProfileNameMenu_BuildParts(void *arg0) {
     ProfileNameMenu_BuildKeyboard(arg0);
     ProfileNameMenu_BuildButtons(self);
     obj = (VObj5270E4 *)CursorFrame_New(Screen_GetLayer(arg0, 0xB), 6);
-    *(VObj5270E4 **)(self + 0x2BBC) = obj;
+    *(VObj5270E4 **)((u8 *)&((ProfileNameMenu *)self)->unk2BBC) = obj;
     Pane_SetRoot(obj, 0);
-    CursorFrame_SetSize(*(void **)(self + 0x2BBC), lbl_1_rodata_3661C, lbl_1_rodata_36620);
-    obj = *(VObj5270E4 **)(self + 0x2BBC);
+    CursorFrame_SetSize(((ProfileNameMenu *)self)->unk2BBC, lbl_1_rodata_3661C, lbl_1_rodata_36620);
+    obj = ((VObj5270E4 *)((ProfileNameMenu *)self)->unk2BBC);
     obj->vf10(0);
-    *(void **)(self + 0x2BC8) = YesNoWindow_Add(Screen_GetLayer(arg0, 0xD), 1, 5, 0, 0);
-    YesNoWindow_SetText(*(void **)(self + 0x2BC8), Profile_GetText(8), 1, 1, 0x19);
+    ((ProfileNameMenu *)self)->unk2BC8 = YesNoWindow_Add(Screen_GetLayer(arg0, 0xD), 1, 5, 0, 0);
+    YesNoWindow_SetText(((ProfileNameMenu *)self)->unk2BC8, Profile_GetText(8), 1, 1, 0x19);
 }
 #pragma cplusplus reset
 
@@ -484,17 +489,17 @@ extern "C" void ProfileNameMenu_BuildCard(void *arg0) {
     f32 v[4] __attribute__((aligned(16)));
     Math_ClearVec4(v);
     Layout_LoadPoint(v, FILE_env_profile_user_name, tbl[2]);
-    *(void **)(self + 0x2BC0) = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 0xC), 0);
-    Pane_SetRoot(*(void **)(self + 0x2BC0), 0);
-    ((VObj527224 *)*(void **)(self + 0x2BC0))->vf3C(450.0f, 79.0f);
-    Pane_SetPosXY(*(void **)(self + 0x2BC0), v[0], v[1]);
+    ((ProfileNameMenu *)self)->unk2BC0 = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 0xC), 0);
+    Pane_SetRoot(((ProfileNameMenu *)self)->unk2BC0, 0);
+    ((VObj527224 *)((ProfileNameMenu *)self)->unk2BC0)->vf3C(450.0f, 79.0f);
+    Pane_SetPosXY(((ProfileNameMenu *)self)->unk2BC0, v[0], v[1]);
     Layout_LoadPoint(v, FILE_env_profile_user_name, tbl[4]);
-    *(void **)(self + 0x2BC4) = ProfileCard_Create(Screen_GetLayer(arg0, 0xC));
-    Pane_SetRoot(*(void **)(self + 0x2BC4), 0);
-    Pane_SetPosXY(*(void **)(self + 0x2BC4), v[0], v[1]);
-    Screen_AttachNode(self + 0x2BD0, (void *)Screen_GetLayer(arg0, 0xC));
-    Pane_SetRoot(self + 0x2BD0, 0);
-    Picture_Load(self + 0x2BD0, FILE_env_profile_user_name, tbl[1]);
+    ((ProfileNameMenu *)self)->unk2BC4 = ProfileCard_Create(Screen_GetLayer(arg0, 0xC));
+    Pane_SetRoot(((ProfileNameMenu *)self)->unk2BC4, 0);
+    Pane_SetPosXY(((ProfileNameMenu *)self)->unk2BC4, v[0], v[1]);
+    Screen_AttachNode(((ProfileNameMenu *)self)->obj2BD0, (void *)Screen_GetLayer(arg0, 0xC));
+    Pane_SetRoot(((ProfileNameMenu *)self)->obj2BD0, 0);
+    Picture_Load(((ProfileNameMenu *)self)->obj2BD0, FILE_env_profile_user_name, tbl[1]);
 }
 #pragma cplusplus reset
 
@@ -512,11 +517,11 @@ void ProfileNameMenu_BuildKeyboard(void *self) {
     Layout_LoadPoint(b, FILE_env_keyboard, 0x40000110);
     {
         f32 d = a[1] - b[1];
-        Screen_AttachNode(arg0 + 0x2CD0, (void *)Screen_GetLayer(arg0, 0xB));
-        Pane_SetRoot(arg0 + 0x2CD0, 0);
-        Pane_SetY(arg0 + 0x2CD0, d);
+        Screen_AttachNode(((ProfileNameMenu *)arg0)->obj2CD0, (void *)Screen_GetLayer(arg0, 0xB));
+        Pane_SetRoot(((ProfileNameMenu *)arg0)->obj2CD0, 0);
+        Pane_SetY(((ProfileNameMenu *)arg0)->obj2CD0, d);
     }
-    KeyboardScreen_BuildParts(arg0, arg0 + 0x2CD0, 10, 0, 1);
+    KeyboardScreen_BuildParts(arg0, ((ProfileNameMenu *)arg0)->obj2CD0, 10, 0, 1);
     Keyboard_ShowCursors(fn_1_CA6F4(arg0), 0);
     fn_1_CC690(fn_1_CA6F4(arg0), 0);
 }
@@ -528,7 +533,7 @@ extern "C" void ProfileNameMenu_BuildButtons(u8 *arg0) {
     for (i = 0; i < 3; i++) {
         ((Obj527440C *)(arg0 + 0x2DB0))->vf10(Picture_AddFromFile(Screen_GetLayer(arg0, 0xB), FILE_env_profile_user_name, tbl[i], 0));
     }
-    ListCursor_InitLine(arg0 + 0x2B50, 3, 0, 0);
+    ListCursor_InitLine(((ProfileNameMenu *)arg0)->obj2B50, 3, 0, 0);
 }
 #pragma cplusplus reset
 extern void ProfileCard_SetPrompt(void *, s32, s32);
@@ -550,10 +555,10 @@ extern "C" void ProfileNameMenu_DrawCursor(void *arg0) {
     f32 v[4] __attribute__((aligned(16)));
     s32 idx;
 
-    (*(VObj5270E4 **)(self + 0x2BBC))->vf10(1);
-    idx = ListCursor_GetIndex(self + 0x2B50);
-    Pane_GetWorldPos(v, ((Obj527440C *)(self + 0x2DB0))->vf14(idx));
-    Pane_SetPosXY(*(void **)(self + 0x2BBC), v[0], v[1]);
+    (((VObj5270E4 *)((ProfileNameMenu *)self)->unk2BBC))->vf10(1);
+    idx = ListCursor_GetIndex(((ProfileNameMenu *)self)->obj2B50);
+    Pane_GetWorldPos(v, ((Obj527440C *)(((ProfileNameMenu *)self)->obj2DB0))->vf14(idx));
+    Pane_SetPosXY(((ProfileNameMenu *)self)->unk2BBC, v[0], v[1]);
     switch (idx) {
     case 0xFF:
         Keyboard_SetLetterSet(fn_1_CA6F4(arg0), 0);
@@ -588,7 +593,7 @@ extern "C" void ProfileNameMenu_DrawCursor(void *arg0) {
 
 void ProfileNameMenu_TypeLetter(u8 *arg0, s32 arg1) {
     if (TextField_TypeChar(fn_1_CA6FC(arg0), (u16 *)arg1) != 0) {
-        ListCursor_SetIndex(arg0 + 0x2B50, 2);
+        ListCursor_SetIndex(((ProfileNameMenu *)arg0)->obj2B50, 2);
         ProfileNameMenu_DrawCursor(arg0);
         ProfileNameMenu_SetFocus(arg0, 0);
     }
@@ -600,7 +605,7 @@ void ProfileNameMenu_LeaveLetters(u8 *arg0) {
         Keyboard_SetLetterSet(fn_1_CA6F4(arg0), 3);
         ProfileNameMenu_DrawCursor(arg0);
     } else {
-        ListCursor_SetIndex(arg0 + 0x2B50, 0);
+        ListCursor_SetIndex(((ProfileNameMenu *)arg0)->obj2B50, 0);
         ProfileNameMenu_DrawCursor(arg0);
         ProfileNameMenu_SetFocus(arg0, 0);
     }

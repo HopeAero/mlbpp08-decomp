@@ -329,36 +329,71 @@ extern "C" void *LifeContactRow_New(void *arg0) {
     return p;
 }
 
+typedef struct LifeContactRow {
+    /* 0000 */ u8 pad0[0xE0];
+    /* 00E0 */ u8 objE0[0xE0];
+    /* 01C0 */ u8 obj1C0[0x100];
+    /* 02C0 */ s32 unk2C0;
+    /* 02C4 */ u8 pad2C4[0xC];
+    /* 02D0 */ u8 obj2D0[0x100];
+    /* 03D0 */ s32 unk3D0;
+    /* 03D4 */ u8 pad3D4[0xC];
+    /* 03E0 */ u8 obj3E0[0x100];
+    /* 04E0 */ s32 unk4E0;
+    /* 04E4 */ s32 unk4E4;
+    /* 04E8 */ s32 unk4E8;
+    /* 04EC */ s32 unk4EC;
+    /* 04F0 */ s32 unk4F0;
+    /* 04F4 */ s32 unk4F4;
+    /* 04F8 */ s32 unk4F8;
+    /* 04FC */ u8 pad4FC[0x4];
+    /* 0500 */ u8 obj500[0x100];
+    /* 0600 */ u8 obj600[0x100];
+    /* 0700 */ s32 unk700;
+    /* 0704 */ u8 pad704[0xC];
+    /* 0710 */ u8 obj710[0xE0];
+    /* 07F0 */ u8 obj7F0[0x100];
+    /* 08F0 */ s32 unk8F0;
+    /* 08F4 */ u8 pad8F4[0xC];
+    /* 0900 */ u8 obj900[0x100];
+    /* 0A00 */ u8 objA00[0x100];
+    /* 0B00 */ u8 objB00[0x100];
+    /* 0C00 */ s32 unkC00;
+    /* 0C04 */ u8 unkC04;
+    /* 0C05 */ u8 padC05[0xB];
+    /* 0C10 */ u8 objC10[0x100];
+    /* 0D10 */ s32 unkD10;
+} LifeContactRow;
 extern void *lbl_1_data_13BA28[];
 void *LifeContactRow_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_13BA28);
-    Pane_Create((u8 *)arg0 + 0xE0);
-    Picture_Create((u8 *)arg0 + 0x1C0);
-    *(s32 *)((u8 *)arg0 + 0x2C0) = 0;
-    Picture_Create((u8 *)arg0 + 0x2D0);
-    *(s32 *)((u8 *)arg0 + 0x3D0) = 0;
-    Picture_Create((u8 *)arg0 + 0x3E0);
-    *(s32 *)((u8 *)arg0 + 0x4E0) = 0;
-    *(s32 *)((u8 *)arg0 + 0x4F8) = 0;
-    Picture_Create((u8 *)arg0 + 0x500);
-    Picture_Create((u8 *)arg0 + 0x600);
-    *(s32 *)((u8 *)arg0 + 0x700) = 0;
-    Pane_Create((u8 *)arg0 + 0x710);
-    Picture_Create((u8 *)arg0 + 0x7F0);
-    *(s32 *)((u8 *)arg0 + 0x8F0) = 0;
-    Picture_Create((u8 *)arg0 + 0x900);
-    Picture_Create((u8 *)arg0 + 0xA00);
-    Picture_Create((u8 *)arg0 + 0xB00);
-    *(s32 *)((u8 *)arg0 + 0xC00) = 0;
-    *(u8 *)((u8 *)arg0 + 0xC04) = 0;
-    Picture_Create((u8 *)arg0 + 0xC10);
-    *(s32 *)((u8 *)arg0 + 0xD10) = 0;
-    *(s32 *)((u8 *)arg0 + 0x4E4) = 0;
-    *(s32 *)((u8 *)arg0 + 0x4E8) = 0;
-    *(s32 *)((u8 *)arg0 + 0x4EC) = 0;
-    *(s32 *)((u8 *)arg0 + 0x4F0) = 0;
-    *(s32 *)((u8 *)arg0 + 0x4F4) = 0;
+    Pane_Create(((LifeContactRow *)arg0)->objE0);
+    Picture_Create(((LifeContactRow *)arg0)->obj1C0);
+    ((LifeContactRow *)arg0)->unk2C0 = 0;
+    Picture_Create(((LifeContactRow *)arg0)->obj2D0);
+    ((LifeContactRow *)arg0)->unk3D0 = 0;
+    Picture_Create(((LifeContactRow *)arg0)->obj3E0);
+    ((LifeContactRow *)arg0)->unk4E0 = 0;
+    ((LifeContactRow *)arg0)->unk4F8 = 0;
+    Picture_Create(((LifeContactRow *)arg0)->obj500);
+    Picture_Create(((LifeContactRow *)arg0)->obj600);
+    ((LifeContactRow *)arg0)->unk700 = 0;
+    Pane_Create(((LifeContactRow *)arg0)->obj710);
+    Picture_Create(((LifeContactRow *)arg0)->obj7F0);
+    ((LifeContactRow *)arg0)->unk8F0 = 0;
+    Picture_Create(((LifeContactRow *)arg0)->obj900);
+    Picture_Create(((LifeContactRow *)arg0)->objA00);
+    Picture_Create(((LifeContactRow *)arg0)->objB00);
+    ((LifeContactRow *)arg0)->unkC00 = 0;
+    ((LifeContactRow *)arg0)->unkC04 = 0;
+    Picture_Create(((LifeContactRow *)arg0)->objC10);
+    ((LifeContactRow *)arg0)->unkD10 = 0;
+    ((LifeContactRow *)arg0)->unk4E4 = 0;
+    ((LifeContactRow *)arg0)->unk4E8 = 0;
+    ((LifeContactRow *)arg0)->unk4EC = 0;
+    ((LifeContactRow *)arg0)->unk4F0 = 0;
+    ((LifeContactRow *)arg0)->unk4F4 = 0;
     return arg0;
 }
 
@@ -373,30 +408,30 @@ extern "C" void *LifeContactRow_Destroy(void *arg0, s32 arg1) {
     VObj483D20 *obj;
     if (arg0 != 0) {
         *(void **)self = ((u8 *)lbl_1_data_13BA28);
-        obj = *(VObj483D20 **)(self + 0xD10);
+        obj = *(VObj483D20 **)((u8 *)&((LifeContactRow *)self)->unkD10);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0xD10) = 0;
+            *(void **)((u8 *)&((LifeContactRow *)self)->unkD10) = 0;
         }
-        obj = *(VObj483D20 **)(self + 0x2C0);
+        obj = *(VObj483D20 **)((u8 *)&((LifeContactRow *)self)->unk2C0);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x2C0) = 0;
+            *(void **)((u8 *)&((LifeContactRow *)self)->unk2C0) = 0;
         }
-        obj = *(VObj483D20 **)(self + 0x3D0);
+        obj = *(VObj483D20 **)((u8 *)&((LifeContactRow *)self)->unk3D0);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x3D0) = 0;
+            *(void **)((u8 *)&((LifeContactRow *)self)->unk3D0) = 0;
         }
-        obj = *(VObj483D20 **)(self + 0x4E0);
+        obj = *(VObj483D20 **)((u8 *)&((LifeContactRow *)self)->unk4E0);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x4E0) = 0;
+            *(void **)((u8 *)&((LifeContactRow *)self)->unk4E0) = 0;
         }
-        obj = *(VObj483D20 **)(self + 0x4F8);
+        obj = *(VObj483D20 **)((u8 *)&((LifeContactRow *)self)->unk4F8);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x4F8) = 0;
+            *(void **)((u8 *)&((LifeContactRow *)self)->unk4F8) = 0;
         }
         for (i = 0; i < 5; i++) {
             off = (u8)i * 4;
@@ -406,28 +441,28 @@ extern "C" void *LifeContactRow_Destroy(void *arg0, s32 arg1) {
                 *(VObj483D20 **)(self + (s32)off + 0x4E4) = 0;
             }
         }
-        obj = *(VObj483D20 **)(self + 0x700);
+        obj = *(VObj483D20 **)((u8 *)&((LifeContactRow *)self)->unk700);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x700) = 0;
+            *(void **)((u8 *)&((LifeContactRow *)self)->unk700) = 0;
         }
-        obj = *(VObj483D20 **)(self + 0x8F0);
+        obj = *(VObj483D20 **)((u8 *)&((LifeContactRow *)self)->unk8F0);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x8F0) = 0;
+            *(void **)((u8 *)&((LifeContactRow *)self)->unk8F0) = 0;
         }
-        Picture_Destroy(self + 0xC10, -1);
-        Picture_Destroy(self + 0xB00, -1);
-        Picture_Destroy(self + 0xA00, -1);
-        Picture_Destroy(self + 0x900, -1);
-        Picture_Destroy(self + 0x7F0, -1);
-        Pane_Destroy(self + 0x710, -1);
-        Picture_Destroy(self + 0x600, -1);
-        Picture_Destroy(self + 0x500, -1);
-        Picture_Destroy(self + 0x3E0, -1);
-        Picture_Destroy(self + 0x2D0, -1);
-        Picture_Destroy(self + 0x1C0, -1);
-        Pane_Destroy(self + 0xE0, -1);
+        Picture_Destroy(((LifeContactRow *)self)->objC10, -1);
+        Picture_Destroy(((LifeContactRow *)self)->objB00, -1);
+        Picture_Destroy(((LifeContactRow *)self)->objA00, -1);
+        Picture_Destroy(((LifeContactRow *)self)->obj900, -1);
+        Picture_Destroy(((LifeContactRow *)self)->obj7F0, -1);
+        Pane_Destroy(((LifeContactRow *)self)->obj710, -1);
+        Picture_Destroy(((LifeContactRow *)self)->obj600, -1);
+        Picture_Destroy(((LifeContactRow *)self)->obj500, -1);
+        Picture_Destroy(((LifeContactRow *)self)->obj3E0, -1);
+        Picture_Destroy(((LifeContactRow *)self)->obj2D0, -1);
+        Picture_Destroy(((LifeContactRow *)self)->obj1C0, -1);
+        Pane_Destroy(((LifeContactRow *)self)->objE0, -1);
         Pane_Destroy(self, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -500,77 +535,77 @@ extern "C" void LifeContactRow_SetContact(void *arg0, void *arg1, u8 arg2) {
         u32 k;
         ((void (*)(void *, s32, s32))SurfBuilder_AddGroup)(((O486 *)self)->p2c0, FILE_mylife_friend, lbl_1_data_13B8D8[0]);
         k = (u8)((u32 (*)(s32))PackedPlayer_GetMainPosition)(((s32 (*)(u16))PlayerTable_GetById)(((u32 (*)(void *))LifeContact_GetId)(((O486 *)self)->pc00)));
-        DFB8(self + 0x900, FILE_mylife_friend, T3_486(k));
-        DFB8(self + 0x500, FILE_mylife_friend, 0x40069BD0);
+        DFB8(((LifeContactRow *)self)->obj900, FILE_mylife_friend, T3_486(k));
+        DFB8(((LifeContactRow *)self)->obj500, FILE_mylife_friend, 0x40069BD0);
     } else if (((s32 (*)(void *))LifeContact_GetKind)(((O486 *)self)->pc00) == 2) {
         u32 r = ((s32 (*)(void *))fn_1_46E358)(((O486 *)self)->pc00);
         u32 sub = (u8)r;
         ((void (*)(void *, s32, s32))SurfBuilder_AddGroup)(((O486 *)self)->p2c0, FILE_mylife_friend, lbl_1_data_13B8D8[(u8)r]);
         i = (u8)((s32 (*)(void *))LifeContact_GetPersonId)(((O486 *)self)->pc00);
         if (i >= 1 && i <= 5) {
-            DFB8(self + 0x900, FILE_mylife_friend, lbl_1_data_13B9C0[0]);
-            DFB8(self + 0x500, FILE_mylife_friend, 0x40069BD0);
+            DFB8(((LifeContactRow *)self)->obj900, FILE_mylife_friend, lbl_1_data_13B9C0[0]);
+            DFB8(((LifeContactRow *)self)->obj500, FILE_mylife_friend, 0x40069BD0);
             if ((s32)i == ((s32 (*)(void))Life_GetAgent)()) {
-                DFB8(self + 0xB00, FILE_mylife_friend, lbl_1_data_13BA18[1]);
+                DFB8(((LifeContactRow *)self)->objB00, FILE_mylife_friend, lbl_1_data_13BA18[1]);
                 f28 = 1;
             }
         } else if (i >= 6 && i <= 11) {
             if (sub == 2) {
-                DFB8(self + 0x900, FILE_mylife_friend, T4_486(i));
-                DFB8(self + 0x500, FILE_mylife_friend, 0x40069B88);
+                DFB8(((LifeContactRow *)self)->obj900, FILE_mylife_friend, T4_486(i));
+                DFB8(((LifeContactRow *)self)->obj500, FILE_mylife_friend, 0x40069B88);
                 f29 = 1;
                 if (((u32 (*)(s32))Life_IsDating)(i) != 0) {
-                    DFB8(self + 0xB00, FILE_mylife_friend, lbl_1_data_13BA18[0]);
+                    DFB8(((LifeContactRow *)self)->objB00, FILE_mylife_friend, lbl_1_data_13BA18[0]);
                     f28 = 1;
                 }
             } else {
-                DFB8(self + 0x900, FILE_mylife_friend, lbl_1_data_13B9C4[0]);
-                DFB8(self + 0x500, FILE_mylife_friend, 0x40069B40);
+                DFB8(((LifeContactRow *)self)->obj900, FILE_mylife_friend, lbl_1_data_13B9C4[0]);
+                DFB8(((LifeContactRow *)self)->obj500, FILE_mylife_friend, 0x40069B40);
                 f29 = 1;
             }
         } else if (i >= 12 && i <= 15) {
-            DFB8(self + 0x900, FILE_mylife_friend, T5_486(i));
-            DFB8(self + 0x500, FILE_mylife_friend, 0x40069C18);
+            DFB8(((LifeContactRow *)self)->obj900, FILE_mylife_friend, T5_486(i));
+            DFB8(((LifeContactRow *)self)->obj500, FILE_mylife_friend, 0x40069C18);
             f27 = 0;
         } else if (i >= 100 && i <= 106) {
             u8 *q = ((u8 *(*)(s32))Life_GetFamilyMember)(i - 100);
             u32 kind = (u8)*(u32 *)q;
             if (kind == 3) {
-                DFB8(self + 0x900, FILE_mylife_friend, lbl_1_data_13B9C4[0]);
+                DFB8(((LifeContactRow *)self)->obj900, FILE_mylife_friend, lbl_1_data_13B9C4[0]);
             } else if (kind == 1) {
-                DFB8(self + 0x900, FILE_mylife_friend, lbl_1_data_13B9C8[q[0x1D]]);
+                DFB8(((LifeContactRow *)self)->obj900, FILE_mylife_friend, lbl_1_data_13B9C8[q[0x1D]]);
                 levelRow486A70(((s32 (*)(void *))LifeContact_GetAge)(((O486 *)self)->pc00));
             } else if (kind == 2) {
-                DFB8(self + 0x900, FILE_mylife_friend, lbl_1_data_13B9DC[q[0x1D]]);
+                DFB8(((LifeContactRow *)self)->obj900, FILE_mylife_friend, lbl_1_data_13B9DC[q[0x1D]]);
                 levelRow486A70(((s32 (*)(void *))LifeContact_GetAge)(((O486 *)self)->pc00));
             } else {
-                ((P486 *)(self + 0x900))->v10(0);
+                ((P486 *)(((LifeContactRow *)self)->obj900))->v10(0);
             }
-            DFB8(self + 0x500, FILE_mylife_friend, 0x40069B40);
+            DFB8(((LifeContactRow *)self)->obj500, FILE_mylife_friend, 0x40069B40);
             f29 = 1;
         } else if (i == 16) {
-            DFB8(self + 0x900, FILE_mylife_friend, 0x40068E40);
-            DFB8(self + 0x500, FILE_mylife_friend, 0x40069BD0);
+            DFB8(((LifeContactRow *)self)->obj900, FILE_mylife_friend, 0x40068E40);
+            DFB8(((LifeContactRow *)self)->obj500, FILE_mylife_friend, 0x40069BD0);
             f27 = 0;
         } else if (i == 21) {
-            DFB8(self + 0x900, FILE_mylife_friend, 0x40069818);
-            DFB8(self + 0x500, FILE_mylife_friend, 0x40069BD0);
+            DFB8(((LifeContactRow *)self)->obj900, FILE_mylife_friend, 0x40069818);
+            DFB8(((LifeContactRow *)self)->obj500, FILE_mylife_friend, 0x40069BD0);
             f27 = 0;
         } else if (i == 20) {
-            DFB8(self + 0x900, FILE_mylife_friend, 0x40068FA8);
-            DFB8(self + 0x500, FILE_mylife_friend, 0x40069BD0);
+            DFB8(((LifeContactRow *)self)->obj900, FILE_mylife_friend, 0x40068FA8);
+            DFB8(((LifeContactRow *)self)->obj500, FILE_mylife_friend, 0x40069BD0);
             f27 = 0;
         } else {
-            ((P486 *)(self + 0x900))->v10(0);
-            DFB8(self + 0x500, FILE_mylife_friend, 0x40069BD0);
+            ((P486 *)(((LifeContactRow *)self)->obj900))->v10(0);
+            DFB8(((LifeContactRow *)self)->obj500, FILE_mylife_friend, 0x40069BD0);
         }
     } else {
         ((void (*)(void *, s32, s32))SurfBuilder_AddGroup)(((O486 *)self)->p2c0, FILE_mylife_friend, lbl_1_data_13B8D8[0]);
-        DFB8(self + 0x500, FILE_mylife_friend, 0x40069BD0);
+        DFB8(((LifeContactRow *)self)->obj500, FILE_mylife_friend, 0x40069BD0);
     }
-    DFB8(self + 0xA00, FILE_mylife_chara, ((s32 (*)(void *))LifeContact_GetFace)(((O486 *)self)->pc00));
-    DFB8(self + 0x1C0, FILE_mylife_friend, ((s32 (*)(void *, s32))SurfBuilder_Build)(((O486 *)self)->p2c0, 1));
-    ((P486 *)(self + 0x3E0))->v10(f27);
+    DFB8(((LifeContactRow *)self)->objA00, FILE_mylife_chara, ((s32 (*)(void *))LifeContact_GetFace)(((O486 *)self)->pc00));
+    DFB8(((LifeContactRow *)self)->obj1C0, FILE_mylife_friend, ((s32 (*)(void *, s32))SurfBuilder_Build)(((O486 *)self)->p2c0, 1));
+    ((P486 *)(((LifeContactRow *)self)->obj3E0))->v10(f27);
     ((O486 *)self)->p4f8->v50(((O486 *)self)->pc00);
     ((void (*)(void *, s32, s32, s32))NumberText_SetValue)(((O486 *)self)->p4e4, ((s32 (*)(void *))LifeContact_GetAge)(((O486 *)self)->pc00), 1, 0);
     {
@@ -600,9 +635,9 @@ extern "C" void LifeContactRow_SetContact(void *arg0, void *arg1, u8 arg2) {
         ((void (*)(void *, s32, s32, s16, s16))SurfBuilder_AddFromFileAt)(((O486 *)self)->p8f0, FILE_mylife_friend,
             *(s32 *)((u8 *)lbl_1_data_13BA10 + f29), b.x * (f32)(u8)j, 0);
     }
-    DFB8(self + 0x600, FILE_mylife_friend, ((s32 (*)(void *, s32))SurfBuilder_Build)(((O486 *)self)->p700, 0));
-    DFB8(self + 0x7F0, FILE_mylife_friend, ((s32 (*)(void *, s32))SurfBuilder_Build)(((O486 *)self)->p8f0, 0));
-    ((void (*)(void *, f32, f32))Pane_SetPosXY)(self + 0x710, a.x + c.x, a.y + c.y);
+    DFB8(((LifeContactRow *)self)->obj600, FILE_mylife_friend, ((s32 (*)(void *, s32))SurfBuilder_Build)(((O486 *)self)->p700, 0));
+    DFB8(((LifeContactRow *)self)->obj7F0, FILE_mylife_friend, ((s32 (*)(void *, s32))SurfBuilder_Build)(((O486 *)self)->p8f0, 0));
+    ((void (*)(void *, f32, f32))Pane_SetPosXY)(((LifeContactRow *)self)->obj710, a.x + c.x, a.y + c.y);
     {
         u32 n = (u8)((s32 (*)(void *))LifeContact_GetTrust)(((O486 *)self)->pc00);
         f32 fn = n;
@@ -610,7 +645,7 @@ extern "C" void LifeContactRow_SetContact(void *arg0, void *arg1, u8 arg2) {
         f32 v = ((s32 (*)(void))Layout_GetHeight)();
         ((void (*)(void *, void *))Pane_SetRect)(self + 0x710, ((void *(*)(void *, f32, f32, f32, f32))Math_SetRect)(&t5, 0.0f, 0.0f, w * (fn / 100.0f) - 1.0f, v));
     }
-    ((P486 *)(self + 0xB00))->v10(f28);
+    ((P486 *)(((LifeContactRow *)self)->objB00))->v10(f28);
     ((P486 *)(self + 0x1C0))->v10(1);
 }
 #pragma fp_contract reset
@@ -620,14 +655,14 @@ extern "C" void LifeContactRow_SetContact(void *arg0, void *arg1, u8 arg2) {
 
 extern "C" void LifeContactRow_SetCannotCall(u8 *arg0, u8 arg1) {
     arg0[0xC04] = arg1;
-    ((Obj48E *)(arg0 + 0xC10))->vf10();
+    ((Obj48E *)(((LifeContactRow *)arg0)->objC10))->vf10();
 }
 
 #pragma cplusplus reset
 
 s32 LifeContactRow_CannotCall(void *);
 s32 LifeContactRow_CannotCall(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0xC04);
+    return ((LifeContactRow *)arg0)->unkC04;
 }
 extern int NumberText_SetAlign();
 // x
@@ -642,27 +677,27 @@ extern "C" void LifeContactRow_Build(void *arg0, void *arg1) {
     V4809E0 v;
     u32 i;
     Math_ClearVec4(&v);
-    ((void (*)(void *, void *))Screen_AttachNode)(self + 0xE0, self);
-    ((void (*)(void *, s32))Pane_SetRoot)(self + 0xE0, 0);
-    ((void (*)(void *, void *))Screen_AttachNode)(self + 0x1C0, self + 0xE0);
-    ((void (*)(void *, s32))Pane_SetRoot)(self + 0x1C0, 0);
-    ((P487 *)(self + 0x1C0))->v10(0);
+    ((void (*)(void *, void *))Screen_AttachNode)(((LifeContactRow *)self)->objE0, self);
+    ((void (*)(void *, s32))Pane_SetRoot)(((LifeContactRow *)self)->objE0, 0);
+    ((void (*)(void *, void *))Screen_AttachNode)(((LifeContactRow *)self)->obj1C0, ((LifeContactRow *)self)->objE0);
+    ((void (*)(void *, s32))Pane_SetRoot)(((LifeContactRow *)self)->obj1C0, 0);
+    ((P487 *)(((LifeContactRow *)self)->obj1C0))->v10(0);
     ((O487 *)self)->p2c0 = ((void *(*)(s32))SurfBuilder_Create)(0xA);
     ((O487 *)self)->p3d0 = ((void *(*)(s32))SurfBuilder_Create)(0xA);
     for (i = 0; i < 9; i++) {
         ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)(((O487 *)self)->p3d0, FILE_mylife_friend, lbl_1_data_13B8F4[(u8)i]);
     }
-    ((void (*)(void *, void *))Screen_AttachNode)(self + 0x2D0, self + 0x1C0);
-    ((void (*)(void *, s32))Pane_SetRoot)(self + 0x2D0, 0);
-    ((void (*)(void *, s32, s32))Picture_Load)(self + 0x2D0, FILE_mylife_friend, (s32)SurfBuilder_Build(((O487 *)self)->p3d0, 1));
+    ((void (*)(void *, void *))Screen_AttachNode)(((LifeContactRow *)self)->obj2D0, ((LifeContactRow *)self)->obj1C0);
+    ((void (*)(void *, s32))Pane_SetRoot)(((LifeContactRow *)self)->obj2D0, 0);
+    ((void (*)(void *, s32, s32))Picture_Load)(((LifeContactRow *)self)->obj2D0, FILE_mylife_friend, (s32)SurfBuilder_Build(((O487 *)self)->p3d0, 1));
     ((O487 *)self)->p4e0 = ((void *(*)(s32))SurfBuilder_Create)(0xA);
     for (i = 0; i < 0x16; i++) {
         ((void (*)(void *, s32, s32))SurfBuilder_AddFromFile)(((O487 *)self)->p4e0, FILE_mylife_friend, lbl_1_data_13B918[(u8)i]);
     }
-    ((void (*)(void *, void *))Screen_AttachNode)(self + 0x3E0, self + 0x1C0);
-    ((void (*)(void *, s32))Pane_SetRoot)(self + 0x3E0, 0);
-    ((void (*)(void *, s32, s32))Picture_Load)(self + 0x3E0, FILE_mylife_friend, (s32)SurfBuilder_Build(((O487 *)self)->p4e0, 1));
-    ((O487 *)self)->p4f8 = ((void * (*)(void *, s32))LifeContactPlate_New)(self + 0x1C0, 1);
+    ((void (*)(void *, void *))Screen_AttachNode)(((LifeContactRow *)self)->obj3E0, ((LifeContactRow *)self)->obj1C0);
+    ((void (*)(void *, s32))Pane_SetRoot)(((LifeContactRow *)self)->obj3E0, 0);
+    ((void (*)(void *, s32, s32))Picture_Load)(((LifeContactRow *)self)->obj3E0, FILE_mylife_friend, (s32)SurfBuilder_Build(((O487 *)self)->p4e0, 1));
+    ((O487 *)self)->p4f8 = ((void * (*)(void *, s32))LifeContactPlate_New)(((LifeContactRow *)self)->obj1C0, 1);
     ((void (*)(void *, s32))Pane_SetRoot)(((O487 *)self)->p4f8, 0);
     {
         V4809E0 t1;
@@ -681,45 +716,45 @@ extern "C" void LifeContactRow_Build(void *arg0, void *arg1) {
         }
         ((void (*)(void *, f32, f32))Pane_SetPosXY)(((O487 *)self)->p4e4[(u8)i], v.x, v.y);
     }
-    ((void (*)(void *, void *))Screen_AttachNode)(self + 0x500, self + 0x1C0);
-    ((void (*)(void *, s32))Pane_SetRoot)(self + 0x500, 0);
-    ((void (*)(void *, void *))Screen_AttachNode)(self + 0x600, self + 0x1C0);
-    ((void (*)(void *, s32))Pane_SetRoot)(self + 0x600, 0);
+    ((void (*)(void *, void *))Screen_AttachNode)(((LifeContactRow *)self)->obj500, ((LifeContactRow *)self)->obj1C0);
+    ((void (*)(void *, s32))Pane_SetRoot)(((LifeContactRow *)self)->obj500, 0);
+    ((void (*)(void *, void *))Screen_AttachNode)(((LifeContactRow *)self)->obj600, ((LifeContactRow *)self)->obj1C0);
+    ((void (*)(void *, s32))Pane_SetRoot)(((LifeContactRow *)self)->obj600, 0);
     ((O487 *)self)->p700 = ((void *(*)(s32))SurfBuilder_Create)(5);
-    ((void (*)(void *, void *))Screen_AttachNode)(self + 0x710, self + 0x1C0);
-    ((void (*)(void *, s32))Pane_SetRoot)(self + 0x710, 0);
-    ((void (*)(void *, s32))Pane_SetClipping)(self + 0x710, 1);
-    ((void (*)(void *, s32))Pane_SetRectTransformed)(self + 0x710, 1);
-    ((void (*)(void *, void *))Screen_AttachNode)(self + 0x7F0, self + 0x710);
-    ((void (*)(void *, s32))Pane_SetRoot)(self + 0x7F0, 0);
+    ((void (*)(void *, void *))Screen_AttachNode)(((LifeContactRow *)self)->obj710, ((LifeContactRow *)self)->obj1C0);
+    ((void (*)(void *, s32))Pane_SetRoot)(((LifeContactRow *)self)->obj710, 0);
+    ((void (*)(void *, s32))Pane_SetClipping)(((LifeContactRow *)self)->obj710, 1);
+    ((void (*)(void *, s32))Pane_SetRectTransformed)(((LifeContactRow *)self)->obj710, 1);
+    ((void (*)(void *, void *))Screen_AttachNode)(((LifeContactRow *)self)->obj7F0, ((LifeContactRow *)self)->obj710);
+    ((void (*)(void *, s32))Pane_SetRoot)(((LifeContactRow *)self)->obj7F0, 0);
     ((O487 *)self)->p8f0 = ((void *(*)(s32))SurfBuilder_Create)(5);
-    ((void (*)(void *, void *))Screen_AttachNode)(self + 0x900, self + 0x1C0);
-    ((void (*)(void *, s32))Pane_SetRoot)(self + 0x900, 0);
+    ((void (*)(void *, void *))Screen_AttachNode)(((LifeContactRow *)self)->obj900, ((LifeContactRow *)self)->obj1C0);
+    ((void (*)(void *, s32))Pane_SetRoot)(((LifeContactRow *)self)->obj900, 0);
     {
         V4809E0 t3;
         ((void (*)(V4809E0 *, s32, s32))SeasonLayout_GetPicturePosition)(&t3, FILE_mylife_friend, 0x40066710);
         Math_CopyVec4_F118(&v, &t3);
     }
-    ((void (*)(void *, f32, f32))Pane_SetPosXY)(self + 0x900, v.x, v.y);
-    ((void (*)(void *, s32))Picture_SetAutoPos)(self + 0x900, 0);
-    ((void (*)(void *, void *))Screen_AttachNode)(self + 0xA00, self + 0x1C0);
-    ((void (*)(void *, s32))Pane_SetRoot)(self + 0xA00, 0);
+    ((void (*)(void *, f32, f32))Pane_SetPosXY)(((LifeContactRow *)self)->obj900, v.x, v.y);
+    ((void (*)(void *, s32))Picture_SetAutoPos)(((LifeContactRow *)self)->obj900, 0);
+    ((void (*)(void *, void *))Screen_AttachNode)(((LifeContactRow *)self)->objA00, ((LifeContactRow *)self)->obj1C0);
+    ((void (*)(void *, s32))Pane_SetRoot)(((LifeContactRow *)self)->objA00, 0);
     {
         V4809E0 t4;
         ((void (*)(V4809E0 *, s32, s32))SeasonLayout_GetPicturePosition)(&t4, FILE_mylife_friend, 0x40066730);
         Math_CopyVec4_F118(&v, &t4);
     }
-    ((void (*)(void *, f32, f32))Pane_SetPosXY)(self + 0xA00, v.x, v.y);
-    ((void (*)(void *, s32))Picture_SetAutoPos)(self + 0xA00, 0);
-    ((void (*)(void *, void *))Screen_AttachNode)(self + 0xB00, self + 0x1C0);
-    ((void (*)(void *, s32))Pane_SetRoot)(self + 0xB00, 0);
-    ((P487 *)(self + 0xB00))->v10(0);
+    ((void (*)(void *, f32, f32))Pane_SetPosXY)(((LifeContactRow *)self)->objA00, v.x, v.y);
+    ((void (*)(void *, s32))Picture_SetAutoPos)(((LifeContactRow *)self)->objA00, 0);
+    ((void (*)(void *, void *))Screen_AttachNode)(((LifeContactRow *)self)->objB00, ((LifeContactRow *)self)->obj1C0);
+    ((void (*)(void *, s32))Pane_SetRoot)(((LifeContactRow *)self)->objB00, 0);
+    ((P487 *)(((LifeContactRow *)self)->objB00))->v10(0);
     ((O487 *)self)->pd10 = ((void *(*)(s32))SurfBuilder_Create)(5);
     ((void (*)(void *, s32, s32))SurfBuilder_AddGroup)(((O487 *)self)->pd10, FILE_mylife_friend, lbl_1_data_13BA20[0]);
-    ((void (*)(void *, void *))Screen_AttachNode)(self + 0xC10, self + 0x1C0);
-    ((void (*)(void *, s32))Pane_SetRoot)(self + 0xC10, 0);
-    ((void (*)(void *, void *))Picture_SetData)(self + 0xC10, ((void * (*)(void *, s32))SurfBuilder_Build)(((O487 *)self)->pd10, 1));
-    ((P487 *)(self + 0xC10))->v10(0);
+    ((void (*)(void *, void *))Screen_AttachNode)(((LifeContactRow *)self)->objC10, ((LifeContactRow *)self)->obj1C0);
+    ((void (*)(void *, s32))Pane_SetRoot)(((LifeContactRow *)self)->objC10, 0);
+    ((void (*)(void *, void *))Picture_SetData)(((LifeContactRow *)self)->objC10, ((void * (*)(void *, s32))SurfBuilder_Build)(((O487 *)self)->pd10, 1));
+    ((P487 *)(((LifeContactRow *)self)->objC10))->v10(0);
 }
 #pragma opt_common_subs reset
 #pragma cplusplus reset
@@ -1086,7 +1121,7 @@ extern void *lbl_1_data_13BA68[];
 void *LifeMatchSetup_Create(void *arg0) {
     PlainScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_13BA68);
-    *(s32 *)((u8 *)arg0 + 0x292C) = 0;
+    *(s32 *)((u8 *)&((LifeMatchSetup *)arg0)->lifeMatch) = 0;
     return arg0;
 }
 
@@ -1100,10 +1135,10 @@ extern void *LifeMatch_New(void *);
 #pragma cplusplus on
 extern "C" void LifeMatchSetup_Release(void *arg0) {
     u8 *self = (u8 *)arg0;
-    VObj488 *o = *(VObj488 **)(self + 0x292C);
+    VObj488 *o = ((VObj488 *)((LifeMatchSetup *)self)->lifeMatch);
     if (o != 0) {
         delete o;
-        *(s32 *)(self + 0x292C) = 0;
+        *(s32 *)((u8 *)&((LifeMatchSetup *)self)->lifeMatch) = 0;
     }
     fn_1_78780(self);
 }
@@ -1293,12 +1328,19 @@ s32 LifeReviewScene_ChooseTalks(struct Obj47F8B4 *arg0) {
     return 1;
 }
 
+typedef struct LifeRoster {
+    /* 0000 */ void *unk0;
+    /* 0004 */ u8 pad4[0x1B80];
+    /* 1B84 */ void *unk1B84;
+    /* 1B88 */ u8 pad1B88[0x8];
+    /* 1B90 */ u8 obj1B90[0x4];
+} LifeRoster;
 extern void *lbl_1_data_13BC18[];
 extern void *SeasonMatchRoster_Create(void *);
 void* LifeRoster_Create(void* arg0) {
     void* result = arg0;
     SeasonMatchRoster_Create(result);
-    M2C_FIELD((s32)result, void**, 0) = ((u8 *)lbl_1_data_13BC18);
+    ((LifeRoster *)result)->unk0 = ((u8 *)lbl_1_data_13BC18);
     return result;
 }
 
@@ -1507,9 +1549,9 @@ s32 LifeRoster_FillAllStars(u8 *arg0) {
     s32 n;
     s32 i;
     n = MatchRoster_FillAllStars();
-    slot = (L488E4C_Slot *)(arg0 + 0x1B90);
+    slot = (L488E4C_Slot *)(((LifeRoster *)arg0)->obj1B90);
     for (i = 0; i < n; i++) {
-        u16 id = Roster_GetSlotPlayerId(*(void **)(arg0 + 0x1B84));
+        u16 id = Roster_GetSlotPlayerId(((LifeRoster *)arg0)->unk1B84);
         if (id == Life_GetPlayerId()) {
             PlayerTable_GetById(id);
             if (Life_IsPitcher() != 0) {
@@ -1541,9 +1583,9 @@ s32 LifeRoster_FillSpringTeam(u8 *arg0, s32 arg1, s32 arg2) {
         return n;
     }
     p = arg0;
-    slot = (L488F2C_Slot *)(arg0 + 0x1B90);
+    slot = (L488F2C_Slot *)(((LifeRoster *)arg0)->obj1B90);
     for (i = 0; i < n; i++) {
-        u16 id = Roster_GetSlotPlayerId(*(void **)(p + 0x1B84));
+        u16 id = Roster_GetSlotPlayerId(((LifeRoster *)p)->unk1B84);
         if (fn_1_48906C(arg0) != 0) {
             slot->busy = 0;
             slot->f3 = 0;

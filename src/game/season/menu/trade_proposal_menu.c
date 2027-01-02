@@ -1137,6 +1137,38 @@ void TradeProposalMenu_New(void *arg0) {
     }
 }
 
+typedef struct TradeProposalMenu {
+    /* 0000 */ u8 pad0[0x2B98];
+    /* 2B98 */ u8 obj2B98[0xC];
+    /* 2BA4 */ s32 unk2BA4;
+    /* 2BA8 */ u8 obj2BA8[0x6C];
+    /* 2C14 */ u8 obj2C14[0x6C];
+    /* 2C80 */ u8 obj2C80[0x180];
+    /* 2E00 */ u8 obj2E00[0x100];
+    /* 2F00 */ s32 unk2F00;
+    /* 2F04 */ void *unk2F04;
+    /* 2F08 */ u8 pad2F08[0x7C];
+    /* 2F84 */ s32 unk2F84;
+    /* 2F88 */ s32 unk2F88;
+    /* 2F8C */ s32 unk2F8C;
+    /* 2F90 */ s32 unk2F90;
+    /* 2F94 */ u8 obj2F94[0x8];
+    /* 2F9C */ s32 unk2F9C;
+    /* 2FA0 */ u8 obj2FA0[0x14];
+    /* 2FB4 */ void *unk2FB4;
+    /* 2FB8 */ void *unk2FB8;
+    /* 2FBC */ s32 unk2FBC;
+    /* 2FC0 */ s32 unk2FC0;
+    /* 2FC4 */ s32 unk2FC4;
+    /* 2FC8 */ void *unk2FC8;
+    /* 2FCC */ void *unk2FCC;
+    /* 2FD0 */ u8 obj2FD0[0x18];
+    /* 2FE8 */ u8 obj2FE8[0x18];
+    /* 3000 */ void *unk3000;
+    /* 3004 */ void *unk3004;
+    /* 3008 */ void *unk3008;
+    /* 300C */ s32 unk300C;
+} TradeProposalMenu;
 extern void *lbl_1_data_15BB98[];
 extern void CpuTrade_Free(void *);
 extern void *CpuTrade_New(void);
@@ -1145,24 +1177,24 @@ extern void *CpuTrade_New(void);
 void *TradeProposalMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_15BB98);
-    *(s32 *)((u8 *)arg0 + 0x2BA4) = -1;
-    __construct_array((u8 *)arg0 + 0x2BA8, ListCursor_Create, ListCursor_Destroy, 0x6C, 2);
-    *(s32 *)((u8 *)arg0 + 0x2F88) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2F8C) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2F90) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2F9C) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2FBC) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2FC0) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2FC4) = 0;
-    *(s32 *)((u8 *)arg0 + 0x3008) = 0;
-    *(s32 *)((u8 *)arg0 + 0x300C) = 0;
-    memset((u8 *)arg0 + 0x2F94, 0, 8);
-    memset((u8 *)arg0 + 0x2FA0, 0, 0x14);
-    memset((u8 *)arg0 + 0x2FB4, 0, 8);
-    memset((u8 *)arg0 + 0x2FC8, 0, 8);
-    memset((u8 *)arg0 + 0x2FD0, 0, 0x18);
-    memset((u8 *)arg0 + 0x2FE8, 0, 0x18);
-    memset((u8 *)arg0 + 0x2C80, 0, 0x280);
+    ((TradeProposalMenu *)arg0)->unk2BA4 = -1;
+    __construct_array(((TradeProposalMenu *)arg0)->obj2BA8, ListCursor_Create, ListCursor_Destroy, 0x6C, 2);
+    ((TradeProposalMenu *)arg0)->unk2F88 = 0;
+    ((TradeProposalMenu *)arg0)->unk2F8C = 0;
+    ((TradeProposalMenu *)arg0)->unk2F90 = 0;
+    ((TradeProposalMenu *)arg0)->unk2F9C = 0;
+    ((TradeProposalMenu *)arg0)->unk2FBC = 0;
+    ((TradeProposalMenu *)arg0)->unk2FC0 = 0;
+    ((TradeProposalMenu *)arg0)->unk2FC4 = 0;
+    *(s32 *)((u8 *)&((TradeProposalMenu *)arg0)->unk3008) = 0;
+    ((TradeProposalMenu *)arg0)->unk300C = 0;
+    memset(((TradeProposalMenu *)arg0)->obj2F94, 0, 8);
+    memset(((TradeProposalMenu *)arg0)->obj2FA0, 0, 0x14);
+    memset((u8 *)&((TradeProposalMenu *)arg0)->unk2FB4, 0, 8);
+    memset((u8 *)&((TradeProposalMenu *)arg0)->unk2FC8, 0, 8);
+    memset(((TradeProposalMenu *)arg0)->obj2FD0, 0, 0x18);
+    memset(((TradeProposalMenu *)arg0)->obj2FE8, 0, 0x18);
+    memset(((TradeProposalMenu *)arg0)->obj2C80, 0, 0x280);
     CpuTrade_New();
     return arg0;
 }
@@ -1173,7 +1205,7 @@ void *TradeProposalMenu_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_15BB98);
         CpuTrade_Free(arg0);
-        __destroy_arr((u8 *)arg0 + 0x2BA8, ListCursor_Destroy, 0x6C, 2);
+        __destroy_arr(((TradeProposalMenu *)arg0)->obj2BA8, ListCursor_Destroy, 0x6C, 2);
         SeasonScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -1240,19 +1272,19 @@ extern "C" void TradeProposalMenu_Release(S66DB58 *self) {
 /* Starts the entrance to the trade proposal screen. */
 extern "C" void TradeProposalMenu_StartEnter(u8 *arg0) {
     fn_1_14348(arg0);
-    (*(VObj64B **)(arg0 + 0x3008))->vf10(0);
+    (((VObj64B *)((TradeProposalMenu *)arg0)->unk3008))->vf10(0);
 }
 
 /* Refreshes the trade proposal screen. */
 extern "C" void TradeProposalMenu_Refresh(u8 *arg0) {
     SeasonScreen_Refresh(arg0);
-    (*(VObj64B **)(arg0 + 0x3008))->vf10(1);
+    (((VObj64B *)((TradeProposalMenu *)arg0)->unk3008))->vf10(1);
 }
 
 /* Starts leaving the trade proposal screen. */
 extern "C" void TradeProposalMenu_StartLeave(u8 *arg0) {
     fn_1_17308(arg0);
-    (*(VObj64B **)(arg0 + 0x3008))->vf10(0);
+    (((VObj64B *)((TradeProposalMenu *)arg0)->unk3008))->vf10(0);
 }
 
 #pragma cplusplus reset
@@ -1340,7 +1372,7 @@ void *SeasonTradeState_CopyRosterSnapshot(void *, void *);
 void TradeProposalMenu_SetStep(void *arg0, s32 arg1) {
     struct TT555A84 tbl;
     struct T555A84 sel;
-    M2C_FIELD(arg0, s32 *, 0x2BA4) = arg1;
+    ((TradeProposalMenu *)arg0)->unk2BA4 = arg1;
     tbl = *(const struct TT555A84 *)states_66D984;
     sel = tbl.t[arg1];
     TradeProposalMenu_InstallStepMethod(arg0, &sel);
@@ -1349,9 +1381,9 @@ void TradeProposalMenu_SetStep(void *arg0, s32 arg1) {
 #pragma cplusplus on
 /* Installs the active trade proposal behavior. */
 extern "C" void TradeProposalMenu_InstallStepMethod(void *__restrict arg0, void *__restrict arg1) {
-    ((struct T555A84 *)((u8 *)arg0 + 0x2B98))->a = ((struct T555A84 *)arg1)->a;
-    ((struct T555A84 *)((u8 *)arg0 + 0x2B98))->b = ((struct T555A84 *)arg1)->b;
-    ((struct T555A84 *)((u8 *)arg0 + 0x2B98))->c = ((struct T555A84 *)arg1)->c;
+    ((struct T555A84 *)(((TradeProposalMenu *)arg0)->obj2B98))->a = ((struct T555A84 *)arg1)->a;
+    ((struct T555A84 *)(((TradeProposalMenu *)arg0)->obj2B98))->b = ((struct T555A84 *)arg1)->b;
+    ((struct T555A84 *)(((TradeProposalMenu *)arg0)->obj2B98))->c = ((struct T555A84 *)arg1)->c;
 }
 #pragma cplusplus reset
 
@@ -1362,44 +1394,44 @@ extern "C" void TradeProposalMenu_InstallStepMethod(void *__restrict arg0, void 
 extern "C" void TradeProposalMenu_HandleOfferEditor(u8 *arg0) {
     V66E0C4 *self = (V66E0C4 *)arg0;
     if (Input_IsNextTabPressed(0) != 0) {
-        (*(V66E0C4 **)((u8 *)self + 0x2FBC))->vf48();
+        (*(V66E0C4 **)((u8 *)&((TradeProposalMenu *)self)->unk2FBC))->vf48();
         TradeProposalMenu_RefreshOffer((u8 *)self);
     } else if (Input_IsPreviousTabPressed(0) != 0) {
-        (*(V66E0C4 **)((u8 *)self + 0x2FBC))->vf44();
+        (*(V66E0C4 **)((u8 *)&((TradeProposalMenu *)self)->unk2FBC))->vf44();
         TradeProposalMenu_RefreshOffer((u8 *)self);
     } else if (Input_IsHelpPressed() != 0) {
         SeasonScreen_OpenHelpOverlay((u8 *)self);
     } else if (Input_IsUpPressed(0) != 0) {
-        ListCursor_SetIndex((u8 *)self + 0x2C14, 7);
+        ListCursor_SetIndex(((TradeProposalMenu *)self)->obj2C14, 7);
         TradeProposalMenu_RefreshTradeCursor((u8 *)self, 0);
         TradeProposalMenu_SetStep((u8 *)self, 1);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsDownPressed(0) != 0) {
-        ListCursor_SetIndex((u8 *)self + 0x2C14, 0);
+        ListCursor_SetIndex(((TradeProposalMenu *)self)->obj2C14, 0);
         TradeProposalMenu_RefreshTradeCursor((u8 *)self, 0);
         TradeProposalMenu_SetStep((u8 *)self, 1);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsLeftPressed(0) != 0) {
-        if (ListCursor_MoveLeft((u8 *)self + 0x2BA8) != 0) {
+        if (ListCursor_MoveLeft(((TradeProposalMenu *)self)->obj2BA8) != 0) {
             TradeProposalMenu_RefreshTradeCursor((u8 *)self, 1);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsRightPressed(0) != 0) {
-        if (ListCursor_MoveRight((u8 *)self + 0x2BA8) != 0) {
+        if (ListCursor_MoveRight(((TradeProposalMenu *)self)->obj2BA8) != 0) {
             TradeProposalMenu_RefreshTradeCursor((u8 *)self, 1);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsAcceptPressed(0) != 0) {
         if (self->vfF8() != 0) {
-            CursorFrame_SetStill((void *)(*(s32 *)((u8 *)self + 0x3008)), 1);
-            YesNoWindow_Open(*(void **)((u8 *)self + 0x300C), 1, 1);
+            CursorFrame_SetStill((void *)(*(s32 *)((u8 *)&((TradeProposalMenu *)self)->unk3008)), 1);
+            YesNoWindow_Open(*(void **)((u8 *)&((TradeProposalMenu *)self)->unk300C), 1, 1);
             TradeProposalMenu_SetStep((u8 *)self, 3);
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
         }
     } else if (Input_IsCancelPressed(0) != 0) {
         Blk66E0C b;
         SeasonTradeState_SetRosterSelection(SeasonTradeState_Get(), -1);
-        b = *(Blk66E0C *)((u8 *)self + 0x2C80);
+        b = *(Blk66E0C *)(((TradeProposalMenu *)self)->obj2C80);
         SeasonTradeState_SetRosterSnapshot(SeasonTradeState_Get(), &b);
         self->vfFC();
         TradeProposalMenu_ReturnToTeamPicker((VObj66EA *)((u8 *)self));
@@ -1477,17 +1509,17 @@ struct VObj66E3 {
 /* Runs the selected trade button, including opening player search when available. */
 extern "C" s32 TradeProposalMenu_HandleTradeButtons(VObj66E3 *arg0) {
     s32 ret = 0;
-    s32 idx = ListCursor_GetIndex((u8 *)arg0 + 0x2BA8);
+    s32 idx = ListCursor_GetIndex(((TradeProposalMenu *)arg0)->obj2BA8);
     if (idx == 0) {
         Blk66E3 b;
         SeasonTradeState_SetRosterSelection(SeasonTradeState_Get(), -1);
-        b = *(Blk66E3 *)((u8 *)arg0 + 0x2C80);
+        b = *(Blk66E3 *)(((TradeProposalMenu *)arg0)->obj2C80);
         SeasonTradeState_SetRosterSnapshot(SeasonTradeState_Get(), &b);
         arg0->vfC0(0x129, 0);
         Screen_SetState(arg0, 7);
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
     } else if (idx == 1) {
-        if (Node_IsVisible(*(void **)((u8 *)arg0 + 0x2F9C)) != 0) {
+        if (Node_IsVisible(*(void **)((u8 *)&((TradeProposalMenu *)arg0)->unk2F9C)) != 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1003);
         } else {
             ret = 1;
@@ -1620,40 +1652,40 @@ extern "C" void TradeProposalMenu_HandleTradeRosterInput(u8 *self)
     s32 v;
     s32 n;
     if (Input_IsNextTabPressed(0) != 0) {
-        (*(M66E500 **)(self + 0x2FBC))->v48();
+        (*(M66E500 **)((u8 *)&((TradeProposalMenu *)self)->unk2FBC))->v48();
         TradeProposalMenu_RefreshOffer(self);
     } else if (Input_IsPreviousTabPressed(0) != 0) {
-        (*(M66E500 **)(self + 0x2FBC))->v44();
+        (*(M66E500 **)((u8 *)&((TradeProposalMenu *)self)->unk2FBC))->v44();
         TradeProposalMenu_RefreshOffer(self);
     } else if (Input_IsHelpPressed() != 0) {
         SeasonScreen_OpenHelpOverlay(self);
     } else if (Input_IsUpPressed(0) != 0) {
-        if (((s32 (*)(void *))ListCursor_MoveUp)(self + 0x2C14) != 0) {
+        if (((s32 (*)(void *))ListCursor_MoveUp)(((TradeProposalMenu *)self)->obj2C14) != 0) {
             TradeProposalMenu_RefreshTradeCursor(self, ListCursor_DidWrap(self + 0x2C14));
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsDownPressed(0) != 0) {
-        if (((s32 (*)(void *))ListCursor_MoveDown)(self + 0x2C14) != 0) {
+        if (((s32 (*)(void *))ListCursor_MoveDown)(((TradeProposalMenu *)self)->obj2C14) != 0) {
             TradeProposalMenu_RefreshTradeCursor(self, ListCursor_DidWrap(self + 0x2C14));
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsLeftPressed(0) != 0) {
-        if (ListCursor_MoveLeft(self + 0x2C14) != 0) {
+        if (ListCursor_MoveLeft(((TradeProposalMenu *)self)->obj2C14) != 0) {
             TradeProposalMenu_RefreshTradeCursor(self, 0);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsRightPressed(0) != 0) {
-        if (ListCursor_MoveRight(self + 0x2C14) != 0) {
+        if (ListCursor_MoveRight(((TradeProposalMenu *)self)->obj2C14) != 0) {
             TradeProposalMenu_RefreshTradeCursor(self, 0);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsDataPressed(0) != 0) {
         PlayerCard_ShowById(self, TradeProposalMenu_GetSelectedRosterPlayer(self));
-    } else if (Input_IsDeletePressed(0) != 0 && *(s32 *)(self + 0x2F00) == 0) {
-        n = ListCursor_GetIndex(self + 0x2C14);
+    } else if (Input_IsDeletePressed(0) != 0 && ((TradeProposalMenu *)self)->unk2F00 == 0) {
+        n = ListCursor_GetIndex(((TradeProposalMenu *)self)->obj2C14);
         row = n / 4;
         idx = n % 4;
-        v = ((s32 *)(self + 0x2F04))[PageArrows_GetIndex((void *)(*(s32 *)(self + 0x2FBC)))];
+        v = ((s32 *)((u8 *)&((TradeProposalMenu *)self)->unk2F04))[PageArrows_GetIndex((void *)(((TradeProposalMenu *)self)->unk2FBC))];
         if (TradeProposalMenu_IsPlayerOfferSlot(self, n) != 0) {
             u16 *e = &((A66E500 *)self)->a[row][idx][v];
             if (*e != 0) {
@@ -1671,20 +1703,20 @@ extern "C" void TradeProposalMenu_HandleTradeRosterInput(u8 *self)
             }
         }
         TradeProposalMenu_RefreshTradeCursor(self, 0);
-    } else if (Input_IsAcceptPressed(0) != 0 && *(s32 *)(self + 0x2F00) == 0) {
-        idx = ListCursor_GetIndex(self + 0x2C14);
+    } else if (Input_IsAcceptPressed(0) != 0 && ((TradeProposalMenu *)self)->unk2F00 == 0) {
+        idx = ListCursor_GetIndex(((TradeProposalMenu *)self)->obj2C14);
         if (TradeProposalMenu_IsPlayerOfferSlot(self, idx) != 0) {
             T66E500 tmp;
             SeasonTradeState_SetRosterSelection(SeasonTradeState_Get(), idx);
-            tmp = *(T66E500 *)(self + 0x2C80);
+            tmp = *(T66E500 *)(((TradeProposalMenu *)self)->obj2C80);
             SeasonTradeState_SetRosterSnapshot(SeasonTradeState_Get(), &tmp);
             ((S66E500 *)self)->vC0(0x117, 0);
             Screen_SetState(self, 7);
         } else {
             idx = idx / 4;
-            SeasonNumberSpinner_RefreshDigitCursor(((void **)(self + 0x3000))[idx]);
+            SeasonNumberSpinner_RefreshDigitCursor(((void **)((u8 *)&((TradeProposalMenu *)self)->unk3000))[idx]);
             other = idx;
-            idx = ((s32 *)(self + 0x2F04))[PageArrows_GetIndex((void *)(*(s32 *)(self + 0x2FBC)))];
+            idx = ((s32 *)((u8 *)&((TradeProposalMenu *)self)->unk2F04))[PageArrows_GetIndex((void *)(((TradeProposalMenu *)self)->unk2FBC))];
             other = !other;
             NumberSpinner_SetValue(*(void **)(self + other * 4 + 0x3000), 0);
             *(s32 *)(self + 0x2E00 + other * 0x80 + idx * 4) = 0;
@@ -1714,11 +1746,11 @@ void TradeProposalMenu_RefreshRosterSelection(void *arg0) {
     s32 PageArrows_GetIndex(void *);
     void TradeProposalMenu_RefreshOffer(void *);
     void TradeProposalMenu_SetStep(void *, s32);
-    s32 i = ListCursor_GetIndex((u8 *)arg0 + 0x2C14) / 4;
+    s32 i = ListCursor_GetIndex(((TradeProposalMenu *)arg0)->obj2C14) / 4;
     s32 j;
-    if (SeasonNumberSpinner_GetEditResult((void *)(((s32 *)((u8 *)arg0 + 0x3000))[i])) != 0) {
-        j = ((s32 *)((u8 *)arg0 + 0x2F04))[PageArrows_GetIndex((void *)M2C_FIELD(arg0, s32 *, 0x2FBC))];
-        ((s32 (*)[32])((u8 *)arg0 + 0x2E00))[i][j] = NumberSpinner_GetValue((void *)(((s32 *)((u8 *)arg0 + 0x3000))[i]));
+    if (SeasonNumberSpinner_GetEditResult((void *)(((s32 *)((u8 *)&((TradeProposalMenu *)arg0)->unk3000))[i])) != 0) {
+        j = ((s32 *)((u8 *)&((TradeProposalMenu *)arg0)->unk2F04))[PageArrows_GetIndex((void *)((TradeProposalMenu *)arg0)->unk2FBC)];
+        ((s32 (*)[32])(((TradeProposalMenu *)arg0)->obj2E00))[i][j] = NumberSpinner_GetValue((void *)(((s32 *)((u8 *)&((TradeProposalMenu *)arg0)->unk3000))[i]));
         TradeProposalMenu_RefreshOffer(arg0);
         TradeProposalMenu_SetStep(arg0, 1);
     }
@@ -1749,12 +1781,12 @@ struct VObj66EA {
 };
 /* Withdraws the pending offer if the player confirms. */
 extern "C" void TradeProposalMenu_FinishWithdrawPrompt(VObj66EA *arg0) {
-    if (YesNoWindow_IsWaiting((void *)(*(s32 *)((u8 *)arg0 + 0x300C))) == 0) {
-        if (YesNoWindow_ReadAnswer((void *)(*(s32 *)((u8 *)arg0 + 0x300C))) != 0) {
+    if (YesNoWindow_IsWaiting((void *)(((TradeProposalMenu *)arg0)->unk300C)) == 0) {
+        if (YesNoWindow_ReadAnswer((void *)(((TradeProposalMenu *)arg0)->unk300C)) != 0) {
             arg0->vf100();
             TradeProposalMenu_ReturnToTeamPicker(arg0);
         } else {
-            CursorFrame_SetStill((void *)(*(s32 *)((u8 *)arg0 + 0x3008)), 0);
+            CursorFrame_SetStill((void *)(*(s32 *)((u8 *)&((TradeProposalMenu *)arg0)->unk3008)), 0);
             TradeProposalMenu_SetStep(arg0, 0);
         }
     }
@@ -1772,7 +1804,7 @@ void TradeProposalMenu_MarkOfferPending(void) {
 extern "C" void TradeProposalMenu_ReturnToTeamPicker(VObj66EA *arg0) {
     Blk66EA b;
     SeasonTradeState_SetRosterSelection(SeasonTradeState_Get(), -1);
-    b = *(Blk66EA *)((u8 *)arg0 + 0x2C80);
+    b = *(Blk66EA *)(((TradeProposalMenu *)arg0)->obj2C80);
     SeasonTradeState_SetRosterSnapshot(SeasonTradeState_Get(), &b);
     arg0->vfC0(0x116, 0);
     Screen_SetState(arg0, 7);
@@ -1781,11 +1813,11 @@ extern "C" void TradeProposalMenu_ReturnToTeamPicker(VObj66EA *arg0) {
 
 /* Gets the player selected in the current trade roster column. */
 u16 TradeProposalMenu_GetSelectedRosterPlayer(u8 *arg0) {
-    s32 i = ListCursor_GetIndex(arg0 + 0x2C14);
+    s32 i = ListCursor_GetIndex(((TradeProposalMenu *)arg0)->obj2C14);
     s32 j;
     if (TradeProposalMenu_IsPlayerOfferSlot(arg0, i) != 0) {
-        j = ((s32 *)(arg0 + 0x2F04))[PageArrows_GetIndex((void *)(*(s32 *)(arg0 + 0x2FBC)))];
-        return ((u16 (*)[3][32])(arg0 + 0x2C80))[i / 4][i % 4][j];
+        j = ((s32 *)((u8 *)&((TradeProposalMenu *)arg0)->unk2F04))[PageArrows_GetIndex((void *)(((TradeProposalMenu *)arg0)->unk2FBC))];
+        return ((u16 (*)[3][32])(((TradeProposalMenu *)arg0)->obj2C80))[i / 4][i % 4][j];
     }
     return 0;
 }
@@ -1910,19 +1942,19 @@ extern "C" void TradeProposalMenu_RefreshTradeCursor(void *self, s32 arg1) {
     s32 idx;
     u8 *arg0 = (u8 *)self;
     if (arg1 != 0) {
-        idx = ListCursor_GetIndex(arg0 + 0x2BA8);
-        CursorFrame_FitPictureFromFile(*(void **)(arg0 + 0x3008), FILE_season_trade, iconPicsA_66D984[idx], 1);
-        CursorFrame_SetKind(*(void **)(arg0 + 0x3008), 0);
-        Pane_SetPos(*(void **)(arg0 + 0x3008), ((void *(*)(void *))Pane_GetPos)(((void **)(arg0 + 0x2F94))[idx]));
+        idx = ListCursor_GetIndex(((TradeProposalMenu *)arg0)->obj2BA8);
+        CursorFrame_FitPictureFromFile(((TradeProposalMenu *)arg0)->unk3008, FILE_season_trade, iconPicsA_66D984[idx], 1);
+        CursorFrame_SetKind(((TradeProposalMenu *)arg0)->unk3008, 0);
+        Pane_SetPos(((TradeProposalMenu *)arg0)->unk3008, ((void *(*)(void *))Pane_GetPos)(((void **)(((TradeProposalMenu *)arg0)->obj2F94))[idx]));
         ((VObj66EA *)arg0)->vf104(0, idx);
         TradeProposalMenu_SetStep(arg0, 0);
     } else {
-        s32 i = ListCursor_GetIndex(arg0 + 0x2C14);
+        s32 i = ListCursor_GetIndex(((TradeProposalMenu *)arg0)->obj2C14);
         if (TradeProposalMenu_IsPlayerOfferSlot(arg0, i) != 0) {
-            CursorFrame_SetKind(*(void **)(arg0 + 0x3008), 0);
+            CursorFrame_SetKind(((TradeProposalMenu *)arg0)->unk3008, 0);
             ((VObj66EA *)arg0)->vf104(1, 0);
         } else {
-            CursorFrame_SetKind(*(void **)(arg0 + 0x3008), 2);
+            CursorFrame_SetKind(((TradeProposalMenu *)arg0)->unk3008, 2);
             ((VObj66EA *)arg0)->vf104(2, 0);
         }
         CursorFrame_FitPictureFromFile(*(void **)(arg0 + 0x3008), FILE_season_trade, cursorPics_66D984[i], 1);
@@ -2020,11 +2052,11 @@ void SeasonTradeState_GetRosterSnapshot(B66F330 *arg0, B66F330 *arg1) {
 #pragma optimize_for_size reset
 void TradeProposalMenu_LockOfferPartner(void *arg0, int arg1, int arg2, void *arg3) {
     u8 *p = arg0;
-    *(s32 *)(p + 0x2F8C) = arg2;
-    *(void **)(p + 0x2F04) = arg3;
-    *(s32 *)(p + 0x2F84) = 1;
-    *(s32 *)(p + 0x2F88) = 0;
-    *(s32 *)(p + 0x2F00) = arg1;
+    ((TradeProposalMenu *)p)->unk2F8C = arg2;
+    ((TradeProposalMenu *)p)->unk2F04 = arg3;
+    ((TradeProposalMenu *)p)->unk2F84 = 1;
+    ((TradeProposalMenu *)p)->unk2F88 = 0;
+    ((TradeProposalMenu *)p)->unk2F00 = arg1;
 }
 s32 TradeOffer_GetMoney(s32, void *);
 typedef struct { u8 pad[0x2C80]; u16 a[3][0x20]; u16 b[3][0x20]; s32 c[0x20]; s32 d[0x20]; } S66F37C;
@@ -2272,7 +2304,7 @@ extern "C" void TradeProposalMenu_BuildTradePanels(void *self_) {
 
 #pragma cplusplus on
 extern "C" void TradeProposalMenu_HideDaysRemaining(u8 *arg0) {
-    (*(Obj66FF00 **)(arg0 + 0x2FC4))->vf10(0);
+    (*(Obj66FF00 **)((u8 *)&((TradeProposalMenu *)arg0)->unk2FC4))->vf10(0);
 }
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -2288,28 +2320,28 @@ extern "C" void TradeProposalMenu_InitTradeSelectors(void *p_) {
     s32 n;
     s32 r;
     u8 *p = (u8 *)p_;
-    ListCursor_InitLine(p + 0x2BA8, *(s32 *)(p + 0x2F8C), 1, 0);
-    ListCursor_SetOrientation(p + 0x2C14, 0);
+    ListCursor_InitLine(((TradeProposalMenu *)p)->obj2BA8, ((TradeProposalMenu *)p)->unk2F8C, 1, 0);
+    ListCursor_SetOrientation(((TradeProposalMenu *)p)->obj2C14, 0);
     fn_1_8216C(p + 0x2C14, 1);
     ListCursor_SetColumns(p + 0x2C14, 4);
     ListCursor_SetCount(p + 0x2C14, 8);
     ListCursor_SetIndex(p + 0x2C14, 0);
     team = Season_GetUserTeam();
-    item = ((s32 *)(p + 0x2F04))[*(s32 *)(p + 0x2F88)];
-    (*(V66FF18 **)(p + 0x2FBC))->vf3C(*(s32 *)(p + 0x2F84));
-    (*(V66FF18 **)(p + 0x2FBC))->vf40(*(s32 *)(p + 0x2F88));
+    item = ((s32 *)((u8 *)&((TradeProposalMenu *)p)->unk2F04))[((TradeProposalMenu *)p)->unk2F88];
+    (*(V66FF18 **)((u8 *)&((TradeProposalMenu *)p)->unk2FBC))->vf3C(((TradeProposalMenu *)p)->unk2F84);
+    (*(V66FF18 **)((u8 *)&((TradeProposalMenu *)p)->unk2FBC))->vf40(((TradeProposalMenu *)p)->unk2F88);
     n = Finance_GetMoney();
-    NumberText_SetValue(*(void **)(p + 0x2FC8), n, 1, 0);
+    NumberText_SetValue(((TradeProposalMenu *)p)->unk2FC8, n, 1, 0);
     if (n >= 0) {
-        NumberText_SetColor(*(void **)(p + 0x2FC8), 4);
+        NumberText_SetColor(((TradeProposalMenu *)p)->unk2FC8, 4);
     } else {
-        NumberText_SetColor(*(void **)(p + 0x2FC8), 1);
+        NumberText_SetColor(((TradeProposalMenu *)p)->unk2FC8, 1);
     }
-    NumberText_SetValue(*(void **)(p + 0x2FCC), Finance_CalcPayroll(), 1, 0);
-    SeasonNumberSpinner_SetValueRange(*(void **)(p + 0x3000), n > 0 ? n : 0, 0);
-    SeasonNumberSpinner_SetValueRange(*(void **)(p + 0x3004), 999999, 0);
-    SeasonTeamCell_SetTeam(*(void **)(p + 0x2FB4), (s32)team, 2, 0);
-    SeasonTeamCell_SetTeam(*(void **)(p + 0x2FB8), (s32)item, 2, 0);
+    NumberText_SetValue(((TradeProposalMenu *)p)->unk2FCC, Finance_CalcPayroll(), 1, 0);
+    SeasonNumberSpinner_SetValueRange(((TradeProposalMenu *)p)->unk3000, n > 0 ? n : 0, 0);
+    SeasonNumberSpinner_SetValueRange(((TradeProposalMenu *)p)->unk3004, 999999, 0);
+    SeasonTeamCell_SetTeam(((TradeProposalMenu *)p)->unk2FB4, (s32)team, 2, 0);
+    SeasonTeamCell_SetTeam(((TradeProposalMenu *)p)->unk2FB8, (s32)item, 2, 0);
     ((V66FF18b *)p)->vfF0();
     TradeProposalMenu_RefreshOffer(p);
     r = (s32)SeasonTradeState_GetRosterSelection((u8 *)SeasonTradeState_Get());

@@ -35,15 +35,26 @@
 
 /* Schedule Maker: 0x60BC bytes. */
 typedef struct ScheduleMaker {
-    u8 pad0[0x4894];
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ u8 obj4[0x2274];
+    /* 2278 */ u8 obj2278[0x2274];
+    /* 44EC */ u8 obj44EC[0x120];
+    /* 460C */ u8 obj460C[0x288];
     /* 4894 */ s32 unk4894;
-    u8 pad4898[0x3F0];
+    /* 4898 */ u8 obj4898[0x3F0];
     /* 4C88 */ s32 unk4C88;
-    u8 pad4C8C[0x90];
+    /* 4C8C */ u8 obj4C8C[0x90];
     /* 4D1C */ s32 unk4D1C;
-    u8 pad4D20[0x48];
+    /* 4D20 */ u8 obj4D20[0x48];
     /* 4D68 */ s32 unk4D68;
-    u8 pad4D6C[0x1348];
+    /* 4D6C */ u8 obj4D6C[0x90];
+    /* 4DFC */ u8 obj4DFC[0x90];
+    /* 4E8C */ u8 obj4E8C[0x30];
+    /* 4EBC */ u8 obj4EBC[0x18];
+    /* 4ED4 */ u8 obj4ED4[0x18];
+    /* 4EEC */ u8 obj4EEC[0x18];
+    /* 4F04 */ u8 obj4F04[0x18];
+    /* 4F1C */ u8 obj4F1C[0x1198];
     /* 60B4 */ s32 unk60B4;
     /* 60B8 */ s32 unk60B8;
 } ScheduleMaker;
@@ -505,38 +516,47 @@ extern void *lbl_1_data_154CF0[];
 /* Prepares the lists of the schedule generator: 245 days and the rounds of each kind. */
 void *ScheduleMaker_Create(void *arg0) {
     *(void **)arg0 = ((unsigned int *)lbl_1_data_154CF0);
-    __construct_array((u8 *)arg0 + 4, (void *)GameList_Create, (void *)GameList_Destroy, 0x24, 0xF5);
-    __construct_array((u8 *)arg0 + 0x2278, (void *)GameList_Create, (void *)GameList_Destroy, 0x24, 0xF5);
-    fn_1_46A96C((u8 *)arg0 + 0x44EC);
-    __construct_array((u8 *)arg0 + 0x460C, (void *)GameList_Create, (void *)GameList_Destroy, 0x24, 0x12);
-    __construct_array((u8 *)arg0 + 0x4898, (void *)GameList_Create, (void *)GameList_Destroy, 0x24, 0x1C);
-    __construct_array((u8 *)arg0 + 0x4C8C, (void *)GameList_Create, (void *)GameList_Destroy, 0x24, 4);
-    __construct_array((u8 *)arg0 + 0x4D20, (void *)GameList_Create, (void *)GameList_Destroy, 0x24, 2);
-    __construct_array((u8 *)arg0 + 0x4D6C, (void *)TeamList_Create, (void *)TeamList_Destroy, 0x18, 6);
-    __construct_array((u8 *)arg0 + 0x4DFC, (void *)TeamList_Create, (void *)TeamList_Destroy, 0x18, 6);
-    __construct_array((u8 *)arg0 + 0x4E8C, (void *)TeamList_Create, (void *)TeamList_Destroy, 0x18, 2);
-    __construct_array((u8 *)arg0 + 0x4EBC, (void *)TeamList_Create, (void *)TeamList_Destroy, 0x18, 2);
-    __construct_array((u8 *)arg0 + 0x4EEC, (void *)TeamList_Create, (void *)TeamList_Destroy, 0x18, 2);
-    TeamList_Create((u8 *)arg0 + 0x4F1C);
-    *(int *)((u8 *)arg0 + 0x60B4) = 0;
+    __construct_array(((ScheduleMaker *)arg0)->obj4, (void *)GameList_Create, (void *)GameList_Destroy, 0x24, 0xF5);
+    __construct_array(((ScheduleMaker *)arg0)->obj2278, (void *)GameList_Create, (void *)GameList_Destroy, 0x24, 0xF5);
+    fn_1_46A96C(((ScheduleMaker *)arg0)->obj44EC);
+    __construct_array(((ScheduleMaker *)arg0)->obj460C, (void *)GameList_Create, (void *)GameList_Destroy, 0x24, 0x12);
+    __construct_array(((ScheduleMaker *)arg0)->obj4898, (void *)GameList_Create, (void *)GameList_Destroy, 0x24, 0x1C);
+    __construct_array(((ScheduleMaker *)arg0)->obj4C8C, (void *)GameList_Create, (void *)GameList_Destroy, 0x24, 4);
+    __construct_array(((ScheduleMaker *)arg0)->obj4D20, (void *)GameList_Create, (void *)GameList_Destroy, 0x24, 2);
+    __construct_array(((ScheduleMaker *)arg0)->obj4D6C, (void *)TeamList_Create, (void *)TeamList_Destroy, 0x18, 6);
+    __construct_array(((ScheduleMaker *)arg0)->obj4DFC, (void *)TeamList_Create, (void *)TeamList_Destroy, 0x18, 6);
+    __construct_array(((ScheduleMaker *)arg0)->obj4E8C, (void *)TeamList_Create, (void *)TeamList_Destroy, 0x18, 2);
+    __construct_array(((ScheduleMaker *)arg0)->obj4EBC, (void *)TeamList_Create, (void *)TeamList_Destroy, 0x18, 2);
+    __construct_array(((ScheduleMaker *)arg0)->obj4EEC, (void *)TeamList_Create, (void *)TeamList_Destroy, 0x18, 2);
+    TeamList_Create(((ScheduleMaker *)arg0)->obj4F1C);
+    *(int *)((u8 *)&((ScheduleMaker *)arg0)->unk60B4) = 0;
     return arg0;
 }
 
 #pragma cplusplus reset
 
+typedef struct GameList {
+    /* 0000 */ u8 pad0[0x1];
+    /* 0001 */ u8 obj1[0x3];
+    /* 0004 */ void *unk4;
+    /* 0008 */ void *unk8;
+    /* 000C */ int unkC;
+    /* 0010 */ u8 pad10[0x10];
+    /* 0020 */ int unk20;
+} GameList;
 #pragma cplusplus on
 void *GameList_Create(void *arg0) {
     *(void **)arg0 = ((unsigned int *)lbl_1_data_154CFC);
-    GameList_CreateEnd((char *)arg0 + 4);
-    *(int *)((char *)arg0 + 0x20) = 0;
+    GameList_CreateEnd((u8 *)&((GameList *)arg0)->unk4);
+    ((GameList *)arg0)->unk20 = 0;
     return arg0;
 }
 void *GameList_CreateEnd(void *arg0) {
     GameList_InitLink(arg0);
     *(void **)arg0 = ((unsigned int *)lbl_1_data_154D08);
-    Schedule_InitGame((char *)arg0 + 0xc, 0x2c, 0x2c, 0);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    Schedule_InitGame((u8 *)&((GameList *)arg0)->unkC, 0x2c, 0x2c, 0);
+    ((GameList *)arg0)->unk8 = arg0;
+    ((GameList *)arg0)->unk4 = arg0;
     return arg0;
 }
 
@@ -546,7 +566,7 @@ void GameList_InitLink(void *arg0) {
 
 int GameList_DestroyGameLink(int arg0, int arg1) {
     if (arg0 != 0) {
-        ScheduleGame_Destroy((s32)((char *)arg0 + 0xc), -1);
+        ScheduleGame_Destroy((s32)((u8 *)&((GameList *)arg0)->unkC), -1);
         GameList_DestroyLink(arg0, 0);
         if (arg1 > 0) {
             GameList_FreeLink((void *)arg0);
@@ -565,9 +585,9 @@ void *GameList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((unsigned int *)lbl_1_data_154CFC);
         GameList_Clear(arg0);
-        *(int *)((char *)arg0 + 8) = 0;
-        *(int *)((char *)arg0 + 0xc) = 0;
-        GameList_DestroyGameLink((s32)((char *)arg0 + 4), -1);
+        *(int *)((u8 *)&((GameList *)arg0)->unk8) = 0;
+        ((GameList *)arg0)->unkC = 0;
+        GameList_DestroyGameLink((s32)((u8 *)&((GameList *)arg0)->unk4), -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -613,19 +633,19 @@ int GameList_AreDifferent(void *arg0, void *arg1) { return *(int *)arg0 != *(int
 /* Puts away the generator of the schedule. */
 void *ScheduleMaker_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        TeamList_Destroy((u8 *)arg0 + 0x4F1C, -1);
-        __destroy_arr((u8 *)arg0 + 0x4EEC, (void *)TeamList_Destroy, 0x18, 2);
-        __destroy_arr((u8 *)arg0 + 0x4EBC, (void *)TeamList_Destroy, 0x18, 2);
-        __destroy_arr((u8 *)arg0 + 0x4E8C, (void *)TeamList_Destroy, 0x18, 2);
-        __destroy_arr((u8 *)arg0 + 0x4DFC, (void *)TeamList_Destroy, 0x18, 6);
-        __destroy_arr((u8 *)arg0 + 0x4D6C, (void *)TeamList_Destroy, 0x18, 6);
-        __destroy_arr((u8 *)arg0 + 0x4D20, (void *)GameList_Destroy, 0x24, 2);
-        __destroy_arr((u8 *)arg0 + 0x4C8C, (void *)GameList_Destroy, 0x24, 4);
-        __destroy_arr((u8 *)arg0 + 0x4898, (void *)GameList_Destroy, 0x24, 0x1C);
-        __destroy_arr((u8 *)arg0 + 0x460C, (void *)GameList_Destroy, 0x24, 0x12);
-        fn_1_46A9A8((u8 *)arg0 + 0x44EC, -1);
-        __destroy_arr((u8 *)arg0 + 0x2278, (void *)GameList_Destroy, 0x24, 0xF5);
-        __destroy_arr((u8 *)arg0 + 4, (void *)GameList_Destroy, 0x24, 0xF5);
+        TeamList_Destroy(((ScheduleMaker *)arg0)->obj4F1C, -1);
+        __destroy_arr(((ScheduleMaker *)arg0)->obj4EEC, (void *)TeamList_Destroy, 0x18, 2);
+        __destroy_arr(((ScheduleMaker *)arg0)->obj4EBC, (void *)TeamList_Destroy, 0x18, 2);
+        __destroy_arr(((ScheduleMaker *)arg0)->obj4E8C, (void *)TeamList_Destroy, 0x18, 2);
+        __destroy_arr(((ScheduleMaker *)arg0)->obj4DFC, (void *)TeamList_Destroy, 0x18, 6);
+        __destroy_arr(((ScheduleMaker *)arg0)->obj4D6C, (void *)TeamList_Destroy, 0x18, 6);
+        __destroy_arr(((ScheduleMaker *)arg0)->obj4D20, (void *)GameList_Destroy, 0x24, 2);
+        __destroy_arr(((ScheduleMaker *)arg0)->obj4C8C, (void *)GameList_Destroy, 0x24, 4);
+        __destroy_arr(((ScheduleMaker *)arg0)->obj4898, (void *)GameList_Destroy, 0x24, 0x1C);
+        __destroy_arr(((ScheduleMaker *)arg0)->obj460C, (void *)GameList_Destroy, 0x24, 0x12);
+        fn_1_46A9A8(((ScheduleMaker *)arg0)->obj44EC, -1);
+        __destroy_arr(((ScheduleMaker *)arg0)->obj2278, (void *)GameList_Destroy, 0x24, 0xF5);
+        __destroy_arr(((ScheduleMaker *)arg0)->obj4, (void *)GameList_Destroy, 0x24, 0xF5);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -695,8 +715,8 @@ void ScheduleMaker_Init(void *__restrict arg0)
             TeamList_Shuffle(arg0, (u8 *)arg0 + 0x4E8C + i * 0x18, TeamList_CountTeams((u8 *)arg0 + 0x4E8C + i * 0x18));
             TeamList_Copy((u8 *)arg0 + 0x4EBC + i * 0x18, (u8 *)arg0 + 0x4E8C + i * 0x18);
         }
-        TeamList_Copy((u8 *)arg0 + 0x4EEC, (u8 *)arg0 + 0x4E8C);
-        TeamList_Copy((u8 *)arg0 + 0x4F04, (u8 *)arg0 + 0x4ED4);
+        TeamList_Copy(((ScheduleMaker *)arg0)->obj4EEC, ((ScheduleMaker *)arg0)->obj4E8C);
+        TeamList_Copy(((ScheduleMaker *)arg0)->obj4F04, ((ScheduleMaker *)arg0)->obj4ED4);
 }
 
 #pragma opt_loop_invariants reset
@@ -763,7 +783,7 @@ void ScheduleMaker_MoveDays(void *self) {
     s32 q;
     s = (S607DA0 *)self;
     fn_1_46A96C(c);
-    x = ScheduleMaker_CalcDay(*(s32 *)((u8 *)s + 0x60B8) + 0xF, 0, 1);
+    x = ScheduleMaker_CalcDay(((ScheduleMaker *)s)->unk60B8 + 0xF, 0, 1);
     for (k = 0; k < 0x1B; k++) {
         u32 r = ScheduleMaker_CalcDay(k, 0, 0);
         if (r != (u32)x && GameList_IsEmpty(&s->r[r]) != 0) {
@@ -827,7 +847,7 @@ s32 GameList_IsEmpty(void *arg0) {
 }
 
 s32 GameList_GetCount(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x20);
+    return ((s32)((GameList *)arg0)->unk20);
 }
 
 void fn_1_46D79C(void *);
@@ -880,11 +900,11 @@ void GameList_Add(void *list, void *arg) {
     if (built != 0) {
         ScheduleGame_Destroy((s32)tmp, -1);
     }
-    *(void **)((char *)node + 4) = *(void **)((char *)list + 8);
-    *(void **)((char *)node + 8) = (char *)list + 4;
-    *(void **)((char *)*(void **)((char *)list + 8) + 8) = node;
-    *(void **)((char *)list + 8) = node;
-    *(s32 *)((char *)list + 0x20) += 1;
+    *(void **)((char *)node + 4) = ((GameList *)list)->unk8;
+    *(void **)((char *)node + 8) = (u8 *)&((GameList *)list)->unk4;
+    *(void **)((char *)((GameList *)list)->unk8 + 8) = node;
+    ((GameList *)list)->unk8 = node;
+    *(s32 *)((u8 *)&((GameList *)list)->unk20) += 1;
 }
 
 void *GameList_CreateLink(void *, void *);
@@ -896,7 +916,7 @@ void GameList_CopyGame(void *__restrict arg0, void *__restrict arg1) {
     ((s32 *)arg0)[2] = ((s32 *)arg1)[2];
     ((s32 *)arg0)[3] = ((s32 *)arg1)[3];
 }
-void *GameList_CreateLink(void *arg0, void *arg1) { GameList_InitLink(arg0); *(void **)arg0 = (void *)((unsigned int *)lbl_1_data_154D08); GameList_CopyGame((char *)arg0 + 0xc, arg1); *(void **)((char *)arg0 + 8) = arg0; *(void **)((char *)arg0 + 4) = arg0; return arg0; }
+void *GameList_CreateLink(void *arg0, void *arg1) { GameList_InitLink(arg0); *(void **)arg0 = (void *)((unsigned int *)lbl_1_data_154D08); GameList_CopyGame((u8 *)&((GameList *)arg0)->unkC, arg1); ((GameList *)arg0)->unk8 = arg0; ((GameList *)arg0)->unk4 = arg0; return arg0; }
 
 #pragma cplusplus on
 extern "C" void *GameList_MoveNext(void *arg0) {
@@ -1063,9 +1083,9 @@ void ScheduleMaker_DrawRivals(void *self) {
     u8 x[0x18];
     u8 y[0x18];
     GameList_Create(list);
-    TeamList_CreateCopy(x, arg0 + 0x4EEC);
-    TeamList_CreateCopy(y, arg0 + 0x4F04);
-    TeamList_Clear(arg0 + 0x4F1C);
+    TeamList_CreateCopy(x, ((ScheduleMaker *)arg0)->obj4EEC);
+    TeamList_CreateCopy(y, ((ScheduleMaker *)arg0)->obj4F04);
+    TeamList_Clear(((ScheduleMaker *)arg0)->obj4F1C);
     ScheduleMaker_PairRivals(a, (int)arg0, (int)x, (int)y);
     GameList_AddRealGames(list, a);
     ScheduleMaker_PairLists(b, arg0, x, y);
@@ -1076,10 +1096,10 @@ void ScheduleMaker_DrawRivals(void *self) {
     ScheduleMaker_PairLeftOvers(c, arg0, arg0 + 0x4F1C);
     GameList_AddRealGames(list, c);
     GameList_RemoveRepeatedTeams(list);
-    GameList_Copy(arg0 + *(s32 *)(arg0 + 0x4D68) * 0x24 + 0x4D20, list);
+    GameList_Copy(arg0 + ((ScheduleMaker *)arg0)->unk4D68 * 0x24 + 0x4D20, list);
     GameList_SwapSides(list);
-    GameList_Copy(arg0 + *(s32 *)(arg0 + 0x4D68) * 0x24 + 0x4D44, list);
-    *(s32 *)(arg0 + 0x4D68) = *(s32 *)(arg0 + 0x4D68) + 1;
+    GameList_Copy(arg0 + ((ScheduleMaker *)arg0)->unk4D68 * 0x24 + 0x4D44, list);
+    ((ScheduleMaker *)arg0)->unk4D68 = ((ScheduleMaker *)arg0)->unk4D68 + 1;
     GameList_Destroy(c, -1);
     GameList_Destroy(a, -1);
     TeamList_Destroy(y, -1);
@@ -1124,8 +1144,8 @@ void ScheduleMaker_DrawInterleague(void * s_) {
     TeamList_Create(&p);
     TeamList_Create(&q);
     GameList_Clear(&a);
-    TeamList_Clear(s + 0x4F1C);
-    ScheduleMaker_PairLeagues(&c, s, s + 0x4EEC, s + 0x4F04);
+    TeamList_Clear(((ScheduleMaker *)s)->obj4F1C);
+    ScheduleMaker_PairLeagues(&c, s, ((ScheduleMaker *)s)->obj4EEC, ((ScheduleMaker *)s)->obj4F04);
     GameList_Copy(&a, &c);
     GameList_Destroy(&c, -1);
     ScheduleMaker_PairLeftOvers(&d, s, s + 0x4F1C);
@@ -1133,7 +1153,7 @@ void ScheduleMaker_DrawInterleague(void * s_) {
     GameList_Destroy(&d, -1);
     GameList_AddRealGames(&a, &b);
     GameList_RemoveRepeatedTeams(&a);
-    GameList_Copy(s + 0x4C8C + *(s32 *)(s + 0x4D1C) * 0x24, &a);
+    GameList_Copy(s + 0x4C8C + ((ScheduleMaker *)s)->unk4D1C * 0x24, &a);
     GameList_GetFirst(&it, &a);
     while (GameList_GetEnd(&end, &a), GameList_AreDifferent(&it, &end)) {
         k = Schedule_GetGameTeam((s32 *)GameList_GetEntry(&it), 0);
@@ -1155,8 +1175,8 @@ void ScheduleMaker_DrawInterleague(void * s_) {
     GameList_AddRealGames(&a, &b);
     GameList_RemoveRepeatedTeams(&a);
     GameList_SwapSides(&a);
-    GameList_Copy(s + 0x4CD4 + *(s32 *)(s + 0x4D1C) * 0x24, &a);
-    *(s32 *)(s + 0x4D1C) += 1;
+    GameList_Copy(s + 0x4CD4 + ((ScheduleMaker *)s)->unk4D1C * 0x24, &a);
+    ((ScheduleMaker *)s)->unk4D1C += 1;
     TeamList_Destroy(&q, -1);
     TeamList_Destroy(&p, -1);
     GameList_Destroy(&b, -1);
@@ -1173,8 +1193,8 @@ void ScheduleMaker_DrawLeague(void *self) {
     u8 b[0x24];
     u8 a[0x24];
     GameList_Create(list);
-    q = arg0 + 0x4EBC;
-    p = arg0 + 0x4E8C;
+    q = ((ScheduleMaker *)arg0)->obj4EBC;
+    p = ((ScheduleMaker *)arg0)->obj4E8C;
     for (i = 0; i < 2; i++, q += 0x18, p += 0x18) {
         TeamList_Clear(arg0 + 0x4F1C);
         ScheduleMaker_PairLists(b, arg0, p, q);
@@ -1186,10 +1206,10 @@ void ScheduleMaker_DrawLeague(void *self) {
         GameList_Destroy(b, -1);
     }
     GameList_RemoveRepeatedTeams(list);
-    GameList_Copy(arg0 + *(s32 *)(arg0 + 0x4C88) * 0x24 + 0x4898, list);
+    GameList_Copy(arg0 + ((ScheduleMaker *)arg0)->unk4C88 * 0x24 + 0x4898, list);
     GameList_SwapSides(list);
-    GameList_Copy(arg0 + *(s32 *)(arg0 + 0x4C88) * 0x24 + 0x4A90, list);
-    *(s32 *)(arg0 + 0x4C88) = *(s32 *)(arg0 + 0x4C88) + 1;
+    GameList_Copy(arg0 + ((ScheduleMaker *)arg0)->unk4C88 * 0x24 + 0x4A90, list);
+    ((ScheduleMaker *)arg0)->unk4C88 = ((ScheduleMaker *)arg0)->unk4C88 + 1;
     GameList_Destroy(list, -1);
 }
 
@@ -1220,10 +1240,10 @@ void ScheduleMaker_DrawDivision(void *self) {
         GameList_Destroy(a, -1);
     }
     GameList_RemoveRepeatedTeams(list);
-    GameList_Copy(arg0 + *(s32 *)(arg0 + 0x4894) * 0x24 + 0x460C, list);
+    GameList_Copy(arg0 + ((ScheduleMaker *)arg0)->unk4894 * 0x24 + 0x460C, list);
     GameList_SwapSides(list);
-    GameList_Copy(arg0 + *(s32 *)(arg0 + 0x4894) * 0x24 + 0x4750, list);
-    *(s32 *)(arg0 + 0x4894) = *(s32 *)(arg0 + 0x4894) + 1;
+    GameList_Copy(arg0 + ((ScheduleMaker *)arg0)->unk4894 * 0x24 + 0x4750, list);
+    ((ScheduleMaker *)arg0)->unk4894 = ((ScheduleMaker *)arg0)->unk4894 + 1;
     GameList_Destroy(list, -1);
 }
 
@@ -1541,7 +1561,7 @@ extern "C" void ScheduleMaker_SortDays(void *arg0) {
     u8 *list;
     s32 n;
     s32 j;
-    list = (u8 *)arg0 + 4;
+    list = ((ScheduleMaker *)arg0)->obj4;
     for (i = 0; i < 0xF5; i++, list += 0x24) {
         n = GameList_GetCount(list);
         buf = (SortEntry609AC4 *)__construct_new_array(Memory_NewArray(n * 16 + 0x10), (void *)ScheduleGame_Create, (void *)ScheduleGame_Destroy, 16, n);
@@ -1632,7 +1652,7 @@ void ScheduleMaker_AddAllGames(void *arg0) {
     u8 *p;
     u32 i;
     memset(buf, 0, 0x80);
-    p = (u8 *)arg0 + 0x2278;
+    p = ((ScheduleMaker *)arg0)->obj2278;
     for (i = 0; i < 0xF5; i++, p += 0x24) {
         for (GameList_GetFirst(&it, p); GameList_GetEnd(&end, p), GameList_AreDifferent(&it, &end); GameList_MoveNext(&it)) {
             b = Schedule_GetGameTeam(GameList_GetEntry(&it), 1);
@@ -1720,8 +1740,8 @@ void *GameList_CreateCopy(void *arg0, void *arg1) {
     void *begin;
     void *end;
     *(void **)arg0 = ((unsigned int *)lbl_1_data_154CFC);
-    GameList_CreateEnd((char *)arg0 + 4);
-    *(int *)((char *)arg0 + 0x20) = 0;
+    GameList_CreateEnd((u8 *)&((GameList *)arg0)->unk4);
+    ((GameList *)arg0)->unk20 = 0;
     GameList_GetFirst(&begin, arg1);
     while ((GameList_GetEnd(&end, arg1), GameList_AreDifferent(&begin, &end))) {
         GameList_Add(arg0, GameList_GetEntry(&begin));
@@ -1750,7 +1770,7 @@ void ScheduleMaker_ClearTeams(void *arg0) {
         p += 0x18;
         q += 0x18;
     }
-    TeamList_Clear((char *)arg0 + 0x4F1C);
+    TeamList_Clear(((ScheduleMaker *)arg0)->obj4F1C);
 }
 
 void WeekList_Clear(void *arg0);
@@ -1759,7 +1779,7 @@ void WeekList_Clear(void *arg0);
 void ScheduleMaker_ClearRounds(void *arg0) {
     char *p;
     u32 i, j, k, l;
-    WeekList_Clear((char *)arg0 + 0x44EC);
+    WeekList_Clear(((ScheduleMaker *)arg0)->obj44EC);
     for (i = 0; i < 2; i++) {
         p = (char *)arg0 + 0x460C + i * 0x144;
         for (j = 0; j < 9; j++) {
@@ -1853,7 +1873,7 @@ s32 GameList_GetNextLink(void *arg0) {
 }
 
 void *GameList_GetLinkValue(void *arg0) {
-    return (char *)arg0 + 0xC;
+    return (u8 *)&((GameList *)arg0)->unkC;
 }
 
 int GameList_DestroyLink(int arg0, int arg1) {
@@ -1890,9 +1910,13 @@ extern "C" void SeasonFileLoader_Update(Obj60A7B0 *arg0) {
 }
 #pragma cplusplus reset
 
+typedef struct SeasonFileLoader {
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ s32 unk38;
+} SeasonFileLoader;
 void SeasonFileLoader_End(void *arg0) {
     FileLoader_ReleaseList(Engine_GetFiles(), ((u8 *)gSeasonFileIds));
-    *(s32 *)((u8 *)arg0 + 0x38) = 0;
+    ((SeasonFileLoader *)arg0)->unk38 = 0;
 }
 
 void SeasonFileLoader_Idle(void) {}
@@ -1900,22 +1924,22 @@ void SeasonFileLoader_Idle(void) {}
 extern void FileLoader_RequestList(void *, void *);
 void SeasonFileLoader_RequestFiles(void *arg0) {
     FileLoader_RequestList(Engine_GetFiles(), ((u8 *)gSeasonFileIds));
-    M2C_FIELD(arg0, s32 *, 0x38) = 2;
+    ((SeasonFileLoader *)arg0)->unk38 = 2;
 }
 
 void SeasonFileLoader_WaitFiles(void *arg0) {
     if (FileLoader_AreLoaded(Engine_GetFiles(), ((u8 *)gSeasonFileIds)) != 0) {
-        *(s32 *)((u8 *)arg0 + 0x38) = 0;
+        ((SeasonFileLoader *)arg0)->unk38 = 0;
     }
 }
 
 void SeasonFileLoader_ReleaseFiles(void *arg0) {
     FileLoader_ReleaseList(Engine_GetFiles(), ((u8 *)gSeasonFileIds));
-    *(s32 *)((u8 *)arg0 + 0x38) = 0;
+    ((SeasonFileLoader *)arg0)->unk38 = 0;
 }
 
 void SeasonFileLoader_Load(void *arg0) {
-    *(s32 *)((u8 *)arg0 + 0x38) = 1;
+    ((SeasonFileLoader *)arg0)->unk38 = 1;
 }
 
 extern void *ModeMatch_Create(void *);
@@ -1930,7 +1954,7 @@ s32 SeasonFileLoader_IsLoading(s32 *arg0) {
 }
 
 void SeasonFileLoader_Unload(void *arg0) {
-    *(s32 *)((u8 *)arg0 + 0x38) = 3;
+    ((SeasonFileLoader *)arg0)->unk38 = 3;
 }
 
 /* Prepares the part that answers a match about the season being played. */
@@ -2411,14 +2435,22 @@ void SeasonMatch_PutUserFirst(void *arg0, void *arg1, void **arg2) {
     }
 }
 
+typedef struct LeaderEntry {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ s32 unk10;
+    /* 0014 */ s32 unk14;
+} LeaderEntry;
 void *LeaderEntry_Init(void *arg0) {
     u8 *p = (u8 *)arg0;
     *(u16 *)p = 0;
-    *(s32 *)(p + 4) = 0;
-    *(s32 *)(p + 8) = 0x11;
-    *(s32 *)(p + 0xC) = 0x2C;
-    *(s32 *)(p + 0x10) = 0;
-    *(s32 *)(p + 0x14) = 0;
+    ((LeaderEntry *)p)->unk4 = 0;
+    ((LeaderEntry *)p)->unk8 = 0x11;
+    ((LeaderEntry *)p)->unkC = 0x2C;
+    ((LeaderEntry *)p)->unk10 = 0;
+    ((LeaderEntry *)p)->unk14 = 0;
     return arg0;
 }
 
@@ -2426,17 +2458,17 @@ extern void *lbl_1_data_154E20[];
 void LeaderEntry_Set(void *arg0, u16 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     u8 *p = (u8 *)arg0;
     *(u16 *)p = arg1;
-    *(s32 *)(p + 4) = arg2;
-    *(s32 *)(p + 8) = arg3;
-    *(s32 *)(p + 0xC) = arg4;
-    *(s32 *)(p + 0x10) = arg5;
-    *(s32 *)(p + 0x14) = arg6;
+    ((LeaderEntry *)p)->unk4 = arg2;
+    ((LeaderEntry *)p)->unk8 = arg3;
+    ((LeaderEntry *)p)->unkC = arg4;
+    ((LeaderEntry *)p)->unk10 = arg5;
+    ((LeaderEntry *)p)->unk14 = arg6;
 }
 
 /* Passes a place of the leaders to the format of the season's lists. */
 void LeaderEntry_CopyTo(void *arg0, void *arg1) {
     SeasonPlayerRecord_SetPlayerId(arg1, (void *)(*(u16 *)arg0));
-    *(u16 *)((u8 *)arg1 + 0x1C) = *(s32 *)((u8 *)arg0 + 0x10);
+    *(u16 *)((u8 *)arg1 + 0x1C) = ((LeaderEntry *)arg0)->unk10;
 }
 
 /* Prepares the lists of leaders of both leagues in ten statistics. */
@@ -2446,11 +2478,23 @@ void *LeaderBoard_Create(void *arg0) {
     return arg0;
 }
 
+typedef struct LeaderList {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ u8 obj10[0x4];
+    /* 0014 */ void *unk14;
+    /* 0018 */ void *unk18;
+    /* 001C */ u8 pad1C[0x5F0];
+    /* 060C */ u8 obj60C[0x10];
+    /* 061C */ void *unk61C;
+} LeaderList;
 extern void *lbl_1_data_154E2C[];
 extern void *LeaderList_Init(void *);
 void *LeaderList_Create(void *arg0) {
     u32 *data = ((u32 *)lbl_1_data_154E2C);
-    *(void **)((u8 *)arg0 + 0x61C) = data;
+    ((LeaderList *)arg0)->unk61C = data;
     LeaderList_Init(arg0);
     return arg0;
 }
@@ -2734,7 +2778,7 @@ int LeaderList_ArePositionsDifferent(void *arg0, void *arg1) {
 }
 
 int LeaderList_ArePositionsEqual(void *arg0, void *arg1) {
-    u32 first = *(u32 *)((u8 *)arg0 + 4);
+    u32 first = ((u32)((LeaderList *)arg0)->unk4);
     int result = 0;
     if (first == *(u32 *)((u8 *)arg1 + 4) &&
         *(u32 *)arg0 == *(u32 *)arg1) {
@@ -2748,8 +2792,8 @@ void LeaderList_GetFirstPosition(void *arg0, u32 arg1) {
 }
 
 void LeaderList_SetPosition(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
+    ((LeaderList *)arg0)->unk0 = arg1;
+    ((LeaderList *)arg0)->unk4 = arg2;
 }
 
 extern s32 LeaderList_GetCount();
@@ -2766,7 +2810,7 @@ extern void *LeaderList_FindEntry(void *, void *);
 void *LeaderList_GetEntryAtPosition();
 void *LeaderList_GetEntryAtPosition(void *arg0) {
     register void *base = arg0;
-    register void *field = *(void **)((u8 *)arg0 + 4);
+    register void *field = *(void **)((u8 *)&((LeaderList *)arg0)->unk4);
     register void *value = *(void **)base;
     return LeaderList_FindEntry(field, value);
 }
@@ -2825,7 +2869,7 @@ void *LeaderList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    LeaderList_InitBlock((char *)arg0 + 0x10);
+    LeaderList_InitBlock(((LeaderList *)arg0)->obj10);
     return arg0;
 }
 
@@ -2835,9 +2879,9 @@ void *LeaderList_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_154E38);
         LeaderList_Clear(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        LeaderList_DestroyBlock((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((LeaderList *)arg0)->unk18) + 4) = 0;
+        *(int *)((u8 *)&((LeaderList *)arg0)->unk18) = 0;
+        LeaderList_DestroyBlock(((LeaderList *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -2846,10 +2890,10 @@ void *LeaderList_DestroyBase(void *arg0, int arg1) {
 void LeaderEntry_Copy(void *, void *);
 int LeaderList_AddBlock(void *);
 int LeaderList_AddEntry(void *arg0, void *arg1) {
-    LeaderEntry_Copy((char *)*(void **)((char *)arg0 + 0x18) + *(s32 *)((char *)arg0 + 0xc) * 0x18 + 12, arg1);
-    *(s32 *)((char *)arg0 + 4) += 1;
-    *(s32 *)((char *)arg0 + 0xc) += 1;
-    if (*(s32 *)((char *)arg0 + 0xc) >= 0x40) {
+    LeaderEntry_Copy((char *)((LeaderList *)arg0)->unk18 + ((LeaderList *)arg0)->unkC * 0x18 + 12, arg1);
+    ((LeaderList *)arg0)->unk4 += 1;
+    ((LeaderList *)arg0)->unkC += 1;
+    if (((LeaderList *)arg0)->unkC >= 0x40) {
         LeaderList_AddBlock(arg0);
     }
     return 1;
@@ -2858,7 +2902,7 @@ int LeaderList_AddEntry(void *arg0, void *arg1) {
 void *LeaderList_FindEntry(void *arg0, void *arg1) {
     u32 count = (u32)arg1 >> 6;
     u32 index = (u32)arg1 & 0x3F;
-    void *node = (char *)arg0 + 0x10;
+    void *node = ((LeaderList *)arg0)->obj10;
     u32 i;
     for (i = 0; i < count; i++) {
         node = *(void **)((char *)node + 4);
@@ -2875,17 +2919,17 @@ int LeaderList_ReadCount(int* arg0) { return arg0[1]; }
 #pragma cplusplus on
 extern "C" int LeaderList_Clear(void *arg0) {
     V5F875C *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(V5F875C **)((char *)arg0 + 0x14);
+    *(s32 *)(((char *)((LeaderList *)arg0)->unk18) + 4) = 0;
+    *(s32 *)((u8 *)&((LeaderList *)arg0)->unk18) = 0;
+    p = ((V5F875C *)((LeaderList *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((LeaderList *)arg0)->unk18 = ((LeaderList *)arg0)->obj10;
+    ((LeaderList *)arg0)->unk14 = ((LeaderList *)arg0)->obj10;
+    ((LeaderList *)arg0)->unk4 = 0;
+    ((LeaderList *)arg0)->unk8 = 1;
+    ((LeaderList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -2898,12 +2942,12 @@ int LeaderList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)node + 8) = ((LeaderList *)arg0)->unk18;
+    *(void **)((char *)node + 4) = ((LeaderList *)arg0)->obj10;
+    *(void **)((char *)((LeaderList *)arg0)->unk18 + 4) = node;
+    ((LeaderList *)arg0)->unk18 = node;
+    ((LeaderList *)arg0)->unk8 += 1;
+    ((LeaderList *)arg0)->unkC = 0;
     return 1;
 }
 
@@ -2924,21 +2968,21 @@ void *LeaderList_InitBlock(void *arg0) {
         LeaderEntry_Init(p);
         p += 0x18;
     } while (p < end);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    *(void **)((u8 *)&((LeaderList *)arg0)->unk8) = arg0;
+    *(void **)((u8 *)&((LeaderList *)arg0)->unk4) = arg0;
     return arg0;
 }
 
 #pragma cplusplus on
 extern "C" void *LeaderList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VObj08 *obj = *(VObj08 **)((char *)arg0 + 4);
+        VObj08 *obj = *(VObj08 **)((u8 *)&((LeaderList *)arg0)->unk4);
         *(void **)arg0 = ((u8 *)lbl_1_data_154E44);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(VObj08 **)((char *)arg0 + 4) = 0;
+            *(VObj08 **)((u8 *)&((LeaderList *)arg0)->unk4) = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }

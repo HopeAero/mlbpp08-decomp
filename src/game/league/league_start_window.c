@@ -33,9 +33,21 @@
 
 /* League Start Window: 0x180 bytes. */
 typedef struct LeagueStartWindow {
-    u8 pad0[0x60];
+    /* 0000 */ u8 pad0[0x44];
+    /* 0044 */ u8 unk44;
+    /* 0045 */ u8 pad45[0x3];
+    /* 0048 */ s32 unk48;
+    /* 004C */ s32 unk4C;
+    /* 0050 */ s32 unk50;
+    /* 0054 */ f32 unk54;
+    /* 0058 */ s32 unk58;
+    /* 005C */ s32 unk5C;
     /* 060 */ void *child;
-    u8 pad64[0x11C];
+    /* 0064 */ u8 pad64[0xC];
+    /* 0070 */ u8 obj70[0x100];
+    /* 0170 */ s32 unk170;
+    /* 0174 */ s32 unk174;
+    /* 0178 */ u8 pad178[0x8];
 } LeagueStartWindow;
 
 /* Index of the first of the four records whose counter has run out, or -1. */
@@ -762,20 +774,20 @@ void *LeagueStartWindow_Create(void *arg0) {
     Unk3B50Tbl tbl;
     UpdateTask_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_12D618);
-    *(s32 *)((u8 *)arg0 + 0x48) = 0;
-    *(s32 *)((u8 *)arg0 + 0x4C) = 0;
-    *(s32 *)((u8 *)arg0 + 0x50) = 0;
-    *(f32 *)((u8 *)arg0 + 0x54) = 0.0f;
-    *(s32 *)((u8 *)arg0 + 0x60) = 0;
-    Quad_Create((u8 *)arg0 + 0x70);
-    *(s32 *)((u8 *)arg0 + 0x58) = 0;
-    *(s32 *)((u8 *)arg0 + 0x170) = 0;
-    *(s32 *)((u8 *)arg0 + 0x5C) = 0;
-    *(s32 *)((u8 *)arg0 + 0x174) = 0;
-    *(s32 *)((u8 *)arg0 + 0x48) = 0;
+    ((LeagueStartWindow *)arg0)->unk48 = 0;
+    ((LeagueStartWindow *)arg0)->unk4C = 0;
+    ((LeagueStartWindow *)arg0)->unk50 = 0;
+    ((LeagueStartWindow *)arg0)->unk54 = 0.0f;
+    *(s32 *)((u8 *)&((LeagueStartWindow *)arg0)->child) = 0;
+    Quad_Create(((LeagueStartWindow *)arg0)->obj70);
+    ((LeagueStartWindow *)arg0)->unk58 = 0;
+    ((LeagueStartWindow *)arg0)->unk170 = 0;
+    ((LeagueStartWindow *)arg0)->unk5C = 0;
+    ((LeagueStartWindow *)arg0)->unk174 = 0;
+    ((LeagueStartWindow *)arg0)->unk48 = 0;
     tbl = (*(Unk3B50Tbl *)lbl_1_data_12D5D0);
-    *(Unk38Vec *)((u8 *)arg0 + 0x38) = tbl.e[*(s32 *)((u8 *)arg0 + 0x48)];
-    *(u8 *)((u8 *)arg0 + 0x44) = 0;
+    *(Unk38Vec *)((u8 *)arg0 + 0x38) = tbl.e[((LeagueStartWindow *)arg0)->unk48];
+    ((LeagueStartWindow *)arg0)->unk44 = 0;
     return arg0;
 }
 #pragma optimize_for_size reset
@@ -789,12 +801,12 @@ extern "C" void *LeagueStartWindow_Destroy(void *arg0, s32 arg1) {
     u8 *self = (u8 *)arg0;
     if (arg0 != 0) {
         *(void **)self = ((u8 *)lbl_1_data_12D618);
-        Obj3979C4 *p = *(Obj3979C4 **)(self + 0x60);
+        Obj3979C4 *p = ((Obj3979C4 *)((LeagueStartWindow *)self)->child);
         if (p != 0) {
             if (p != 0) {
                 p->v08(1);
             }
-            *(void **)(self + 0x60) = 0;
+            ((LeagueStartWindow *)self)->child = 0;
         }
         for (i = 0, off = 0; i < 2; i++, off += 4) {
             Obj3979C4 *q = *(Obj3979C4 **)(self + off + 0x170);
@@ -805,7 +817,7 @@ extern "C" void *LeagueStartWindow_Destroy(void *arg0, s32 arg1) {
                 *(Obj3979C4 **)(self + off + 0x170) = 0;
             }
         }
-        Quad_Destroy(self + 0x70, -1);
+        Quad_Destroy(((LeagueStartWindow *)self)->obj70, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -829,7 +841,7 @@ void LeagueStartWindow_Build(u8 *arg0, void *arg1) {
 }
 
 int LeagueStartWindow_GetResult(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x4C);
+    return ((LeagueStartWindow *)arg0)->unk4C;
 }
 
 void LeagueStartWindow_StepWait(void) {
@@ -853,21 +865,21 @@ extern "C" void LeagueStartWindow_StepOpen(void *arg0) {
     Unk3B50Tbl tbl;
     s32 i;
 
-    *(f32 *)(self + 0x54) = 0.0f;
-    (*(Obj399564 **)(self + 0x60))->v10(1);
-    Node_SetAlphaTree(*(void **)(self + 0x60), 0.0f);
+    ((LeagueStartWindow *)self)->unk54 = 0.0f;
+    (((Obj399564 *)((LeagueStartWindow *)self)->child))->v10(1);
+    Node_SetAlphaTree(((LeagueStartWindow *)self)->child, 0.0f);
     for (i = 0; i < 2; i++) {
         ((Obj399564 *)menu->panel[i])->v10(0);
     }
-    for (i = 0; i < *(s32 *)(self + 0x50); i++) {
+    for (i = 0; i < ((LeagueStartWindow *)self)->unk50; i++) {
         ((Obj399564 *)menu->panel[i])->v10(1);
     }
-    *(s32 *)(self + 0x4C) = 0;
-    *(s32 *)(self + 0x48) = 2;
+    ((LeagueStartWindow *)self)->unk4C = 0;
+    ((LeagueStartWindow *)self)->unk48 = 2;
     tbl = (*(Unk3B50Tbl *)lbl_1_data_12D5D0);
-    *(Unk38Vec *)(self + 0x38) = tbl.e[*(s32 *)(self + 0x48)];
-    *(u8 *)(self + 0x44) = 0;
-    for (i = 0; i < *(s32 *)(self + 0x50); i++) {
+    *(Unk38Vec *)(self + 0x38) = tbl.e[((LeagueStartWindow *)self)->unk48];
+    ((LeagueStartWindow *)self)->unk44 = 0;
+    for (i = 0; i < ((LeagueStartWindow *)self)->unk50; i++) {
         menu->value[i] = Input_GetControllerType(i);
         Input_SetControllerType(i, 5);
     }
@@ -889,14 +901,14 @@ static inline s32 isEveryoneReady(Panel3B4A6C *panel) {
 
 extern "C" void LeagueStartWindow_StepFadeIn(void *arg0) {
     u8 *self = (u8 *)arg0;
-    f32 t = 0.1f + Node_GetAlpha(*(void **)(self + 0x60));
+    f32 t = 0.1f + Node_GetAlpha(((LeagueStartWindow *)self)->child);
     if (t > 1.0f) {
         t = 1.0f;
     }
-    Node_SetAlphaTree(*(void **)(self + 0x60), t);
+    Node_SetAlphaTree(((LeagueStartWindow *)self)->child, t);
     if (t >= 1.0f) {
         if (isEveryoneReady((Panel3B4A6C *)self) == true) {
-            *(u8 *)(self + 0x44) = 1;
+            ((LeagueStartWindow *)self)->unk44 = 1;
             setState3B4A6C(self, 4);
         } else {
             setState3B4A6C(self, 3);
@@ -945,7 +957,7 @@ extern "C" void LeagueStartWindow_StepChoose(void *arg0) {
                 }
             }
             if (isEveryoneReady(panel) == true) {
-                *(u8 *)(self + 0x44) = 1;
+                ((LeagueStartWindow *)self)->unk44 = 1;
                 setState3B4A6C(self, 4);
             }
         }
@@ -960,16 +972,16 @@ void LeagueStartWindow_StepReady(void *self) {
     Unk3B50Tbl tbl;
     s32 found = 0;
     s32 i;
-    for (i = 0; i < *(s32 *)(arg0 + 0x50); i++) {
+    for (i = 0; i < ((LeagueStartWindow *)arg0)->unk50; i++) {
         if (Input_IsAcceptPressed(i) != 0) {
             found = 1;
         }
     }
-    *(f32 *)(arg0 + 0x54) += 1.0f;
-    if (*(f32 *)(arg0 + 0x54) > 30.0f || found != 0) {
-        *(s32 *)(arg0 + 0x48) = 5;
+    ((LeagueStartWindow *)arg0)->unk54 += 1.0f;
+    if (((LeagueStartWindow *)arg0)->unk54 > 30.0f || found != 0) {
+        ((LeagueStartWindow *)arg0)->unk48 = 5;
         tbl = (*(Unk3B50Tbl *)lbl_1_data_12D5D0);
-        *(Unk38Vec *)(arg0 + 0x38) = tbl.e[*(s32 *)(arg0 + 0x48)];
+        *(Unk38Vec *)(arg0 + 0x38) = tbl.e[((LeagueStartWindow *)arg0)->unk48];
     }
 }
 #pragma cplusplus on
@@ -978,7 +990,7 @@ void LeagueStartWindow_StepReady(void *self) {
 extern "C" void LeagueStartWindow_StepFadeOut(void *arg0) {
     u8 *self = (u8 *)arg0;
     Unk3B48F8 *menu = (Unk3B48F8 *)arg0;
-    f32 t = Node_GetAlpha(*(void **)(self + 0x60)) - 0.1f;
+    f32 t = Node_GetAlpha(((LeagueStartWindow *)self)->child) - 0.1f;
     s32 i;
     s32 off;
     s32 v;
@@ -986,11 +998,11 @@ extern "C" void LeagueStartWindow_StepFadeOut(void *arg0) {
     if (t < 0.0f) {
         t = 0.0f;
     }
-    Node_SetAlphaTree(*(void **)(self + 0x60), t);
+    Node_SetAlphaTree(((LeagueStartWindow *)self)->child, t);
     if (t <= 0.0f) {
-        (*(Obj399564 **)(self + 0x60))->v10(0);
-        if (*(u8 *)(self + 0x44) != 0) {
-            for (i = 0, off = 0; i < *(s32 *)(self + 0x50); i++, off += 4) {
+        (((Obj399564 *)((LeagueStartWindow *)self)->child))->v10(0);
+        if (((LeagueStartWindow *)self)->unk44 != 0) {
+            for (i = 0, off = 0; i < ((LeagueStartWindow *)self)->unk50; i++, off += 4) {
                 switch (*(s32 *)(self + off + 0x58)) {
                 case 2: v = 1; break;
                 case 3: v = 2; break;
@@ -998,12 +1010,12 @@ extern "C" void LeagueStartWindow_StepFadeOut(void *arg0) {
                 }
                 Input_SetControllerType(i, v);
             }
-            *(s32 *)(self + 0x4C) = 1;
+            ((LeagueStartWindow *)self)->unk4C = 1;
         } else {
-            for (i = 0; i < *(s32 *)(self + 0x50); i++) {
+            for (i = 0; i < ((LeagueStartWindow *)self)->unk50; i++) {
                 Input_SetControllerType(i, menu->value[i]);
             }
-            *(s32 *)(self + 0x4C) = 2;
+            ((LeagueStartWindow *)self)->unk4C = 2;
         }
         setState3B4A6C(self, 0);
     }
@@ -1015,10 +1027,10 @@ extern "C" void LeagueStartWindow_StepFadeOut(void *arg0) {
 void LeagueStartWindow_Open(void *arg0, s32 arg1) {
     extern void LeagueStartWindow_SetController(void *, s32, s32);
     Unk3B50Tbl tbl;
-    *(s32 *)((u8 *)arg0 + 0x48) = 1;
+    ((LeagueStartWindow *)arg0)->unk48 = 1;
     tbl = (*(Unk3B50Tbl *)lbl_1_data_12D5D0);
-    *(Unk38Vec *)((u8 *)arg0 + 0x38) = tbl.e[*(s32 *)((u8 *)arg0 + 0x48)];
-    *(s32 *)((u8 *)arg0 + 0x50) = arg1;
+    *(Unk38Vec *)((u8 *)arg0 + 0x38) = tbl.e[((LeagueStartWindow *)arg0)->unk48];
+    ((LeagueStartWindow *)arg0)->unk50 = arg1;
     LeagueStartWindow_SetController(arg0, 0, 0);
     LeagueStartWindow_SetController(arg0, 1, 0);
 }
@@ -1033,18 +1045,18 @@ extern "C" void LeagueStartWindow_BuildParts(u8 *arg0, void *arg1) {
     s32 i;
 
     self->child = Node_AddChild(arg1);
-    (*(Obj3A1048 **)((u8 *)self + 0x60))->vf10(0);
-    Screen_AttachNode((u8 *)self + 0x70, self->child);
-    Pane_SetRoot((u8 *)self + 0x70, 0);
+    (((Obj3A1048 *)((LeagueStartWindow *)self)->child))->vf10(0);
+    Screen_AttachNode(((LeagueStartWindow *)self)->obj70, self->child);
+    Pane_SetRoot(((LeagueStartWindow *)self)->obj70, 0);
     f32 rect[4] __attribute__((aligned(16)));
-    Quad_SetRect((u8 *)self + 0x70, setQuad(rect, 0.0f, 0.0f, Layout_GetWidth(), Layout_GetHeight()));
+    Quad_SetRect(((LeagueStartWindow *)self)->obj70, setQuad(rect, 0.0f, 0.0f, Layout_GetWidth(), Layout_GetHeight()));
     for (i = 0; i < 4; i++) {
         f32 color[4] __attribute__((aligned(16)));
-        Quad_SetCornerColor((u8 *)self + 0x70, i, setQuad(color, 0.0f, 0.0f, 0.0f, 0.75f));
+        Quad_SetCornerColor(((LeagueStartWindow *)self)->obj70, i, setQuad(color, 0.0f, 0.0f, 0.0f, 0.75f));
     }
     for (i = 0; i < 2; i++) {
         void *p = ControllerPrompt_New(self->child);
-        ((void **)((u8 *)self + 0x170))[i] = p;
+        ((void **)((u8 *)&((LeagueStartWindow *)self)->unk170))[i] = p;
         Pane_SetRoot(p, 0);
     }
 }
@@ -1057,7 +1069,7 @@ void LeagueStartWindow_SetController(void *arg0, s32 arg1, s32 arg2) {
     s32 a;
     s32 b;
     if (arg1 == 0) {
-        if (*(s32 *)((u8 *)arg0 + 0x50) == 2) {
+        if (((LeagueStartWindow *)arg0)->unk50 == 2) {
             v = 0;
         } else {
             v = 1;
@@ -1073,8 +1085,8 @@ void LeagueStartWindow_SetController(void *arg0, s32 arg1, s32 arg2) {
     case 4: a = 0; b = 3; break;
     default: a = 2; b = 6; break;
     }
-    ((s32 *)((u8 *)arg0 + 0x58))[arg1] = arg2;
-    ControllerPrompt_Show(((void **)((u8 *)arg0 + 0x170))[arg1], arg1, b, a, v);
+    ((s32 *)((u8 *)&((LeagueStartWindow *)arg0)->unk58))[arg1] = arg2;
+    ControllerPrompt_Show(((void **)((u8 *)&((LeagueStartWindow *)arg0)->unk170))[arg1], arg1, b, a, v);
 }
 
 #pragma cplusplus on
@@ -1189,19 +1201,26 @@ void *SavedTeam_Init(u8 *arg0);
 void *SavedCondition_Init(u8 *arg0);
 void *LeagueSeasonData_Init(u8 *arg0);
 
+typedef struct LeagueSaveData {
+    /* 0000 */ u8 pad0[0x2D4];
+    /* 02D4 */ u8 obj2D4[0x3FC];
+    /* 06D0 */ u8 obj6D0[0x3724];
+    /* 3DF4 */ u8 obj3DF4[0x12C0];
+    /* 50B4 */ u8 obj50B4[0x4];
+} LeagueSaveData;
 void *LeagueSaveData_InitSeason(u8 *arg0) {
-    u8 *p = arg0 + 0x2D4;
-    u8 *end = arg0 + 0x6D0;
+    u8 *p = ((LeagueSaveData *)arg0)->obj2D4;
+    u8 *end = ((LeagueSaveData *)arg0)->obj6D0;
     do {
         SavedTeam_Init(p);
         p += 0xAA;
     } while (p < end);
     LeagueSeasonData_Init(end);
-    p = arg0 + 0x3DF4;
+    p = ((LeagueSaveData *)arg0)->obj3DF4;
     do {
         SavedCondition_Init(p);
         p += 0x14;
-    } while (p < arg0 + 0x50B4);
+    } while (p < ((LeagueSaveData *)arg0)->obj50B4);
     return arg0;
 }
 

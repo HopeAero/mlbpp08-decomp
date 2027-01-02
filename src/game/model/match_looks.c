@@ -963,65 +963,76 @@ void *MatchLooks_Create(void *arg0) {
     return p;
 }
 
+typedef struct MatchLooks {
+    /* 0000 */ u8 pad0[0x3C];
+    /* 003C */ s32 unk3C;
+    /* 0040 */ s32 unk40;
+    /* 0044 */ s32 unk44;
+    /* 0048 */ s32 unk48;
+    /* 004C */ u8 pad4C[0x4];
+    /* 0050 */ s32 unk50;
+    /* 0054 */ s32 unk54;
+    /* 0058 */ s32 unk58;
+} MatchLooks;
 /* Starts loading the look of everybody: batting forms, pitching forms, faces and uniforms of both teams, umpires
    and coaches. */
 void MatchLooks_StartAll(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x50) = 1;
-    M2C_FIELD(arg0, s32 *, 0x54) = 0;
-    M2C_FIELD(arg0, s32 *, 0x58) = 0;
+    ((MatchLooks *)arg0)->unk50 = 1;
+    ((MatchLooks *)arg0)->unk54 = 0;
+    ((MatchLooks *)arg0)->unk58 = 0;
 }
 
 /* Whether the look of everybody is already loaded. */
 s32 MatchLooks_IsAllDone(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x50) == 0;
+    return ((MatchLooks *)arg0)->unk50 == 0;
 }
 
 /* Starts loading the look of the people of a scene, after loading again everybody of the match. */
 void MatchLooks_StartForScene(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    M2C_FIELD(arg0, s32 *, 0x3C) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x40) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x44) = arg3;
-    M2C_FIELD(arg0, s32 *, 0x48) = arg4;
-    M2C_FIELD(arg0, s32 *, 0x50) = 2;
-    M2C_FIELD(arg0, s32 *, 0x54) = 0;
-    M2C_FIELD(arg0, s32 *, 0x58) = 0;
+    ((MatchLooks *)arg0)->unk3C = arg1;
+    ((MatchLooks *)arg0)->unk40 = arg2;
+    ((MatchLooks *)arg0)->unk44 = arg3;
+    ((MatchLooks *)arg0)->unk48 = arg4;
+    ((MatchLooks *)arg0)->unk50 = 2;
+    ((MatchLooks *)arg0)->unk54 = 0;
+    ((MatchLooks *)arg0)->unk58 = 0;
 }
 
 /* Whether the people of a scene are already loaded. */
 s32 MatchLooks_IsSceneDone(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x50) == 0;
+    return ((MatchLooks *)arg0)->unk50 == 0;
 }
 
 /* Starts loading the looks of those who celebrate a title, with the cameraman. */
 void MatchLooks_StartCelebration(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    M2C_FIELD(arg0, s32 *, 0x3C) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x40) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x44) = arg3;
-    M2C_FIELD(arg0, s32 *, 0x48) = arg4;
-    M2C_FIELD(arg0, s32 *, 0x50) = 3;
-    M2C_FIELD(arg0, s32 *, 0x54) = 0;
-    M2C_FIELD(arg0, s32 *, 0x58) = 0;
+    ((MatchLooks *)arg0)->unk3C = arg1;
+    ((MatchLooks *)arg0)->unk40 = arg2;
+    ((MatchLooks *)arg0)->unk44 = arg3;
+    ((MatchLooks *)arg0)->unk48 = arg4;
+    ((MatchLooks *)arg0)->unk50 = 3;
+    ((MatchLooks *)arg0)->unk54 = 0;
+    ((MatchLooks *)arg0)->unk58 = 0;
 }
 
 /* Whether those who celebrate a title are already loaded. */
 s32 MatchLooks_IsCelebrationDone(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x50) == 0;
+    return ((MatchLooks *)arg0)->unk50 == 0;
 }
 
 /* Starts loading the faces and uniforms of those who appear in the scene after the match. */
 void MatchLooks_StartMatchEnd(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    M2C_FIELD(arg0, s32 *, 0x3C) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x40) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x44) = arg3;
-    M2C_FIELD(arg0, s32 *, 0x48) = arg4;
-    M2C_FIELD(arg0, s32 *, 0x50) = 4;
-    M2C_FIELD(arg0, s32 *, 0x54) = 0;
-    M2C_FIELD(arg0, s32 *, 0x58) = 0;
+    ((MatchLooks *)arg0)->unk3C = arg1;
+    ((MatchLooks *)arg0)->unk40 = arg2;
+    ((MatchLooks *)arg0)->unk44 = arg3;
+    ((MatchLooks *)arg0)->unk48 = arg4;
+    ((MatchLooks *)arg0)->unk50 = 4;
+    ((MatchLooks *)arg0)->unk54 = 0;
+    ((MatchLooks *)arg0)->unk58 = 0;
 }
 
 /* Whether those of the scene after the match are already loaded. */
 s32 MatchLooks_IsMatchEndDone(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x50) == 0;
+    return ((MatchLooks *)arg0)->unk50 == 0;
 }
 
 /* Destroys the loader of the looks of a match. */

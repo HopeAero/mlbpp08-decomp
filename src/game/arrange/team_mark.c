@@ -56,10 +56,16 @@ typedef struct TeamMark {
 typedef struct TeamNameMenu {
     u8 pad0[0x2B50];
     /* 2B50 */ void *cursorFrame;
-    u8 pad2B54[0x74];
+    /* 2B54 */ void *unk2B54;
+    /* 2B58 */ void *unk2B58;
+    /* 2B5C */ u8 obj2B5C[0x6C];
     /* 2BC8 */ s32 unk2BC8;
     /* 2BCC */ void *teamPanel;
-    u8 pad2BD0[0x140];
+    /* 2BD0 */ u8 obj2BD0[0x20];
+    /* 2BF0 */ u8 obj2BF0[0x100];
+    /* 2CF0 */ u8 obj2CF0[0x14];
+    /* 2D04 */ u16 unk2D04;
+    /* 2D06 */ u8 pad2D06[0xA];
 } TeamNameMenu;
 #pragma cplusplus on
 struct VObjC0 {
@@ -546,25 +552,25 @@ void *TeamNameMenu_New(void *arg0) {
 void *TeamNameMenu_Create(u8 *arg0) {
     KeyboardScreen_Create(arg0);
     *(void **)arg0 = lbl_1_data_4920;
-    ListCursor_Create(arg0 + 0x2B5C);
-    PictureList_Create(arg0 + 0x2BD0);
-    Picture_Create(arg0 + 0x2BF0);
-    *(s32 *)(arg0 + 0x2BCC) = 0;
-    *(s32 *)(arg0 + 0x2B50) = 0;
-    *(s32 *)(arg0 + 0x2B54) = 0;
-    *(s32 *)(arg0 + 0x2B58) = 0;
-    *(s32 *)(arg0 + 0x2BC8) = 0;
-    memcpy(arg0 + 0x2CF0, (u8 *)Arrange_GetEditedSlot() + 0x42, 0x14);
-    *(u16 *)(arg0 + 0x2D04) = 0xFFFF;
+    ListCursor_Create(((TeamNameMenu *)arg0)->obj2B5C);
+    PictureList_Create(((TeamNameMenu *)arg0)->obj2BD0);
+    Picture_Create(((TeamNameMenu *)arg0)->obj2BF0);
+    *(s32 *)((u8 *)&((TeamNameMenu *)arg0)->teamPanel) = 0;
+    *(s32 *)((u8 *)&((TeamNameMenu *)arg0)->cursorFrame) = 0;
+    *(s32 *)((u8 *)&((TeamNameMenu *)arg0)->unk2B54) = 0;
+    *(s32 *)((u8 *)&((TeamNameMenu *)arg0)->unk2B58) = 0;
+    ((TeamNameMenu *)arg0)->unk2BC8 = 0;
+    memcpy(((TeamNameMenu *)arg0)->obj2CF0, (u8 *)Arrange_GetEditedSlot() + 0x42, 0x14);
+    ((TeamNameMenu *)arg0)->unk2D04 = 0xFFFF;
     return arg0;
 }
 
 /* Frees the team name screen. */
 void *TeamNameMenu_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        Picture_Destroy((u8 *)arg0 + 0x2BF0, -1);
-        PictureList_Destroy((u8 *)arg0 + 0x2BD0, -1);
-        ListCursor_Destroy((u8 *)arg0 + 0x2B5C, -1);
+        Picture_Destroy(((TeamNameMenu *)arg0)->obj2BF0, -1);
+        PictureList_Destroy(((TeamNameMenu *)arg0)->obj2BD0, -1);
+        ListCursor_Destroy(((TeamNameMenu *)arg0)->obj2B5C, -1);
         KeyboardScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -580,33 +586,33 @@ void TeamNameMenu_Init(void *arg0) {
 /* Frees the parts of the team name screen when it closes. */
 extern "C" void TeamNameMenu_Release(void *arg0) {
     u8 *self = (u8 *)arg0;
-    VObjDel4A8B4 *p = *(VObjDel4A8B4 **)(self + 0x2B50);
+    VObjDel4A8B4 *p = ((VObjDel4A8B4 *)((TeamNameMenu *)self)->cursorFrame);
     if (p != 0) {
         if (p != 0) {
             p->v08(1);
         }
-        *(VObjDel4A8B4 **)(self + 0x2B50) = 0;
+        *(VObjDel4A8B4 **)((u8 *)&((TeamNameMenu *)self)->cursorFrame) = 0;
     }
-    p = *(VObjDel4A8B4 **)(self + 0x2BCC);
+    p = ((VObjDel4A8B4 *)((TeamNameMenu *)self)->teamPanel);
     if (p != 0) {
         if (p != 0) {
             p->v08(1);
         }
-        *(VObjDel4A8B4 **)(self + 0x2BCC) = 0;
+        *(VObjDel4A8B4 **)((u8 *)&((TeamNameMenu *)self)->teamPanel) = 0;
     }
-    p = *(VObjDel4A8B4 **)(self + 0x2B54);
+    p = ((VObjDel4A8B4 *)((TeamNameMenu *)self)->unk2B54);
     if (p != 0) {
         if (p != 0) {
             p->v08(1);
         }
-        *(VObjDel4A8B4 **)(self + 0x2B54) = 0;
+        *(VObjDel4A8B4 **)((u8 *)&((TeamNameMenu *)self)->unk2B54) = 0;
     }
-    p = *(VObjDel4A8B4 **)(self + 0x2B58);
+    p = ((VObjDel4A8B4 *)((TeamNameMenu *)self)->unk2B58);
     if (p != 0) {
         if (p != 0) {
             p->v08(1);
         }
-        *(VObjDel4A8B4 **)(self + 0x2B58) = 0;
+        *(VObjDel4A8B4 **)((u8 *)&((TeamNameMenu *)self)->unk2B58) = 0;
     }
     KeyboardScreen_Release(arg0);
 }
@@ -766,7 +772,7 @@ void TeamPanel_SetName(void *, void *);
 void TeamNameMenu_UpdateButtons(void * self_) {
     u8 * self = (u8 *)self_;
     if (Input_IsAcceptPressed(0)) {
-        s32 n = ListCursor_GetIndex(self + 0x2B5C);
+        s32 n = ListCursor_GetIndex(((TeamNameMenu *)self)->obj2B5C);
         if (n == 0) goto c0;
         if (n == 1) goto c1;
         if (n == 2) goto c2;
@@ -781,10 +787,10 @@ void TeamNameMenu_UpdateButtons(void * self_) {
         (TeamNameMenu_DeleteLetter)(self);
         return;
     c2:
-        if (KeyboardScreen_CompareText((u16 *)(self + 0x2CF0), (u16 *)TextField_GetChars(fn_1_CA6FC(self)), 0xA)) {
+        if (KeyboardScreen_CompareText((u16 *)(((TeamNameMenu *)self)->obj2CF0), (u16 *)TextField_GetChars(fn_1_CA6FC(self)), 0xA)) {
             fn_1_E4000(fn_1_CA6FC(self), self + 0x2CF0);
-            TeamPanel_SetName(*(void **)(self + 0x2BCC), (void *)TextField_GetChars(fn_1_CA6FC(self)));
-            ((V4ABA4 *)(self + 0x2BF0))->v10(1);
+            TeamPanel_SetName(((TeamNameMenu *)self)->teamPanel, (void *)TextField_GetChars(fn_1_CA6FC(self)));
+            ((V4ABA4 *)(((TeamNameMenu *)self)->obj2BF0))->v10(1);
             Sound_PlayEffect(Engine_GetSound(), 0x1002);
         } else {
             Sound_PlayEffect(Engine_GetSound(), 0x1003);
@@ -802,30 +808,30 @@ void TeamNameMenu_UpdateButtons(void * self_) {
         }
     } else if (Input_IsCancelPressed(0)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
-        if (ListCursor_GetIndex(self + 0x2B5C) != 3) {
+        if (ListCursor_GetIndex(((TeamNameMenu *)self)->obj2B5C) != 3) {
             ListCursor_SetIndex(self + 0x2B5C, 3);
             ((V4ABA4 *)self)->vF0();
         } else if (((V4ABA4 *)self)->vBC()) {
             Screen_SetState(self, 7);
         }
     } else if (Input_IsLeftPressed(0)) {
-        if (ListCursor_GetIndex(self + 0x2B5C) == 0) {
+        if (ListCursor_GetIndex(((TeamNameMenu *)self)->obj2B5C) == 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
             (TeamNameMenu_SetOnKeyboard)(self, 1);
             Keyboard_GoToLastColumn((u8 *)fn_1_CA6F4(self));
         }
     } else if (Input_IsRightPressed(0)) {
-        if (ListCursor_GetIndex(self + 0x2B5C) == 0) {
+        if (ListCursor_GetIndex(((TeamNameMenu *)self)->obj2B5C) == 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
             (TeamNameMenu_SetOnKeyboard)(self, 1);
             Keyboard_GoToFirstColumn((u8 *)fn_1_CA6F4(self));
         }
     } else if (Input_IsUpPressed(0)) {
-        ListCursor_MoveUp(self + 0x2B5C);
+        ListCursor_MoveUp(((TeamNameMenu *)self)->obj2B5C);
         ((V4ABA4 *)self)->vF0();
         Sound_PlayEffect(Engine_GetSound(), 0x1004);
     } else if (Input_IsDownPressed(0)) {
-        ListCursor_MoveDown(self + 0x2B5C);
+        ListCursor_MoveDown(((TeamNameMenu *)self)->obj2B5C);
         ((V4ABA4 *)self)->vF0();
         Sound_PlayEffect(Engine_GetSound(), 0x1004);
     }
@@ -863,7 +869,7 @@ extern "C" void TeamNameMenu_TypeLetter(TeamNameMenu *self, s32 arg1) {
 #pragma cplusplus on
 /* Goes back from the keyboard to the side buttons. */
 extern "C" void TeamNameMenu_LeaveKeyboard(VObj48DB4 *arg0) {
-    ListCursor_SetIndex((u8 *)arg0 + 0x2B5C, 0);
+    ListCursor_SetIndex(((TeamNameMenu *)arg0)->obj2B5C, 0);
     arg0->vF0();
     TeamNameMenu_SetOnKeyboard(arg0, 0);
 }
@@ -881,10 +887,10 @@ extern "C" void TeamNameMenu_DeleteLetter(void *arg0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1005);
     }
     TeamPanel_SetName(((TeamNameMenu *)arg0)->teamPanel, TextField_GetChars(fn_1_CA6FC(arg0)));
-    if (KeyboardScreen_CompareText((u16 *)((u8 *)arg0 + 0x2CF0), (u16 *)TextField_GetChars(fn_1_CA6FC(arg0)), 10) != 0) {
-        ((VObj *)((u8 *)arg0 + 0x2BF0))->vf10(0);
+    if (KeyboardScreen_CompareText((u16 *)(((TeamNameMenu *)arg0)->obj2CF0), (u16 *)TextField_GetChars(fn_1_CA6FC(arg0)), 10) != 0) {
+        ((VObj *)(((TeamNameMenu *)arg0)->obj2BF0))->vf10(0);
     } else {
-        ((VObj *)((u8 *)arg0 + 0x2BF0))->vf10(1);
+        ((VObj *)(((TeamNameMenu *)arg0)->obj2BF0))->vf10(1);
     }
 }
 #pragma cplusplus reset
@@ -925,30 +931,30 @@ void TeamNameMenu_BuildParts(u8 *p) {
     Math_ClearVec4((f32 *)&v);
     Layout_LoadPoint((f32 *)&v, FILE_env_arrange_team_name, 0x40000070);
     o = (C4B1F0 *)(Screen_CreatePanel)((Screen_GetLayer)(p, 5), 0);
-    *(C4B1F0 **)(p + 0x2b54) = o;
+    *(C4B1F0 **)((u8 *)&((TeamNameMenu *)p)->unk2B54) = o;
     Pane_SetRoot(o, 0);
-    (*(C4B1F0 **)(p + 0x2b54))->m13(F(0x20), F(0x24));
-    Pane_SetPosXY(*(C4B1F0 **)(p + 0x2b54), v.x, v.y);
+    (((C4B1F0 *)((TeamNameMenu *)p)->unk2B54))->m13(F(0x20), F(0x24));
+    Pane_SetPosXY(((C4B1F0 *)((TeamNameMenu *)p)->unk2B54), v.x, v.y);
     Layout_LoadPoint((f32 *)&v, FILE_env_arrange_team_name, 0x40000074);
     o = (C4B1F0 *)(Screen_CreatePanel)((Screen_GetLayer)(p, 5), 0);
-    *(C4B1F0 **)(p + 0x2b58) = o;
+    *(C4B1F0 **)((u8 *)&((TeamNameMenu *)p)->unk2B58) = o;
     Pane_SetRoot(o, 0);
-    (*(C4B1F0 **)(p + 0x2b58))->m13(F(0x28), F(0x2c));
-    Pane_SetPosXY(*(C4B1F0 **)(p + 0x2b58), v.x, v.y);
-    Panel_SetPalette(*(C4B1F0 **)(p + 0x2b58), 3);
+    (((C4B1F0 *)((TeamNameMenu *)p)->unk2B58))->m13(F(0x28), F(0x2c));
+    Pane_SetPosXY(((C4B1F0 *)((TeamNameMenu *)p)->unk2B58), v.x, v.y);
+    Panel_SetPalette(((C4B1F0 *)((TeamNameMenu *)p)->unk2B58), 3);
     Screen_AddPictureGroup(p, FILE_env_arrange_team_name, 0x40000790, 0xc);
     Layout_LoadPoint((f32 *)&v, FILE_env_arrange_team_name, 0x40000080);
     o = (C4B1F0 *)((s32 (*)(void *, s32, s32))TeamPanel_CreateIn)((Screen_GetLayer)(p, 0xc), 0, 0);
-    *(C4B1F0 **)(p + 0x2bcc) = o;
+    *(C4B1F0 **)((u8 *)&((TeamNameMenu *)p)->teamPanel) = o;
     Pane_SetRoot(o, 0);
-    Pane_SetPosXY(*(C4B1F0 **)(p + 0x2bcc), v.x, v.y);
+    Pane_SetPosXY(((C4B1F0 *)((TeamNameMenu *)p)->teamPanel), v.x, v.y);
     (KeyboardScreen_BuildParts)(p, (s32)(Screen_GetLayer)(p, 0xb), 0xa, 0, 1);
     TeamNameMenu_BuildButtons(p);
     o = (C4B1F0 *)(CursorFrame_New)((s32)(Screen_GetLayer)(p, 0xb), 6);
-    *(C4B1F0 **)(p + 0x2b50) = o;
+    *(C4B1F0 **)((u8 *)&((TeamNameMenu *)p)->cursorFrame) = o;
     Pane_SetRoot(o, 0);
-    CursorFrame_SetSize(*(C4B1F0 **)(p + 0x2b50), F(0x30), F(0x34));
-    (*(C4B1F0 **)(p + 0x2b50))->m2(0);
+    CursorFrame_SetSize(((C4B1F0 *)((TeamNameMenu *)p)->cursorFrame), F(0x30), F(0x34));
+    (((C4B1F0 *)((TeamNameMenu *)p)->cursorFrame))->m2(0);
 }
 }
 #pragma cplusplus reset
@@ -960,7 +966,7 @@ void TeamNameMenu_Start(TeamNameMenu *self) {
     TeamPanel_SetInitial(self->teamPanel, p[0x15]);
     TeamPanel_SetInitialColor(self->teamPanel, p[0x1C]);
     TeamPanel_SetCity(self->teamPanel, p[0x16]);
-    fn_1_E4000(fn_1_CA6FC(self), (u8 *)self + 0x2CF0);
+    fn_1_E4000(fn_1_CA6FC(self), ((TeamNameMenu *)self)->obj2CF0);
     Keyboard_SetLetterSet(fn_1_CA6F4(self), 7);
     TeamNameMenu_SetOnKeyboard(self, 0);
 }
@@ -975,8 +981,8 @@ extern "C" void TeamNameMenu_BuildButtons(u8 *arg0) {
     for (i = 0; i < 4; i++) {
         ((V4B470 *)(arg0 + 0x2BD0))->vf10(Picture_AddFromFile((s32)Screen_GetLayer(arg0, 0xB), FILE_env_arrange_team_name, tbl.a[i], 0));
     }
-    ListCursor_InitLine(arg0 + 0x2B5C, 4, 0, 0);
-    Screen_AttachNode(arg0 + 0x2BF0, Screen_GetLayer(arg0, 0xB));
+    ListCursor_InitLine(((TeamNameMenu *)arg0)->obj2B5C, 4, 0, 0);
+    Screen_AttachNode(((TeamNameMenu *)arg0)->obj2BF0, Screen_GetLayer(arg0, 0xB));
     Pane_SetRoot(arg0 + 0x2BF0, 0);
     Picture_Load(arg0 + 0x2BF0, FILE_env_arrange_team_name, 0x40000548);
     ((V4B470 *)(arg0 + 0x2BF0))->vf10((void *)1);
@@ -988,9 +994,9 @@ extern "C" void TeamNameMenu_BuildButtons(u8 *arg0) {
 extern "C" void TeamNameMenu_MoveHighlight(TeamNameMenu *self) {
     f32 v[2] __attribute__((aligned(16)));
     s32 n;
-    M2C_FIELD(self, VObj4B584 **, 0x2B50)->v10(1);
-    n = ListCursor_GetIndex((u8 *)self + 0x2B5C);
-    Pane_GetWorldPos(v, ((VObj4B584 *)((u8 *)self + 0x2BD0))->v14(n));
+    ((VObj4B584 *)((TeamNameMenu *)self)->cursorFrame)->v10(1);
+    n = ListCursor_GetIndex(((TeamNameMenu *)self)->obj2B5C);
+    Pane_GetWorldPos(v, ((VObj4B584 *)(((TeamNameMenu *)self)->obj2BD0))->v14(n));
     Pane_SetPosXY(self->cursorFrame, v[0], v[1]);
     switch (n) {
     case 0:

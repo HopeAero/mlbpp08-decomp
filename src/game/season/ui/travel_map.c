@@ -868,15 +868,34 @@ void TravelMap_ShowTrip(DayMap *p, s32 from, s32 to, s32 loop) {
     }
 }
 
+typedef struct TravelMap {
+    /* 0000 */ u8 pad0[0x40];
+    /* 0040 */ u8 obj40[0x100];
+    /* 0140 */ u8 obj140[0x2C0];
+    /* 0400 */ u8 obj400[0x2C0];
+    /* 06C0 */ void *unk6C0;
+    /* 06C4 */ u8 pad6C4[0x45C];
+    /* 0B20 */ u8 objB20[0xF4];
+    /* 0C14 */ void *unkC14;
+    /* 0C18 */ u8 padC18[0x8];
+    /* 0C20 */ u8 objC20[0x6C];
+    /* 0C8C */ u8 objC8C[0x8];
+    /* 0C94 */ u8 objC94[0xC];
+    /* 0CA0 */ u8 objCA0[0xE0];
+    /* 0D80 */ u8 objD80[0xE0];
+    /* 0E60 */ u8 objE60[0xF0];
+    /* 0F50 */ u8 objF50[0x2A0];
+    /* 11F0 */ f32 unk11F0;
+} TravelMap;
 #pragma cplusplus on
 /* Shows or hides three small pictures that turn over the map. */
 extern "C" void TravelMap_ShowTurningDigits(u8 *arg0, s32 arg1) {
     s32 i;
-    if (arg1 != Node_IsVisible(arg0 + 0xB20)) {
-        *(f32 *)(arg0 + 0x11F0) = 0.0f;
+    if (arg1 != Node_IsVisible(((TravelMap *)arg0)->objB20)) {
+        ((TravelMap *)arg0)->unk11F0 = 0.0f;
         ((D2EC8_Obj *)(arg0 + 0xB20))->vf10(arg1);
         for (i = 0; i < 3; i++) {
-            Screen_SetQuadTiltX(*(void **)(arg0 + 0xC14), 0.0f);
+            Screen_SetQuadTiltX(((TravelMap *)arg0)->unkC14, 0.0f);
             arg0 += 4;
         }
     }
@@ -889,8 +908,8 @@ extern "C" void TravelMap_ShowTurningDigits(u8 *arg0, s32 arg1) {
 void TravelMap_SetCamera(void *arg0, f32 arg1, f32 arg2) {
     f32 a[3] __attribute__((aligned(16)));
     f32 b[3] __attribute__((aligned(16)));
-    Camera_SetEye((u8 *)arg0 + 0x140, Math_SetVec4(a, arg1, 1e+03f, 9e+02f + arg2));
-    Camera_SetTarget((u8 *)arg0 + 0x140, Math_SetVec4(b, arg1, 0.0f, arg2 - 1e+02f));
+    Camera_SetEye(((TravelMap *)arg0)->obj140, Math_SetVec4(a, arg1, 1e+03f, 9e+02f + arg2));
+    Camera_SetTarget(((TravelMap *)arg0)->obj140, Math_SetVec4(b, arg1, 0.0f, arg2 - 1e+02f));
 }
 #pragma pop
 /* Makes the rings grow and fade around the place where the trip ends. */
@@ -1143,11 +1162,11 @@ extern "C" void TravelMap_Build(DayMap *sp) {
     void *pal2;
     void *tex2;
 
-    Screen_AttachNode(p + 0x40, *(void **)(p + 0x6C0));
-    Screen_AttachNode(p + 0x140, p + 0x40);
+    Screen_AttachNode(((TravelMap *)p)->obj40, ((TravelMap *)p)->unk6C0);
+    Screen_AttachNode(((TravelMap *)p)->obj140, p + 0x40);
     Camera_SetLookAt(p + 0x140, Math_SetVec4(eye.v, 0.0f, 1000.0f, 900.0f),
                 Math_SetVec4(target.v, 0.0f, 0.0f, -100.0f), Math_SetVec4(up.v, 0.0f, 1.0f, 0.0f));
-    Screen_AttachNode(p + 0x400, p + 0x40);
+    Screen_AttachNode(((TravelMap *)p)->obj400, p + 0x40);
 
     {
         tex = FileData_LoadTexture(FILE_env_map_disp, 0x4014A9A0);
@@ -1400,7 +1419,7 @@ extern "C" void TravelMap_Build(DayMap *sp) {
             TexQuad_Show(sp->clouds[i], 0);
         }
 
-        Screen_AttachNode(p + 0xB20, p + 0x400);
+        Screen_AttachNode(((TravelMap *)p)->objB20, p + 0x400);
         Node3D_SetY(p + 0xB20, 120.0f);
         ((D2EC8_Obj *)(p + 0xB20))->vf10(0);
     }
@@ -1476,7 +1495,7 @@ extern "C" void TravelMap_Build(DayMap *sp) {
             count++;
         }
 
-        ListCursor_SetOrientation(p + 0xC20, 0);
+        ListCursor_SetOrientation(((TravelMap *)p)->objC20, 0);
         fn_1_C7D24(p + 0xC20, 0);
         fn_1_C7D2C(p + 0xC20, 0);
         ListCursor_SetScrollByLine(p + 0xC20, 1);
@@ -2010,6 +2029,12 @@ extern "C" void SaveJob_ResumeCheck(D5DE0_Obj *arg0) {
         p[0x65] = 0;
     }
 }
+typedef struct ScreenBase {
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ s32 unk38;
+    /* 003C */ void *unk3C;
+    /* 0040 */ void *unk40;
+} ScreenBase;
 #pragma cplusplus off
 /* Prepares the first part of every screen: its step and two groups to hang tasks from. */
 void *ScreenBase_Create(void *arg0) {
@@ -2017,9 +2042,9 @@ void *ScreenBase_Create(void *arg0) {
     void *q;
     UpdateTask_Create(p);
     *(void **)p = ((u8 *)lbl_1_data_14C38);
-    *(s32 *)(p + 0x38) = 0;
-    *(s32 *)(p + 0x3C) = 0;
-    *(s32 *)(p + 0x40) = 0;
+    ((ScreenBase *)p)->unk38 = 0;
+    *(s32 *)((u8 *)&((ScreenBase *)p)->unk3C) = 0;
+    *(s32 *)((u8 *)&((ScreenBase *)p)->unk40) = 0;
     p[0x44] = 0;
     q = Memory_New(0x38);
     if (q != 0) {
@@ -2028,7 +2053,7 @@ void *ScreenBase_Create(void *arg0) {
     if (q != 0) {
         q = Task_Start(q, p, -1);
     }
-    *(void **)(p + 0x3C) = q;
+    ((ScreenBase *)p)->unk3C = q;
     PitchChart_Detach(q);
     q = Memory_New(0x38);
     if (q != 0) {
@@ -2037,7 +2062,7 @@ void *ScreenBase_Create(void *arg0) {
     if (q != 0) {
         q = Task_Start(q, p, -1);
     }
-    *(void **)(p + 0x40) = q;
+    ((ScreenBase *)p)->unk40 = q;
     PitchChart_Detach(q);
     return p;
 }
@@ -2052,19 +2077,19 @@ D890C_Object* ScreenBase_Destroy(D890C_Object* arg0, int arg1) {
 }
 
 void ScreenBase_Init(void *arg0) {
-    *(s32 *)((u8 *)arg0 + 0x38) = 1;
+    ((ScreenBase *)arg0)->unk38 = 1;
 }
 
 /* Frees the two groups of tasks of a screen. */
 void ScreenBase_Release(void *arg0) {
     u8 *p = arg0;
-    if (*(void **)(p + 0x3C) != 0) {
-        Task_Kill(*(void **)(p + 0x3C));
-        *(void **)(p + 0x3C) = 0;
+    if (((ScreenBase *)p)->unk3C != 0) {
+        Task_Kill(((ScreenBase *)p)->unk3C);
+        ((ScreenBase *)p)->unk3C = 0;
     }
-    if (*(void **)(p + 0x40) != 0) {
-        Task_Kill(*(void **)(p + 0x40));
-        *(void **)(p + 0x40) = 0;
+    if (((ScreenBase *)p)->unk40 != 0) {
+        Task_Kill(((ScreenBase *)p)->unk40);
+        ((ScreenBase *)p)->unk40 = 0;
     }
 }
 
@@ -2179,7 +2204,7 @@ void ScreenBase_UpdateReturn(void) {
 int ScreenBase_AreFilesReady(void) { return 1; }
 
 void ScreenBase_LoadFiles(u8 *arg0) {
-    *(s32 *)(arg0 + 0x38) = 2;
+    ((ScreenBase *)arg0)->unk38 = 2;
 }
 
 #pragma cplusplus on
@@ -2198,12 +2223,12 @@ void Screen_StartBuild(void *arg0)
 
 void ScreenBase_Build(void *arg0)
 {
-    *(s32 *)((u8 *)arg0 + 0x38) = 5;
+    ((ScreenBase *)arg0)->unk38 = 5;
 }
 
 void ScreenBase_UpdateEnter(void *arg0)
 {
-    *(s32 *)((u8 *)arg0 + 0x38) = 6;
+    ((ScreenBase *)arg0)->unk38 = 6;
 }
 
 void ScreenBase_Update(void)
@@ -2211,14 +2236,14 @@ void ScreenBase_Update(void)
 }
 
 void ScreenBase_UpdateLeave(void *arg0) {
-    *(s32 *)((u8 *)arg0 + 0x38) = 8;
+    ((ScreenBase *)arg0)->unk38 = 8;
 }
 
 void ScreenBase_UpdateDone(void) {
 }
 
 void ScreenBase_UpdateSheet(void *arg0) {
-    Task_Update((void *)(*(s32 *)((u8 *)arg0 + 0x3C)));
+    Task_Update((void *)(*(s32 *)((u8 *)&((ScreenBase *)arg0)->unk3C)));
 }
 
 #pragma cplusplus on
@@ -2230,7 +2255,7 @@ extern "C" void Screen_EndSheet(D67CC_Obj *arg0) {
 }
 #pragma cplusplus reset
 void ScreenBase_UpdateHelpOverlay(void *arg0) {
-    Task_Update((void *)(*(s32 *)((u8 *)arg0 + 0x40)));
+    Task_Update((void *)(*(s32 *)((u8 *)&((ScreenBase *)arg0)->unk40)));
 }
 
 void ScreenBase_UpdateExtraState(void) {

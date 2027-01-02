@@ -202,23 +202,33 @@ extern "C" void *SeasonPictureLogo_New(void *arg0) {
 }
 #pragma cplusplus reset
 
+typedef struct SeasonPictureLogo {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ void *unkDC;
+    /* 00E0 */ void *unkE0;
+    /* 00E4 */ u8 padE4[0xC];
+    /* 00F0 */ f32 unkF0;
+    /* 00F4 */ f32 unkF4;
+    /* 00F8 */ u8 padF8[0x8];
+    /* 0100 */ f32 unk100;
+} SeasonPictureLogo;
 #pragma cplusplus on
 extern "C" void SeasonPictureLogo_Build(u8 *arg0) {
     Obj5ED3 *n;
     Obj5ED3 *old;
     Pane_SetRoot(arg0, 0);
     n = (Obj5ED3 *)Picture_AddEmpty(arg0);
-    old = *(Obj5ED3 **)(arg0 + 0xDC);
+    old = ((Obj5ED3 *)((SeasonPictureLogo *)arg0)->unkDC);
     if (old != 0 && old != n && old != 0) {
         old->vf08(1);
     }
-    *(Obj5ED3 **)(arg0 + 0xDC) = n;
+    *(Obj5ED3 **)((u8 *)&((SeasonPictureLogo *)arg0)->unkDC) = n;
     n = (Obj5ED3 *)TimedValue_New();
-    old = *(Obj5ED3 **)(arg0 + 0xE0);
+    old = ((Obj5ED3 *)((SeasonPictureLogo *)arg0)->unkE0);
     if (old != 0 && old != n && old != 0) {
         old->vf18(1);
     }
-    *(Obj5ED3 **)(arg0 + 0xE0) = n;
+    *(Obj5ED3 **)((u8 *)&((SeasonPictureLogo *)arg0)->unkE0) = n;
 }
 #pragma cplusplus reset
 
@@ -228,12 +238,12 @@ extern "C" void SeasonPictureLogo_SetKind(u8 *arg0, u32 arg1) {
     if (arg1 <= 9) {
         u8 *t = (u8 *)lbl_1_data_153838;
         u32 off = arg1 << 3;
-        Picture_Load(*(void **)(arg0 + 0xDC), FILE_season_picture_logo, *(s32 *)(t + off));
+        Picture_Load(((SeasonPictureLogo *)arg0)->unkDC, FILE_season_picture_logo, *(s32 *)(t + off));
         SeasonLayout_GetPicturePosition(v, FILE_season_picture_logo, *(s32 *)(t + off + 4));
         Pane_SetPos(arg0, v);
-        ((Obj5ED3 *)*(void **)(arg0 + 0xDC))->vf10(1);
+        ((Obj5ED3 *)((SeasonPictureLogo *)arg0)->unkDC)->vf10(1);
     } else {
-        ((Obj5ED3 *)*(void **)(arg0 + 0xDC))->vf10(0);
+        ((Obj5ED3 *)((SeasonPictureLogo *)arg0)->unkDC)->vf10(0);
     }
 }
 #pragma cplusplus reset
@@ -241,37 +251,37 @@ extern "C" void SeasonPictureLogo_SetKind(u8 *arg0, u32 arg1) {
 void SeasonPictureLogo_SetLeaving(u8 *arg0, s32 arg1) {
     arg0[0x110] = arg1;
     if ((u8)arg1 != 0) {
-        Vec4_Set(arg0 + 0xF0, 0.0f, -1.5707964f, 0.0f, 1.0f);
-        Vec4_Set(arg0 + 0x100, 1.0f, 0.0f, 0.0f, 1.0f);
+        Vec4_Set((u8 *)&((SeasonPictureLogo *)arg0)->unkF0, 0.0f, -1.5707964f, 0.0f, 1.0f);
+        Vec4_Set((u8 *)&((SeasonPictureLogo *)arg0)->unk100, 1.0f, 0.0f, 0.0f, 1.0f);
     } else {
         Vec4_Set(arg0 + 0xF0, 1.5707964f, 0.0f, 0.0f, 1.0f);
         Vec4_Set(arg0 + 0x100, 0.0f, 1.0f, 0.0f, 1.0f);
     }
-    Pane_SetRotX(*(void **)(arg0 + 0xDC), *(f32 *)(arg0 + 0xF0));
-    Node_SetAlphaTree(*(void **)(arg0 + 0xDC), *(f32 *)(arg0 + 0x100));
+    Pane_SetRotX(((SeasonPictureLogo *)arg0)->unkDC, ((SeasonPictureLogo *)arg0)->unkF0);
+    Node_SetAlphaTree(((SeasonPictureLogo *)arg0)->unkDC, ((SeasonPictureLogo *)arg0)->unk100);
 }
 
 #pragma cplusplus on
 extern "C" void SeasonPictureLogo_StartTurn(u8 *arg0, s32 arg1) {
-    ((Obj5ED4 *)*(void **)(arg0 + 0xE0))->vf08(*(f32 *)(arg0 + 0xF0), *(f32 *)(arg0 + 0xF4), (f32)arg1);
+    ((Obj5ED4 *)((SeasonPictureLogo *)arg0)->unkE0)->vf08(((SeasonPictureLogo *)arg0)->unkF0, ((SeasonPictureLogo *)arg0)->unkF4, (f32)arg1);
 }
 
 extern "C" int SeasonPictureLogo_UpdateTurn(u8 *arg0) {
     void *p;
-    if (((Obj5EB660 *)*(void **)(arg0 + 0xE0))->vf14() == 0) {
+    if (((Obj5EB660 *)((SeasonPictureLogo *)arg0)->unkE0)->vf14() == 0) {
         return 0;
     }
-    ((Obj5EB660 *)*(void **)(arg0 + 0xE0))->vf10();
-    p = *(void **)(arg0 + 0xDC);
-    Pane_SetRotX(p, ((f32 (*)(void *))TimedValue_GetCurrentValue)(*(void **)(arg0 + 0xE0)));
+    ((Obj5EB660 *)((SeasonPictureLogo *)arg0)->unkE0)->vf10();
+    p = ((SeasonPictureLogo *)arg0)->unkDC;
+    Pane_SetRotX(p, ((f32 (*)(void *))TimedValue_GetCurrentValue)(((SeasonPictureLogo *)arg0)->unkE0));
     if (arg0[0x110] != 0) {
-        p = *(void **)(arg0 + 0xDC);
-        Node_SetAlphaTree(p, 1.0f - ((f32 (*)(void *))TimedValue_GetProgress)(*(void **)(arg0 + 0xE0)));
+        p = ((SeasonPictureLogo *)arg0)->unkDC;
+        Node_SetAlphaTree(p, 1.0f - ((f32 (*)(void *))TimedValue_GetProgress)(((SeasonPictureLogo *)arg0)->unkE0));
     } else {
-        p = *(void **)(arg0 + 0xDC);
-        Node_SetAlphaTree(p, ((f32 (*)(void *))TimedValue_GetProgress)(*(void **)(arg0 + 0xE0)));
+        p = ((SeasonPictureLogo *)arg0)->unkDC;
+        Node_SetAlphaTree(p, ((f32 (*)(void *))TimedValue_GetProgress)(((SeasonPictureLogo *)arg0)->unkE0));
     }
-    return ((Obj5EB660 *)*(void **)(arg0 + 0xE0))->vf14();
+    return ((Obj5EB660 *)((SeasonPictureLogo *)arg0)->unkE0)->vf14();
 }
 
 #pragma cplusplus reset

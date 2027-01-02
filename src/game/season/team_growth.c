@@ -43,10 +43,12 @@ typedef struct GrowthRowGroupList {
     /* 004 */ s32 unk4;
     /* 008 */ s32 unk8;
     /* 00C */ s32 unkC;
-    u8 pad10[0x4];
+    /* 0010 */ u8 obj10[0x4];
     /* 014 */ void *unk14;
     /* 018 */ void *unk18;
     u8 pad1C[0xF0];
+    /* 010C */ u8 pad10C[0x10];
+    /* 011C */ u32 unk11C;
 } GrowthRowGroupList;
 
 /* Pitch Result Tree: 0x18 bytes. */
@@ -205,16 +207,20 @@ void GrowthCost_Create(s32 *arg0, s32 arg1, s32 arg2) {
     arg0[2] = arg2 - arg1;
 }
 
+typedef struct PitchResults {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ u8 obj4[0x4];
+} PitchResults;
 void *PitchResults_Create(void *arg0) {
     void **fields = (void **)arg0;
     fields[0] = ((u8 *)lbl_1_data_15E468);
-    __construct_array((u8 *)arg0 + 4, PitchResultMap_Create, PitchResultMap_Destroy, 0x10, 0xD);
+    __construct_array(((PitchResults *)arg0)->obj4, PitchResultMap_Create, PitchResultMap_Destroy, 0x10, 0xD);
     return arg0;
 }
 
 void *PitchResults_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        __destroy_arr((u8 *)arg0 + 4, PitchResultMap_Destroy, 0x10, 0xD);
+        __destroy_arr(((PitchResults *)arg0)->obj4, PitchResultMap_Destroy, 0x10, 0xD);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -1338,9 +1344,20 @@ O689_Obj *GrowthDetailPanel_Create(O689_Obj *arg0) {
 #pragma dont_inline reset
 
 void *GrowthDetailRowList_Init(void *);
+typedef struct GrowthDetailRowList {
+    /* 0000 */ void *unk0;
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ u8 obj10[0x4];
+    /* 0014 */ void *unk14;
+    /* 0018 */ void *unk18;
+    /* 001C */ u8 pad1C[0x100];
+    /* 011C */ u32 unk11C;
+} GrowthDetailRowList;
 extern void *lbl_1_data_15E71C[];
 void *GrowthDetailRowList_Create(void *arg0) {
-    M2C_FIELD(arg0, u32 *, 0x11C) = (u32)((u8 *)lbl_1_data_15E71C);
+    ((GrowthDetailRowList *)arg0)->unk11C = (u32)((u8 *)lbl_1_data_15E71C);
     GrowthDetailRowList_Init(arg0);
     return arg0;
 }
@@ -1356,15 +1373,25 @@ void *GrowthDetailRowList_Destroy(void *arg0, int arg1) {
     return arg0;
 }
 
+typedef struct GrowthDetailRowIter {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ s32 unk4;
+} GrowthDetailRowIter;
 void GrowthDetailRowIter_Create(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((GrowthDetailRowIter *)arg0)->unk0 = 0;
+    ((GrowthDetailRowIter *)arg0)->unk4 = 0;
 }
 
+typedef struct GrowthDetailPanel {
+    /* 0000 */ u8 pad0[0x214];
+    /* 0214 */ u8 obj214[0x120];
+    /* 0334 */ u8 obj334[0x8];
+    /* 033C */ s32 unk33C;
+} GrowthDetailPanel;
 #pragma dont_inline on
 void *GrowthDetailPanel_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        GrowthDetailRowList_Destroy((u8 *)arg0 + 0x214, -1);
+        GrowthDetailRowList_Destroy(((GrowthDetailPanel *)arg0)->obj214, -1);
         ((s32 (*)())GrowthPanel_Destroy)(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1406,11 +1433,11 @@ extern "C" void GrowthDetailPanel_StepIdle(void) {
 
 extern "C" void GrowthDetailPanel_StepNextRow(u8 *arg0) {
     V68BCEC tmp;
-    PlayerRatingDisplay_SetComparisonMarkerVisible(*(void **)GrowthDetailRowIter_Get(arg0 + 0x334), 0);
+    PlayerRatingDisplay_SetComparisonMarkerVisible(*(void **)GrowthDetailRowIter_Get(((GrowthDetailPanel *)arg0)->obj334), 0);
     PlayerRatingDisplay_StartChange(*(char **)GrowthDetailRowIter_Get(arg0 + 0x334));
-    *(s32 *)(arg0 + 0x33C) = 0;
+    ((GrowthDetailPanel *)arg0)->unk33C = 0;
     GrowthDetailRowIter_Next((s32 *)(arg0 + 0x334));
-    GrowthDetailRowList_End(&tmp, arg0 + 0x214);
+    GrowthDetailRowList_End(&tmp, ((GrowthDetailPanel *)arg0)->obj214);
     if (GrowthDetailRowIter_Equal(arg0 + 0x334, &tmp)) {
         *(V68BCEC *)(arg0 + 0x208) = *(V68BCEC *)((u8 *)lbl_1_data_15E660);
     } else {
@@ -1424,7 +1451,7 @@ extern void *GrowthDetailRowList_GetAt(void *, void *);
 void *GrowthDetailRowIter_Get();
 void *GrowthDetailRowIter_Get(void *arg0) {
     register void *base = arg0;
-    register void *field = *(void **)((u8 *)arg0 + 4);
+    register void *field = *(void **)((u8 *)&((GrowthDetailRowIter *)arg0)->unk4);
     register void *value = *(void **)base;
     return GrowthDetailRowList_GetAt(field, value);
 }
@@ -1445,12 +1472,12 @@ int GrowthDetailRowList_GetSize(void *arg0) {
 }
 
 void GrowthDetailRowIter_Set(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
+    ((GrowthDetailRowIter *)arg0)->unk0 = arg1;
+    ((GrowthDetailRowIter *)arg0)->unk4 = arg2;
 }
 
 int GrowthDetailRowIter_Equal(void *arg0, void *arg1) {
-    u32 first = *(u32 *)((u8 *)arg0 + 4);
+    u32 first = ((u32)((GrowthDetailRowIter *)arg0)->unk4);
     int result = 0;
     if (first == *(u32 *)((u8 *)arg1 + 4) &&
         *(u32 *)arg0 == *(u32 *)arg1) {
@@ -1476,7 +1503,7 @@ void GrowthDetailPanel_GetPlayer(void *arg0, void *arg1) {
 }
 
 void GrowthDetailPanel_ShowPlayer(void *arg0, void *arg1) {
-    GrowthDetailRowList_Reset((u8 *)arg0 + 0x214);
+    GrowthDetailRowList_Reset(((GrowthDetailPanel *)arg0)->obj214);
     GrowthPanel_ShowPlayer(arg0, arg1);
 }
 
@@ -1523,7 +1550,7 @@ void GrowthDetailPanel_ShowRow(u8 *self, void *obj, s32 type, s32 unused, u16 id
     PlayerRatingDisplay_SetComparisonMarkerVisible(obj, 1);
     if (extra != 0 || value != max) {
         PlayerRatingDisplay_SetComparisonMarkerVisible(obj, 0);
-        ((void (*)(void *, void **))GrowthDetailRowList_Add)(self + 0x214, &obj);
+        ((void (*)(void *, void **))GrowthDetailRowList_Add)(((GrowthDetailPanel *)self)->obj214, &obj);
     }
     ((O689_Obj *)self)->unk208 = (*(O689_Triple *)lbl_1_data_15E684);
 }
@@ -1609,7 +1636,7 @@ void *GrowthDetailRowList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    GrowthDetailRowList_InitBlock((char *)arg0 + 0x10);
+    GrowthDetailRowList_InitBlock(((GrowthDetailRowList *)arg0)->obj10);
     return arg0;
 }
 
@@ -1619,9 +1646,9 @@ void *GrowthDetailRowList_Free(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_15E728);
         GrowthDetailRowList_Clear(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        GrowthDetailRowList_DestroyBlock((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((GrowthDetailRowList *)arg0)->unk18) + 4) = 0;
+        *(int *)((u8 *)&((GrowthDetailRowList *)arg0)->unk18) = 0;
+        GrowthDetailRowList_DestroyBlock(((GrowthDetailRowList *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -1657,17 +1684,17 @@ int GrowthDetailRowList_GetCount(int* arg0) { return arg0[1]; }
 #pragma cplusplus on
 extern "C" int GrowthDetailRowList_Clear(void *arg0) {
     VObj08 *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(VObj08 **)((char *)arg0 + 0x14);
+    *(s32 *)(((char *)((GrowthDetailRowList *)arg0)->unk18) + 4) = 0;
+    *(s32 *)((u8 *)&((GrowthDetailRowList *)arg0)->unk18) = 0;
+    p = ((VObj08 *)((GrowthDetailRowList *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((GrowthDetailRowList *)arg0)->unk18 = ((GrowthDetailRowList *)arg0)->obj10;
+    ((GrowthDetailRowList *)arg0)->unk14 = ((GrowthDetailRowList *)arg0)->obj10;
+    ((GrowthDetailRowList *)arg0)->unk4 = 0;
+    ((GrowthDetailRowList *)arg0)->unk8 = 1;
+    ((GrowthDetailRowList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -1680,32 +1707,32 @@ int GrowthDetailRowList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)node + 8) = ((GrowthDetailRowList *)arg0)->unk18;
+    *(void **)((char *)node + 4) = ((GrowthDetailRowList *)arg0)->obj10;
+    *(void **)((char *)((GrowthDetailRowList *)arg0)->unk18 + 4) = node;
+    ((GrowthDetailRowList *)arg0)->unk18 = node;
+    ((GrowthDetailRowList *)arg0)->unk8 += 1;
+    ((GrowthDetailRowList *)arg0)->unkC = 0;
     return 1;
 }
 
 extern void *lbl_1_data_15E734[];
 void GrowthDetailRowList_InitBlock(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_15E734);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((GrowthDetailRowList *)arg0)->unk0 = ((u32 *)lbl_1_data_15E734);
+    ((GrowthDetailRowList *)arg0)->unk8 = (s32)arg0;
+    ((GrowthDetailRowList *)arg0)->unk4 = (s32)arg0;
 }
 
 #pragma cplusplus on
 extern "C" void *GrowthDetailRowList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VObj08 *obj = *(VObj08 **)((char *)arg0 + 4);
+        VObj08 *obj = *(VObj08 **)((u8 *)&((GrowthDetailRowList *)arg0)->unk4);
         *(void **)arg0 = ((u32 *)lbl_1_data_15E734);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(VObj08 **)((char *)arg0 + 4) = 0;
+            *(VObj08 **)((u8 *)&((GrowthDetailRowList *)arg0)->unk4) = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1713,11 +1740,16 @@ extern "C" void *GrowthDetailRowList_DestroyBlock(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
+typedef struct TeamGrowthResults {
+    /* 0000 */ u8 pad0[0x2C64];
+    /* 2C64 */ u8 obj2C64[0x1BD80];
+    /* 1E9E4 */ u8 obj1E9E4[0x4];
+} TeamGrowthResults;
 void *TeamGrowthResults_Create(void *arg0) {
     TeamGrowthBase_Create(arg0);
     *(void **)arg0 = lbl_1_data_15E740;
-    __construct_array((u8 *)arg0 + 0x2C64, GrowthResultList_Create, GrowthResultList_Destroy, 0xA20, 0x2C);
-    GrowthResultMap_Create((u8 *)arg0 + 0x1E9E4);
+    __construct_array(((TeamGrowthResults *)arg0)->obj2C64, GrowthResultList_Create, GrowthResultList_Destroy, 0xA20, 0x2C);
+    GrowthResultMap_Create(((TeamGrowthResults *)arg0)->obj1E9E4);
     return arg0;
 }
 
@@ -1740,7 +1772,7 @@ void *GrowthResultList_Destroy(void *arg0, int arg1) {
 void *TeamGrowthResults_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         GrowthResultMap_Destroy((char *)arg0 + 0x20000 - 0x161c, -1);
-        __destroy_arr((char *)arg0 + 0x2c64, GrowthResultList_Destroy, 0xa20, 0x2c);
+        __destroy_arr(((TeamGrowthResults *)arg0)->obj2C64, GrowthResultList_Destroy, 0xa20, 0x2c);
         TeamGrowthBase_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1869,22 +1901,30 @@ extern "C" void *GrowthReviewPage_New(void *arg0, void *arg1) {
     }
     return obj;
 }
+typedef struct GrowthReviewPage {
+    /* 0000 */ u8 pad0[0x66C];
+    /* 066C */ void *unk66C;
+    /* 0670 */ u8 obj670[0x120];
+    /* 0790 */ u8 obj790[0x10];
+    /* 07A0 */ u8 obj7A0[0x10];
+    /* 07B0 */ s32 unk7B0;
+} GrowthReviewPage;
 #pragma cplusplus reset
 void *GrowthReviewPage_Create(void *arg0) {
     PageScrollList_Create(arg0, 0);
     *(void **)arg0 = lbl_1_data_15E7A0;
-    *(s32 *)((u8 *)arg0 + 0x66C) = 0;
-    GrowthRowGroupList_Create((u8 *)arg0 + 0x670);
-    Math_ClearVec4((u8 *)arg0 + 0x790);
-    Math_ClearVec4((u8 *)arg0 + 0x7A0);
-    *(s32 *)((u8 *)arg0 + 0x7B0) = 0;
+    *(s32 *)((u8 *)&((GrowthReviewPage *)arg0)->unk66C) = 0;
+    GrowthRowGroupList_Create(((GrowthReviewPage *)arg0)->obj670);
+    Math_ClearVec4(((GrowthReviewPage *)arg0)->obj790);
+    Math_ClearVec4(((GrowthReviewPage *)arg0)->obj7A0);
+    ((GrowthReviewPage *)arg0)->unk7B0 = 0;
     return arg0;
 }
 
 void *GrowthRowGroupList_Init(void *);
 extern void *lbl_1_data_15E804[];
 void *GrowthRowGroupList_Create(void *arg0) {
-    M2C_FIELD(arg0, u32 *, 0x11C) = (u32)((u8 *)lbl_1_data_15E804);
+    ((GrowthRowGroupList *)arg0)->unk11C = (u32)((u8 *)lbl_1_data_15E804);
     GrowthRowGroupList_Init(arg0);
     return arg0;
 }
@@ -1901,7 +1941,7 @@ void *GrowthRowGroupList_Destroy(register void *arg0, register int arg1) {
 
 void *GrowthReviewPage_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        GrowthRowGroupList_Destroy((u8 *)arg0 + 0x670, -1);
+        GrowthRowGroupList_Destroy(((GrowthReviewPage *)arg0)->obj670, -1);
         PageScrollList_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -1919,16 +1959,16 @@ void GrowthReviewPage_Build(void *arg0) {
     PageScrollList_Build(arg0);
     Math_ClearVec4(v2);
     ScrollListBase_GetLayerNode(arg0, 1);
-    *(void **)(self + 0x66C) = Window_New();
-    Window_AddPanelByPair(*(void **)(self + 0x66C), FILE_season_grow, &tbl[4], 0, 4);
-    Window_AddPanelByPair(*(void **)(self + 0x66C), FILE_season_grow, &tbl[2], 1, 0);
-    Window_AddPicture(*(void **)(self + 0x66C), FILE_season_grow, tbl[0], 0, 0);
+    ((GrowthReviewPage *)self)->unk66C = Window_New();
+    Window_AddPanelByPair(((GrowthReviewPage *)self)->unk66C, FILE_season_grow, &tbl[4], 0, 4);
+    Window_AddPanelByPair(((GrowthReviewPage *)self)->unk66C, FILE_season_grow, &tbl[2], 1, 0);
+    Window_AddPicture(((GrowthReviewPage *)self)->unk66C, FILE_season_grow, tbl[0], 0, 0);
     SeasonLayout_GetPictureSpanByPair(v1, FILE_season_grow, &tbl[6]);
-    Math_CopyVec4_F118(self + 0x790, v1);
+    Math_CopyVec4_F118(((GrowthReviewPage *)self)->obj790, v1);
     SeasonLayout_GetPicturePosition(v0, FILE_season_grow, tbl[6]);
     Pane_SetPos(ScrollListBase_GetLayerNode(arg0, 2), v0);
     PageScrollList_SetEdgeFade(arg0, 0);
-    PageScrollList_Init(arg0, 4, 4, self + 0x790);
+    PageScrollList_Init(arg0, 4, 4, ((GrowthReviewPage *)self)->obj790);
     ScrollListBase_AddScrollBarByIds(arg0, FILE_season_grow, &tbl[8], 1);
 }
 
@@ -1940,7 +1980,7 @@ void *GrowthReviewPage_NewGroup(void *arg0) {
 
 void GrowthReviewPage_AddGroup(void *arg0, void *arg1) {
     void *local = arg1;
-    GrowthRowGroupList_Add((char *)arg0 + 0x670, &local);
+    GrowthRowGroupList_Add(((GrowthReviewPage *)arg0)->obj670, &local);
 }
 
 void GrowthRowGroupList_Add(void *arg0, void *arg1) {
@@ -1962,7 +2002,7 @@ void GrowthReviewPage_AddRows(char *arg0) {
     s32 it[2];
     s32 end[2];
     for (i = 0; i < (u32)GrowthRowGroupList_GetSize((int *)(arg0 + 0x670)); i++) {
-        *(s32 *)(arg0 + 0x7B0) += GrowthRowGroup_GetRowCount((void *)*((s32 *(*)(void *, u32))GrowthRowGroupList_At)(arg0 + 0x670, i));
+        ((GrowthReviewPage *)arg0)->unk7B0 += GrowthRowGroup_GetRowCount((void *)*((s32 *(*)(void *, u32))GrowthRowGroupList_At)(arg0 + 0x670, i));
         GrowthRowList_Begin(it, (s32)GrowthRowGroup_GetRows((void *)*((s32 *(*)(void *, u32))GrowthRowGroupList_At)(arg0 + 0x670, i)));
         for (; GrowthRowList_End(end, (s32)GrowthRowGroup_GetRows((void *)*((s32 *(*)(void *, u32))GrowthRowGroupList_At)(arg0 + 0x670, i))), ((int (*)(void *, void *))GrowthRowIter_NotEqual)(it, end); GrowthRowIter_Next(it)) {
             if (**(s32 **)GrowthRowIter_Get(it) != 0) {
@@ -1970,7 +2010,7 @@ void GrowthReviewPage_AddRows(char *arg0) {
             }
         }
     }
-    PageScrollList_SetCount(arg0, *(s32 *)(arg0 + 0x7B0));
+    PageScrollList_SetCount(arg0, ((GrowthReviewPage *)arg0)->unk7B0);
 }
 
 void *GrowthRowGroup_GetRows(void *arg0) {
@@ -2033,7 +2073,7 @@ int GrowthRowList_GetSize(void *arg0) {
 int GrowthRowGroupList_GetCount(int *arg0);
 int GrowthRowGroupList_GetSize(int *arg0) { return GrowthRowGroupList_GetCount(arg0); }
 
-int GrowthReviewPage_GetGroupCount(char *arg0) { return GrowthRowGroupList_GetSize((int *)(arg0 + 0x670)); }
+int GrowthReviewPage_GetGroupCount(char *arg0) { return GrowthRowGroupList_GetSize((int *)(((GrowthReviewPage *)arg0)->obj670)); }
 
 void PageScrollList_Update(void *arg0);
 void GrowthReviewPage_Update(void *arg0) {
@@ -2055,12 +2095,12 @@ extern "C" void GrowthReviewPage_Release(char *arg0) {
         }
     }
     {
-        VObj08 *q = *(VObj08 **)(arg0 + 0x66C);
+        VObj08 *q = ((VObj08 *)((GrowthReviewPage *)arg0)->unk66C);
         if (q != 0) {
             if (q != 0) {
                 q->vf08(1);
             }
-            *(s32 *)(arg0 + 0x66C) = 0;
+            *(s32 *)((u8 *)&((GrowthReviewPage *)arg0)->unk66C) = 0;
         }
     }
     fn_1_59AF60(arg0);
@@ -2088,7 +2128,7 @@ void *GrowthRowGroupList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    GrowthRowGroupList_InitBlock((char *)arg0 + 0x10);
+    GrowthRowGroupList_InitBlock(((GrowthRowGroupList *)arg0)->obj10);
     return arg0;
 }
 
@@ -2099,9 +2139,9 @@ void *GrowthRowGroupList_Free(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_15E858);
         GrowthRowGroupList_Clear(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        GrowthRowGroupList_DestroyBlock((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((GrowthRowGroupList *)arg0)->unk18) + 4) = 0;
+        *(int *)((u8 *)&((GrowthRowGroupList *)arg0)->unk18) = 0;
+        GrowthRowGroupList_DestroyBlock(((GrowthRowGroupList *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -2132,14 +2172,14 @@ int GrowthRowGroupList_GetCount(int* arg0) { return arg0[1]; }
 #pragma cplusplus on
 extern "C" int GrowthRowGroupList_Clear(void *arg0) {
     VObj08 *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(VObj08 **)((char *)arg0 + 0x14);
+    *(s32 *)(((char *)((GrowthRowGroupList *)arg0)->unk18) + 4) = 0;
+    *(s32 *)((u8 *)&((GrowthRowGroupList *)arg0)->unk18) = 0;
+    p = ((VObj08 *)((GrowthRowGroupList *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    ((GrowthRowGroupList *)arg0)->unk18 = (char *)arg0 + 0x10;
-    ((GrowthRowGroupList *)arg0)->unk14 = (char *)arg0 + 0x10;
+    ((GrowthRowGroupList *)arg0)->unk18 = ((GrowthRowGroupList *)arg0)->obj10;
+    ((GrowthRowGroupList *)arg0)->unk14 = ((GrowthRowGroupList *)arg0)->obj10;
     ((GrowthRowGroupList *)arg0)->unk4 = 0;
     ((GrowthRowGroupList *)arg0)->unk8 = 1;
     ((GrowthRowGroupList *)arg0)->unkC = 0;
@@ -2156,7 +2196,7 @@ int GrowthRowGroupList_AddBlock(void *arg0) {
         return 0;
     }
     *(void **)((char *)node + 8) = ((GrowthRowGroupList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
+    *(void **)((char *)node + 4) = ((GrowthRowGroupList *)arg0)->obj10;
     *(void **)((char *)((GrowthRowGroupList *)arg0)->unk18 + 4) = node;
     ((GrowthRowGroupList *)arg0)->unk18 = node;
     ((GrowthRowGroupList *)arg0)->unk8 += 1;
@@ -2177,13 +2217,13 @@ void *GrowthRowGroupList_InitBlock(void *arg0) {
 #pragma cplusplus on
 extern "C" void *GrowthRowGroupList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VObj08 *obj = *(VObj08 **)((char *)arg0 + 4);
+        VObj08 *obj = *(VObj08 **)((u8 *)&((GrowthRowGroupList *)arg0)->unk4);
         *(void **)arg0 = ((u32 *)lbl_1_data_15E864);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(VObj08 **)((char *)arg0 + 4) = 0;
+            *(VObj08 **)((u8 *)&((GrowthRowGroupList *)arg0)->unk4) = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }

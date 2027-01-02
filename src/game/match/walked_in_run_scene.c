@@ -272,16 +272,23 @@ void SpareScene_Release(void) {
     lbl_1_bss_1E0A8[0] = 0;
 }
 
+typedef struct SpareScene {
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ s32 unk38;
+    /* 003C */ u8 pad3C[0x34];
+    /* 0070 */ u8 obj70[0x1994];
+    /* 1A04 */ void *unk1A04;
+} SpareScene;
 /* Asks for the common files of the scene that the game never uses. */
 void SpareScene_RequestFiles(void *arg0) {
     FieldScene_RequestFiles(arg0);
-    FileList_SetLoading(M2C_FIELD(arg0, void **, 0x1A04), 1);
+    FileList_SetLoading(((SpareScene *)arg0)->unk1A04, 1);
 }
 
 /* Waits for the files of the scene that the game never uses. */
 void SpareScene_WaitFiles(void *arg0) {
-    if (FileList_IsLoading(*(void **)((u8 *)arg0 + 0x1A04)) == 0) {
-        *(s32 *)((u8 *)arg0 + 0x38) = 3;
+    if (FileList_IsLoading(((SpareScene *)arg0)->unk1A04) == 0) {
+        ((SpareScene *)arg0)->unk38 = 3;
     }
 }
 
@@ -315,7 +322,7 @@ void fn_1_4E26B4(void) {
 void *SpareScene_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         if (arg0 != 0) {
-            ModelSet_Destroy((u8 *)arg0 + 0x70, -1);
+            ModelSet_Destroy(((SpareScene *)arg0)->obj70, -1);
             UpdateTask_Destroy(arg0, 0);
         }
         if (arg1 > 0) Memory_Delete(arg0);
@@ -389,23 +396,33 @@ void WalkedInRunScene_Close(void) {
     }
 }
 
+typedef struct WalkedInRunScene {
+    /* 0000 */ u8 pad0[0x70];
+    /* 0070 */ u8 obj70[0x1994];
+    /* 1A04 */ void *unk1A04;
+    /* 1A08 */ u8 pad1A08[0x8];
+    /* 1A10 */ u8 obj1A10[0x80];
+    /* 1A90 */ void *unk1A90;
+    /* 1A94 */ u8 pad1A94[0x10];
+    /* 1AA4 */ void *unk1AA4;
+} WalkedInRunScene;
 #pragma cplusplus on
 /* Frees the men and the bat of the scene of a run walked in. */
 extern "C" void WalkedInRunScene_Release(u8 *arg0) {
     s32 i;
     FieldScene_Release();
     {
-        VObj502128 *p = *(VObj502128 **)(arg0 + 0x1AA4);
+        VObj502128 *p = ((VObj502128 *)((WalkedInRunScene *)arg0)->unk1AA4);
         if (p != 0) {
             delete p;
-            *(VObj502128 **)(arg0 + 0x1AA4) = 0;
+            *(VObj502128 **)((u8 *)&((WalkedInRunScene *)arg0)->unk1AA4) = 0;
         }
     }
     for (i = 0; i < 5; i++) {
-        void *q = *(void **)(arg0 + 0x1A90);
+        void *q = ((WalkedInRunScene *)arg0)->unk1A90;
         if (q != 0) {
             SceneMan_Destroy(q, 1);
-            *(void **)(arg0 + 0x1A90) = 0;
+            ((WalkedInRunScene *)arg0)->unk1A90 = 0;
         }
         arg0 += 4;
     }
@@ -418,8 +435,8 @@ extern "C" void WalkedInRunScene_Release(u8 *arg0) {
 /* Asks for the files of the scene of a run walked in. */
 void WalkedInRunScene_RequestFiles(u8 *arg0) {
     FieldScene_RequestFiles(arg0);
-    FileList_AddFile(*(void **)(arg0 + 0x1A04), FILE_demo_oshidashi);
-    FileList_SetLoading(*(void **)(arg0 + 0x1A04), 1);
+    FileList_AddFile(((WalkedInRunScene *)arg0)->unk1A04, FILE_demo_oshidashi);
+    FileList_SetLoading(((WalkedInRunScene *)arg0)->unk1A04, 1);
 }
 #pragma cplusplus on
 #pragma function_align 4
@@ -472,13 +489,13 @@ extern "C" void WalkedInRunScene_Build(Self4E2A48 *self) {
     Ballpark_SetFieldView(gStadium, 0);
     Ballpark_GetStadium();
     Stadium_ShowOutside();
-    RecordedCamera_Load((u8 *)self + 0x1A10, FILE_demo_oshidashi, 0x40005F7C);
-    ModelSet_Init((u8 *)self + 0x70, (void *)self->unk48, 0);
+    RecordedCamera_Load(((WalkedInRunScene *)self)->obj1A10, FILE_demo_oshidashi, 0x40005F7C);
+    ModelSet_Init(((WalkedInRunScene *)self)->obj70, (void *)self->unk48, 0);
     for (i = 0; i < 5; i++) {
         void *p = Memory_New(0x70);
         if (p != 0) p = SceneMan_Create(p);
         self->items[i] = (Node4E2A48 *)p;
-        SceneMan_CreateModel(p, (u8 *)self + 0x70, 1);
+        SceneMan_CreateModel(p, ((WalkedInRunScene *)self)->obj70, 1);
         SceneMan_SetVisible(self->items[i], 1);
     }
     SceneMan_Dress(self->items[0], 4, team, *(void **)((u8 *)gMatch + 0x20000 - 0x6078));
@@ -503,7 +520,7 @@ extern "C" void WalkedInRunScene_Build(Self4E2A48 *self) {
         SceneMan_StartClip(self->items[0], FILE_demo_oshidashi, 0x40002664, 0);
         SceneMan_Update(self->items[0]);
     } else {
-        RecordedCamera_Start((u8 *)self + 0x1A10, 1);
+        RecordedCamera_Start(((WalkedInRunScene *)self)->obj1A10, 1);
         SceneMan_StartClip(self->items[0], FILE_demo_oshidashi, 0x40000024, 0);
         SceneMan_Update(self->items[0]);
     }
@@ -570,8 +587,8 @@ extern "C" void WalkedInRunScene_Update(Self4E2F18 *self) {
         s32 done = 0;
         s32 i;
         FieldScene_Update();
-        if (RecordedCamera_Advance((u8 *)self + 0x1A10) == 0) done = 1;
-        RecordedCamera_Apply((u8 *)self + 0x1A10, Scene_GetCamera(self->unk54, 0));
+        if (RecordedCamera_Advance(((WalkedInRunScene *)self)->obj1A10) == 0) done = 1;
+        RecordedCamera_Apply(((WalkedInRunScene *)self)->obj1A10, Scene_GetCamera(self->unk54, 0));
         Camera_SaveProjection(Scene_GetCamera(self->unk54, 0));
         for (i = 0; i < 5; i++) {
             if (self->items[i] != 0) SceneMan_Update(self->items[i]);
@@ -621,9 +638,9 @@ extern void *lbl_1_data_141628[4];
 /* Removes the scene of a run walked in. */
 s32 WalkedInRunScene_Destroy(s32 arg0, int arg1) {
     if (arg0 != 0) {
-        RecordedCamera_Destroy((void *)(arg0 + 0x1A10), -1);
+        RecordedCamera_Destroy((void *)((s32)((WalkedInRunScene *)arg0)->obj1A10), -1);
         if (arg0 != 0) {
-            ModelSet_Destroy((void *)(arg0 + 0x70), -1);
+            ModelSet_Destroy((void *)((s32)((WalkedInRunScene *)arg0)->obj70), -1);
             UpdateTask_Destroy((void *)arg0, 0);
         }
         if (arg1 > 0) Memory_Delete((void *)arg0);

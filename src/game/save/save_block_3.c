@@ -704,6 +704,16 @@ s32 RemoteSaveFile_IsBusy(void *arg0) {
     return *(s32 *)((char *)arg0 + 0x14) == 1;
 }
 
+typedef struct SaveBlock {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ u32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ u8 unkC;
+    /* 000D */ u8 unkD;
+    /* 000E */ u8 padE[0x2];
+    /* 0010 */ u8 obj10[0x24];
+    /* 0034 */ u8 obj34[0x4];
+} SaveBlock;
 /* Prepares the part of memory where a saved game is read or written. */
 void *SaveBlock_Create(void *arg0) {
     u32 *f = (u32 *)arg0;
@@ -711,18 +721,18 @@ void *SaveBlock_Create(void *arg0) {
     f[0] = 0;
     f[1] = 0;
     f[2] = 0;
-    *((u8 *)arg0 + 0xC) = 0;
-    *((u8 *)arg0 + 0xD) = 0;
+    *((u8 *)&((SaveBlock *)arg0)->unkC) = 0;
+    *((u8 *)&((SaveBlock *)arg0)->unkD) = 0;
     SaveStates_Create(f + 4);
-    *((u8 *)arg0 + 0x34) = 1;
-    SaveStates_Reset((char *)arg0 + 0x10, 3);
+    *(((SaveBlock *)arg0)->obj34) = 1;
+    SaveStates_Reset(((SaveBlock *)arg0)->obj10, 3);
     return arg0;
 }
 
 /* Puts away the memory of a saved game. */
 void *SaveBlock_Destroy(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        SaveStates_Destroy((char *)arg0 + 0x10, -1);
+        SaveStates_Destroy(((SaveBlock *)arg0)->obj10, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -757,8 +767,8 @@ void fn_1_5FEFC(u8 *arg0) {
 
 /* Counts one more try and tells whether there have been a thousand. */
 s32 SaveBlock_CountTry(u8 *arg0) {
-    *(u32 *)(arg0 + 4) += 1;
-    return *(u32 *)(arg0 + 4) >= 1000;
+    ((SaveBlock *)arg0)->unk4 += 1;
+    return ((SaveBlock *)arg0)->unk4 >= 1000;
 }
 
 #pragma cplusplus on
@@ -810,7 +820,7 @@ extern "C" int SaveBlock_GetHeaderSize(L62128_Dev *arg0) {
 #pragma dont_inline on
 extern "C" void SaveBlock_SetFileState(void *arg0, int arg1) {
     s32 n = ((L602FC_Obj *)arg0)->vf18()->unk0;
-    SaveStates_Set((u8 *)arg0 + 0x10, arg1, ((L602FC_Obj *)arg0)->vf18()->vf10(), n);
+    SaveStates_Set(((SaveBlock *)arg0)->obj10, arg1, ((L602FC_Obj *)arg0)->vf18()->vf10(), n);
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -835,19 +845,19 @@ extern "C" void SaveBlock_BeginRequest(V5FEB0 *arg0) {
 extern void *memset(void *, int, unsigned long);
 void SaveBlock_ClearRequest(void *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, u8 *, 0xD) = 0;
+    ((SaveBlock *)arg0)->unkD = 0;
 }
 
 #pragma cplusplus on
 extern "C" void SaveBlock_Reset(void *arg0) {
     L602FC_Obj *obj = (L602FC_Obj *)arg0;
     u32 size;
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, u8 *, 0xC) = 0;
+    ((SaveBlock *)arg0)->unk0 = 0;
+    ((SaveBlock *)arg0)->unkC = 0;
     size = obj->vf18()->vf24();
     memset(obj->vf30(), 0, size);
-    SaveStates_Reset((u8 *)arg0 + 0x10, 3);
-    M2C_FIELD(arg0, u8 *, 0xC) = 0;
+    SaveStates_Reset(((SaveBlock *)arg0)->obj10, 3);
+    ((SaveBlock *)arg0)->unkC = 0;
 }
 #pragma cplusplus reset
 
@@ -952,7 +962,7 @@ extern "C" int SaveBlock_IsChecksumGood(void *self, u8 *data, s32 n, s32 check) 
 #pragma cplusplus reset
 
 s32 SaveBlock_GetData(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 8);
+    return ((SaveBlock *)arg0)->unk8;
 }
 
 void SaveBlock_Prepare(void) {
@@ -986,13 +996,20 @@ extern "C" int SaveBlock_IsPartEmpty(L60638_Obj *arg0) {
 }
 #pragma cplusplus reset
 
+typedef struct SaveHandler {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ void *unk10;
+} SaveHandler;
 extern void *lbl_1_data_68A0[];
 void *SaveHandler_Create(void *arg0) {
-    M2C_FIELD(arg0, void **, 0x10) = ((u8 *)lbl_1_data_68A0);
-    M2C_FIELD(arg0, s32 *, 0x0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
+    ((SaveHandler *)arg0)->unk10 = ((u8 *)lbl_1_data_68A0);
+    ((SaveHandler *)arg0)->unk0 = 0;
+    ((SaveHandler *)arg0)->unk4 = 0;
+    ((SaveHandler *)arg0)->unk8 = 0;
+    ((SaveHandler *)arg0)->unkC = 0;
     return arg0;
 }
 
@@ -1115,12 +1132,18 @@ int FileStates_Destroy(void *arg0_, int arg1) {
 extern void *lbl_1_data_6920[];
 extern s32 lbl_1_bss_7320;
 
+typedef struct SaveStep {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ s32 unk4;
+    /* 0008 */ u8 *unk8;
+    /* 000C */ void *unkC;
+} SaveStep;
 #pragma dont_inline on
 void *SaveStep_Create(void *arg0) {
-    *(void **)((u8 *)arg0 + 0xC) = ((u8 *)lbl_1_data_6920);
-    *(s32 *)((u8 *)arg0 + 0x0) = 0;
-    *(s32 *)((u8 *)arg0 + 0x4) = 0;
-    *(s32 *)((u8 *)arg0 + 0x8) = 0;
+    ((SaveStep *)arg0)->unkC = ((u8 *)lbl_1_data_6920);
+    ((SaveStep *)arg0)->unk0 = 0;
+    ((SaveStep *)arg0)->unk4 = 0;
+    *(s32 *)((u8 *)&((SaveStep *)arg0)->unk8) = 0;
     lbl_1_bss_7320++;
     return arg0;
 }
@@ -1286,13 +1309,13 @@ void SaveStep_OnEnd(void) {
 
 #pragma dont_inline on
 void SaveStep_SetStatus(void *arg0, int arg1) {
-    *M2C_FIELD(M2C_FIELD(arg0, void **, 8), int **, 8) = arg1;
+    *M2C_FIELD(((void *)((SaveStep *)arg0)->unk8), int **, 8) = arg1;
 }
 
 void SaveStep_Fail(void *arg0, s32 arg1) {
     u8 *p;
-    **(s32 **)(*(u8 **)((u8 *)arg0 + 0x8) + 0x8) = 1;
-    p = *(u8 **)(*(u8 **)((u8 *)arg0 + 0x8) + 0xC);
+    **(s32 **)(((SaveStep *)arg0)->unk8 + 0x8) = 1;
+    p = *(u8 **)(((SaveStep *)arg0)->unk8 + 0xC);
     *(s32 *)p = 2;
     p[0xC] = arg1;
 }
@@ -1378,8 +1401,8 @@ extern "C" void SaveStep_PassMessage(L60F9C_Owner *arg0) {
 
 void SaveStep_OnTimeout(void *arg0) {
     u8 *p;
-    **(s32 **)(*(u8 **)((u8 *)arg0 + 0x8) + 0x8) = 1;
-    p = *(u8 **)(*(u8 **)((u8 *)arg0 + 0x8) + 0xC);
+    **(s32 **)(((SaveStep *)arg0)->unk8 + 0x8) = 1;
+    p = *(u8 **)(((SaveStep *)arg0)->unk8 + 0xC);
     *(s32 *)p = 2;
     p[0xC] = 0;
 }
@@ -1550,15 +1573,22 @@ extern "C" void ReadStep_OnBad(L61490_Obj *arg0) {
 #pragma cplusplus reset
 #pragma scheduling reset
 
+typedef struct SaveStepsJob {
+    /* 0000 */ void *unk0;
+    /* 0004 */ void *unk4;
+    /* 0008 */ void *unk8;
+    /* 000C */ void *unkC;
+    /* 0010 */ void *unk10;
+} SaveStepsJob;
 extern void *lbl_1_data_6A60[];
 extern void *lbl_1_data_6A90[];
 #pragma dont_inline on
 void SaveStepsJob_Create(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = 0;
-    M2C_FIELD(arg0, void **, 0x10) = ((u8 *)lbl_1_data_6A60);
-    M2C_FIELD(arg0, void **, 4) = 0;
-    M2C_FIELD(arg0, void **, 0xC) = ((u8 *)lbl_1_data_6A90);
-    M2C_FIELD(arg0, void **, 8) = 0;
+    ((SaveStepsJob *)arg0)->unk0 = 0;
+    ((SaveStepsJob *)arg0)->unk10 = ((u8 *)lbl_1_data_6A60);
+    ((SaveStepsJob *)arg0)->unk4 = 0;
+    ((SaveStepsJob *)arg0)->unkC = ((u8 *)lbl_1_data_6A90);
+    ((SaveStepsJob *)arg0)->unk8 = 0;
 }
 
 #pragma scheduling on
@@ -1778,13 +1808,20 @@ extern "C" void SaveStepsJob_FailBadState(void *p) {
 
 #pragma cplusplus reset
 
+typedef struct NandJob {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ void *unk4;
+    /* 0008 */ u8 pad8[0x8];
+    /* 0010 */ void *unk10;
+    /* 0014 */ s32 unk14;
+} NandJob;
 void *NandJob_Create(void *arg0) {
     extern void *lbl_1_data_6AA0[];
     void SaveStepsJob_Create(void *);
     register void *result = arg0;
     SaveStepsJob_Create(result);
-    *(void **)((u8 *)result + 0x10) = ((u8 *)lbl_1_data_6AA0);
-    *(s32 *)((u8 *)result + 0x14) = 0;
+    ((NandJob *)result)->unk10 = ((u8 *)lbl_1_data_6AA0);
+    ((NandJob *)result)->unk14 = 0;
     return result;
 }
 
@@ -1801,14 +1838,14 @@ void *NandJob_Destroy(void *arg0, int arg1) {
 
 int NandJob_CreateHandler(void *arg0) {
     void *FileSaveHandler_Create(void *);
-    if (M2C_FIELD(arg0, void **, 4) == 0) {
+    if (((NandJob *)arg0)->unk4 == 0) {
         void *p = Memory_NewInHeap(0x18, 1);
         if (p != 0) {
             p = FileSaveHandler_Create(p);
         }
-        M2C_FIELD(arg0, void **, 4) = p;
+        ((NandJob *)arg0)->unk4 = p;
     }
-    return M2C_FIELD(arg0, void **, 4) != 0;
+    return ((NandJob *)arg0)->unk4 != 0;
 }
 
 void NandJob_TakeBlock(void *arg0) {
@@ -1845,13 +1882,20 @@ void NandJob_GoToNextStep(void *arg0) {
     SaveStepsJob_OnStepDone(arg0);
 }
 
+typedef struct RemoteJob {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ void *unk4;
+    /* 0008 */ u8 pad8[0x8];
+    /* 0010 */ void *unk10;
+    /* 0014 */ s32 unk14;
+} RemoteJob;
 void *RemoteJob_Create(void *arg0) {
     extern void *lbl_1_data_6AD8[];
     void SaveStepsJob_Create(void *);
     register void *result = arg0;
     SaveStepsJob_Create(result);
-    *(void **)((u8 *)result + 0x10) = ((u8 *)lbl_1_data_6AD8);
-    *(s32 *)((u8 *)result + 0x14) = 0;
+    ((RemoteJob *)result)->unk10 = ((u8 *)lbl_1_data_6AD8);
+    ((RemoteJob *)result)->unk14 = 0;
     return result;
 }
 
@@ -1865,14 +1909,14 @@ void* RemoteJob_Destroy(void* arg0, int arg1) {
 
 int RemoteJob_CreateHandler(void *arg0) {
     void *RemoteSaveHandler_Create(void *);
-    if (M2C_FIELD(arg0, void **, 4) == 0) {
+    if (((RemoteJob *)arg0)->unk4 == 0) {
         void *p = Memory_NewInHeap(0x18, 1);
         if (p != 0) {
             p = RemoteSaveHandler_Create(p);
         }
-        M2C_FIELD(arg0, void **, 4) = p;
+        ((RemoteJob *)arg0)->unk4 = p;
     }
-    return M2C_FIELD(arg0, void **, 4) != 0;
+    return ((RemoteJob *)arg0)->unk4 != 0;
 }
 
 void* RemoteSaveBlock_Get(void);
@@ -1886,12 +1930,18 @@ void RemoteJob_TakeBlock(void *arg0) {
     }
 }
 
+typedef struct WriteStep {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ u8 pad4[0x8];
+    /* 000C */ void *unkC;
+    /* 0010 */ s32 unk10;
+} WriteStep;
 void *WriteStep_Create(void *arg0) {
     extern void *lbl_1_data_6B20[];
     register void *result = arg0;
     SaveStep_Create(result);
-    *(void **)((u8 *)result + 0xC) = ((u8 *)lbl_1_data_6B20);
-    *(s32 *)((u8 *)result + 0x10) = 0;
+    ((WriteStep *)result)->unkC = ((u8 *)lbl_1_data_6B20);
+    ((WriteStep *)result)->unk10 = 0;
     return result;
 }
 
@@ -1913,12 +1963,12 @@ typedef struct L62010_Table { L62010_Entry e[2]; } L62010_Table;
 extern L62010_Table lbl_1_data_6B08;
 void WriteStep_OnDone(void *arg0, s32 arg1) {
     extern void SaveStep_SetStatus(void *, int);
-    switch (M2C_FIELD(arg0, s32 *, 0x10)) {
+    switch (((WriteStep *)arg0)->unk10) {
     case 0: {
         L62010_Table tbl = lbl_1_data_6B08;
-        M2C_FIELD(arg0, s32 *, 0x10) = 1;
-        *(L62010_Entry *)((u8 *)arg0 + 0x14) = tbl.e[M2C_FIELD(arg0, s32 *, 0x10)];
-        M2C_FIELD(arg0, s32 *, 0) = 0;
+        ((WriteStep *)arg0)->unk10 = 1;
+        *(L62010_Entry *)((u8 *)arg0 + 0x14) = tbl.e[((WriteStep *)arg0)->unk10];
+        ((WriteStep *)arg0)->unk0 = 0;
         break;
     }
     case 1:
@@ -1929,9 +1979,9 @@ void WriteStep_OnDone(void *arg0, s32 arg1) {
 
 void WriteStep_OnBegin(void *arg0, void *arg1) {
     L62010_Table tbl = lbl_1_data_6B08;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    *(L62010_Entry *)((u8 *)arg0 + 0x14) = tbl.e[M2C_FIELD(arg0, s32 *, 0x10)];
-    M2C_FIELD(arg0, s32 *, 0) = 0;
+    ((WriteStep *)arg0)->unk10 = 0;
+    *(L62010_Entry *)((u8 *)arg0 + 0x14) = tbl.e[((WriteStep *)arg0)->unk10];
+    ((WriteStep *)arg0)->unk0 = 0;
 }
 
 #pragma cplusplus on

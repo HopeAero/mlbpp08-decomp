@@ -40,9 +40,18 @@ typedef struct CandidateList {
     /* 0960 */ s32 unk960;
     /* 0964 */ s32 unk964;
     /* 0968 */ s32 unk968;
-    u8 pad96C[0xFC4];
+    /* 096C */ u8 obj96C[0x24];
+    /* 0990 */ u8 obj990[0xBB8];
+    /* 1548 */ u8 obj1548[0x1F4];
+    /* 173C */ u8 obj173C[0x1F4];
     /* 1930 */ s32 unk1930;
-    u8 pad1934[0x85C];
+    /* 1934 */ void *unk1934;
+    /* 1938 */ u8 obj1938[0x7D0];
+    /* 2108 */ u8 obj2108[0x28];
+    /* 2130 */ u8 obj2130[0x28];
+    /* 2158 */ u8 obj2158[0x28];
+    /* 2180 */ u8 obj2180[0x4];
+    /* 2184 */ u8 pad2184[0xC];
 } CandidateList;
 
 /* Condition Pool: 0x160C bytes. */
@@ -74,10 +83,12 @@ typedef struct TabList {
     /* 004 */ s32 unk4;
     /* 008 */ s32 unk8;
     /* 00C */ s32 unkC;
-    u8 pad10[0x4];
+    /* 0010 */ u8 obj10[0x4];
     /* 014 */ void *unk14;
     /* 018 */ s32 unk18;
     u8 pad1C[0xF0];
+    /* 010C */ u8 pad10C[0x10];
+    /* 011C */ u32 unk11C;
 } TabList;
 void *RoleMap_Create(void *arg0);
 extern int RosterPlan_AddPlayer(void *, u16);
@@ -382,19 +393,26 @@ extern "C" void *TabPanel_New(void *arg0, void *arg1, void *arg2) {
 }
 #pragma cplusplus reset
 
+typedef struct TabPanel {
+    /* 0000 */ void *unk0;
+    /* 0004 */ u8 pad4[0x15C];
+    /* 0160 */ u8 obj160[0x120];
+    /* 0280 */ s32 unk280;
+    /* 0284 */ s32 unk284;
+} TabPanel;
 void *TabPanel_Create(void *arg0, int arg1) {
     SeasonHelpArrows_Create(arg0);
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_14F4B0);
+    ((TabPanel *)arg0)->unk0 = ((u8 *)lbl_1_data_14F4B0);
     TabList_Create((void *)((u32)arg0 + 0x160));
     M2C_FIELD(arg0, int *, 0x280) = arg1;
     M2C_FIELD(arg0, int *, 0x284) = 0;
-    TabList_Reset((char *)arg0 + 0x160);
+    TabList_Reset(((TabPanel *)arg0)->obj160);
     Pane_SetRoot(arg0, 0);
     return arg0;
 }
 
 void *TabList_Create(void *arg0) {
-    M2C_FIELD(arg0, u32 *, 0x11C) = (u32)((u8 *)lbl_1_data_14F508);
+    ((TabList *)arg0)->unk11C = (u32)((u8 *)lbl_1_data_14F508);
     TabList_Init(arg0);
     return arg0;
 }
@@ -428,7 +446,7 @@ extern "C" void *TabPanel_Destroy(void *self, s32 flag) {
     I5B1CDC end;
     if (self) {
         *(void **)self = ((u8 *)lbl_1_data_14F4B0);
-        ((void (*)(void *, void *))TabList_Begin)(&it, (u8 *)self + 0x160);
+        ((void (*)(void *, void *))TabList_Begin)(&it, ((TabPanel *)self)->obj160);
         goto test;
         do {
             if ((*(N5B1CDC **)TabListIter_Get(&it))->c) {
@@ -449,9 +467,9 @@ extern "C" void *TabPanel_Destroy(void *self, s32 flag) {
             }
             ((void (*)(void *))TabListIter_Next)(&it);
         test:
-            ((void (*)(void *, void *))TabList_End)(&end, (u8 *)self + 0x160);
+            ((void (*)(void *, void *))TabList_End)(&end, ((TabPanel *)self)->obj160);
         } while (((s32 (*)(void *, void *))TabListIter_AreDifferent)(&it, &end));
-        ((void (*)(void *, s32))TabList_Destroy)((u8 *)self + 0x160, -1);
+        ((void (*)(void *, s32))TabList_Destroy)(((TabPanel *)self)->obj160, -1);
         ((void (*)(void *, s32))SeasonHelpArrows_Destroy)(self, 0);
         if (flag > 0) ((void (*)(void *))Memory_Delete)(self);
     }
@@ -524,14 +542,14 @@ void TabPanel_BuildPages(u8 *self) {
     s32 i;
     Node5B1FA0 *node;
     ((void (*)(void *))SeasonHelp_SetControllerButton)(self);
-    for (i = 0; i < *(s32 *)(self + 0x280); i++) {
+    for (i = 0; i < ((TabPanel *)self)->unk280; i++) {
         node = (Node5B1FA0 *)Memory_New(0x1C);
         node->a = 0;
         node->c = 0;
         node->d = 0;
-        if (*(s32 *)(self + 0x280) >= 2) {
-            node->prev = (i + *(s32 *)(self + 0x280) - 1) % *(s32 *)(self + 0x280);
-            node->next = (i + 1) % *(s32 *)(self + 0x280);
+        if (((TabPanel *)self)->unk280 >= 2) {
+            node->prev = (i + ((TabPanel *)self)->unk280 - 1) % ((TabPanel *)self)->unk280;
+            node->next = (i + 1) % ((TabPanel *)self)->unk280;
         } else {
             node->prev = -(i == 0);
             node->next = (i == 0) ? 1 : -1;
@@ -564,14 +582,14 @@ public:
     virtual void vf3c();
 };
 extern "C" void TabPanel_SetTabPictures(u8 *self, s32 arg1, s32 *arg2, s32 arg3) {
-    void *p = ((void *(*)(void *, s32))TabPanel_GetTab)(self + 0x160, *(s32 *)(self + 0x284));
+    void *p = ((void *(*)(void *, s32))TabPanel_GetTab)(((TabPanel *)self)->obj160, ((TabPanel *)self)->unk284);
     s32 i, lim;
     Window_AddPictureArray(*(void **)(*(u8 **)p + 0x10), arg1, (s32)arg2, arg3 - 1, 0, 0);
-    p = ((void *(*)(void *, s32))TabPanel_GetTab)(self + 0x160, *(s32 *)(self + 0x284));
+    p = ((void *(*)(void *, s32))TabPanel_GetTab)(self + 0x160, ((TabPanel *)self)->unk284);
     Window_AddPicture(*(void **)(*(u8 **)p + 0x14), arg1, arg2[arg3 - 1], 0, 0);
-    i = *(s32 *)(self + 0x284);
-    lim = *(s32 *)(self + 0x280);
-    *(s32 *)(self + 0x284) = i + 1;
+    i = ((TabPanel *)self)->unk284;
+    lim = ((TabPanel *)self)->unk280;
+    ((TabPanel *)self)->unk284 = i + 1;
     if (i + 1 == lim) {
         ((V5B210C *)self)->vf3c();
         TabPanel_ShowCurrentPage(self);
@@ -596,16 +614,16 @@ extern "C" void TabPanel_SetTabTexts(void *arg0, void *arg1, void *arg2) {
     void *v0; void *v1;
 #define A ((s32 *)arg2)
 #define B ((s32)arg1)
-    v0 = *(void **)(*(u8 **)((void *(*)(void *, s32))TabPanel_GetTab)(((u8 *)arg0) + 0x160, *(s32 *)(((u8 *)arg0) + 0x284)) + 0x10);
-    v1 = *(void **)(*(u8 **)((void *(*)(void *, s32))TabPanel_GetTab)(((u8 *)arg0) + 0x160, *(s32 *)(((u8 *)arg0) + 0x284)) + 0x14);
+    v0 = *(void **)(*(u8 **)((void *(*)(void *, s32))TabPanel_GetTab)(((u8 *)arg0) + 0x160, ((TabPanel *)arg0)->unk284) + 0x10);
+    v1 = *(void **)(*(u8 **)((void *(*)(void *, s32))TabPanel_GetTab)(((u8 *)arg0) + 0x160, ((TabPanel *)arg0)->unk284) + 0x14);
     Window_AddText(v0, B, A[0], 0, 0);
     Window_AddText(v0, B, A[1], 0, 0);
     Window_AddPicture(v0, B, A[2], 0, 0);
     Window_AddPicture(v1, B, A[3], 0, 0);
     {
-        s32 step = *(s32 *)(((u8 *)arg0) + 0x284);
-        s32 lim = *(s32 *)(((u8 *)arg0) + 0x280);
-        *(s32 *)(((u8 *)arg0) + 0x284) = step + 1;
+        s32 step = ((TabPanel *)arg0)->unk284;
+        s32 lim = ((TabPanel *)arg0)->unk280;
+        ((TabPanel *)arg0)->unk284 = step + 1;
         if (step + 1 == lim) {
             ((VObj5B1B34 *)arg0)->vf13();
             TabPanel_ShowCurrentPage(((u8 *)arg0));
@@ -630,7 +648,7 @@ void TabPanel_SetAllTabTexts(void *arg0, void *arg1, char *arg2, int arg3) {
 #pragma optimize_for_size reset
 
 void *TabPanel_GetPage(void *arg0, s32 arg1) {
-    void *p = TabPanel_GetTab((char *)arg0 + 0x160);
+    void *p = TabPanel_GetTab(((TabPanel *)arg0)->obj160);
     return *(void **)(*(char **)p + 0x18);
 }
 
@@ -663,7 +681,7 @@ extern "C" void TabPanel_ShowCurrentPage(void *arg0) {
     u8 *self = (u8 *)arg0;
     s32 it[2];
     s32 end[2];
-    for (TabList_Begin(it, (s32)(self + 0x160)); (TabList_End(end, (int *)(self + 0x160)), ((int (*)(void *, void *))TabListIter_AreDifferent)(it, end)) != 0; TabListIter_Next(it)) {
+    for (TabList_Begin(it, (s32)(((TabPanel *)self)->obj160)); (TabList_End(end, (int *)(self + 0x160)), ((int (*)(void *, void *))TabListIter_AreDifferent)(it, end)) != 0; TabListIter_Next(it)) {
         if (i == PageArrows_GetIndex((void *)self)) {
             (*(VObj5B242C **)(*(u8 **)TabListIter_Get(it) + 0x18))->v08(1);
             (*(VObj5B242C **)(*(u8 **)TabListIter_Get(it) + 0x14))->v08(0);
@@ -684,7 +702,7 @@ void *TabList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    TabList_InitBlock((char *)arg0 + 0x10);
+    TabList_InitBlock(((TabList *)arg0)->obj10);
     return arg0;
 }
 
@@ -693,9 +711,9 @@ void *TabList_Free(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_14F514);
         TabList_Clear(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        TabList_DestroyBlock((char *)arg0 + 0x10, -1);
+        *(int *)(*(char **)((u8 *)&((TabList *)arg0)->unk18) + 4) = 0;
+        *(int *)((u8 *)&((TabList *)arg0)->unk18) = 0;
+        TabList_DestroyBlock(((TabList *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -743,14 +761,14 @@ public:
 };
 extern "C" int TabList_Clear(void *arg0) {
     VNode5B26FC *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
+    *(s32 *)(*(char **)((u8 *)&((TabList *)arg0)->unk18) + 4) = 0;
     ((TabList *)arg0)->unk18 = 0;
-    p = *(VNode5B26FC **)((char *)arg0 + 0x14);
+    p = ((VNode5B26FC *)((TabList *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    ((TabList *)arg0)->unk14 = (char *)arg0 + 0x10;
+    *(void **)((u8 *)&((TabList *)arg0)->unk18) = ((TabList *)arg0)->obj10;
+    ((TabList *)arg0)->unk14 = ((TabList *)arg0)->obj10;
     ((TabList *)arg0)->unk4 = 0;
     ((TabList *)arg0)->unk8 = 1;
     ((TabList *)arg0)->unkC = 0;
@@ -767,7 +785,7 @@ int TabList_AddBlock(List5B277C *arg0) {
         return 0;
     }
     node->unk8 = arg0->unk18;
-    node->unk4 = (u8 *)arg0 + 0x10;
+    node->unk4 = ((TabList *)arg0)->obj10;
     arg0->unk18->unk4 = node;
     arg0->unk18 = node;
     arg0->unk8 += 1;
@@ -792,10 +810,10 @@ extern "C" void *TabList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         Del5B2820 *p;
         *(void **)arg0 = ((u32 *)lbl_1_data_14F520);
-        p = *(Del5B2820 **)((char *)arg0 + 4);
+        p = *(Del5B2820 **)((u8 *)&((TabList *)arg0)->unk4);
         if (p != 0) {
             delete p;
-            *(Del5B2820 **)((char *)arg0 + 4) = 0;
+            *(Del5B2820 **)((u8 *)&((TabList *)arg0)->unk4) = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -842,15 +860,15 @@ extern "C" void *CandidateList_New(void *arg0, void *arg1, void *arg2) {
 void *CandidateList_Create(void *arg0, s32 arg1) {
     TabbedScrollList_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_14F530);
-    *(s32 *)((u8 *)arg0 + 0x954) = arg1;
-    *(s32 *)((u8 *)arg0 + 0x1930) = 0;
-    *(s32 *)((u8 *)arg0 + 0x1934) = 0;
+    ((CandidateList *)arg0)->unk954 = arg1;
+    ((CandidateList *)arg0)->unk1930 = 0;
+    *(s32 *)((u8 *)&((CandidateList *)arg0)->unk1934) = 0;
     CandidateList_Clear(arg0);
-    memset((u8 *)arg0 + 0x1938, 0, 0x7d0);
-    memset((u8 *)arg0 + 0x2158, 0, 0x28);
-    memset((u8 *)arg0 + 0x2108, 0, 0x28);
-    memset((u8 *)arg0 + 0x2130, 0, 0x28);
-    memset((u8 *)arg0 + 0x2180, 0, 0xc);
+    memset(((CandidateList *)arg0)->obj1938, 0, 0x7d0);
+    memset(((CandidateList *)arg0)->obj2158, 0, 0x28);
+    memset(((CandidateList *)arg0)->obj2108, 0, 0x28);
+    memset(((CandidateList *)arg0)->obj2130, 0, 0x28);
+    memset(((CandidateList *)arg0)->obj2180, 0, 0xc);
     return arg0;
 }
 #pragma cplusplus on
@@ -910,13 +928,13 @@ extern "C" void *CandidateList_Destroy(void *self, s32 flag) {
                 *(D5B29F0 **)(part + 0x2158) = none3;
             }
         }
-        if (*(D5B29F0 **)((u8 *)self + 0x1934) != 0) {
-            delete *(D5B29F0 **)((u8 *)self + 0x1934);
-            *(D5B29F0 **)((u8 *)self + 0x1934) = 0;
+        if (((D5B29F0 *)((CandidateList *)self)->unk1934) != 0) {
+            delete ((D5B29F0 *)((CandidateList *)self)->unk1934);
+            *(D5B29F0 **)((u8 *)&((CandidateList *)self)->unk1934) = 0;
         }
-        if (*(D5B29F0 **)((u8 *)self + 0x1930) != 0) {
-            delete *(D5B29F0 **)((u8 *)self + 0x1930);
-            *(D5B29F0 **)((u8 *)self + 0x1930) = 0;
+        if (*(D5B29F0 **)((u8 *)&((CandidateList *)self)->unk1930) != 0) {
+            delete *(D5B29F0 **)((u8 *)&((CandidateList *)self)->unk1930);
+            *(D5B29F0 **)((u8 *)&((CandidateList *)self)->unk1930) = 0;
         }
         TabbedScrollList_Destroy(self, 0);
         if (flag > 0) Memory_Delete(self);
@@ -948,14 +966,14 @@ public:
     virtual void vf44(); virtual void vf48();
 };
 extern "C" void CandidateList_NextTab(void *arg0) {
-    (*(V5B2C18 **)((u8 *)arg0 + 0x1930))->vf48();
+    (*(V5B2C18 **)((u8 *)&((CandidateList *)arg0)->unk1930))->vf48();
     CandidateList_UpdateRowCount(arg0);
 }
 #pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void CandidateList_PrevTab(void *arg0) {
-    (*(V5B2C18 **)((u8 *)arg0 + 0x1930))->vf44();
+    (*(V5B2C18 **)((u8 *)&((CandidateList *)arg0)->unk1930))->vf44();
     CandidateList_UpdateRowCount(arg0);
 }
 #pragma cplusplus reset
@@ -993,7 +1011,7 @@ u16 CandidateList_GetSelectedId(u8 *arg0) {
 
 void CursorFrame_SetStill(void *);
 void CandidateList_SetCursorStill(u8 *arg0) {
-    CursorFrame_SetStill(*(void **)(arg0 + 0x1934));
+    CursorFrame_SetStill(((CandidateList *)arg0)->unk1934);
 }
 
 void CandidateList_CheckRow(u8 *arg0, s32 arg1, s32 arg2) {
@@ -1011,7 +1029,7 @@ void CandidateList_SetPlateMark(u8 *arg0, s32 arg1, u8 arg2) {
 
 void CandidateList_UpdateRowCount(void *arg0) {
     u8 *p = arg0;
-    s32 v = *(s32 *)(p + 0x958 + PageArrows_GetIndex((void *)(*(s32 *)(p + 0x1930))) * 4);
+    s32 v = *(s32 *)(p + 0x958 + PageArrows_GetIndex((void *)(((CandidateList *)p)->unk1930)) * 4);
     ScrollList_SetCount(p, v != 0 ? v : 1, -1);
 }
 #pragma dont_inline off
@@ -1125,11 +1143,11 @@ void CandidateList_Clear(void *arg0) {
     for (i = 0; i < 500; i++) {
         p[0xD78 / 4 + i] = 0x2C;
     }
-    memset((char *)p + 0x990, 0, 0x3E8);
-    memset((char *)p + 0x958, 0, 0x14);
-    memset((char *)p + 0x96C, 0, 0x24);
-    memset((char *)p + 0x1548, 0, 0x1F4);
-    memset((char *)p + 0x173C, 0, 0x1F4);
+    memset(((CandidateList *)p)->obj990, 0, 0x3E8);
+    memset((u8 *)&((CandidateList *)p)->unk958, 0, 0x14);
+    memset(((CandidateList *)p)->obj96C, 0, 0x24);
+    memset(((CandidateList *)p)->obj1548, 0, 0x1F4);
+    memset(((CandidateList *)p)->obj173C, 0, 0x1F4);
 }
 #pragma legacy_struct_alignment on
 #pragma optimization_level 3

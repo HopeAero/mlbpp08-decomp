@@ -556,6 +556,11 @@ typedef struct {
     A9370_Row from[10];
     A9370_Row to[10];
 } A9370_Screen;
+typedef struct ChangeBoard {
+    /* 0000 */ u8 pad0[0x1];
+    /* 0001 */ u8 obj1[0x2FB7];
+    /* 2FB8 */ u8 obj2FB8[0x4];
+} ChangeBoard;
 /* Prepares the empty board of the changes, with room for ten. */
 void *ChangeBoard_Create(void *arg0, void *arg1, A92A4Arg list, s32 arg3) {
     A9370_Screen *self = (A9370_Screen *)arg0;
@@ -769,7 +774,7 @@ extern "C" void *ChangeBoard_Destroy(A9370_Screen *self, s32 arg1) {
 #pragma dont_inline on
 /* Slides the board of the changes in or out. */
 void ChangeBoard_Update(void *arg0) {
-    switch (fn_1_8B374((int *)((u8 *)arg0 + 0x2FB8))) {
+    switch (fn_1_8B374((int *)(((ChangeBoard *)arg0)->obj2FB8))) {
     case 0:
         ChangeBoard_UpdateSlideIn(arg0);
         break;

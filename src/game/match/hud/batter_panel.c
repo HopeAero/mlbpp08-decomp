@@ -21,13 +21,22 @@
 
 /* Batter Panel: 0x6C0 bytes. */
 typedef struct BatterPanel {
-    u8 pad0[0x632];
+    /* 0000 */ u8 pad0[0x40];
+    /* 0040 */ u8 obj40[0xE0];
+    /* 0120 */ u8 obj120[0xE0];
+    /* 0200 */ u8 obj200[0xF0];
+    /* 02F0 */ u8 obj2F0[0x108];
+    /* 03F8 */ void *unk3F8;
+    /* 03FC */ u8 pad3FC[0x4];
+    /* 0400 */ u8 obj400[0x110];
+    /* 0510 */ u8 obj510[0x122];
     /* 632 */ u8 unk632;
-    u8 pad633[0x59];
+    /* 0633 */ u8 pad633[0x4D];
+    /* 0680 */ u8 obj680[0xC];
     /* 68C */ f32 unk68C;
-    u8 pad690[0x1C];
+    /* 0690 */ u8 obj690[0x1C];
     /* 6AC */ s32 unk6AC;
-    u8 pad6B0[0x4];
+    /* 06B0 */ u8 obj6B0[0x4];
     /* 6B4 */ u32 unk6B4;
     u8 pad6B8[0x8];
 } BatterPanel;
@@ -299,16 +308,16 @@ extern "C" void *BatterPanel_Destroy(u8 *s, s32 f) {
     if (s != 0) {
         *(void **)s = ((u8 *)lbl_1_data_9510);
         D(0x2E0) D(0x3F0) D(0x3F4)
-        if (*(V8AFF4 **)(s + 0x3F8) != 0) { D(0x3F8) }
+        if (((V8AFF4 *)((BatterPanel *)s)->unk3F8) != 0) { D(0x3F8) }
         D(0x3FC) D(0x500) D(0x504) D(0x508) D(0x50C)
-        SlideGroup_Destroy(s + 0x690, -1);
-        StepState_Destroy((s32 *)(s + 0x680), -1);
-        Picture_Destroy(s + 0x510, -1);
-        Picture_Destroy(s + 0x400, -1);
-        Picture_Destroy(s + 0x2F0, -1);
-        Pane_Destroy(s + 0x200, -1);
-        Pane_Destroy(s + 0x120, -1);
-        Pane_Destroy(s + 0x40, -1);
+        SlideGroup_Destroy(((BatterPanel *)s)->obj690, -1);
+        StepState_Destroy((s32 *)(((BatterPanel *)s)->obj680), -1);
+        Picture_Destroy(((BatterPanel *)s)->obj510, -1);
+        Picture_Destroy(((BatterPanel *)s)->obj400, -1);
+        Picture_Destroy(((BatterPanel *)s)->obj2F0, -1);
+        Pane_Destroy(((BatterPanel *)s)->obj200, -1);
+        Pane_Destroy(((BatterPanel *)s)->obj120, -1);
+        Pane_Destroy(((BatterPanel *)s)->obj40, -1);
         UpdateTask_Destroy(s, 0);
         if (f > 0) Memory_Delete(s);
     }
@@ -324,7 +333,7 @@ extern "C" void BatterPanel_Update(u8 *arg0) {
     MatchLoad_Get();
     if (MatchLoad_IsInQuickPlay() != 0) return;
     if (((BatterPanel *)arg0)->unk6AC == 0) return;
-    switch (fn_1_8B374((int *)(arg0 + 0x680))) {
+    switch (fn_1_8B374((int *)(((BatterPanel *)arg0)->obj680))) {
     case 0:
         BatterPanel_UpdateHidden(arg0);
         return;
@@ -341,7 +350,7 @@ extern "C" void BatterPanel_Update(u8 *arg0) {
         BatterPanel_UpdatePaused(arg0);
         return;
     case 5:
-        ((V8B250Obj *)(arg0 + 0x40))->vf10(0);
+        ((V8B250Obj *)(((BatterPanel *)arg0)->obj40))->vf10(0);
         if (gMatch->unk25 != 0) return;
         ((V8B250Obj *)(arg0 + 0x40))->vf10(1);
         StepState_Set(arg0 + 0x680, 2);
@@ -365,7 +374,7 @@ extern "C" void BatterPanel_UpdateHidden(void *arg0) {
     Flags *flags = (Flags *)Match_GetRules();
     if (flags->b) {
         s32 changed = 0;
-        ((VCallObjA3C48 *)((char *)self + 0x40))->vf10(0);
+        ((VCallObjA3C48 *)(((BatterPanel *)self)->obj40))->vf10(0);
         self->unk6B4 = *(u32 *)(((u8 *)gMatch) + 0x19F10);
         if (lbl_1_bss_78A0 != self->unk6B4) {
             changed = 1;
@@ -373,19 +382,19 @@ extern "C" void BatterPanel_UpdateHidden(void *arg0) {
         if (changed) {
             self->unk68C = 0.0f;
             lbl_1_bss_78A0 = self->unk6B4;
-            if (*((u8 *)self + 0x6B0) != 0) {
-                *((u8 *)self + 0x6B0) = 0;
-                StepState_Set((char *)self + 0x680, 2);
+            if (*(((BatterPanel *)self)->obj6B0) != 0) {
+                *(((BatterPanel *)self)->obj6B0) = 0;
+                StepState_Set(((BatterPanel *)self)->obj680, 2);
             } else {
-                StepState_Set((char *)self + 0x680, 1);
+                StepState_Set(((BatterPanel *)self)->obj680, 1);
             }
         } else {
-            *((u8 *)self + 0x6B0) = 0;
+            *(((BatterPanel *)self)->obj6B0) = 0;
         }
     }
     if (gMatch->unk22 != 0 && gMatch->unk25 == 0) {
-        SlideGroup_Reset((char *)self + 0x690);
-        StepState_Set((char *)self + 0x680, 1);
+        SlideGroup_Reset(((BatterPanel *)self)->obj690);
+        StepState_Set(((BatterPanel *)self)->obj680, 1);
     }
 }
 #pragma opt_common_subs reset
@@ -396,23 +405,23 @@ extern "C" void BatterPanel_UpdateHidden(void *arg0) {
 #pragma opt_common_subs off
 /* Slides the batter's panel in from the side. */
 extern "C" void BatterPanel_UpdateSlideIn(void *arg0) {
-    ((VCallObjA3C48 *)((char *)arg0 + 0x40))->vf10(1);
-    switch (fn_1_8B58C((char *)arg0 + 0x680)) {
+    ((VCallObjA3C48 *)(((BatterPanel *)arg0)->obj40))->vf10(1);
+    switch (fn_1_8B58C(((BatterPanel *)arg0)->obj680)) {
     case 0:
-        ((VCallObjA3C48 *)((char *)arg0 + 0x40))->vf10(1);
-        SlideGroup_Reset((char *)arg0 + 0x690);
-        SlideGroup_Add((char *)arg0 + 0x690, (char *)arg0 + 0x40);
+        ((VCallObjA3C48 *)(((BatterPanel *)arg0)->obj40))->vf10(1);
+        SlideGroup_Reset(((BatterPanel *)arg0)->obj690);
+        SlideGroup_Add(((BatterPanel *)arg0)->obj690, ((BatterPanel *)arg0)->obj40);
         if (((BatterPanel *)arg0)->unk6AC == 2) {
-            SlideGroup_StartAll((char *)arg0 + 0x690, 1, 3, 0, 5);
+            SlideGroup_StartAll(((BatterPanel *)arg0)->obj690, 1, 3, 0, 5);
         } else {
-            SlideGroup_StartAll((char *)arg0 + 0x690, 1, 2, 0, 5);
+            SlideGroup_StartAll(((BatterPanel *)arg0)->obj690, 1, 2, 0, 5);
         }
-        StepState_GoToNextPart((s32 *)((char *)arg0 + 0x680));
+        StepState_GoToNextPart((s32 *)(((BatterPanel *)arg0)->obj680));
     case 1:
-        SlideGroup_Update((char *)arg0 + 0x690);
-        if (SlideGroup_IsOver((char *)arg0 + 0x690) != 0) {
-            SlideGroup_Reset((char *)arg0 + 0x690);
-            StepState_Set((char *)arg0 + 0x680, 2);
+        SlideGroup_Update(((BatterPanel *)arg0)->obj690);
+        if (SlideGroup_IsOver(((BatterPanel *)arg0)->obj690) != 0) {
+            SlideGroup_Reset(((BatterPanel *)arg0)->obj690);
+            StepState_Set(((BatterPanel *)arg0)->obj680, 2);
         }
         break;
     }
@@ -438,18 +447,18 @@ extern "C" void BatterPanel_UpdateShown(void *arg0) {
     struct Flags { u32 a : 24; u32 b : 1; u32 c : 7; };
     Flags *flags = (Flags *)Match_GetRules();
     if (flags->b) {
-        ((VCallObjA3C48 *)((char *)self + 0x40))->vf10(1);
+        ((VCallObjA3C48 *)(((BatterPanel *)self)->obj40))->vf10(1);
         if (gAtBat[0x37568] <= 6) {
             return;
         }
         self->unk68C += 1.0f;
         if (self->unk68C > 120.0f) {
-            StepState_Set((char *)self + 0x680, 3);
+            StepState_Set(((BatterPanel *)self)->obj680, 3);
         }
     }
     if (gMatch->unk22 != 0) {
-        SlideGroup_Reset((char *)self + 0x690);
-        StepState_Set((char *)self + 0x680, 4);
+        SlideGroup_Reset(((BatterPanel *)self)->obj690);
+        StepState_Set(((BatterPanel *)self)->obj680, 4);
     }
 }
 
@@ -459,23 +468,23 @@ extern "C" void BatterPanel_UpdateShown(void *arg0) {
 /* Slides the batter's panel out. */
 extern "C" void BatterPanel_UpdateSlideOut(void *arg0) {
     void SlideGroup_StartAll(void *, s32, s32, s32, s32);
-    ((VCallObjA3C48 *)((char *)arg0 + 0x40))->vf10(1);
-    switch (fn_1_8B58C((char *)arg0 + 0x680)) {
+    ((VCallObjA3C48 *)(((BatterPanel *)arg0)->obj40))->vf10(1);
+    switch (fn_1_8B58C(((BatterPanel *)arg0)->obj680)) {
     case 0:
-        SlideGroup_Reset((char *)arg0 + 0x690);
-        SlideGroup_Add((char *)arg0 + 0x690, (char *)arg0 + 0x40);
+        SlideGroup_Reset(((BatterPanel *)arg0)->obj690);
+        SlideGroup_Add(((BatterPanel *)arg0)->obj690, ((BatterPanel *)arg0)->obj40);
         if (((BatterPanel *)arg0)->unk6AC == 2) {
-            SlideGroup_StartAll((char *)arg0 + 0x690, 2, 3, 0, 5);
+            SlideGroup_StartAll(((BatterPanel *)arg0)->obj690, 2, 3, 0, 5);
         } else {
-            SlideGroup_StartAll((char *)arg0 + 0x690, 2, 2, 0, 5);
+            SlideGroup_StartAll(((BatterPanel *)arg0)->obj690, 2, 2, 0, 5);
         }
-        StepState_GoToNextPart((s32 *)((char *)arg0 + 0x680));
+        StepState_GoToNextPart((s32 *)(((BatterPanel *)arg0)->obj680));
     case 1:
-        SlideGroup_Update((char *)arg0 + 0x690);
-        if (SlideGroup_IsOver((char *)arg0 + 0x690) != 0) {
-            SlideGroup_Reset((char *)arg0 + 0x690);
-            ((VCallObjA3C48 *)((char *)arg0 + 0x40))->vf10(0);
-            StepState_Set((char *)arg0 + 0x680, 0);
+        SlideGroup_Update(((BatterPanel *)arg0)->obj690);
+        if (SlideGroup_IsOver(((BatterPanel *)arg0)->obj690) != 0) {
+            SlideGroup_Reset(((BatterPanel *)arg0)->obj690);
+            ((VCallObjA3C48 *)(((BatterPanel *)arg0)->obj40))->vf10(0);
+            StepState_Set(((BatterPanel *)arg0)->obj680, 0);
         }
         break;
     }
@@ -494,15 +503,15 @@ extern "C" void BatterPanel_UpdatePaused(void *arg0) {
     u8 x;
     u8 a;
     u8 *p;
-    ((VCallObjA3C48 *)((char *)arg0 + 0x40))->vf10(1);
+    ((VCallObjA3C48 *)(((BatterPanel *)arg0)->obj40))->vf10(1);
     p = ((u8 *)gMatch);
     a = p[0x22];
     x = p[3] ^ p[2];
     if (a != 0 && p[0x25] != 0 && x == 0) {
-        ((VCallObjA3C48 *)((char *)arg0 + 0x40))->vf10(0);
-        StepState_Set((char *)arg0 + 0x680, 5);
+        ((VCallObjA3C48 *)(((BatterPanel *)arg0)->obj40))->vf10(0);
+        StepState_Set(((BatterPanel *)arg0)->obj680, 5);
     } else if (a == 0) {
-        StepState_Set((char *)arg0 + 0x680, 2);
+        StepState_Set(((BatterPanel *)arg0)->obj680, 2);
     }
 }
 #pragma inline_depth(smart)
@@ -640,16 +649,16 @@ extern "C" void BatterPanel_UpdateSwingSign(u8 *arg0) {
     u8 *p = gAtBat;
     if (p[0x37568] < 0x10) {
         if (((BatterPanel *)arg0)->unk632 == 1 || p[0x375D8] == 2 || (MatchLoad_Get(), MatchLoad_IsInQuickPlay()) || Input_GetControllerType(0) == 0) {
-            ((VCallObjA9020 *)(arg0 + 0x510))->vf10(0);
+            ((VCallObjA9020 *)(((BatterPanel *)arg0)->obj510))->vf10(0);
         } else if (gAtBat[0x3767C] != 0) {
-            ((VCallObjA9020 *)(arg0 + 0x510))->vf10(1);
+            ((VCallObjA9020 *)(((BatterPanel *)arg0)->obj510))->vf10(1);
             if (*(s32 *)(gAtBat + 0x37654) == 8) {
-                Picture_Load(arg0 + 0x510, FILE_env_game, 0x4000983C);
+                Picture_Load(((BatterPanel *)arg0)->obj510, FILE_env_game, 0x4000983C);
             } else {
-                Picture_Load(arg0 + 0x510, FILE_env_game, 0x400097F4);
+                Picture_Load(((BatterPanel *)arg0)->obj510, FILE_env_game, 0x400097F4);
             }
         } else {
-            ((VCallObjA9020 *)(arg0 + 0x510))->vf10(0);
+            ((VCallObjA9020 *)(((BatterPanel *)arg0)->obj510))->vf10(0);
         }
     }
 }
@@ -670,8 +679,8 @@ struct VCall8BF5CB {
 };
 /* Shows or hides the batter's panel and its sign. */
 extern "C" void BatterPanel_SetVisible(void *arg0, void *arg1) {
-    ((VCall8BF5CA *)((u8 *)arg0 + 0x40))->vf10();
-    ((VCall8BF5CB *)((u8 *)arg0 + 0x510))->vf10(arg1);
+    ((VCall8BF5CA *)(((BatterPanel *)arg0)->obj40))->vf10();
+    ((VCall8BF5CB *)(((BatterPanel *)arg0)->obj510))->vf10(arg1);
 }
 #pragma cplusplus reset
 #pragma legacy_struct_alignment on

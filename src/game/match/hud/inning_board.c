@@ -342,11 +342,16 @@ void InningBoard_SetNumber(void *arg0, u32 i, s32 j, u32 n, u32 big) {
 }
 #pragma fp_contract reset
 
+typedef struct StepTask {
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ s32 unk38;
+    /* 003C */ s32 unk3C;
+} StepTask;
 /* Sets up the base of a job done step by step. */
 void *StepTask_Create(void *arg0) {
     UpdateTask_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_40F58);
-    M2C_FIELD(arg0, s32 *, 0x38) = 1;
+    ((StepTask *)arg0)->unk38 = 1;
     return arg0;
 }
 
@@ -357,14 +362,14 @@ void* StepTask_Destroy(void* arg0, int arg1) {
 
 /* Sends the job back to its first step. */
 void StepTask_Restart(void *arg0) {
-    *(s32 *)((u8 *)arg0 + 0x38) = 1;
+    ((StepTask *)arg0)->unk38 = 1;
 }
 
 /* Closes the part the job had opened. */
 void StepTask_Release(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x3C) != 0) {
-        Task_Kill((void *)M2C_FIELD(arg0, s32 *, 0x3C));
-        M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+    if (((StepTask *)arg0)->unk3C != 0) {
+        Task_Kill((void *)((StepTask *)arg0)->unk3C);
+        ((StepTask *)arg0)->unk3C = 0;
     }
 }
 
@@ -470,7 +475,7 @@ void fn_1_1B3F38(void *arg0)
 /* Waits until the fade of the screen ends and goes to the next step. */
 void StepTask_WaitFade(void *arg0) {
     if (Fade_IsRunning() == 0) {
-        *(s32 *)((u8 *)arg0 + 0x38) = 6;
+        ((StepTask *)arg0)->unk38 = 6;
     }
 }
 
@@ -496,7 +501,7 @@ void fn_1_1B3FA0(void *arg0) {
 /* Goes on with the job after a stop. */
 extern "C" void StepTask_Resume(Obj1B0E9C *arg0) {
     UpdateTask_SetChildrenStopped(arg0, 0);
-    *(s32 *)((u8 *)arg0 + 0x38) = 6;
+    ((StepTask *)arg0)->unk38 = 6;
     arg0->vf68();
 }
 #pragma cplusplus reset

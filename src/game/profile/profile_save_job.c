@@ -580,15 +580,20 @@ void *ProfileSaveJob_Start(void *arg0) {
     return p;
 }
 
+typedef struct ProfileSaveJob {
+    /* 0000 */ void *unk0;
+    /* 0004 */ u8 pad4[0x64];
+    /* 0068 */ void *unk68;
+} ProfileSaveJob;
 #pragma dont_inline reset
 extern void *lbl_1_data_1A0D8[];
 /* Destroys the profile save job and frees its save data buffer. */
 void *ProfileSaveJob_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_1A0D8);
-        if (M2C_FIELD(arg0, void **, 0x68) != 0) {
-            Memory_DeleteArray(M2C_FIELD(arg0, void **, 0x68));
-            M2C_FIELD(arg0, void **, 0x68) = 0;
+        ((ProfileSaveJob *)arg0)->unk0 = ((u8 *)lbl_1_data_1A0D8);
+        if (((ProfileSaveJob *)arg0)->unk68 != 0) {
+            Memory_DeleteArray(((ProfileSaveJob *)arg0)->unk68);
+            ((ProfileSaveJob *)arg0)->unk68 = 0;
         }
         SaveJob_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -637,7 +642,7 @@ u32 lbl_1_bss_8310 = 0;
 s32 lbl_1_bss_8314 = 0;  /* total bits */
 
 void ProfileSaveJob_UnpackBuffer(u8 *arg0) {
-    void *src = *(void **)(arg0 + 0x68);
+    void *src = ((ProfileSaveJob *)arg0)->unk68;
     s32 i;
     lbl_1_bss_8314 = 0;
     lbl_1_bss_8304 = 0;

@@ -384,6 +384,60 @@ extern "C" void *CardPlayerMenu_New(void *arg0) {
     Task_Start(p, arg0, -1);
     return p;
 }
+typedef struct CardPlayerMenu {
+    /* 0000 */ u8 pad0[0x2938];
+    /* 2938 */ s32 unk2938;
+    /* 293C */ u8 obj293C[0x6C];
+    /* 29A8 */ u8 obj29A8[0x6C];
+    /* 2A14 */ u8 obj2A14[0x70];
+    /* 2A84 */ s32 unk2A84;
+    /* 2A88 */ u8 pad2A88[0x104];
+    /* 2B8C */ s32 unk2B8C;
+    /* 2B90 */ s32 unk2B90;
+    /* 2B94 */ s32 unk2B94;
+    /* 2B98 */ s32 unk2B98;
+    /* 2B9C */ s32 unk2B9C;
+    /* 2BA0 */ u8 obj2BA0[0x28];
+    /* 2BC8 */ u8 obj2BC8[0x28];
+    /* 2BF0 */ u8 obj2BF0[0x30];
+    /* 2C20 */ u8 obj2C20[0x100];
+    /* 2D20 */ s32 unk2D20;
+    /* 2D24 */ s32 unk2D24;
+    /* 2D28 */ u8 pad2D28[0x8];
+    /* 2D30 */ u8 obj2D30[0x100];
+    /* 2E30 */ u8 obj2E30[0xE0];
+    /* 2F10 */ s32 unk2F10;
+    /* 2F14 */ u8 pad2F14[0xC];
+    /* 2F20 */ u8 obj2F20[0x100];
+    /* 3020 */ u8 obj3020[0x40];
+    /* 3060 */ u8 obj3060[0x40];
+    /* 30A0 */ s32 unk30A0;
+    /* 30A4 */ s32 unk30A4;
+    /* 30A8 */ s32 unk30A8;
+    /* 30AC */ u8 pad30AC[0x4];
+    /* 30B0 */ u8 obj30B0[0x100];
+    /* 31B0 */ u8 obj31B0[0xE0];
+    /* 3290 */ s32 unk3290;
+    /* 3294 */ u8 pad3294[0xC];
+    /* 32A0 */ u8 obj32A0[0x100];
+    /* 33A0 */ u8 obj33A0[0x3C];
+    /* 33DC */ u8 obj33DC[0x3C];
+    /* 3418 */ s32 unk3418;
+    /* 341C */ s32 unk341C;
+    /* 3420 */ s32 unk3420;
+    /* 3424 */ u8 pad3424[0xC];
+    /* 3430 */ u8 obj3430[0x100];
+    /* 3530 */ s32 unk3530;
+    /* 3534 */ u8 pad3534[0xC];
+    /* 3540 */ u8 obj3540[0x100];
+    /* 3640 */ s32 unk3640;
+    /* 3644 */ u8 pad3644[0xC];
+    /* 3650 */ u8 obj3650[0x100];
+    /* 3750 */ s32 unk3750;
+    /* 3754 */ u8 pad3754[0xC];
+    /* 3760 */ u8 obj3760[0x100];
+    /* 3860 */ u8 obj3860[0x4];
+} CardPlayerMenu;
 extern void *lbl_1_data_141EA4[];
 void * CardPlayerMenu_Create(void * self_) {
 
@@ -391,51 +445,51 @@ void * CardPlayerMenu_Create(void * self_) {
     s32 i;
     MenuScreen_Create(self);
     *(u32 **)self = ((u32 *)lbl_1_data_141EA4);
-    __construct_array(self + 0x293C, (void *)ListCursor_Create, (void *)ListCursor_Destroy, 0x6C, 3);
-    Picture_Create(self + 0x2C20);
-    Picture_Create(self + 0x2D30);
-    Pane_Create(self + 0x2E30);
-    Picture_Create(self + 0x2F20);
-    Picture_Create(self + 0x30B0);
-    Pane_Create(self + 0x31B0);
-    Picture_Create(self + 0x32A0);
-    Picture_Create(self + 0x3430);
-    Picture_Create(self + 0x3540);
-    Picture_Create(self + 0x3650);
-    Picture_Create(self + 0x3760);
-    Blinker_Create(self + 0x3860);
-    *(s32 *)(self + 0x2b8c) = 0;
-    *(s32 *)(self + 0x2b90) = 0;
-    *(s32 *)(self + 0x2b94) = 0;
-    *(s32 *)(self + 0x2b98) = 0;
-    *(s32 *)(self + 0x2b9c) = 0;
+    __construct_array(((CardPlayerMenu *)self)->obj293C, (void *)ListCursor_Create, (void *)ListCursor_Destroy, 0x6C, 3);
+    Picture_Create(((CardPlayerMenu *)self)->obj2C20);
+    Picture_Create(((CardPlayerMenu *)self)->obj2D30);
+    Pane_Create(((CardPlayerMenu *)self)->obj2E30);
+    Picture_Create(((CardPlayerMenu *)self)->obj2F20);
+    Picture_Create(((CardPlayerMenu *)self)->obj30B0);
+    Pane_Create(((CardPlayerMenu *)self)->obj31B0);
+    Picture_Create(((CardPlayerMenu *)self)->obj32A0);
+    Picture_Create(((CardPlayerMenu *)self)->obj3430);
+    Picture_Create(((CardPlayerMenu *)self)->obj3540);
+    Picture_Create(((CardPlayerMenu *)self)->obj3650);
+    Picture_Create(((CardPlayerMenu *)self)->obj3760);
+    Blinker_Create(((CardPlayerMenu *)self)->obj3860);
+    ((CardPlayerMenu *)self)->unk2B8C = 0;
+    ((CardPlayerMenu *)self)->unk2B90 = 0;
+    ((CardPlayerMenu *)self)->unk2B94 = 0;
+    ((CardPlayerMenu *)self)->unk2B98 = 0;
+    ((CardPlayerMenu *)self)->unk2B9C = 0;
     for (i = 0; i < 10; i++) {
-        ((s32 *)(self + 0x2BA0))[i] = 0;
-        ((s32 *)(self + 0x2BC8))[i] = 0;
-        ((s32 *)(self + 0x2BF0))[i] = 0;
+        ((s32 *)(((CardPlayerMenu *)self)->obj2BA0))[i] = 0;
+        ((s32 *)(((CardPlayerMenu *)self)->obj2BC8))[i] = 0;
+        ((s32 *)(((CardPlayerMenu *)self)->obj2BF0))[i] = 0;
     }
-    *(s32 *)(self + 0x2D20) = 0;
-    *(s32 *)(self + 0x2D24) = 0;
-    *(s32 *)(self + 0x2F10) = 0;
+    ((CardPlayerMenu *)self)->unk2D20 = 0;
+    ((CardPlayerMenu *)self)->unk2D24 = 0;
+    ((CardPlayerMenu *)self)->unk2F10 = 0;
     for (i = 0; i < 16; i++) {
-        ((s32 *)(self + 0x3020))[i] = 0;
-        ((s32 *)(self + 0x3060))[i] = 0;
+        ((s32 *)(((CardPlayerMenu *)self)->obj3020))[i] = 0;
+        ((s32 *)(((CardPlayerMenu *)self)->obj3060))[i] = 0;
     }
-    *(s32 *)(self + 0x30A0) = 0;
-    *(s32 *)(self + 0x30A4) = 0;
-    *(s32 *)(self + 0x30A8) = 0;
-    *(s32 *)(self + 0x3290) = 0;
+    ((CardPlayerMenu *)self)->unk30A0 = 0;
+    ((CardPlayerMenu *)self)->unk30A4 = 0;
+    ((CardPlayerMenu *)self)->unk30A8 = 0;
+    ((CardPlayerMenu *)self)->unk3290 = 0;
     for (i = 0; i < 15; i++) {
-        ((s32 *)(self + 0x33A0))[i] = 0;
-        ((s32 *)(self + 0x33DC))[i] = 0;
+        ((s32 *)(((CardPlayerMenu *)self)->obj33A0))[i] = 0;
+        ((s32 *)(((CardPlayerMenu *)self)->obj33DC))[i] = 0;
     }
-    *(s32 *)(self + 0x3418) = 0;
-    *(s32 *)(self + 0x341C) = 0;
-    *(s32 *)(self + 0x3420) = 0;
-    *(s32 *)(self + 0x3530) = 0;
-    *(s32 *)(self + 0x3640) = 0;
-    *(s32 *)(self + 0x3750) = 0;
-    *(s32 *)(self + 0x2938) = 0;
+    ((CardPlayerMenu *)self)->unk3418 = 0;
+    ((CardPlayerMenu *)self)->unk341C = 0;
+    ((CardPlayerMenu *)self)->unk3420 = 0;
+    ((CardPlayerMenu *)self)->unk3530 = 0;
+    ((CardPlayerMenu *)self)->unk3640 = 0;
+    ((CardPlayerMenu *)self)->unk3750 = 0;
+    ((CardPlayerMenu *)self)->unk2938 = 0;
     self[0x2A80] = 1;
     return self;
 }
@@ -647,10 +701,10 @@ extern "C" void CardPlayerMenu_RequestFiles(u8 *arg0) {
     struct T4EC000Args args;
     struct T4EC000Table table;
 
-    *(s32 *)(arg0 + 0x2A84) = Scene_LoadCursor(Scene_GetManager(), 0x3E, 0);
+    ((CardPlayerMenu *)arg0)->unk2A84 = Scene_LoadCursor(Scene_GetManager(), 0x3E, 0);
     table = teamPictures_4EC000;
     args = screenFiles_4EC000;
-    args.w[11] = table.w[*(s32 *)(arg0 + 0x2A84)];
+    args.w[11] = table.w[((CardPlayerMenu *)arg0)->unk2A84];
     Scene_SetFiles(Scene_GetManager(), &args, 1);
     Screen_SetState(arg0, 2);
 }
@@ -756,16 +810,16 @@ extern "C" void CardPlayerMenu_Build(RosterScreen_4EB6F4 *self) {
 #pragma cplusplus on
 extern "C" void CardPlayerMenu_Refresh(char *arg0) {
     MenuScreen_Refresh(arg0);
-    (*(VCls5097CC **)(arg0 + 0x2B8C))->vf10(1);
+    (*(VCls5097CC **)((u8 *)&((CardPlayerMenu *)arg0)->unk2B8C))->vf10(1);
 }
 #pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void CardPlayerMenu_StartLeave(char *arg0) {
     fn_1_17308(arg0);
-    ((VCls5097CC *)(arg0 + 0x3540))->vf10(0);
-    ((VCls5097CC *)(arg0 + 0x3650))->vf10(0);
-    ((VCls5097CC *)(arg0 + 0x3760))->vf10(0);
+    ((VCls5097CC *)(((CardPlayerMenu *)arg0)->obj3540))->vf10(0);
+    ((VCls5097CC *)(((CardPlayerMenu *)arg0)->obj3650))->vf10(0);
+    ((VCls5097CC *)(((CardPlayerMenu *)arg0)->obj3760))->vf10(0);
 }
 #pragma cplusplus reset
 
@@ -1307,7 +1361,7 @@ extern "C" void CardPlayerMenu_BuildParts(RosterScreen_4EB6F4 *self) {
 #pragma cplusplus reset
 
 s32 CardPlayerMenu_GetLeague(u8 *arg0) {
-    u32 v = *(u32 *)(arg0 + 0x2A84);
+    u32 v = ((u32)((CardPlayerMenu *)arg0)->unk2A84);
     s32 r;
     if (v - 1 <= 13) {
         return 0;
@@ -1327,23 +1381,23 @@ extern "C" s32 CardPlayerMenu_SetPage(u8 *self, u32 v) {
     }
     {
         self[0x2A80] = v;
-        ((V4EE11C *)(self + 0x2E30))->v10((u8)v);
-        ((V4EE11C *)(self + 0x3650))->v10(self[0x2A80]);
-        ((V4EE11C *)(self + 0x31B0))->v10(!self[0x2A80]);
-        ((V4EE11C *)(self + 0x3760))->v10(!self[0x2A80]);
+        ((V4EE11C *)(((CardPlayerMenu *)self)->obj2E30))->v10((u8)v);
+        ((V4EE11C *)(((CardPlayerMenu *)self)->obj3650))->v10(self[0x2A80]);
+        ((V4EE11C *)(((CardPlayerMenu *)self)->obj31B0))->v10(!self[0x2A80]);
+        ((V4EE11C *)(((CardPlayerMenu *)self)->obj3760))->v10(!self[0x2A80]);
         if (v) {
-            if (*(s32 *)(self + 0x2938) == 2) {
-                s32 n = ListCursor_GetCount(self + 0x29A8);
-                if (ListCursor_GetIndex(self + 0x2A14) < n) ListCursor_SetIndex(self + 0x29A8, ListCursor_GetIndex(self + 0x2A14));
+            if (((CardPlayerMenu *)self)->unk2938 == 2) {
+                s32 n = ListCursor_GetCount(((CardPlayerMenu *)self)->obj29A8);
+                if (ListCursor_GetIndex(((CardPlayerMenu *)self)->obj2A14) < n) ListCursor_SetIndex(self + 0x29A8, ListCursor_GetIndex(self + 0x2A14));
                 else ListCursor_SetIndex(self + 0x29A8, ListCursor_GetCount(self + 0x29A8) - 1);
-                *(s32 *)(self + 0x2938) = 1;
+                ((CardPlayerMenu *)self)->unk2938 = 1;
             }
         } else {
-            if (*(s32 *)(self + 0x2938) == 1) {
-                s32 n = ListCursor_GetCount(self + 0x2A14);
-                if (ListCursor_GetIndex(self + 0x29A8) < n) ListCursor_SetIndex(self + 0x2A14, ListCursor_GetIndex(self + 0x29A8));
+            if (((CardPlayerMenu *)self)->unk2938 == 1) {
+                s32 n = ListCursor_GetCount(((CardPlayerMenu *)self)->obj2A14);
+                if (ListCursor_GetIndex(((CardPlayerMenu *)self)->obj29A8) < n) ListCursor_SetIndex(self + 0x2A14, ListCursor_GetIndex(self + 0x29A8));
                 else ListCursor_SetIndex(self + 0x2A14, ListCursor_GetCount(self + 0x2A14) - 1);
-                *(s32 *)(self + 0x2938) = 2;
+                ((CardPlayerMenu *)self)->unk2938 = 2;
             }
         }
     }
@@ -1364,18 +1418,18 @@ void CardPlayerMenu_PlaceCursor(void *arg0) {
     u8 *self = (u8 *)arg0;
     f32 pos[2] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
-    switch (*(s32 *)(self + 0x2938)) {
+    switch (((CardPlayerMenu *)self)->unk2938) {
     case 0:
-        Math_CopyVec4_F118(pos, Pane_GetPos(*(void **)(self + ListCursor_GetIndex(self + 0x293C) * 4 + 0x2BA0)));
+        Math_CopyVec4_F118(pos, Pane_GetPos(*(void **)(self + ListCursor_GetIndex(((CardPlayerMenu *)self)->obj293C) * 4 + 0x2BA0)));
         break;
     case 1:
-        Math_CopyVec4_F118(pos, Pane_GetPos(*(void **)(self + ListCursor_GetIndex(self + 0x29A8) * 4 + 0x3020)));
+        Math_CopyVec4_F118(pos, Pane_GetPos(*(void **)(self + ListCursor_GetIndex(((CardPlayerMenu *)self)->obj29A8) * 4 + 0x3020)));
         break;
     case 2:
-        Math_CopyVec4_F118(pos, Pane_GetPos(*(void **)(self + ListCursor_GetIndex(self + 0x2A14) * 4 + 0x33A0)));
+        Math_CopyVec4_F118(pos, Pane_GetPos(*(void **)(self + ListCursor_GetIndex(((CardPlayerMenu *)self)->obj2A14) * 4 + 0x33A0)));
         break;
     }
-    Pane_SetPosXY(*(void **)(self + 0x2B8C), pos[0], pos[1]);
+    Pane_SetPosXY(*(void **)((u8 *)&((CardPlayerMenu *)self)->unk2B8C), pos[0], pos[1]);
 }
 
 #pragma cplusplus on

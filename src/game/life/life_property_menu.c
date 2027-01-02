@@ -32,12 +32,25 @@
 
 /* Life Property Menu: 0x4210 bytes. */
 typedef struct LifePropertyMenu {
-    u8 pad0[0x2E70];
+    /* 0000 */ u8 pad0[0x2BA0];
+    /* 2BA0 */ u8 obj2BA0[0xE0];
+    /* 2C80 */ u8 obj2C80[0xE0];
+    /* 2D60 */ u8 obj2D60[0x110];
     /* 2E70 */ void *lifeTextFrame;
     /* 2E74 */ u8 unk2E74;
-    u8 pad2E75[0x136B];
+    /* 2E75 */ u8 pad2E75[0x3];
+    /* 2E78 */ void *unk2E78;
+    /* 2E7C */ u8 pad2E7C[0x4];
+    /* 2E80 */ u8 obj2E80[0x100];
+    /* 2F80 */ u8 obj2F80[0x10];
+    /* 2F90 */ s32 unk2F90;
+    /* 2F94 */ u8 pad2F94[0xC];
+    /* 2FA0 */ u8 obj2FA0[0x110];
+    /* 30B0 */ u8 obj30B0[0x7D0];
+    /* 3880 */ u8 obj3880[0x730];
+    /* 3FB0 */ u8 obj3FB0[0x230];
     /* 41E0 */ s32 unk41E0;
-    u8 pad41E4[0x20];
+    /* 41E4 */ u8 obj41E4[0x20];
     /* 4204 */ void *yesNoWindow;
     /* 4208 */ u8 unk4208;
     u8 pad4209[0x7];
@@ -200,31 +213,36 @@ const Unk2A378 buttons427F04[3] = {
 void *LifePropertyMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_1358F0);
-    Pane_Create((u8 *)arg0 + 0x2BA0);
-    Pane_Create((u8 *)arg0 + 0x2C80);
-    Picture_Create((u8 *)arg0 + 0x2D60);
-    *(s32 *)((u8 *)arg0 + 0x2E70) = 0;
-    *(u8 *)((u8 *)arg0 + 0x2E74) = 0;
-    Picture_Create((u8 *)arg0 + 0x2E80);
-    LifeHouseView_Create((u8 *)arg0 + 0x2F90);
-    LifeCarsView_Create((u8 *)arg0 + 0x30B0);
-    LifeFamilyView_Create((u8 *)arg0 + 0x3880);
-    LifePropertyButtons_Create((u8 *)arg0 + 0x3FB0);
-    *(u8 *)((u8 *)arg0 + 0x4208) = 0;
+    Pane_Create(((LifePropertyMenu *)arg0)->obj2BA0);
+    Pane_Create(((LifePropertyMenu *)arg0)->obj2C80);
+    Picture_Create(((LifePropertyMenu *)arg0)->obj2D60);
+    *(s32 *)((u8 *)&((LifePropertyMenu *)arg0)->lifeTextFrame) = 0;
+    ((LifePropertyMenu *)arg0)->unk2E74 = 0;
+    Picture_Create(((LifePropertyMenu *)arg0)->obj2E80);
+    LifeHouseView_Create((u8 *)&((LifePropertyMenu *)arg0)->unk2F90);
+    LifeCarsView_Create(((LifePropertyMenu *)arg0)->obj30B0);
+    LifeFamilyView_Create(((LifePropertyMenu *)arg0)->obj3880);
+    LifePropertyButtons_Create(((LifePropertyMenu *)arg0)->obj3FB0);
+    ((LifePropertyMenu *)arg0)->unk4208 = 0;
     return arg0;
 }
 
+typedef struct LifeHouseView {
+    /* 0000 */ u8 pad0[0x10];
+    /* 0010 */ u8 obj10[0x10];
+    /* 0020 */ u8 obj20[0x4];
+} LifeHouseView;
 /* Starts the picture of the player's house. */
 void *LifeHouseView_Create(void *arg0) {
-    Math_ClearVec4((u8 *)arg0 + 0x10);
-    Picture_Create((u8 *)arg0 + 0x20);
+    Math_ClearVec4(((LifeHouseView *)arg0)->obj10);
+    Picture_Create(((LifeHouseView *)arg0)->obj20);
     return arg0;
 }
 
 /* Deletes the picture of the player's house. */
 void *LifeHouseView_Destroy(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        Picture_Destroy((char *)arg0 + 0x20, -1);
+        Picture_Destroy(((LifeHouseView *)arg0)->obj20, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -232,10 +250,15 @@ void *LifeHouseView_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
+typedef struct LifeCarsView {
+    /* 0000 */ u8 pad0[0x10];
+    /* 0010 */ u8 obj10[0x6C0];
+    /* 06D0 */ u8 obj6D0[0x4];
+} LifeCarsView;
 /* Starts the pictures of the six places of the garage. */
 void *LifeCarsView_Create(void *arg0) {
-    __construct_array((char *)arg0 + 0x10, LifeCarPlace_Create, LifeCarPlace_Destroy, 0x120, 6);
-    Picture_Create((char *)arg0 + 0x6D0);
+    __construct_array(((LifeCarsView *)arg0)->obj10, LifeCarPlace_Create, LifeCarPlace_Destroy, 0x120, 6);
+    Picture_Create(((LifeCarsView *)arg0)->obj6D0);
     return arg0;
 }
 
@@ -262,8 +285,8 @@ void *LifeCarPlace_Create(void *arg0);
 /* Deletes the pictures of the garage. */
 void *LifeCarsView_Destroy(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        Picture_Destroy((char *)arg0 + 0x6D0, -1);
-        __destroy_arr((char *)arg0 + 0x10, LifeCarPlace_Destroy, 0x120, 6);
+        Picture_Destroy(((LifeCarsView *)arg0)->obj6D0, -1);
+        __destroy_arr(((LifeCarsView *)arg0)->obj10, LifeCarPlace_Destroy, 0x120, 6);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -271,9 +294,13 @@ void *LifeCarsView_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
+typedef struct LifeFamilyView {
+    /* 0000 */ u8 pad0[0x10];
+    /* 0010 */ u8 obj10[0x4];
+} LifeFamilyView;
 /* Starts the pictures of the family, up to six persons. */
 void *LifeFamilyView_Create(void *arg0) {
-    __construct_array((u8 *)arg0 + 0x10, LifeFamilyPlace_Create, LifeFamilyPlace_Destroy, 0x130, 6);
+    __construct_array(((LifeFamilyView *)arg0)->obj10, LifeFamilyPlace_Create, LifeFamilyPlace_Destroy, 0x130, 6);
     return arg0;
 }
 
@@ -300,24 +327,34 @@ void *LifeFamilyPlace_Destroy(void *arg0, s32 arg1) {
 /* Deletes the pictures of the family. */
 void *LifeFamilyView_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        __destroy_arr((char *)arg0 + 0x10, LifeFamilyPlace_Destroy, 0x130, 6);
+        __destroy_arr(((LifeFamilyView *)arg0)->obj10, LifeFamilyPlace_Destroy, 0x130, 6);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
 }
 
+typedef struct LifePropertyButtons {
+    /* 0000 */ void *unk0;
+    /* 0004 */ u8 pad4[0xC];
+    /* 0010 */ u8 obj10[0x100];
+    /* 0110 */ void *unk110;
+    /* 0114 */ u8 pad114[0xC];
+    /* 0120 */ u8 obj120[0x100];
+    /* 0220 */ u8 obj220[0x4];
+    /* 0224 */ s32 unk224;
+} LifePropertyButtons;
 /* Starts the three buttons above: items, property and friends. */
 void *LifePropertyButtons_Create(void *arg0) {
-    Picture_Create((char *)arg0 + 0x10);
-    Picture_Create((char *)arg0 + 0x120);
+    Picture_Create(((LifePropertyButtons *)arg0)->obj10);
+    Picture_Create(((LifePropertyButtons *)arg0)->obj120);
     return arg0;
 }
 
 /* Deletes the three buttons above the property screen. */
 void *LifePropertyButtons_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Picture_Destroy((char *)arg0 + 0x120, -1);
-        Picture_Destroy((char *)arg0 + 0x10, -1);
+        Picture_Destroy(((LifePropertyButtons *)arg0)->obj120, -1);
+        Picture_Destroy(((LifePropertyButtons *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -327,14 +364,14 @@ void *LifePropertyButtons_Destroy(void *arg0, s32 arg1) {
 #pragma inline_depth(0)
 void *LifePropertyMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        LifePropertyButtons_Destroy((char *)arg0 + 0x3FB0, -1);
-        LifeFamilyView_Destroy((char *)arg0 + 0x3880, -1);
-        LifeCarsView_Destroy((char *)arg0 + 0x30B0, -1);
-        LifeHouseView_Destroy((char *)arg0 + 0x2F90, -1);
-        Picture_Destroy((char *)arg0 + 0x2E80, -1);
-        Picture_Destroy((char *)arg0 + 0x2D60, -1);
-        Pane_Destroy((char *)arg0 + 0x2C80, -1);
-        Pane_Destroy((char *)arg0 + 0x2BA0, -1);
+        LifePropertyButtons_Destroy(((LifePropertyMenu *)arg0)->obj3FB0, -1);
+        LifeFamilyView_Destroy(((LifePropertyMenu *)arg0)->obj3880, -1);
+        LifeCarsView_Destroy(((LifePropertyMenu *)arg0)->obj30B0, -1);
+        LifeHouseView_Destroy((u8 *)&((LifePropertyMenu *)arg0)->unk2F90, -1);
+        Picture_Destroy(((LifePropertyMenu *)arg0)->obj2E80, -1);
+        Picture_Destroy(((LifePropertyMenu *)arg0)->obj2D60, -1);
+        Pane_Destroy(((LifePropertyMenu *)arg0)->obj2C80, -1);
+        Pane_Destroy(((LifePropertyMenu *)arg0)->obj2BA0, -1);
         SeasonScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -350,21 +387,21 @@ extern "C" void LifePropertyButtons_Release(u8 *arg0);
 /* Frees everything the screen with the player's house, cars and family built. */
 extern "C" void LifePropertyMenu_Release(u8 *arg0) {
     u8 i;
-    if (*(Obj425D24 **)(arg0 + 0x2E78) != 0) {
-        delete *(Obj425D24 **)(arg0 + 0x2E78);
-        *(Obj425D24 **)(arg0 + 0x2E78) = 0;
+    if (((Obj425D24 *)((LifePropertyMenu *)arg0)->unk2E78) != 0) {
+        delete ((Obj425D24 *)((LifePropertyMenu *)arg0)->unk2E78);
+        *(Obj425D24 **)((u8 *)&((LifePropertyMenu *)arg0)->unk2E78) = 0;
     }
-    if (*(Obj425D24 **)(arg0 + 0x2E70) != 0) {
-        delete *(Obj425D24 **)(arg0 + 0x2E70);
-        *(Obj425D24 **)(arg0 + 0x2E70) = 0;
+    if (((Obj425D24 *)((LifePropertyMenu *)arg0)->lifeTextFrame) != 0) {
+        delete ((Obj425D24 *)((LifePropertyMenu *)arg0)->lifeTextFrame);
+        *(Obj425D24 **)((u8 *)&((LifePropertyMenu *)arg0)->lifeTextFrame) = 0;
     }
-    if (*(Obj425D24 **)(arg0 + 0x41E0) != 0) {
-        delete *(Obj425D24 **)(arg0 + 0x41E0);
-        *(Obj425D24 **)(arg0 + 0x41E0) = 0;
+    if (*(Obj425D24 **)((u8 *)&((LifePropertyMenu *)arg0)->unk41E0) != 0) {
+        delete *(Obj425D24 **)((u8 *)&((LifePropertyMenu *)arg0)->unk41E0);
+        *(Obj425D24 **)((u8 *)&((LifePropertyMenu *)arg0)->unk41E0) = 0;
     }
-    if (*(Obj425D24 **)(arg0 + 0x4204) != 0) {
-        delete *(Obj425D24 **)(arg0 + 0x4204);
-        *(Obj425D24 **)(arg0 + 0x4204) = 0;
+    if (((Obj425D24 *)((LifePropertyMenu *)arg0)->yesNoWindow) != 0) {
+        delete ((Obj425D24 *)((LifePropertyMenu *)arg0)->yesNoWindow);
+        *(Obj425D24 **)((u8 *)&((LifePropertyMenu *)arg0)->yesNoWindow) = 0;
     }
     for (i = 0; i < 4; i++) {
         if (*(Obj425D24 **)(arg0 + i * 4 + 0x2E60) != 0) {
@@ -378,7 +415,7 @@ extern "C" void LifePropertyMenu_Release(u8 *arg0) {
             *(Obj425D24 **)(arg0 + i * 4 + 0x2F80) = 0;
         }
     }
-    LifePropertyButtons_Release(arg0 + 0x3FB0);
+    LifePropertyButtons_Release(((LifePropertyMenu *)arg0)->obj3FB0);
     fn_1_E4D1C(arg0);
 }
 #pragma cplusplus reset
@@ -412,7 +449,7 @@ void LifePropertyMenu_BuildStep(void *arg0) {
     LifePropertyMenu_BuildButtons(arg0);
     LifePropertyMenu_BuildCursor(arg0);
     LifePropertyMenu_BuildQuestion(arg0);
-    LifePropertyFocus_Init((s32 *)((u8 *)arg0 + 0x41E4), (s32)((u8 *)arg0 + 0x2F90), (s32)((u8 *)arg0 + 0x30B0), (s32)((u8 *)arg0 + 0x3880), ((LifePropertyMenu *)arg0)->unk41E0, (s32 *)((u8 *)arg0 + 0x3FB0));
+    LifePropertyFocus_Init((s32 *)(((LifePropertyMenu *)arg0)->obj41E4), (s32)((u8 *)&((LifePropertyMenu *)arg0)->unk2F90), (s32)(((LifePropertyMenu *)arg0)->obj30B0), (s32)(((LifePropertyMenu *)arg0)->obj3880), ((LifePropertyMenu *)arg0)->unk41E0, (s32 *)(((LifePropertyMenu *)arg0)->obj3FB0));
     LifePropertyMenu_ShowDescription(arg0);
 }
 
@@ -446,18 +483,18 @@ extern "C" void LifePropertyMenu_Update(void *arg0) {
     u8 *self = (u8 *)arg0;
     Screen_Update(self);
     if (self[0x4208] != 0) {
-        if (YesNoWindow_IsWaiting(*(void **)(self + 0x4204)) == 0) {
+        if (YesNoWindow_IsWaiting(((LifePropertyMenu *)self)->yesNoWindow) == 0) {
             self[0x4208] = 0;
-            if (YesNoWindow_ReadAnswer(*(void **)(self + 0x4204)) != 0) {
+            if (YesNoWindow_ReadAnswer(((LifePropertyMenu *)self)->yesNoWindow) != 0) {
                 LifePropertyMenu_SellCar(self);
                 LifePropertyMenu_ShowDescription(self);
             }
         }
     } else if (Input_IsRightPressed(0) != 0 || Input_IsLeftPressed(0) != 0 || Input_IsUpPressed(0) != 0 || Input_IsDownPressed(0) != 0) {
-        LifePropertyFocus_Move(self + 0x41E4);
+        LifePropertyFocus_Move(((LifePropertyMenu *)self)->obj41E4);
         LifePropertyMenu_ShowDescription(self);
     } else if (Input_IsCancelPressed(0) != 0) {
-        if (LifePropertyFocus_Move(self + 0x41E4) != 0) {
+        if (LifePropertyFocus_Move(((LifePropertyMenu *)self)->obj41E4) != 0) {
             if (LifePropertyFocus_GetZone(self + 0x41E4) == 1) {
                 LifePropertyMenu_ShowText(self, 0);
             }
@@ -466,7 +503,7 @@ extern "C" void LifePropertyMenu_Update(void *arg0) {
             Screen_SetState(self, 7);
         }
     } else if (Input_IsAcceptPressed(0) != 0) {
-        if (LifePropertyFocus_Move(self + 0x41E4) != 0) {
+        if (LifePropertyFocus_Move(((LifePropertyMenu *)self)->obj41E4) != 0) {
             if (LifePropertyMenu_IsTextShown(self) == 0) {
                 LifePropertyMenu_ShowText(self, 1);
             }
@@ -479,9 +516,17 @@ extern "C" void LifePropertyMenu_Update(void *arg0) {
 }
 #pragma cplusplus reset
 
+typedef struct LifePropertyFocus {
+    /* 0000 */ u8 pad0[0x8];
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ u8 pad10[0x8];
+    /* 0018 */ u8 *unk18;
+    /* 001C */ u8 *unk1C;
+} LifePropertyFocus;
 /* Tells which part of the property screen has the cursor: buttons, house, cars or family. */
 s32 LifePropertyFocus_GetZone(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 8);
+    return ((LifePropertyFocus *)arg0)->unk8;
 }
 typedef struct { u16 code[8]; } NameMark42890C;
 typedef struct { u16 code[6]; } PlaceMark42890C;
@@ -518,7 +563,7 @@ void LifePropertyMenu_AskSellCar(u8 *self) {
     place = placeMark42890C;
     mark.text = nameMark42890C;
     left = 0x80;
-    entry = (u8 *)((s32 (*)())Life_GetCar)(LifePropertyFocus_GetIndex(self + 0x41E4));
+    entry = (u8 *)((s32 (*)())Life_GetCar)(LifePropertyFocus_GetIndex(((LifePropertyMenu *)self)->obj41E4));
     LifeText_WriteMoney(self, ((void *(*)(s32))LifeCar_GetResalePrice)(*entry), name.code, 0x40);
     LifeText_ReplaceMark(mark.text.code, name.code, (s32)text.code, left);
     LifeText_AppendLineBreak(text.code, &left);
@@ -600,13 +645,13 @@ void LifePropertyMenu_OpenQuestion(u8 *arg0, s32 arg1) {
 /* Places the two sheets that hold the property screen. */
 void LifePropertyMenu_BuildRoots(u8 *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
-    Screen_AttachNode(arg0 + 0x2C80, (void *)Screen_GetLayer(arg0, 0xB));
-    Pane_SetRoot(arg0 + 0x2C80, 0);
+    Screen_AttachNode(((LifePropertyMenu *)arg0)->obj2C80, (void *)Screen_GetLayer(arg0, 0xB));
+    Pane_SetRoot(((LifePropertyMenu *)arg0)->obj2C80, 0);
     Math_ClearVec4(pos);
     Layout_LoadPoint(pos, places427F04[5][0], places427F04[5][1]);
-    Pane_SetPosXY(arg0 + 0x2C80, pos[0], pos[1]);
-    Screen_AttachNode(arg0 + 0x2BA0, (void *)Screen_GetLayer(arg0, 0xC));
-    Pane_SetRoot(arg0 + 0x2BA0, 0);
+    Pane_SetPosXY(((LifePropertyMenu *)arg0)->obj2C80, pos[0], pos[1]);
+    Screen_AttachNode(((LifePropertyMenu *)arg0)->obj2BA0, (void *)Screen_GetLayer(arg0, 0xC));
+    Pane_SetRoot(((LifePropertyMenu *)arg0)->obj2BA0, 0);
 }
 
 /* Builds the four frames of the property screen. */
@@ -624,7 +669,7 @@ void LifePropertyMenu_BuildFrames(void *arg0) {
 extern "C" s32 LifePropertyMenu_AddFrame(void *arg0, s32 arg1, s32 file, s32 arg3, s32 arg4) {
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
-    VCls42D484 *obj = (VCls42D484 *)Screen_CreatePanel((u8 *)arg0 + 0x2C80, (s32)arg1);
+    VCls42D484 *obj = (VCls42D484 *)Screen_CreatePanel(((LifePropertyMenu *)arg0)->obj2C80, (s32)arg1);
     Math_ClearVec4(a);
     Math_ClearVec4(b);
     Layout_LoadPoint(a, file, arg3);
@@ -640,7 +685,7 @@ extern "C" s32 LifePropertyMenu_AddFrame(void *arg0, s32 arg1, s32 file, s32 arg
 void LifePropertyMenu_BuildTextBox(void *arg0) {
     f32 a[2] __attribute__((aligned(16)));
     f32 b[2] __attribute__((aligned(16)));
-    *(s32 *)((u8 *)arg0 + 0x2E70) = (s32)LifeTextFrame_New((u8 *)arg0 + 0x2C80, 0, 0x100, 0x40);
+    *(s32 *)((u8 *)&((LifePropertyMenu *)arg0)->lifeTextFrame) = (s32)LifeTextFrame_New(((LifePropertyMenu *)arg0)->obj2C80, 0, 0x100, 0x40);
     Math_ClearVec4(a);
     Math_ClearVec4(b);
     Layout_LoadPoint(a, places427F04[4][0], places427F04[4][1]);
@@ -674,11 +719,11 @@ void LifePropertyMenu_BuildQuestion(void *arg0) {
 void LifePropertyMenu_BuildLabels(void *arg0) {
     u8 *p = arg0;
     s32 obj = (s32)SurfBuilder_Create(0x40);
-    *(s32 *)(p + 0x2E78) = obj;
+    *(s32 *)((u8 *)&((LifePropertyMenu *)p)->unk2E78) = obj;
     LifePropertyMenu_DrawLabels(arg0, obj);
-    Screen_AttachNode(p + 0x2D60, (void *)((p + 0x2C80)));
+    Screen_AttachNode(((LifePropertyMenu *)p)->obj2D60, (void *)((((LifePropertyMenu *)p)->obj2C80)));
     Pane_SetRoot(p + 0x2D60, 0);
-    Picture_SetData(p + 0x2D60, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(p + 0x2E78)), 1)));
+    Picture_SetData(p + 0x2D60, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)((u8 *)&((LifePropertyMenu *)p)->unk2E78)), 1)));
 }
 
 /* Draws the four fixed titles of the property screen. */
@@ -707,8 +752,8 @@ void LifePropertyMenu_BuildItemCount(void *p) {
     void **obj;
     u32 n;
     for (i = 0; i < 3; i++) {
-        obj = (void **)(arg0 + 0x2F80) + (u8)i;
-        *obj = NumberText_Create(arg0 + 0x2C80, 2, 0x10);
+        obj = (void **)(((LifePropertyMenu *)arg0)->obj2F80) + (u8)i;
+        *obj = NumberText_Create(((LifePropertyMenu *)arg0)->obj2C80, 2, 0x10);
         Pane_SetRoot(*obj, 0);
         NumberText_SetAlign(*obj, 1);
         NumberText_SetColor(*obj, 3);
@@ -740,8 +785,8 @@ u8 *LifePropertyMenu_GetNumberPlace(u8 *arg0, u8 *arg1) {
 /* Adds the picture of the player's house. */
 void LifePropertyMenu_BuildHouse(void *p) {
     u8 *arg0 = p;
-    LifeHouseView_Load(arg0 + 0x2F90);
-    LifeHouseView_Show(arg0 + 0x2F90, arg0 + 0x2C80);
+    LifeHouseView_Load((u8 *)&((LifePropertyMenu *)arg0)->unk2F90);
+    LifeHouseView_Show(arg0 + 0x2F90, ((LifePropertyMenu *)arg0)->obj2C80);
 }
 
 extern void LifeCarsView_Load(u8 *);
@@ -749,14 +794,14 @@ extern void LifeCarsView_Load(u8 *);
 /* Adds the pictures of the garage. */
 void LifePropertyMenu_BuildCars(void *p) {
     u8 *arg0 = p;
-    LifeCarsView_Load(arg0 + 0x30B0);
-    LifeCarsView_Build(arg0 + 0x30B0, arg0 + 0x2C80);
+    LifeCarsView_Load(((LifePropertyMenu *)arg0)->obj30B0);
+    LifeCarsView_Build(arg0 + 0x30B0, ((LifePropertyMenu *)arg0)->obj2C80);
 }
 
 /* Adds the pictures of the family. */
 void LifePropertyMenu_BuildFamily(void *p) {
     u8 *arg0 = p;
-    LifeFamilyView_Build(arg0 + 0x3880, arg0 + 0x2C80);
+    LifeFamilyView_Build(((LifePropertyMenu *)arg0)->obj3880, ((LifePropertyMenu *)arg0)->obj2C80);
 }
 
 /* Reads several marks of the property screen in a row. */
@@ -784,7 +829,7 @@ void LifePropertyMenu_NextPlace(f32 *__restrict origin, u32 columns, f32 *out, u
 #pragma fp_contract reset
 void LifePropertyMenu_BuildButtons(void *p) {
     u8 *arg0 = p;
-    LifePropertyButtons_Build(arg0 + 0x3FB0, (s32)(arg0 + 0x2BA0));
+    LifePropertyButtons_Build(((LifePropertyMenu *)arg0)->obj3FB0, (s32)(((LifePropertyMenu *)arg0)->obj2BA0));
     LifePropertyMenu_BuildTitle(arg0);
 }
 
@@ -803,7 +848,7 @@ s32 LifePropertyButtons_GetScene(u8 *arg0);
 #pragma cplusplus on
 /* Opens the screen of the chosen button. */
 extern "C" void LifePropertyMenu_OpenButtonScene(Obj427380 *arg0) {
-    arg0->vfC0(LifePropertyButtons_GetScene((u8 *)arg0 + 0x3FB0), 0);
+    arg0->vfC0(LifePropertyButtons_GetScene(((LifePropertyMenu *)arg0)->obj3FB0), 0);
     Screen_SetState(arg0, 7);
 }
 #pragma cplusplus reset
@@ -811,7 +856,7 @@ extern "C" void LifePropertyMenu_OpenButtonScene(Obj427380 *arg0) {
 /* Adds the cursor, on the house. */
 void LifePropertyMenu_BuildCursor(void *p) {
     u8 *arg0 = p;
-    *(void **)(arg0 + 0x41E0) = CursorFrame_NewOnPicture(arg0 + 0x2C80, FILE_mylife_house, *(s32 *)(arg0 + 0x2F90), arg0 + 0x2FA0);
+    *(void **)((u8 *)&((LifePropertyMenu *)arg0)->unk41E0) = CursorFrame_NewOnPicture(((LifePropertyMenu *)arg0)->obj2C80, FILE_mylife_house, ((LifePropertyMenu *)arg0)->unk2F90, ((LifePropertyMenu *)arg0)->obj2FA0);
 }
 
 /* Creates a cursor with the size of a picture and puts it in a place. */
@@ -829,12 +874,12 @@ void LifePropertyMenu_SellCar(u8 *arg0) {
     extern void LifeCar_GetResalePrice();
     extern void Life_AddMoney();
     extern void LifeRank_TakeCarSale();
-    u8 id = LifePropertyFocus_GetIndex(arg0 + 0x41E4);
+    u8 id = LifePropertyFocus_GetIndex(((LifePropertyMenu *)arg0)->obj41E4);
     u8 *p = (u8 *)Life_GetCar(id);
     LifeCar_GetResalePrice(p[0]);
     Life_AddMoney();
     LifeRank_TakeCarSale(p[0]);
-    LifeCarsView_RemoveCar(arg0 + 0x30B0, id);
+    LifeCarsView_RemoveCar(((LifePropertyMenu *)arg0)->obj30B0, id);
     if (arg0[0x30B1] == 0) {
         LifePropertyFocus_GoToHouse(arg0 + 0x41E4, 2);
     } else {
@@ -851,21 +896,21 @@ extern void LifeFamilyView_WriteText(u8 *arg0, u8 arg1, void *arg2, u8 left);
 void LifePropertyMenu_ShowDescription(void *arg0) {
     u8 *self = (u8 *)arg0;
     u8 text[0x100];
-    u8 id = LifePropertyFocus_GetIndex(self + 0x41E4);
+    u8 id = LifePropertyFocus_GetIndex(((LifePropertyMenu *)self)->obj41E4);
     s32 page = LifePropertyFocus_GetZone(self + 0x41E4);
     if (page == 2) {
-        LifeHouseView_WriteText((s32)(self + 0x2F90), id, text, 0x80);
+        LifeHouseView_WriteText((s32)((u8 *)&((LifePropertyMenu *)self)->unk2F90), id, text, 0x80);
     } else if (page == 3) {
-        LifeCarsView_WriteText(self + 0x30B0, id, text, 0x80);
+        LifeCarsView_WriteText(((LifePropertyMenu *)self)->obj30B0, id, text, 0x80);
     } else if (page == 4) {
-        LifeFamilyView_WriteText(self + 0x3880, id, text, 0x80);
+        LifeFamilyView_WriteText(((LifePropertyMenu *)self)->obj3880, id, text, 0x80);
     } else {
         return;
     }
     if (LifePropertyMenu_IsTextShown(self) == 0) {
         LifePropertyMenu_ShowText(self, 1);
     }
-    LifeTextFrame_SetLine(*(void **)(self + 0x2E70), text, 0);
+    LifeTextFrame_SetLine(((LifePropertyMenu *)self)->lifeTextFrame, text, 0);
 }
 
 /* Finds the picture and the place of the player's house. */
@@ -873,15 +918,15 @@ void LifeHouseView_Load(u8 *arg0) {
     extern s32 Life_GetHouse(void);
     extern void *LifeHouse_GetPicture(s32);
     *(s32 *)arg0 = (s32)LifeHouse_GetPicture((s32)Life_GetHouse());
-    Layout_LoadPoint(arg0 + 0x10, FILE_mylife_important_home, 0x40000098);
+    Layout_LoadPoint(((LifeHouseView *)arg0)->obj10, FILE_mylife_important_home, 0x40000098);
 }
 
 /* Shows the picture of the player's house. */
 void LifeHouseView_Show(u8 *arg0, u8 *arg1) {
-    Screen_AttachNode(arg0 + 0x20, (void *)arg1);
+    Screen_AttachNode(((LifeHouseView *)arg0)->obj20, (void *)arg1);
     Pane_SetRoot(arg0 + 0x20, 0);
     Picture_Load(arg0 + 0x20, FILE_mylife_house, *(s32 *)arg0);
-    Pane_SetPos(arg0 + 0x20, arg0 + 0x10);
+    Pane_SetPos(arg0 + 0x20, ((LifeHouseView *)arg0)->obj10);
 }
 
 /* Writes the name of the player's house. */
@@ -1169,7 +1214,7 @@ s32 LifeContact_GetPersonId(void *p) {
 
 /* Builds the three buttons above the property screen. */
 void LifePropertyButtons_Build(void *p, s32 arg1) {
-    *(s32 *)((u8 *)p + 0x224) = arg1;
+    ((LifePropertyButtons *)p)->unk224 = arg1;
     LifePropertyButtons_BuildSheet(p);
     LifePropertyButtons_BuildMark(p);
     LifePropertyButtons_BuildCursor(p);
@@ -1196,22 +1241,22 @@ void LifePropertyButtons_DrawAll(void *arg0) {
         e = &buttons427F04[(u8)i];
         q = (s32 *)e->unk4;
         Layout_LoadPoint(pos, q[0], q[1]);
-        SurfBuilder_AddGroup(*(void **)((u8 *)arg0 + 0x110), FILE_mylife_important_base, e->unk0);
+        SurfBuilder_AddGroup(((LifePropertyButtons *)arg0)->unk110, FILE_mylife_important_base, e->unk0);
         i++;
     } while (i < 3);
 }
 
 /* Adds the mark of the button of the present screen. */
 void LifePropertyButtons_BuildMark(void *arg0) {
-    Picture_LoadAtMark(*(s32 *)((u8 *)arg0 + 0x224), (u8 *)arg0 + 0x10, FILE_mylife_important_base, 0x40000088,
+    Picture_LoadAtMark(((LifePropertyButtons *)arg0)->unk224, ((LifePropertyButtons *)arg0)->obj10, FILE_mylife_important_base, 0x40000088,
         FILE_mylife_important_base, 0x40000500);
 }
 
 /* Adds the cursor of the three buttons, on the second. */
 void LifePropertyButtons_BuildCursor(void *arg0) {
-    void *p = Pane_GetPos((u8 *)arg0 + 0x10);
-    *(void **)arg0 = CursorFrame_NewOnPicture(*(void **)((u8 *)arg0 + 0x224), FILE_mylife_important_base, 0x40000428, p);
-    *((u8 *)arg0 + 0x220) = 1;
+    void *p = Pane_GetPos(((LifePropertyButtons *)arg0)->obj10);
+    *(void **)arg0 = CursorFrame_NewOnPicture(*(void **)((u8 *)&((LifePropertyButtons *)arg0)->unk224), FILE_mylife_important_base, 0x40000428, p);
+    *(((LifePropertyButtons *)arg0)->obj220) = 1;
 }
 
 /* Moves among the three buttons and goes round at the ends. */
@@ -1243,12 +1288,12 @@ s32 LifePropertyButtons_GetScene(u8 *arg0) {
 #pragma cplusplus on
 /* Frees the pictures and the cursor of the three buttons. */
 extern "C" void LifePropertyButtons_Release(u8 *arg0) {
-    if (*(Obj425D24 **)(arg0 + 0x110) != 0) {
-        delete *(Obj425D24 **)(arg0 + 0x110);
-        *(Obj425D24 **)(arg0 + 0x110) = 0;
+    if (((Obj425D24 *)((LifePropertyButtons *)arg0)->unk110) != 0) {
+        delete ((Obj425D24 *)((LifePropertyButtons *)arg0)->unk110);
+        *(Obj425D24 **)((u8 *)&((LifePropertyButtons *)arg0)->unk110) = 0;
     }
-    if (*(Obj425D24 **)(arg0 + 0x0) != 0) {
-        delete *(Obj425D24 **)(arg0 + 0x0);
+    if (((Obj425D24 *)((LifePropertyButtons *)arg0)->unk0) != 0) {
+        delete ((Obj425D24 *)((LifePropertyButtons *)arg0)->unk0);
         *(Obj425D24 **)(arg0 + 0x0) = 0;
     }
 }
@@ -1425,23 +1470,23 @@ extern "C" void LifePropertyFocus_SetZone(s32 *arg0, s32 arg1);
 /* Takes the cursor to another part, unless it is empty. */
 extern "C" s32 LifePropertyFocus_GoToZone(void *arg0, s32 arg1) {
     if (arg1 == 0) {
-        LifePropertyFocus_SetZone((s32 *)arg0, *(s32 *)((u8 *)arg0 + 0xC));
+        LifePropertyFocus_SetZone((s32 *)arg0, ((LifePropertyFocus *)arg0)->unkC);
         LifePropertyFocus_SetIndex((u8 *)arg0, ((u8 *)arg0)[0x11]);
     } else {
-        if (arg1 == 3 && (*(u8 **)((u8 *)arg0 + 0x18))[1] == 0) {
+        if (arg1 == 3 && (((LifePropertyFocus *)arg0)->unk18)[1] == 0) {
             return 0;
         }
-        if (arg1 == 4 && (*(u8 **)((u8 *)arg0 + 0x1C))[0] == 0) {
+        if (arg1 == 4 && (((LifePropertyFocus *)arg0)->unk1C)[0] == 0) {
             return 0;
         }
-        if (*(s32 *)((u8 *)arg0 + 8) == 3) {
-            ((Obj425D84 *)(*(u8 **)((u8 *)arg0 + 0x18) + 0x6D0))->vf10(0);
+        if (((LifePropertyFocus *)arg0)->unk8 == 3) {
+            ((Obj425D84 *)(((LifePropertyFocus *)arg0)->unk18 + 0x6D0))->vf10(0);
         }
         LifePropertyFocus_SetZone((s32 *)arg0, arg1);
         LifePropertyFocus_SetIndex((u8 *)arg0, 0);
     }
-    if (*(s32 *)((u8 *)arg0 + 8) == 3) {
-        ((Obj425D84 *)(*(u8 **)((u8 *)arg0 + 0x18) + 0x6D0))->vf10(1);
+    if (((LifePropertyFocus *)arg0)->unk8 == 3) {
+        ((Obj425D84 *)(((LifePropertyFocus *)arg0)->unk18 + 0x6D0))->vf10(1);
     }
     LifePropertyFocus_PlaceCursor(arg0, 1);
     return 1;

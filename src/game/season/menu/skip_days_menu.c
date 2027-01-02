@@ -968,6 +968,22 @@ Unk5DD540_vec state151BE0 = { 0, -1, (s32)SkipDaysMenu_StepShowMessage };
 Unk5DD540_vec state151BEC = { 0, -1, (s32)SkipDaysMenu_StepWaitWindowClosed };
 Unk5DD540_vec state151BF8 = { 0, -1, (s32)SkipDaysMenu_StepNextMessage };
 Unk5DD540_vec state151C04 = { 0, -1, (s32)SkipDaysMenu_StepCheckStop };
+typedef struct SkipDaysMenu {
+    /* 0000 */ u8 pad0[0x2BA4];
+    /* 2BA4 */ void *unk2BA4;
+    /* 2BA8 */ s32 unk2BA8;
+    /* 2BAC */ void *unk2BAC;
+    /* 2BB0 */ void *unk2BB0;
+    /* 2BB4 */ void *unk2BB4;
+    /* 2BB8 */ void *unk2BB8;
+    /* 2BBC */ u8 obj2BBC[0x120];
+    /* 2CDC */ s32 unk2CDC;
+    /* 2CE0 */ u32 unk2CE0;
+    /* 2CE4 */ u8 unk2CE4;
+    /* 2CE5 */ u8 unk2CE5;
+    /* 2CE6 */ u8 unk2CE6;
+    /* 2CE7 */ u8 unk2CE7;
+} SkipDaysMenu;
 #pragma cplusplus reset
 void *SkipDaysMenu_Create(void *arg0) {
     u8 *p = arg0;
@@ -975,25 +991,25 @@ void *SkipDaysMenu_Create(void *arg0) {
     SeasonScreen_Create(p);
     *(void **)p = ((u32 *)lbl_1_data_151C68);
     *(Unk5DD540_vec *)(p + 0x2B98) = state151B80;
-    *(s32 *)(p + 0x2BA4) = 0;
-    *(s32 *)(p + 0x2BA8) = 0;
-    *(s32 *)(p + 0x2BAC) = 0;
-    *(s32 *)(p + 0x2BB0) = 0;
-    *(s32 *)(p + 0x2BB4) = 0;
-    *(s32 *)(p + 0x2BB8) = 0;
-    IntList_Create(p + 0x2BBC);
-    *(s32 *)(p + 0x2CDC) = 0;
-    *(s32 *)(p + 0x2CE0) = 0;
-    *(u8 *)(p + 0x2CE4) = 0;
-    *(u8 *)(p + 0x2CE5) = 0;
-    *(u8 *)(p + 0x2CE6) = 0;
-    *(u8 *)(p + 0x2CE7) = 0;
+    *(s32 *)((u8 *)&((SkipDaysMenu *)p)->unk2BA4) = 0;
+    ((SkipDaysMenu *)p)->unk2BA8 = 0;
+    *(s32 *)((u8 *)&((SkipDaysMenu *)p)->unk2BAC) = 0;
+    *(s32 *)((u8 *)&((SkipDaysMenu *)p)->unk2BB0) = 0;
+    *(s32 *)((u8 *)&((SkipDaysMenu *)p)->unk2BB4) = 0;
+    *(s32 *)((u8 *)&((SkipDaysMenu *)p)->unk2BB8) = 0;
+    IntList_Create(((SkipDaysMenu *)p)->obj2BBC);
+    ((SkipDaysMenu *)p)->unk2CDC = 0;
+    *(s32 *)((u8 *)&((SkipDaysMenu *)p)->unk2CE0) = 0;
+    ((SkipDaysMenu *)p)->unk2CE4 = 0;
+    ((SkipDaysMenu *)p)->unk2CE5 = 0;
+    ((SkipDaysMenu *)p)->unk2CE6 = 0;
+    ((SkipDaysMenu *)p)->unk2CE7 = 0;
     return arg0;
 }
 
 void *SkipDaysMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        IntList_Destroy((u8 *)arg0 + 0x2BBC, -1);
+        IntList_Destroy(((SkipDaysMenu *)arg0)->obj2BBC, -1);
         SeasonScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -1004,15 +1020,15 @@ void *SkipDaysMenu_Destroy(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" void SkipDaysMenu_Release(void *arg0) {
-    Obj5DBED8 *p = *(Obj5DBED8 **)((u8 *)arg0 + 0x2BB8);
+    Obj5DBED8 *p = ((Obj5DBED8 *)((SkipDaysMenu *)arg0)->unk2BB8);
     if (p != 0) {
         delete p;
-        *(void **)((u8 *)arg0 + 0x2BB8) = 0;
+        ((SkipDaysMenu *)arg0)->unk2BB8 = 0;
     }
-    p = *(Obj5DBED8 **)((u8 *)arg0 + 0x2BB4);
+    p = ((Obj5DBED8 *)((SkipDaysMenu *)arg0)->unk2BB4);
     if (p != 0) {
         delete p;
-        *(void **)((u8 *)arg0 + 0x2BB4) = 0;
+        ((SkipDaysMenu *)arg0)->unk2BB4 = 0;
     }
     fn_1_E4D1C(arg0);
 }
@@ -1064,25 +1080,25 @@ extern "C" void SkipDaysMenu_Build(u8 *arg0) {
     f32 d[4] __attribute__((aligned(16)));
     SeasonScreen_Build(arg0);
     Screen_AddTitle(arg0, FILE_season_simulation, t[0]);
-    *(void **)(arg0 + 0x2BAC) = ((VObj5DF778 *)arg0)->vfF0((void *)Screen_GetLayer(arg0, 0xC));
-    *(void **)(arg0 + 0x2BB4) = Node_AddChild((void *)Screen_GetLayer(arg0, 0));
+    ((SkipDaysMenu *)arg0)->unk2BAC = ((VObj5DF778 *)arg0)->vfF0((void *)Screen_GetLayer(arg0, 0xC));
+    ((SkipDaysMenu *)arg0)->unk2BB4 = Node_AddChild((void *)Screen_GetLayer(arg0, 0));
     SeasonLayout_GetPicturePosition(a, FILE_season_simulation, t[1]);
-    Pane_SetPos(*(void **)(arg0 + 0x2BB4), a);
-    Pane_SetRoot(*(void **)(arg0 + 0x2BB4), 0);
-    *(void **)(arg0 + 0x2BB0) = StandingsTable_New(arg0, *(void **)(arg0 + 0x2BB4));
-    fn_1_6063E4(*(void **)(arg0 + 0x2BB0), 0);
-    *(s32 *)(arg0 + 0x2BA4) = ((VObj5DF778 *)arg0)->vfF4();
-    *(s32 *)(arg0 + 0x2BA8) = ((VObj5DF778 *)arg0)->vfF8();
-    *(void **)(arg0 + 0x2BB8) = SkipMessageWindow_New(arg0, (void *)Screen_GetLayer(arg0, 0xD), 0, 0);
-    Pane_SetRoot(*(void **)(arg0 + 0x2BB8), 0);
+    Pane_SetPos(((SkipDaysMenu *)arg0)->unk2BB4, a);
+    Pane_SetRoot(((SkipDaysMenu *)arg0)->unk2BB4, 0);
+    ((SkipDaysMenu *)arg0)->unk2BB0 = StandingsTable_New(arg0, ((SkipDaysMenu *)arg0)->unk2BB4);
+    fn_1_6063E4(((SkipDaysMenu *)arg0)->unk2BB0, 0);
+    *(s32 *)((u8 *)&((SkipDaysMenu *)arg0)->unk2BA4) = ((VObj5DF778 *)arg0)->vfF4();
+    ((SkipDaysMenu *)arg0)->unk2BA8 = ((VObj5DF778 *)arg0)->vfF8();
+    ((SkipDaysMenu *)arg0)->unk2BB8 = SkipMessageWindow_New(arg0, (void *)Screen_GetLayer(arg0, 0xD), 0, 0);
+    Pane_SetRoot(((SkipDaysMenu *)arg0)->unk2BB8, 0);
     SeasonLayout_GetPicturePosition(b, FILE_season_simulation, t[2]);
-    Pane_SetPos(*(void **)(arg0 + 0x2BB8), b);
+    Pane_SetPos(((SkipDaysMenu *)arg0)->unk2BB8, b);
     SeasonLayout_GetPictureSpanByPair(d, FILE_season_simulation, &t[2]);
     Vec_Divide(c, d, 2.0f);
-    Pane_AddPos(*(void **)(arg0 + 0x2BB8), c);
-    Node_SetDrawPassTree(*(void **)(arg0 + 0x2BB8), 8);
+    Pane_AddPos(((SkipDaysMenu *)arg0)->unk2BB8, c);
+    Node_SetDrawPassTree(((SkipDaysMenu *)arg0)->unk2BB8, 8);
     SkipDaysMenu_FillStandings(arg0);
-    *(u32 *)(arg0 + 0x2CE0) = Season_GetToday();
+    ((SkipDaysMenu *)arg0)->unk2CE0 = Season_GetToday();
 }
 #pragma cplusplus reset
 
@@ -1090,20 +1106,20 @@ extern void DayAdvance_FlushMessages(u8 *, s32);
 void SkipDaysMenu_StartEnter(void *arg0) {
     void *p;
     fn_1_14340(arg0);
-    SeasonScreen_AddListTransition(arg0, StandingsTable_GetList(*(void **)((u8 *)arg0 + 0x2BB0)), 1);
-    p = (void *)StandingsTable_GetHeading(*(void **)((u8 *)arg0 + 0x2BB0));
+    SeasonScreen_AddListTransition(arg0, StandingsTable_GetList(((SkipDaysMenu *)arg0)->unk2BB0), 1);
+    p = (void *)StandingsTable_GetHeading(((SkipDaysMenu *)arg0)->unk2BB0);
     SlideGroup_Add(Screen_GetTransitions(arg0), p);
-    p = (void *)StandingsTable_GetHeading(*(void **)((u8 *)arg0 + 0x2BB0));
+    p = (void *)StandingsTable_GetHeading(((SkipDaysMenu *)arg0)->unk2BB0);
     SlideGroup_Start(Screen_GetTransitions(arg0), p, 1, 2, 0, 5);
 }
 
 void SkipDaysMenu_StartLeave(void *arg0) {
     void *p;
     fn_1_14330(arg0);
-    SeasonScreen_AddListTransition(arg0, StandingsTable_GetList(*(void **)((u8 *)arg0 + 0x2BB0)), 2);
-    p = (void *)StandingsTable_GetHeading(*(void **)((u8 *)arg0 + 0x2BB0));
+    SeasonScreen_AddListTransition(arg0, StandingsTable_GetList(((SkipDaysMenu *)arg0)->unk2BB0), 2);
+    p = (void *)StandingsTable_GetHeading(((SkipDaysMenu *)arg0)->unk2BB0);
     SlideGroup_Add(Screen_GetTransitions(arg0), p);
-    p = (void *)StandingsTable_GetHeading(*(void **)((u8 *)arg0 + 0x2BB0));
+    p = (void *)StandingsTable_GetHeading(((SkipDaysMenu *)arg0)->unk2BB0);
     SlideGroup_Start(Screen_GetTransitions(arg0), p, 2, 2, 0, 5);
 }
 
@@ -1139,15 +1155,15 @@ extern "C" void SkipDaysMenu_Update(Obj5DFA40 *arg0) {
 #pragma cplusplus reset
 
 void SkipDaysMenu_StepBegin(void *arg0) {
-    fn_1_62FAEC((void *)(*(s32 *)((char *)arg0 + 0x2BA8)));
+    fn_1_62FAEC((void *)(((SkipDaysMenu *)arg0)->unk2BA8));
     *(Unk5DD540_vec *)((char *)arg0 + 0x2B98) = state151B8C;
 }
 
 void SkipDaysMenu_FillStandings(void *);
 void SkipDaysMenu_StepWaitBegin(void *arg0) {
-    if (fn_1_62FAF8((void *)(*(s32 *)((u8 *)arg0 + 0x2BA8))) == 0) {
-        DayAdvance_FlushMessages(*(void **)((u8 *)arg0 + 0x2BA4), 0);
-        DayGames_StartDay(*(void **)((u8 *)arg0 + 0x2BAC));
+    if (fn_1_62FAF8((void *)(((SkipDaysMenu *)arg0)->unk2BA8)) == 0) {
+        DayAdvance_FlushMessages(((SkipDaysMenu *)arg0)->unk2BA4, 0);
+        DayGames_StartDay(((SkipDaysMenu *)arg0)->unk2BAC);
         *(Unk5DD540_vec *)((u8 *)arg0 + 0x2B98) = state151B98;
     }
 }
@@ -1156,15 +1172,15 @@ void SkipDaysMenu_StepWaitBegin(void *arg0) {
 extern "C" void SkipDaysMenu_StepStartDay(void *arg0) {
     s32 a;
     s32 b;
-    *((u8 *)arg0 + 0x2CE5) = 1;
-    *(u32 *)((u8 *)arg0 + 0x2CE0) = Season_GetToday();
+    *((u8 *)&((SkipDaysMenu *)arg0)->unk2CE5) = 1;
+    ((SkipDaysMenu *)arg0)->unk2CE0 = Season_GetToday();
     a = Season_GetUserDivision();
     b = Season_GetUserLeague();
-    if (DayGames_IsFromDivision(*(void **)((u8 *)arg0 + 0x2BAC), b, a) != 0) {
+    if (DayGames_IsFromDivision(((SkipDaysMenu *)arg0)->unk2BAC, b, a) != 0) {
         SkipDaysMenu_FillStandings(arg0);
     }
-    if (DayGames_IsSimulationIdle(*(void **)((u8 *)arg0 + 0x2BAC)) != 0) {
-        ((Cls5D928C *)*(void **)((u8 *)arg0 + 0x2BA4))->vf1C(1, 1);
+    if (DayGames_IsSimulationIdle(((SkipDaysMenu *)arg0)->unk2BAC) != 0) {
+        ((Cls5D928C *)((SkipDaysMenu *)arg0)->unk2BA4)->vf1C(1, 1);
         *(Unk5DD540_vec *)((u8 *)arg0 + 0x2B98) = state151BA4;
     }
 }
@@ -1175,12 +1191,12 @@ extern "C" s32 DayAdvance_IsActive(void *);
 extern "C" void *Season_GetChangeFlags(void);
 extern "C" void SkipDaysMenu_StepWaitDayAdvance(void *arg0) {
     u8 flag;
-    fn_1_6048F0(*(void **)((u8 *)arg0 + 0x2BA4));
-    DayGames_SetAdvance(*(void **)((u8 *)arg0 + 0x2BAC));
-    if (DayAdvance_IsActive(*(void **)((u8 *)arg0 + 0x2BA4)) == 0) {
+    fn_1_6048F0(((SkipDaysMenu *)arg0)->unk2BA4);
+    DayGames_SetAdvance(((SkipDaysMenu *)arg0)->unk2BAC);
+    if (DayAdvance_IsActive(((SkipDaysMenu *)arg0)->unk2BA4) == 0) {
         if (DayEvents_HasAnyUser(Season_GetChangeFlags()) != 0) {
             flag = 0;
-            *((u8 *)arg0 + 0x2CE6) = DayEvents_ListUserMessages(*(void **)((u8 *)arg0 + 0x2BB8), &flag, (u8 *)arg0 + 0x2BBC);
+            *((u8 *)&((SkipDaysMenu *)arg0)->unk2CE6) = DayEvents_ListUserMessages(((SkipDaysMenu *)arg0)->unk2BB8, &flag, ((SkipDaysMenu *)arg0)->obj2BBC);
             if (flag != 0) {
                 DayEvents_Clear(Season_GetChangeFlags());
                 *(Unk5DD540_vec *)((u8 *)arg0 + 0x2B98) = state151BB0;
@@ -1273,12 +1289,12 @@ void IntList_Add(void *arg0, s32 *arg1) {
 #pragma dont_inline on
 void SkipDaysMenu_StepNextMessage(u8 *arg0) {
     void *it[2];
-    if (IntList_IsEmpty(arg0 + 0x2BBC)) {
+    if (IntList_IsEmpty(((SkipDaysMenu *)arg0)->obj2BBC)) {
         *(Unk5DD540_vec *)(arg0 + 0x2B98) = state151BC8;
     } else {
         IntList_Last(it, arg0 + 0x2BBC);
-        SkipMessageWindow_SetText((u8 *)(*(s32 *)(arg0 + 0x2BB8)), *IntListIter_Get(it));
-        Window_StartOpening((void *)(*(s32 *)(arg0 + 0x2BB8)));
+        SkipMessageWindow_SetText((u8 *)(*(s32 *)((u8 *)&((SkipDaysMenu *)arg0)->unk2BB8)), *IntListIter_Get(it));
+        Window_StartOpening((void *)(*(s32 *)((u8 *)&((SkipDaysMenu *)arg0)->unk2BB8)));
         IntList_PopBack(arg0 + 0x2BBC);
         *(Unk5DD540_vec *)(arg0 + 0x2B98) = state151BD4;
     }
@@ -1287,16 +1303,16 @@ void SkipDaysMenu_StepNextMessage(u8 *arg0) {
 
 #pragma cplusplus on
 extern "C" void SkipDaysMenu_StepWaitWindowOpen(void *arg0) {
-    if (M2C_FIELD(arg0, Obj5DDF38 **, 0x2BB8)->vf5C() != 0) {
+    if (((Obj5DDF38 *)((SkipDaysMenu *)arg0)->unk2BB8)->vf5C() != 0) {
         *(Unk5DD540_vec *)((char *)arg0 + 0x2B98) = state151BE0;
     }
 }
 
 extern "C" void SkipDaysMenu_StepShowMessage(void *arg0) {
-    if (Input_IsAcceptPressed(0) != 0 || (*(s32 *)((char *)arg0 + 0x2CDC) += 1) >= 0x78) {
+    if (Input_IsAcceptPressed(0) != 0 || (((SkipDaysMenu *)arg0)->unk2CDC += 1) >= 0x78) {
         *(Unk5DD540_vec *)((char *)arg0 + 0x2B98) = state151BEC;
-        *(s32 *)((char *)arg0 + 0x2CDC) = 0;
-        M2C_FIELD(arg0, Obj5DDF38 **, 0x2BB8)->vf60();
+        ((SkipDaysMenu *)arg0)->unk2CDC = 0;
+        ((Obj5DDF38 *)((SkipDaysMenu *)arg0)->unk2BB8)->vf60();
     }
     if (Input_IsAcceptPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
@@ -1306,8 +1322,8 @@ extern "C" void SkipDaysMenu_StepShowMessage(void *arg0) {
 #pragma cplusplus reset
 
 void SkipDaysMenu_StepWaitWindowClosed(u8 *arg0) {
-    if (fn_1_20F14(*(void **)(arg0 + 0x2BB8))) {
-        if (IntList_IsEmpty(arg0 + 0x2BBC) == 0) {
+    if (fn_1_20F14(((SkipDaysMenu *)arg0)->unk2BB8)) {
+        if (IntList_IsEmpty(((SkipDaysMenu *)arg0)->obj2BBC) == 0) {
             *(Unk5DD540_vec *)(arg0 + 0x2B98) = state151BF8;
         } else {
             *(Unk5DD540_vec *)(arg0 + 0x2B98) = state151C04;
@@ -1368,8 +1384,8 @@ s32 DayAdvance_IsActive(void *);
 void Screen_SetState(void *, s32);
 #pragma cplusplus on
 extern "C" void SkipDaysMenu_StepFinish(Obj5DD5F0 *arg0) {
-    if (DayAdvance_IsActive(*(void **)((char *)arg0 + 0x2BA4)) == 0) {
-        if (*((u8 *)arg0 + 0x2CE7) != 0) {
+    if (DayAdvance_IsActive(((SkipDaysMenu *)arg0)->unk2BA4) == 0) {
+        if (*((u8 *)&((SkipDaysMenu *)arg0)->unk2CE7) != 0) {
             arg0->vfFC();
         } else {
             arg0->vf100();
@@ -1384,7 +1400,7 @@ void SkipDaysMenu_GoToPostseason(void) {
 
 void SkipDaysMenu_FillStandings(void *arg0) {
     s32 a = Season_GetUserDivision();
-    StandingsTable_Fill(*(void **)((char *)arg0 + 0x2BB0), Season_GetUserLeague(), a);
+    StandingsTable_Fill(((SkipDaysMenu *)arg0)->unk2BB0, Season_GetUserLeague(), a);
 }
 
 int IntList_Append(s32 *__restrict arg0, s32 *__restrict arg1) {

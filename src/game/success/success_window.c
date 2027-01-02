@@ -163,14 +163,32 @@ extern "C" s32 Text_CountLetters(const u16 *);
 
 #pragma cplusplus on
 
+typedef struct SuccessWindow {
+    /* 0000 */ void *unk0;
+    /* 0004 */ u8 pad4[0x31];
+    /* 0035 */ u8 obj35[0x3];
+    /* 0038 */ Obj1F01B0 *unk38;
+    /* 003C */ Obj1F01B0 *unk3C;
+    /* 0040 */ u8 unk40;
+    /* 0041 */ u8 unk41;
+    /* 0042 */ u8 unk42;
+    /* 0043 */ u8 pad43[0x5];
+    /* 0048 */ u16 unk48;
+    /* 004A */ u8 pad4A[0x4];
+    /* 004E */ u16 unk4E;
+    /* 0050 */ u8 pad50[0x4];
+    /* 0054 */ u16 unk54;
+    /* 0056 */ u8 pad56[0x4];
+    /* 005A */ u16 unk5A;
+} SuccessWindow;
 /* Prepares the base of a Success window: cursor and four slides. */
 void *SuccessWindow_Create(void *arg0) {
     UpdateTask_Create(arg0);
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_52AB0);
-    M2C_FIELD(arg0, u16 *, 0x48) = 0;
-    M2C_FIELD(arg0, u16 *, 0x4E) = 0;
-    M2C_FIELD(arg0, u16 *, 0x54) = 0;
-    M2C_FIELD(arg0, u16 *, 0x5A) = 0;
+    ((SuccessWindow *)arg0)->unk0 = ((u8 *)lbl_1_data_52AB0);
+    ((SuccessWindow *)arg0)->unk48 = 0;
+    ((SuccessWindow *)arg0)->unk4E = 0;
+    ((SuccessWindow *)arg0)->unk54 = 0;
+    ((SuccessWindow *)arg0)->unk5A = 0;
     M2C_FIELD(arg0, s32 *, 0x38) = 0;
     M2C_FIELD(arg0, s32 *, 0x3C) = 0;
     return arg0;
@@ -180,16 +198,16 @@ void *SuccessWindow_Create(void *arg0) {
 /* Destroys the base of a Success window. */
 extern "C" void *SuccessWindow_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        Obj1EF804 *obj = *(Obj1EF804 **)((char *)arg0 + 0x3C);
+        Obj1EF804 *obj = ((Obj1EF804 *)((SuccessWindow *)arg0)->unk3C);
         *(void **)arg0 = ((u8 *)lbl_1_data_52AB0);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((char *)arg0 + 0x3C) = 0;
+            *(void **)((u8 *)&((SuccessWindow *)arg0)->unk3C) = 0;
         }
-        obj = *(Obj1EF804 **)((char *)arg0 + 0x38);
+        obj = ((Obj1EF804 *)((SuccessWindow *)arg0)->unk38);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((char *)arg0 + 0x38) = 0;
+            *(void **)((u8 *)&((SuccessWindow *)arg0)->unk38) = 0;
         }
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -201,15 +219,15 @@ extern "C" void *SuccessWindow_Destroy(void *arg0, int arg1) {
 #pragma cplusplus reset
 
 /* Sets the step a window is in. */
-void SuccessWindow_SetState(void *arg0, u8 arg1) { *((u8 *)arg0 + 0x35) = arg1; }
+void SuccessWindow_SetState(void *arg0, u8 arg1) { *(((SuccessWindow *)arg0)->obj35) = arg1; }
 
 #pragma cplusplus on
 /* Creates the cursor of the window at a choice. */
 extern "C" void SuccessWindow_CreateCursor(void *arg0, void *arg1, u8 arg2) {
-    *(u8 *)((char *)arg0 + 0x40) = arg2;
-    *(u8 *)((char *)arg0 + 0x42) = 0;
-    *(u8 *)((char *)arg0 + 0x41) = 0;
-    *(void **)((char *)arg0 + 0x3C) = Picture_AddEmpty(arg1);
+    ((SuccessWindow *)arg0)->unk40 = arg2;
+    ((SuccessWindow *)arg0)->unk42 = 0;
+    ((SuccessWindow *)arg0)->unk41 = 0;
+    *(void **)((u8 *)&((SuccessWindow *)arg0)->unk3C) = Picture_AddEmpty(arg1);
     ((Obj1EF804 *)arg0)->vf24();
 }
 #pragma cplusplus reset
@@ -235,13 +253,13 @@ void fn_1_1F01AC(void)
 #pragma cplusplus on
 /* Deletes the cursor of the window. */
 extern "C" void SuccessWindow_DestroyCursor(u8 *arg0) {
-    if (*(Obj1F01B0 **)(arg0 + 0x3C) != 0) {
-        delete *(Obj1F01B0 **)(arg0 + 0x3C);
-        *(Obj1F01B0 **)(arg0 + 0x3C) = 0;
+    if (((SuccessWindow *)arg0)->unk3C != 0) {
+        delete ((SuccessWindow *)arg0)->unk3C;
+        ((SuccessWindow *)arg0)->unk3C = 0;
     }
-    if (*(Obj1F01B0 **)(arg0 + 0x38) != 0) {
-        delete *(Obj1F01B0 **)(arg0 + 0x38);
-        *(Obj1F01B0 **)(arg0 + 0x38) = 0;
+    if (((SuccessWindow *)arg0)->unk38 != 0) {
+        delete ((SuccessWindow *)arg0)->unk38;
+        ((SuccessWindow *)arg0)->unk38 = 0;
     }
 }
 #pragma cplusplus reset

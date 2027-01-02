@@ -36,10 +36,13 @@ typedef struct LifeChoicePanel {
 
 /* Life Growth Panel: 0x330 bytes. */
 typedef struct LifeGrowthPanel {
-    u8 pad0[0x23C];
+    /* 0000 */ u8 pad0[0x19A];
+    /* 019A */ u8 obj19A[0xA2];
     /* 23C */ s32 unk23C;
     /* 240 */ void *lifeGrowthChart;
-    u8 pad244[0xEC];
+    /* 0244 */ u8 pad244[0xC];
+    /* 0250 */ u8 obj250[0x4];
+    /* 0254 */ u8 pad254[0xDC];
 } LifeGrowthPanel;
 extern u8 lbl_1_bss_1D770;
 #pragma cplusplus on
@@ -75,8 +78,8 @@ void LifeAbilityExp_Clear();
 void *LifeGrowthPanel_Create(u8 *arg0, int arg1, int arg2) {
     TalkPanel_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_13A948);
-    LifeAbilityExp_Create((s32)(arg0 + 0x19A));
-    Pane_Create(arg0 + 0x250);
+    LifeAbilityExp_Create((s32)(((LifeGrowthPanel *)arg0)->obj19A));
+    Pane_Create(((LifeGrowthPanel *)arg0)->obj250);
     return arg0;
 }
 
@@ -97,7 +100,7 @@ void LifeAbilityExp_Clear(u8 *arg0) {
 /* Deletes the panel that shows what the player gained in the day and what it holds. */
 void *LifeGrowthPanel_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Pane_Destroy((u8 *)arg0 + 0x250, -1);
+        Pane_Destroy(((LifeGrowthPanel *)arg0)->obj250, -1);
         TalkPanel_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -127,10 +130,10 @@ void LifeAbilityExp_Copy(u16 *dst, u16 *src);
 void LifeGrowthPanel_Build(u8 *arg0) {
     void *p;
     TalkPanel_Build(arg0);
-    Screen_AttachNode(arg0 + 0x250, TalkPanel_GetContent(arg0));
+    Screen_AttachNode(((LifeGrowthPanel *)arg0)->obj250, TalkPanel_GetContent(arg0));
     Pane_SetRoot(arg0 + 0x250, 0);
     VObj4615B0_vf10(arg0 + 0x250, 1);
-    LifeAbilityExp_Copy((u16 *)(arg0 + 0x19A), Life_GetAbilityExp());
+    LifeAbilityExp_Copy((u16 *)(((LifeGrowthPanel *)arg0)->obj19A), Life_GetAbilityExp());
     ((LifeGrowthPanel *)arg0)->lifeGrowthChart = LifeGrowthChart_New(arg0);
     p = Life_GetPlayerRecord();
     LifeGrowthChart_SetPlayer(((LifeGrowthPanel *)arg0)->lifeGrowthChart, TalkPanel_GetContent(arg0), p);
@@ -305,14 +308,21 @@ void *LifeMessage_New(void) {
     return p;
 }
 
+typedef struct LifeMessage {
+    /* 0000 */ u8 pad0[0xADC];
+    /* 0ADC */ u8 objADC[0x4];
+    /* 0AE0 */ s32 unkAE0;
+    /* 0AE4 */ s16 unkAE4;
+    /* 0AE6 */ s16 unkAE6;
+} LifeMessage;
 /* Gives the details that go with a talk of MLB Life its starting values. */
 void *LifeMessage_Create(void *arg0) {
     SeasonMessage_CreateDetails(arg0);
     *(void **)arg0 = ((u32 *)lbl_1_data_13A9E0);
-    LifeItemEntry_Create((u8 *)arg0 + 0xADC);
-    *(s32 *)((u8 *)arg0 + 0xAE0) = 0;
-    *(s16 *)((u8 *)arg0 + 0xAE4) = 0;
-    *(s16 *)((u8 *)arg0 + 0xAE6) = 0;
+    LifeItemEntry_Create(((LifeMessage *)arg0)->objADC);
+    ((LifeMessage *)arg0)->unkAE0 = 0;
+    ((LifeMessage *)arg0)->unkAE4 = 0;
+    ((LifeMessage *)arg0)->unkAE6 = 0;
     return arg0;
 }
 
@@ -420,14 +430,14 @@ s32 LifeMessage_Destroy(s32 arg0, int arg1) {
 void *LifeChoicePanel_Create(void *arg0, int arg1, int arg2) {
     TalkPanel_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_13AA38);
-    LifeChoiceListHolder_Init((s32 *)((u8 *)arg0 + 0x19C), 0);
+    LifeChoiceListHolder_Init((s32 *)((u8 *)&((LifeChoicePanel *)arg0)->sub), 0);
     return arg0;
 }
 
 /* Deletes the panel with the options of an MLB Life talk and what it holds. */
 void *LifeChoicePanel_Destroy(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        LifeChoiceListHolder_Destroy((u8 *)arg0 + 0x19C, -1);
+        LifeChoiceListHolder_Destroy((u8 *)&((LifeChoicePanel *)arg0)->sub, -1);
         TalkPanel_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -455,7 +465,7 @@ void LifeChoicePanel_Build(LifeChoicePanel *self) {
     void *q;
     TalkPanel_Build(self);
     q = TalkPanel_GetKind(self);
-    LifeChoiceListHolder_Set((u8 *)self + 0x19C, LifeChoiceList_New(TalkPanel_GetContent(self), self, q));
+    LifeChoiceListHolder_Set((u8 *)&((LifeChoicePanel *)self)->sub, LifeChoiceList_New(TalkPanel_GetContent(self), self, q));
     p = Layout_GetPlace(FILE_mylife_disp_event, 0x4000004C);
     Pane_SetPosXY(LifeChoiceListHolder_Get(&self->sub), (f32)p[0], (f32)p[1]);
 }
@@ -484,7 +494,7 @@ extern "C" void LifeChoicePanel_UpdateOpen(u8 *arg0) {
     if (TalkLog_Get() != NULL && TalkLog_IsVisible(TalkLog_Get()) != 0) {
         return;
     }
-    if (LifeChoiceList_UpdateScroll(LifeChoiceListHolder_Get(arg0 + 0x19C)) != 0) {
+    if (LifeChoiceList_UpdateScroll(LifeChoiceListHolder_Get((u8 *)&((LifeChoicePanel *)arg0)->sub)) != 0) {
         return;
     }
     if (Input_IsUpPressed(0) != 0) {

@@ -582,9 +582,26 @@ extern f32 lbl_1_rodata_35918[8];
 
 struct Cls50EE88 { virtual void vf08(); virtual void vf0C(); virtual s32 vf10(); };
 
+typedef struct RunsFlip {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ s32 unk4;
+    /* 0008 */ VDel4FB554 *unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ s32 unk10;
+    /* 0014 */ s32 unk14;
+    /* 0018 */ s32 unk18;
+    /* 001C */ s32 unk1C;
+    /* 0020 */ s32 unk20;
+    /* 0024 */ s32 unk24;
+    /* 0028 */ s32 unk28;
+    /* 002C */ s32 unk2C;
+    /* 0030 */ u8 unk30;
+    /* 0031 */ u8 pad31[0x3];
+    /* 0034 */ f32 unk34;
+} RunsFlip;
 /* Shows or hides the big runs of both teams of the quick play. */
 extern "C" void RunsFlip_SetVisible(void *arg0, int arg1) {
-    Cls50EE88 *o = *(Cls50EE88 **)((u8 *)arg0 + 8);
+    Cls50EE88 *o = ((Cls50EE88 *)((RunsFlip *)arg0)->unk8);
     if (o != 0) {
         o->vf10();
     }
@@ -595,7 +612,7 @@ extern "C" void RunsFlip_SetVisible(void *arg0, int arg1) {
 /* Tells whether the big runs are being shown. */
 void *RunsFlip_IsVisible(u8 *arg0) {
     void *r = 0;
-    void *p = *(void **)(arg0 + 8);
+    void *p = ((void *)((RunsFlip *)arg0)->unk8);
     if (p != 0) {
         r = (void *)Node_IsVisible(p);
     }
@@ -688,27 +705,27 @@ extern "C" void RunsFlip_Update(void *arg0) {
 
 /* Starts to turn the big runs of the team that scored. */
 void RunsFlip_Start(void *arg0, u8 arg1) {
-    *(u8 *)((char *)arg0 + 0x30) = arg1;
-    *(f32 *)((char *)arg0 + 0x34) = 0.0f;
+    ((RunsFlip *)arg0)->unk30 = arg1;
+    ((RunsFlip *)arg0)->unk34 = 0.0f;
 }
 
 /* Prepares the big runs of both teams. */
 void *RunsFlip_Create(void *arg0, void *arg1_) {
     s32 arg1 = (s32)arg1_;
     *(void **)arg0 = lbl_1_data_143E28;
-    *(s32 *)((char *)arg0 + 4) = arg1;
-    *(s32 *)((char *)arg0 + 8) = 0;
-    *(u8 *)((char *)arg0 + 0x30) = 0;
-    *(f32 *)((char *)arg0 + 0x34) = 0.0f;
-    *(s32 *)((char *)arg0 + 0xC) = 0;
-    *(s32 *)((char *)arg0 + 0x10) = 0;
-    *(s32 *)((char *)arg0 + 0x14) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    *(s32 *)((char *)arg0 + 0x1C) = 0;
-    *(s32 *)((char *)arg0 + 0x20) = 0;
-    *(s32 *)((char *)arg0 + 0x24) = 0;
-    *(s32 *)((char *)arg0 + 0x28) = 0;
-    *(s32 *)((char *)arg0 + 0x2C) = 0;
+    ((RunsFlip *)arg0)->unk4 = arg1;
+    *(s32 *)((u8 *)&((RunsFlip *)arg0)->unk8) = 0;
+    ((RunsFlip *)arg0)->unk30 = 0;
+    ((RunsFlip *)arg0)->unk34 = 0.0f;
+    ((RunsFlip *)arg0)->unkC = 0;
+    ((RunsFlip *)arg0)->unk10 = 0;
+    ((RunsFlip *)arg0)->unk14 = 0;
+    ((RunsFlip *)arg0)->unk18 = 0;
+    ((RunsFlip *)arg0)->unk1C = 0;
+    ((RunsFlip *)arg0)->unk20 = 0;
+    ((RunsFlip *)arg0)->unk24 = 0;
+    ((RunsFlip *)arg0)->unk28 = 0;
+    ((RunsFlip *)arg0)->unk2C = 0;
     fn_1_50F418(arg0);
     return arg0;
 }
@@ -744,13 +761,13 @@ extern "C" void *RunsFlip_Destroy(void *arg0, s32 arg1) {
                 }
             }
         }
-        if (*(VDel4FB554 **)(self + 0x8) != 0) {
-            if (*(VDel4FB554 **)(self + 0x8) != 0) {
-                (*(VDel4FB554 **)(self + 0x8))->vf08(1);
+        if (((RunsFlip *)self)->unk8 != 0) {
+            if (((RunsFlip *)self)->unk8 != 0) {
+                (((RunsFlip *)self)->unk8)->vf08(1);
             }
-            *(VDel4FB554 **)(self + 0x8) = 0;
+            ((RunsFlip *)self)->unk8 = 0;
         }
-        *(s32 *)(self + 0x4) = 0;
+        ((RunsFlip *)self)->unk4 = 0;
         if (arg1 > 0) {
             Memory_Delete(self);
         }

@@ -199,6 +199,27 @@ void *FieldingPracticePanel_New(void *arg0, int arg1, int arg2) {
     return p;
 }
 
+typedef struct FieldingPracticePanel {
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ s32 unk38;
+    /* 003C */ s32 unk3C;
+    /* 0040 */ s32 unk40;
+    /* 0044 */ u8 pad44[0xC];
+    /* 0050 */ u8 obj50[0x100];
+    /* 0150 */ u8 obj150[0x100];
+    /* 0250 */ u8 obj250[0x100];
+    /* 0350 */ s32 unk350;
+    /* 0354 */ u8 pad354[0xC];
+    /* 0360 */ u8 obj360[0x100];
+    /* 0460 */ u8 obj460[0x200];
+    /* 0660 */ u8 obj660[0x110];
+    /* 0770 */ s32 unk770;
+    /* 0774 */ u8 pad774[0xC];
+    /* 0780 */ u8 obj780[0x100];
+    /* 0880 */ u8 obj880[0x600];
+    /* 0E80 */ u8 objE80[0x300];
+    /* 1180 */ void *unk1180;
+} FieldingPracticePanel;
 extern void *ModelNode_Init(void *);
 extern void Hud_BuildFieldingPracticePanel(void *);
 /* Prepares the empty panel of fielding practice. */
@@ -207,22 +228,22 @@ void *FieldingPracticePanel_Create(void *arg0, int arg1, int arg2) {
     s32 i;
     UpdateTask_Create(arg0);
     *(void **)p = ((u8 *)lbl_1_data_9B0C);
-    *(s32 *)(p + 0x38) = arg1;
-    *(s32 *)(p + 0x3C) = arg2;
-    *(s32 *)(p + 0x40) = 0;
-    Picture_Create(p + 0x50);
-    Picture_Create(p + 0x150);
-    Picture_Create(p + 0x250);
-    *(s32 *)(p + 0x350) = 0;
-    Picture_Create(p + 0x360);
-    __construct_array(p + 0x460, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 2);
-    ModelNode_Init(p + 0x660);
-    *(s32 *)(p + 0x770) = 0;
-    Picture_Create(p + 0x780);
-    __construct_array(p + 0x880, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 6);
-    __construct_array(p + 0xE80, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 3);
+    ((FieldingPracticePanel *)p)->unk38 = arg1;
+    ((FieldingPracticePanel *)p)->unk3C = arg2;
+    ((FieldingPracticePanel *)p)->unk40 = 0;
+    Picture_Create(((FieldingPracticePanel *)p)->obj50);
+    Picture_Create(((FieldingPracticePanel *)p)->obj150);
+    Picture_Create(((FieldingPracticePanel *)p)->obj250);
+    ((FieldingPracticePanel *)p)->unk350 = 0;
+    Picture_Create(((FieldingPracticePanel *)p)->obj360);
+    __construct_array(((FieldingPracticePanel *)p)->obj460, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 2);
+    ModelNode_Init(((FieldingPracticePanel *)p)->obj660);
+    ((FieldingPracticePanel *)p)->unk770 = 0;
+    Picture_Create(((FieldingPracticePanel *)p)->obj780);
+    __construct_array(((FieldingPracticePanel *)p)->obj880, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 6);
+    __construct_array(((FieldingPracticePanel *)p)->objE80, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 3);
     for (i = 0; i < 33; i++) {
-        ((s32 *)(p + 0x1180))[i] = 0;
+        ((s32 *)((u8 *)&((FieldingPracticePanel *)p)->unk1180))[i] = 0;
     }
     Hud_BuildFieldingPracticePanel(arg0);
     return arg0;
@@ -233,36 +254,36 @@ void *FieldingPracticePanel_Create(void *arg0, int arg1, int arg2) {
 extern "C" void *FieldingPracticePanel_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         u8 *p = (u8 *)arg0;
-        VCallObj89274 *a = *(VCallObj89274 **)(p + 0x40);
+        VCallObj89274 *a = *(VCallObj89274 **)((u8 *)&((FieldingPracticePanel *)p)->unk40);
         *(void **)arg0 = ((u8 *)lbl_1_data_9B0C);
         if (a != 0) {
             if (a != 0) a->vf08(1);
-            *(void **)(p + 0x40) = 0;
+            *(void **)((u8 *)&((FieldingPracticePanel *)p)->unk40) = 0;
         }
-        VCallObj89274 *b = *(VCallObj89274 **)(p + 0x350);
+        VCallObj89274 *b = *(VCallObj89274 **)((u8 *)&((FieldingPracticePanel *)p)->unk350);
         if (b != 0) {
             if (b != 0) b->vf08(1);
-            *(void **)(p + 0x350) = 0;
+            *(void **)((u8 *)&((FieldingPracticePanel *)p)->unk350) = 0;
         }
-        VCallObj89274 *c = *(VCallObj89274 **)(p + 0x770);
+        VCallObj89274 *c = *(VCallObj89274 **)((u8 *)&((FieldingPracticePanel *)p)->unk770);
         if (c != 0) {
             if (c != 0) c->vf08(1);
-            *(void **)(p + 0x770) = 0;
+            *(void **)((u8 *)&((FieldingPracticePanel *)p)->unk770) = 0;
         }
-        VCallObj89274 *d = *(VCallObj89274 **)(p + 0x1180);
+        VCallObj89274 *d = ((VCallObj89274 *)((FieldingPracticePanel *)p)->unk1180);
         if (d != 0) {
             if (d != 0) d->vf08(1);
-            *(void **)(p + 0x1180) = 0;
+            ((FieldingPracticePanel *)p)->unk1180 = 0;
         }
-        __destroy_arr(p + 0xE80, (void *)Picture_Destroy, 0x100, 3);
-        __destroy_arr(p + 0x880, (void *)Picture_Destroy, 0x100, 6);
-        Picture_Destroy(p + 0x780, -1);
-        ModelNode_Destroy(p + 0x660, -1);
-        __destroy_arr(p + 0x460, (void *)Picture_Destroy, 0x100, 2);
-        Picture_Destroy(p + 0x360, -1);
-        Picture_Destroy(p + 0x250, -1);
-        Picture_Destroy(p + 0x150, -1);
-        Picture_Destroy(p + 0x50, -1);
+        __destroy_arr(((FieldingPracticePanel *)p)->objE80, (void *)Picture_Destroy, 0x100, 3);
+        __destroy_arr(((FieldingPracticePanel *)p)->obj880, (void *)Picture_Destroy, 0x100, 6);
+        Picture_Destroy(((FieldingPracticePanel *)p)->obj780, -1);
+        ModelNode_Destroy(((FieldingPracticePanel *)p)->obj660, -1);
+        __destroy_arr(((FieldingPracticePanel *)p)->obj460, (void *)Picture_Destroy, 0x100, 2);
+        Picture_Destroy(((FieldingPracticePanel *)p)->obj360, -1);
+        Picture_Destroy(((FieldingPracticePanel *)p)->obj250, -1);
+        Picture_Destroy(((FieldingPracticePanel *)p)->obj150, -1);
+        Picture_Destroy(((FieldingPracticePanel *)p)->obj50, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }

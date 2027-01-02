@@ -63,13 +63,21 @@ extern s32 PlayerSearch_GetMode(void);
 extern void Screen_SetState(void *, s32);
 extern void PlayerSearchResultsMenu_FillResults(void *);
 
+typedef struct PlayerSearchResultsMenu {
+    /* 0000 */ u8 pad0[0x2B98];
+    /* 2B98 */ u8 obj2B98[0xC];
+    /* 2BA4 */ s32 unk2BA4;
+    /* 2BA8 */ u8 unk2BA8;
+    /* 2BA9 */ u8 pad2BA9[0x3];
+    /* 2BAC */ void *unk2BAC;
+} PlayerSearchResultsMenu;
 /* Prepares the player search results. */
 void *PlayerSearchResultsMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_147EE8);
-    *(s32 *)((u8 *)arg0 + 0x2BA4) = -1;
-    *(u8 *)((u8 *)arg0 + 0x2BA8) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2BAC) = 0;
+    ((PlayerSearchResultsMenu *)arg0)->unk2BA4 = -1;
+    ((PlayerSearchResultsMenu *)arg0)->unk2BA8 = 0;
+    *(s32 *)((u8 *)&((PlayerSearchResultsMenu *)arg0)->unk2BAC) = 0;
     return arg0;
 }
 
@@ -90,21 +98,21 @@ void PlayerSearchResultsMenu_Release(void *arg0) {
 #pragma cplusplus on
 /* Starts the entrance to the player search results. */
 extern "C" void PlayerSearchResultsMenu_StartEnter(u8 *arg0) {
-    ((V55CB78 *)StatsRowList_GetCursor(*(s32 *)(arg0 + 0x2BAC), 0))->vf10(0);
-    ((V55CB78 *)StatsRowList_GetCursor(*(s32 *)(arg0 + 0x2BAC), 1))->vf10(0);
+    ((V55CB78 *)StatsRowList_GetCursor(*(s32 *)((u8 *)&((PlayerSearchResultsMenu *)arg0)->unk2BAC), 0))->vf10(0);
+    ((V55CB78 *)StatsRowList_GetCursor(*(s32 *)((u8 *)&((PlayerSearchResultsMenu *)arg0)->unk2BAC), 1))->vf10(0);
     fn_1_14348(arg0);
 }
 /* Refreshes the player search results. */
 extern "C" void PlayerSearchResultsMenu_Refresh(u8 *arg0) {
-    ((V55CB78 *)StatsRowList_GetCursor(*(s32 *)(arg0 + 0x2BAC), 0))->vf10(1);
-    ((V55CB78 *)StatsRowList_GetCursor(*(s32 *)(arg0 + 0x2BAC), 1))->vf10(1);
+    ((V55CB78 *)StatsRowList_GetCursor(*(s32 *)((u8 *)&((PlayerSearchResultsMenu *)arg0)->unk2BAC), 0))->vf10(1);
+    ((V55CB78 *)StatsRowList_GetCursor(*(s32 *)((u8 *)&((PlayerSearchResultsMenu *)arg0)->unk2BAC), 1))->vf10(1);
     SeasonScreen_Refresh(arg0);
 }
 
 /* Starts leaving the player search results. */
 extern "C" void PlayerSearchResultsMenu_StartLeave(u8 *arg0) {
-    ((V55CB78 *)StatsRowList_GetCursor(*(s32 *)(arg0 + 0x2BAC), 0))->vf10(0);
-    ((V55CB78 *)StatsRowList_GetCursor(*(s32 *)(arg0 + 0x2BAC), 1))->vf10(0);
+    ((V55CB78 *)StatsRowList_GetCursor(*(s32 *)((u8 *)&((PlayerSearchResultsMenu *)arg0)->unk2BAC), 0))->vf10(0);
+    ((V55CB78 *)StatsRowList_GetCursor(*(s32 *)((u8 *)&((PlayerSearchResultsMenu *)arg0)->unk2BAC), 1))->vf10(0);
     fn_1_17308(arg0);
 }
 #pragma cplusplus reset
@@ -141,14 +149,14 @@ __declspec(section ".rodata") static Unk55CDA8 lbl_1_rodata_37BF8[1] = {
 /* Selects the active step for the player search results. */
 void PlayerSearchResultsMenu_SetStep(void *arg0, s32 arg1) {
     Unk55CDA8 tbl[1];
-    M2C_FIELD(arg0, s32 *, 0x2BA4) = arg1;
+    ((PlayerSearchResultsMenu *)arg0)->unk2BA4 = arg1;
     tbl[0] = lbl_1_rodata_37BF8[0];
     PlayerSearchResultsMenu_InstallStepMethod(arg0, tbl[arg1]);
 }
 
 /* Installs the behavior for the active step of the player search results. */
 void PlayerSearchResultsMenu_InstallStepMethod(void *__restrict arg0, Unk55CDA8 arg1) {
-    Unk55CDA8 *__restrict dst = (Unk55CDA8 *)((u8 *)arg0 + 0x2B98);
+    Unk55CDA8 *__restrict dst = (Unk55CDA8 *)(((PlayerSearchResultsMenu *)arg0)->obj2B98);
     Unk55CDA8 *__restrict src = &arg1;
     dst->unk0 = src->unk0;
     dst->unk4 = src->unk4;
@@ -163,20 +171,20 @@ extern "C" void SeasonScreen_OpenHelpOverlay(void *);
 /* Lets the player select a result, open its player card or go back. */
 extern "C" void PlayerSearchResultsMenu_HandleResultInput(u8 *arg0) {
     s32 r;
-    if (((Vt55CE2C *)*(void **)(arg0 + 0x2BAC))->vf3C() != 0 ||
-        ((Vt55CE2C *)GridScrollList_GetColumnList(*(void **)(arg0 + 0x2BAC)))->vf3C() != 0) {
+    if (((Vt55CE2C *)((PlayerSearchResultsMenu *)arg0)->unk2BAC)->vf3C() != 0 ||
+        ((Vt55CE2C *)GridScrollList_GetColumnList(((PlayerSearchResultsMenu *)arg0)->unk2BAC))->vf3C() != 0) {
         return;
     }
-    if (ScrollList_DidSelectionChange(GridScrollList_GetColumnList(*(void **)(arg0 + 0x2BAC))) != 0) {
-        *(u8 *)(arg0 + 0x2BA8) = 0;
+    if (ScrollList_DidSelectionChange(GridScrollList_GetColumnList(((PlayerSearchResultsMenu *)arg0)->unk2BAC)) != 0) {
+        ((PlayerSearchResultsMenu *)arg0)->unk2BA8 = 0;
     } else if (Input_IsAcceptPressed(0) != 0) {
         ((VtObj55CE2C *)arg0)->vfF4();
     } else if (Input_IsDataPressed(0) != 0) {
-        r = PlayerSearchResultList_GetSelectedPlayer(*(void **)(arg0 + 0x2BAC));
+        r = PlayerSearchResultList_GetSelectedPlayer(((PlayerSearchResultsMenu *)arg0)->unk2BAC);
         PlayerCard_ShowById(arg0, (u16)r);
     } else if (Input_IsDeletePressed(0) != 0) {
         PlayerSearchResultsMenu_FillResults(arg0);
-        *(bool *)(arg0 + 0x2BA8) = *(u8 *)(arg0 + 0x2BA8) == 0;
+        *(bool *)((u8 *)&((PlayerSearchResultsMenu *)arg0)->unk2BA8) = ((PlayerSearchResultsMenu *)arg0)->unk2BA8 == 0;
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
     } else if (Input_IsCancelPressed(0) != 0) {
         SeasonScreen_FinishWithSound(arg0, 0, 1);
@@ -193,11 +201,11 @@ extern "C" u32 PlayerSearchResultsMenu_ChooseSelectedPlayer(Unk55D030 *arg0) {
     if (PlayerSearch_GetMode() == 0) {
         return 0;
     }
-    if (PlayerSearchResultList_IsSelectedBlocked(*(void **)((u8 *)arg0 + 0x2BAC)) != 0) {
+    if (PlayerSearchResultList_IsSelectedBlocked(((PlayerSearchResultsMenu *)arg0)->unk2BAC) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1003);
         return 0;
     }
-    r = PlayerSearchResultList_GetSelectedPlayer(*(void **)((u8 *)arg0 + 0x2BAC));
+    r = PlayerSearchResultList_GetSelectedPlayer(((PlayerSearchResultsMenu *)arg0)->unk2BAC);
     SearchSession_SetChosenPlayer(SearchSession_Get(), (u16)r);
     arg0->vfB8(0);
     Screen_SetState(arg0, 7);
@@ -222,16 +230,16 @@ extern "C" void ScrollList_SetCount(void *, s32, s32);
 extern "C" void PlayerSearchResultsMenu_FillResults(void *arg0) {
     s32 a, n, i, v;
     u8 *self = (u8 *)arg0;
-    GridScrollList_GetColumnList(*(void **)(self + 0x2BAC));
+    GridScrollList_GetColumnList(((PlayerSearchResultsMenu *)self)->unk2BAC);
     a = ScrollListBase_GetIndex();
-    SearchSession_SortResults(SearchSession_Get(), a, *(u8 *)(self + 0x2BA8));
-    ((Unk55D030 *)*(void **)(self + 0x2BAC))->vf7C();
+    SearchSession_SortResults(SearchSession_Get(), a, ((PlayerSearchResultsMenu *)self)->unk2BA8);
+    ((Unk55D030 *)((PlayerSearchResultsMenu *)self)->unk2BAC)->vf7C();
     n = PlayerSearch_GetResultCount((u8 *)SearchSession_Get());
     for (i = 0; i < n; i++) {
         v = PlayerSearch_GetResult(SearchSession_Get(), i);
-        PlayerSearchResultList_AppendPlayerRow(*(void **)(self + 0x2BAC), (u16)v, ((VtObj55D080 *)arg0)->vfF0((u16)v));
+        PlayerSearchResultList_AppendPlayerRow(((PlayerSearchResultsMenu *)self)->unk2BAC, (u16)v, ((VtObj55D080 *)arg0)->vfF0((u16)v));
     }
-    ScrollList_SetCount(*(void **)(self + 0x2BAC), n, -1);
+    ScrollList_SetCount(((PlayerSearchResultsMenu *)self)->unk2BAC, n, -1);
 }
 #pragma cplusplus reset
 #pragma dont_inline reset
@@ -247,10 +255,10 @@ __declspec(section ".rodata") static TexId55D164 lbl_1_rodata_37C04 = { 0x400000
 extern "C" void PlayerSearchResultsMenu_BuildResultList(void *arg0) {
     f32 pos[4] __attribute__((aligned(16)));
     TexId55D164 id = lbl_1_rodata_37C04;
-    *(void **)((u8 *)arg0 + 0x2BAC) = PlayerSearchResultList_New(arg0, (void *)Screen_GetLayer(arg0, 9));
+    ((PlayerSearchResultsMenu *)arg0)->unk2BAC = PlayerSearchResultList_New(arg0, (void *)Screen_GetLayer(arg0, 9));
     SeasonLayout_GetPicturePosition(pos, (void *)FILE_season_search_result, id.v);
-    (*(Unk55D030 **)((u8 *)arg0 + 0x2BAC))->vf70(pos);
-    ((Unk55D030 *)StatsRowList_GetCursor(*(s32 *)((u8 *)arg0 + 0x2BAC), 0))->vf10(1);
+    (((Unk55D030 *)((PlayerSearchResultsMenu *)arg0)->unk2BAC))->vf70(pos);
+    ((Unk55D030 *)StatsRowList_GetCursor(*(s32 *)((u8 *)&((PlayerSearchResultsMenu *)arg0)->unk2BAC), 0))->vf10(1);
 }
 #pragma cplusplus reset
 void fn_1_55D20C(void *arg0) {

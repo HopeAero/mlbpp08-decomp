@@ -285,12 +285,16 @@ extern "C" int ScrollRangeList_Push(void *arg0, void *arg1) {
     return ScrollRangeList_Append(arg0, arg1);
 }
 
+typedef struct ScrollRangeEntry {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ s32 unk4;
+} ScrollRangeEntry;
 #pragma cplusplus reset
 #pragma dont_inline reset
 /* Fills an item-and-slot index pair for the visible-row range list. */
 void ScrollRangeEntry_Init(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
+    ((ScrollRangeEntry *)arg0)->unk0 = arg1;
+    ((ScrollRangeEntry *)arg0)->unk4 = arg2;
 }
 
 extern void ScrollListBase_LayoutRows(u8 *);
@@ -1131,6 +1135,14 @@ void ScrollList_SetAutoRefresh(u8 *arg0, int arg1) {
 extern u8 lbl_1_data_15AC0[12];
 void *ScrollRangeList_Create(void *);
 void *ScrollRangeChunk_Create(void *);
+typedef struct ScrollRangeList {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ u8 obj10[0x8];
+    /* 0018 */ void *unk18;
+} ScrollRangeList;
 /* Initializes an empty chunked list of visible row index pairs. */
 void *ScrollRangeList_Create(void *arg0) {
     u32 *fields = (u32 *)arg0;
@@ -1138,16 +1150,16 @@ void *ScrollRangeList_Create(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    ScrollRangeChunk_Create((char *)arg0 + 0x10);
+    ScrollRangeChunk_Create(((ScrollRangeList *)arg0)->obj10);
     return arg0;
 }
 
 /* Appends an index pair to the visible-row range list, allocating a new block if full. */
 int ScrollRangeList_Append(void *arg0, void *arg1) {
     extern int ScrollRangeList_AddChunk(void *);
-    ScrollRangeEntry_Copy((s32 *)(*(char **)((char *)arg0 + 0x18) + *(s32 *)((char *)arg0 + 0xc) * 8 + 0xc), arg1);
-    *(s32 *)((char *)arg0 + 4) += 1;
-    if (++*(s32 *)((char *)arg0 + 0xc) >= 0x40) {
+    ScrollRangeEntry_Copy((s32 *)(((char *)((ScrollRangeList *)arg0)->unk18) + ((ScrollRangeList *)arg0)->unkC * 8 + 0xc), arg1);
+    ((ScrollRangeList *)arg0)->unk4 += 1;
+    if (++((ScrollRangeList *)arg0)->unkC >= 0x40) {
         ScrollRangeList_AddChunk(arg0);
     }
     return 1;
@@ -1184,12 +1196,12 @@ int ScrollRangeList_AddChunk(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)node + 8) = ((ScrollRangeList *)arg0)->unk18;
+    *(void **)((char *)node + 4) = ((ScrollRangeList *)arg0)->obj10;
+    *(void **)((char *)((ScrollRangeList *)arg0)->unk18 + 4) = node;
+    ((ScrollRangeList *)arg0)->unk18 = node;
+    ((ScrollRangeList *)arg0)->unk8 += 1;
+    ((ScrollRangeList *)arg0)->unkC = 0;
     return 1;
 }
 
@@ -1217,24 +1229,31 @@ int ScrollNodeList_GetSize(int* arg0) { return arg0[1]; }
 
 extern u8 lbl_1_data_15ACC[12];
 void ScrollRangeEntry_Clear(void *arg0);
+typedef struct ScrollRangeChunk {
+    /* 0000 */ void *unk0;
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ u8 objC[0x200];
+    /* 020C */ u8 obj20C[0x4];
+} ScrollRangeChunk;
 /* Initializes a 64-pair block for the visible-row range list. */
 void *ScrollRangeChunk_Create(void *arg0) {
     char *end = (char *)arg0 + 0x20c;
     char *p = (char *)arg0 + 0xc;
-    M2C_FIELD(arg0, void **, 0) = lbl_1_data_15ACC;
+    ((ScrollRangeChunk *)arg0)->unk0 = lbl_1_data_15ACC;
     do {
         ScrollRangeEntry_Clear(p);
         p += 8;
     } while (p < end);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((ScrollRangeChunk *)arg0)->unk8 = (s32)arg0;
+    ((ScrollRangeChunk *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 
 /* Clears both indices of a visible-row pair entry to zero. */
 void ScrollRangeEntry_Clear(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((ScrollRangeEntry *)arg0)->unk0 = 0;
+    ((ScrollRangeEntry *)arg0)->unk4 = 0;
 }
 
 /* Creates the major and minor league roster movement screen. */

@@ -235,12 +235,16 @@ extern int Input_IsAcceptPressed(int);
 
 #pragma dont_inline reset
 
+typedef struct SuccessSaveTask {
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ s32 unk38;
+} SuccessSaveTask;
 /* Prepares the question of saving the story. */
 void *SuccessSaveTask_Create(void *arg0) {
     UpdateTask_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_5A4B4);
     *(void **)lbl_1_bss_B9B0 = arg0;
-    *(s32 *)((u8 *)arg0 + 0x38) = 0;
+    ((SuccessSaveTask *)arg0)->unk38 = 0;
     return arg0;
 }
 
@@ -261,11 +265,11 @@ void SuccessSaveTask_Update(u8 *p) {
     void Popup_SetCursor(u8 *arg0, int arg1);
     extern u8 lbl_1_bss_B9B4[];
     typedef struct { u8 a : 1; u8 b : 7; } F;
-    switch (*(s32 *)(p + 0x38)) {
+    switch (((SuccessSaveTask *)p)->unk38) {
     case 0:
         ((s32 (*)())Popup_Open)(((s32 (*)())Popup_Get)(), 0x7A, 0, 0, 1);
         ((s32 (*)())Popup_SetCursor)(((s32 (*)())Popup_Get)(), 0);
-        *(s32 *)(p + 0x38) = 1;
+        ((SuccessSaveTask *)p)->unk38 = 1;
         break;
     case 1:
         if (((s32 (*)())fn_1_B8908)(((s32 (*)())Popup_Get)()) == 0) {
@@ -274,7 +278,7 @@ void SuccessSaveTask_Update(u8 *p) {
                 memcpy(*(void **)(gMatch->unk1A0AC + 0x160), lbl_1_bss_E7B0, 0x10);
                 memcpy(*(u8 **)(gMatch->unk1A0AC + 0x160) + 0x10, lbl_1_bss_BA58, 0x2D58);
                 ((s32 (*)())SuccessSavePort_StartWrite)(*(void **)(gMatch->unk1A0AC + 0x9F8), 8, *(void **)(gMatch->unk1A0AC + 0x160), 0x2D68);
-                *(s32 *)(p + 0x38) = 2;
+                ((SuccessSaveTask *)p)->unk38 = 2;
             } else {
                 *(u8 *)&lbl_1_bss_B9B4 = 1;
                 UpdateTask_SetFinished(p, 1);

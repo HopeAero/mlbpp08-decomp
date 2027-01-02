@@ -432,6 +432,38 @@ static u8 *B296;
 
 #pragma use_lmw_stmw reset
 
+typedef struct PracticeRulesMenu {
+    /* 0000 */ u8 pad0[0x2938];
+    /* 2938 */ u8 obj2938[0x6C];
+    /* 29A4 */ s32 unk29A4;
+    /* 29A8 */ s32 unk29A8;
+    /* 29AC */ s32 unk29AC;
+    /* 29B0 */ u8 obj29B0[0x600];
+    /* 2FB0 */ s32 unk2FB0;
+    /* 2FB4 */ s32 unk2FB4;
+    /* 2FB8 */ s32 unk2FB8;
+    /* 2FBC */ s32 unk2FBC;
+    /* 2FC0 */ s32 unk2FC0;
+    /* 2FC4 */ s32 unk2FC4;
+    /* 2FC8 */ u8 pad2FC8[0x8];
+    /* 2FD0 */ u8 obj2FD0[0xE0];
+    /* 30B0 */ u8 obj30B0[0x500];
+    /* 35B0 */ u8 obj35B0[0x80];
+    /* 3630 */ s32 unk3630;
+    /* 3634 */ u8 pad3634[0x4];
+    /* 3638 */ s32 unk3638;
+    /* 363C */ s32 unk363C;
+    /* 3640 */ s32 unk3640;
+    /* 3644 */ s32 unk3644;
+    /* 3648 */ s32 unk3648;
+    /* 364C */ u8 pad364C[0x28];
+    /* 3674 */ s32 unk3674;
+    /* 3678 */ s32 unk3678;
+    /* 367C */ s32 unk367C;
+    /* 3680 */ s32 unk3680;
+    /* 3684 */ s32 unk3684;
+    /* 3688 */ s32 unk3688;
+} PracticeRulesMenu;
 void *PracticeRulesMenu_Create(void *arg0) {
     extern void __construct_array(void *, void *, void *, s32, s32);
     u8 *self = (u8 *)arg0;
@@ -439,33 +471,33 @@ void *PracticeRulesMenu_Create(void *arg0) {
 
     MenuScreen_Create(self);
     *(void **)self = ((u8 *)lbl_1_data_6E610);
-    ListCursor_Create(self + 0x2938);
-    *(s32 *)(self + 0x29A4) = 0;
-    *(s32 *)(self + 0x29A8) = 0;
-    *(s32 *)(self + 0x29AC) = 0;
-    __construct_array(self + 0x29B0, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 6);
-    Pane_Create(self + 0x2FD0);
-    __construct_array(self + 0x30B0, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 5);
-    Slide_Create(self + 0x35B0);
-    *(s32 *)(self + 0x3630) = 0;
-    *(s32 *)(self + 0x3688) = 0;
-    *(s32 *)(self + 0x2FB0) = 0;
-    *(s32 *)(self + 0x2FB4) = 0;
-    *(s32 *)(self + 0x2FB8) = 0;
-    *(s32 *)(self + 0x2FBC) = 0;
-    *(s32 *)(self + 0x2FC0) = 0;
-    *(s32 *)(self + 0x2FC4) = 0;
-    *(s32 *)(self + 0x3638) = 0;
-    *(s32 *)(self + 0x363C) = 0;
-    *(s32 *)(self + 0x3640) = 0;
-    *(s32 *)(self + 0x3644) = 0;
-    *(s32 *)(self + 0x3648) = 0;
+    ListCursor_Create(((PracticeRulesMenu *)self)->obj2938);
+    ((PracticeRulesMenu *)self)->unk29A4 = 0;
+    ((PracticeRulesMenu *)self)->unk29A8 = 0;
+    ((PracticeRulesMenu *)self)->unk29AC = 0;
+    __construct_array(((PracticeRulesMenu *)self)->obj29B0, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 6);
+    Pane_Create(((PracticeRulesMenu *)self)->obj2FD0);
+    __construct_array(((PracticeRulesMenu *)self)->obj30B0, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 5);
+    Slide_Create(((PracticeRulesMenu *)self)->obj35B0);
+    ((PracticeRulesMenu *)self)->unk3630 = 0;
+    ((PracticeRulesMenu *)self)->unk3688 = 0;
+    ((PracticeRulesMenu *)self)->unk2FB0 = 0;
+    ((PracticeRulesMenu *)self)->unk2FB4 = 0;
+    ((PracticeRulesMenu *)self)->unk2FB8 = 0;
+    ((PracticeRulesMenu *)self)->unk2FBC = 0;
+    ((PracticeRulesMenu *)self)->unk2FC0 = 0;
+    ((PracticeRulesMenu *)self)->unk2FC4 = 0;
+    ((PracticeRulesMenu *)self)->unk3638 = 0;
+    ((PracticeRulesMenu *)self)->unk363C = 0;
+    ((PracticeRulesMenu *)self)->unk3640 = 0;
+    ((PracticeRulesMenu *)self)->unk3644 = 0;
+    ((PracticeRulesMenu *)self)->unk3648 = 0;
     p = (u8 *)Match_GetPracticeSettings();
-    *(s32 *)(self + 0x3674) = (s8)p[0xF];
-    *(s32 *)(self + 0x3678) = (s8)p[0x11];
-    *(s32 *)(self + 0x367C) = (s8)p[0x10];
-    *(s32 *)(self + 0x3680) = (s8)p[0x12];
-    *(s32 *)(self + 0x3684) = (s8)p[0x13];
+    ((PracticeRulesMenu *)self)->unk3674 = (s8)p[0xF];
+    ((PracticeRulesMenu *)self)->unk3678 = (s8)p[0x11];
+    ((PracticeRulesMenu *)self)->unk367C = (s8)p[0x10];
+    ((PracticeRulesMenu *)self)->unk3680 = (s8)p[0x12];
+    ((PracticeRulesMenu *)self)->unk3684 = (s8)p[0x13];
     ListCursor_SetOrientation(self + 0x2938, 1);
     ListCursor_SetVerticalMode(self + 0x2938, 0);
     ListCursor_SetHorizontalMode(self + 0x2938, 2);
@@ -484,20 +516,20 @@ extern "C" void *PracticeRulesMenu_Destroy(void *arg0, s32 arg1) {
     VObj296FE0 *obj;
     if (arg0 != 0) {
         *(void **)self = ((u8 *)lbl_1_data_6E610);
-        obj = *(VObj296FE0 **)(self + 0x29A4);
+        obj = *(VObj296FE0 **)((u8 *)&((PracticeRulesMenu *)self)->unk29A4);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x29A4) = 0;
+            *(void **)((u8 *)&((PracticeRulesMenu *)self)->unk29A4) = 0;
         }
-        obj = *(VObj296FE0 **)(self + 0x29A8);
+        obj = *(VObj296FE0 **)((u8 *)&((PracticeRulesMenu *)self)->unk29A8);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x29A8) = 0;
+            *(void **)((u8 *)&((PracticeRulesMenu *)self)->unk29A8) = 0;
         }
-        obj = *(VObj296FE0 **)(self + 0x29AC);
+        obj = *(VObj296FE0 **)((u8 *)&((PracticeRulesMenu *)self)->unk29AC);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x29AC) = 0;
+            *(void **)((u8 *)&((PracticeRulesMenu *)self)->unk29AC) = 0;
         }
         for (i = 0, off = 0; i < 6; i++, off += 4) {
             obj = *(VObj296FE0 **)(self + off + 0x2FB0);
@@ -506,16 +538,16 @@ extern "C" void *PracticeRulesMenu_Destroy(void *arg0, s32 arg1) {
                 *(VObj296FE0 **)(self + (s32)off + 0x2FB0) = 0;
             }
         }
-        obj = *(VObj296FE0 **)(self + 0x3688);
+        obj = *(VObj296FE0 **)((u8 *)&((PracticeRulesMenu *)self)->unk3688);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x3688) = 0;
+            *(void **)((u8 *)&((PracticeRulesMenu *)self)->unk3688) = 0;
         }
-        Slide_Destroy(self + 0x35B0, -1);
-        __destroy_arr(self + 0x30B0, (void *)Picture_Destroy, 0x100, 5);
-        Pane_Destroy(self + 0x2FD0, -1);
-        __destroy_arr(self + 0x29B0, (void *)Picture_Destroy, 0x100, 6);
-        ListCursor_Destroy(self + 0x2938, -1);
+        Slide_Destroy(((PracticeRulesMenu *)self)->obj35B0, -1);
+        __destroy_arr(((PracticeRulesMenu *)self)->obj30B0, (void *)Picture_Destroy, 0x100, 5);
+        Pane_Destroy(((PracticeRulesMenu *)self)->obj2FD0, -1);
+        __destroy_arr(((PracticeRulesMenu *)self)->obj29B0, (void *)Picture_Destroy, 0x100, 6);
+        ListCursor_Destroy(((PracticeRulesMenu *)self)->obj2938, -1);
         MenuScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }

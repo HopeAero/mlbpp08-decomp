@@ -33,17 +33,30 @@
 
 /* Season Leaders Menu: 0x4840 bytes. */
 typedef struct SeasonLeadersMenu {
-    u8 pad0[0x2BD0];
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ u8 obj4[0x60];
+    /* 0064 */ u8 obj64[0x2B34];
+    /* 2B98 */ u8 obj2B98[0x18];
+    /* 2BB0 */ u8 obj2BB0[0x20];
     /* 2BD0 */ s32 unk2BD0;
     /* 2BD4 */ s32 unk2BD4;
     /* 2BD8 */ s32 unk2BD8;
     /* 2BDC */ s32 unk2BDC;
     /* 2BE0 */ u8 unk2BE0;
-    u8 pad2BE1[0xAB];
+    /* 2BE1 */ u8 pad2BE1[0x7];
+    /* 2BE8 */ u8 obj2BE8[0x20];
+    /* 2C08 */ u8 obj2C08[0x44];
+    /* 2C4C */ u8 obj2C4C[0x20];
+    /* 2C6C */ u8 obj2C6C[0x20];
     /* 2C8C */ void *unk2C8C;
-    u8 pad2C90[0xCC];
+    /* 2C90 */ u8 obj2C90[0x20];
+    /* 2CB0 */ u8 obj2CB0[0x4C];
+    /* 2CFC */ u8 obj2CFC[0x20];
+    /* 2D1C */ u8 obj2D1C[0x20];
+    /* 2D3C */ u8 obj2D3C[0x20];
     /* 2D5C */ void *unk2D5C;
-    u8 pad2D60[0x1AE0];
+    /* 2D60 */ u8 obj2D60[0x4];
+    /* 2D64 */ u8 pad2D64[0x1ADC];
 } SeasonLeadersMenu;
 #pragma cplusplus on
 extern "C" s32 Input_IsPreviousTabPressed(s32);
@@ -224,7 +237,7 @@ void *SeasonLeadersMenu_Create(void *arg0) {
     s32 *p = (s32 *)arg0;
     SeasonScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_148378);
-    Math_ClearVec4((u8 *)arg0 + 0x2BB0);
+    Math_ClearVec4(((SeasonLeadersMenu *)arg0)->obj2BB0);
     p[0x2BD0 / 4] = 0;
     p[0x2BD4 / 4] = -1;
     p[0x2BE4 / 4] = 0;
@@ -234,23 +247,23 @@ void *SeasonLeadersMenu_Create(void *arg0) {
     p[0x2CF4 / 4] = 0;
     p[0x2CF8 / 4] = 0;
     p[0x2D5C / 4] = 0;
-    PlayerRanking_Create((u8 *)arg0 + 0x2D60);
-    memset((u8 *)arg0 + 0x2BE8, 0, 0x20);
-    memset((u8 *)arg0 + 0x2C08, 0, 0x40);
-    memset((u8 *)arg0 + 0x2C4C, 0, 0x20);
-    memset((u8 *)arg0 + 0x2C6C, 0, 0x20);
-    memset((u8 *)arg0 + 0x2C90, 0, 0x20);
-    memset((u8 *)arg0 + 0x2CB0, 0, 0x40);
-    memset((u8 *)arg0 + 0x2CFC, 0, 0x20);
-    memset((u8 *)arg0 + 0x2D1C, 0, 0x20);
-    memset((u8 *)arg0 + 0x2D3C, 0, 0x20);
+    PlayerRanking_Create(((SeasonLeadersMenu *)arg0)->obj2D60);
+    memset(((SeasonLeadersMenu *)arg0)->obj2BE8, 0, 0x20);
+    memset(((SeasonLeadersMenu *)arg0)->obj2C08, 0, 0x40);
+    memset(((SeasonLeadersMenu *)arg0)->obj2C4C, 0, 0x20);
+    memset(((SeasonLeadersMenu *)arg0)->obj2C6C, 0, 0x20);
+    memset(((SeasonLeadersMenu *)arg0)->obj2C90, 0, 0x20);
+    memset(((SeasonLeadersMenu *)arg0)->obj2CB0, 0, 0x40);
+    memset(((SeasonLeadersMenu *)arg0)->obj2CFC, 0, 0x20);
+    memset(((SeasonLeadersMenu *)arg0)->obj2D1C, 0, 0x20);
+    memset(((SeasonLeadersMenu *)arg0)->obj2D3C, 0, 0x20);
     return arg0;
 }
 
 /* Cleans up the league and team leaders screen when it closes. */
 void *SeasonLeadersMenu_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        PlayerRanking_Destroy((u8 *)arg0 + 0x2D60, -1);
+        PlayerRanking_Destroy(((SeasonLeadersMenu *)arg0)->obj2D60, -1);
         SeasonScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -324,7 +337,7 @@ void SeasonLeadersMenu_Build(void *arg0) {
     if (Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) {
         r = 1;
     }
-    *(void **)((u8 *)arg0 + 0x2BD0) = r != 0 ? (void *)Season_GetUserLeague() : 0;
+    *(void **)((u8 *)&((SeasonLeadersMenu *)arg0)->unk2BD0) = r != 0 ? (void *)Season_GetUserLeague() : 0;
     SeasonLeadersMenu_BuildLeaderRows(arg0);
     SeasonLeadersMenu_SetLeaderStep(arg0, 0);
 }
@@ -350,7 +363,7 @@ void SeasonLeadersMenu_SetLeaderStep(void *arg0, s32 arg1) {
 
 /* Installs the behavior for the active step of the statistical leaders display. */
 void SeasonLeadersMenu_InstallStepMethod(void *__restrict arg0, struct Rod29D90Ent arg1) {
-    Unk55CDA8 *__restrict dst = (Unk55CDA8 *)((u8 *)arg0 + 0x2B98);
+    Unk55CDA8 *__restrict dst = (Unk55CDA8 *)(((SeasonLeadersMenu *)arg0)->obj2B98);
     Unk55CDA8 *__restrict src = (Unk55CDA8 *)&arg1;
     dst->unk0 = src->unk0;
     dst->unk4 = src->unk4;
@@ -444,7 +457,7 @@ extern "C" void SeasonLeadersMenu_UpdateLeaderSlide(u8 *self) {
     if (t < 0x280) {
         pos.x += (f32)(((SeasonLeadersMenu *)self)->unk2BDC * t);
         ((V55EDF4 *)ScrollListBase_GetLayerNode(((SeasonLeadersMenu *)self)->unk2C8C, 6))->v10(0);
-        (*(W55EDF4 **)(self + 0x2c8c))->v50(0, 1);
+        (((W55EDF4 *)((SeasonLeadersMenu *)self)->unk2C8C))->v50(0, 1);
     } else if (0x280 <= t && t < 0x500) {
         pos.x += (f32)(((SeasonLeadersMenu *)self)->unk2BDC * (t - 0x500));
         ((V55EDF4 *)ScrollListBase_GetLayerNode(((SeasonLeadersMenu *)self)->unk2C8C, 6))->v10(0);
@@ -454,10 +467,10 @@ extern "C" void SeasonLeadersMenu_UpdateLeaderSlide(u8 *self) {
         }
     } else if (((s32 *)self)[0x2bd8 / 4] >= 0x500) {
         ((V55EDF4 *)ScrollListBase_GetLayerNode(((SeasonLeadersMenu *)self)->unk2C8C, 6))->v10(1);
-        (*(W55EDF4 **)(self + 0x2c8c))->v50(1, 1);
+        (((W55EDF4 *)((SeasonLeadersMenu *)self)->unk2C8C))->v50(1, 1);
         SeasonLeadersMenu_SetLeaderStep(self, 0);
     }
-    (*(W55EDF4 **)(self + 0x2c8c))->v28(&pos);
+    (((W55EDF4 *)((SeasonLeadersMenu *)self)->unk2C8C))->v28(&pos);
 }
 #pragma opt_optimizecontrolflow reset
 #pragma dont_inline reset
@@ -631,8 +644,8 @@ extern "C" void SeasonLeadersMenu_FillLeaderRows(Screen55F *self) {
 #pragma cplusplus reset
 /* Clears the three entries used to display a category’s leaders. */
 void *SeasonLeadersMenu_InitLeaderEntries(void *arg0) {
-    u8 *end = (u8 *)arg0 + 0x64;
-    u8 *p = (u8 *)arg0 + 4;
+    u8 *end = ((SeasonLeadersMenu *)arg0)->obj64;
+    u8 *p = ((SeasonLeadersMenu *)arg0)->obj4;
     do {
         AwardEntry_InitPlayerEntry(p);
         p += 0x20;

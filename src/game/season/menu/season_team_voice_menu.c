@@ -660,18 +660,24 @@ void *lbl_1_data_149C48[64] = {
     (void *)SeasonTeamVoiceMenu_ShowRosterPlayerCard, 0
 };
 
+typedef struct SeasonTeamVoiceMenu {
+    /* 0000 */ u8 pad0[0x3134];
+    /* 3134 */ u8 obj3134[0xC638];
+    /* F76C */ u8 objF76C[0x2730];
+    /* 11E9C */ u16 unk11E9C;
+} SeasonTeamVoiceMenu;
 /* Prepares the Season team voice editor. */
 void *SeasonTeamVoiceMenu_Create(void *arg0) {
     VoiceTeamMenu_Create(arg0, 3);
     *(void **)arg0 = lbl_1_data_149C48;
-    __construct_array((u8 *)arg0 + 0xF76C, Player_Create, Player_Destroy, 0xE4, 0x2C);
+    __construct_array(((SeasonTeamVoiceMenu *)arg0)->objF76C, Player_Create, Player_Destroy, 0xE4, 0x2C);
     return arg0;
 }
 
 /* Cleans up the Season team voice editor. */
 void *SeasonTeamVoiceMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        __destroy_arr((u8 *)arg0 + 0xF76C, Player_Destroy, 0xE4, 0x2C);
+        __destroy_arr(((SeasonTeamVoiceMenu *)arg0)->objF76C, Player_Destroy, 0xE4, 0x2C);
         VoiceTeamMenu_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -702,7 +708,7 @@ extern "C" void SeasonTeamVoiceMenu_ApplyVoiceEdits(void *arg0) {
     for (i = 0; i < n; i++) {
         v = (Vec56FEEC *)SeasonTeamVoiceMenu_GetPlayerVoiceChoices(arg0, i);
         if (v->rbegin() != v->rend()) {
-            PackedPlayer_SetVoiceKey(PlayerTable_GetById(*(u16 *)(p + 0x11E9C)), (u32)v->begin());
+            PackedPlayer_SetVoiceKey(PlayerTable_GetById(((SeasonTeamVoiceMenu *)p)->unk11E9C), (u32)v->begin());
         }
         p += 2;
     }
@@ -722,7 +728,7 @@ extern u8 PackedPlayer_GetMainPosition(void *);
 extern void PlayerCard_SetSide(void *, s32);
 /* Retrieves the voice choices stored for one player. */
 void **SeasonTeamVoiceMenu_GetPlayerVoiceChoices(void *arg0, s32 arg1) {
-    return (void *)VoiceChoiceList_GetAt((u8 *)arg0 + 0x3134, (s32)arg1);
+    return (void *)VoiceChoiceList_GetAt(((SeasonTeamVoiceMenu *)arg0)->obj3134, (s32)arg1);
 }
 
 extern u16 Roster_GetPlayerIdAt(void *, s32, s32);

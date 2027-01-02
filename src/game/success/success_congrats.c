@@ -871,15 +871,15 @@ extern "C" void SuccessCongrats_Build(SuccessCongrats *self) {
 #pragma cplusplus on
 /* Shows or hides the pictures of the congratulations. */
 extern "C" void SuccessCongrats_Show(u8 *arg0, int arg1) {
-    V1BF694 *a = *(V1BF694 **)(arg0 + 0x48);
+    V1BF694 *a = ((V1BF694 *)((SuccessCongrats *)arg0)->button48);
     if (a != 0) {
         a->vf10();
     }
-    V1B2C8C *b = *(V1B2C8C **)(arg0 + 0x4C);
+    V1B2C8C *b = ((V1B2C8C *)((SuccessCongrats *)arg0)->button4C);
     if (b != 0) {
         b->vf10(arg1);
     }
-    b = *(V1B2C8C **)(arg0 + 0x50);
+    b = ((V1B2C8C *)((SuccessCongrats *)arg0)->picture);
     if (b != 0) {
         b->vf10(arg1);
     }
@@ -895,21 +895,21 @@ void SuccessCongrats_Release(void) {
 #pragma cplusplus on
 /* Deletes the pictures of the congratulations. */
 extern "C" void SuccessCongrats_DestroyParts(u8 *arg0) {
-    if (*(V1CE0EC **)(arg0 + 0x50) != 0) {
-        delete *(V1CE0EC **)(arg0 + 0x50);
-        *(V1CE0EC **)(arg0 + 0x50) = 0;
+    if (((V1CE0EC *)((SuccessCongrats *)arg0)->picture) != 0) {
+        delete ((V1CE0EC *)((SuccessCongrats *)arg0)->picture);
+        *(V1CE0EC **)((u8 *)&((SuccessCongrats *)arg0)->picture) = 0;
     }
-    if (*(V1CE0EC **)(arg0 + 0x4C) != 0) {
-        delete *(V1CE0EC **)(arg0 + 0x4C);
-        *(V1CE0EC **)(arg0 + 0x4C) = 0;
+    if (((V1CE0EC *)((SuccessCongrats *)arg0)->button4C) != 0) {
+        delete ((V1CE0EC *)((SuccessCongrats *)arg0)->button4C);
+        *(V1CE0EC **)((u8 *)&((SuccessCongrats *)arg0)->button4C) = 0;
     }
-    if (*(V1CE0EC **)(arg0 + 0x48) != 0) {
-        delete *(V1CE0EC **)(arg0 + 0x48);
-        *(V1CE0EC **)(arg0 + 0x48) = 0;
+    if (((V1CE0EC *)((SuccessCongrats *)arg0)->button48) != 0) {
+        delete ((V1CE0EC *)((SuccessCongrats *)arg0)->button48);
+        *(V1CE0EC **)((u8 *)&((SuccessCongrats *)arg0)->button48) = 0;
     }
-    if (*(V1CE0EC **)(arg0 + 0x44) != 0) {
-        delete *(V1CE0EC **)(arg0 + 0x44);
-        *(V1CE0EC **)(arg0 + 0x44) = 0;
+    if (((V1CE0EC *)((SuccessCongrats *)arg0)->unk44) != 0) {
+        delete ((V1CE0EC *)((SuccessCongrats *)arg0)->unk44);
+        *(V1CE0EC **)((u8 *)&((SuccessCongrats *)arg0)->unk44) = 0;
     }
 }
 #pragma cplusplus reset

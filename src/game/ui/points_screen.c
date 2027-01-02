@@ -529,6 +529,50 @@ extern void *lbl_1_data_16080[];
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 
+typedef struct PointsScreen {
+    /* 0000 */ u8 pad0[0x1A0];
+    /* 01A0 */ f32 unk1A0;
+    /* 01A4 */ f32 unk1A4;
+    /* 01A8 */ u8 pad1A8[0x2790];
+    /* 2938 */ s32 unk2938;
+    /* 293C */ u8 pad293C[0x8];
+    /* 2944 */ s32 unk2944;
+    /* 2948 */ u8 pad2948[0x4];
+    /* 294C */ s16 unk294C;
+    /* 294E */ u8 pad294E[0xA];
+    /* 2958 */ s32 unk2958;
+    /* 295C */ u8 pad295C[0x4];
+    /* 2960 */ s16 unk2960;
+    /* 2962 */ u8 pad2962[0xA];
+    /* 296C */ s32 unk296C;
+    /* 2970 */ u8 pad2970[0x4];
+    /* 2974 */ s16 unk2974;
+    /* 2976 */ u8 pad2976[0xA];
+    /* 2980 */ s32 unk2980;
+    /* 2984 */ u8 pad2984[0x4];
+    /* 2988 */ s16 unk2988;
+    /* 298A */ u8 pad298A[0xA];
+    /* 2994 */ s32 unk2994;
+    /* 2998 */ u8 pad2998[0x4];
+    /* 299C */ s16 unk299C;
+    /* 299E */ u8 pad299E[0xA];
+    /* 29A8 */ s32 unk29A8;
+    /* 29AC */ u8 pad29AC[0x4];
+    /* 29B0 */ s16 unk29B0;
+    /* 29B2 */ u8 pad29B2[0x2];
+    /* 29B4 */ s32 unk29B4;
+    /* 29B8 */ s32 unk29B8;
+    /* 29BC */ u8 pad29BC[0x14];
+    /* 29D0 */ u8 obj29D0[0xF0];
+    /* 2AC0 */ u8 obj2AC0[0x108];
+    /* 2BC8 */ u8 obj2BC8[0xCA8];
+    /* 3870 */ s16 unk3870;
+    /* 3872 */ u8 pad3872[0xE];
+    /* 3880 */ u8 obj3880[0xF0];
+    /* 3970 */ u8 obj3970[0x100];
+    /* 3A70 */ u8 obj3A70[0x100];
+    /* 3B70 */ u8 obj3B70[0x4];
+} PointsScreen;
 /* Puts away the screen of the points. */
 extern "C" void *PointsScreen_Destroy(u8 *arg0, s32 arg1) {
     struct Obj {
@@ -585,13 +629,13 @@ extern "C" void *PointsScreen_Destroy(u8 *arg0, s32 arg1) {
             delete self->unk2BC4;
             self->unk2BC4 = 0;
         }
-        Pane_Destroy(arg0 + 0x3B70, -1);
-        Picture_Destroy(arg0 + 0x3A70, -1);
-        Picture_Destroy(arg0 + 0x3970, -1);
-        Pane_Destroy(arg0 + 0x3880, -1);
-        SlideGroup_Destroy(arg0 + 0x2BC8, -1);
-        Picture_Destroy(arg0 + 0x2AC0, -1);
-        Pane_Destroy(arg0 + 0x29D0, -1);
+        Pane_Destroy(((PointsScreen *)arg0)->obj3B70, -1);
+        Picture_Destroy(((PointsScreen *)arg0)->obj3A70, -1);
+        Picture_Destroy(((PointsScreen *)arg0)->obj3970, -1);
+        Pane_Destroy(((PointsScreen *)arg0)->obj3880, -1);
+        SlideGroup_Destroy(((PointsScreen *)arg0)->obj2BC8, -1);
+        Picture_Destroy(((PointsScreen *)arg0)->obj2AC0, -1);
+        Pane_Destroy(((PointsScreen *)arg0)->obj29D0, -1);
         MenuScreen_Destroy(self, 0);
         if (arg1 > 0) {
             Memory_Delete(self);
@@ -637,13 +681,13 @@ extern "C" void PointsScreen_StartBuild(VObjE13D8 *self) {
     if (LoadingSign_IsMade() != 0) {
         LoadingSign_Show(0);
     }
-    if (*(s32 *)((u8 *)self + 0x2938) == 0) {
+    if (((PointsScreen *)self)->unk2938 == 0) {
         v = self->vfDC();
-        *(s32 *)((u8 *)self + 0x29B8) = v;
+        ((PointsScreen *)self)->unk29B8 = v;
         f32 step = 12000.0f / (f32)v;
-        *(s16 *)((u8 *)self + 0x3870) = 0.9f + step;
-        if (*(s16 *)((u8 *)self + 0x3870) < 2) {
-            *(s16 *)((u8 *)self + 0x3870) = 2;
+        ((PointsScreen *)self)->unk3870 = 0.9f + step;
+        if (((PointsScreen *)self)->unk3870 < 2) {
+            ((PointsScreen *)self)->unk3870 = 2;
         }
     }
     Screen_SetState((u8 *)self, 4);
@@ -856,22 +900,22 @@ void Shop_SetPoints(u8 *arg0, s32 arg1) {
 /* When the screen of the points is in, starts the digits one after another. */
 void PointsScreen_EndEnter(u8 *arg0) {
     Sound_PlayMusic(Engine_GetSound(), 0x3C04, 0);
-    if (*(s32 *)(arg0 + 0x2938) == 0) {
-        if (*(s32 *)(arg0 + 0x29B8) > 0) {
-            *(s32 *)(arg0 + 0x2944) = 3;
-            *(s16 *)(arg0 + 0x294C) = 10;
-            *(s32 *)(arg0 + 0x2958) = 3;
-            *(s16 *)(arg0 + 0x2960) = 15;
-            *(s32 *)(arg0 + 0x296C) = 3;
-            *(s16 *)(arg0 + 0x2974) = 20;
-            *(s32 *)(arg0 + 0x2980) = 3;
-            *(s16 *)(arg0 + 0x2988) = 25;
-            *(s32 *)(arg0 + 0x2994) = 3;
-            *(s16 *)(arg0 + 0x299C) = 30;
-            *(s32 *)(arg0 + 0x29A8) = 3;
-            *(s16 *)(arg0 + 0x29B0) = 35;
+    if (((PointsScreen *)arg0)->unk2938 == 0) {
+        if (((PointsScreen *)arg0)->unk29B8 > 0) {
+            ((PointsScreen *)arg0)->unk2944 = 3;
+            ((PointsScreen *)arg0)->unk294C = 10;
+            ((PointsScreen *)arg0)->unk2958 = 3;
+            ((PointsScreen *)arg0)->unk2960 = 15;
+            ((PointsScreen *)arg0)->unk296C = 3;
+            ((PointsScreen *)arg0)->unk2974 = 20;
+            ((PointsScreen *)arg0)->unk2980 = 3;
+            ((PointsScreen *)arg0)->unk2988 = 25;
+            ((PointsScreen *)arg0)->unk2994 = 3;
+            ((PointsScreen *)arg0)->unk299C = 30;
+            ((PointsScreen *)arg0)->unk29A8 = 3;
+            ((PointsScreen *)arg0)->unk29B0 = 35;
         } else {
-            *(s32 *)(arg0 + 0x29B4) = 7;
+            ((PointsScreen *)arg0)->unk29B4 = 7;
         }
     }
 }
@@ -1112,12 +1156,12 @@ f32 fn_1_E2BF0(u8 *arg0) {
 
 /* Moves a piece of paper sideways. */
 void PointsScreen_MovePaperX(u8 *arg0, f32 arg1) {
-    Quad_SetX(arg0, *(f32 *)(arg0 + 0x1a0) + arg1);
+    Quad_SetX(arg0, ((PointsScreen *)arg0)->unk1A0 + arg1);
 }
 
 /* Moves a piece of paper up or down. */
 void PointsScreen_MovePaperY(u8 *arg0, f32 arg1) {
-    Quad_SetY(arg0, *(f32 *)(arg0 + 0x1a4) + arg1);
+    Quad_SetY(arg0, ((PointsScreen *)arg0)->unk1A4 + arg1);
 }
 
 void *PointsScreen_Create(void *);

@@ -299,17 +299,26 @@ void *ModeFormations_GetSecond(void) { return (char *)gModeFormations[0] + 0xE; 
 
 extern void *lbl_1_data_14DE18[];
 void *CleanupList_CreateItems(void *);
+typedef struct CleanupList {
+    /* 0000 */ u8 pad0[0x1];
+    /* 0001 */ u8 obj1[0x3];
+    /* 0004 */ void *unk4;
+    /* 0008 */ void *unk8;
+    /* 000C */ void *unkC;
+    /* 0010 */ u8 pad10[0x4];
+    /* 0014 */ int unk14;
+} CleanupList;
 void *CleanupList_Create(void *arg0) {
     *(void **)arg0 = ((u8 *)lbl_1_data_14DE18);
-    CleanupList_CreateItems((char *)arg0 + 4);
+    CleanupList_CreateItems((u8 *)&((CleanupList *)arg0)->unk4);
     return arg0;
 }
 
 void *CleanupList_CreateEnd(void *);
 void *CleanupList_CreateItems(void *arg0) {
     *(void **)arg0 = ((unsigned int *)lbl_1_data_14DE24);
-    CleanupList_CreateEnd((char *)arg0 + 4);
-    *(int *)((char *)arg0 + 0x14) = 0;
+    CleanupList_CreateEnd((u8 *)&((CleanupList *)arg0)->unk4);
+    ((CleanupList *)arg0)->unk14 = 0;
     return arg0;
 }
 
@@ -319,8 +328,8 @@ void CleanupList_InitLink(void *);
 void *CleanupList_CreateEnd(void *arg0) {
     CleanupList_InitLink(arg0);
     *(void **)arg0 = ((unsigned char *)lbl_1_data_14DE30);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    ((CleanupList *)arg0)->unk8 = arg0;
+    ((CleanupList *)arg0)->unk4 = arg0;
     return arg0;
 }
 
@@ -347,9 +356,9 @@ void *CleanupList_DestroyItems(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((unsigned int *)lbl_1_data_14DE24);
         CleanupList_ClearLinks(arg0);
-        *(int *)((char *)arg0 + 8) = 0;
-        *(int *)((char *)arg0 + 0xc) = 0;
-        CleanupList_DestroyEnd((s32)((char *)arg0 + 4), -1);
+        *(int *)((u8 *)&((CleanupList *)arg0)->unk8) = 0;
+        *(int *)((u8 *)&((CleanupList *)arg0)->unkC) = 0;
+        CleanupList_DestroyEnd((s32)((u8 *)&((CleanupList *)arg0)->unk4), -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -433,7 +442,7 @@ extern "C" void *CleanupList_MoveNext(void *arg0) {
 void CleanupList_AddLink(void *, void *);
 void CleanupList_Add(void *arg0, void *arg1) {
     void *local = arg1;
-    CleanupList_AddLink((char *)arg0 + 4, &local);
+    CleanupList_AddLink((u8 *)&((CleanupList *)arg0)->unk4, &local);
 }
 
 #pragma dont_inline on
@@ -442,21 +451,21 @@ void CleanupList_AddLink(void *arg0, void *arg1) {
     if (node != 0) {
         node = CleanupList_CreateLink(node, *(void **)arg1);
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0xC);
-    *(void **)((char *)node + 4) = (char *)arg0 + 4;
-    *(void **)((char *)*(void **)((char *)arg0 + 0xC) + 4) = node;
-    *(void **)((char *)arg0 + 0xC) = node;
-    *(unsigned int *)((char *)arg0 + 0x14) += 1;
+    *(void **)((char *)node + 8) = ((CleanupList *)arg0)->unkC;
+    *(void **)((char *)node + 4) = (u8 *)&((CleanupList *)arg0)->unk4;
+    *(void **)((char *)((CleanupList *)arg0)->unkC + 4) = node;
+    ((CleanupList *)arg0)->unkC = node;
+    *(unsigned int *)((u8 *)&((CleanupList *)arg0)->unk14) += 1;
 }
 
 void *CleanupList_CreateLink(void *, void *);
 #pragma dont_inline on
 void *CleanupList_CreateLink(void *arg0, void *arg1) {
     CleanupList_InitLink(arg0);
-    *(void **)((char *)arg0 + 0xc) = arg1;
+    ((CleanupList *)arg0)->unkC = arg1;
     *(void **)arg0 = (void *)((unsigned char *)lbl_1_data_14DE30);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    ((CleanupList *)arg0)->unk8 = arg0;
+    ((CleanupList *)arg0)->unk4 = arg0;
     return arg0;
 }
 #pragma dont_inline reset
@@ -468,7 +477,7 @@ s32 CleanupList_GetNextLink(void *arg0) {
 }
 
 void *CleanupList_GetLinkValue(void *arg0) {
-    return (char *)arg0 + 0xC;
+    return (u8 *)&((CleanupList *)arg0)->unkC;
 }
 
 void *CleanupList_DestroyLink(void *arg0, int arg1) {

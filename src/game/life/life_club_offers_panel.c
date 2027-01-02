@@ -42,7 +42,7 @@ typedef struct LifeClubOfferRowList {
     /* 004 */ s32 unk4;
     /* 008 */ s32 unk8;
     /* 00C */ s32 unkC;
-    u8 pad10[0x4];
+    /* 0010 */ u8 obj10[0x4];
     /* 014 */ void *unk14;
     /* 018 */ void *unk18;
     u8 pad1C[0xF0];
@@ -576,9 +576,13 @@ int LifeClubOfferRowIter_NotEqual(void) {
     return !LifeClubOfferRowIter_IsEqual();
 }
 
+typedef struct LifeClubOfferRowIter {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ s32 unk4;
+} LifeClubOfferRowIter;
 /* Tells if two places of the list of club offers are the same. */
 int LifeClubOfferRowIter_IsEqual(void *arg0, void *arg1) {
-    u32 first = *(u32 *)((u8 *)arg0 + 4);
+    u32 first = ((u32)((LifeClubOfferRowIter *)arg0)->unk4);
     int result = 0;
     if (first == *(u32 *)((u8 *)arg1 + 4) &&
         *(u32 *)arg0 == *(u32 *)arg1) {
@@ -589,8 +593,8 @@ int LifeClubOfferRowIter_IsEqual(void *arg0, void *arg1) {
 
 /* Leaves a place of the list of club offers pointing at nothing. */
 void LifeClubOfferRowIter_InitNull(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((LifeClubOfferRowIter *)arg0)->unk0 = 0;
+    ((LifeClubOfferRowIter *)arg0)->unk4 = 0;
 }
 
 void LifeClubOfferRowIter_Set(void *, s32, s32);
@@ -601,8 +605,8 @@ void LifeClubOfferRowList_GetBegin(void *arg0, u32 arg1) {
 
 /* Points at one place of the list of club offers. */
 void LifeClubOfferRowIter_Set(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
+    ((LifeClubOfferRowIter *)arg0)->unk0 = arg1;
+    ((LifeClubOfferRowIter *)arg0)->unk4 = arg2;
 }
 
 #pragma scheduling off
@@ -618,7 +622,7 @@ void *LifeClubOfferRowIter_GetValue();
 /* Gives the row kept at one place of the list of club offers. */
 void *LifeClubOfferRowIter_GetValue(void *arg0) {
     register void *base = arg0;
-    register void *field = *(void **)((u8 *)arg0 + 4);
+    register void *field = *(void **)((u8 *)&((LifeClubOfferRowIter *)arg0)->unk4);
     register void *value = *(void **)base;
     return LifeClubOfferRowList_FindEntry(field, value);
 }
@@ -855,7 +859,7 @@ void *LifeClubOfferRowList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    LifeClubOfferRowList_InitBlock((char *)arg0 + 0x10);
+    LifeClubOfferRowList_InitBlock(((LifeClubOfferRowList *)arg0)->obj10);
     return arg0;
 }
 
@@ -866,9 +870,9 @@ void *LifeClubOfferRowList_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_13A924);
         LifeClubOfferRowList_Clear(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        LifeClubOfferRowList_DestroyBlock((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((LifeClubOfferRowList *)arg0)->unk18) + 4) = 0;
+        *(int *)((u8 *)&((LifeClubOfferRowList *)arg0)->unk18) = 0;
+        LifeClubOfferRowList_DestroyBlock(((LifeClubOfferRowList *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -909,14 +913,14 @@ int LifeClubOfferRowList_ReadCount(int* arg0) { return arg0[1]; }
 /* Empties the list of rows with the offers of the clubs. */
 extern "C" int LifeClubOfferRowList_Clear(void *arg0) {
     VObj45D900 *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(VObj45D900 **)((char *)arg0 + 0x14);
+    *(s32 *)(((char *)((LifeClubOfferRowList *)arg0)->unk18) + 4) = 0;
+    *(s32 *)((u8 *)&((LifeClubOfferRowList *)arg0)->unk18) = 0;
+    p = ((VObj45D900 *)((LifeClubOfferRowList *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    ((LifeClubOfferRowList *)arg0)->unk18 = (char *)arg0 + 0x10;
-    ((LifeClubOfferRowList *)arg0)->unk14 = (char *)arg0 + 0x10;
+    ((LifeClubOfferRowList *)arg0)->unk18 = ((LifeClubOfferRowList *)arg0)->obj10;
+    ((LifeClubOfferRowList *)arg0)->unk14 = ((LifeClubOfferRowList *)arg0)->obj10;
     ((LifeClubOfferRowList *)arg0)->unk4 = 0;
     ((LifeClubOfferRowList *)arg0)->unk8 = 1;
     ((LifeClubOfferRowList *)arg0)->unkC = 0;
@@ -934,7 +938,7 @@ int LifeClubOfferRowList_AddBlock(void *arg0) {
         return 0;
     }
     *(void **)((char *)node + 8) = ((LifeClubOfferRowList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
+    *(void **)((char *)node + 4) = ((LifeClubOfferRowList *)arg0)->obj10;
     *(void **)((char *)((LifeClubOfferRowList *)arg0)->unk18 + 4) = node;
     ((LifeClubOfferRowList *)arg0)->unk18 = node;
     ((LifeClubOfferRowList *)arg0)->unk8 += 1;
@@ -959,10 +963,10 @@ extern "C" void *LifeClubOfferRowList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VObj45DA80 *p;
         *(void **)arg0 = ((u32 *)lbl_1_data_13A930);
-        p = *(VObj45DA80 **)((char *)arg0 + 4);
+        p = *(VObj45DA80 **)((u8 *)&((LifeClubOfferRowList *)arg0)->unk4);
         if (p != 0) {
             delete p;
-            *(VObj45DA80 **)((char *)arg0 + 4) = 0;
+            *(VObj45DA80 **)((u8 *)&((LifeClubOfferRowList *)arg0)->unk4) = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }

@@ -21,12 +21,21 @@
 
 /* Lineup Intro: 0xDB0 bytes. */
 typedef struct LineupIntro {
-    u8 pad0[0x3C];
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ s32 unk38;
     /* 03C */ s32 unk3C;
     /* 040 */ s32 unk40;
-    u8 pad44[0x2E0];
+    /* 0044 */ u8 pad44[0xC];
+    /* 0050 */ u8 obj50[0xE0];
+    /* 0130 */ u8 obj130[0xE0];
+    /* 0210 */ void *unk210;
+    /* 0214 */ u8 pad214[0xC];
+    /* 0220 */ u8 obj220[0x100];
+    /* 0320 */ void *unk320;
     /* 324 */ void *seasonTeamCell;
-    u8 pad328[0xA80];
+    /* 0328 */ void *unk328;
+    /* 032C */ u8 pad32C[0x4];
+    /* 0330 */ u8 obj330[0xA78];
     /* DA8 */ f32 unkDA8;
     /* DAC */ u8 *unkDAC;
 } LineupIntro;
@@ -160,26 +169,26 @@ void *LineupIntro_Create(u8 *arg0, void *arg1, void *arg2) {
     s32 i;
     UpdateTask_Create(arg0);
     *(void ***)arg0 = lbl_1_data_114A0;
-    *(void **)(arg0 + 0x38) = arg1;
-    *(s32 *)(arg0 + 0x3c) = 0;
-    *(s32 *)(arg0 + 0x40) = 0;
-    Pane_Create(arg0 + 0x50);
-    Pane_Create(arg0 + 0x130);
-    *(s32 *)(arg0 + 0x210) = 0;
-    Picture_Create(arg0 + 0x220);
-    *(s32 *)(arg0 + 0x320) = 0;
-    *(s32 *)(arg0 + 0x324) = 0;
-    *(s32 *)(arg0 + 0x328) = 0;
-    __construct_array(arg0 + 0x330, Picture_Create, Picture_Destroy, 0x100, 10);
+    *(void **)((u8 *)&((LineupIntro *)arg0)->unk38) = arg1;
+    ((LineupIntro *)arg0)->unk3C = 0;
+    ((LineupIntro *)arg0)->unk40 = 0;
+    Pane_Create(((LineupIntro *)arg0)->obj50);
+    Pane_Create(((LineupIntro *)arg0)->obj130);
+    *(s32 *)((u8 *)&((LineupIntro *)arg0)->unk210) = 0;
+    Picture_Create(((LineupIntro *)arg0)->obj220);
+    *(s32 *)((u8 *)&((LineupIntro *)arg0)->unk320) = 0;
+    *(s32 *)((u8 *)&((LineupIntro *)arg0)->seasonTeamCell) = 0;
+    *(s32 *)((u8 *)&((LineupIntro *)arg0)->unk328) = 0;
+    __construct_array(((LineupIntro *)arg0)->obj330, Picture_Create, Picture_Destroy, 0x100, 10);
     for (i = 0; i < 10; i++) {
         *(s32 *)(arg0 + 0xd30 + i * 4) = 0;
         *(s32 *)(arg0 + 0xd58 + i * 4) = 0;
         *(s32 *)(arg0 + 0xd80 + i * 4) = 0;
     }
     if (arg2 == 0) {
-        *(s32 *)(arg0 + 0xdac) = *(s32 *)(gMatch + 0x20000 - 0x6108);
+        *(s32 *)((u8 *)&((LineupIntro *)arg0)->unkDAC) = *(s32 *)(gMatch + 0x20000 - 0x6108);
     } else {
-        *(s32 *)(arg0 + 0xdac) = *(s32 *)(gMatch + 0x20000 - 0x6104);
+        *(s32 *)((u8 *)&((LineupIntro *)arg0)->unkDAC) = *(s32 *)(gMatch + 0x20000 - 0x6104);
     }
     return arg0;
 }
@@ -194,26 +203,26 @@ extern "C" void *LineupIntro_Destroy(void *arg0, s32 arg1) {
     s32 i;
     u8 *self = (u8 *)arg0;
     if (arg0 != 0) {
-        DtorC9A9C *obj = *(DtorC9A9C **)(self + 0x210);
+        DtorC9A9C *obj = ((DtorC9A9C *)((LineupIntro *)self)->unk210);
         *(void **)self = lbl_1_data_114A0;
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x210) = 0;
+            ((LineupIntro *)self)->unk210 = 0;
         }
-        obj = *(DtorC9A9C **)(self + 0x320);
+        obj = ((DtorC9A9C *)((LineupIntro *)self)->unk320);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x320) = 0;
+            ((LineupIntro *)self)->unk320 = 0;
         }
-        obj = *(DtorC9A9C **)(self + 0x324);
+        obj = ((DtorC9A9C *)((LineupIntro *)self)->seasonTeamCell);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x324) = 0;
+            ((LineupIntro *)self)->seasonTeamCell = 0;
         }
-        obj = *(DtorC9A9C **)(self + 0x328);
+        obj = ((DtorC9A9C *)((LineupIntro *)self)->unk328);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x328) = 0;
+            ((LineupIntro *)self)->unk328 = 0;
         }
         for (i = 0, off = 0; i < 10; i++, off += 4) {
             u8 *slot = self + off;
@@ -235,10 +244,10 @@ extern "C" void *LineupIntro_Destroy(void *arg0, s32 arg1) {
                 *(void **)(self + off + 0xD80) = 0;
             }
         }
-        __destroy_arr(self + 0x330, (void *)Picture_Destroy, 0x100, 10);
-        Picture_Destroy(self + 0x220, -1);
-        Pane_Destroy(self + 0x130, -1);
-        Pane_Destroy(self + 0x50, -1);
+        __destroy_arr(((LineupIntro *)self)->obj330, (void *)Picture_Destroy, 0x100, 10);
+        Picture_Destroy(((LineupIntro *)self)->obj220, -1);
+        Pane_Destroy(((LineupIntro *)self)->obj130, -1);
+        Pane_Destroy(((LineupIntro *)self)->obj50, -1);
         UpdateTask_Destroy(self, 0);
         if (arg1 > 0) Memory_Delete(self);
     }
@@ -305,7 +314,7 @@ extern "C" void LineupIntro_UpdateIn(char *self) {
     s32 k;
     switch (((LineupIntro *)self)->unk40) {
     case 0:
-        ((PanelPart *)(self + 0x130))->vf10(1);
+        ((PanelPart *)(((LineupIntro *)self)->obj130))->vf10(1);
         Pane_SetY(self + 0x130, ((LineupIntro *)self)->unkDA8 - 512.0f);
         for (i = 0; i < 10; i++) {
             ((PanelPart *)(self + 0x330 + i * 0x100))->vf10(1);
@@ -315,7 +324,7 @@ extern "C" void LineupIntro_UpdateIn(char *self) {
     case 1:
         done = 1;
         busy = true;
-        Pane_AddY(self + 0x130, slideStep_11490);
+        Pane_AddY(((LineupIntro *)self)->obj130, slideStep_11490);
         if (Pane_GetY(self + 0x130) >= ((LineupIntro *)self)->unkDA8) {
             Pane_SetY(self + 0x130, ((LineupIntro *)self)->unkDA8);
             busy = false;
@@ -369,15 +378,15 @@ extern "C" void LineupIntro_UpdateOut(char *arg0) {
     s32 j;
     s32 i;
     s32 k;
-    switch (*(s32 *)(self + 0x40)) {
+    switch (((LineupIntro *)self)->unk40) {
     case 0:
-        ((PanelPart *)(self + 0x130))->vf10(1);
-        Pane_SetY(self + 0x130, *(f32 *)(self + 0xda8));
+        ((PanelPart *)(((LineupIntro *)self)->obj130))->vf10(1);
+        Pane_SetY(self + 0x130, ((LineupIntro *)self)->unkDA8);
         for (i = 0; i < 10; i++) {
             ((PanelPart *)(self + 0x330 + i * 0x100))->vf10(1);
             Node_SetAlphaTree(self + 0x330 + i * 0x100, 1.0f);
         }
-        (*(s32 *)(self + 0x40))++;
+        (((LineupIntro *)self)->unk40)++;
     case 1:
         done = 1;
         last = 1;
@@ -405,12 +414,12 @@ extern "C" void LineupIntro_UpdateOut(char *arg0) {
         if (Node_GetAlpha(self + 0x330 + (slotOrder[5][0] - 1) * 0x100) <= 0.0f) last = 0;
         if (!last) done = 0;
         if (done != 0) {
-            (*(s32 *)(self + 0x40))++;
+            (((LineupIntro *)self)->unk40)++;
         }
         break;
     default:
-        *(s32 *)(self + 0x40) = 0;
-        *(s32 *)(self + 0x3c) = 4;
+        ((LineupIntro *)self)->unk40 = 0;
+        ((LineupIntro *)self)->unk3C = 4;
         break;
     }
 }
@@ -429,32 +438,32 @@ extern "C" void LineupIntro_Build(void *self_) {
     s32 i;
     s16 *p;
     char *self = (char *)self_;
-    Screen_AttachNode(self + 0x50, (void *)(*(s32 *)(self + 0x38)));
-    Screen_AttachNode(self + 0x130, (void *)(*(s32 *)(self + 0x38)));
+    Screen_AttachNode(((LineupIntro *)self)->obj50, (void *)(((LineupIntro *)self)->unk38));
+    Screen_AttachNode(((LineupIntro *)self)->obj130, (void *)(((LineupIntro *)self)->unk38));
     ((PanelPart *)(self + 0x130))->vf10(0);
-    *(void **)(self + 0x210) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddFromFile(*(void **)(self + 0x210), FILE_env_game, 0x400D0D1C);
-    SurfBuilder_AddFromFile(*(void **)(self + 0x210), FILE_env_game, 0x400D0D64);
-    SurfBuilder_AddFromFile(*(void **)(self + 0x210), FILE_env_game, 0x400D0CD4);
-    Screen_AttachNode(self + 0x220, (void *)((self + 0x130)));
+    ((LineupIntro *)self)->unk210 = SurfBuilder_Create(0x40);
+    SurfBuilder_AddFromFile(((LineupIntro *)self)->unk210, FILE_env_game, 0x400D0D1C);
+    SurfBuilder_AddFromFile(((LineupIntro *)self)->unk210, FILE_env_game, 0x400D0D64);
+    SurfBuilder_AddFromFile(((LineupIntro *)self)->unk210, FILE_env_game, 0x400D0CD4);
+    Screen_AttachNode(((LineupIntro *)self)->obj220, (void *)((self + 0x130)));
     Pane_SetRoot(self + 0x220, 0);
-    Picture_SetData(self + 0x220, SurfBuilder_Build(*(void **)(self + 0x210), 1));
-    *(void **)(self + 0x320) = (Screen_CreatePanel)(self + 0x130, 4);
-    Pane_SetRoot(*(void **)(self + 0x320), 0);
-    (*(PanelPart **)(self + 0x320))->vf3C(78.0f, 65.0f);
+    Picture_SetData(self + 0x220, SurfBuilder_Build(((LineupIntro *)self)->unk210, 1));
+    ((LineupIntro *)self)->unk320 = (Screen_CreatePanel)(self + 0x130, 4);
+    Pane_SetRoot(((LineupIntro *)self)->unk320, 0);
+    (((PanelPart *)((LineupIntro *)self)->unk320))->vf3C(78.0f, 65.0f);
     p = Layout_GetPlace(FILE_env_game, (s32)0x400CFC3C);
-    Pane_SetPosXY(*(void **)(self + 0x320), p[0], p[1]);
-    *(void **)(self + 0x324) = TeamCell_CreateOtherIn(*(void **)(self + 0x320), 0, 2);
-    Pane_SetRoot(*(void **)(self + 0x324), 0);
+    Pane_SetPosXY(((LineupIntro *)self)->unk320, p[0], p[1]);
+    ((LineupIntro *)self)->seasonTeamCell = TeamCell_CreateOtherIn(((LineupIntro *)self)->unk320, 0, 2);
+    Pane_SetRoot(((LineupIntro *)self)->seasonTeamCell, 0);
     p = Layout_GetPlace(FILE_env_common, (s32)0x40091500);
-    Pane_SetPosXY(*(void **)(self + 0x324), p[0], p[1]);
-    *(void **)(self + 0x328) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(self + 0x328), FILE_env_game, 0x400D0EA0);
+    Pane_SetPosXY(((LineupIntro *)self)->seasonTeamCell, p[0], p[1]);
+    ((LineupIntro *)self)->unk328 = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup(((LineupIntro *)self)->unk328, FILE_env_game, 0x400D0EA0);
     for (i = 0; i < 10; i++) {
         if ((*(u8 **)gGameState)[0x10] == 0 && i == 9) continue;
         Screen_AttachNode(self + 0x330 + i * 0x100, (void *)((self + 0x50)));
         Pane_SetRoot(self + 0x330 + i * 0x100, 0);
-        Picture_SetData(self + 0x330 + i * 0x100, SurfBuilder_Build(*(void **)(self + 0x328), 1));
+        Picture_SetData(self + 0x330 + i * 0x100, SurfBuilder_Build(((LineupIntro *)self)->unk328, 1));
         p = Layout_GetPlace(FILE_env_game, (s32)slotIds[i]);
         Pane_SetPosXY(self + 0x330 + i * 0x100, p[0], p[1]);
         ((PanelPart *)(self + 0x330 + i * 0x100))->vf10(0);
@@ -473,7 +482,7 @@ extern "C" void LineupIntro_Build(void *self_) {
         p = Layout_GetPlace(FILE_env_game, (s32)0x400CFC60);
         Pane_SetPosXY(((SelfC49C4 *)self)->c[i], p[0], p[1]);
     }
-    *(f32 *)(self + 0xda8) = Pane_GetY(self + 0x130);
+    ((LineupIntro *)self)->unkDA8 = Pane_GetY(self + 0x130);
 }
 #pragma cplusplus reset
 
@@ -490,10 +499,10 @@ extern "C" void LineupIntro_DrawTeam(char *arg0) {
     }
     id = *p;
     if (((s32 (*)(u8))Team_IsArrange)(id) != 0) {
-        (*(VCallObjC4DAC **)((char *)self + 0x324))->vf44(id);
-        (*(VCallObjC4DAC **)((char *)self + 0x324))->vf40(Arrange_BuildMatchTeam(p));
+        (((VCallObjC4DAC *)((LineupIntro *)self)->seasonTeamCell))->vf44(id);
+        (((VCallObjC4DAC *)((LineupIntro *)self)->seasonTeamCell))->vf40(Arrange_BuildMatchTeam(p));
     } else {
-        (*(VCallObjC4DAC **)((char *)self + 0x324))->vf44(id);
+        (((VCallObjC4DAC *)((LineupIntro *)self)->seasonTeamCell))->vf44(id);
     }
 }
 #pragma cplusplus reset

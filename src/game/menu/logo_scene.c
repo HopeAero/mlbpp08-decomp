@@ -27,7 +27,7 @@ typedef struct LogoScene {
     /* 48 */ void *unk48;
     /* 4C */ void *camera;
     /* 50 */ void *unk50;
-    u8 pad54[0xC];
+    /* 0054 */ u8 obj54[0xC];
     /* 60 */ s32 unk60;
     /* 64 */ s32 unk64;
 } LogoScene;
@@ -80,11 +80,11 @@ void *LogoScene_Create(void *arg0) {
     u8 *p = arg0;
     ScreenBase_Create(p);
     *(void **)p = ((u8 *)lbl_1_data_1679E0);
-    *(s32 *)(p + 0x48) = 0;
-    *(s32 *)(p + 0x50) = 0;
-    StepState_Create(p + 0x54);
-    *(s32 *)(p + 0x60) = 0;
-    *(s32 *)(p + 0x64) = 0;
+    *(s32 *)((u8 *)&((LogoScene *)p)->unk48) = 0;
+    *(s32 *)((u8 *)&((LogoScene *)p)->unk50) = 0;
+    StepState_Create(((LogoScene *)p)->obj54);
+    ((LogoScene *)p)->unk60 = 0;
+    ((LogoScene *)p)->unk64 = 0;
     StepState_Set(p + 0x54, 0);
     return p;
 }
@@ -93,29 +93,29 @@ void *LogoScene_Create(void *arg0) {
 extern "C" void *LogoScene_Destroy(void *arg0, s32 arg1) {
     extern s32 *StepState_Destroy(void *, s32);
     if (arg0 != 0) {
-        VDelObj75CB *a = *(VDelObj75CB **)((u8 *)arg0 + 0x50);
+        VDelObj75CB *a = ((VDelObj75CB *)((LogoScene *)arg0)->unk50);
         *(void **)arg0 = ((u8 *)lbl_1_data_1679E0);
         if (a != 0) {
             if (a != 0) {
                 a->vf08(1);
             }
-            *(void **)((u8 *)arg0 + 0x50) = 0;
+            ((LogoScene *)arg0)->unk50 = 0;
         }
-        VDelObj75CB *b = *(VDelObj75CB **)((u8 *)arg0 + 0x4C);
+        VDelObj75CB *b = ((VDelObj75CB *)((LogoScene *)arg0)->camera);
         if (b != 0) {
             if (b != 0) {
                 b->vf08(1);
             }
-            *(void **)((u8 *)arg0 + 0x4C) = 0;
+            ((LogoScene *)arg0)->camera = 0;
         }
-        VDelObj75CB *c = *(VDelObj75CB **)((u8 *)arg0 + 0x48);
+        VDelObj75CB *c = ((VDelObj75CB *)((LogoScene *)arg0)->unk48);
         if (c != 0) {
             if (c != 0) {
                 c->vf08(1);
             }
-            *(void **)((u8 *)arg0 + 0x48) = 0;
+            ((LogoScene *)arg0)->unk48 = 0;
         }
-        StepState_Destroy((u8 *)arg0 + 0x54, -1);
+        StepState_Destroy(((LogoScene *)arg0)->obj54, -1);
         ScreenBase_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -182,7 +182,7 @@ int LogoScene_IsFadeInDone(u8 *arg0);
 s32 LogoScene_WaitLogo(u8 *arg0, u32 arg1);
 int LogoScene_IsFadeOutDone(u8 *arg0);
 void LogoScene_Update(u8 *arg0) {
-    switch (fn_1_8B374(arg0 + 0x54)) {
+    switch (fn_1_8B374(((LogoScene *)arg0)->obj54)) {
     case 0:
         if (LogoScene_ShowLogo(arg0, ((LogoScene *)arg0)->unk60)) {
             StepState_Set(arg0 + 0x54, 1);

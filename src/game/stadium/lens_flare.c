@@ -245,21 +245,29 @@ s32 fn_1_6FFD28(s32 arg0, s32 arg1) {
     return DodgerStadium_Destroy(arg0 - 0x40, arg1);
 }
 
+typedef struct LensFlare {
+    /* 0000 */ u8 pad0[0x8];
+    /* 0008 */ void *unk8;
+    /* 000C */ u8 objC[0x24];
+    /* 0030 */ u8 obj30[0x110];
+    /* 0140 */ u8 obj140[0x20];
+    /* 0160 */ u8 obj160[0x4];
+} LensFlare;
 #pragma cplusplus on
 /* Removes the rings of light the floodlights leave on the camera. */
 extern "C" void *LensFlare_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VObj08 *p = *(VObj08 **)((u8 *)arg0 + 8);
+        VObj08 *p = ((VObj08 *)((LensFlare *)arg0)->unk8);
         if (p != 0) {
             if (p != 0) {
                 p->vf08(1);
             }
-            *(void **)((u8 *)arg0 + 8) = 0;
+            ((LensFlare *)arg0)->unk8 = 0;
         }
-        ModelNode_Destroy((u8 *)arg0 + 0x160, -1);
-        PieceMesh_Destroy((u8 *)arg0 + 0x140, -1);
-        ModelNode_Destroy((u8 *)arg0 + 0x30, -1);
-        PieceMesh_Destroy((u8 *)arg0 + 0xC, -1);
+        ModelNode_Destroy(((LensFlare *)arg0)->obj160, -1);
+        PieceMesh_Destroy(((LensFlare *)arg0)->obj140, -1);
+        ModelNode_Destroy(((LensFlare *)arg0)->obj30, -1);
+        PieceMesh_Destroy(((LensFlare *)arg0)->objC, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -462,12 +470,12 @@ extern "C" void LensFlare_Show(u8 *arg0, s32 arg1) {
     VObj10 *p;
     arg0[0x3F0] = arg1;
     if ((u8)arg1) {
-        p = *(VObj10 **)(arg0 + 8);
+        p = ((VObj10 *)((LensFlare *)arg0)->unk8);
         if (!((((u8 *)p)[0x24] >> 6) & 1)) {
             p->vf10(1);
         }
     } else {
-        p = *(VObj10 **)(arg0 + 8);
+        p = ((VObj10 *)((LensFlare *)arg0)->unk8);
         if ((((u8 *)p)[0x24] >> 6) & 1) {
             p->vf10(0);
         }

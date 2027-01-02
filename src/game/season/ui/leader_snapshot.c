@@ -55,8 +55,8 @@ extern void* lbl_1_bss_1EA40[];
 void *LeaderSnapshot_Create(void *arg0) {
     lbl_1_bss_1EA40[0] = arg0;
     memset(arg0, 0, 0x4B0);
-    *(s32 *)((u8 *)arg0 + 0x4B4) = 0;
-    *(s32 *)((u8 *)arg0 + 0x4B0) = 0;
+    *(s32 *)((u8 *)&((LeaderSnapshot *)arg0)->secondSeasonLeagueList) = 0;
+    *(s32 *)((u8 *)&((LeaderSnapshot *)arg0)->unk4B0) = 0;
     return arg0;
 }
 
@@ -327,18 +327,18 @@ void LeaderSnapshot_CreateLeagueModeList(u8 *self) {
 /* Releases the rankings list for the first league. */
 extern "C" void LeaderSnapshot_ReleaseFirstSeasonLeagueList(u8 *self) {
     if (LeaderSnapshot_GetFirstSeasonLeagueList(self) != 0) {
-        delete *(V575C38 **)(self + 0x4b0);
+        delete ((V575C38 *)((LeaderSnapshot *)self)->unk4B0);
     }
-    *(V575C38 **)(self + 0x4b0) = 0;
+    *(V575C38 **)((u8 *)&((LeaderSnapshot *)self)->unk4B0) = 0;
 }
 #pragma cplusplus reset
 #pragma cplusplus on
 /* Releases the rankings list for the second league. */
 extern "C" void LeaderSnapshot_ReleaseSecondSeasonLeagueList(u8 *self) {
     if (LeaderSnapshot_GetSecondSeasonLeagueList(self) != 0) {
-        delete *(V575C38 **)(self + 0x4B4);
+        delete ((V575C38 *)((LeaderSnapshot *)self)->secondSeasonLeagueList);
     }
-    *(V575C38 **)(self + 0x4B4) = 0;
+    *(V575C38 **)((u8 *)&((LeaderSnapshot *)self)->secondSeasonLeagueList) = 0;
 }
 #pragma cplusplus reset
 
@@ -346,9 +346,9 @@ extern "C" void LeaderSnapshot_ReleaseSecondSeasonLeagueList(u8 *self) {
 /* Releases the shared rankings list for League mode. */
 extern "C" void LeaderSnapshot_ReleaseLeagueModeList(u8 *self) {
     if (LeaderSnapshot_GetLeagueModeList(self) != 0) {
-        delete *(V575C38 **)(self + 0x4b0);
+        delete ((V575C38 *)((LeaderSnapshot *)self)->unk4B0);
     }
-    *(V575C38 **)(self + 0x4b0) = 0;
+    *(V575C38 **)((u8 *)&((LeaderSnapshot *)self)->unk4B0) = 0;
 }
 #pragma cplusplus reset
 
@@ -376,12 +376,17 @@ s32 LeaderSnapshot_FindCategoryIndex(void *unused, s32 arg1) {
     return ret;
 }
 
+typedef struct SeasonHelpArrows {
+    /* 0000 */ u8 pad0[0x154];
+    /* 0154 */ u8 obj154[0x8];
+    /* 015C */ s32 unk15C;
+} SeasonHelpArrows;
 /* Prepares a pair of navigation button icons. */
 void *SeasonHelpArrows_Create(void *arg0) {
     PageArrows_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_14ADA8);
-    __construct_array((u8 *)arg0 + 0x154, IconHolder_Clear, IconHolder_Destroy, 4, 2);
-    *(s32 *)((u8 *)arg0 + 0x15c) = 0;
+    __construct_array(((SeasonHelpArrows *)arg0)->obj154, IconHolder_Clear, IconHolder_Destroy, 4, 2);
+    ((SeasonHelpArrows *)arg0)->unk15C = 0;
     return arg0;
 }
 
@@ -389,7 +394,7 @@ extern void __destroy_arr(void *, void *, s32, s32);
 /* Releases the pair of navigation button icons. */
 void *SeasonHelpArrows_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        __destroy_arr((u8 *)arg0 + 0x154, IconHolder_Destroy, 4, 2);
+        __destroy_arr(((SeasonHelpArrows *)arg0)->obj154, IconHolder_Destroy, 4, 2);
         PageArrows_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -464,9 +469,9 @@ extern "C" void SeasonHelp_SetControllerButton(void *arg0) {
 /* Changes which controller buttons appear in the navigation pair. */
 void SeasonHelpArrows_SetButtonPair(void *arg0, s32 arg1) {
     s32 i;
-    *(s32 *)((u8 *)arg0 + 0x15C) = arg1;
+    ((SeasonHelpArrows *)arg0)->unk15C = arg1;
     for (i = 0; i < 2; i++) {
-        ButtonPicture_SetButton(IconHolder_Access((s32 *)((u8 *)arg0 + 0x154) + i), (s32)lbl_1_rodata_3A598[*(s32 *)((u8 *)arg0 + 0x15C)][i], 0);
+        ButtonPicture_SetButton(IconHolder_Access((s32 *)(((SeasonHelpArrows *)arg0)->obj154) + i), (s32)lbl_1_rodata_3A598[((SeasonHelpArrows *)arg0)->unk15C][i], 0);
     }
 }
 #pragma use_lmw_stmw reset
@@ -474,7 +479,7 @@ void SeasonHelpArrows_SetButtonPair(void *arg0, s32 arg1) {
 void SeasonHelpArrows_SetButtonPositions(void *arg0, s32 file, s32 *arg2) {
     u8 buf[16] __attribute__((aligned(16)));
     s32 *q = arg2;
-    u8 *p = (u8 *)arg0 + 0x154;
+    u8 *p = ((SeasonHelpArrows *)arg0)->obj154;
     s32 i;
     for (i = 0; i < 2; i++) {
         SeasonLayout_GetPicturePosition(buf, file, *q);
@@ -491,7 +496,7 @@ void SeasonHelpArrows_InitCount(void *arg0, s32 arg1) {
 #pragma cplusplus on
 /* Shows or hides both navigation icons together. */
 extern "C" void SeasonHelpArrows_SetIconsVisible(void *arg0, void *arg1) {
-    u8 *p = (u8 *)arg0 + 0x154;
+    u8 *p = ((SeasonHelpArrows *)arg0)->obj154;
     s32 i;
     for (i = 0; i < 2; i++) {
         ((VObj575 *)IconHolder_Access(p))->vf10((int)arg1);

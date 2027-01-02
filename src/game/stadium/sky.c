@@ -340,10 +340,25 @@ extern void Task_Init(void *);
 
 #pragma cplusplus reset
 
+typedef struct Sky {
+    /* 0000 */ u8 pad0[0x2C];
+    /* 002C */ s32 unk2C;
+    /* 0030 */ u8 pad30[0x4];
+    /* 0034 */ s32 unk34;
+    /* 0038 */ s32 unk38;
+    /* 003C */ void *unk3C;
+    /* 0040 */ u8 obj40[0x18];
+    /* 0058 */ void *unk58;
+    /* 005C */ void *unk5C;
+    /* 0060 */ u8 pad60[0x4];
+    /* 0064 */ s32 unk64;
+    /* 0068 */ u8 pad68[0x1];
+    /* 0069 */ u8 unk69;
+} Sky;
 /* Removes the sky. */
 void *Sky_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        PieceMesh_Destroy((u8 *)arg0 + 0x40, -1);
+        PieceMesh_Destroy(((Sky *)arg0)->obj40, -1);
         Task_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -567,8 +582,8 @@ extern void Sky_TiltGradient(void *, s32);
 /* Moves the background of the sky with the camera. */
 s32 Sky_Update(void *arg0) {
     u8 *p = (u8 *)arg0;
-    if (*(s32 *)(p + 0x34) != 0 && *(s32 *)(p + 0x58) != 0 && *(u8 *)(p + 0x69) != 0) {
-        Sky_TiltGradient(arg0, *(s32 *)(p + 0x38));
+    if (((Sky *)p)->unk34 != 0 && *(s32 *)((u8 *)&((Sky *)p)->unk58) != 0 && ((Sky *)p)->unk69 != 0) {
+        Sky_TiltGradient(arg0, ((Sky *)p)->unk38);
     }
     return 1;
 }
@@ -577,16 +592,16 @@ s32 Sky_Update(void *arg0) {
 /* Frees the sky. */
 extern "C" void Sky_Release(u8 *arg0) {
     s32 i;
-    VDel70EA8C *p = *(VDel70EA8C **)(arg0 + 0x58);
+    VDel70EA8C *p = ((VDel70EA8C *)((Sky *)arg0)->unk58);
     if (p != 0) {
         delete p;
-        *(void **)(arg0 + 0x58) = 0;
+        ((Sky *)arg0)->unk58 = 0;
     }
     for (i = 0; i < 2; i++) {
-        VDel70EA8C *q = *(VDel70EA8C **)(arg0 + 0x5C);
+        VDel70EA8C *q = ((VDel70EA8C *)((Sky *)arg0)->unk5C);
         if (q != 0) {
             delete q;
-            *(void **)(arg0 + 0x5C) = 0;
+            ((Sky *)arg0)->unk5C = 0;
         }
         arg0 += 4;
     }
@@ -752,21 +767,21 @@ extern "C" void Sky_SetColours(void *arg0, s32 kind) {
 
 /* Shows or hides the whole sky. */
 extern "C" void Sky_Show(void *arg0, u32 arg1) {
-    if (*(u8 *)((char *)arg0 + 0x69) != arg1) {
+    if (((Sky *)arg0)->unk69 != arg1) {
         char *p = (char *)arg0;
         s32 i;
         for (i = 0; i < 2; i++) {
-            (*(V70F2A0 **)(p + 0x5C))->vf10(arg1);
+            (((V70F2A0 *)((Sky *)p)->unk5C))->vf10(arg1);
             p += 4;
         }
         if (arg1 != 0) {
             Task_Resume(arg0);
-            Sky_SetColours(arg0, *(s32 *)((char *)arg0 + 0x64));
-        } else if (*(s32 *)((char *)arg0 + 0x2C) == 0) {
+            Sky_SetColours(arg0, ((Sky *)arg0)->unk64);
+        } else if (((Sky *)arg0)->unk2C == 0) {
             Task_Pause(arg0);
         }
-        (*(V70F2A0 **)((char *)arg0 + 0x3C))->vf10(arg1);
-        *(u8 *)((char *)arg0 + 0x69) = arg1;
+        (((V70F2A0 *)((Sky *)arg0)->unk3C))->vf10(arg1);
+        ((Sky *)arg0)->unk69 = arg1;
     }
 }
 
@@ -778,12 +793,12 @@ extern "C" void Sky_SetHighView(u8 *arg0, u32 arg1) {
     f32 on[4] __attribute__((aligned(16)));
     s32 i;
     if (arg0[0x68] != arg1) {
-        if (arg1 != 0 && *(void **)(arg0 + 0x58) != 0) {
+        if (arg1 != 0 && ((Sky *)arg0)->unk58 != 0) {
             off[0] = 0.0f;
             off[1] = 0.0f;
             off[2] = 0.0f;
             off[3] = 1.0f;
-            Node_SetColor(*(void **)(arg0 + 0x58), off);
+            Node_SetColor(((Sky *)arg0)->unk58, off);
             for (i = 0; i < 2; i++) {
                 (*(V70F2A0 **)(arg0 + i * 4 + 0x5C))->vf10(0);
             }
@@ -795,8 +810,8 @@ extern "C" void Sky_SetHighView(u8 *arg0, u32 arg1) {
             on[1] = 1.0f;
             on[2] = 1.0f;
             on[3] = 1.0f;
-            Node_SetColor(*(void **)(arg0 + 0x58), on);
-            Sky_SetColours(arg0, *(s32 *)(arg0 + 0x64));
+            Node_SetColor(((Sky *)arg0)->unk58, on);
+            Sky_SetColours(arg0, ((Sky *)arg0)->unk64);
         }
         arg0[0x68] = arg1;
     }
@@ -841,9 +856,9 @@ extern "C" void Sky_SetTimeOfDay(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 a
 
 /* Gives the colour with which the sky tints the scenery outside the stadium. */
 void Sky_GetOutsideTint(u8 *arg0, f32 *arg1) {
-    arg1[0] = gSkyOutsideTints[*(s32 *)(arg0 + 0x64) * 3] / 255.0f;
-    arg1[1] = gSkyOutsideTints[*(s32 *)(arg0 + 0x64) * 3 + 1] / 255.0f;
-    arg1[2] = gSkyOutsideTints[*(s32 *)(arg0 + 0x64) * 3 + 2] / 255.0f;
+    arg1[0] = gSkyOutsideTints[((Sky *)arg0)->unk64 * 3] / 255.0f;
+    arg1[1] = gSkyOutsideTints[((Sky *)arg0)->unk64 * 3 + 1] / 255.0f;
+    arg1[2] = gSkyOutsideTints[((Sky *)arg0)->unk64 * 3 + 2] / 255.0f;
     arg1[3] = 1.0f;
 }
 

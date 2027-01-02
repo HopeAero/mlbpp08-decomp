@@ -414,27 +414,39 @@ s32 iconPlaces_150060[2][3] = { { 0x40081080, 0x40081078, 0 }, { 0x40082180, 0x4
 s32 rankPlace_150078 = 0x40081040;
 static s32 pointsPlace = 0x40081048;
 s32 numberPlaces_150080[2][3] = { { 0x40081050, 0x40081054, 0x40081058 }, { 0x40082160, 0x40082164, 0x40082168 } };
+typedef struct AllStarRow {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ u8 objDC[0x4];
+    /* 00E0 */ u8 objE0[0x4];
+    /* 00E4 */ u8 objE4[0x4];
+    /* 00E8 */ u8 objE8[0x4];
+    /* 00EC */ u8 objEC[0x4];
+    /* 00F0 */ u8 objF0[0x4];
+    /* 00F4 */ u8 objF4[0x4];
+    /* 00F8 */ u8 objF8[0x4];
+    /* 00FC */ u8 objFC[0x4];
+} AllStarRow;
 void *AllStarRow_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_150098);
-    NodeHolder_Init((u8 *)arg0 + 0xDC, 0);
-    PictureHolder_Init((u8 *)arg0 + 0xE0, 0);
-    __construct_array((u8 *)arg0 + 0xE4, NumberTextHolder_InitNull, NumberTextHolder_Destroy, 4, 3);
-    NumberTextHolder_Init((u8 *)arg0 + 0xF0, 0);
-    PlayerRowHolder_Init((int *)((u8 *)arg0 + 0xF4), 0);
-    WindowHolder_Init((u8 *)arg0 + 0xF8, 0);
-    PlaceNumberHolder_Init((int *)((u8 *)arg0 + 0xFC), 0);
+    NodeHolder_Init(((AllStarRow *)arg0)->objDC, 0);
+    PictureHolder_Init(((AllStarRow *)arg0)->objE0, 0);
+    __construct_array(((AllStarRow *)arg0)->objE4, NumberTextHolder_InitNull, NumberTextHolder_Destroy, 4, 3);
+    NumberTextHolder_Init(((AllStarRow *)arg0)->objF0, 0);
+    PlayerRowHolder_Init((int *)(((AllStarRow *)arg0)->objF4), 0);
+    WindowHolder_Init(((AllStarRow *)arg0)->objF8, 0);
+    PlaceNumberHolder_Init((int *)(((AllStarRow *)arg0)->objFC), 0);
     return arg0;
 }
 void *AllStarRow_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        PlaceNumberHolder_Destroy((u8 *)arg0 + 0xFC, -1);
-        WindowHolder_Destroy((u8 *)arg0 + 0xF8, -1);
-        PlayerRowHolder_Destroy((u8 *)arg0 + 0xF4, -1);
-        NumberTextHolder_Destroy((u8 *)arg0 + 0xF0, -1);
-        __destroy_arr((u8 *)arg0 + 0xE4, NumberTextHolder_Destroy, 4, 3);
-        PictureHolder_Destroy((u8 *)arg0 + 0xE0, -1);
-        Memory_DestroyHolder((u8 *)arg0 + 0xDC, -1);
+        PlaceNumberHolder_Destroy(((AllStarRow *)arg0)->objFC, -1);
+        WindowHolder_Destroy(((AllStarRow *)arg0)->objF8, -1);
+        PlayerRowHolder_Destroy(((AllStarRow *)arg0)->objF4, -1);
+        NumberTextHolder_Destroy(((AllStarRow *)arg0)->objF0, -1);
+        __destroy_arr(((AllStarRow *)arg0)->objE4, NumberTextHolder_Destroy, 4, 3);
+        PictureHolder_Destroy(((AllStarRow *)arg0)->objE0, -1);
+        Memory_DestroyHolder(((AllStarRow *)arg0)->objDC, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -487,36 +499,36 @@ void AllStarRow_Build(void *self_) {
     Place5C47E8 b;
     Place5C47E8 c;
     Place5C47E8 d;
-    NodeHolder_Set(self + 0xdc, Node_AddChild(self));
+    NodeHolder_Set(((AllStarRow *)self)->objDC, Node_AddChild(self));
     SeasonLayout_GetPicturePosition(&a, FILE_season_stats_all_star, boxPlace);
-    { f32 n = -a.y; Pane_SetY(NodeHolder_Access(self + 0xdc), n); }
-    show5C47E8(NodeHolder_Access(self + 0xdc), 0);
-    WindowHolder_Set(self + 0xf8, ((void *(*)(void *))Window_New)((void *)NodeHolder_Get((int *)(self + 0xdc))));
-    Pane_SetRoot(WindowHolder_Access(self + 0xf8), 0);
-    Window_SetImmediateDraw(WindowHolder_Access(self + 0xf8), 0);
-    PictureHolder_Set(self + 0xe0, ((void *(*)(void *))Picture_AddEmpty)((void *)NodeHolder_Get((int *)(self + 0xdc))));
-    Picture_Load(PictureHolder_Access(self + 0xe0), FILE_season_stats_all_star, arrowPicture);
+    { f32 n = -a.y; Pane_SetY(NodeHolder_Access(((AllStarRow *)self)->objDC), n); }
+    show5C47E8(NodeHolder_Access(((AllStarRow *)self)->objDC), 0);
+    WindowHolder_Set(((AllStarRow *)self)->objF8, ((void *(*)(void *))Window_New)((void *)NodeHolder_Get((int *)(((AllStarRow *)self)->objDC))));
+    Pane_SetRoot(WindowHolder_Access(((AllStarRow *)self)->objF8), 0);
+    Window_SetImmediateDraw(WindowHolder_Access(((AllStarRow *)self)->objF8), 0);
+    PictureHolder_Set(((AllStarRow *)self)->objE0, ((void *(*)(void *))Picture_AddEmpty)((void *)NodeHolder_Get((int *)(((AllStarRow *)self)->objDC))));
+    Picture_Load(PictureHolder_Access(((AllStarRow *)self)->objE0), FILE_season_stats_all_star, arrowPicture);
     SeasonLayout_GetPicturePosition(&b, FILE_season_stats_all_star, arrowPlace);
-    ((void (*)(void *, void *))Pane_SetPos)(PictureHolder_Access(self + 0xe0), &b);
-    show5C47E8(PictureHolder_Access(self + 0xe0), 0);
-    ((void (*)(void *, void *))PlayerRowHolder_Set)(self + 0xf4, PlayerNameCard_New((void *)NodeHolder_Get((int *)(self + 0xdc))));
-    Pane_SetRoot((void *)((void *(*)(void *))PlayerRowHolder_Get)(self + 0xf4), 0);
-    PlayerNameCard_PlaceParts((void *)((void *(*)(void *))PlayerRowHolder_Get)(self + 0xf4), FILE_season_stats_all_star,
+    ((void (*)(void *, void *))Pane_SetPos)(PictureHolder_Access(((AllStarRow *)self)->objE0), &b);
+    show5C47E8(PictureHolder_Access(((AllStarRow *)self)->objE0), 0);
+    ((void (*)(void *, void *))PlayerRowHolder_Set)(((AllStarRow *)self)->objF4, PlayerNameCard_New((void *)NodeHolder_Get((int *)(((AllStarRow *)self)->objDC))));
+    Pane_SetRoot((void *)((void *(*)(void *))PlayerRowHolder_Get)(((AllStarRow *)self)->objF4), 0);
+    PlayerNameCard_PlaceParts((void *)((void *(*)(void *))PlayerRowHolder_Get)(((AllStarRow *)self)->objF4), FILE_season_stats_all_star,
         (s32 *)iconPlaces_150060[0]);
-    NumberTextHolder_Set(self + 0xf0, NumberText_Create((void *)NodeHolder_Get((int *)(self + 0xdc)), 0, 0x10));
-    Pane_SetRoot(NumberTextHolder_Access(self + 0xf0), 0);
-    NumberText_SetAlign(NumberTextHolder_Access(self + 0xf0), 1);
-    NumberText_SetColor(NumberTextHolder_Access(self + 0xf0), 3);
+    NumberTextHolder_Set(((AllStarRow *)self)->objF0, NumberText_Create((void *)NodeHolder_Get((int *)(((AllStarRow *)self)->objDC)), 0, 0x10));
+    Pane_SetRoot(NumberTextHolder_Access(((AllStarRow *)self)->objF0), 0);
+    NumberText_SetAlign(NumberTextHolder_Access(((AllStarRow *)self)->objF0), 1);
+    NumberText_SetColor(NumberTextHolder_Access(((AllStarRow *)self)->objF0), 3);
     SeasonLayout_GetPicturePosition(&c, FILE_season_stats_all_star, pointsPlace);
-    ((void (*)(void *, void *))Pane_SetPos)(NumberTextHolder_Access(self + 0xf0), &c);
-    ((void (*)(void *, void *))PlaceNumberHolder_Set)(self + 0xfc, RankNumber_New((void *)NodeHolder_Get((int *)(self + 0xdc))));
-    Pane_SetRoot((void *)PlaceNumberHolder_Access((s32 *)(self + 0xfc)), 0);
-    RankNumber_Place((void *)PlaceNumberHolder_Access((s32 *)(self + 0xfc)), FILE_season_stats_all_star, rankPlace_150078);
-    show5C47E8((void *)PlaceNumberHolder_Access((s32 *)(self + 0xfc)), 0);
-    p = self + 0xe4;
+    ((void (*)(void *, void *))Pane_SetPos)(NumberTextHolder_Access(((AllStarRow *)self)->objF0), &c);
+    ((void (*)(void *, void *))PlaceNumberHolder_Set)(((AllStarRow *)self)->objFC, RankNumber_New((void *)NodeHolder_Get((int *)(((AllStarRow *)self)->objDC))));
+    Pane_SetRoot((void *)PlaceNumberHolder_Access((s32 *)(((AllStarRow *)self)->objFC)), 0);
+    RankNumber_Place((void *)PlaceNumberHolder_Access((s32 *)(((AllStarRow *)self)->objFC)), FILE_season_stats_all_star, rankPlace_150078);
+    show5C47E8((void *)PlaceNumberHolder_Access((s32 *)(((AllStarRow *)self)->objFC)), 0);
+    p = ((AllStarRow *)self)->objE4;
     t = numberPlaces_150080[0];
     for (i = 0; i < 3; i++, p += 4, t++) {
-        NumberTextHolder_Set(p, NumberText_Create((void *)NodeHolder_Get((int *)(self + 0xdc)), 2, 0x10));
+        NumberTextHolder_Set(p, NumberText_Create((void *)NodeHolder_Get((int *)(((AllStarRow *)self)->objDC)), 2, 0x10));
         Pane_SetRoot(NumberTextHolder_Access(p), 0);
         NumberText_SetAlign(NumberTextHolder_Access(p), 1);
         SeasonLayout_GetPicturePosition(&d, FILE_season_stats_all_star, *t);
@@ -549,37 +561,37 @@ int AllStarRow_ShowCandidate(s32 self_, void *a, s32 b, s32 c, s32 d) {
     u8 *info;
     s32 *tb = ((s32 *)&lbl_1_data_150040);
     if (((int (*)(s32, s32, s32))AllStarRow_HasCandidate)((s32)a, b, c) == 0) {
-        A5C47E8((int)NodeHolder_Access(self + 0xdc), 0);
+        A5C47E8((int)NodeHolder_Access(((AllStarRow *)self)->objDC), 0);
         return 0;
     }
-    Window_Clear(WindowHolder_Access(self + 0xf8));
+    Window_Clear(WindowHolder_Access(((AllStarRow *)self)->objF8));
     Window_AddPicture(WindowHolder_Access(self + 0xf8), FILE_season_stats_all_star, tb[0], FILE_season_stats_all_star, tb[4]);
     Window_AddPicture(WindowHolder_Access(self + 0xf8), FILE_season_stats_all_star, tb[1], FILE_season_stats_all_star, tb[5]);
     Window_FlushBatch(WindowHolder_Access(self + 0xf8));
     info = (u8 *)((int (*)(s32, s32, s32))AllStar_GetVoteCandidate)((s32)a, b, c);
-    A5C47E8((int)NodeHolder_Access(self + 0xdc), 1);
-    ((void (*)(s32, s32))RankNumber_SetRank)(PlaceNumberHolder_Access((s32 *)(self + 0xfc)), c);
+    A5C47E8((int)NodeHolder_Access(((AllStarRow *)self)->objDC), 1);
+    ((void (*)(s32, s32))RankNumber_SetRank)(PlaceNumberHolder_Access((s32 *)(((AllStarRow *)self)->objFC)), c);
     A5C47E8((int)PlaceNumberHolder_Access((s32 *)(self + 0xfc)), 1);
-    ((void (*)(void *, s32, s32, s32))NumberText_SetValue)(NumberTextHolder_Access(self + 0xf0), *(s32 *)(info + 0x28), 1, 0);
-    ((void (*)(s32, void *))PlayerNameCard_ShowRecord)(((int (*)(void *))PlayerRowHolder_Get)(self + 0xf4), info);
+    ((void (*)(void *, s32, s32, s32))NumberText_SetValue)(NumberTextHolder_Access(((AllStarRow *)self)->objF0), *(s32 *)(info + 0x28), 1, 0);
+    ((void (*)(s32, void *))PlayerNameCard_ShowRecord)(((int (*)(void *))PlayerRowHolder_Get)(((AllStarRow *)self)->objF4), info);
     if (MonthlyAwardDisplay_IsPitchingAward(info)) {
-        ((void (*)(void *, s32, s32))NumberText_SetEra)(NumberTextHolder_Access(self + 0xe4), *(u16 *)(info + 0x1e), 0);
-        ((void (*)(void *, s32, s32, s32))NumberText_SetValue)(NumberTextHolder_Access(self + 0xe8), *(u16 *)(info + 0x20), 1, 0);
-        ((void (*)(void *, s32, s32, s32))NumberText_SetValue)(NumberTextHolder_Access(self + 0xec), *(u16 *)(info + 0x22), 1, 0);
+        ((void (*)(void *, s32, s32))NumberText_SetEra)(NumberTextHolder_Access(((AllStarRow *)self)->objE4), *(u16 *)(info + 0x1e), 0);
+        ((void (*)(void *, s32, s32, s32))NumberText_SetValue)(NumberTextHolder_Access(((AllStarRow *)self)->objE8), *(u16 *)(info + 0x20), 1, 0);
+        ((void (*)(void *, s32, s32, s32))NumberText_SetValue)(NumberTextHolder_Access(((AllStarRow *)self)->objEC), *(u16 *)(info + 0x22), 1, 0);
     } else {
-        ((void (*)(void *, s32, s32))NumberText_SetAverage)(NumberTextHolder_Access(self + 0xe4), *(u16 *)(info + 0x1e), 0);
-        ((void (*)(void *, s32, s32, s32))NumberText_SetValue)(NumberTextHolder_Access(self + 0xe8), *(u16 *)(info + 0x20), 1, 0);
-        ((void (*)(void *, s32, s32, s32))NumberText_SetValue)(NumberTextHolder_Access(self + 0xec), *(u16 *)(info + 0x22), 1, 0);
+        ((void (*)(void *, s32, s32))NumberText_SetAverage)(NumberTextHolder_Access(((AllStarRow *)self)->objE4), *(u16 *)(info + 0x1e), 0);
+        ((void (*)(void *, s32, s32, s32))NumberText_SetValue)(NumberTextHolder_Access(((AllStarRow *)self)->objE8), *(u16 *)(info + 0x20), 1, 0);
+        ((void (*)(void *, s32, s32, s32))NumberText_SetValue)(NumberTextHolder_Access(((AllStarRow *)self)->objEC), *(u16 *)(info + 0x22), 1, 0);
     }
     if (d == 0) {
-        A5C47E8((int)PictureHolder_Access(self + 0xe0), 0);
+        A5C47E8((int)PictureHolder_Access(((AllStarRow *)self)->objE0), 0);
         return 1;
     }
     if (c == 1) {
-        A5C47E8((int)PictureHolder_Access(self + 0xe0), 1);
+        A5C47E8((int)PictureHolder_Access(((AllStarRow *)self)->objE0), 1);
     }
     if (b == 5 && (u32)(c - 1) <= 2) {
-        A5C47E8((int)PictureHolder_Access(self + 0xe0), 1);
+        A5C47E8((int)PictureHolder_Access(((AllStarRow *)self)->objE0), 1);
     }
     return 1;
 }
@@ -595,29 +607,29 @@ int AllStarRow_ShowPlayer(void *self_, int unused, int info_) {
     u8 *self = (u8 *)self_;
     u8 *info = (u8 *)info_;
     Place5C47E8 d;
-    Window_Clear(WindowHolder_Access(self + 0xf8));
-    Window_AddPicture(WindowHolder_Access(self + 0xf8), FILE_season_stats_all_star, lbl_1_data_150040,
+    Window_Clear(WindowHolder_Access(((AllStarRow *)self)->objF8));
+    Window_AddPicture(WindowHolder_Access(((AllStarRow *)self)->objF8), FILE_season_stats_all_star, lbl_1_data_150040,
         FILE_season_stats_all_star, namePlace_150050);
-    Window_FlushBatch(WindowHolder_Access(self + 0xf8));
-    show5C47E8(NodeHolder_Access(self + 0xdc), 1);
-    PlayerNameCard_PlaceParts((void *)((void *(*)(void *))PlayerRowHolder_Get)(self + 0xf4), FILE_season_stats_all_star,
+    Window_FlushBatch(WindowHolder_Access(((AllStarRow *)self)->objF8));
+    show5C47E8(NodeHolder_Access(((AllStarRow *)self)->objDC), 1);
+    PlayerNameCard_PlaceParts((void *)((void *(*)(void *))PlayerRowHolder_Get)(((AllStarRow *)self)->objF4), FILE_season_stats_all_star,
         (s32 *)iconPlaces_150060[1]);
-    PlayerNameCard_ShowRecordWithPosition(((void *(*)(void *))PlayerRowHolder_Get)(self + 0xf4), info);
-    show5C47E8((void *)PlaceNumberHolder_Access((void *)(self + 0xfc)), 0);
+    PlayerNameCard_ShowRecordWithPosition(((void *(*)(void *))PlayerRowHolder_Get)(((AllStarRow *)self)->objF4), info);
+    show5C47E8((void *)PlaceNumberHolder_Access((void *)(((AllStarRow *)self)->objFC)), 0);
     t = numberPlaces_150080[0];
-    p = self + 0xe4;
+    p = ((AllStarRow *)self)->objE4;
     for (i = 0; i < 3; i++, t++, p += 4) {
         SeasonLayout_GetPicturePosition(&d, FILE_season_stats_all_star, t[3]);
         ((void (*)(void *, void *))Pane_SetPos)(NumberTextHolder_Access(p), &d);
     }
     if (MonthlyAwardDisplay_IsPitchingAward(info)) {
-        NumberText_SetEra(NumberTextHolder_Access(self + 0xe4), *(u16 *)(info + 0x1e), 0);
-        NumberText_SetValue(NumberTextHolder_Access(self + 0xe8), *(u16 *)(info + 0x20), 1, 0);
-        NumberText_SetValue(NumberTextHolder_Access(self + 0xec), *(u16 *)(info + 0x22), 1, 0);
+        NumberText_SetEra(NumberTextHolder_Access(((AllStarRow *)self)->objE4), *(u16 *)(info + 0x1e), 0);
+        NumberText_SetValue(NumberTextHolder_Access(((AllStarRow *)self)->objE8), *(u16 *)(info + 0x20), 1, 0);
+        NumberText_SetValue(NumberTextHolder_Access(((AllStarRow *)self)->objEC), *(u16 *)(info + 0x22), 1, 0);
     } else {
-        NumberText_SetAverage(NumberTextHolder_Access(self + 0xe4), *(u16 *)(info + 0x1e), 0);
-        NumberText_SetValue(NumberTextHolder_Access(self + 0xe8), *(u16 *)(info + 0x20), 1, 0);
-        NumberText_SetValue(NumberTextHolder_Access(self + 0xec), *(u16 *)(info + 0x22), 1, 0);
+        NumberText_SetAverage(NumberTextHolder_Access(((AllStarRow *)self)->objE4), *(u16 *)(info + 0x1e), 0);
+        NumberText_SetValue(NumberTextHolder_Access(((AllStarRow *)self)->objE8), *(u16 *)(info + 0x20), 1, 0);
+        NumberText_SetValue(NumberTextHolder_Access(((AllStarRow *)self)->objEC), *(u16 *)(info + 0x22), 1, 0);
     }
 }
 #pragma dont_inline reset

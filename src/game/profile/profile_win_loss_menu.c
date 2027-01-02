@@ -80,12 +80,18 @@ void NumberText_SetValue(void *, s32, s32, s32);
 
 extern void *lbl_1_data_145250[];
 
+typedef struct ProfileWinLossMenu {
+    /* 0000 */ u8 pad0[0x2938];
+    /* 2938 */ u8 obj2938[0x1C];
+    /* 2954 */ u8 obj2954[0x3C];
+    /* 2990 */ u8 obj2990[0x4];
+} ProfileWinLossMenu;
 void *ProfileWinLossMenu_Create(void *arg0) {
     s32 *q = (s32 *)arg0;
     s32 i;
     MenuScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_145250);
-    __construct_array((u8 *)arg0 + 0x2990, Picture_Create, Picture_Destroy, 0x100, 7);
+    __construct_array(((ProfileWinLossMenu *)arg0)->obj2990, Picture_Create, Picture_Destroy, 0x100, 7);
     for (i = 0; i < 7; i++) {
         q[0x2970 / 4 + i] = 0;
         q[0x2938 / 4 + i] = 0;
@@ -157,7 +163,7 @@ extern "C" void *ProfileWinLossMenu_Destroy(u8 *arg0, s32 arg1) {
                 }
             }
         }
-        __destroy_arr(arg0 + 0x2990, (void *)Picture_Destroy, 0x100, 7);
+        __destroy_arr(((ProfileWinLossMenu *)arg0)->obj2990, (void *)Picture_Destroy, 0x100, 7);
         MenuScreen_Destroy(arg0, 0);
         if (0 < arg1) {
             Memory_Delete(arg0);
@@ -372,16 +378,16 @@ extern "C" void ProfileWinLossMenu_BuildProfileName(u8 *self, s32 idx) {
     Tbl526550 tbl = { { 0, 1, 2, 3, 4 } };
     s32 id = 0x400000F4;
     Layout_LoadPoint(pos, *(s32 *)((u8 *)gProfileWinLossFiles), id);
-    ((VObj526550 **)(self + 0x2954))[idx] = (VObj526550 *)Label_Add(Screen_GetLayer(self, 0xB), 0x20, lbl_1_rodata_14CE8);
-    Pane_SetPosXY(((VObj526550 **)(self + 0x2954))[idx], pos[0], pos[1]);
-    Screen_AttachNode(((VObj526550 **)(self + 0x2954))[idx], self + 0x2990 + (idx + 2) * 0x100);
-    ((VObj526550 **)(self + 0x2954))[idx]->vf10(1);
-    Pane_SetRoot(((VObj526550 **)(self + 0x2954))[idx], 0);
+    ((VObj526550 **)(((ProfileWinLossMenu *)self)->obj2954))[idx] = (VObj526550 *)Label_Add(Screen_GetLayer(self, 0xB), 0x20, lbl_1_rodata_14CE8);
+    Pane_SetPosXY(((VObj526550 **)(((ProfileWinLossMenu *)self)->obj2954))[idx], pos[0], pos[1]);
+    Screen_AttachNode(((VObj526550 **)(((ProfileWinLossMenu *)self)->obj2954))[idx], self + 0x2990 + (idx + 2) * 0x100);
+    ((VObj526550 **)(((ProfileWinLossMenu *)self)->obj2954))[idx]->vf10(1);
+    Pane_SetRoot(((VObj526550 **)(((ProfileWinLossMenu *)self)->obj2954))[idx], 0);
     item = ProfileTable_GetRecord(tbl.v[idx]);
     if (ProfileRecord_IsUsed(item) != 0) {
-        ((VObj526550 **)(self + 0x2954))[idx]->vf40(ProfileRecord_GetName((void *)item));
+        ((VObj526550 **)(((ProfileWinLossMenu *)self)->obj2954))[idx]->vf40(ProfileRecord_GetName((void *)item));
     } else {
-        ((VObj526550 **)(self + 0x2954))[idx]->vf40(Profile_GetText(2));
+        ((VObj526550 **)(((ProfileWinLossMenu *)self)->obj2954))[idx]->vf40(Profile_GetText(2));
     }
 }
 #pragma cplusplus reset
@@ -400,11 +406,11 @@ extern "C" void ProfileWinLossMenu_BuildPanel(void *arg0, s32 idx) {
     s32 pos[3][2] = { { 0x1FA, 0x38 }, { 0x1FA, 0x38 }, { 0x1FA, 0xEA } };
     s16 *ofs = Layout_GetPlace(*(s32 *)((u8 *)gProfileWinLossFiles), ids[idx]);
 
-    ((VObj527224 **)(self + 0x2938))[idx] = (VObj527224 *)Screen_CreatePanel((void *)Screen_GetLayer(arg0, 4), 0);
-    Pane_SetRoot(((VObj527224 **)(self + 0x2938))[idx], 0);
-    ((VObj527224 **)(self + 0x2938))[idx]->vf3C(pos[idx][0], pos[idx][1]);
-    Pane_SetPosXY(((VObj527224 **)(self + 0x2938))[idx], ofs[0], ofs[1]);
-    Panel_SetPalette(((VObj527224 **)(self + 0x2938))[idx], types[idx]);
+    ((VObj527224 **)(((ProfileWinLossMenu *)self)->obj2938))[idx] = (VObj527224 *)Screen_CreatePanel((void *)Screen_GetLayer(arg0, 4), 0);
+    Pane_SetRoot(((VObj527224 **)(((ProfileWinLossMenu *)self)->obj2938))[idx], 0);
+    ((VObj527224 **)(((ProfileWinLossMenu *)self)->obj2938))[idx]->vf3C(pos[idx][0], pos[idx][1]);
+    Pane_SetPosXY(((VObj527224 **)(((ProfileWinLossMenu *)self)->obj2938))[idx], ofs[0], ofs[1]);
+    Panel_SetPalette(((VObj527224 **)(((ProfileWinLossMenu *)self)->obj2938))[idx], types[idx]);
 }
 #pragma cplusplus reset
 

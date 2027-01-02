@@ -23,7 +23,10 @@
 typedef struct PlateBatterModel {
     u8 pad0[0x1B78];
     /* 1B78 */ s32 unk1B78;
-    u8 pad1B7C[0x724];
+    /* 1B7C */ u8 pad1B7C[0xB4];
+    /* 1C30 */ u8 obj1C30[0x660];
+    /* 2290 */ u8 obj2290[0x4];
+    /* 2294 */ u8 pad2294[0xC];
 } PlateBatterModel;
 
 extern void *lbl_1_data_26920[];
@@ -436,8 +439,8 @@ extern "C" void BatModel_RefreshModel(u8 *self) {
 void *PlateBatterModel_Create(void *arg0) {
     PlateModel_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_26868);
-    BatModel_Create((u8 *)arg0 + 0x1C30);
-    *((u8 *)arg0 + 0x2290) = 0;
+    BatModel_Create(((PlateBatterModel *)arg0)->obj1C30);
+    *(((PlateBatterModel *)arg0)->obj2290) = 0;
     return arg0;
 }
 #pragma dont_inline reset
@@ -446,7 +449,7 @@ void *PlateBatterModel_Create(void *arg0) {
 /* Destroys the batter of the at-bat, with his bat. */
 void *PlateBatterModel_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        BatModel_Destroy((u8 *)arg0 + 0x1C30, -1);
+        BatModel_Destroy(((PlateBatterModel *)arg0)->obj1C30, -1);
         PlateModel_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -462,7 +465,7 @@ extern "C" int PlateBatterModel_Init(u8 *arg0, void *arg1, s32 arg2) {
     s32 a;
     Model_Init(arg0);
     a = (s32)ModelSet_GetShadowLayer(arg1);
-    BatModel_Attach(arg0 + 0x1C30, (s32)ModelSet_GetBatLayer(arg1), a, arg2);
+    BatModel_Attach(((PlateBatterModel *)arg0)->obj1C30, (s32)ModelSet_GetBatLayer(arg1), a, arg2);
     Model_SetDetail(arg0, 0);
     Model_SetRoleAndGear(arg0, 1);
     if (((PlateBatterModel *)arg0)->unk1B78 == 0) {
@@ -483,18 +486,18 @@ void PlateBatterModel_PlaceBat(void *arg0) {
     extern void BatModel_SetTransform(void *, void *);
     u8 buf[0x30];
     Model_GetBoneTransform(buf, arg0, 0x12);
-    BatModel_SetTransform((u8 *)arg0 + 0x1C30, buf);
+    BatModel_SetTransform(((PlateBatterModel *)arg0)->obj1C30, buf);
 }
 
 /* Gets the bat of the batter of the at-bat. */
 void *PlateBatterModel_GetBat(void *arg0) {
-    return (u8 *)arg0 + 0x1C30;
+    return ((PlateBatterModel *)arg0)->obj1C30;
 }
 
 #pragma cplusplus on
 /* Shows or hides the batter of the at-bat with his bat. */
 extern "C" void PlateBatterModel_SetVisible(VObj1703A4 *arg0, int arg1) {
-    ((VObj1703A4 *)((u8 *)arg0 + 0x1C30))->vf10();
+    ((VObj1703A4 *)(((PlateBatterModel *)arg0)->obj1C30))->vf10();
     DressedModel_SetVisible(arg0, arg1);
 }
 #pragma cplusplus reset
@@ -502,33 +505,33 @@ extern "C" void PlateBatterModel_SetVisible(VObj1703A4 *arg0, int arg1) {
 /* Chooses the side the batter of the at-bat hits from, also for his bat. */
 void PlateBatterModel_SetSide(void *arg0, s32 arg1) {
     if (arg1 == 0) {
-        BatModel_SetSide((u8 *)arg0 + 0x1C30, 0);
+        BatModel_SetSide(((PlateBatterModel *)arg0)->obj1C30, 0);
     } else {
-        BatModel_SetSide((u8 *)arg0 + 0x1C30, 1);
+        BatModel_SetSide(((PlateBatterModel *)arg0)->obj1C30, 1);
     }
     Model_SetSide(arg0, arg1);
 }
 
 /* Gives the batter of the at-bat one of the 13 bats. */
 void PlateBatterModel_SetBatType(void *arg0, s32 arg1) {
-    BatModel_SetType((u8 *)arg0 + 0x1C30);
+    BatModel_SetType(((PlateBatterModel *)arg0)->obj1C30);
 }
 
 #pragma dont_inline on
 /* Shows or hides the shadow of the batter and of his bat. */
 void PlateBatterModel_SetShadowVisible(void *arg0, s32 arg1) {
-    BatModel_SetShadow((u8 *)arg0 + 0x1C30, arg1);
+    BatModel_SetShadow(((PlateBatterModel *)arg0)->obj1C30, arg1);
     Model_SetShadowVisible(arg0, arg1);
 }
 /* Tells at which height the shadows of the batter and his bat are. */
 void PlateBatterModel_SetShadowHeight(void *arg0, f32 arg1) {
-    BatModel_SetShadowHeight((u8 *)arg0 + 0x1C30, arg1);
+    BatModel_SetShadowHeight(((PlateBatterModel *)arg0)->obj1C30, arg1);
     Model_SetShadowHeight(arg0, arg1);
 }
 
 /* Tells which way the light comes from for the batter and his bat. */
 void PlateBatterModel_SetShadowDirection(void *arg0, s32 arg1) {
-    BatModel_SetShadowDirection((u8 *)arg0 + 0x1C30);
+    BatModel_SetShadowDirection(((PlateBatterModel *)arg0)->obj1C30);
     Model_SetShadowDirection(arg0, (void *)arg1);
 }
 

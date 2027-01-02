@@ -279,11 +279,18 @@ struct T6FFDDC {
 
 #pragma optimize_for_size reset
 
+typedef struct Rain {
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ void *unk38;
+    /* 003C */ u8 obj3C[0x24];
+    /* 0060 */ u8 obj60[0x790];
+    /* 07F0 */ u8 obj7F0[0x4];
+} Rain;
 /* Removes the rain. */
 void *Rain_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        ModelNode_Destroy((u8 *)arg0 + 0x60, -1);
-        PieceMesh_Destroy((u8 *)arg0 + 0x3C, -1);
+        ModelNode_Destroy(((Rain *)arg0)->obj60, -1);
+        PieceMesh_Destroy(((Rain *)arg0)->obj3C, -1);
         Task_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -455,7 +462,7 @@ extern "C" s32 Rain_Build(Fall706480 *self) {
         self->corner[2][i] = AVec706480(1.1f + v.x, -v.y, 0.0f, 1.0f);
         self->corner[3][i] = AVec706480(1.1f + -v.x, v.y, 0.0f, 1.0f);
     }
-    MeshVertex_Init((u8 *)self + 0x7F0);
+    MeshVertex_Init(((Rain *)self)->obj7F0);
     self->unk81C = 0.1f;
     return 1;
 }
@@ -466,13 +473,13 @@ extern "C" s32 Rain_Build(Fall706480 *self) {
 #pragma cplusplus on
 /* Frees the rain. */
 extern "C" void Rain_Release(u8 *arg0) {
-    Screen_DetachNode(arg0 + 0x60);
-    VObj08 *p = *(VObj08 **)(arg0 + 0x38);
+    Screen_DetachNode(((Rain *)arg0)->obj60);
+    VObj08 *p = ((VObj08 *)((Rain *)arg0)->unk38);
     if (p != 0) {
         if (p != 0) {
             p->vf08(1);
         }
-        *(VObj08 **)(arg0 + 0x38) = 0;
+        *(VObj08 **)((u8 *)&((Rain *)arg0)->unk38) = 0;
     }
 }
 #pragma cplusplus on

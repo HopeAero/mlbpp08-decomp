@@ -49,16 +49,22 @@ typedef struct SeasonBracketEntryMenu {
 typedef struct SeasonTabbedReportMenu {
     u8 pad0[0x2B98];
     /* 2B98 */ void *matchBonusList;
-    u8 pad2B9C[0x4];
+    /* 2B9C */ s32 unk2B9C;
 } SeasonTabbedReportMenu;
 
 /* Season Turn Menu: 0x2C40 bytes. */
 typedef struct SeasonTurnMenu {
-    u8 pad0[0x2BA4];
+    /* 0000 */ u8 pad0[0x2B98];
+    /* 2B98 */ u8 obj2B98[0xC];
     /* 2BA4 */ s32 unk2BA4;
-    u8 pad2BA8[0x6C];
+    /* 2BA8 */ u8 obj2BA8[0x6C];
     /* 2C14 */ s32 helpTextId;
-    u8 pad2C18[0x18];
+    /* 2C18 */ s32 unk2C18;
+    /* 2C1C */ u8 obj2C1C[0x4];
+    /* 2C20 */ u8 obj2C20[0x4];
+    /* 2C24 */ u8 obj2C24[0x4];
+    /* 2C28 */ u8 obj2C28[0x4];
+    /* 2C2C */ u8 obj2C2C[0x4];
     /* 2C30 */ void *seasonOwnPartPanel;
     u8 pad2C34[0xC];
 } SeasonTurnMenu;
@@ -587,15 +593,15 @@ void *SeasonTurnMenu_Create(void *arg0) {
     u8 *p = arg0;
     SeasonScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_159CD0);
-    *(s32 *)(p + 0x2BA4) = -1;
-    ListCursor_Create(p + 0x2BA8);
-    *(s32 *)(p + 0x2C14) = 0;
-    *(s32 *)(p + 0x2C18) = -1;
-    WindowHolder_Init(p + 0x2C1C, 0);
-    __construct_array(p + 0x2C20, MenuButtonHolder_InitNull, MenuButtonHolder_Destroy, 4, 2);
-    SeasonMessagePanelHolder_Init((int *)(p + 0x2C28), 0);
-    CursorFrameHolder_Init(p + 0x2C2C, 0);
-    *(s32 *)(p + 0x2C30) = 0;
+    ((SeasonTurnMenu *)p)->unk2BA4 = -1;
+    ListCursor_Create(((SeasonTurnMenu *)p)->obj2BA8);
+    ((SeasonTurnMenu *)p)->helpTextId = 0;
+    ((SeasonTurnMenu *)p)->unk2C18 = -1;
+    WindowHolder_Init(((SeasonTurnMenu *)p)->obj2C1C, 0);
+    __construct_array(((SeasonTurnMenu *)p)->obj2C20, MenuButtonHolder_InitNull, MenuButtonHolder_Destroy, 4, 2);
+    SeasonMessagePanelHolder_Init((int *)(((SeasonTurnMenu *)p)->obj2C28), 0);
+    CursorFrameHolder_Init(((SeasonTurnMenu *)p)->obj2C2C, 0);
+    *(s32 *)((u8 *)&((SeasonTurnMenu *)p)->seasonOwnPartPanel) = 0;
     Roster_RefreshCurrentTeam(1);
     return arg0;
 }
@@ -603,11 +609,11 @@ void *SeasonTurnMenu_Create(void *arg0) {
 /* Cleans up the roster moves screen when it closes. */
 void *SeasonTurnMenu_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        CursorFrameHolder_Destroy((u8 *)arg0 + 0x2C2C, -1);
-        SeasonMessagePanelHolder_Destroy((u8 *)arg0 + 0x2C28, -1);
-        __destroy_arr((u8 *)arg0 + 0x2C20, MenuButtonHolder_Destroy, 4, 2);
-        WindowHolder_Destroy((u8 *)arg0 + 0x2C1C, -1);
-        ListCursor_Destroy((u8 *)arg0 + 0x2BA8, -1);
+        CursorFrameHolder_Destroy(((SeasonTurnMenu *)arg0)->obj2C2C, -1);
+        SeasonMessagePanelHolder_Destroy(((SeasonTurnMenu *)arg0)->obj2C28, -1);
+        __destroy_arr(((SeasonTurnMenu *)arg0)->obj2C20, MenuButtonHolder_Destroy, 4, 2);
+        WindowHolder_Destroy(((SeasonTurnMenu *)arg0)->obj2C1C, -1);
+        ListCursor_Destroy(((SeasonTurnMenu *)arg0)->obj2BA8, -1);
         SeasonScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -621,20 +627,20 @@ void SeasonTurnMenu_Release(void *arg0) { fn_1_E4D1C(arg0); }
 /* Starts the entrance to the roster movements screen. */
 extern "C" void SeasonTurnMenu_StartEnter(void *arg0) {
     fn_1_14348(arg0);
-    CursorFrameHolder_Access((char *)arg0 + 0x2C2C)->vf10(0);
+    CursorFrameHolder_Access(((SeasonTurnMenu *)arg0)->obj2C2C)->vf10(0);
 }
 
 #pragma cplusplus on
 /* Refreshes the roster movements screen. */
 extern "C" void SeasonTurnMenu_Refresh(void *arg0) {
     SeasonScreen_Refresh(arg0);
-    CursorFrameHolder_Access((char *)arg0 + 0x2C2C)->vf10(1);
+    CursorFrameHolder_Access(((SeasonTurnMenu *)arg0)->obj2C2C)->vf10(1);
 }
 
 /* Starts leaving the roster movements screen. */
 extern "C" void SeasonTurnMenu_StartLeave(void *arg0) {
     fn_1_17308(arg0);
-    CursorFrameHolder_Access((char *)arg0 + 0x2C2C)->vf10(0);
+    CursorFrameHolder_Access(((SeasonTurnMenu *)arg0)->obj2C2C)->vf10(0);
 }
 
 #pragma cplusplus reset
@@ -677,7 +683,7 @@ extern "C" void SeasonTurnMenu_Update(Obj65D844 *arg0) {
     Screen_Update(arg0);
     if (arg0->messageId != arg0->shownMessageId) {
         s32 r = ((s32 (*)(s32, s32))Text_GetSeasonText)(0x1B, arg0->messageId);
-        SeasonMessagePanel_SetMessageText(SeasonMessagePanelHolder_Get((u8 *)arg0 + 0x2C28), (void *)r);
+        SeasonMessagePanel_SetMessageText(SeasonMessagePanelHolder_Get(((SeasonTurnMenu *)arg0)->obj2C28), (void *)r);
         arg0->shownMessageId = arg0->messageId;
     }
     (arg0->*(arg0->pm))();
@@ -699,7 +705,7 @@ void SeasonTurnMenu_SetStep(void *arg0, int arg1) {
 
 /* Installs the behavior for the active step of the roster moves screen. */
 extern "C" void SeasonTurnMenu_InstallStepMethod(void *__restrict arg0, Unk435214 arg1) {
-    Unk435214 *__restrict dst = (Unk435214 *)((u8 *)arg0 + 0x2B98);
+    Unk435214 *__restrict dst = (Unk435214 *)(((SeasonTurnMenu *)arg0)->obj2B98);
     Unk435214 *__restrict src = &arg1;
     dst->unk0 = src->unk0;
     dst->unk4 = src->unk4;
@@ -717,22 +723,22 @@ extern "C" void SeasonTurnMenu_UpdateButtons(u8 *arg0) {
         SeasonTurnMenu_SetButtonFocus(arg0, 0);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsLeftPressed(0) != 0) {
-        if (ListCursor_MoveLeft(arg0 + 0x2BA8) != 0) {
+        if (ListCursor_MoveLeft(((SeasonTurnMenu *)arg0)->obj2BA8) != 0) {
             SeasonTurnMenu_SetButtonFocus(arg0, 1);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsRightPressed(0) != 0) {
-        if (ListCursor_MoveRight(arg0 + 0x2BA8) != 0) {
+        if (ListCursor_MoveRight(((SeasonTurnMenu *)arg0)->obj2BA8) != 0) {
             SeasonTurnMenu_SetButtonFocus(arg0, 1);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsAcceptPressed(0) != 0) {
-        s32 r = ListCursor_GetIndex(arg0 + 0x2BA8);
+        s32 r = ListCursor_GetIndex(((SeasonTurnMenu *)arg0)->obj2BA8);
         if (r == 0) {
             SeasonOwnPartPanel_SaveOptions(((SeasonTurnMenu *)arg0)->seasonOwnPartPanel);
             SeasonScreen_FinishWithSound(arg0, 1, 1);
         } else if (r == 1) {
-            if (Menu_IsButtonDisabled(MenuButtonHolder_Access(arg0 + 0x2C24)) != 0) {
+            if (Menu_IsButtonDisabled(MenuButtonHolder_Access(((SeasonTurnMenu *)arg0)->obj2C24)) != 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1003);
             } else {
                 SeasonOwnPartPanel_LoadOptions(((SeasonTurnMenu *)arg0)->seasonOwnPartPanel);
@@ -741,7 +747,7 @@ extern "C" void SeasonTurnMenu_UpdateButtons(u8 *arg0) {
             }
         }
     } else if (Input_IsCancelPressed(0) != 0) {
-        if (ListCursor_GetIndex(arg0 + 0x2BA8) == 0) {
+        if (ListCursor_GetIndex(((SeasonTurnMenu *)arg0)->obj2BA8) == 0) {
             SeasonScreen_FinishWithSound(arg0, 0, 1);
         } else {
             ListCursor_SetIndex(arg0 + 0x2BA8, 0);
@@ -757,13 +763,13 @@ extern "C" void SeasonTurnMenu_UpdateButtons(u8 *arg0) {
 extern "C" void SeasonTurnMenu_UpdateOptions(SeasonTurnMenu *self) {
     s32 v;
     if (SeasonOwnPartPanel_IsReleased(self->seasonOwnPartPanel) != 0) {
-        ListCursor_SetIndex((u8 *)self + 0x2BA8, 0);
+        ListCursor_SetIndex(((SeasonTurnMenu *)self)->obj2BA8, 0);
         SeasonTurnMenu_SetButtonFocus((u8 *)self, 1);
         return;
     }
     if (SeasonOwnPartPanel_HasMoved(self->seasonOwnPartPanel) != 0) {
         v = SeasonOwnPartPanel_IsUnchanged(self->seasonOwnPartPanel);
-        Menu_SetButtonDisabled(MenuButtonHolder_Access((u8 *)self + 0x2C24), v);
+        Menu_SetButtonDisabled(MenuButtonHolder_Access(((SeasonTurnMenu *)self)->obj2C24), v);
         self->helpTextId = SeasonOwnPartPanel_GetHelpTextId(self->seasonOwnPartPanel);
     }
     if (Input_IsDataPressed(0) != 0) {
@@ -834,8 +840,8 @@ extern "C" void SeasonTurnMenu_BuildParts(void *self_) {
 
 /* Prepares the two roster move buttons before input begins. */
 void SeasonTurnMenu_InitButtons(u8 *arg0) {
-    Menu_SetButtonDisabled(MenuButtonHolder_Access(arg0 + 0x2C24), 1);
-    ListCursor_InitLine(arg0 + 0x2BA8, 2, 1, 0);
+    Menu_SetButtonDisabled(MenuButtonHolder_Access(((SeasonTurnMenu *)arg0)->obj2C24), 1);
+    ListCursor_InitLine(((SeasonTurnMenu *)arg0)->obj2BA8, 2, 1, 0);
     SeasonTurnMenu_SetButtonFocus(arg0, 1);
 }
 
@@ -1075,8 +1081,8 @@ extern void *lbl_1_data_15A298[];
 void *SeasonTabbedReportMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_15A298);
-    *(s32 *)((u8 *)arg0 + 0x2B98) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2B9C) = 0;
+    *(s32 *)((u8 *)&((SeasonTabbedReportMenu *)arg0)->matchBonusList) = 0;
+    ((SeasonTabbedReportMenu *)arg0)->unk2B9C = 0;
     return arg0;
 }
 #pragma dont_inline reset
@@ -1187,7 +1193,7 @@ extern "C" void SeasonTabbedReportMenu_Update(void *self) {
 /* Creates the scrolling list for the report. */
 void SeasonTabbedReportMenu_BuildReportList(u8 *arg0) {
     void *p = (void *)Screen_GetLayer(arg0, 0xC);
-    *(s32 *)(arg0 + 0x2B98) = MatchBonusList_New(arg0, fn_1_CC724(arg0), (s32)p, 0);
+    *(s32 *)((u8 *)&((SeasonTabbedReportMenu *)arg0)->matchBonusList) = MatchBonusList_New(arg0, fn_1_CC724(arg0), (s32)p, 0);
 }
 
 /* Runs the report’s confirm and back actions when the header is active. */

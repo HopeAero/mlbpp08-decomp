@@ -20,9 +20,15 @@
 
 /* Life Year Row: 0x380 bytes. */
 typedef struct LifeYearRow {
-    u8 pad0[0x220];
+    /* 0000 */ u8 pad0[0xE0];
+    /* 00E0 */ u8 objE0[0xA0];
+    /* 0180 */ u8 obj180[0xA0];
     /* 220 */ void *surfBuilder;
-    u8 pad224[0x15C];
+    /* 0224 */ u8 pad224[0xC];
+    /* 0230 */ u8 obj230[0x100];
+    /* 0330 */ u8 obj330[0x28];
+    /* 0358 */ u8 obj358[0x4];
+    /* 035C */ u8 pad35C[0x24];
 } LifeYearRow;
 static inline s32 GetMode499BA8(void) { return ((s32 (*)(void))LifeSeason_GetStartKind)(); }
 static inline Flags4ADD94 *PlayerFlags(Fn4A2A60Obj *p) { return (Flags4ADD94 *)&p->pad60[1]; }
@@ -143,22 +149,22 @@ void *LifeYearRow_Create(void *arg0) {
     s32 *b;
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_13CD60);
-    p = (u8 *)arg0 + 0xE0;
-    mid = (u8 *)arg0 + 0x180;
+    p = ((LifeYearRow *)arg0)->objE0;
+    mid = ((LifeYearRow *)arg0)->obj180;
     do {
         Math_ClearVec4(p);
         p += 0x10;
     } while (p < mid);
-    end = (u8 *)arg0 + 0x220;
+    end = (u8 *)&((LifeYearRow *)arg0)->surfBuilder;
     do {
         Math_ClearVec4(mid);
         mid += 0x10;
     } while (mid < end);
     zero = 0;
     ((Obj49AB64 *)arg0)->unk220 = zero;
-    Picture_Create((u8 *)arg0 + 0x230);
-    a = (s32 *)((u8 *)arg0 + 0x330);
-    b = (s32 *)((u8 *)arg0 + 0x358);
+    Picture_Create(((LifeYearRow *)arg0)->obj230);
+    a = (s32 *)(((LifeYearRow *)arg0)->obj330);
+    b = (s32 *)(((LifeYearRow *)arg0)->obj358);
     for (i = 0; i < 10; i++) {
         a[i] = zero;
         b[i] = zero;
@@ -231,10 +237,10 @@ extern "C" void LifeYearRow_Build(u8 *self, u32 n, u32 *values)
     Math_ClearVec4(&g);
     ((LifeYearRow *)self)->surfBuilder = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(((LifeYearRow *)self)->surfBuilder, lbl_1_data_13CD48[0], frame49AD5C[0]);
-    Pane_SetRoot(self + 0x230, 0);
-    Screen_AttachNode(self + 0x230, self);
-    Picture_SetData(self + 0x230, SurfBuilder_Build(((LifeYearRow *)self)->surfBuilder, 1));
-    ((O49AD5C *)(self + 0x230))->v10(1);
+    Pane_SetRoot(((LifeYearRow *)self)->obj230, 0);
+    Screen_AttachNode(((LifeYearRow *)self)->obj230, self);
+    Picture_SetData(((LifeYearRow *)self)->obj230, SurfBuilder_Build(((LifeYearRow *)self)->surfBuilder, 1));
+    ((O49AD5C *)(((LifeYearRow *)self)->obj230))->v10(1);
     SurfBuilder_Clear(((LifeYearRow *)self)->surfBuilder);
     Layout_LoadPoint(&e.x, lbl_1_data_13CD48[0], lbl_1_data_13CD54[0]);
     Layout_LoadPoint(&f.x, lbl_1_data_13CD48[0], lbl_1_data_13CD54[1]);

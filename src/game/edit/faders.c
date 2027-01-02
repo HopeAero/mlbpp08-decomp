@@ -16,12 +16,15 @@ typedef struct Fader {
     /* 08 */ f32 unk8;
     /* 0C */ f32 unkC;
     /* 10 */ f32 unk10;
-    u8 pad14[0x2];
+    /* 0014 */ u8 unk14;
+    /* 0015 */ u8 unk15;
     /* 16 */ u8 unk16;
-    u8 pad17[0x1D];
+    /* 0017 */ u8 pad17[0x1];
+    /* 0018 */ u8 obj18[0x1C];
     /* 34 */ f32 unk34;
     /* 38 */ f32 unk38;
-    u8 pad3C[0x1C];
+    /* 003C */ u8 obj3C[0x4];
+    /* 0040 */ u8 pad40[0x18];
 } Fader;
 #pragma cplusplus on
 struct V143C8 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); virtual void vf14(); virtual void vf18(); virtual void vf1C(); virtual void vf20(); virtual void vf24(); };
@@ -121,23 +124,31 @@ void FaderNotes_ClearEntry(void *);
 /* Prepares what makes a group of pieces of the screen appear or fade away little by little. */
 extern "C" void *Fader_Create(void *arg0) {
     *(void **)arg0 = ((unsigned int *)lbl_1_data_1F90);
-    *(int *)((char *)arg0 + 4) = 0;
-    *(u8 *)((char *)arg0 + 0x14) = 0;
-    *(u8 *)((char *)arg0 + 0x15) = 0;
-    *(u8 *)((char *)arg0 + 0x16) = 0;
-    FaderList_Create((char *)arg0 + 0x18);
-    *(float *)((char *)arg0 + 0x34) = 0.0f;
-    *(float *)((char *)arg0 + 0x38) = 0.0f;
-    FaderNotes_Create((char *)arg0 + 0x3c);
+    *(int *)((u8 *)&((Fader *)arg0)->unk4) = 0;
+    ((Fader *)arg0)->unk14 = 0;
+    ((Fader *)arg0)->unk15 = 0;
+    ((Fader *)arg0)->unk16 = 0;
+    FaderList_Create(((Fader *)arg0)->obj18);
+    *(float *)((u8 *)&((Fader *)arg0)->unk34) = 0.0f;
+    *(float *)((u8 *)&((Fader *)arg0)->unk38) = 0.0f;
+    FaderNotes_Create(((Fader *)arg0)->obj3C);
     ((V143C8 *)arg0)->vf24();
     return arg0;
 }
+typedef struct FaderList {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ void *unk4;
+    /* 0008 */ void *unk8;
+    /* 000C */ int unkC;
+    /* 0010 */ u8 pad10[0x8];
+    /* 0018 */ int unk18;
+} FaderList;
 #pragma cplusplus reset
 /* Prepares the empty list of pieces that fade together. */
 void *FaderList_Create(void *arg0) {
     *(void **)arg0 = ((unsigned int *)lbl_1_data_1FF8);
-    FaderList_InitEnd((char *)arg0 + 4);
-    *(int *)((char *)arg0 + 0x18) = 0;
+    FaderList_InitEnd((u8 *)&((FaderList *)arg0)->unk4);
+    ((FaderList *)arg0)->unk18 = 0;
     return arg0;
 }
 
@@ -146,8 +157,8 @@ void FaderList_InitLink(void *);
 void *FaderList_InitEnd(void *arg0) {
     FaderList_InitLink(arg0);
     *(void **)arg0 = ((unsigned char *)lbl_1_data_2008);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    ((FaderList *)arg0)->unk8 = arg0;
+    ((FaderList *)arg0)->unk4 = arg0;
     return arg0;
 }
 
@@ -176,9 +187,9 @@ void *FaderList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((unsigned int *)lbl_1_data_1FF8);
         FaderList_Clear(arg0);
-        *(int *)((char *)arg0 + 8) = 0;
-        *(int *)((char *)arg0 + 0xc) = 0;
-        FaderList_DestroyEnd((s32)((char *)arg0 + 4), -1);
+        *(int *)((u8 *)&((FaderList *)arg0)->unk8) = 0;
+        ((FaderList *)arg0)->unkC = 0;
+        FaderList_DestroyEnd((s32)((u8 *)&((FaderList *)arg0)->unk4), -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -200,7 +211,7 @@ extern s32 lbl_1_data_1FE0[];
 /* Takes the last piece off the list of pieces that fade. */
 extern "C" void FaderList_RemoveLast(void *arg0) {
     s32 *list = (s32 *)arg0;
-    u8 *sentinel = (u8 *)list + 4;
+    u8 *sentinel = (u8 *)&((FaderList *)list)->unk4;
     u8 *node = (u8 *)list[2];
     *(u8 **)(*(u8 **)(node + 4) + 8) = sentinel;
     list[2] = *(s32 *)(list[2] + 4);
@@ -223,11 +234,19 @@ void fn_1_146AC(void *arg0, void *arg1) { fn_1_146A4((int *)arg0, (int)((char *)
 /* Tells whether there are pieces left when going through the list of pieces that fade. */
 int FaderList_HasMore(void *arg0, void *arg1) { return *(int *)arg0 != *(int *)arg1; }
 
+typedef struct FaderNotes {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ void *unk4;
+    /* 0008 */ void *unk8;
+    /* 000C */ int unkC;
+    /* 0010 */ u8 pad10[0x8];
+    /* 0018 */ int unk18;
+} FaderNotes;
 /* Prepares the empty list where a fade notes the opacity of each piece. */
 void *FaderNotes_Create(void *arg0) {
     *(void **)arg0 = ((unsigned int *)lbl_1_data_1FBC);
-    FaderNotes_InitEnd((char *)arg0 + 4);
-    *(int *)((char *)arg0 + 0x18) = 0;
+    FaderNotes_InitEnd((u8 *)&((FaderNotes *)arg0)->unk4);
+    ((FaderNotes *)arg0)->unk18 = 0;
     return arg0;
 }
 
@@ -235,14 +254,14 @@ void *FaderNotes_Create(void *arg0) {
 void *FaderNotes_InitEnd(void *arg0) {
     FaderNotes_InitLink();
     *(void **)arg0 = ((unsigned int *)lbl_1_data_1FC8);
-    FaderNotes_ClearEntry((char *)arg0 + 0xc);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    FaderNotes_ClearEntry((u8 *)&((FaderNotes *)arg0)->unkC);
+    ((FaderNotes *)arg0)->unk8 = arg0;
+    ((FaderNotes *)arg0)->unk4 = arg0;
     return arg0;
 }
 
 /* Leaves a noted opacity empty. */
-void FaderNotes_ClearEntry(void *arg0) { *(int *)arg0 = 0; *(float *)((char *)arg0 + 4) = 0.0f; }
+void FaderNotes_ClearEntry(void *arg0) { *(int *)arg0 = 0; *(float *)((u8 *)&((FaderNotes *)arg0)->unk4) = 0.0f; }
 
 /* Prepares the bare link shared by the entries of the list of noted opacities. */
 void FaderNotes_InitLink(void **arg0) {
@@ -266,9 +285,9 @@ void *FaderNotes_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((unsigned int *)lbl_1_data_1FBC);
         FaderNotes_Clear(arg0);
-        *(int *)((char *)arg0 + 8) = 0;
-        *(int *)((char *)arg0 + 0xc) = 0;
-        FaderNotes_DestroyEnd((s32)((char *)arg0 + 4), -1);
+        *(int *)((u8 *)&((FaderNotes *)arg0)->unk8) = 0;
+        ((FaderNotes *)arg0)->unkC = 0;
+        FaderNotes_DestroyEnd((s32)((u8 *)&((FaderNotes *)arg0)->unk4), -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -287,7 +306,7 @@ void FaderNotes_Clear(void *arg0) {
 /* Takes the last entry off the list of noted opacities. */
 extern "C" void FaderNotes_RemoveLast(void *arg0) {
     s32 *list = (s32 *)arg0;
-    u8 *sentinel = (u8 *)list + 4;
+    u8 *sentinel = (u8 *)&((FaderNotes *)list)->unk4;
     u8 *node = (u8 *)list[2];
     *(u8 **)(*(u8 **)(node + 4) + 8) = sentinel;
     list[2] = *(s32 *)(list[2] + 4);
@@ -321,8 +340,8 @@ extern "C" Cls14978 *Fader_Destroy(Cls14978 *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((unsigned int *)lbl_1_data_1F90);
         arg0->v1c();
-        FaderNotes_Destroy((char *)arg0 + 0x3c, -1);
-        FaderList_Destroy((char *)arg0 + 0x18, -1);
+        FaderNotes_Destroy(((Fader *)arg0)->obj3C, -1);
+        FaderList_Destroy(((Fader *)arg0)->obj18, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -347,7 +366,7 @@ extern "C" void Fader_StartTo(void *arg0, f32 arg1, u32 arg2) {
 }
 #pragma cplusplus reset
 /* Whether the group of pieces is still appearing or fading. */
-u8 Fader_IsRunning(void *arg0) { return *(u8 *)((char *)arg0 + 0x16); }
+u8 Fader_IsRunning(void *arg0) { return ((Fader *)arg0)->unk16; }
 
 void FaderList_CopyPlace(s32 *arg0, s32 *arg1);
 void Fader_NoteOpacities(void *arg0, void *arg1);
@@ -411,7 +430,7 @@ void Fader_NoteOpacities(void *arg0, void *arg1) {
             FaderNotes_ClearEntry(&s);
             s.unk0 = (u32)arg1;
             *(f32 *)&s.unk4 = Node_GetAlpha(arg1);
-            FaderNotes_Add((char *)arg0 + 0x3c, &s);
+            FaderNotes_Add(((Fader *)arg0)->obj3C, &s);
         }
         for (i = 0; i < Node_CountChildren(arg1); i++) {
             Fader_NoteOpacities(arg0, Node_GetChild(arg1, i));
@@ -433,20 +452,20 @@ void FaderNotes_Add(void *arg0, const Pair14D58 *arg1) {
     if (value != 0) {
         value = FaderNotes_CreateEntry(value, *arg1);
     }
-    *(void **)((char *)value + 4) = *(void **)((char *)arg0 + 8);
-    *(void **)((char *)value + 8) = (char *)arg0 + 4;
-    *(void **)((char *)*(void **)((char *)arg0 + 8) + 8) = value;
-    *(void **)((char *)arg0 + 8) = value;
-    *(unsigned int *)((char *)arg0 + 0x18) += 1;
+    *(void **)((char *)value + 4) = ((FaderNotes *)arg0)->unk8;
+    *(void **)((char *)value + 8) = (u8 *)&((FaderNotes *)arg0)->unk4;
+    *(void **)((char *)((FaderNotes *)arg0)->unk8 + 8) = value;
+    ((FaderNotes *)arg0)->unk8 = value;
+    *(unsigned int *)((u8 *)&((FaderNotes *)arg0)->unk18) += 1;
 }
 
 /* Creates one entry of the list of noted opacities. */
 void *FaderNotes_CreateEntry(void *arg0, const Pair14D58 arg1) {
     FaderNotes_InitLink();
     *(void **)arg0 = (void *)((unsigned int *)lbl_1_data_1FC8);
-    FaderNotes_CopyEntry((char *)arg0 + 0xc, (void *)&arg1);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    FaderNotes_CopyEntry((u8 *)&((FaderNotes *)arg0)->unkC, (void *)&arg1);
+    ((FaderNotes *)arg0)->unk8 = arg0;
+    ((FaderNotes *)arg0)->unk4 = arg0;
     return arg0;
 }
 
@@ -474,7 +493,7 @@ void Fader_Add(void *arg0, s32 arg1) {
     if (arg1 != 0) {
         s.p = arg1;
         s.v = Node_GetAlpha((void *)arg1);
-        FaderList_AddEntry((char *)arg0 + 0x18, (const Pair14D58 *)&s);
+        FaderList_AddEntry(((Fader *)arg0)->obj18, (const Pair14D58 *)&s);
     }
 }
 
@@ -486,20 +505,20 @@ void FaderList_AddEntry(void *arg0, const Pair14D58 *arg1) {
     if (value != 0) {
         value = FaderList_CreateEntry(value, *arg1);
     }
-    *(void **)((char *)value + 4) = *(void **)((char *)arg0 + 8);
-    *(void **)((char *)value + 8) = (char *)arg0 + 4;
-    *(void **)((char *)*(void **)((char *)arg0 + 8) + 8) = value;
-    *(void **)((char *)arg0 + 8) = value;
-    *(unsigned int *)((char *)arg0 + 0x18) += 1;
+    *(void **)((char *)value + 4) = ((FaderList *)arg0)->unk8;
+    *(void **)((char *)value + 8) = (u8 *)&((FaderList *)arg0)->unk4;
+    *(void **)((char *)((FaderList *)arg0)->unk8 + 8) = value;
+    ((FaderList *)arg0)->unk8 = value;
+    *(unsigned int *)((u8 *)&((FaderList *)arg0)->unk18) += 1;
 }
 
 /* Creates one entry of the list of pieces that fade. */
 void *FaderList_CreateEntry(void *arg0, const Pair14D58 arg1) {
     FaderList_InitLink(arg0);
     *(void **)arg0 = ((unsigned char *)lbl_1_data_2008);
-    *(Pair14D58 *)((char *)arg0 + 0xc) = arg1;
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    *(Pair14D58 *)((u8 *)&((FaderList *)arg0)->unkC) = arg1;
+    ((FaderList *)arg0)->unk8 = arg0;
+    ((FaderList *)arg0)->unk4 = arg0;
     return arg0;
 }
 
@@ -644,7 +663,7 @@ u32 *Fader_FindNoted(s32 arg0, u32 arg1) {
     s32 next;
     s32 end;
     FaderNotes_ClearPlace(&it);
-    for (fn_1_14944(&begin, (void *)(arg0 + 0x3c)), FaderNotes_CopyPlace(&it, &begin);
+    for (fn_1_14944(&begin, (void *)((s32)((Fader *)arg0)->obj3C)), FaderNotes_CopyPlace(&it, &begin);
          fn_1_14954(&end, (void *)(arg0 + 0x3c)), FaderNotes_HasMore(&it, &end);
          FaderNotes_GoNext(&next, &it, 0)) /* it++ */
     {
@@ -729,13 +748,17 @@ extern "C" void Fader_Cancel(Obj15660 *arg0) {
 #pragma dont_inline on
 /* Stops the fade and empties the group. */
 void Fader_Clear(void *arg0) {
-    M2C_FIELD(arg0, u8 *, 0x16) = 0;
-    FaderList_Clear((char *)arg0 + 0x18);
+    ((Fader *)arg0)->unk16 = 0;
+    FaderList_Clear(((Fader *)arg0)->obj18);
 }
+typedef struct Node {
+    /* 0000 */ u8 pad0[0x20];
+    /* 0020 */ void *unk20;
+} Node;
 #pragma dont_inline reset
 /* Gets one of the pieces that hang from a piece of the screen. */
 void *Node_GetChild(void *arg0, int n) {
-    void *p = M2C_FIELD(arg0, void **, 0x20);
+    void *p = ((Node *)arg0)->unk20;
     while (n > 0 && p != 0) {
         p = M2C_FIELD(p, void **, 0x18);
         n--;
@@ -747,7 +770,7 @@ void *Node_GetChild(void *arg0, int n) {
 #pragma optimize_for_size on
 /* Counts the pieces that hang from a piece of the screen. */
 int Node_CountChildren(void *arg0) {
-    void *p = M2C_FIELD(arg0, void **, 0x20);
+    void *p = ((Node *)arg0)->unk20;
     int n = 0;
     while (p != 0) {
         p = M2C_FIELD(p, void **, 0x18);
@@ -817,10 +840,15 @@ extern "C" void *AnimPicture_CreateIn(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
+typedef struct AnimPicture {
+    /* 0000 */ u8 pad0[0xE0];
+    /* 00E0 */ u8 objE0[0x100];
+    /* 01E0 */ s32 unk1E0;
+} AnimPicture;
 /* Frees a picture that moves by itself. */
 void *AnimPicture_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Picture_Destroy((u8 *)arg0 + 0xE0, -1);
+        Picture_Destroy(((AnimPicture *)arg0)->objE0, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -830,12 +858,12 @@ void *AnimPicture_Destroy(void *arg0, s32 arg1) {
 /* Makes a moving picture start to play, repeating. */
 void AnimPicture_Start(s32 arg0, void *arg1) {
     intptr_t PictureAnim_New(void *);
-    Screen_AttachNode((void *)(arg0 + 0xE0), (void *)arg0);
+    Screen_AttachNode((void *)((s32)((AnimPicture *)arg0)->objE0), (void *)arg0);
     Pane_SetRoot((void *)(arg0 + 0xE0), 0);
-    *(s32 *)(arg0 + 0x1E0) = PictureAnim_New(arg1);
-    PictureAnim_SetPicture((void *)(*(s32 *)(arg0 + 0x1E0)), (void *)(arg0 + 0xE0));
-    PictureAnim_SetLoop((void *)(*(s32 *)(arg0 + 0x1E0)), 1);
-    PictureAnim_SetPlaying((void *)(*(s32 *)(arg0 + 0x1E0)), 1);
+    ((AnimPicture *)arg0)->unk1E0 = PictureAnim_New(arg1);
+    PictureAnim_SetPicture((void *)(((AnimPicture *)arg0)->unk1E0), (void *)(arg0 + 0xE0));
+    PictureAnim_SetLoop((void *)(((AnimPicture *)arg0)->unk1E0), 1);
+    PictureAnim_SetPlaying((void *)(((AnimPicture *)arg0)->unk1E0), 1);
 }
 
 void fn_1_159B8(void *arg0, s32 file, s32 offset) {

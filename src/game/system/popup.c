@@ -29,12 +29,38 @@
 
 /* Popup: 0x7D0 bytes. */
 typedef struct Popup {
-    u8 pad0[0x774];
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ s32 unk38;
+    /* 003C */ u8 pad3C[0x14];
+    /* 0050 */ u8 obj50[0x100];
+    /* 0150 */ u8 obj150[0x2C0];
+    /* 0410 */ u8 obj410[0xE0];
+    /* 04F0 */ s32 unk4F0;
+    /* 04F4 */ s32 unk4F4;
+    /* 04F8 */ s32 unk4F8;
+    /* 04FC */ s32 unk4FC;
+    /* 0500 */ s32 unk500;
+    /* 0504 */ u8 obj504[0x4C];
+    /* 0550 */ u8 obj550[0x200];
+    /* 0750 */ u8 obj750[0x10];
+    /* 0760 */ s32 unk760;
+    /* 0764 */ s32 unk764;
+    /* 0768 */ s32 unk768;
+    /* 076C */ u8 pad76C[0x8];
     /* 774 */ u8 unk774;
-    u8 pad775[0x13];
+    /* 0775 */ u8 pad775[0x7];
+    /* 077C */ s32 unk77C;
+    /* 0780 */ s32 unk780;
+    /* 0784 */ s32 unk784;
     /* 788 */ s32 unk788;
     /* 78C */ u8 unk78C;
-    u8 pad78D[0x43];
+    /* 078D */ u8 pad78D[0x3];
+    /* 0790 */ s32 unk790;
+    /* 0794 */ s32 unk794;
+    /* 0798 */ s32 unk798;
+    /* 079C */ u8 pad79C[0x4];
+    /* 07A0 */ u8 obj7A0[0x30];
+    /* 07D0 */ u8 obj7D0[0x4];
 } Popup;
 #pragma cplusplus on
 struct VDelObj { virtual ~VDelObj(); };
@@ -463,40 +489,40 @@ extern "C" void *Popup_Create(void *arg0) {
     s32 i;
     ScreenBase_Create(self);
     *(void **)self = ((u8 *)lbl_1_data_6DB10);
-    Scene_Init(self + 0x50);
-    Camera_Create(self + 0x150);
-    Pane_Create(self + 0x410);
-    *(s32 *)(self + 0x4F0) = -1;
-    *(s32 *)(self + 0x4F4) = -1;
-    *(s32 *)(self + 0x4F8) = -1;
-    *(s32 *)(self + 0x4FC) = -1;
-    *(s32 *)(self + 0x500) = 0;
-    __construct_array(self + 0x550, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 2);
-    p = (Vec279DBC *)(self + 0x750);
+    Scene_Init(((Popup *)self)->obj50);
+    Camera_Create(((Popup *)self)->obj150);
+    Pane_Create(((Popup *)self)->obj410);
+    ((Popup *)self)->unk4F0 = -1;
+    ((Popup *)self)->unk4F4 = -1;
+    ((Popup *)self)->unk4F8 = -1;
+    ((Popup *)self)->unk4FC = -1;
+    ((Popup *)self)->unk500 = 0;
+    __construct_array(((Popup *)self)->obj550, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 2);
+    p = (Vec279DBC *)(((Popup *)self)->obj750);
     p->x = p->y = p->z = 0.0f;
     p->w = 1.0f;
-    *(s32 *)(self + 0x760) = 0;
-    *(s32 *)(self + 0x764) = -1;
-    *(s32 *)(self + 0x768) = -1;
+    ((Popup *)self)->unk760 = 0;
+    ((Popup *)self)->unk764 = -1;
+    ((Popup *)self)->unk768 = -1;
     self[0x774] = 0;
     self[0x775] = 0;
     self[0x776] = 0;
-    *(s32 *)(self + 0x77C) = 0;
-    *(s32 *)(self + 0x780) = 0;
-    *(s32 *)(self + 0x784) = 0;
-    *(s32 *)(self + 0x788) = 0;
+    ((Popup *)self)->unk77C = 0;
+    ((Popup *)self)->unk780 = 0;
+    ((Popup *)self)->unk784 = 0;
+    ((Popup *)self)->unk788 = 0;
     self[0x78C] = 0;
-    *(s32 *)(self + 0x790) = 0;
-    p = (Vec279DBC *)(self + 0x7A0);
+    ((Popup *)self)->unk790 = 0;
+    p = (Vec279DBC *)(((Popup *)self)->obj7A0);
     do {
         p->x = p->y = p->z = 0.0f;
         p->w = 1.0f;
         p++;
-    } while (p < (Vec279DBC *)(self + 0x7D0));
-    *(s32 *)(self + 0x794) = 0;
-    *(s32 *)(self + 0x798) = 0;
+    } while (p < (Vec279DBC *)(((Popup *)self)->obj7D0));
+    ((Popup *)self)->unk794 = 0;
+    ((Popup *)self)->unk798 = 0;
     for (i = 0; i < 16; i++) {
-        ((s32 *)(self + 0x504))[i] = 0;
+        ((s32 *)(((Popup *)self)->obj504))[i] = 0;
     }
     return self;
 }
@@ -511,10 +537,10 @@ extern void *ScreenBase_Destroy(void *, s32);
 void *Popup_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         gPopup[0] = 0;
-        __destroy_arr((u8 *)arg0 + 0x550, Picture_Destroy, 0x100, 2);
-        Pane_Destroy((u8 *)arg0 + 0x410, -1);
-        Camera_Destroy((u8 *)arg0 + 0x150, -1);
-        Scene_Destroy((u8 *)arg0 + 0x50, -1);
+        __destroy_arr(((Popup *)arg0)->obj550, Picture_Destroy, 0x100, 2);
+        Pane_Destroy(((Popup *)arg0)->obj410, -1);
+        Camera_Destroy(((Popup *)arg0)->obj150, -1);
+        Scene_Destroy(((Popup *)arg0)->obj50, -1);
         ScreenBase_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -551,11 +577,11 @@ void ScreenBase_Init(void *);
 #pragma cplusplus on
 extern "C" void Popup_Init(u8 *self) {
     ScreenBase_Init(self);
-    Screen_AttachNode(self + 0x50, Engine_GetRootNode());
+    Screen_AttachNode(((Popup *)self)->obj50, Engine_GetRootNode());
     ((V27A080 *)(self + 0x50))->vf10(0);
-    Screen_AttachNode(self + 0x150, self + 0x50);
+    Screen_AttachNode(((Popup *)self)->obj150, self + 0x50);
     Camera_SetClearsDepth(self + 0x150, 0);
-    Screen_AttachNode(self + 0x410, self + 0x150);
+    Screen_AttachNode(((Popup *)self)->obj410, self + 0x150);
     ((Popup *)self)->unk774 = 1;
 }
 
@@ -563,9 +589,9 @@ extern "C" void Popup_Init(u8 *self) {
 void Popup_Release(u8 *self) {
     VDelObj **obj = (VDelObj **)self;
     int i;
-    Screen_DetachNode(self + 0x50);
-    Screen_DetachNode(self + 0x150);
-    Screen_DetachNode(self + 0x410);
+    Screen_DetachNode(((Popup *)self)->obj50);
+    Screen_DetachNode(((Popup *)self)->obj150);
+    Screen_DetachNode(((Popup *)self)->obj410);
     if (obj[0x140] != 0) {
         delete obj[0x140];
         obj[0x140] = 0;
@@ -577,7 +603,7 @@ void Popup_Release(u8 *self) {
         }
     }
     for (s16 j = 0; j < 2; j++) {
-        Screen_DetachNode(((u8 (*)[0x100])(self + 0x550))[j]);
+        Screen_DetachNode(((u8 (*)[0x100])(((Popup *)self)->obj550))[j]);
     }
     if (obj[0x1D8] != 0) {
         delete obj[0x1D8];
@@ -603,7 +629,7 @@ void Popup_AreFilesReady(void) {
 extern void FileLoader_RequestList(void *, void *);
 void Popup_LoadFiles(void *arg0) {
     FileLoader_RequestList(Engine_GetFiles(), (void *)edgeFile_27A51C);
-    M2C_FIELD(arg0, s32 *, 0x38) = 2;
+    ((Popup *)arg0)->unk38 = 2;
 }
 #pragma push
 #pragma  cplusplus on
@@ -1297,7 +1323,7 @@ extern "C" void Popup_DrawProgress(u8 *arg0, s32 arg1) {
                 GlyphText_AppendGlyph(buf, b);
             }
         }
-        (*(VObj270154b **)((u8 *)self + 0x784))->vf40(GlyphText_GetString(buf));
+        (*(VObj270154b **)((u8 *)&((Popup *)self)->unk784))->vf40(GlyphText_GetString(buf));
         GlyphText_Destroy(buf, -1);
     }
 }

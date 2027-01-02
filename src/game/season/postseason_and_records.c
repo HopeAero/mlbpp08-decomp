@@ -466,19 +466,39 @@ extern s32 Schedule_GetGame(s32, s32);
 
 extern void *lbl_1_data_155360[];
 
+typedef struct Bracket {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ VObjDel44E4D4 *unkDC;
+    /* 00E0 */ VObjDel44E4D4 *unkE0;
+    /* 00E4 */ VObj625740 *unkE4;
+    /* 00E8 */ u8 padE8[0x34];
+    /* 011C */ s32 unk11C;
+    /* 0120 */ void *unk120;
+    /* 0124 */ VObj625740 *unk124;
+    /* 0128 */ u8 pad128[0x34];
+    /* 015C */ u8 obj15C[0x8];
+    /* 0164 */ s32 unk164;
+    /* 0168 */ s32 unk168;
+    /* 016C */ s32 unk16C;
+    /* 0170 */ s32 unk170;
+    /* 0174 */ s32 unk174;
+    /* 0178 */ s32 unk178;
+    /* 017C */ s32 unk17C;
+    /* 0180 */ s32 unk180;
+} Bracket;
 /* Prepares the empty playoff bracket: fifteen team pictures and fourteen win numbers. */
 extern "C" void *Bracket_CreateBase(void *p) {
     u8 *arg0 = (u8 *)p;
     s32 i;
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_155360);
-    *(s32 *)(arg0 + 0xDC) = 0;
-    *(s32 *)(arg0 + 0xE0) = 0;
-    *(s32 *)(arg0 + 0x120) = 0;
+    *(s32 *)((u8 *)&((Bracket *)arg0)->unkDC) = 0;
+    *(s32 *)((u8 *)&((Bracket *)arg0)->unkE0) = 0;
+    *(s32 *)((u8 *)&((Bracket *)arg0)->unk120) = 0;
     for (i = 0; i < 14; i++) {
         *(s32 *)(arg0 + 0xE4 + i * 4) = 0;
     }
-    *(s32 *)(arg0 + 0x11C) = 0;
+    ((Bracket *)arg0)->unk11C = 0;
     for (i = 0; i < 14; i++) {
         *(s32 *)(arg0 + 0x124 + i * 4) = 0;
         *(s32 *)(arg0 + 0x164 + i * 4) = 0x2C;
@@ -513,13 +533,13 @@ extern "C" void *Bracket_Destroy(void *arg0, s32 arg1) {
                 }
             }
         }
-        if (*(VObjDel44E4D4 **)((u8 *)arg0 + 0xE0)) {
-            delete *(VObjDel44E4D4 **)((u8 *)arg0 + 0xE0);
-            *(VObjDel44E4D4 **)((u8 *)arg0 + 0xE0) = 0;
+        if (((Bracket *)arg0)->unkE0) {
+            delete ((Bracket *)arg0)->unkE0;
+            ((Bracket *)arg0)->unkE0 = 0;
         }
-        if (*(VObjDel44E4D4 **)((u8 *)arg0 + 0xDC)) {
-            delete *(VObjDel44E4D4 **)((u8 *)arg0 + 0xDC);
-            *(VObjDel44E4D4 **)((u8 *)arg0 + 0xDC) = 0;
+        if (((Bracket *)arg0)->unkDC) {
+            delete ((Bracket *)arg0)->unkDC;
+            ((Bracket *)arg0)->unkDC = 0;
         }
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -614,8 +634,8 @@ extern "C" void Bracket_ShowQualified(u8 *arg0, s32 arg1) {
     u8 *p = arg0;
     u32 i;
     for (i = 0; i < 8; i++, p += 4) {
-        if (*(s32 *)(p + 0x164) != 0x2C) {
-            (*(VObj625740 **)(p + 0xE4))->vf10(arg1);
+        if (((Bracket *)p)->unk164 != 0x2C) {
+            (((Bracket *)p)->unkE4)->vf10(arg1);
         }
     }
 }
@@ -635,7 +655,7 @@ extern "C" void Bracket_ShowFirstRoundWins(s32 arg0) {
     u8 *p = (u8 *)arg0;
     u32 i;
     for (i = 0; i <= 7; i++, p += 4) {
-        (*(VObj625740 **)(p + 0x124))->vf10(1);
+        (((Bracket *)p)->unk124)->vf10(1);
     }
 }
 
@@ -644,7 +664,7 @@ extern "C" void Bracket_ShowChampionshipWins(s32 arg0) {
     u8 *p = (u8 *)arg0;
     u32 i;
     for (i = 0; i <= 11; i++, p += 4) {
-        (*(VObj625740 **)(p + 0x124))->vf10(1);
+        (((Bracket *)p)->unk124)->vf10(1);
     }
 }
 
@@ -653,7 +673,7 @@ extern "C" void Bracket_ShowAllWins(s32 arg0) {
     u8 *p = (u8 *)arg0;
     u32 i;
     for (i = 0; i <= 13; i++, p += 4) {
-        (*(VObj625740 **)(p + 0x124))->vf10(1);
+        (((Bracket *)p)->unk124)->vf10(1);
     }
 }
 
@@ -700,14 +720,14 @@ f32 Bracket_GetTeamAlpha(u8 *arg0, s32 arg1, s32 arg2) {
 /* Finds in which place of the bracket a team is, in a given round. */
 s32 Bracket_FindTeamPlace(u8 *arg0, s32 arg1, s32 arg2) {
     s32 i = -1;
-    if (arg2 == *(s32 *)(arg0 + 0x164)) i = 0;
-    if (arg2 == *(s32 *)(arg0 + 0x168)) i = 1;
-    if (arg2 == *(s32 *)(arg0 + 0x16C)) i = 2;
-    if (arg2 == *(s32 *)(arg0 + 0x170)) i = 3;
-    if (arg2 == *(s32 *)(arg0 + 0x174)) i = 4;
-    if (arg2 == *(s32 *)(arg0 + 0x178)) i = 5;
-    if (arg2 == *(s32 *)(arg0 + 0x17C)) i = 6;
-    if (arg2 == *(s32 *)(arg0 + 0x180)) i = 7;
+    if (arg2 == ((Bracket *)arg0)->unk164) i = 0;
+    if (arg2 == ((Bracket *)arg0)->unk168) i = 1;
+    if (arg2 == ((Bracket *)arg0)->unk16C) i = 2;
+    if (arg2 == ((Bracket *)arg0)->unk170) i = 3;
+    if (arg2 == ((Bracket *)arg0)->unk174) i = 4;
+    if (arg2 == ((Bracket *)arg0)->unk178) i = 5;
+    if (arg2 == ((Bracket *)arg0)->unk17C) i = 6;
+    if (arg2 == ((Bracket *)arg0)->unk180) i = 7;
     if (arg1 == 4 || arg1 == 5) {
         i /= 2;
         i += 8;
@@ -755,7 +775,7 @@ void Bracket_MarkWinner(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 extern s32 Bracket_FindTeamPlace(u8 *, s32, s32);
 void Bracket_ClearSwaps(u8 *arg0) {
-    memset(arg0 + 0x15C, 0, 7);
+    memset(((Bracket *)arg0)->obj15C, 0, 7);
 }
 
 #pragma cplusplus on
@@ -786,7 +806,7 @@ extern "C" void Bracket_SelectAll(u8 *arg0, s32 arg1) {
     u32 i;
     for (i = 0; i < 14; i++) {
         Texture614510 texture(0x714, arg1 ? *a : *b);
-        Pane_SetPos(*(void **)(q + 0x124), &texture);
+        Pane_SetPos(((void *)((Bracket *)q)->unk124), &texture);
         a++;
         b++;
         q += 4;
@@ -815,13 +835,13 @@ void Bracket_SetSwapped(void *arg0, int arg1, char arg2) {
 /* Takes the picture of a winner to move it to the next round. */
 void Bracket_StartMove(void *arg0, int arg1, int arg2, void *arg3) {
     void *obj = *(void **)((char *)arg0 + ((arg1 * 2 + (arg2 == 0)) * 4) + 0xE4);
-    *(void **)((char *)arg0 + 0x120) = obj;
+    ((Bracket *)arg0)->unk120 = obj;
     Screen_AttachNode(obj, arg3);
     Node_SetChildrenDrawPass(arg3, 8);
 }
 
 void *Bracket_GetMovingPicture(void *arg0) {
-    return *(void **)((char *)arg0 + 0x120);
+    return ((Bracket *)arg0)->unk120;
 }
 
 #pragma cplusplus on
@@ -830,7 +850,7 @@ extern "C" void Bracket_BlinkTeam(void *arg0, int arg1) {
     char *p = (char *)arg0;
     int i;
     for (i = 0; i < 15; i++) {
-        if (arg1 == *(int *)(p + 0x164)) {
+        if (arg1 == ((int)((Bracket *)p)->unk164)) {
             ((VObj6147B8 *)*(void **)((char *)arg0 + i * 4 + 0xE4))->vf50(1);
             return;
         }
@@ -845,6 +865,30 @@ extern "C" void *lbl_1_data_155420[];
 #pragma cplusplus on
 #pragma inline_depth(0)
 //
+typedef struct BracketScreen {
+    /* 0000 */ u8 pad0[0x64];
+    /* 0064 */ u8 obj64[0x6B8];
+    /* 071C */ u32 unk71C;
+    /* 0720 */ u8 pad720[0x64];
+    /* 0784 */ u8 obj784[0x10];
+    /* 0794 */ void *unk794;
+    /* 0798 */ void *unk798;
+    /* 079C */ void *unk79C;
+    /* 07A0 */ void *unk7A0;
+    /* 07A4 */ void *unk7A4;
+    /* 07A8 */ u8 pad7A8[0x4];
+    /* 07AC */ void *unk7AC;
+    /* 07B0 */ u8 *unk7B0;
+    /* 07B4 */ u8 pad7B4[0x4];
+    /* 07B8 */ u8 *unk7B8;
+    /* 07BC */ u8 obj7BC[0x30];
+    /* 07EC */ void *unk7EC;
+    /* 07F0 */ s32 unk7F0;
+    /* 07F4 */ s32 unk7F4;
+    /* 07F8 */ s32 unk7F8;
+    /* 07FC */ u8 pad7FC[0x2];
+    /* 07FE */ u8 obj7FE[0x4];
+} BracketScreen;
 extern "C" void *BracketScreen_Create(void *arg0, u8 arg1) {
     struct Obj {
         u8 pad0[0x794];
@@ -866,8 +910,8 @@ extern "C" void *BracketScreen_Create(void *arg0, u8 arg1) {
     BracketLines_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_155444);
     ((Obj614804 *)arg0)->pmf = (*(Pmf614804 *)lbl_1_data_155420);
-    BracketScreen_CreateMoves((u8 *)arg0 + 0x64);
-    TeamSeriesMap_Create((u8 *)arg0 + 0x784);
+    BracketScreen_CreateMoves(((BracketScreen *)arg0)->obj64);
+    TeamSeriesMap_Create(((BracketScreen *)arg0)->obj784);
     self->mode = 3;
     self->kind = arg1;
     self->w794 = 0;
@@ -893,7 +937,7 @@ extern "C" void *BracketScreen_Create(void *arg0, u8 arg1) {
 #pragma opt_lifetimes reset
 /* Prepares the empty list of movements of the bracket. */
 extern "C" void *BracketScreen_CreateMoves(void *arg0) {
-    *(u32 *)((u8 *)arg0 + 0x71C) = (u32)((u8 *)lbl_1_data_155470);
+    ((BracketScreen *)arg0)->unk71C = (u32)((u8 *)lbl_1_data_155470);
     BracketMoveStore_Create(arg0);
     return arg0;
 }
@@ -915,8 +959,8 @@ void *BracketScreen_DestroyMoves(register void *arg0, register int arg1) {
 /* Closes the playoff bracket and frees its parts. */
 void *BracketScreen_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        TeamSeriesMap_Destroy((u8 *)arg0 + 0x784, -1);
-        BracketScreen_DestroyMoves((u8 *)arg0 + 0x64, -1);
+        TeamSeriesMap_Destroy(((BracketScreen *)arg0)->obj784, -1);
+        BracketScreen_DestroyMoves(((BracketScreen *)arg0)->obj64, -1);
         BracketLines_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -1064,7 +1108,7 @@ void BracketScreen_HideBoxes(void *);
 /* Makes a team stand out in the bracket and in the list of the day. */
 void BracketScreen_BlinkTeam(void *arg0, int arg1) {
     BracketLines_BlinkTeam(arg0, arg1);
-    Bracket_BlinkTeam(*(void **)((u8 *)arg0 + 0x7B8), arg1);
+    Bracket_BlinkTeam(((void *)((BracketScreen *)arg0)->unk7B8), arg1);
 }
 
 /* Moves the box of results to the next game of the day. */
@@ -1101,9 +1145,9 @@ void BracketScreen_ShowSeries(u8 *arg0) {
         s32 a;
         a = Postseason_GetSeriesTeam((void *)i, 0);
         b = Postseason_GetSeriesTeam((void *)i, 1);
-        Bracket_SetTeams(*(u8 **)(arg0 + 0x7B8), i, a, b);
+        Bracket_SetTeams(((BracketScreen *)arg0)->unk7B8, i, a, b);
         if (i < 4) {
-            Bracket_ShowTeams(*(u8 **)(arg0 + 0x7B8), i, a, b);
+            Bracket_ShowTeams(((BracketScreen *)arg0)->unk7B8, i, a, b);
         }
     }
     for (k = 0; k < 7; k++) {
@@ -1114,11 +1158,11 @@ void BracketScreen_ShowSeries(u8 *arg0) {
             if (team == 0x2C) {
                 break;
             }
-            Bracket_ShowWins(*(u8 **)(arg0 + 0x7B8), k, team, n);
+            Bracket_ShowWins(((BracketScreen *)arg0)->unk7B8, k, team, n);
         }
         if (Postseason_CheckSeriesWinner(k) != 2) {
             n = Postseason_GetSeriesLoser(k);
-            Bracket_MarkWinner(*(u8 **)(arg0 + 0x7B8), k, Postseason_GetSeriesWinner(k), n);
+            Bracket_MarkWinner(((BracketScreen *)arg0)->unk7B8, k, Postseason_GetSeriesWinner(k), n);
         }
     }
     BracketScreen_ShowWins(arg0);
@@ -1152,7 +1196,7 @@ void BracketScreen_StartMoves(void *p) {
     u8 *self = (u8 *)p;
     s32 it[2];
     s32 end[2];
-    BracketMoveIter_Begin(it, (u32)(self + 0x64));
+    BracketMoveIter_Begin(it, (u32)(((BracketScreen *)self)->obj64));
     while (BracketMoveIter_End(end, self + 0x64), ((int(*)(void *, void *))BracketMoveIter_AreDifferent)(it, end)) {
         if (((E615088 *)BracketMoveIter_Get(it))->x8 > 5) {
             u8 side = 2;
@@ -1168,24 +1212,24 @@ void BracketScreen_StartMoves(void *p) {
                     break;
                 }
             }
-            Bracket_StartMove(*(void **)(self + 0x7B8), k, side, *(void **)(self + 0x7AC));
-            BracketPath_SetPicture(*(u8 **)(self + 0x7B0), Bracket_GetMovingPicture(*(void **)(self + 0x7B8)), k, side);
-            BracketPath_Start(*(u8 **)(self + 0x7B0));
+            Bracket_StartMove(((void *)((BracketScreen *)self)->unk7B8), k, side, ((BracketScreen *)self)->unk7AC);
+            BracketPath_SetPicture(((BracketScreen *)self)->unk7B0, Bracket_GetMovingPicture(((void *)((BracketScreen *)self)->unk7B8)), k, side);
+            BracketPath_Start(((BracketScreen *)self)->unk7B0);
         }
         if (((E615088 *)BracketMoveIter_Get(it))->xc < 8) {
             BracketLines_SetPath(self, ((E615088 *)BracketMoveIter_Get(it))->xc, ((E615088 *)BracketMoveIter_Get(it))->x10, ((E615088 *)BracketMoveIter_Get(it))->x14);
         }
         if (((E615088 *)BracketMoveIter_Get(it))->x18 != 0 && Node_GetAlpha(((E615088 *)BracketMoveIter_Get(it))->x18) > 0.0f) {
-            CALL615088(self + 0x79C, ((E615088 *)BracketMoveIter_Get(it))->x18);
+            CALL615088((u8 *)&((BracketScreen *)self)->unk79C, ((E615088 *)BracketMoveIter_Get(it))->x18);
         }
         if (((E615088 *)BracketMoveIter_Get(it))->x8 < 4) {
-            if (Bracket_GetTeamAlpha(*(u8 **)(self + 0x7B8), ((E615088 *)BracketMoveIter_Get(it))->x8, ((E615088 *)BracketMoveIter_Get(it))->x4) < 1.0f) {
-                CALL615088(self + 0x798, Bracket_GetTeamNode(*(u8 **)(self + 0x7B8), ((E615088 *)BracketMoveIter_Get(it))->x8, 0));
-                CALL615088(self + 0x798, Bracket_GetTeamNode(*(u8 **)(self + 0x7B8), ((E615088 *)BracketMoveIter_Get(it))->x8, 1));
+            if (Bracket_GetTeamAlpha(((BracketScreen *)self)->unk7B8, ((E615088 *)BracketMoveIter_Get(it))->x8, ((E615088 *)BracketMoveIter_Get(it))->x4) < 1.0f) {
+                CALL615088((u8 *)&((BracketScreen *)self)->unk798, Bracket_GetTeamNode(((BracketScreen *)self)->unk7B8, ((E615088 *)BracketMoveIter_Get(it))->x8, 0));
+                CALL615088((u8 *)&((BracketScreen *)self)->unk798, Bracket_GetTeamNode(((BracketScreen *)self)->unk7B8, ((E615088 *)BracketMoveIter_Get(it))->x8, 1));
             }
-            Bracket_ShowSeriesTeams(*(u8 **)(self + 0x7B8), ((E615088 *)BracketMoveIter_Get(it))->x8, 1);
+            Bracket_ShowSeriesTeams(((BracketScreen *)self)->unk7B8, ((E615088 *)BracketMoveIter_Get(it))->x8, 1);
         }
-        Bracket_SelectSeries(*(u8 **)(self + 0x7B8), ((E615088 *)BracketMoveIter_Get(it))->x8);
+        Bracket_SelectSeries(((BracketScreen *)self)->unk7B8, ((E615088 *)BracketMoveIter_Get(it))->x8);
         BracketMoveIter_Next(it);
     }
 }
@@ -1248,13 +1292,13 @@ int BracketScreen_AreMovesRunning(u8 *arg0) {
     int ret = 0;
     s32 it[2];
     s32 end[2];
-    for (BracketMoveIter_Begin(it, (u32)(arg0 + 0x64)); BracketMoveIter_End(end, arg0 + 0x64), BracketMoveIter_AreDifferent(it, end); BracketMoveIter_Next(it)) {
+    for (BracketMoveIter_Begin(it, (u32)(((BracketScreen *)arg0)->obj64)); BracketMoveIter_End(end, arg0 + 0x64), BracketMoveIter_AreDifferent(it, end); BracketMoveIter_Next(it)) {
         u32 *node = BracketMoveIter_Get(it);
         if (node[3] < 8 && BracketLines_UpdateLine(arg0, ((u32 *)BracketMoveIter_Get(it))[3])) {
             ret = 1;
         }
     }
-    if (BracketPath_Update(*(void **)(arg0 + 0x7b0))) {
+    if (BracketPath_Update(((void *)((BracketScreen *)arg0)->unk7B0))) {
         ret = 1;
     }
     if (ret == 0) {
@@ -1278,8 +1322,8 @@ extern void BracketScreen_StartSimulation(u8 *arg0);
 #pragma dont_inline on
 /* Shows the sign of the simulation and waits for it. */
 void BracketScreen_StartSimulation(u8 *arg0) {
-    TodayParksPanel_Step(*(void **)(arg0 + 0x794));
-    DaySimulator_SetActive(*(void **)(arg0 + 0x7EC), 0);
+    TodayParksPanel_Step(((BracketScreen *)arg0)->unk794);
+    DaySimulator_SetActive(((BracketScreen *)arg0)->unk7EC, 0);
     *(struct Rod12_6155 *)(arg0 + 0x58) = (*(struct Rod12_6155 *)lbl_1_data_15542C);
 }
 #pragma dont_inline reset
@@ -1292,8 +1336,8 @@ void DaySimulator_SetActive(void *arg0, u8 arg1) {
 
 /* Waits for the sign of the simulation to end. */
 void BracketScreen_WaitSimulation(void *arg0) {
-    if (TodayParksPanel_IsFadeDone(*(void **)((u8 *)arg0 + 0x794))) {
-        DaySimulator_SetActive(*(void **)((u8 *)arg0 + 0x7EC), 1);
+    if (TodayParksPanel_IsFadeDone(((BracketScreen *)arg0)->unk794)) {
+        DaySimulator_SetActive(((BracketScreen *)arg0)->unk7EC, 1);
         *(struct Rod12_6155 *)((u8 *)arg0 + 0x58) = (*(struct Rod12_6155 *)lbl_1_data_155438);
     }
 }
@@ -1309,9 +1353,9 @@ void BracketScreen_ShowTodayResults(u8 *arg0) {
     void *q;
     id = Season_GetToday();
     arg0[0x7FD] = 1;
-    for (i = 0; i < lbl_1_rodata_3EF20[*(s32 *)(arg0 + 0x7F4)]; i++) {
+    for (i = 0; i < lbl_1_rodata_3EF20[((BracketScreen *)arg0)->unk7F4]; i++) {
         p = Schedule_GetSlot((void *)id, i);
-        q = *(void **)(arg0 + *(s32 *)(arg0 + 0x7F4) * 16 + i * 4 + 0x7BC);
+        q = *(void **)(arg0 + ((BracketScreen *)arg0)->unk7F4 * 16 + i * 4 + 0x7BC);
         if (Schedule_HasGame(p) != 0 && Schedule_IsGameState(p, 2) != 0) {
             ScoreLine_ShowResult(q, (u8)Schedule_GetScore(p, 0), (u8)Schedule_GetScore(p, 1));
             fn_1_5F605C(q, 1);
@@ -1337,32 +1381,32 @@ int BracketScreen_ShowGameResult(void *self_, s32 team) {
     s32 kind;
     s32 k;
     s32 n;
-    *(s32 *)(self + 0x7F8) = team;
-    h = (s32)Schedule_GetSlot((void *)Season_GetToday(), *(s32 *)(self + 0x7F8));
+    ((BracketScreen *)self)->unk7F8 = team;
+    h = (s32)Schedule_GetSlot((void *)Season_GetToday(), ((BracketScreen *)self)->unk7F8);
     kind = (u8)Schedule_GetScore(h, 1);
     k = (u8)Schedule_GetScore(h, 0);
-    ScoreLine_ShowResult(((s32 (*)[4])(self + 0x7BC))[*(s32 *)(self + 0x7F4)][*(s32 *)(self + 0x7F8)], k, kind);
-    n = *(s32 *)(self + 0x7F8) + lbl_1_rodata_3EF2C[*(s32 *)(self + 0x7F4)];
+    ScoreLine_ShowResult(((s32 (*)[4])(((BracketScreen *)self)->obj7BC))[((BracketScreen *)self)->unk7F4][((BracketScreen *)self)->unk7F8], k, kind);
+    n = ((BracketScreen *)self)->unk7F8 + lbl_1_rodata_3EF2C[((BracketScreen *)self)->unk7F4];
     kind = Postseason_GetWins(n, Postseason_GetTeamSide(n, Schedule_GetWinnerTeam(h)));
-    Bracket_ShowWins(*(u8 **)(self + 0x7B8), n, Schedule_GetWinnerTeam(h), kind);
+    Bracket_ShowWins(((BracketScreen *)self)->unk7B8, n, Schedule_GetWinnerTeam(h), kind);
     kind = Postseason_CheckSeriesWinner(n);
     if (kind != 2) {
-        Bracket_MarkWinner(*(u8 **)(self + 0x7B8), n, Schedule_GetWinnerTeam(h), Schedule_GetLoserTeam(h));
+        Bracket_MarkWinner(((BracketScreen *)self)->unk7B8, n, Schedule_GetWinnerTeam(h), Schedule_GetLoserTeam(h));
     r.a = Schedule_GetWinnerTeam(h);
     r.b = kind;
     r.c = n;
-    r.f = r.e = *(s32 *)(self + 0x7F4) + 1;
+    r.f = r.e = ((BracketScreen *)self)->unk7F4 + 1;
     r.d = BracketLines_FindTeam(self, (void *)Postseason_GetSeriesWinner(n));
-    r.g = ((s32 (*)[4])(self + 0x7BC))[*(s32 *)(self + 0x7F4)][*(s32 *)(self + 0x7F8)];
+    r.g = ((s32 (*)[4])(self + 0x7BC))[((BracketScreen *)self)->unk7F4][((BracketScreen *)self)->unk7F8];
     if (n == 6) r.d = 8;
-    ((void (*)(void *, void *))BracketMoveList_Push)(self + 0x64, &r);
-    TeamSeriesMap_Find(&it, self + 0x784, &r);
-    if (*(s32 *)(self + 0x7F4) == 0) {
+    ((void (*)(void *, void *))BracketMoveList_Push)(((BracketScreen *)self)->obj64, &r);
+    TeamSeriesMap_Find(&it, ((BracketScreen *)self)->obj784, &r);
+    if (((BracketScreen *)self)->unk7F4 == 0) {
         fn_1_61336C(*(s32 *)(TeamSeriesMapIter_GetNode(&it) + 4));
-    } else if (*(s32 *)(self + 0x7F4) <= 2) {
+    } else if (((BracketScreen *)self)->unk7F4 <= 2) {
         fn_1_61336C(*(s32 *)(TeamSeriesMapIter_GetNode(&it) + 4));
     }
-    Bracket_BlinkTeam(*(void **)(self + 0x7B8), Schedule_GetLoserTeam(h));
+    Bracket_BlinkTeam(((void *)((BracketScreen *)self)->unk7B8), Schedule_GetLoserTeam(h));
     BracketLines_BlinkWinner(self, Schedule_GetLoserTeam(h));
     }
 }
@@ -1498,10 +1542,10 @@ extern "C" void BracketScreen_StartFades(L615BA4Obj *arg0) {
 /* Tells whether the first pair of fades has ended. */
 s32 BracketScreen_IsFirstFadeDone(u8 *arg0) {
     s32 r = 1;
-    if (((struct VCls615 *)*(void **)(arg0 + 0x798))->vf1C() == 0) {
+    if (((struct VCls615 *)((BracketScreen *)arg0)->unk798)->vf1C() == 0) {
         r = 0;
     }
-    if (((struct VCls615 *)*(void **)(arg0 + 0x79C))->vf1C() == 0) {
+    if (((struct VCls615 *)((BracketScreen *)arg0)->unk79C)->vf1C() == 0) {
         r = 0;
     }
     return r;
@@ -1510,17 +1554,17 @@ s32 BracketScreen_IsFirstFadeDone(u8 *arg0) {
 /* Tells whether the second pair of fades has ended. */
 s32 BracketScreen_IsSecondFadeDone(u8 *arg0) {
     s32 r = 1;
-    if (((struct VCls615 *)*(void **)(arg0 + 0x7A0))->vf1C() == 0) {
+    if (((struct VCls615 *)((BracketScreen *)arg0)->unk7A0)->vf1C() == 0) {
         r = 0;
     }
-    if (((struct VCls615 *)*(void **)(arg0 + 0x7A4))->vf1C() == 0) {
+    if (((struct VCls615 *)((BracketScreen *)arg0)->unk7A4)->vf1C() == 0) {
         r = 0;
     }
     return r;
 }
 
 void BracketScreen_BeginDay(u8 *arg0) {
-    *(s32 *)(arg0 + 0x7F8) = 0;
+    ((BracketScreen *)arg0)->unk7F8 = 0;
     BracketScreen_StartDay(arg0);
 }
 
@@ -1546,7 +1590,7 @@ extern void BracketScreen_RefreshSeries(u8 *arg0);
 extern void BracketScreen_ShowWins(u8 *arg0);
 /* Refreshes the bracket if the postseason is on. */
 void BracketScreen_RefreshBracket(u8 *arg0) {
-    if (*(s32 *)(arg0 + 0x7F4) != 3) {
+    if (((BracketScreen *)arg0)->unk7F4 != 3) {
         BracketScreen_RefreshSeries(arg0);
         BracketScreen_ShowWins(arg0);
     }
@@ -1559,7 +1603,7 @@ void BracketScreen_Refresh(u8 *arg0, s32 arg1) {
         BracketScreen_ShowBoxes(arg0);
         BracketScreen_RefreshBracket(arg0);
     }
-    *(arg0 + 0x7FE) = 1;
+    *(((BracketScreen *)arg0)->obj7FE) = 1;
 }
 
 #pragma cplusplus on
@@ -1606,11 +1650,11 @@ extern "C" void BracketScreen_SkipSimulation(L615Obj *arg0) {
 
 #pragma inline_depth(8)
 s32 BracketScreen_IsSimulatorIdle(u8 *arg0) {
-    return !((BOOL (*)(u8 *))DaySimulator_IsRunning)(*(u8 **)(arg0 + 0x7ec));
+    return !((BOOL (*)(u8 *))DaySimulator_IsRunning)(((u8 *)((BracketScreen *)arg0)->unk7EC));
 }
 #pragma dont_inline reset
 u32 BracketScreen_AreSimulatedGamesDone(u8 *arg0) {
-    return ((u32 (*)(u8 *))DaySimulator_AreGamesDone)(*(u8 **)(arg0 + 0x7ec));
+    return ((u32 (*)(u8 *))DaySimulator_AreGamesDone)(((u8 *)((BracketScreen *)arg0)->unk7EC));
 }
 
 extern s32 Season_GetWeekday(void *);
@@ -1654,7 +1698,7 @@ extern "C" s32 BracketScreen_StartDay(void *arg0) {
         || Season_IsEventDay(Season_GetCalendar(), 12, Season_GetToday()) != 0) {
         BracketScreen_PlaceTeams(arg0);
     }
-    if (*(s32 *)((u8 *)arg0 + 0x7F4) == 3) {
+    if (((BracketScreen *)arg0)->unk7F4 == 3) {
         return 1;
     }
     if (Season_IsEventDay(Season_GetCalendar(), 0, Season_GetToday()) != 0 && PlayoffSkipMenu_IsTodayUnplayed() != 0) {
@@ -1665,7 +1709,7 @@ extern "C" s32 BracketScreen_StartDay(void *arg0) {
             msg.unk18 = 0;
             msg.unk10 = 0;
             msg.unk14 = 0;
-            ((void (*)(void *, void *))BracketMoveList_Push)((u8 *)arg0 + 0x64, &msg);
+            ((void (*)(void *, void *))BracketMoveList_Push)(((BracketScreen *)arg0)->obj64, &msg);
         }
         BracketScreen_StartMoves(arg0);
         return 0;
@@ -1686,11 +1730,11 @@ void BracketScreen_ShowWins(u8 *arg0) {
     u32 b = Season_GetEventDate(Season_GetCalendar(), 5);
     u32 c = Season_GetEventDate(Season_GetCalendar(), 12);
     if (Season_GetToday() >= c) {
-        Bracket_ShowAllWins(*(s32 *)(arg0 + 0x7b8));
+        Bracket_ShowAllWins(*(s32 *)((u8 *)&((BracketScreen *)arg0)->unk7B8));
     } else if (Season_GetToday() >= b) {
-        Bracket_ShowChampionshipWins(*(s32 *)(arg0 + 0x7b8));
+        Bracket_ShowChampionshipWins(*(s32 *)((u8 *)&((BracketScreen *)arg0)->unk7B8));
     } else if (Season_GetToday() >= a) {
-        Bracket_ShowFirstRoundWins(*(s32 *)(arg0 + 0x7b8));
+        Bracket_ShowFirstRoundWins(*(s32 *)((u8 *)&((BracketScreen *)arg0)->unk7B8));
     }
 }
 
@@ -1699,13 +1743,13 @@ void BracketScreen_ShowWins(u8 *arg0) {
 void BracketScreen_ShowWholeBracket(u8 *arg0) {
     u32 i;
     for (i = 0; i < 4; i++) {
-        if (((f32 (*)(u8 *, s32, s32))Bracket_GetTeamAlpha)(*(u8 **)(arg0 + 0x7B8), i, 0) < 1.0f) {
-            ((struct V616200 *)*(void **)(arg0 + 0x7A0))->vf18(((void *(*)(u8 *, s32, s32))Bracket_GetTeamNode)(*(u8 **)(arg0 + 0x7B8), i, 0));
-            ((struct V616200 *)*(void **)(arg0 + 0x7A0))->vf18(((void *(*)(u8 *, s32, s32))Bracket_GetTeamNode)(*(u8 **)(arg0 + 0x7B8), i, 1));
+        if (((f32 (*)(u8 *, s32, s32))Bracket_GetTeamAlpha)(((BracketScreen *)arg0)->unk7B8, i, 0) < 1.0f) {
+            ((struct V616200 *)((BracketScreen *)arg0)->unk7A0)->vf18(((void *(*)(u8 *, s32, s32))Bracket_GetTeamNode)(((BracketScreen *)arg0)->unk7B8, i, 0));
+            ((struct V616200 *)((BracketScreen *)arg0)->unk7A0)->vf18(((void *(*)(u8 *, s32, s32))Bracket_GetTeamNode)(((BracketScreen *)arg0)->unk7B8, i, 1));
         }
     }
-    Bracket_ShowQualified(*(u8 **)(arg0 + 0x7B8), 1);
-    Bracket_SelectAll(*(u8 **)(arg0 + 0x7B8), 1);
+    Bracket_ShowQualified(((BracketScreen *)arg0)->unk7B8, 1);
+    Bracket_SelectAll(((BracketScreen *)arg0)->unk7B8, 1);
 }
 #pragma dont_inline reset
 #pragma cplusplus on
@@ -1801,16 +1845,16 @@ void BracketScreen_PlaceTeams(void *self) {
     s32 b;
     s32 j;
 
-    for (i = 0; i < lbl_1_rodata_3EF20[*(s32 *)(arg0 + 0x7F4)]; i++) {
-        n = i + lbl_1_rodata_3EF2C[*(s32 *)(arg0 + 0x7F4)];
+    for (i = 0; i < lbl_1_rodata_3EF20[((BracketScreen *)arg0)->unk7F4]; i++) {
+        n = i + lbl_1_rodata_3EF2C[((BracketScreen *)arg0)->unk7F4];
         a = Postseason_GetSeriesTeam((void *)n, 0);
         b = Postseason_GetSeriesTeam((void *)n, 1);
         if (n < 3) {
-            Bracket_SetTeams(*(u8 **)(arg0 + 0x7B8), n, a, b);
+            Bracket_SetTeams(((BracketScreen *)arg0)->unk7B8, n, a, b);
         }
         if (a != 0x2C && b != 0x2C && n <= 3) {
-            Bracket_ShowSeriesTeams(*(u8 **)(arg0 + 0x7B8), n, 1);
-            Bracket_ShowTeams(*(u8 **)(arg0 + 0x7B8), n, a, b);
+            Bracket_ShowSeriesTeams(((BracketScreen *)arg0)->unk7B8, n, 1);
+            Bracket_ShowTeams(((BracketScreen *)arg0)->unk7B8, n, a, b);
         }
     }
     for (j = 0; j < 4; j++) {
@@ -1834,17 +1878,17 @@ void BracketScreen_ShowOpenSeries(u8 *arg0) {
     u32 i;
     for (i = 0; i < 4; i++) {
         if (Postseason_IsSeriesClosed(i) == 0) {
-            if (((f32 (*)(u8 *, s32, s32))Bracket_GetTeamAlpha)(*(u8 **)(arg0 + 0x7B8), i, 0) > 0.0f) {
-                ((struct V616200 *)*(void **)(arg0 + 0x7A4))->vf18(((void *(*)(u8 *, s32, s32))Bracket_GetTeamNode)(*(u8 **)(arg0 + 0x7B8), i, 0));
-                ((struct V616200 *)*(void **)(arg0 + 0x7A4))->vf18(((void *(*)(u8 *, s32, s32))Bracket_GetTeamNode)(*(u8 **)(arg0 + 0x7B8), i, 1));
+            if (((f32 (*)(u8 *, s32, s32))Bracket_GetTeamAlpha)(((BracketScreen *)arg0)->unk7B8, i, 0) > 0.0f) {
+                ((struct V616200 *)((BracketScreen *)arg0)->unk7A4)->vf18(((void *(*)(u8 *, s32, s32))Bracket_GetTeamNode)(((BracketScreen *)arg0)->unk7B8, i, 0));
+                ((struct V616200 *)((BracketScreen *)arg0)->unk7A4)->vf18(((void *(*)(u8 *, s32, s32))Bracket_GetTeamNode)(((BracketScreen *)arg0)->unk7B8, i, 1));
             }
         } else {
-            if (((f32 (*)(u8 *, s32, s32))Bracket_GetTeamAlpha)(*(u8 **)(arg0 + 0x7B8), i, 0) < 1.0f) {
-                ((struct V616200 *)*(void **)(arg0 + 0x7A0))->vf18(((void *(*)(u8 *, s32, s32))Bracket_GetTeamNode)(*(u8 **)(arg0 + 0x7B8), i, 0));
-                ((struct V616200 *)*(void **)(arg0 + 0x7A0))->vf18(((void *(*)(u8 *, s32, s32))Bracket_GetTeamNode)(*(u8 **)(arg0 + 0x7B8), i, 1));
+            if (((f32 (*)(u8 *, s32, s32))Bracket_GetTeamAlpha)(((BracketScreen *)arg0)->unk7B8, i, 0) < 1.0f) {
+                ((struct V616200 *)((BracketScreen *)arg0)->unk7A0)->vf18(((void *(*)(u8 *, s32, s32))Bracket_GetTeamNode)(((BracketScreen *)arg0)->unk7B8, i, 0));
+                ((struct V616200 *)((BracketScreen *)arg0)->unk7A0)->vf18(((void *(*)(u8 *, s32, s32))Bracket_GetTeamNode)(((BracketScreen *)arg0)->unk7B8, i, 1));
             }
-            Bracket_ShowSeriesTeams(*(u8 **)(arg0 + 0x7B8), i, 1);
-            Bracket_SelectSeries(*(u8 **)(arg0 + 0x7B8), i);
+            Bracket_ShowSeriesTeams(((BracketScreen *)arg0)->unk7B8, i, 1);
+            Bracket_SelectSeries(((BracketScreen *)arg0)->unk7B8, i);
         }
     }
 }
@@ -1859,16 +1903,16 @@ void BracketScreen_PlaceAllWins(u8 *arg0) {
     u32 i;
     for (i = 0; i < 7; i++) {
         if (arg0[0x7fd] != 0) {
-            Bracket_PlaceWins(*(u8 **)(arg0 + 0x7b8), i, 1);
+            Bracket_PlaceWins(((BracketScreen *)arg0)->unk7B8, i, 1);
         } else {
-            Bracket_PlaceWins(*(u8 **)(arg0 + 0x7b8), i, Postseason_IsSeriesClosed(i));
+            Bracket_PlaceWins(((BracketScreen *)arg0)->unk7B8, i, Postseason_IsSeriesClosed(i));
         }
     }
 }
 #pragma dont_inline reset
 
 void BracketScreen_ShowStopMark(char *arg0) {
-    BracketDatePanel_ShowStopMark(*(s32 *)(arg0 + 0x7f0));
+    BracketDatePanel_ShowStopMark(((BracketScreen *)arg0)->unk7F0);
 }
 
 extern void DaySimulator_AddMark(s32, s32);
@@ -1878,7 +1922,7 @@ void BracketScreen_AddSimulatorMarks(u8 *arg0, void *arg1_) {
     if (arg0[0x7fc] == 0) {
         return;
     }
-    DaySimulator_AddMark(*(s32 *)(arg0 + 0x7ec), arg1);
+    DaySimulator_AddMark(*(s32 *)((u8 *)&((BracketScreen *)arg0)->unk7EC), arg1);
 }
 void DaySimulator_AddMark(s32 arg0, s32 arg1) {
     *(s32 *)(arg0 + 0x38) |= arg1;
@@ -1915,13 +1959,22 @@ void TeamSeriesMap_Find(void *arg0, void *arg1, void *arg2) {
 extern void *lbl_1_data_155488[];
 void *BracketMoveStore_Create(void *);
 void *BracketMoveChunk_Create(void *);
+typedef struct BracketMoveStore {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ u8 obj10[0x4];
+    /* 0014 */ void *unk14;
+    /* 0018 */ void *unk18;
+} BracketMoveStore;
 void *BracketMoveStore_Create(void *arg0) {
     u32 *fields = (u32 *)arg0;
     fields[0] = (u32)((u8 *)lbl_1_data_155488);
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    BracketMoveChunk_Create((char *)arg0 + 0x10);
+    BracketMoveChunk_Create(((BracketMoveStore *)arg0)->obj10);
     return arg0;
 }
 
@@ -1931,19 +1984,19 @@ void *BracketMoveStore_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_155488);
         BracketMoveStore_Clear(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        BracketMoveChunk_Destroy((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((BracketMoveStore *)arg0)->unk18) + 4) = 0;
+        *(int *)((u8 *)&((BracketMoveStore *)arg0)->unk18) = 0;
+        BracketMoveChunk_Destroy(((BracketMoveStore *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
 }
 
 int BracketMoveStore_Push(void *arg0) {
-    BracketMove_Copy((char *)*(void **)((char *)arg0 + 0x18) + *(s32 *)((char *)arg0 + 0xc) * 0x1c + 12);
-    *(s32 *)((char *)arg0 + 4) += 1;
-    *(s32 *)((char *)arg0 + 0xc) += 1;
-    if (*(s32 *)((char *)arg0 + 0xc) >= 0x40) {
+    BracketMove_Copy((char *)((BracketMoveStore *)arg0)->unk18 + ((BracketMoveStore *)arg0)->unkC * 0x1c + 12);
+    ((BracketMoveStore *)arg0)->unk4 += 1;
+    ((BracketMoveStore *)arg0)->unkC += 1;
+    if (((BracketMoveStore *)arg0)->unkC >= 0x40) {
         BracketMoveStore_AddChunk(arg0);
     }
     return 1;
@@ -1952,7 +2005,7 @@ int BracketMoveStore_Push(void *arg0) {
 void *BracketMoveStore_GetAt(void *arg0, void *arg1) {
     u32 count = (u32)arg1 >> 6;
     u32 index = (u32)arg1 & 0x3F;
-    void *node = (char *)arg0 + 0x10;
+    void *node = ((BracketMoveStore *)arg0)->obj10;
     u32 i;
     for (i = 0; i < count; i++) {
         node = *(void **)((char *)node + 4);
@@ -1967,17 +2020,17 @@ int BracketMoveStore_GetCount(int* arg0) {
 #pragma cplusplus on
 extern "C" int BracketMoveStore_Clear(void *arg0) {
     VObj610A34 *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(VObj610A34 **)((char *)arg0 + 0x14);
+    *(s32 *)(((char *)((BracketMoveStore *)arg0)->unk18) + 4) = 0;
+    *(s32 *)((u8 *)&((BracketMoveStore *)arg0)->unk18) = 0;
+    p = ((VObj610A34 *)((BracketMoveStore *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((BracketMoveStore *)arg0)->unk18 = ((BracketMoveStore *)arg0)->obj10;
+    ((BracketMoveStore *)arg0)->unk14 = ((BracketMoveStore *)arg0)->obj10;
+    ((BracketMoveStore *)arg0)->unk4 = 0;
+    ((BracketMoveStore *)arg0)->unk8 = 1;
+    ((BracketMoveStore *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -1991,12 +2044,12 @@ int BracketMoveStore_AddChunk(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)node + 8) = ((BracketMoveStore *)arg0)->unk18;
+    *(void **)((char *)node + 4) = ((BracketMoveStore *)arg0)->obj10;
+    *(void **)((char *)((BracketMoveStore *)arg0)->unk18 + 4) = node;
+    ((BracketMoveStore *)arg0)->unk18 = node;
+    ((BracketMoveStore *)arg0)->unk8 += 1;
+    ((BracketMoveStore *)arg0)->unkC = 0;
     return 1;
 }
 
@@ -2916,10 +2969,18 @@ void *Postseason_BreakTieByRecords(void *x) {
 #pragma use_lmw_stmw reset
 #pragma dont_inline reset
 
+typedef struct TieList {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ u8 obj4[0x4];
+    /* 0008 */ ListNode *unk8;
+    /* 000C */ int unkC;
+    /* 0010 */ u8 pad10[0x28];
+    /* 0038 */ int unk38;
+} TieList;
 void *TieList_Create(void *arg0) {
     *(void **)arg0 = ((unsigned int *)lbl_1_data_155518);
-    TieNode_CreateSentinel((char *)arg0 + 4);
-    *(int *)((char *)arg0 + 0x38) = 0;
+    TieNode_CreateSentinel(((TieList *)arg0)->obj4);
+    ((TieList *)arg0)->unk38 = 0;
     return arg0;
 }
 
@@ -2962,9 +3023,9 @@ void *TieList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((unsigned int *)lbl_1_data_155518);
         TieList_Clear(arg0);
-        *(int *)((char *)arg0 + 8) = 0;
-        *(int *)((char *)arg0 + 0xc) = 0;
-        TieNode_Destroy((s32)((char *)arg0 + 4), -1);
+        *(int *)((u8 *)&((TieList *)arg0)->unk8) = 0;
+        ((TieList *)arg0)->unkC = 0;
+        TieNode_Destroy((s32)(((TieList *)arg0)->obj4), -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -2989,15 +3050,15 @@ void TieListIter_Init(int* arg0, int arg1);
 class L618B44Del { public: virtual ~L618B44Del(); };
 
 void TieList_RemoveLast(void *arg0) {
-    ListNode *node = *(ListNode **)((char *)arg0 + 8);
-    node->next->prev = (ListNode *)((char *)arg0 + 4);
-    *(ListNode **)((char *)arg0 + 8) = (*(ListNode **)((char *)arg0 + 8))->next;
-    if (node != (ListNode *)((char *)arg0 + 4)) {
+    ListNode *node = ((TieList *)arg0)->unk8;
+    node->next->prev = (ListNode *)(((TieList *)arg0)->obj4);
+    ((TieList *)arg0)->unk8 = (((TieList *)arg0)->unk8)->next;
+    if (node != (ListNode *)(((TieList *)arg0)->obj4)) {
         node->prev = 0;
         node->next = 0;
         delete (L618B44Del *)node;
     }
-    (*(int *)((char *)arg0 + 0x38))--;
+    (((TieList *)arg0)->unk38)--;
 }
 #pragma cplusplus reset
 
@@ -3030,11 +3091,11 @@ void TieList_Append(void *arg0, void *__restrict arg1) {
         e.w[9] = a9;
         node = ((void *(*)(void *, void *))TieNode_Create)(node, &e);
     }
-    *(void **)((char *)node + 4) = *(void **)((char *)arg0 + 8);
-    *(void **)((char *)node + 8) = (char *)arg0 + 4;
-    *(void **)(*(char **)((char *)arg0 + 8) + 8) = node;
-    *(void **)((char *)arg0 + 8) = node;
-    *(u32 *)((char *)arg0 + 0x38) += 1;
+    *(void **)((char *)node + 4) = ((void *)((TieList *)arg0)->unk8);
+    *(void **)((char *)node + 8) = ((TieList *)arg0)->obj4;
+    *(void **)(((char *)((TieList *)arg0)->unk8) + 8) = node;
+    *(void **)((u8 *)&((TieList *)arg0)->unk8) = node;
+    *(u32 *)((u8 *)&((TieList *)arg0)->unk38) += 1;
 }
 #pragma ppc_iro_level reset
 
@@ -3109,7 +3170,7 @@ void TieListIter_Assign(s32 *arg0, s32 *arg1) {
 }
 
 s32 TieList_GetCount(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x38);
+    return ((s32)((TieList *)arg0)->unk38);
 }
 #pragma dont_inline on
 typedef struct { s32 pad[3]; s32 v[7]; } R618DE0;
@@ -3176,7 +3237,7 @@ extern u32 lbl_1_bss_20850[];
 #pragma cplusplus on
 extern "C" void *TieList_GetFirst(void *arg0) {
     T618D50Obj *node = M2C_FIELD(arg0, T618D50Obj **, 0xC);
-    if (node != (T618D50Obj *)((char *)arg0 + 4)) {
+    if (node != (T618D50Obj *)(((TieList *)arg0)->obj4)) {
         return node->vf14();
     }
     return ((u8 *)lbl_1_bss_20850);
@@ -3196,8 +3257,8 @@ public:
     virtual void *vf14();
 };
 extern "C" void *TieList_GetLast(u8 *arg0) {
-    L619020_Cls *obj = *(L619020_Cls **)(arg0 + 8);
-    if (obj != (L619020_Cls *)(arg0 + 4)) {
+    L619020_Cls *obj = ((L619020_Cls *)((TieList *)arg0)->unk8);
+    if (obj != (L619020_Cls *)(((TieList *)arg0)->obj4)) {
         return obj->vf14();
     }
     return ((u8 *)lbl_1_bss_20850);

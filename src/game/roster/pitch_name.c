@@ -19,7 +19,13 @@
 
 /* Pitch Count: 0x160 bytes. */
 typedef struct PitchCount {
-    u8 pad0[0x14C];
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ void *unk38;
+    /* 003C */ u8 pad3C[0x4];
+    /* 0040 */ u8 obj40[0x100];
+    /* 0140 */ void *unk140;
+    /* 0144 */ void *unk144;
+    /* 0148 */ void *unk148;
     /* 14C */ f32 unk14C;
     u8 pad150[0x4];
     /* 154 */ f32 unk154;
@@ -118,19 +124,32 @@ extern "C" void *PitchName_New(s32 arg0, u8 arg1) {
 }
 #pragma cplusplus reset
 
+typedef struct PitchName {
+    /* 0000 */ u8 pad0[0x10];
+    /* 0010 */ void *unk10;
+    /* 0014 */ u8 pad14[0xC];
+    /* 0020 */ u8 obj20[0x40];
+    /* 0060 */ f32 unk60;
+    /* 0064 */ f32 unk64;
+    /* 0068 */ u8 pad68[0xB8];
+    /* 0120 */ f32 unk120;
+    /* 0124 */ f32 unk124;
+    /* 0128 */ u8 pad128[0xA];
+    /* 0132 */ u16 unk132;
+} PitchName;
 #pragma cplusplus on
 /* Frees the label with the name of the pitch. */
 extern "C" void *PitchName_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        VCallObj89274 *obj = *(VCallObj89274 **)((u8 *)arg0 + 0x10);
+        VCallObj89274 *obj = ((VCallObj89274 *)((PitchName *)arg0)->unk10);
         *(void **)arg0 = ((u8 *)lbl_1_data_9420);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(void **)((u8 *)arg0 + 0x10) = 0;
+            ((PitchName *)arg0)->unk10 = 0;
         }
-        Picture_Destroy((u8 *)arg0 + 0x20, -1);
+        Picture_Destroy(((PitchName *)arg0)->obj20, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -260,18 +279,18 @@ void *PitchCount_Create(void *arg0);
 /* Centres the name of the pitch at a place of the screen. */
 void PitchName_SetPos(u8 *arg0, f32 arg1, f32 arg2) {
     f32 offset;
-    *(f32 *)(arg0 + 0x120) = arg1;
-    *(f32 *)(arg0 + 0x124) = arg2;
-    offset = 0.5f * (f32)*(u16 *)(arg0 + 0x132);
-    *(f32 *)(arg0 + 0x60) = *(f32 *)(arg0 + 0x120) - offset;
-    *(f32 *)(arg0 + 0x64) = *(f32 *)(arg0 + 0x124);
+    ((PitchName *)arg0)->unk120 = arg1;
+    ((PitchName *)arg0)->unk124 = arg2;
+    offset = 0.5f * (f32)((PitchName *)arg0)->unk132;
+    ((PitchName *)arg0)->unk60 = ((PitchName *)arg0)->unk120 - offset;
+    ((PitchName *)arg0)->unk64 = ((PitchName *)arg0)->unk124;
 }
 
 #pragma cplusplus on
 #pragma dont_inline on
 /* Shows or hides the name of the pitch. */
 extern "C" void PitchName_SetVisible(void *arg0, int arg1) {
-    ((VCallObj96324 *)((char *)arg0 + 0x20))->vf10();
+    ((VCallObj96324 *)(((PitchName *)arg0)->obj20))->vf10();
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -293,7 +312,7 @@ void *PitchCount_New(void *arg0, void *arg1) {
 void *PitchCount_Create(void *arg0) {
     u32 *f = (u32 *)arg0;
     UpdateTask_Create(arg0);
-    f[0] = (u32)((u8 *)lbl_1_data_9430); f[0xE] = 0; Picture_Create((char *)arg0 + 0x40);
+    f[0] = (u32)((u8 *)lbl_1_data_9430); f[0xE] = 0; Picture_Create(((PitchCount *)arg0)->obj40);
     f[0x50] = 0; f[0x51] = 0; f[0x52] = 0;
     return arg0;
 }
@@ -321,16 +340,16 @@ extern "C" void *PitchCount_Destroy(void *arg0, int arg1) {
                 }
             }
         }
-        obj = *(VCallObj89274 **)(self + 0x38);
+        obj = ((VCallObj89274 *)((PitchCount *)self)->unk38);
         if (obj != 0) {
             if (obj != 0) {
                 if (obj != 0) {
                     obj->vf08(1);
                 }
-                *(void **)(self + 0x38) = 0;
+                ((PitchCount *)self)->unk38 = 0;
             }
         }
-        Picture_Destroy(self + 0x40, -1);
+        Picture_Destroy(((PitchCount *)self)->obj40, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -343,10 +362,10 @@ extern "C" void *PitchCount_Destroy(void *arg0, int arg1) {
 void PitchCount_UpdatePlace(u8 *arg0) {
     u8 mode = gAtBat[0x375D8];
     if ((u8)(mode + 0xFF) <= 1) {
-        Pane_SetX(arg0 + 0x40, ((PitchCount *)arg0)->unk14C);
+        Pane_SetX(((PitchCount *)arg0)->obj40, ((PitchCount *)arg0)->unk14C);
         Pane_SetY(arg0 + 0x40, ((PitchCount *)arg0)->unk154);
     } else {
-        Pane_SetX(arg0 + 0x40, *(f32 *)(arg0 + gMatch->leftBatter * 4 + 0x14C));
+        Pane_SetX(((PitchCount *)arg0)->obj40, *(f32 *)(arg0 + gMatch->leftBatter * 4 + 0x14C));
         Pane_SetY(arg0 + 0x40, *(f32 *)(arg0 + gMatch->leftBatter * 4 + 0x154));
     }
 }
@@ -355,20 +374,20 @@ void PitchCount_UpdatePlace(u8 *arg0) {
 /* Shows the pitches thrown, strikes and balls apart, or hides the panel. */
 extern "C" void PitchCount_Show(void *arg0, s32 arg1) {
     u8 *self = (u8 *)arg0;
-    ((VCallObj96324 *)(self + 0x40))->vf10();
+    ((VCallObj96324 *)(((PitchCount *)self)->obj40))->vf10();
     if (arg1 != 0) {
         {
             u32 v = *(u16 *)(gMatch->fielder[0].record + 4);
-            NumberText_SetValue(*(void **)(self + 0x140), v > 999 ? 999 : v, 1, 0);
+            NumberText_SetValue(((PitchCount *)self)->unk140, v > 999 ? 999 : v, 1, 0);
         }
         {
             u8 *p = gMatch->fielder[0].record;
             u32 v = *(u16 *)(p + 4) >= *(u16 *)(p + 6) ? (u32)(*(u16 *)(p + 4) - *(u16 *)(p + 6)) : (u32)*(u16 *)(p + 4);
-            NumberText_SetValue(*(void **)(self + 0x144), v > 999 ? 999 : v, 1, 0);
+            NumberText_SetValue(((PitchCount *)self)->unk144, v > 999 ? 999 : v, 1, 0);
         }
         {
             u32 v = *(u16 *)(gMatch->fielder[0].record + 6);
-            NumberText_SetValue(*(void **)(self + 0x148), v > 999 ? 999 : v, 1, 0);
+            NumberText_SetValue(((PitchCount *)self)->unk148, v > 999 ? 999 : v, 1, 0);
         }
     }
 }

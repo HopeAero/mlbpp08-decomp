@@ -1079,10 +1079,18 @@ extern "C" void *NumberPairListIter_Get(void *arg0) {
 
 void *NumberPairList_Create(void *);
 void *NumberPairNode_CreateEmpty(void *);
+typedef struct NumberPairList {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ u8 obj4[0x4];
+    /* 0008 */ int unk8;
+    /* 000C */ int unkC;
+    /* 0010 */ u8 pad10[0x4];
+    /* 0014 */ int unk14;
+} NumberPairList;
 void *NumberPairList_Create(void *arg0) {
     *(void **)arg0 = ((u8 *)lbl_1_data_14C98C);
-    NumberPairNode_CreateEmpty((char *)arg0 + 4);
-    *(int *)((char *)arg0 + 0x14) = 0;
+    NumberPairNode_CreateEmpty(((NumberPairList *)arg0)->obj4);
+    ((NumberPairList *)arg0)->unk14 = 0;
     return arg0;
 }
 
@@ -1090,9 +1098,9 @@ void *NumberPairList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_14C98C);
         NumberPairList_Clear(arg0);
-        *(int *)((char *)arg0 + 8) = 0;
-        *(int *)((char *)arg0 + 0xc) = 0;
-        NumberPairNode_Destroy((char *)arg0 + 4, -1);
+        ((NumberPairList *)arg0)->unk8 = 0;
+        ((NumberPairList *)arg0)->unkC = 0;
+        NumberPairNode_Destroy(((NumberPairList *)arg0)->obj4, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -1139,10 +1147,19 @@ int ClubIdList_RemoveLast(void *arg0) {
     return 1;
 }
 
+typedef struct ClubIdList {
+    /* 0000 */ void *unk0;
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ u8 obj10[0x4];
+    /* 0014 */ void *unk14;
+    /* 0018 */ void *unk18;
+} ClubIdList;
 #pragma cplusplus on
 extern "C" int ClubIdList_DropLastBlock(void *arg0) {
-    Node_58C594 *node = M2C_FIELD(arg0, Node_58C594 **, 0x18);
-    if ((void *)node == (char *)arg0 + 0x10) {
+    Node_58C594 *node = ((Node_58C594 *)((ClubIdList *)arg0)->unk18);
+    if ((void *)node == ((ClubIdList *)arg0)->obj10) {
         return 0;
     }
     node->prev->next = node->next;
@@ -1152,8 +1169,8 @@ extern "C" int ClubIdList_DropLastBlock(void *arg0) {
     if (node != 0) {
         node->vf08(1);
     }
-    M2C_FIELD(arg0, s32 *, 0xc) = 0x3f;
-    M2C_FIELD(arg0, s32 *, 8) -= 1;
+    ((ClubIdList *)arg0)->unkC = 0x3f;
+    ((ClubIdList *)arg0)->unk8 -= 1;
     return 1;
 }
 #pragma cplusplus reset
@@ -1164,7 +1181,7 @@ void *ClubIdList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    ClubIdList_InitBlock((char *)arg0 + 0x10);
+    ClubIdList_InitBlock(((ClubIdList *)arg0)->obj10);
     return arg0;
 }
 
@@ -1174,9 +1191,9 @@ void *ClubIdList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_14C9EC);
         ClubIdList_Clear(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        ClubIdList_DestroyBlock((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((ClubIdList *)arg0)->unk18) + 4) = 0;
+        *(int *)((u8 *)&((ClubIdList *)arg0)->unk18) = 0;
+        ClubIdList_DestroyBlock(((ClubIdList *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -1213,17 +1230,17 @@ int ClubIdList_GetCount(int* arg0) { return arg0[1]; }
 #pragma cplusplus on
 extern "C" int ClubIdList_Clear(void *arg0) {
     Vt593Dtor *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(Vt593Dtor **)((char *)arg0 + 0x14);
+    *(s32 *)(((char *)((ClubIdList *)arg0)->unk18) + 4) = 0;
+    *(s32 *)((u8 *)&((ClubIdList *)arg0)->unk18) = 0;
+    p = ((Vt593Dtor *)((ClubIdList *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((ClubIdList *)arg0)->unk18 = ((ClubIdList *)arg0)->obj10;
+    ((ClubIdList *)arg0)->unk14 = ((ClubIdList *)arg0)->obj10;
+    ((ClubIdList *)arg0)->unk4 = 0;
+    ((ClubIdList *)arg0)->unk8 = 1;
+    ((ClubIdList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -1236,20 +1253,20 @@ int ClubIdList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)node + 8) = ((ClubIdList *)arg0)->unk18;
+    *(void **)((char *)node + 4) = ((ClubIdList *)arg0)->obj10;
+    *(void **)((char *)((ClubIdList *)arg0)->unk18 + 4) = node;
+    ((ClubIdList *)arg0)->unk18 = node;
+    ((ClubIdList *)arg0)->unk8 += 1;
+    ((ClubIdList *)arg0)->unkC = 0;
     return 1;
 }
 
 extern void *lbl_1_data_14C9F8[];
 void ClubIdList_InitBlock(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_14C9F8);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((ClubIdList *)arg0)->unk0 = ((u32 *)lbl_1_data_14C9F8);
+    ((ClubIdList *)arg0)->unk8 = (s32)arg0;
+    ((ClubIdList *)arg0)->unk4 = (s32)arg0;
 }
 
 #pragma cplusplus on
@@ -1257,10 +1274,10 @@ extern "C" void *ClubIdList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VDel_58C90C *p;
         *(void **)arg0 = ((u32 *)lbl_1_data_14C9F8);
-        p = *(VDel_58C90C **)((char *)arg0 + 4);
+        p = *(VDel_58C90C **)((u8 *)&((ClubIdList *)arg0)->unk4);
         if (p != 0) {
             delete p;
-            *(VDel_58C90C **)((char *)arg0 + 4) = 0;
+            *(VDel_58C90C **)((u8 *)&((ClubIdList *)arg0)->unk4) = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1288,7 +1305,7 @@ void NumberPairListIter_Set(int* arg0, int arg1) { *arg0 = arg1; }
 #pragma cplusplus on
 extern "C" void NumberPairList_PopBack(void *arg0) {
     s32 *list = (s32 *)arg0;
-    u8 *sentinel = (u8 *)list + 4;
+    u8 *sentinel = ((NumberPairList *)list)->obj4;
     u8 *node = (u8 *)list[2];
     *(u8 **)(*(u8 **)(node + 4) + 8) = sentinel;
     list[2] = *(s32 *)(list[2] + 4);
@@ -2040,15 +2057,26 @@ void* fn_1_58E274(void* arg0, void* arg1) {
     return (void *)Player_IsWeekBattingQualified(arg1);
 }
 
+typedef struct PlayerRanking {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ u8 obj4[0x1ABC];
+    /* 1AC0 */ s32 unk1AC0;
+    /* 1AC4 */ s32 unk1AC4;
+    /* 1AC8 */ s32 unk1AC8;
+    /* 1ACC */ s32 unk1ACC;
+    /* 1AD0 */ int unk1AD0;
+    /* 1AD4 */ s32 unk1AD4;
+    /* 1AD8 */ char unk1AD8;
+} PlayerRanking;
 extern void *lbl_1_data_14CA78[];
 void *PlayerRanking_Create(void *arg0) {
     PlayerSearch_CreateFiltered(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_14CA78);
-    *(int *)((char *)arg0 + 0x1AC0) = 1;
-    *(int *)((char *)arg0 + 0x1AC8) = 0;
-    *(int *)((char *)arg0 + 0x1AD0) = 0x82;
-    *(int *)((char *)arg0 + 0x1AD4) = 0;
-    *(char *)((char *)arg0 + 0x1AD8) = 0;
+    *(int *)((u8 *)&((PlayerRanking *)arg0)->unk1AC0) = 1;
+    *(int *)((u8 *)&((PlayerRanking *)arg0)->unk1AC8) = 0;
+    ((PlayerRanking *)arg0)->unk1AD0 = 0x82;
+    *(int *)((u8 *)&((PlayerRanking *)arg0)->unk1AD4) = 0;
+    ((PlayerRanking *)arg0)->unk1AD8 = 0;
     return arg0;
 }
 
@@ -2102,7 +2130,7 @@ void PlayerRanking_CopyPlayers(void *arg0, void *arg1) {
     s32 it[2];
     s32 end[2];
     if ((u8 *)arg0 + 4 != arg1) {
-        PlayerScoreList_Empty((u8 *)arg0 + 4);
+        PlayerScoreList_Empty(((PlayerRanking *)arg0)->obj4);
         PlayerScoreList_Begin(it, (u32)arg1);
         for (; (PlayerScoreList_End(end, arg1), PlayerScoreListIter_NotEqual(it, end)); PlayerScoreListIter_Next(it)) {
             PlayerScoreList_Add((void *)((u32)arg0 + 4), PlayerScoreListIter_Get(it));
@@ -2153,7 +2181,7 @@ void PlayerScoreList_End(void *arg0, void *arg1) {
 }
 
 void PlayerRanking_SetShowUnqualified(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x1AD4) = arg1;
+    ((PlayerRanking *)arg0)->unk1AD4 = arg1;
 }
 
 void PlayerRanking_SetTieBreakByPosition(void *arg0, s32 arg1) {
@@ -2343,7 +2371,7 @@ void PlayerScoreListIter_Copy(void *arg0, void *arg1) { *(D7CF0_Pair *)arg0 = *(
 #pragma scheduling reset
 
 void PlayerRanking_SortEntries(void *arg0, void *arg1, void *arg2) {
-    if (M2C_FIELD(arg0, s32 *, 0x1AC0) == 0) {
+    if (((PlayerRanking *)arg0)->unk1AC0 == 0) {
         PlayerScoreEntry_SortArray(arg1, arg2, (void *)PlayerScoreEntry_CompareAscending);
     } else {
         PlayerScoreEntry_SortArray(arg1, arg2, (void *)PlayerScoreEntry_CompareDescending);
@@ -2412,12 +2440,12 @@ s32 PlayerRanking_IsKeyLowerBetter(s32 arg0) {
 }
 
 void PlayerRanking_SortByStat(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_FIELD(arg0, s32 *, 0x1AC4) = arg2;
+    ((PlayerRanking *)arg0)->unk1AC4 = arg2;
     PlayerRanking_LoadStatValues(arg0, arg1);
     if (PlayerRanking_IsStatLowerBetter(arg1)) {
-        M2C_FIELD(arg0, s32 *, 0x1AC0) = arg3 != 0;
+        ((PlayerRanking *)arg0)->unk1AC0 = arg3 != 0;
     } else {
-        M2C_FIELD(arg0, s32 *, 0x1AC0) = arg3 == 0;
+        ((PlayerRanking *)arg0)->unk1AC0 = arg3 == 0;
     }
     PlayerRanking_Sort(arg0);
 }
@@ -2430,8 +2458,8 @@ void PlayerRanking_SortByScore(void *arg0, s32 arg1) {
     s32 self = (s32)arg0;
     s32 it[2];
     s32 end[2];
-    M2C_FIELD(arg0, s32 *, 0x1AC8) = PlayerScoreList_GetCount((void *)(self + 4));
-    M2C_FIELD(arg0, s32 *, 0x1AC0) = arg1 == 0;
+    ((PlayerRanking *)arg0)->unk1AC8 = PlayerScoreList_GetCount((void *)((s32)((PlayerRanking *)self)->obj4));
+    ((PlayerRanking *)arg0)->unk1AC0 = arg1 == 0;
     for (PlayerScoreList_Begin(it, self + 4); PlayerScoreList_End(end, (void *)(self + 4)), PlayerScoreListIter_NotEqual(it, end); PlayerScoreListIter_Next(it)) {
         PlayerScoreEntry_SetQualified(PlayerScoreListIter_Get(it), 1);
     }
@@ -2443,7 +2471,7 @@ void PlayerScoreEntry_SetQualified(void *arg0, u8 arg1) {
 }
 
 void PlayerRanking_SetScore(u8 *arg0, s32 arg1, s32 arg2) {
-    PlayerScoreEntry_SetScore(PlayerScoreList_GetEntry(arg0 + 4), arg2);
+    PlayerScoreEntry_SetScore(PlayerScoreList_GetEntry(((PlayerRanking *)arg0)->obj4), arg2);
 }
 
 void PlayerScoreEntry_SetScore(void *arg0, s32 arg1) {
@@ -2452,7 +2480,7 @@ void PlayerScoreEntry_SetScore(void *arg0, s32 arg1) {
 
 extern u16 PlayerScoreEntry_GetPlayerId(void *p);
 u16 PlayerRanking_GetPlayer(u8 *arg0, s32 arg1) {
-    if (((int (*)(void *))PlayerScoreList_IsEmpty)(arg0 + 4)) {
+    if (((int (*)(void *))PlayerScoreList_IsEmpty)(((PlayerRanking *)arg0)->obj4)) {
         return 0;
     }
     return PlayerScoreEntry_GetPlayerId(PlayerScoreList_GetEntry(arg0 + 4, arg1));
@@ -2462,7 +2490,7 @@ s32 PlayerRanking_GetScore(u8 *arg0, s32 arg1) {
     if (!PlayerRanking_IsRanked(arg0, arg1)) {
         return 0;
     }
-    return PlayerScoreEntry_GetScore((int *)PlayerScoreList_GetEntry(arg0 + 4, arg1));
+    return PlayerScoreEntry_GetScore((int *)PlayerScoreList_GetEntry(((PlayerRanking *)arg0)->obj4, arg1));
 }
 
 s32 PlayerRanking_GetCount(void *arg0);
@@ -2476,7 +2504,7 @@ s32 PlayerRanking_GetRank(u8 *arg0, s32 arg1) {
     if (!PlayerRanking_IsRanked(arg0, arg1)) {
         return 0;
     }
-    PlayerScoreList_Begin(it, (u32)(arg0 + 4));
+    PlayerScoreList_Begin(it, (u32)(((PlayerRanking *)arg0)->obj4));
     result = 0;
     prev = PlayerScoreEntry_GetScore((int *)PlayerScoreListIter_Get(it)) + 1;
     for (i = 0; i <= arg1; i++, PlayerScoreListIter_Next(it)) {
@@ -2490,11 +2518,11 @@ s32 PlayerRanking_GetRank(u8 *arg0, s32 arg1) {
 
 s32 PlayerRanking_IsRanked(u8 *arg0, s32 arg1) {
     s32 cnt;
-    if (((int (*)(void *))PlayerScoreList_IsEmpty)(arg0 + 4)) {
+    if (((int (*)(void *))PlayerScoreList_IsEmpty)(((PlayerRanking *)arg0)->obj4)) {
         return 0;
     }
-    cnt = *(s32 *)(arg0 + 0x1AC8);
-    if (*(s32 *)(arg0 + 0x1AD4) == 1) {
+    cnt = ((PlayerRanking *)arg0)->unk1AC8;
+    if (((PlayerRanking *)arg0)->unk1AD4 == 1) {
         cnt = PlayerRanking_GetCount(arg0);
     }
     if (arg1 >= cnt) {
@@ -2505,7 +2533,7 @@ s32 PlayerRanking_IsRanked(u8 *arg0, s32 arg1) {
 
 s32 PlayerRanking_GetFirstScore(u8 *arg0) {
     s32 it[2];
-    if (((int (*)(void *))PlayerScoreList_IsEmpty)(arg0 + 4)) {
+    if (((int (*)(void *))PlayerScoreList_IsEmpty)(((PlayerRanking *)arg0)->obj4)) {
         return 0;
     }
     PlayerScoreList_Begin(it, (u32)(arg0 + 4));
@@ -2514,7 +2542,7 @@ s32 PlayerRanking_GetFirstScore(u8 *arg0) {
 
 s32 PlayerRanking_GetLastScore(u8 *arg0) {
     s32 it[2];
-    if (((int (*)(void *))PlayerScoreList_IsEmpty)(arg0 + 4)) {
+    if (((int (*)(void *))PlayerScoreList_IsEmpty)(((PlayerRanking *)arg0)->obj4)) {
         return 0;
     }
     PlayerScoreList_Last(it, arg0 + 4);
@@ -2534,19 +2562,19 @@ void PlayerRanking_LoadKeyValues(void *self, s32 arg1) {
     char *arg0 = self;
     s32 r;
     u32 i;
-    *(s32 *)(arg0 + 0x1ACC) = arg1;
-    *(s32 *)(arg0 + 0x1AC8) = 0;
-    for (i = 0; i < PlayerScoreList_GetCount(arg0 + 4); i++) {
+    ((PlayerRanking *)arg0)->unk1ACC = arg1;
+    ((PlayerRanking *)arg0)->unk1AC8 = 0;
+    for (i = 0; i < PlayerScoreList_GetCount(((PlayerRanking *)arg0)->obj4); i++) {
         u16 id = PlayerScoreEntry_GetPlayerId(PlayerScoreList_GetEntry(arg0 + 4, i));
-        r = Player_GetValueByKey(*(void **)(arg0 + 0x1ACC), id);
+        r = Player_GetValueByKey(*(void **)((u8 *)&((PlayerRanking *)arg0)->unk1ACC), id);
         PlayerScoreEntry_SetScore(PlayerScoreList_GetEntry(arg0 + 4, i), r);
         PlayerScoreEntry_SetQualified(PlayerScoreList_GetEntry(arg0 + 4, i), 1);
-        if (*(u8 *)(arg0 + 0x1AD8) != 0) {
+        if (*(u8 *)((u8 *)&((PlayerRanking *)arg0)->unk1AD8) != 0) {
             PlayerScoreEntry_SetTieBreak(PlayerScoreList_GetEntry(arg0 + 4, i), 1);
         } else {
             PlayerScoreEntry_SetTieBreak(PlayerScoreList_GetEntry(arg0 + 4, i), 0);
         }
-        *(s32 *)(arg0 + 0x1AC8) = *(s32 *)(arg0 + 0x1AC8) + 1;
+        ((PlayerRanking *)arg0)->unk1AC8 = ((PlayerRanking *)arg0)->unk1AC8 + 1;
     }
 }
 
@@ -2613,7 +2641,7 @@ void PlayerRanking_IsQualified(void) {
 }
 
 s32 PlayerRanking_IsPitchingStat(void *arg0) {
-    s32 v = M2C_FIELD(arg0, s32 *, 0x1AD0);
+    s32 v = ((s32)((PlayerRanking *)arg0)->unk1AD0);
     s32 r = 0;
     if ((u32)(v - 0x21) <= 0x28) {
         r = 1;
@@ -2622,11 +2650,11 @@ s32 PlayerRanking_IsPitchingStat(void *arg0) {
 }
 
 s32 PlayerRanking_GetRankedCount(void *arg0) {
-    return *(s32 *)((u8 *)arg0 + 0x1ac8);
+    return ((PlayerRanking *)arg0)->unk1AC8;
 }
 
 s32 PlayerRanking_GetCount(void *arg0) {
-    return PlayerScoreList_GetCount((char *)arg0 + 4);
+    return PlayerScoreList_GetCount(((PlayerRanking *)arg0)->obj4);
 }
 
 extern void *PlayerTable_GetById();

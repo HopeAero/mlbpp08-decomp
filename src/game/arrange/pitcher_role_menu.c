@@ -38,24 +38,91 @@
 
 /* Pitcher Role Menu: 0x41D0 bytes. */
 typedef struct PitcherRoleMenu {
-    u8 pad0[0x2940];
+    /* 0000 */ u8 pad0[0x2938];
+    /* 2938 */ s32 unk2938;
+    /* 293C */ s32 unk293C;
     /* 2940 */ void *unk2940;
-    u8 pad2944[0x17C];
+    /* 2944 */ u8 obj2944[0x6C];
+    /* 29B0 */ u8 obj29B0[0xE0];
+    /* 2A90 */ f32 unk2A90;
+    /* 2A94 */ u8 pad2A94[0x4];
+    /* 2A98 */ f32 unk2A98;
+    /* 2A9C */ f32 unk2A9C;
+    /* 2AA0 */ u8 pad2AA0[0x4];
+    /* 2AA4 */ f32 unk2AA4;
+    /* 2AA8 */ f32 unk2AA8;
+    /* 2AAC */ u8 pad2AAC[0x8];
+    /* 2AB4 */ f32 unk2AB4;
+    /* 2AB8 */ u8 pad2AB8[0x4];
+    /* 2ABC */ f32 unk2ABC;
     /* 2AC0 */ void *unk2AC0;
-    u8 pad2AC4[0x31C];
+    /* 2AC4 */ s32 unk2AC4;
+    /* 2AC8 */ u8 pad2AC8[0x8];
+    /* 2AD0 */ u8 obj2AD0[0x100];
+    /* 2BD0 */ void *unk2BD0;
+    /* 2BD4 */ s32 unk2BD4;
+    /* 2BD8 */ u8 pad2BD8[0x8];
+    /* 2BE0 */ u8 obj2BE0[0x100];
+    /* 2CE0 */ u8 obj2CE0[0x100];
     /* 2DE0 */ u8 unk2DE0;
-    u8 pad2DE1[0x203];
+    /* 2DE1 */ u8 pad2DE1[0x3];
+    /* 2DE4 */ s32 unk2DE4;
+    /* 2DE8 */ s32 unk2DE8;
+    /* 2DEC */ u8 pad2DEC[0x4];
+    /* 2DF0 */ u8 obj2DF0[0x100];
+    /* 2EF0 */ s32 unk2EF0;
+    /* 2EF4 */ u8 pad2EF4[0xC];
+    /* 2F00 */ u8 obj2F00[0xE0];
+    /* 2FE0 */ u8 obj2FE0[0x4];
     /* 2FE4 */ f32 unk2FE4;
     u8 pad2FE8[0x4];
     /* 2FEC */ f32 unk2FEC;
-    u8 pad2FF0[0x16C];
+    /* 2FF0 */ u8 obj2FF0[0x120];
+    /* 3110 */ f32 unk3110;
+    /* 3114 */ f32 unk3114;
+    /* 3118 */ u8 pad3118[0x20];
+    /* 3138 */ f32 unk3138;
+    /* 313C */ u8 pad313C[0x20];
     /* 315C */ f32 unk315C;
-    u8 pad3160[0x9B0];
+    /* 3160 */ u8 obj3160[0x140];
+    /* 32A0 */ void *unk32A0;
+    /* 32A4 */ s32 unk32A4;
+    /* 32A8 */ void *unk32A8;
+    /* 32AC */ f32 unk32AC;
+    /* 32B0 */ f32 unk32B0;
+    /* 32B4 */ f32 unk32B4;
+    /* 32B8 */ f32 unk32B8;
+    /* 32BC */ f32 unk32BC;
+    /* 32C0 */ f32 unk32C0;
+    /* 32C4 */ u8 pad32C4[0xC];
+    /* 32D0 */ u8 obj32D0[0x800];
+    /* 3AD0 */ s32 unk3AD0;
+    /* 3AD4 */ s32 unk3AD4;
+    /* 3AD8 */ s32 unk3AD8;
+    /* 3ADC */ s32 unk3ADC;
+    /* 3AE0 */ s32 unk3AE0;
+    /* 3AE4 */ s32 unk3AE4;
+    /* 3AE8 */ s32 unk3AE8;
+    /* 3AEC */ s32 unk3AEC;
+    /* 3AF0 */ s32 unk3AF0;
+    /* 3AF4 */ s32 unk3AF4;
+    /* 3AF8 */ s32 unk3AF8;
+    /* 3AFC */ s32 unk3AFC;
+    /* 3B00 */ s16 unk3B00;
+    /* 3B02 */ s16 unk3B02;
+    /* 3B04 */ u8 pad3B04[0xC];
     /* 3B10 */ void *unk3B10;
     /* 3B14 */ void *unk3B14;
-    u8 pad3B18[0x88];
+    /* 3B18 */ u8 pad3B18[0x8];
+    /* 3B20 */ u8 obj3B20[0x80];
     /* 3BA0 */ u8 unk3BA0;
-    u8 pad3BA1[0x617];
+    /* 3BA1 */ u8 pad3BA1[0x1];
+    /* 3BA2 */ s16 unk3BA2;
+    /* 3BA4 */ u8 pad3BA4[0x50];
+    /* 3BF4 */ u8 unk3BF4;
+    /* 3BF5 */ u8 pad3BF5[0x193];
+    /* 3D88 */ u8 obj3D88[0x370];
+    /* 40F8 */ u8 obj40F8[0xC0];
     /* 41B8 */ s32 unk41B8;
     /* 41BC */ s32 unk41BC;
     u8 pad41C0[0x4];
@@ -199,30 +266,30 @@ void * PitcherRoleMenu_Create(void * self_) {
     s32 i;
     MenuScreen_Create(self);
     *(void **)self = ((u8 *)lbl_1_data_2880);
-    ListCursor_Create(self + 0x2944);
-    Pane_Create(self + 0x29b0);
-    Picture_Create(self + 0x2ad0);
-    Picture_Create(self + 0x2be0);
-    Picture_Create(self + 0x2ce0);
-    Picture_Create(self + 0x2df0);
-    Pane_Create(self + 0x2f00);
-    Math_ClearRect((f32 *)(self + 0x2fe0));
-    Pane_Create(self + 0x2ff0);
-    __construct_array(self + 0x32d0, Picture_Create, Picture_Destroy, 0x100, 8);
-    Picture_ClearDescription((s32 *)(self + 0x3ad0));
-    ((void (*)(void *))Slide_Create)(self + 0x3b20);
-    __construct_array(self + 0x3d88, Player_ClearAbilities, Traits_Destroy, 0x14, 0x28);
-    __construct_array(self + 0x40f8, NumberList_Create, NumberList_Destroy, 0x18, 8);
-    *(s32 *)(self + 0x2938) = 0;
-    *(s32 *)(self + 0x293c) = 0;
-    *(s32 *)(self + 0x2940) = 0;
-    *(s32 *)(self + 0x2ac0) = 0;
-    *(s32 *)(self + 0x2ac4) = 0;
-    *(s32 *)(self + 0x2bd0) = 0;
-    *(s32 *)(self + 0x2bd4) = 0;
-    *(s32 *)(self + 0x2de4) = 0;
-    *(s32 *)(self + 0x2de8) = 0;
-    *(s32 *)(self + 0x2ef0) = 0;
+    ListCursor_Create(((PitcherRoleMenu *)self)->obj2944);
+    Pane_Create(((PitcherRoleMenu *)self)->obj29B0);
+    Picture_Create(((PitcherRoleMenu *)self)->obj2AD0);
+    Picture_Create(((PitcherRoleMenu *)self)->obj2BE0);
+    Picture_Create(((PitcherRoleMenu *)self)->obj2CE0);
+    Picture_Create(((PitcherRoleMenu *)self)->obj2DF0);
+    Pane_Create(((PitcherRoleMenu *)self)->obj2F00);
+    Math_ClearRect((f32 *)(((PitcherRoleMenu *)self)->obj2FE0));
+    Pane_Create(((PitcherRoleMenu *)self)->obj2FF0);
+    __construct_array(((PitcherRoleMenu *)self)->obj32D0, Picture_Create, Picture_Destroy, 0x100, 8);
+    Picture_ClearDescription((s32 *)((u8 *)&((PitcherRoleMenu *)self)->unk3AD0));
+    ((void (*)(void *))Slide_Create)(((PitcherRoleMenu *)self)->obj3B20);
+    __construct_array(((PitcherRoleMenu *)self)->obj3D88, Player_ClearAbilities, Traits_Destroy, 0x14, 0x28);
+    __construct_array(((PitcherRoleMenu *)self)->obj40F8, NumberList_Create, NumberList_Destroy, 0x18, 8);
+    ((PitcherRoleMenu *)self)->unk2938 = 0;
+    ((PitcherRoleMenu *)self)->unk293C = 0;
+    *(s32 *)((u8 *)&((PitcherRoleMenu *)self)->unk2940) = 0;
+    *(s32 *)((u8 *)&((PitcherRoleMenu *)self)->unk2AC0) = 0;
+    ((PitcherRoleMenu *)self)->unk2AC4 = 0;
+    *(s32 *)((u8 *)&((PitcherRoleMenu *)self)->unk2BD0) = 0;
+    ((PitcherRoleMenu *)self)->unk2BD4 = 0;
+    ((PitcherRoleMenu *)self)->unk2DE4 = 0;
+    ((PitcherRoleMenu *)self)->unk2DE8 = 0;
+    ((PitcherRoleMenu *)self)->unk2EF0 = 0;
     for (i = 0; i < 8; i++) {
         o->a[i] = 0;
         o->b[i] = 0;
@@ -268,11 +335,19 @@ void Picture_ClearDescription(s32 *arg0) {
     arg0[15] = 0;
 }
 
+typedef struct NumberList {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ void *unk4;
+    /* 0008 */ void *unk8;
+    /* 000C */ int unkC;
+    /* 0010 */ u8 pad10[0x4];
+    /* 0014 */ u32 unk14;
+} NumberList;
 /* Prepares an empty list of numbers. */
 void *NumberList_Create(void *arg0) {
     *(void **)arg0 = ((u8 *)lbl_1_data_29C0);
-    NumberList_CreateEnd((char *)arg0 + 4);
-    *(int *)((char *)arg0 + 0x14) = 0;
+    NumberList_CreateEnd((u8 *)&((NumberList *)arg0)->unk4);
+    *(int *)((u8 *)&((NumberList *)arg0)->unk14) = 0;
     return arg0;
 }
 
@@ -280,8 +355,8 @@ void *NumberList_Create(void *arg0) {
 void *NumberList_CreateEnd(void *arg0) {
     NumberList_InitLink(arg0);
     *(void **)arg0 = ((unsigned char *)lbl_1_data_29D0);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    ((NumberList *)arg0)->unk8 = arg0;
+    ((NumberList *)arg0)->unk4 = arg0;
     return arg0;
 }
 
@@ -307,9 +382,9 @@ void *NumberList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_29C0);
         NumberList_ClearLinks(arg0);
-        *(int *)((char *)arg0 + 8) = 0;
-        *(int *)((char *)arg0 + 0xc) = 0;
-        NumberList_DestroyEnd((char *)arg0 + 4, -1);
+        *(int *)((u8 *)&((NumberList *)arg0)->unk8) = 0;
+        ((NumberList *)arg0)->unkC = 0;
+        NumberList_DestroyEnd((u8 *)&((NumberList *)arg0)->unk4, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -331,7 +406,7 @@ void NumberList_ClearLinks(void *arg0) {
 /* Removes the first entry of a list of numbers. */
 extern "C" void NumberList_RemoveLast(void *arg0) {
     s32 *list = (s32 *)arg0;
-    u8 *sentinel = (u8 *)list + 4;
+    u8 *sentinel = (u8 *)&((NumberList *)list)->unk4;
     u8 *node = (u8 *)list[2];
     *(u8 **)(*(u8 **)(node + 4) + 8) = sentinel;
     list[2] = *(s32 *)(list[2] + 4);
@@ -361,18 +436,18 @@ int NumberList_AreDifferent(void *arg0, void *arg1) { return *(int *)arg0 != *(i
 /* Frees the pitcher role screen. */
 void *PitcherRoleMenu_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        __destroy_arr((u8 *)arg0 + 0x40F8, NumberList_Destroy, 0x18, 8);
-        __destroy_arr((u8 *)arg0 + 0x3D88, Traits_Destroy, 0x14, 0x28);
-        Slide_Destroy((u8 *)arg0 + 0x3B20, -1);
-        __destroy_arr((u8 *)arg0 + 0x32D0, Picture_Destroy, 0x100, 8);
-        Pane_Destroy((u8 *)arg0 + 0x2FF0, -1);
-        Pane_Destroy((u8 *)arg0 + 0x2F00, -1);
-        Picture_Destroy((u8 *)arg0 + 0x2DF0, -1);
-        Picture_Destroy((u8 *)arg0 + 0x2CE0, -1);
-        Picture_Destroy((u8 *)arg0 + 0x2BE0, -1);
-        Picture_Destroy((u8 *)arg0 + 0x2AD0, -1);
-        Pane_Destroy((u8 *)arg0 + 0x29B0, -1);
-        ListCursor_Destroy((u8 *)arg0 + 0x2944, -1);
+        __destroy_arr(((PitcherRoleMenu *)arg0)->obj40F8, NumberList_Destroy, 0x18, 8);
+        __destroy_arr(((PitcherRoleMenu *)arg0)->obj3D88, Traits_Destroy, 0x14, 0x28);
+        Slide_Destroy(((PitcherRoleMenu *)arg0)->obj3B20, -1);
+        __destroy_arr(((PitcherRoleMenu *)arg0)->obj32D0, Picture_Destroy, 0x100, 8);
+        Pane_Destroy(((PitcherRoleMenu *)arg0)->obj2FF0, -1);
+        Pane_Destroy(((PitcherRoleMenu *)arg0)->obj2F00, -1);
+        Picture_Destroy(((PitcherRoleMenu *)arg0)->obj2DF0, -1);
+        Picture_Destroy(((PitcherRoleMenu *)arg0)->obj2CE0, -1);
+        Picture_Destroy(((PitcherRoleMenu *)arg0)->obj2BE0, -1);
+        Picture_Destroy(((PitcherRoleMenu *)arg0)->obj2AD0, -1);
+        Pane_Destroy(((PitcherRoleMenu *)arg0)->obj29B0, -1);
+        ListCursor_Destroy(((PitcherRoleMenu *)arg0)->obj2944, -1);
         MenuScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -536,7 +611,7 @@ extern "C" void PitcherRoleMenu_Build(u8 *self) {
     obj = v->m56();
     tbl = v->m55();
     num = v->m57();
-    slots = (S20270 *)(self + 0x3d88);
+    slots = (S20270 *)(((PitcherRoleMenu *)self)->obj3D88);
     n = 0;
     for (i = 0; i < num; obj++, i++) {
         val = 0;
@@ -583,7 +658,7 @@ extern "C" void PitcherRoleMenu_Build(u8 *self) {
             ((T20270 *)self)->n40a8[i] = NumberList_GetCount(self + 0x40f8 + r * 0x18) - 1;
         }
     }
-    ((void (*)(void *, s32))ListCursor_SetOrientation)(self + 0x2944, 1);
+    ((void (*)(void *, s32))ListCursor_SetOrientation)(((PitcherRoleMenu *)self)->obj2944, 1);
     ((void (*)(void *, s32))fn_1_8216C)(self + 0x2944, 0);
     ((void (*)(void *, s32))ListCursor_SetCount)(self + 0x2944, 2);
     ((void (*)(void *, s32))ListCursor_SetColumns)(self + 0x2944, 2);
@@ -612,26 +687,26 @@ void NumberList_AddLink(void *arg0, void *arg1) {
     if (node != 0) {
         node = NumberList_CreateLink(node, *(void **)arg1);
     }
-    *(void **)((char *)node + 4) = *(void **)((char *)arg0 + 8);
-    *(void **)((char *)node + 8) = (char *)arg0 + 4;
-    *(void **)((char *)*(void **)((char *)arg0 + 8) + 8) = node;
-    *(void **)((char *)arg0 + 8) = node;
-    *(unsigned int *)((char *)arg0 + 0x14) += 1;
+    *(void **)((char *)node + 4) = ((NumberList *)arg0)->unk8;
+    *(void **)((char *)node + 8) = (u8 *)&((NumberList *)arg0)->unk4;
+    *(void **)((char *)((NumberList *)arg0)->unk8 + 8) = node;
+    ((NumberList *)arg0)->unk8 = node;
+    *(unsigned int *)((u8 *)&((NumberList *)arg0)->unk14) += 1;
 }
 
 /* Prepares a link of a list of numbers with its value. */
 void *NumberList_CreateLink(void *arg0, void *arg1) {
     NumberList_InitLink(arg0);
-    *(void **)((char *)arg0 + 0xc) = arg1;
+    *(void **)((u8 *)&((NumberList *)arg0)->unkC) = arg1;
     *(void **)arg0 = (void *)((unsigned char *)lbl_1_data_29D0);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    ((NumberList *)arg0)->unk8 = arg0;
+    ((NumberList *)arg0)->unk4 = arg0;
     return arg0;
 }
 
 /* Tells how many entries a list of numbers has. */
 s32 NumberList_GetCount(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x14);
+    return ((s32)((NumberList *)arg0)->unk14);
 }
 
 /* Draws the pitcher role screen again with its scroll bar. */
@@ -702,7 +777,7 @@ extern "C" void PitcherRoleMenu_Update(u8 *self)
         BY(0x41CD) = 1;
     }
     if (BY(0x3BA0)) {
-        if (((B206FC *)(self + 0x3B20))->vf1C()) {
+        if (((B206FC *)(((PitcherRoleMenu *)self)->obj3B20))->vf1C()) {
             BY(0x3BA0) = 0;
         } else {
             V206->vfE0();
@@ -761,7 +836,7 @@ extern "C" void PitcherRoleMenu_Update(u8 *self)
         if (I(0x41B8) == 0) {
             if (S8240 == 0) {
                 if (BY(0x41CC)) {
-                    ListCursor_SetIndex(self + 0x2944, 1);
+                    ListCursor_SetIndex(((PitcherRoleMenu *)self)->obj2944, 1);
                 } else if (V206->vfBC()) {
                     Screen_SetState(self, 7);
                 }
@@ -769,12 +844,12 @@ extern "C" void PitcherRoleMenu_Update(u8 *self)
                 if (BY(0x41CC)) {
                     Reset206FC(self);
                 } else {
-                    ListCursor_SetIndex(self + 0x2944, 0);
+                    ListCursor_SetIndex(((PitcherRoleMenu *)self)->obj2944, 0);
                 }
             }
         } else if (I(0x41B8) == 1) {
             I(0x41B8) = 0;
-            ListCursor_SetIndex(self + 0x2944, 0);
+            ListCursor_SetIndex(((PitcherRoleMenu *)self)->obj2944, 0);
         } else if (I(0x41B8) == 2) {
             I(0x41B8) = 1;
             I(0x41BC) = I(0x41C0);
@@ -782,27 +857,27 @@ extern "C" void PitcherRoleMenu_Update(u8 *self)
         flag = 1;
     } else if (Input_IsLeftPressed(0)) {
         if (I(0x41B8) == 0) {
-            ListCursor_MoveLeft(self + 0x2944);
+            ListCursor_MoveLeft(((PitcherRoleMenu *)self)->obj2944);
             if (ListCursor_DidMove(self + 0x2944)) {
                 I(0x41B8) = 1;
                 }
                 SND206FC(0x1000);
         } else if (I(0x41B8) == 1) {
             I(0x41B8) = 0;
-            ListCursor_SetIndex(self + 0x2944, 1);
+            ListCursor_SetIndex(((PitcherRoleMenu *)self)->obj2944, 1);
             SND206FC(0x1000);
         }
         flag = 1;
     } else if (Input_IsRightPressed(0)) {
         if (I(0x41B8) == 0) {
-            ListCursor_MoveRight(self + 0x2944);
+            ListCursor_MoveRight(((PitcherRoleMenu *)self)->obj2944);
             if (ListCursor_DidMove(self + 0x2944)) {
                 I(0x41B8) = 1;
                 }
                 SND206FC(0x1000);
         } else if (I(0x41B8) == 1) {
             I(0x41B8) = 0;
-            ListCursor_SetIndex(self + 0x2944, 0);
+            ListCursor_SetIndex(((PitcherRoleMenu *)self)->obj2944, 0);
             SND206FC(0x1000);
         }
         flag = 1;
@@ -834,7 +909,7 @@ extern "C" void PitcherRoleMenu_Update(u8 *self)
             } else if (I(0x41B8) == 2) {
                 idx = I(0x41C0);
             }
-            u8 *p = (u8 *)&((R206FC *)(self + 0x40F8))[idx];
+            u8 *p = (u8 *)&((R206FC *)(((PitcherRoleMenu *)self)->obj40F8))[idx];
             if (((s32 (*)(void *))NumberList_GetCount)(p)) {
                 s32 k = *(s32 *)NumberList_GetAt(p, I(0x41C4));
                 void *q = *(void **)(self + k * 4 + 0x3BF8);
@@ -895,7 +970,7 @@ s32 NumberList_GetAt(void *arg0, u32 arg1) {
     s32 *NumberList_MovePrev(s32 *);
     void NumberList_SetPlace(s32 *, s32 *);
     NumberList_GetFirst(&it, arg0);
-    if (arg1 <= M2C_FIELD(arg0, u32 *, 0x14) >> 1) {
+    if (arg1 <= ((NumberList *)arg0)->unk14 >> 1) {
         for (i = 0; i < arg1; i++) {
             NumberList_MoveNext(&it);
         }
@@ -903,7 +978,7 @@ s32 NumberList_GetAt(void *arg0, u32 arg1) {
     }
     NumberList_GetEnd(&last, arg0);
     NumberList_SetPlace(&it, &last);
-    for (i = M2C_FIELD(arg0, u32 *, 0x14); i > arg1; i--) {
+    for (i = ((NumberList *)arg0)->unk14; i > arg1; i--) {
         NumberList_MovePrev(&it);
     }
     return NumberList_GetEntry(&it);
@@ -996,7 +1071,7 @@ extern "C" void PitcherRoleMenu_BuildParts(void *self_) {
     O(0x2AC4)->vf3C(144.0f, 144.0f);
     p = DBFC(pitcherPoint2110C);
     A7B0(O(0x2AC4), p[0], p[1]);
-    B2C(self + 0x2AD0, CA8(3));
+    B2C(((PitcherRoleMenu *)self)->obj2AD0, CA8(3));
     AC(self + 0x2AD0);
     DFB8(self + 0x2AD0, titlePicture2110C);
     ST(0x2DE4, ((void *(*)(void *, s32))Screen_CreatePanel)(CA8(5), 0));
@@ -1009,11 +1084,11 @@ extern "C" void PitcherRoleMenu_BuildParts(void *self_) {
     ((void (*)(void *, f32, f32))CursorFrame_SetSize)(O(0x2938), 65.0f, 45.0f);
     AC(O(0x2938));
     O(0x2938)->vf10(0);
-    *(f32 *)(self + 0x2A90) = 29.0f;
-    *(f32 *)(self + 0x2A9C) = 15.0f;
-    *(f32 *)(self + 0x2AA8) = 70.0f;
-    *(f32 *)(self + 0x2AB4) = 0.0f;
-    B2C(self + 0x2DF0, CA8(5));
+    ((PitcherRoleMenu *)self)->unk2A90 = 29.0f;
+    ((PitcherRoleMenu *)self)->unk2A9C = 15.0f;
+    ((PitcherRoleMenu *)self)->unk2AA8 = 70.0f;
+    ((PitcherRoleMenu *)self)->unk2AB4 = 0.0f;
+    B2C(((PitcherRoleMenu *)self)->obj2DF0, CA8(5));
     AC(self + 0x2DF0);
     DFB8(self + 0x2DF0, 0x40005510);
     ((O2110C *)(self + 0x2DF0))->vf10(1);
@@ -1021,10 +1096,10 @@ extern "C" void PitcherRoleMenu_BuildParts(void *self_) {
         s16 *q = DBFC(0x40000390);
         ST(0x2BD4, ((void *(*)(void *, void *))Button_Create)(self, CA8(8)));
         ((void (*)(void *, s32, s32))Button_SetPicture)(O(0x2BD4), FILE_env_arrange_appoint_player, 0x40060CE8);
-        B2C(self + 0x2BE0, CA8(8));
+        B2C(((PitcherRoleMenu *)self)->obj2BE0, CA8(8));
         AC(self + 0x2BE0);
         DFB8(self + 0x2BE0, pagePicture2110C);
-        B2C(self + 0x2CE0, CA8(8));
+        B2C(((PitcherRoleMenu *)self)->obj2CE0, CA8(8));
         AC(self + 0x2CE0);
         DFB8(self + 0x2CE0, sortPictures2110C[0]);
         A7B0(self + 0x2CE0, q[0], q[1]);
@@ -1032,15 +1107,15 @@ extern "C" void PitcherRoleMenu_BuildParts(void *self_) {
     }
     ((S2110C *)self)->vf130(0);
     p = DBFC(0x400003B0);
-    *(f32 *)(self + 0x32AC) = p[0];
-    *(f32 *)(self + 0x32B0) = p[1];
+    ((PitcherRoleMenu *)self)->unk32AC = p[0];
+    ((PitcherRoleMenu *)self)->unk32B0 = p[1];
     p = DBFC(0x400003B8);
-    *(f32 *)(self + 0x32B4) = (f32)p[0] - *(f32 *)(self + 0x32AC);
-    *(f32 *)(self + 0x32B8) = (f32)p[1] - *(f32 *)(self + 0x32B0);
+    ((PitcherRoleMenu *)self)->unk32B4 = (f32)p[0] - ((PitcherRoleMenu *)self)->unk32AC;
+    ((PitcherRoleMenu *)self)->unk32B8 = (f32)p[1] - ((PitcherRoleMenu *)self)->unk32B0;
     p = DBFC(0x400003C0);
-    *(f32 *)(self + 0x32BC) = p[1];
+    ((PitcherRoleMenu *)self)->unk32BC = p[1];
     p = DBFC(0x400003C4);
-    *(f32 *)(self + 0x32C0) = p[1];
+    ((PitcherRoleMenu *)self)->unk32C0 = p[1];
     ST(0x2EF0, ((void *(*)(void *, s32))Screen_CreatePanel)(CA8(2), 0));
     O(0x2EF0)->vf3C(320.0f, 410.0f);
     p = DBFC(0x4000038C);
@@ -1053,16 +1128,16 @@ extern "C" void PitcherRoleMenu_BuildParts(void *self_) {
     f32 gy = p[1];
     V2110C buf;
     ((void (*)(void *, f32, f32, f32, f32))Math_SetRect)(&buf, fx, fy, gx, gy);
-    B2C(self + 0x2F00, CA8(2));
+    B2C(((PitcherRoleMenu *)self)->obj2F00, CA8(2));
     AC(self + 0x2F00);
     ((void (*)(void *, s32))Pane_SetClipping)(self + 0x2F00, 1);
     ((void (*)(void *, s32))Pane_SetRectTransformed)(self + 0x2F00, 1);
     ((void (*)(void *, void *))Pane_SetTreeRect)(self + 0x2F00, &buf);
-    ((void (*)(void *, void *))Math_CopyVec4)(self + 0x2FE0, &buf);
-    *(f32 *)(self + 0x3110) = fx;
-    *(f32 *)(self + 0x3114) = fy;
-    *(f32 *)(self + 0x3138) = gx - fx;
-    B2C(self + 0x2FF0, self + 0x2F00);
+    ((void (*)(void *, void *))Math_CopyVec4)(((PitcherRoleMenu *)self)->obj2FE0, &buf);
+    ((PitcherRoleMenu *)self)->unk3110 = fx;
+    ((PitcherRoleMenu *)self)->unk3114 = fy;
+    ((PitcherRoleMenu *)self)->unk3138 = gx - fx;
+    B2C(((PitcherRoleMenu *)self)->obj2FF0, self + 0x2F00);
     AC(self + 0x2FF0);
     {
         s32 t[8] = { 8, 9, 10, 11, 12, 13, 14, 15 };
@@ -1083,19 +1158,19 @@ extern "C" void PitcherRoleMenu_BuildParts(void *self_) {
             A7B0(self + 0x32D0 + i * 0x100, x, y);
         }
     }
-    for (i = 0; i < *(s16 *)(self + 0x3BA2); i++) {
+    for (i = 0; i < ((PitcherRoleMenu *)self)->unk3BA2; i++) {
         STW(W->c[i], ((void *(*)(void *, s32))PlayerPlate_New)(self + 0x2FF0, 1));
         W->c[i]->vf44(((W2110C *)self)->g[i]);
     }
     {
         s16 *q = DBFC(0x400003AC);
-        *(void **)(self + 0x32A0) = ((void *(*)(s32, s32))FileData_LoadPalette)(FILE_env_common, 0x40074560);
-        *(s32 *)(self + 0x32A4) = 1;
-        *(void **)(self + 0x32A8) = self + 0x32A0;
-        for (i = 0; i < *(s16 *)(self + 0x3BA2); i++) {
+        ((PitcherRoleMenu *)self)->unk32A0 = ((void *(*)(s32, s32))FileData_LoadPalette)(FILE_env_common, 0x40074560);
+        ((PitcherRoleMenu *)self)->unk32A4 = 1;
+        ((PitcherRoleMenu *)self)->unk32A8 = self + 0x32A0;
+        for (i = 0; i < ((PitcherRoleMenu *)self)->unk3BA2; i++) {
             STW(W->d[i], ((void *(*)(void *, s32, s32))NumberText_Create)(O(0x30D0), 6, 2));
             ((void (*)(void *, s32))NumberText_SetAlign)(W->d[i], 1);
-            A7B0(W->d[i], q[0], (f32)q[1] + *(f32 *)(self + 0x32B8) * (f32)i);
+            A7B0(W->d[i], q[0], (f32)q[1] + ((PitcherRoleMenu *)self)->unk32B8 * (f32)i);
             ((void (*)(void *, s32, s32, s32))NumberText_SetValue)(W->d[i], i + 1, 1, 0);
             ((void (*)(void *, void *))Picture_SetPalettes)(W->d[i], self + 0x32A4);
             W->d[i]->vf10(0);
@@ -1105,28 +1180,28 @@ extern "C" void PitcherRoleMenu_BuildParts(void *self_) {
     AC(self + 0x29B0);
     ST(0x293C, ((void *(*)(void *, s32))CursorFrame_New)(self + 0x29B0, 1));
     O(0x293C)->vf10(0);
-    *(s32 *)(self + 0x3AD0) = 0x9D4;
-    *(s32 *)(self + 0x3AD4) = 0x4013F7D8;
-    *(s32 *)(self + 0x3AD8) = 0x4013F820;
-    *(s32 *)(self + 0x3ADC) = 0x4013F868;
-    *(s32 *)(self + 0x3AE0) = 0x4013F8B0;
-    *(s32 *)(self + 0x3AE4) = 0x4013F8F8;
-    *(s32 *)(self + 0x3AE8) = 0x4013F940;
-    *(s32 *)(self + 0x3AEC) = 0x4013F988;
-    *(s32 *)(self + 0x3AF0) = 0x4013F9D0;
-    *(s32 *)(self + 0x3AF4) = 0x4013FA18;
-    *(s32 *)(self + 0x3AF8) = 0x40140500;
-    *(s32 *)(self + 0x3AFC) = 0x40140540;
-    *(s16 *)(self + 0x3B00) = 0;
-    *(s16 *)(self + 0x3B02) = 0;
+    ((PitcherRoleMenu *)self)->unk3AD0 = 0x9D4;
+    ((PitcherRoleMenu *)self)->unk3AD4 = 0x4013F7D8;
+    ((PitcherRoleMenu *)self)->unk3AD8 = 0x4013F820;
+    ((PitcherRoleMenu *)self)->unk3ADC = 0x4013F868;
+    ((PitcherRoleMenu *)self)->unk3AE0 = 0x4013F8B0;
+    ((PitcherRoleMenu *)self)->unk3AE4 = 0x4013F8F8;
+    ((PitcherRoleMenu *)self)->unk3AE8 = 0x4013F940;
+    ((PitcherRoleMenu *)self)->unk3AEC = 0x4013F988;
+    ((PitcherRoleMenu *)self)->unk3AF0 = 0x4013F9D0;
+    ((PitcherRoleMenu *)self)->unk3AF4 = 0x4013FA18;
+    ((PitcherRoleMenu *)self)->unk3AF8 = 0x40140500;
+    ((PitcherRoleMenu *)self)->unk3AFC = 0x40140540;
+    ((PitcherRoleMenu *)self)->unk3B00 = 0;
+    ((PitcherRoleMenu *)self)->unk3B02 = 0;
     ST(0x2940, ((void *(*)(void *, s32))CursorFrame_New)(self + 0x29B0, 0));
     ((void (*)(void *, void *))CursorFrame_SetOwnPicture)(O(0x2940), self + 0x3AD0);
     ((void (*)(void *, f32, f32))CursorFrame_SetSize)(O(0x2940), 98.0f, 5.0f);
     O(0x2940)->vf10(0);
     p = DBFC(0x400003BC);
-    *(f32 *)(self + 0x2A98) = *(f32 *)(self + 0x32AC);
-    { f32 c = p[1]; *(f32 *)(self + 0x2ABC) = *(f32 *)(self + 0x32B8);
-    *(f32 *)(self + 0x2AA4) = c; }
+    ((PitcherRoleMenu *)self)->unk2A98 = ((PitcherRoleMenu *)self)->unk32AC;
+    { f32 c = p[1]; ((PitcherRoleMenu *)self)->unk2ABC = ((PitcherRoleMenu *)self)->unk32B8;
+    ((PitcherRoleMenu *)self)->unk2AA4 = c; }
     for (i = 0; i < 2; i++) {
         ((W3B2110C *)self)->e[i] = (O2110C *)((void *(*)(void *, void *))AnimatedSprite_New)(self, CA8(2));
         ((void (*)(void *, s32, s32, s32, s32))AnimatedSprite_SetData)(((W3B2110C *)self)->e[i],
@@ -1138,9 +1213,9 @@ extern "C" void PitcherRoleMenu_BuildParts(void *self_) {
     ((S2110C *)self)->vf110();
     ((S2110C *)self)->vf10C();
     if (((s32 (*)(void))Match_IsSeasonMode)() != 0) {
-        *(void **)(self + 0x2BD0) = ((void *(*)(void *, void *, s32, s32, s32))SeasonPlayerCard_New)(self, CA8(3), 1, 0, 0);
+        ((PitcherRoleMenu *)self)->unk2BD0 = ((void *(*)(void *, void *, s32, s32, s32))SeasonPlayerCard_New)(self, CA8(3), 1, 0, 0);
     } else {
-        *(void **)(self + 0x2BD0) = ((void *(*)(void *, void *, s32, s32, s32))PlayerCard_CreateIn)(self, CA8(3), 0, 0, 0);
+        ((PitcherRoleMenu *)self)->unk2BD0 = ((void *(*)(void *, void *, s32, s32, s32))PlayerCard_CreateIn)(self, CA8(3), 0, 0, 0);
     }
     AC(((void *(*)(void *))PlayerCard_GetNode)(*(void **)(self + 0x2BD0)));
     p = DBFC(0x40000380);
@@ -1268,8 +1343,8 @@ extern "C" void PitcherRoleMenu_DrawCursor(u8 *self) {
     A21(I21(0x41B8))->v10(1);
     ((V206FC *)self)->vf110();
     if (I21(0x41B8) == 0) {
-        f32 y = ((M21EFC *)self)->y0[I21(0x41B8)] + ((M21EFC *)self)->dy[I21(0x41B8)] * (f32)ListCursor_GetVisibleRow(self + 0x2944);
-        f32 x = ((M21EFC *)self)->x0[I21(0x41B8)] + ((M21EFC *)self)->dx[I21(0x41B8)] * (f32)ListCursor_GetVisibleColumn(self + 0x2944);
+        f32 y = ((M21EFC *)self)->y0[I21(0x41B8)] + ((M21EFC *)self)->dy[I21(0x41B8)] * (f32)ListCursor_GetVisibleRow(((PitcherRoleMenu *)self)->obj2944);
+        f32 x = ((M21EFC *)self)->x0[I21(0x41B8)] + ((M21EFC *)self)->dx[I21(0x41B8)] * (f32)ListCursor_GetVisibleColumn(((PitcherRoleMenu *)self)->obj2944);
         Pane_SetPosXY(A21(I21(0x41B8)), x, y);
     } else if (I21(0x41B8) == 1) {
         if ((u32)((PitcherRoleMenu *)self)->unk41C4 < (u32)((s32 (*)(void *))NumberList_GetCount)(REC21(I21(0x41BC)))) {
@@ -1278,12 +1353,12 @@ extern "C" void PitcherRoleMenu_DrawCursor(u8 *self) {
             idx = *(s32 *)((s32 (*)(void *, u32))NumberList_GetAt)(REC21(I21(0x41BC)), I21(0x41C4));
             Math_ClearVec4(&v);
             {
-                Pane_GetWorldPos((f32 *)&w, ((void **)(self + 0x3160))[idx]);
+                Pane_GetWorldPos((f32 *)&w, ((void **)(((PitcherRoleMenu *)self)->obj3160))[idx]);
                 ((void (*)(Vec21EFC *, Vec21EFC *))Math_CopyVec4_F118)(&v, &w);
             }
             Pane_SetPosXY(A21(I21(0x41B8)), v.x, v.y);
         } else {
-            f32 base = Pane_GetY(self + 0x2FF0);
+            f32 base = Pane_GetY(((PitcherRoleMenu *)self)->obj2FF0);
             A21(1)->v10(0);
             A21(2)->v10(1);
             Pane_SetPosXY(A21(2), F21(0x3110) + F21(0x2A98), base + (F21(0x2AA4) + (F21(0x3114) + *(f32 *)(self + I21(0x41BC) * 4 + 0x3118)) - 3.0f));
@@ -1293,7 +1368,7 @@ extern "C" void PitcherRoleMenu_DrawCursor(u8 *self) {
         s32 idx;
         A21(1)->v10(1);
         CursorFrame_SetStill(A21(1), 1);
-        base = Pane_GetY(self + 0x2FF0);
+        base = Pane_GetY(((PitcherRoleMenu *)self)->obj2FF0);
         if (((s32 (*)(void *))NumberList_GetCount)(REC21(I21(0x41BC))) != 0) {
             Pane_SetPosXY(A21(I21(0x41B8)), F21(0x3110) + F21(0x32AC), base + (F21(0x32B0) + (F21(0x3114) + *(f32 *)(self + I21(0x41BC) * 4 + 0x3118)) + (f32)I21(0x41C8) * F21(0x32B8)));
         } else {
@@ -1303,7 +1378,7 @@ extern "C" void PitcherRoleMenu_DrawCursor(u8 *self) {
         {
             Math_ClearVec4(&v2);
             {
-                Pane_GetWorldPos((f32 *)&w2, ((void **)(self + 0x3160))[idx]);
+                Pane_GetWorldPos((f32 *)&w2, ((void **)(((PitcherRoleMenu *)self)->obj3160))[idx]);
                 ((void (*)(Vec21EFC *, Vec21EFC *))Math_CopyVec4_F118)(&v2, &w2);
             }
             Pane_SetPosXY(A21(1), v2.x, v2.y);
@@ -1314,11 +1389,11 @@ extern "C" void PitcherRoleMenu_DrawCursor(u8 *self) {
         f32 y = Pane_GetY(A21(2));
         Pane_SetPosXY(((PitcherRoleMenu *)self)->unk3B10, x - 35.0f, y - 12.0f);
         Pane_SetPosXY(((PitcherRoleMenu *)self)->unk3B14, 80.0f + x, y - 12.0f);
-        (*(O21EFC **)(self + 0x3B10))->v10(1);
-        (*(O21EFC **)(self + 0x3B14))->v10(1);
+        (((O21EFC *)((PitcherRoleMenu *)self)->unk3B10))->v10(1);
+        (((O21EFC *)((PitcherRoleMenu *)self)->unk3B14))->v10(1);
     } else {
-        (*(O21EFC **)(self + 0x3B10))->v10(0);
-        (*(O21EFC **)(self + 0x3B14))->v10(0);
+        (((O21EFC *)((PitcherRoleMenu *)self)->unk3B10))->v10(0);
+        (((O21EFC *)((PitcherRoleMenu *)self)->unk3B14))->v10(0);
     }
 }
 #pragma fp_contract reset
@@ -1381,7 +1456,7 @@ void PitcherRoleMenu_DrawCard(S223C8 *self) {
 
 /* Changes the help line of the pitcher role screen. */
 void PitcherRoleMenu_SetHelp(PitcherRoleMenu *self, s32 arg1) {
-    Picture_Load((char *)self + 0x2CE0, FILE_env_arrange_appoint_player, sortPictures2110C[arg1]);
+    Picture_Load(((PitcherRoleMenu *)self)->obj2CE0, FILE_env_arrange_appoint_player, sortPictures2110C[arg1]);
     if ((u32)(arg1 - 0xB) <= 1) {
         self->unk2DE0 = 1;
     }
@@ -1396,7 +1471,7 @@ extern "C" void PitcherRoleMenu_DrawHelp(void *arg0) {
     } else {
         v = ((PitcherRoleMenu *)arg0)->unk41B8;
         if (v == 0) {
-            ((VObj130 *)arg0)->v130((int)ListCursor_GetIndex((char *)arg0 + 0x2944));
+            ((VObj130 *)arg0)->v130((int)ListCursor_GetIndex(((PitcherRoleMenu *)arg0)->obj2944));
         } else if (v == 1) {
             ((VObj130 *)arg0)->v130(((PitcherRoleMenu *)arg0)->unk41BC + 2);
         } else if (v == 2) {
@@ -1472,7 +1547,7 @@ extern "C" void PitcherRoleMenu_StartScroll(u8 *self) {
     f32 d;
     f32 y;
     f32 lo;
-    x = Pane_GetY(self + 0x2FF0);
+    x = Pane_GetY(((PitcherRoleMenu *)self)->obj2FF0);
     lo = -(((PitcherRoleMenu *)self)->unk315C - (((PitcherRoleMenu *)self)->unk2FEC - ((PitcherRoleMenu *)self)->unk2FE4));
     d = 0.0f;
     if (((PitcherRoleMenu *)self)->unk41B8 != 0) {
@@ -1500,7 +1575,7 @@ extern "C" void PitcherRoleMenu_StartScroll(u8 *self) {
             }
         }
         if (d) {
-            ((VObj22930 *)(self + 0x3B20))->vf28();
+            ((VObj22930 *)(((PitcherRoleMenu *)self)->obj3B20))->vf28();
             ((VObj22930 *)(self + 0x3B20))->vf10(8, 0.0f, d);
             ((VObj22930 *)(self + 0x3B20))->vf18(self + 0x2FF0);
             ((PitcherRoleMenu *)self)->unk3BA0 = 1;
@@ -1567,7 +1642,7 @@ void PitcherRoleMenu_CalcGroupPlaces(S22BF4 *self) {
 void PitcherRoleMenu_RemoveStarter(void *arg0, s32 arg1) {
     s32 i;
     s32 found = 0;
-    for (i = 0; i < M2C_FIELD(arg0, u8 *, 0x3BF4) - 1; i++) {
+    for (i = 0; i < ((PitcherRoleMenu *)arg0)->unk3BF4 - 1; i++) {
         if (arg1 == *(s16 *)((char *)arg0 + i * 2 + 0x3BA4)) {
             found = 1;
         }
@@ -1575,7 +1650,7 @@ void PitcherRoleMenu_RemoveStarter(void *arg0, s32 arg1) {
             *(s16 *)((char *)arg0 + i * 2 + 0x3BA4) = *(s16 *)((char *)arg0 + i * 2 + 0x3BA6);
         }
     }
-    M2C_FIELD(arg0, u8 *, 0x3BF4) = M2C_FIELD(arg0, u8 *, 0x3BF4) - 1;
+    ((PitcherRoleMenu *)arg0)->unk3BF4 = ((PitcherRoleMenu *)arg0)->unk3BF4 - 1;
 }
 typedef struct S22DC8 { u8 p0[0x3BA4]; s16 a[40]; u8 n; } S22DC8;
 /* Puts a pitcher in a place of the order of the starters. */
@@ -2012,7 +2087,7 @@ void *PitcherRoleMenu_GetRotationCount(void) {
 s32 PitcherRoleMenu_FindPlayer(void *arg0, s32 arg1) {
     s32 *p = (s32 *)arg0;
     s32 i;
-    for (i = 0; i < *(s16 *)((char *)arg0 + 0x3BA2); i++) {
+    for (i = 0; i < ((PitcherRoleMenu *)arg0)->unk3BA2; i++) {
         if (arg1 == p[0x3C98 / 4]) {
             return *(s32 *)((char *)arg0 + i * 4 + 0x3BF8);
         }
@@ -2031,7 +2106,7 @@ void PlayerNumberList_InitBlock(void *);
 s32 PitcherRoleMenu_FindRow(void *arg0, s32 arg1) {
     s32 *p = (s32 *)arg0;
     s32 i;
-    for (i = 0; i < *(s16 *)((char *)arg0 + 0x3BA2); i++) {
+    for (i = 0; i < ((PitcherRoleMenu *)arg0)->unk3BA2; i++) {
         if (arg1 == p[0x3C98 / 4]) {
             return i;
         }
@@ -2123,7 +2198,7 @@ s32 NumberList_GetNextLink(void *arg0) {
 
 /* Gives what a link of a list of numbers keeps. */
 void *NumberList_GetLinkValue(void *arg0) {
-    return (char *)arg0 + 0xC;
+    return (u8 *)&((NumberList *)arg0)->unkC;
 }
 
 /* Destroys a link of a list of numbers. */

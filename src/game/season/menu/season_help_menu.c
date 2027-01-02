@@ -176,17 +176,21 @@ extern s32 fn_1_5E6810(void *, s32);
 extern s32 fn_1_697CB4(s32);
 void SeasonScreen_RegisterDisplayPicture(void *, void *, int);
 
+typedef struct SeasonHelpMenu {
+    /* 0000 */ u8 pad0[0x2B98];
+    /* 2B98 */ void *unk2B98;
+} SeasonHelpMenu;
 /* Builds the help screen. */
 void SeasonHelpMenu_Build(u8 *arg0) {
     SeasonScreen_Build(arg0);
     Screen_AddTitle(arg0, FILE_season_help, lbl_1_data_1588C8);
-    *(void **)(arg0 + 0x2B98) = SeasonHelpPanel_New(arg0, (void *)Screen_GetLayer(arg0, 4));
-    SeasonNoticeMenu_PopulateNoticeGroups(*(void **)(arg0 + 0x2B98), 0);
+    ((SeasonHelpMenu *)arg0)->unk2B98 = SeasonHelpPanel_New(arg0, (void *)Screen_GetLayer(arg0, 4));
+    SeasonNoticeMenu_PopulateNoticeGroups(((SeasonHelpMenu *)arg0)->unk2B98, 0);
     Scene_GetManager();
     if (Scene_GetPrevious() == 0xD5) {
-        SeasonHelpPanel_RestorePlace(*(void **)(arg0 + 0x2B98));
+        SeasonHelpPanel_RestorePlace(((SeasonHelpMenu *)arg0)->unk2B98);
     }
-    SeasonScreen_RegisterDisplayPicture(arg0, SeasonHelpPanel_GetList(*(void **)(arg0 + 0x2B98)), 1);
+    SeasonScreen_RegisterDisplayPicture(arg0, SeasonHelpPanel_GetList(((SeasonHelpMenu *)arg0)->unk2B98), 1);
 }
 
 extern void SeasonMessage_MarkDisplayed(s32, s32);
@@ -196,14 +200,14 @@ void SeasonHelpMenu_Update(void *arg0) {
     s32 id;
     Screen_Update(arg0);
     if (Input_IsAcceptPressed(0) != 0) {
-        id = SeasonHelpPanel_GetSelectedMessage(*(void **)((u8 *)arg0 + 0x2B98));
+        id = SeasonHelpPanel_GetSelectedMessage(((SeasonHelpMenu *)arg0)->unk2B98);
         if (id == 0xFFFF) {
             SeasonScreen_GoToScene(arg0, 0xD4, 1);
         } else {
             ((struct VObj655070 *)SeasonMessage_GetQueue())->vf08(id, 0);
             SeasonScreen_GoToScene(arg0, 0xD5, 1);
             SeasonMessage_MarkDisplayed(id, 1);
-            SeasonHelpPanel_KeepPlace(*(void **)((u8 *)arg0 + 0x2B98));
+            SeasonHelpPanel_KeepPlace(((SeasonHelpMenu *)arg0)->unk2B98);
         }
     } else if (Input_IsCancelPressed(0) != 0) {
         SeasonScreen_GoToScene(arg0, 0xD4, 0);
@@ -244,9 +248,20 @@ int SeasonNoticeCodeList_CursorNotEqual(void) {
 
 extern int SeasonNoticeCodeList_CursorEqual();
 
+typedef struct SeasonNoticeCodeList {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ u8 obj10[0x4];
+    /* 0014 */ void *unk14;
+    /* 0018 */ char *unk18;
+    /* 001C */ u8 pad1C[0x100];
+    /* 011C */ u32 unk11C;
+} SeasonNoticeCodeList;
 /* Checks whether two positions refer to the same list and entry. */
 int SeasonNoticeCodeList_CursorEqual(void *arg0, void *arg1) {
-    u32 first = *(u32 *)((u8 *)arg0 + 4);
+    u32 first = ((u32)((SeasonNoticeCodeList *)arg0)->unk4);
     int result = 0;
     if (first == *(u32 *)((u8 *)arg1 + 4) &&
         *(u32 *)arg0 == *(u32 *)arg1) {
@@ -261,7 +276,7 @@ extern void *lbl_1_data_1588CC[];
 
 /* Initializes the storage for a list of season notice codes. */
 void *SeasonNoticeCodeList_InitStorage(void *arg0) {
-    M2C_FIELD(arg0, u32 *, 0x11C) = (u32)((u8 *)lbl_1_data_1588CC);
+    ((SeasonNoticeCodeList *)arg0)->unk11C = (u32)((u8 *)lbl_1_data_1588CC);
     SeasonNoticeCodeList_Init(arg0);
     return arg0;
 }
@@ -290,8 +305,8 @@ void SeasonNoticeCodeList_CursorBegin(void *arg0, u32 arg1) {
 
 /* Sets the list and position of a notice lookup. */
 void SeasonNoticeCodeList_CursorSet(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
+    ((SeasonNoticeCodeList *)arg0)->unk0 = arg1;
+    ((SeasonNoticeCodeList *)arg0)->unk4 = arg2;
 }
 
 extern void *SeasonNoticeCodeList_GetAt(void *, void *);
@@ -300,7 +315,7 @@ void *SeasonNoticeCodeList_CursorGet();
 /* Gets the notice code at the current position. */
 void *SeasonNoticeCodeList_CursorGet(void *arg0) {
     register void *base = arg0;
-    register void *field = *(void **)((u8 *)arg0 + 4);
+    register void *field = *(void **)((u8 *)&((SeasonNoticeCodeList *)arg0)->unk4);
     register void *value = *(void **)base;
     return SeasonNoticeCodeList_GetAt(field, value);
 }
@@ -326,7 +341,7 @@ void *SeasonNoticeCodeList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    SeasonNoticeCodeList_InitBlock((char *)arg0 + 0x10);
+    SeasonNoticeCodeList_InitBlock(((SeasonNoticeCodeList *)arg0)->obj10);
     return arg0;
 }
 
@@ -338,9 +353,9 @@ void *SeasonNoticeCodeList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_1589C8);
         SeasonNoticeCodeList_Clear(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        SeasonNoticeCodeList_DestroyBlockChain((char *)arg0 + 0x10, -1);
+        *(int *)(((SeasonNoticeCodeList *)arg0)->unk18 + 4) = 0;
+        *(int *)((u8 *)&((SeasonNoticeCodeList *)arg0)->unk18) = 0;
+        SeasonNoticeCodeList_DestroyBlockChain(((SeasonNoticeCodeList *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -369,17 +384,17 @@ public:
 /* Clears all stored notice codes and resets the list. */
 extern "C" int SeasonNoticeCodeList_Clear(void *arg0) {
     VObj655528 *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(VObj655528 **)((char *)arg0 + 0x14);
+    *(s32 *)(((SeasonNoticeCodeList *)arg0)->unk18 + 4) = 0;
+    *(s32 *)((u8 *)&((SeasonNoticeCodeList *)arg0)->unk18) = 0;
+    p = ((VObj655528 *)((SeasonNoticeCodeList *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((u8 *)&((SeasonNoticeCodeList *)arg0)->unk18) = ((SeasonNoticeCodeList *)arg0)->obj10;
+    ((SeasonNoticeCodeList *)arg0)->unk14 = ((SeasonNoticeCodeList *)arg0)->obj10;
+    ((SeasonNoticeCodeList *)arg0)->unk4 = 0;
+    ((SeasonNoticeCodeList *)arg0)->unk8 = 1;
+    ((SeasonNoticeCodeList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -387,8 +402,8 @@ extern "C" int SeasonNoticeCodeList_Clear(void *arg0) {
 /* Initializes the links of a notice code block. */
 void SeasonNoticeCodeList_InitBlock(void *arg0) {
     M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_1589D4);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((SeasonNoticeCodeList *)arg0)->unk8 = (s32)arg0;
+    ((SeasonNoticeCodeList *)arg0)->unk4 = (s32)arg0;
 }
 
 #pragma cplusplus on
@@ -397,10 +412,10 @@ extern "C" void *SeasonNoticeCodeList_DestroyBlockChain(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VObj6555C0 *p;
         *(void **)arg0 = ((u32 *)lbl_1_data_1589D4);
-        p = *(VObj6555C0 **)((char *)arg0 + 4);
+        p = *(VObj6555C0 **)((u8 *)&((SeasonNoticeCodeList *)arg0)->unk4);
         if (p != 0) {
             delete p;
-            *(VObj6555C0 **)((char *)arg0 + 4) = 0;
+            *(VObj6555C0 **)((u8 *)&((SeasonNoticeCodeList *)arg0)->unk4) = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }

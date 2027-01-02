@@ -390,19 +390,39 @@ int PlayCamera_Destroy(int arg0, int arg1) {
     return arg0;
 }
 
+typedef struct PlayCamera {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ void * *unk4;
+    /* 0008 */ u8 pad8[0xB4];
+    /* 00BC */ u8 objBC[0x18];
+    /* 00D4 */ s32 unkD4;
+    /* 00D8 */ u8 padD8[0x98];
+    /* 0170 */ f32 unk170;
+    /* 0174 */ f32 unk174;
+    /* 0178 */ f32 unk178;
+    /* 017C */ u8 pad17C[0xE4];
+    /* 0260 */ f32 unk260;
+    /* 0264 */ s32 unk264;
+    /* 0268 */ f32 unk268;
+    /* 026C */ u8 pad26C[0x18];
+    /* 0284 */ s32 unk284;
+    /* 0288 */ u8 pad288[0x4];
+    /* 028C */ s32 unk28C;
+    /* 0290 */ s32 unk290;
+} PlayCamera;
 /* Loads the five camera paths of the home run trot. */
 void PlayCamera_LoadPaths(u8 *arg0, s32 file) {
     s32 i;
-    if (*(void ***)(arg0 + 4) == 0) {
-        *(void ***)(arg0 + 4) = (void **)FileData_GetAddress(file, 0x40000294);
+    if (((PlayCamera *)arg0)->unk4 == 0) {
+        ((PlayCamera *)arg0)->unk4 = (void **)FileData_GetAddress(file, 0x40000294);
         for (i = 0; i < 5; i++) {
-            (*(void ***)(arg0 + 4))[i * 10] = FileData_GetAddress(file, (s32)(*(void ***)(arg0 + 4))[i * 10]);
-            (*(void ***)(arg0 + 4))[i * 10 + 1] = FileData_GetAddress(file, (s32)(*(void ***)(arg0 + 4))[i * 10 + 1]);
-            (*(void ***)(arg0 + 4))[i * 10 + 2] = FileData_GetAddress(file, (s32)(*(void ***)(arg0 + 4))[i * 10 + 2]);
-            (*(void ***)(arg0 + 4))[i * 10 + 3] = FileData_GetAddress(file, (s32)(*(void ***)(arg0 + 4))[i * 10 + 3]);
-            (*(void ***)(arg0 + 4))[i * 10 + 4] = FileData_GetAddress(file, (s32)(*(void ***)(arg0 + 4))[i * 10 + 4]);
-            (*(void ***)(arg0 + 4))[i * 10 + 5] = FileData_GetAddress(file, (s32)(*(void ***)(arg0 + 4))[i * 10 + 5]);
-            (*(void ***)(arg0 + 4))[i * 10 + 6] = FileData_GetAddress(file, (s32)(*(void ***)(arg0 + 4))[i * 10 + 6]);
+            (((PlayCamera *)arg0)->unk4)[i * 10] = FileData_GetAddress(file, (s32)(((PlayCamera *)arg0)->unk4)[i * 10]);
+            (((PlayCamera *)arg0)->unk4)[i * 10 + 1] = FileData_GetAddress(file, (s32)(((PlayCamera *)arg0)->unk4)[i * 10 + 1]);
+            (((PlayCamera *)arg0)->unk4)[i * 10 + 2] = FileData_GetAddress(file, (s32)(((PlayCamera *)arg0)->unk4)[i * 10 + 2]);
+            (((PlayCamera *)arg0)->unk4)[i * 10 + 3] = FileData_GetAddress(file, (s32)(((PlayCamera *)arg0)->unk4)[i * 10 + 3]);
+            (((PlayCamera *)arg0)->unk4)[i * 10 + 4] = FileData_GetAddress(file, (s32)(((PlayCamera *)arg0)->unk4)[i * 10 + 4]);
+            (((PlayCamera *)arg0)->unk4)[i * 10 + 5] = FileData_GetAddress(file, (s32)(((PlayCamera *)arg0)->unk4)[i * 10 + 5]);
+            (((PlayCamera *)arg0)->unk4)[i * 10 + 6] = FileData_GetAddress(file, (s32)(((PlayCamera *)arg0)->unk4)[i * 10 + 6]);
         }
     }
 }
@@ -438,20 +458,20 @@ extern "C" s32 PlayCamera_Update(PtmfOwner *arg0) {
 #pragma cplusplus reset
 /* Tells whether the camera of the play still has something to do. */
 s32 PlayCamera_IsRunning(u8 *arg0) {
-    return __ptmf_test(arg0 + 0xBC) != 0;
+    return __ptmf_test(((PlayCamera *)arg0)->objBC) != 0;
 }
 
 State_6ED57C lbl_1_data_1650D0 = { 0, -1, (s32)PlayCamera_UpdateBallChase };
 /* In Home Run mode, tells from where the ball is being watched. */
 s32 PlayCamera_GetHomeRunModeView(u8 *arg0) {
     s32 v;
-    if (*(s32 *)(arg0 + 0xD4) != 7) {
+    if (((PlayCamera *)arg0)->unkD4 != 7) {
         return 0;
     }
-    if (__ptmf_cmpr(arg0 + 0xBC, &lbl_1_data_1650D0) == 0) {
+    if (__ptmf_cmpr(((PlayCamera *)arg0)->objBC, &lbl_1_data_1650D0) == 0) {
         return 5;
     }
-    v = *(s32 *)(arg0 + 0x264);
+    v = ((PlayCamera *)arg0)->unk264;
     if (v == 7) {
         return 3;
     } else if (v == 8) {
@@ -475,7 +495,7 @@ s32 PlayCamera_IsHighView(u8 *arg0) {
     } else if (Play_GetScene() == 0) {
         return 0;
     }
-    v = *(s32 *)(arg0 + 0xD4);
+    v = ((PlayCamera *)arg0)->unkD4;
     if (v == 8) {
         return 1;
     }
@@ -499,7 +519,7 @@ void PlayCamera_RequestShot(u8 *arg0, s32 arg1) {
         return;
     }
     if (arg1 == 1) {
-        if (v == 4 && *(s32 *)(arg0 + 0x284) > 0x32) {
+        if (v == 4 && ((PlayCamera *)arg0)->unk284 > 0x32) {
             return;
         }
         arg0[0x28A] = arg1;
@@ -587,7 +607,7 @@ void PlayCamera_UsePlace(u8 *arg0, s32 arg1) {
     gField->aimX = src[0x38];
     gField->aimZ = src[0x39];
     gField->unk7C = src[0x3A];
-    *(s32 *)(arg0 + 0x264) = arg1;
+    ((PlayCamera *)arg0)->unk264 = arg1;
 }
 
 #pragma fp_contract off
@@ -754,17 +774,17 @@ static f32 heightSpeed_6EE4B4(void) {
 
 /* Puts the camera in centre field, still, for the scene of an injury. */
 void PlayCamera_StartInjuryView(u8 *arg0) {
-    gField->aimX = *(f32 *)(arg0 + 0x170);
-    gField->aimZ = *(f32 *)(arg0 + 0x174);
-    gField->unk7C = *(f32 *)(arg0 + 0x178);
-    *(s32 *)(arg0 + 0x264) = 9;
+    gField->aimX = ((PlayCamera *)arg0)->unk170;
+    gField->aimZ = ((PlayCamera *)arg0)->unk174;
+    gField->unk7C = ((PlayCamera *)arg0)->unk178;
+    ((PlayCamera *)arg0)->unk264 = 9;
     gField->cameraX = 0.0f;
     gField->cameraZ = 9.0f;
     gField->cameraY = 2.0f;
     gField->unk6C = 20.0f;
     Stadium_SetHighView(Ballpark_GetStadium(), 0);
     Stadium_SetCrowdLevel(Ballpark_GetStadium(), 0);
-    *(Tri32F *)(arg0 + 0xBC) = *(Tri32F *)__ptmf_null;
+    *(Tri32F *)(((PlayCamera *)arg0)->objBC) = *(Tri32F *)__ptmf_null;
 }
 
 State_6ED57C lbl_1_data_1650DC = { 0, -1, (s32)PlayCamera_UpdateBaserunningView };
@@ -774,7 +794,7 @@ void PlayCamera_StartBaserunningView(u8 *arg0) {
     f32 depth;
     f32 height;
     f32 zero;
-    *(f32 *)(arg0 + 0x260) = 1.1f;
+    ((PlayCamera *)arg0)->unk260 = 1.1f;
     zero = 0.0f;
     height = 15.0f + zero;
     depth = 38.0f;
@@ -788,10 +808,10 @@ void PlayCamera_StartBaserunningView(u8 *arg0) {
     dist /= 0.5139f;
     dist /= 1.525f;
     gField->unk6C =
-        165.811f * (9.5f * (0.6f * *(f32 *)(arg0 + 0x260))) / dist;
+        165.811f * (9.5f * (0.6f * ((PlayCamera *)arg0)->unk260)) / dist;
     Stadium_SetHighView(Ballpark_GetStadium(), 0);
     Stadium_SetCrowdLevel(Ballpark_GetStadium(), 0);
-    *(Tri32F *)(arg0 + 0xBC) = *(Tri32F *)&lbl_1_data_1650DC;
+    *(Tri32F *)(((PlayCamera *)arg0)->objBC) = *(Tri32F *)&lbl_1_data_1650DC;
 }
 /* the only runner on the bases, or -1 with none or more than one */
 static inline s32 onlyRunner_6EE6D8(void) {
@@ -1328,11 +1348,11 @@ extern void PlayCamera_ChangeShot(void *);
 /* Keeps the camera from going too far back behind home plate. */
 void PlayCamera_LimitBehindHome(u8 *arg0) {
     f32 f = 0.0f;
-    if (*(s32 *)(arg0 + 0xD4) == 0xE) {
+    if (((PlayCamera *)arg0)->unkD4 == 0xE) {
         f = -7.0f;
     }
-    if (gField->cameraZ > *(f32 *)(arg0 + 0x268) + f) {
-        gField->cameraZ = *(f32 *)(arg0 + 0x268) + f;
+    if (gField->cameraZ > ((PlayCamera *)arg0)->unk268 + f) {
+        gField->cameraZ = ((PlayCamera *)arg0)->unk268 + f;
     }
 }
 State_6ED57C lbl_1_data_165178 = { 0, -1, (s32)PlayCamera_UpdateHighView };
@@ -1522,7 +1542,7 @@ void PlayCamera_UpdateTurningView(u8 *arg0) {
         PlayCamera_TurnWithThrow(arg0);
     } else {
         PlayCamera_TurnWithHit();
-        *(s32 *)(arg0 + 0x284) = 0;
+        ((PlayCamera *)arg0)->unk284 = 0;
     }
 }
 #pragma fp_contract off
@@ -2409,8 +2429,8 @@ extern "C" void PlayCamera_UpdateStealShot(u8 *arg0) {
 extern "C" void PlayCamera_UpdateRunnerShot(u8 *arg0) {
     setCenter6F3EE0(getIndex6F3EE0(arg0), 0.0f);
     PlayCamera_Follow(arg0);
-    if (*(s32 *)(arg0 + 0x284) != 0 && --*(s32 *)(arg0 + 0x284) == 0 &&
-        (arg0[0x289] != 4 || *(s32 *)(arg0 + 0x284) <= 0x32)) {
+    if (((PlayCamera *)arg0)->unk284 != 0 && --((PlayCamera *)arg0)->unk284 == 0 &&
+        (arg0[0x289] != 4 || ((PlayCamera *)arg0)->unk284 <= 0x32)) {
         arg0[0x28A] = 1;
         return;
     }
@@ -2471,7 +2491,7 @@ static inline f32 sample_6F4020(f32 *keys, s32 frame, u16 frames) {
 
 /* Puts the camera at a moment of one of the home run paths. */
 void PlayCamera_SetPathFrame(void *self, s32 which, s32 frame) {
-    Script_6F4020 *script = &(*(Script_6F4020 **)((u8 *)self + 4))[which];
+    Script_6F4020 *script = &(((Script_6F4020 *)((PlayCamera *)self)->unk4))[which];
     if (script->oneEyeX != 0) {
         PLAY(f32, 0x74) = script->eyeX[0] / 10.26739f;
     } else {
@@ -2513,27 +2533,27 @@ void PlayCamera_SetPathFrame(void *self, s32 which, s32 frame) {
 /* Starts the camera that follows the batter after a home run. */
 void PlayCamera_StartHomeRunTrot(u8 *arg0) {
     Runner_StartHomeRunTrot(arg0);
-    *(s32 *)(arg0 + 0x28C) = 2;
-    *(s32 *)(arg0 + 0x290) = 0;
+    ((PlayCamera *)arg0)->unk28C = 2;
+    ((PlayCamera *)arg0)->unk290 = 0;
     PlayCamera_SetPathFrame(arg0, 2, 0);
-    *(s32 *)(arg0 + 0x284) = *(u16 *)(*(u8 **)(arg0 + 4) + *(s32 *)(arg0 + 0x28C) * 0x28 + 0x1C);
-    *(Tri32F *)(arg0 + 0xBC) = *(Tri32F *)((u8 *)lbl_1_data_1652EC);
+    ((PlayCamera *)arg0)->unk284 = *(u16 *)(((u8 *)((PlayCamera *)arg0)->unk4) + ((PlayCamera *)arg0)->unk28C * 0x28 + 0x1C);
+    *(Tri32F *)(((PlayCamera *)arg0)->objBC) = *(Tri32F *)((u8 *)lbl_1_data_1652EC);
 }
 
 /* After a home run, goes to the batter turning at third base. */
 void PlayCamera_StartHomeRunThirdBase(u8 *arg0) {
     Runner_StartHomeRunThirdBase(arg0);
-    *(s32 *)(arg0 + 0x28C) = 3;
-    *(s32 *)(arg0 + 0x290) = 0;
+    ((PlayCamera *)arg0)->unk28C = 3;
+    ((PlayCamera *)arg0)->unk290 = 0;
     PlayCamera_SetPathFrame(arg0, 3, 0);
-    *(Tri32F *)(arg0 + 0xBC) = *(Tri32F *)((u8 *)lbl_1_data_1652F8);
+    *(Tri32F *)(((PlayCamera *)arg0)->objBC) = *(Tri32F *)((u8 *)lbl_1_data_1652F8);
 }
 
 /* Fades out the trot of a home run that ends the match. */
 s32 PlayCamera_TryCutGameEndingTrot(u8 *arg0) {
-    if (Play_IsGameEndingHomeRun() != 0 && *(s32 *)(arg0 + 0x290) >= *(s32 *)(arg0 + 0x284) - 10) {
+    if (Play_IsGameEndingHomeRun() != 0 && ((PlayCamera *)arg0)->unk290 >= ((PlayCamera *)arg0)->unk284 - 10) {
         fn_1_3EF0B8();
-        *(Tri32F *)(arg0 + 0xBC) = *(Tri32F *)__ptmf_null;
+        *(Tri32F *)(((PlayCamera *)arg0)->objBC) = *(Tri32F *)__ptmf_null;
         Screen_StartFadeOut(8);
         return 1;
     }
@@ -2548,49 +2568,49 @@ void *lbl_1_data_1652F8[9] = {
 
 /* Moves the camera of the home run trot one frame, and goes on to third base. */
 void PlayCamera_UpdateHomeRunTrot(u8 *arg0) {
-    s32 a = *(s32 *)(arg0 + 0x28C);
-    s32 b = *(s32 *)(arg0 + 0x290);
-    u8 *e = *(u8 **)(arg0 + 4) + a * 0x28;
+    s32 a = ((PlayCamera *)arg0)->unk28C;
+    s32 b = ((PlayCamera *)arg0)->unk290;
+    u8 *e = ((u8 *)((PlayCamera *)arg0)->unk4) + a * 0x28;
     s32 done;
-    *(s32 *)(arg0 + 0x290) = b + 1;
-    if (Play_IsGameEndingHomeRun() != 0 && *(s32 *)(arg0 + 0x290) >= *(s32 *)(arg0 + 0x284) - 10) {
+    ((PlayCamera *)arg0)->unk290 = b + 1;
+    if (Play_IsGameEndingHomeRun() != 0 && ((PlayCamera *)arg0)->unk290 >= ((PlayCamera *)arg0)->unk284 - 10) {
         fn_1_3EF0B8();
-        *(Tri32F *)(arg0 + 0xBC) = *(Tri32F *)__ptmf_null;
+        *(Tri32F *)(((PlayCamera *)arg0)->objBC) = *(Tri32F *)__ptmf_null;
         Screen_StartFadeOut(8);
         done = 1;
     } else {
         done = 0;
     }
     if (done == 0) {
-        if (*(s32 *)(arg0 + 0x290) < *(u16 *)(e + 0x1C)) {
-            PlayCamera_SetPathFrame(arg0, *(s32 *)(arg0 + 0x28C), *(s32 *)(arg0 + 0x290));
+        if (((PlayCamera *)arg0)->unk290 < *(u16 *)(e + 0x1C)) {
+            PlayCamera_SetPathFrame(arg0, ((PlayCamera *)arg0)->unk28C, ((PlayCamera *)arg0)->unk290);
         } else {
             ((void (*)(void))Runner_StartHomeRunThirdBase)();
-            *(s32 *)(arg0 + 0x28C) = 3;
-            *(s32 *)(arg0 + 0x290) = 0;
+            ((PlayCamera *)arg0)->unk28C = 3;
+            ((PlayCamera *)arg0)->unk290 = 0;
             PlayCamera_SetPathFrame(arg0, 3, 0);
-            *(Tri32F *)(arg0 + 0xBC) = *(Tri32F *)((u8 *)lbl_1_data_16531C);
+            *(Tri32F *)(((PlayCamera *)arg0)->objBC) = *(Tri32F *)((u8 *)lbl_1_data_16531C);
         }
     }
 }
 
 /* Moves the camera from third base towards home after a home run. */
 void PlayCamera_UpdateHomeRunThirdBase(u8 *arg0) {
-    s32 a = *(s32 *)(arg0 + 0x28C);
-    s32 b = *(s32 *)(arg0 + 0x290) + 1;
-    *(s32 *)(arg0 + 0x290) = b;
-    if (b < *(u16 *)(*(u8 **)(arg0 + 4) + a * 0x28 + 0x1C)) {
+    s32 a = ((PlayCamera *)arg0)->unk28C;
+    s32 b = ((PlayCamera *)arg0)->unk290 + 1;
+    ((PlayCamera *)arg0)->unk290 = b;
+    if (b < *(u16 *)(((u8 *)((PlayCamera *)arg0)->unk4) + a * 0x28 + 0x1C)) {
         PlayCamera_SetPathFrame(arg0, a, b);
     } else if (a == 3) {
-        *(s32 *)(arg0 + 0x28C) = 4;
-        *(s32 *)(arg0 + 0x290) = 0;
+        ((PlayCamera *)arg0)->unk28C = 4;
+        ((PlayCamera *)arg0)->unk290 = 0;
         PlayCamera_SetPathFrame(arg0, 4, 0);
     } else {
         Runner_StartHomeArrival();
-        *(s32 *)(arg0 + 0x28C) = 0;
-        *(s32 *)(arg0 + 0x290) = 0;
+        ((PlayCamera *)arg0)->unk28C = 0;
+        ((PlayCamera *)arg0)->unk290 = 0;
         PlayCamera_SetPathFrame(arg0, 0, 0);
-        *(Tri32F *)(arg0 + 0xBC) = *(Tri32F *)((u8 *)lbl_1_data_165328);
+        *(Tri32F *)(((PlayCamera *)arg0)->objBC) = *(Tri32F *)((u8 *)lbl_1_data_165328);
     }
 }
 
@@ -2598,38 +2618,38 @@ extern void *lbl_1_data_165334[];
 
 /* Moves the camera while the batter steps on home after a home run. */
 void PlayCamera_UpdateHomeArrival(u8 *arg0) {
-    s32 a = *(s32 *)(arg0 + 0x28C);
-    s32 b = *(s32 *)(arg0 + 0x290);
-    u8 *e = *(u8 **)(arg0 + 4) + a * 0x28;
-    *(s32 *)(arg0 + 0x290) = b + 1;
+    s32 a = ((PlayCamera *)arg0)->unk28C;
+    s32 b = ((PlayCamera *)arg0)->unk290;
+    u8 *e = ((u8 *)((PlayCamera *)arg0)->unk4) + a * 0x28;
+    ((PlayCamera *)arg0)->unk290 = b + 1;
     if (Play_GetScene() != 0 && PlayScene_IsRunnerMotionDone(Play_GetScene(), 0)) {
         if (Runner_StartHomeWelcome() != 0) {
-            *(s32 *)(arg0 + 0x28C) = 1;
-            *(s32 *)(arg0 + 0x290) = 0;
+            ((PlayCamera *)arg0)->unk28C = 1;
+            ((PlayCamera *)arg0)->unk290 = 0;
             PlayCamera_SetPathFrame(arg0, 1, 0);
-            *(Tri32F *)(arg0 + 0xBC) = *(Tri32F *)((u8 *)lbl_1_data_165334);
+            *(Tri32F *)(((PlayCamera *)arg0)->objBC) = *(Tri32F *)((u8 *)lbl_1_data_165334);
         } else {
             fn_1_3EF0B8();
-            *(Tri32F *)(arg0 + 0xBC) = *(Tri32F *)__ptmf_null;
+            *(Tri32F *)(((PlayCamera *)arg0)->objBC) = *(Tri32F *)__ptmf_null;
         }
-    } else if (*(s32 *)(arg0 + 0x290) < *(u16 *)(e + 0x1C)) {
-        PlayCamera_SetPathFrame(arg0, *(s32 *)(arg0 + 0x28C), *(s32 *)(arg0 + 0x290));
+    } else if (((PlayCamera *)arg0)->unk290 < *(u16 *)(e + 0x1C)) {
+        PlayCamera_SetPathFrame(arg0, ((PlayCamera *)arg0)->unk28C, ((PlayCamera *)arg0)->unk290);
     } else if (Play_GetScene() == 0) {
-        *(Tri32F *)(arg0 + 0xBC) = *(Tri32F *)__ptmf_null;
+        *(Tri32F *)(((PlayCamera *)arg0)->objBC) = *(Tri32F *)__ptmf_null;
     }
 }
 
 /* Moves the camera while his mates greet the batter after a home run. */
 void PlayCamera_UpdateHomeWelcome(u8 *arg0) {
-    s32 a = *(s32 *)(arg0 + 0x28C);
-    s32 b = *(s32 *)(arg0 + 0x290);
-    u8 *e = *(u8 **)(arg0 + 4) + a * 0x28;
-    *(s32 *)(arg0 + 0x290) = b + 1;
+    s32 a = ((PlayCamera *)arg0)->unk28C;
+    s32 b = ((PlayCamera *)arg0)->unk290;
+    u8 *e = ((u8 *)((PlayCamera *)arg0)->unk4) + a * 0x28;
+    ((PlayCamera *)arg0)->unk290 = b + 1;
     if (Play_GetScene() == 0 || PlayScene_IsRunnerMotionDone(Play_GetScene(), 0)) {
-        *(Tri32F *)(arg0 + 0xBC) = *(Tri32F *)__ptmf_null;
+        *(Tri32F *)(((PlayCamera *)arg0)->objBC) = *(Tri32F *)__ptmf_null;
         fn_1_3EF0B8();
-    } else if (*(s32 *)(arg0 + 0x290) < *(u16 *)(e + 0x1C)) {
-        PlayCamera_SetPathFrame(arg0, *(s32 *)(arg0 + 0x28C), *(s32 *)(arg0 + 0x290));
+    } else if (((PlayCamera *)arg0)->unk290 < *(u16 *)(e + 0x1C)) {
+        PlayCamera_SetPathFrame(arg0, ((PlayCamera *)arg0)->unk28C, ((PlayCamera *)arg0)->unk290);
     }
 }
 
@@ -2647,7 +2667,7 @@ void PlayCamera_StartPoleView(u8 *arg0) {
     f32 y;
     f32 z;
     f32 v;
-    *(s32 *)(arg0 + 0x284) = 30;
+    ((PlayCamera *)arg0)->unk284 = 30;
     arg0[0x289] = 1;
     arg0[0x28A] = 0;
     gField->holder = 0;
@@ -2688,7 +2708,7 @@ void PlayCamera_StartPoleView(u8 *arg0) {
         gField->unk7C = 0.87656158f;
         break;
     }
-    *(Tri32F *)(arg0 + 0xBC) = *(Tri32F *)((u8 *)lbl_1_data_165340);
+    *(Tri32F *)(((PlayCamera *)arg0)->objBC) = *(Tri32F *)((u8 *)lbl_1_data_165340);
 }
 
 extern void PlayCamera_FollowSoftly();

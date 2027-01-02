@@ -89,28 +89,52 @@ void *LifeConditionGauge_Create(void *arg0);
 
 #pragma cplusplus reset
 
+typedef struct LifeConditionGauge {
+    /* 0000 */ void *unk0;
+    /* 0004 */ u8 pad4[0x31];
+    /* 0035 */ u8 unk35;
+    /* 0036 */ u8 pad36[0xA];
+    /* 0040 */ f32 unk40;
+    /* 0044 */ f32 unk44;
+    /* 0048 */ f32 unk48;
+    /* 004C */ f32 unk4C;
+    /* 0050 */ f32 unk50;
+    /* 0054 */ f32 unk54;
+    /* 0058 */ f32 unk58;
+    /* 005C */ f32 unk5C;
+    /* 0060 */ int unk60;
+    /* 0064 */ f32 unk64;
+    /* 0068 */ u8 pad68[0x8];
+    /* 0070 */ u8 obj70[0xE0];
+    /* 0150 */ u8 obj150[0x100];
+    /* 0250 */ u8 obj250[0x100];
+    /* 0350 */ int unk350;
+    /* 0354 */ int unk354;
+    /* 0358 */ int unk358;
+    /* 035C */ int unk35C;
+} LifeConditionGauge;
 /* Starts the gauge that shows the player's form and where it is going. */
 void *LifeConditionGauge_Create(void *arg0) {
     UpdateTask_Create(arg0);
-    M2C_FIELD(arg0, void **, 0) = (void *)((u8 *)lbl_1_data_1333E0);
-    M2C_FIELD(arg0, u8 *, 0x35) = 0;
-    M2C_FIELD(arg0, f32 *, 0x48) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x44) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x40) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x4C) = 1.0f;
-    M2C_FIELD(arg0, f32 *, 0x58) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x54) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x50) = 0.0f;
-    M2C_FIELD(arg0, f32 *, 0x5C) = 1.0f;
-    M2C_FIELD(arg0, int *, 0x60) = 0;
-    M2C_FIELD(arg0, f32 *, 0x64) = 0.5f;
-    Pane_Create((u8 *)arg0 + 0x70);
-    Picture_Create((u8 *)arg0 + 0x150);
-    Picture_Create((u8 *)arg0 + 0x250);
-    M2C_FIELD(arg0, int *, 0x350) = 0;
-    M2C_FIELD(arg0, int *, 0x354) = 0;
-    M2C_FIELD(arg0, int *, 0x358) = 0;
-    M2C_FIELD(arg0, int *, 0x35C) = 0;
+    ((LifeConditionGauge *)arg0)->unk0 = (void *)((u8 *)lbl_1_data_1333E0);
+    ((LifeConditionGauge *)arg0)->unk35 = 0;
+    ((LifeConditionGauge *)arg0)->unk48 = 0.0f;
+    ((LifeConditionGauge *)arg0)->unk44 = 0.0f;
+    ((LifeConditionGauge *)arg0)->unk40 = 0.0f;
+    ((LifeConditionGauge *)arg0)->unk4C = 1.0f;
+    ((LifeConditionGauge *)arg0)->unk58 = 0.0f;
+    ((LifeConditionGauge *)arg0)->unk54 = 0.0f;
+    ((LifeConditionGauge *)arg0)->unk50 = 0.0f;
+    ((LifeConditionGauge *)arg0)->unk5C = 1.0f;
+    ((LifeConditionGauge *)arg0)->unk60 = 0;
+    ((LifeConditionGauge *)arg0)->unk64 = 0.5f;
+    Pane_Create(((LifeConditionGauge *)arg0)->obj70);
+    Picture_Create(((LifeConditionGauge *)arg0)->obj150);
+    Picture_Create(((LifeConditionGauge *)arg0)->obj250);
+    ((LifeConditionGauge *)arg0)->unk350 = 0;
+    ((LifeConditionGauge *)arg0)->unk354 = 0;
+    ((LifeConditionGauge *)arg0)->unk358 = 0;
+    ((LifeConditionGauge *)arg0)->unk35C = 0;
     return arg0;
 }
 
@@ -121,29 +145,29 @@ extern "C" void *LifeConditionGauge_Destroy(void *arg0, s32 arg1) {
     VObj409CF8 *o;
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_1333E0);
-        o = *(VObj409CF8 **)(p + 0x350);
+        o = *(VObj409CF8 **)((u8 *)&((LifeConditionGauge *)p)->unk350);
         if (o != 0) {
             delete o;
-            *(s32 *)(p + 0x350) = 0;
+            *(s32 *)((u8 *)&((LifeConditionGauge *)p)->unk350) = 0;
         }
-        o = *(VObj409CF8 **)(p + 0x354);
+        o = *(VObj409CF8 **)((u8 *)&((LifeConditionGauge *)p)->unk354);
         if (o != 0) {
             delete o;
-            *(s32 *)(p + 0x354) = 0;
+            *(s32 *)((u8 *)&((LifeConditionGauge *)p)->unk354) = 0;
         }
-        o = *(VObj409CF8 **)(p + 0x358);
+        o = *(VObj409CF8 **)((u8 *)&((LifeConditionGauge *)p)->unk358);
         if (o != 0) {
             delete o;
-            *(s32 *)(p + 0x358) = 0;
+            *(s32 *)((u8 *)&((LifeConditionGauge *)p)->unk358) = 0;
         }
-        o = *(VObj409CF8 **)(p + 0x35C);
+        o = *(VObj409CF8 **)((u8 *)&((LifeConditionGauge *)p)->unk35C);
         if (o != 0) {
             delete o;
-            *(s32 *)(p + 0x35C) = 0;
+            *(s32 *)((u8 *)&((LifeConditionGauge *)p)->unk35C) = 0;
         }
-        Picture_Destroy(p + 0x250, -1);
-        Picture_Destroy(p + 0x150, -1);
-        Pane_Destroy(p + 0x70, -1);
+        Picture_Destroy(((LifeConditionGauge *)p)->obj250, -1);
+        Picture_Destroy(((LifeConditionGauge *)p)->obj150, -1);
+        Pane_Destroy(((LifeConditionGauge *)p)->obj70, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -243,9 +267,9 @@ extern "C" void LifeConditionGauge_Build(void *self_, void *src) {
     u8 *self;
 //END
     self = (u8 *)self_;
-    Screen_AttachNode(self + 0x70, (void *)src);
+    Screen_AttachNode(((LifeConditionGauge *)self)->obj70, (void *)src);
     Pane_SetRoot(self + 0x70, 0);
-    Screen_AttachNode(self + 0x150, (void *)((self + 0x70)));
+    Screen_AttachNode(((LifeConditionGauge *)self)->obj150, (void *)((self + 0x70)));
     Pane_SetRoot(self + 0x150, 0);
     Picture_SetAutoPos(self + 0x150, 0);
     P40A054(0x350) = SurfBuilder_Create(0x40);
@@ -253,7 +277,7 @@ extern "C" void LifeConditionGauge_Build(void *self_, void *src) {
     SurfBuilder_AddFromFile(P40A054(0x350), FILE_mylife_camp_info, s04_40A);
     SurfBuilder_AddFromFile(P40A054(0x350), FILE_mylife_camp_info, s08_40A);
     Picture_SetData(self + 0x150, SurfBuilder_Build(P40A054(0x350), 1));
-    Screen_AttachNode(self + 0x250, (void *)((self + 0x70)));
+    Screen_AttachNode(((LifeConditionGauge *)self)->obj250, (void *)((self + 0x70)));
     Pane_SetRoot(self + 0x250, 0);
     Pane_SetClipping(self + 0x250, 1);
     Pane_SetRectTransformed(self + 0x250, 1);
@@ -360,7 +384,7 @@ extern "C" void LifeConditionGauge_Build(void *self_, void *src) {
     FormIcon_SetPlaying(P40A054(0x358), 0);
     FormIcon_SetForm(P40A054(0x358), B40A054(0x69));
     Node_SetAlphaTree(P40A054(0x358), 0.5f);
-    Pane_SetPos(P40A054(0x358), self + 0x40);
+    Pane_SetPos(P40A054(0x358), (u8 *)&((LifeConditionGauge *)self)->unk40);
     P40A054(0x35C) = FormIcon_New(self + 0x70, self);
     Pane_SetRoot(P40A054(0x35C), 0);
     FormIcon_SetForm(P40A054(0x35C), B40A054(0x69));
@@ -380,7 +404,7 @@ extern "C" void LifeConditionGauge_Build(void *self_, void *src) {
 
 /* Puts the gauge of the player's form in its place. */
 s32 LifeConditionGauge_SetPos(void* arg0, f32 arg1, f32 arg2) {
-    return Pane_SetPosXY((u8*)arg0 + 0x70);
+    return Pane_SetPosXY(((LifeConditionGauge *)arg0)->obj70);
 }
 
 void* LifePlayerFilter_Create(void* arg0) {
@@ -414,11 +438,16 @@ int fn_1_40A704(void) { return 1; }
 
 void fn_1_40A818(void *arg0);
 
+typedef struct LifeRosterWork {
+    /* 0000 */ void *unk0;
+    /* 0004 */ u8 pad4[0x1C68];
+    /* 1C6C */ s32 unk1C6C;
+} LifeRosterWork;
 /* Starts the daily work on the rosters in MLB Life. */
 void* LifeRosterWork_Create(void* arg0) {
     RosterWork_Create(arg0);
-    M2C_FIELD(arg0, void**, 0) = ((u8 *)lbl_1_data_133420);
-    M2C_FIELD(arg0, s32*, 0x1c6c) = 0;
+    ((LifeRosterWork *)arg0)->unk0 = ((u8 *)lbl_1_data_133420);
+    ((LifeRosterWork *)arg0)->unk1C6C = 0;
     return arg0;
 }
 
@@ -483,12 +512,12 @@ void LifeRosterWork_RunToday(void *arg0) {
     RosterWork_StartDay(arg0);
     ((struct VObj634520 *)CpuTrade_Get())->vf20();
     Life_GetPlayerSlot();
-    M2C_FIELD(arg0, s32 *, 0x1C6C) = Roster_GetSlotLevel();
+    ((LifeRosterWork *)arg0)->unk1C6C = Roster_GetSlotLevel();
     id = Life_GetPlayerId();
     flags = LifeSeason_GetMoveRules();
     if ((Season_IsEventDay(Season_GetCalendar(), 0x3A, Season_GetToday()) != 0 ||
          Season_IsEventDay(Season_GetCalendar(), 0x1F, Season_GetToday()) != 0) &&
-        M2C_FIELD(arg0, s32 *, 0x1C6C) == 2) {
+        ((LifeRosterWork *)arg0)->unk1C6C == 2) {
         LifeMove_AskCallUp(flags, 1);
     }
     if (LifeMove_MustGoDown(flags) != 0 || LifeMove_MustGoUp(flags) != 0) {
@@ -533,14 +562,14 @@ void LifeRosterWork_NoteLevel(void *arg0) {
     obj = LifeSeason_GetMoveRules();
     Life_GetPlayerSlot();
     mode = Roster_GetSlotLevel();
-    if (M2C_FIELD(arg0, s32 *, 0x1C6C) != mode) {
+    if (((LifeRosterWork *)arg0)->unk1C6C != mode) {
         if (mode == 1) {
             LifeMove_NoteCallUp(obj);
         } else if (mode == 2) {
             LifeMove_NoteSendDown(obj);
         }
     }
-    M2C_FIELD(arg0, s32 *, 0x1C6C) = mode;
+    ((LifeRosterWork *)arg0)->unk1C6C = mode;
 }
 
 /* Notes that the player was just called up to the majors. */

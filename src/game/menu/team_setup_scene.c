@@ -311,13 +311,23 @@ extern "C" void *PlayerRow_New(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     p->vf40(arg1, arg2, arg3);
     return p;
 }
+typedef struct PlayerRow {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ VObj10D868 *unkDC;
+    /* 00E0 */ void *unkE0;
+    /* 00E4 */ void *unkE4;
+    /* 00E8 */ u8 padE8[0x8];
+    /* 00F0 */ u8 objF0[0x100];
+    /* 01F0 */ void *unk1F0;
+    /* 01F4 */ void *unk1F4;
+} PlayerRow;
 #pragma use_lmw_stmw reset
 /* Destroys a player list row widget and its child indicators. */
 extern "C" void *PlayerRow_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_190C8);
         ((VObjFC9A8 *)arg0)->vf3C();
-        Picture_Destroy((u8 *)arg0 + 0xF0, -1);
+        Picture_Destroy(((PlayerRow *)arg0)->objF0, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -327,24 +337,24 @@ extern "C" void *PlayerRow_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus on
 /* Deletes the name plate, form icon, warm-up gauge, stamina bar, and rest badge of a player row. */
 extern "C" void PlayerRow_Release(void *arg0) {
-    if (M2C_FIELD(arg0, VObj10D868 **, 0xDC) != 0) {
-        delete M2C_FIELD(arg0, VObj10D868 **, 0xDC);
-        M2C_FIELD(arg0, VObj10D868 **, 0xDC) = 0;
+    if (((PlayerRow *)arg0)->unkDC != 0) {
+        delete ((PlayerRow *)arg0)->unkDC;
+        ((PlayerRow *)arg0)->unkDC = 0;
     }
-    if (M2C_FIELD(arg0, VObj10D868 **, 0xE0) != 0) {
-        delete M2C_FIELD(arg0, VObj10D868 **, 0xE0);
+    if (((VObj10D868 *)((PlayerRow *)arg0)->unkE0) != 0) {
+        delete ((VObj10D868 *)((PlayerRow *)arg0)->unkE0);
         M2C_FIELD(arg0, VObj10D868 **, 0xE0) = 0;
     }
-    if (M2C_FIELD(arg0, VObj10D868 **, 0xE4) != 0) {
-        delete M2C_FIELD(arg0, VObj10D868 **, 0xE4);
+    if (((VObj10D868 *)((PlayerRow *)arg0)->unkE4) != 0) {
+        delete ((VObj10D868 *)((PlayerRow *)arg0)->unkE4);
         M2C_FIELD(arg0, VObj10D868 **, 0xE4) = 0;
     }
-    if (M2C_FIELD(arg0, VObj10D868 **, 0x1F0) != 0) {
-        delete M2C_FIELD(arg0, VObj10D868 **, 0x1F0);
+    if (((VObj10D868 *)((PlayerRow *)arg0)->unk1F0) != 0) {
+        delete ((VObj10D868 *)((PlayerRow *)arg0)->unk1F0);
         M2C_FIELD(arg0, VObj10D868 **, 0x1F0) = 0;
     }
-    if (M2C_FIELD(arg0, VObj10D868 **, 0x1F4) != 0) {
-        delete M2C_FIELD(arg0, VObj10D868 **, 0x1F4);
+    if (((VObj10D868 *)((PlayerRow *)arg0)->unk1F4) != 0) {
+        delete ((VObj10D868 *)((PlayerRow *)arg0)->unk1F4);
         M2C_FIELD(arg0, VObj10D868 **, 0x1F4) = 0;
     }
 }
@@ -367,48 +377,48 @@ void WarmUpGauge_SetValue(void *, s32);
 /* Builds a player row's name plate, form icon, and layout-specific badges or gauges. */
 void PlayerRow_Build(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     f32 x = (s16)PlayerPlate_GetWidth(arg0);
-    *(void **)(arg0 + 0xdc) = PlayerPlate_New(arg0, arg3 != 0);
-    ((void (*)(void *, s32))Pane_SetRoot)(*(void **)(arg0 + 0xdc), 0);
-    *(void **)(arg0 + 0xe0) = FormIcon_New(arg0, arg1);
-    ((void (*)(void *, s32))Pane_SetRoot)(*(void **)(arg0 + 0xe0), 0);
-    Pane_SetX(*(void **)(arg0 + 0xe0), x);
-    Pane_SetY(*(void **)(arg0 + 0xe0), 0.0f);
+    *(void **)((u8 *)&((PlayerRow *)arg0)->unkDC) = PlayerPlate_New(arg0, arg3 != 0);
+    ((void (*)(void *, s32))Pane_SetRoot)(((void *)((PlayerRow *)arg0)->unkDC), 0);
+    ((PlayerRow *)arg0)->unkE0 = FormIcon_New(arg0, arg1);
+    ((void (*)(void *, s32))Pane_SetRoot)(((PlayerRow *)arg0)->unkE0, 0);
+    Pane_SetX(((PlayerRow *)arg0)->unkE0, x);
+    Pane_SetY(((PlayerRow *)arg0)->unkE0, 0.0f);
     if (arg2 == 1) {
-        Screen_AttachNode(arg0 + 0xf0, (void *)arg0);
+        Screen_AttachNode(((PlayerRow *)arg0)->objF0, (void *)arg0);
         ((void (*)(void *, s32))Pane_SetRoot)(arg0 + 0xf0, 0);
         Pane_SetX(arg0 + 0xf0, -57.0f);
         Pane_SetY(arg0 + 0xf0, 3.0f);
         ((VFCBD8 *)(arg0 + 0xf0))->v10(1);
     } else if (arg2 == 3) {
-        Screen_AttachNode(arg0 + 0xf0, (void *)arg0);
+        Screen_AttachNode(((PlayerRow *)arg0)->objF0, (void *)arg0);
         ((void (*)(void *, s32))Pane_SetRoot)(arg0 + 0xf0, 0);
         Pane_SetX(arg0 + 0xf0, 119.0f);
         Pane_SetY(arg0 + 0xf0, 1.0f);
         ((VFCBD8 *)(arg0 + 0xf0))->v10(1);
     } else if (arg2 == 2) {
-        Pane_SetX(*(void **)(arg0 + 0xdc), -22.0f);
-        Pane_SetX(*(void **)(arg0 + 0xe0), 104.0f);
-        *(void **)(arg0 + 0x1f0) = StaminaBar_New(arg0);
-        ((void (*)(void *, s32))Pane_SetRoot)(*(void **)(arg0 + 0x1f0), 0);
-        ((void (*)(void *, f32, f32))Pane_SetPosXY)(*(void **)(arg0 + 0x1f0), 76.0f, -3.0f);
-        StaminaBar_SetPercent(*(void **)(arg0 + 0x1f0), 0);
-        *(void **)(arg0 + 0x1f4) = RotationBadge_New(arg0);
-        ((void (*)(void *, s32))Pane_SetRoot)(*(void **)(arg0 + 0x1f4), 0);
-        ((void (*)(void *, f32, f32))Pane_SetPosXY)(*(void **)(arg0 + 0x1f4), -53.0f, 1.0f);
-        RotationBadge_SetNumber(*(void **)(arg0 + 0x1f4), 0);
+        Pane_SetX(((void *)((PlayerRow *)arg0)->unkDC), -22.0f);
+        Pane_SetX(((PlayerRow *)arg0)->unkE0, 104.0f);
+        ((PlayerRow *)arg0)->unk1F0 = StaminaBar_New(arg0);
+        ((void (*)(void *, s32))Pane_SetRoot)(((PlayerRow *)arg0)->unk1F0, 0);
+        ((void (*)(void *, f32, f32))Pane_SetPosXY)(((PlayerRow *)arg0)->unk1F0, 76.0f, -3.0f);
+        StaminaBar_SetPercent(((PlayerRow *)arg0)->unk1F0, 0);
+        ((PlayerRow *)arg0)->unk1F4 = RotationBadge_New(arg0);
+        ((void (*)(void *, s32))Pane_SetRoot)(((PlayerRow *)arg0)->unk1F4, 0);
+        ((void (*)(void *, f32, f32))Pane_SetPosXY)(((PlayerRow *)arg0)->unk1F4, -53.0f, 1.0f);
+        RotationBadge_SetNumber(((PlayerRow *)arg0)->unk1F4, 0);
     } else if (arg2 == 4) {
-        Pane_SetX(*(void **)(arg0 + 0xe0), 123.0f);
-        *(void **)(arg0 + 0x1f0) = StaminaBar_New(arg0);
-        ((void (*)(void *, s32))Pane_SetRoot)(*(void **)(arg0 + 0x1f0), 0);
-        ((void (*)(void *, f32, f32))Pane_SetPosXY)(*(void **)(arg0 + 0x1f0), 98.0f, -3.0f);
-        StaminaBar_SetPercent(*(void **)(arg0 + 0x1f0), 0);
+        Pane_SetX(((PlayerRow *)arg0)->unkE0, 123.0f);
+        ((PlayerRow *)arg0)->unk1F0 = StaminaBar_New(arg0);
+        ((void (*)(void *, s32))Pane_SetRoot)(((PlayerRow *)arg0)->unk1F0, 0);
+        ((void (*)(void *, f32, f32))Pane_SetPosXY)(((PlayerRow *)arg0)->unk1F0, 98.0f, -3.0f);
+        StaminaBar_SetPercent(((PlayerRow *)arg0)->unk1F0, 0);
     } else if (arg2 == 5) {
-        *(void **)(arg0 + 0xe4) = WarmUpGauge_New(arg0);
-        ((void (*)(void *, s32))Pane_SetRoot)(*(void **)(arg0 + 0xe4), 0);
-        Pane_SetX(*(void **)(arg0 + 0xe4), x);
-        Pane_SetY(*(void **)(arg0 + 0xe4), 1.0f);
-        WarmUpGauge_SetValue(*(void **)(arg0 + 0xe4), 0);
-        (*(VFCBD8 **)(arg0 + 0xe4))->v10(0);
+        ((PlayerRow *)arg0)->unkE4 = WarmUpGauge_New(arg0);
+        ((void (*)(void *, s32))Pane_SetRoot)(((PlayerRow *)arg0)->unkE4, 0);
+        Pane_SetX(((PlayerRow *)arg0)->unkE4, x);
+        Pane_SetY(((PlayerRow *)arg0)->unkE4, 1.0f);
+        WarmUpGauge_SetValue(((PlayerRow *)arg0)->unkE4, 0);
+        (((VFCBD8 *)((PlayerRow *)arg0)->unkE4))->v10(0);
     }
 }
 }
@@ -421,7 +431,7 @@ s32 PlayerRow_GetPlate(void *arg0) {
 
 /* Gets the condition/form icon widget inside a player row. */
 void *PlayerRow_GetFormIcon(void *arg0) {
-    return M2C_FIELD(arg0, void **, 0xE0);
+    return ((PlayerRow *)arg0)->unkE0;
 }
 
 /* Gets the bullpen warm-up gauge widget inside a player row. */
@@ -795,21 +805,27 @@ void *StadiumPreview_New(void *arg0, s32 arg1, s32 arg2) {
     return p;
 }
 
+typedef struct StadiumPreview {
+    /* 0000 */ void *unk0;
+    /* 0004 */ u8 pad4[0xE8];
+    /* 00EC */ void *unkEC;
+    /* 00F0 */ u8 objF0[0x4];
+} StadiumPreview;
 #pragma scheduling on
 #pragma cplusplus on
 /* Destroys a stadium preview picture widget and frees its composite image. */
 extern "C" void* StadiumPreview_Destroy(void* arg0, s32 arg1) {
     if (arg0 != NULL) {
         VObjFDA2C* obj;
-        M2C_FIELD(arg0, void**, 0) = &((u8 *)lbl_1_data_19518)[0];
-        obj = M2C_FIELD(arg0, VObjFDA2C**, 0xEC);
+        ((StadiumPreview *)arg0)->unk0 = &((u8 *)lbl_1_data_19518)[0];
+        obj = ((VObjFDA2C*)((StadiumPreview *)arg0)->unkEC);
         if (obj != NULL) {
             if (obj != NULL) {
                 obj->vf08(1);
             }
-            M2C_FIELD(arg0, void**, 0xEC) = NULL;
+            ((StadiumPreview *)arg0)->unkEC = NULL;
         }
-        Picture_Destroy((u8*)arg0 + 0xF0, -1);
+        Picture_Destroy(((StadiumPreview *)arg0)->objF0, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }

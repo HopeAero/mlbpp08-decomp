@@ -33,9 +33,13 @@ typedef struct TeamPanel {
     /* 0E0 */ void *teamNameText;
     /* 0E4 */ void *teamInitial;
     /* 0E8 */ void *unkE8;
-    u8 padEC[0xC];
+    /* 00EC */ s32 unkEC;
+    /* 00F0 */ s32 unkF0;
+    /* 00F4 */ s32 unkF4;
     /* 0F8 */ void *cityLabel;
-    u8 padFC[0x304];
+    /* 00FC */ u8 padFC[0x4];
+    /* 0100 */ u8 obj100[0x4];
+    /* 0104 */ u8 pad104[0x2FC];
 } TeamPanel;
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void *lbl_1_data_2D38[];
@@ -193,15 +197,15 @@ extern "C" void MarkNameLabel_Build(void *arg0) {
 void *TeamPanel_Create(void *arg0, s32 arg1) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_2CF8);
-    *(s32 *)((u8 *)arg0 + 0xDC) = arg1;
-    *(s32 *)((u8 *)arg0 + 0xE0) = 0;
-    *(s32 *)((u8 *)arg0 + 0xE4) = 0;
-    *(s32 *)((u8 *)arg0 + 0xE8) = 0;
-    *(s32 *)((u8 *)arg0 + 0xF8) = 0;
-    __construct_array((u8 *)arg0 + 0x100, Picture_Create, Picture_Destroy, 0x100, 3);
-    *(s32 *)((u8 *)arg0 + 0xEC) = 0;
-    *(s32 *)((u8 *)arg0 + 0xF0) = 0;
-    *(s32 *)((u8 *)arg0 + 0xF4) = 0;
+    ((TeamPanel *)arg0)->unkDC = arg1;
+    *(s32 *)((u8 *)&((TeamPanel *)arg0)->teamNameText) = 0;
+    *(s32 *)((u8 *)&((TeamPanel *)arg0)->teamInitial) = 0;
+    *(s32 *)((u8 *)&((TeamPanel *)arg0)->unkE8) = 0;
+    *(s32 *)((u8 *)&((TeamPanel *)arg0)->cityLabel) = 0;
+    __construct_array(((TeamPanel *)arg0)->obj100, Picture_Create, Picture_Destroy, 0x100, 3);
+    ((TeamPanel *)arg0)->unkEC = 0;
+    ((TeamPanel *)arg0)->unkF0 = 0;
+    ((TeamPanel *)arg0)->unkF4 = 0;
     return arg0;
 }
 
@@ -216,21 +220,21 @@ extern "C" void *TeamPanel_Destroy(void *arg0, s32 arg1) {
         s32 off;
         s32 i;
         *(void **)arg0 = ((u8 *)lbl_1_data_2CF8);
-        if (*(VObjDel44E4D4 **)((u8 *)arg0 + 0xE0) != 0) {
-            delete *(VObjDel44E4D4 **)((u8 *)arg0 + 0xE0);
-            *(VObjDel44E4D4 **)((u8 *)arg0 + 0xE0) = 0;
+        if (((VObjDel44E4D4 *)((TeamPanel *)arg0)->teamNameText) != 0) {
+            delete ((VObjDel44E4D4 *)((TeamPanel *)arg0)->teamNameText);
+            *(VObjDel44E4D4 **)((u8 *)&((TeamPanel *)arg0)->teamNameText) = 0;
         }
-        if (*(VObjDel44E4D4 **)((u8 *)arg0 + 0xE4) != 0) {
-            delete *(VObjDel44E4D4 **)((u8 *)arg0 + 0xE4);
-            *(VObjDel44E4D4 **)((u8 *)arg0 + 0xE4) = 0;
+        if (((VObjDel44E4D4 *)((TeamPanel *)arg0)->teamInitial) != 0) {
+            delete ((VObjDel44E4D4 *)((TeamPanel *)arg0)->teamInitial);
+            *(VObjDel44E4D4 **)((u8 *)&((TeamPanel *)arg0)->teamInitial) = 0;
         }
-        if (*(VObjDel44E4D4 **)((u8 *)arg0 + 0xF8) != 0) {
-            delete *(VObjDel44E4D4 **)((u8 *)arg0 + 0xF8);
-            *(VObjDel44E4D4 **)((u8 *)arg0 + 0xF8) = 0;
+        if (((VObjDel44E4D4 *)((TeamPanel *)arg0)->cityLabel) != 0) {
+            delete ((VObjDel44E4D4 *)((TeamPanel *)arg0)->cityLabel);
+            *(VObjDel44E4D4 **)((u8 *)&((TeamPanel *)arg0)->cityLabel) = 0;
         }
-        if (*(VObjDel44E4D4 **)((u8 *)arg0 + 0xE8) != 0) {
-            delete *(VObjDel44E4D4 **)((u8 *)arg0 + 0xE8);
-            *(VObjDel44E4D4 **)((u8 *)arg0 + 0xE8) = 0;
+        if (((VObjDel44E4D4 *)((TeamPanel *)arg0)->unkE8) != 0) {
+            delete ((VObjDel44E4D4 *)((TeamPanel *)arg0)->unkE8);
+            *(VObjDel44E4D4 **)((u8 *)&((TeamPanel *)arg0)->unkE8) = 0;
         }
         for (i = 0, off = 0; i < 3; i++, off += 4) {
             if (*(VObjDel44E4D4 **)((u8 *)arg0 + off + 0xEC) != 0) {
@@ -238,7 +242,7 @@ extern "C" void *TeamPanel_Destroy(void *arg0, s32 arg1) {
                 *(VObjDel44E4D4 **)((u8 *)arg0 + off + 0xEC) = 0;
             }
         }
-        __destroy_arr((u8 *)arg0 + 0x100, (void *)Picture_Destroy, 0x100, 3);
+        __destroy_arr(((TeamPanel *)arg0)->obj100, (void *)Picture_Destroy, 0x100, 3);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -298,7 +302,7 @@ extern "C" void TeamPanel_Build(u8 *self, s32 mode) {
             p->v3C(310.0f, 37.0f);
             Pane_SetRoot(p, 0);
             Pane_SetPosXY(p, v.x, v.y + (f32)i * h);
-            ((void **)(self + 0xec))[i] = p;
+            ((void **)((u8 *)&((TeamPanel *)self)->unkEC))[i] = p;
         }
     }
     {
@@ -370,7 +374,7 @@ extern "C" void TeamPanel_SetName(u8 *arg0, void *arg1) {
     f32 pos[2] __attribute__((aligned(16)));
     s32 width;
     s32 height;
-    (*(VObjD0 **)((u8 *)self + 0xE0))->v40();
+    (((VObjD0 *)((TeamPanel *)self)->teamNameText))->v40();
     Math_ClearVec4(pos);
     Layout_LoadPoint(pos, FILE_env_arrange_original_common, 0x40005E5C);
     width = NameText_GetWidth(self->teamNameText);

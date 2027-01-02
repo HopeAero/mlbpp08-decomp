@@ -26,10 +26,19 @@
 
 /* Draft Roster Summary Menu: 0x2C60 bytes. */
 typedef struct DraftRosterSummaryMenu {
-    u8 pad0[0x2BA4];
+    /* 0000 */ u8 pad0[0x2B98];
+    /* 2B98 */ u8 obj2B98[0xC];
     /* 2BA4 */ s32 unk2BA4;
     /* 2BA8 */ void *userTeam;
-    u8 pad2BAC[0xB4];
+    /* 2BAC */ s32 unk2BAC;
+    /* 2BB0 */ s32 unk2BB0;
+    /* 2BB4 */ s32 unk2BB4;
+    /* 2BB8 */ u8 obj2BB8[0x24];
+    /* 2BDC */ u8 obj2BDC[0x20];
+    /* 2BFC */ u8 obj2BFC[0x1C];
+    /* 2C18 */ u8 obj2C18[0x24];
+    /* 2C3C */ u8 obj2C3C[0x4];
+    /* 2C40 */ u8 pad2C40[0x20];
 } DraftRosterSummaryMenu;
 
 /* Options screen (scene 0x12D): its option values, 3 tabs (Game Setup, Controller Setup, Season Settings) x up
@@ -140,15 +149,15 @@ s32 background647[1] = { 0x40052764 };
 void *DraftRosterSummaryMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_1572F8);
-    M2C_FIELD(arg0, s32 *, 0x2BA4) = -1;
-    M2C_FIELD(arg0, s32 *, 0x2BAC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BB0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BB4) = 0;
-    memset((u8 *)arg0 + 0x2BB8, 0, 0x24);
-    memset((u8 *)arg0 + 0x2BDC, 0, 0x20);
-    memset((u8 *)arg0 + 0x2BFC, 0, 0x1C);
-    memset((u8 *)arg0 + 0x2C18, 0, 0x24);
-    memset((u8 *)arg0 + 0x2C3C, 0, 0x24);
+    ((DraftRosterSummaryMenu *)arg0)->unk2BA4 = -1;
+    ((DraftRosterSummaryMenu *)arg0)->unk2BAC = 0;
+    ((DraftRosterSummaryMenu *)arg0)->unk2BB0 = 0;
+    ((DraftRosterSummaryMenu *)arg0)->unk2BB4 = 0;
+    memset(((DraftRosterSummaryMenu *)arg0)->obj2BB8, 0, 0x24);
+    memset(((DraftRosterSummaryMenu *)arg0)->obj2BDC, 0, 0x20);
+    memset(((DraftRosterSummaryMenu *)arg0)->obj2BFC, 0, 0x1C);
+    memset(((DraftRosterSummaryMenu *)arg0)->obj2C18, 0, 0x24);
+    memset(((DraftRosterSummaryMenu *)arg0)->obj2C3C, 0, 0x24);
     return arg0;
 }
 
@@ -239,6 +248,42 @@ void DraftRosterSummaryMenu_Build(DraftRosterSummaryMenu *self) {
     DreamDraftResultsMenu_FillPickSummary(self);
     DraftRosterSummaryMenu_SetStep(self, 0);
 }
+typedef struct DreamDraftResultsMenu {
+    /* 0000 */ u8 pad0[0x2BDC];
+    /* 2BDC */ void *unk2BDC;
+    /* 2BE0 */ void *unk2BE0;
+    /* 2BE4 */ void *unk2BE4;
+    /* 2BE8 */ void *unk2BE8;
+    /* 2BEC */ void *unk2BEC;
+    /* 2BF0 */ void *unk2BF0;
+    /* 2BF4 */ void *unk2BF4;
+    /* 2BF8 */ void *unk2BF8;
+    /* 2BFC */ void *unk2BFC;
+    /* 2C00 */ void *unk2C00;
+    /* 2C04 */ void *unk2C04;
+    /* 2C08 */ void *unk2C08;
+    /* 2C0C */ void *unk2C0C;
+    /* 2C10 */ void *unk2C10;
+    /* 2C14 */ void *unk2C14;
+    /* 2C18 */ void *unk2C18;
+    /* 2C1C */ void *unk2C1C;
+    /* 2C20 */ void *unk2C20;
+    /* 2C24 */ void *unk2C24;
+    /* 2C28 */ void *unk2C28;
+    /* 2C2C */ void *unk2C2C;
+    /* 2C30 */ void *unk2C30;
+    /* 2C34 */ void *unk2C34;
+    /* 2C38 */ void *unk2C38;
+    /* 2C3C */ void *unk2C3C;
+    /* 2C40 */ void *unk2C40;
+    /* 2C44 */ void *unk2C44;
+    /* 2C48 */ void *unk2C48;
+    /* 2C4C */ void *unk2C4C;
+    /* 2C50 */ void *unk2C50;
+    /* 2C54 */ void *unk2C54;
+    /* 2C58 */ void *unk2C58;
+    /* 2C5C */ void *unk2C5C;
+} DreamDraftResultsMenu;
 /* Fills the summary totals for the players drafted by the user’s team. */
 void DreamDraftResultsMenu_FillPickSummary(void *self_) {
     void NumberText_SetValue(void *, s32, s32, s32);
@@ -271,39 +316,39 @@ void DreamDraftResultsMenu_FillPickSummary(void *self_) {
     void *v;
     u8 *self = (u8 *)self_;
     v = DreamDraftMenu_GetUserPicks(self);
-    ((s32 (*)())NumberText_SetValue)(*(void **)(self + 0x2bdc), DreamDraftTeam_CountRightBatters(v), 1, 0);
-    ((s32 (*)())NumberText_SetValue)(*(void **)(self + 0x2be0), DreamDraftTeam_CountLeftBatters(v), 1, 0);
-    ((s32 (*)())NumberText_SetValue)(*(void **)(self + 0x2be4), DreamDraftTeam_CountSwitchHitters(v), 1, 0);
-    ((s32 (*)())NumberText_SetValue)(*(void **)(self + 0x2bfc), DreamDraftTeam_CountRightPitchers(v), 1, 0);
-    ((s32 (*)())NumberText_SetValue)(*(void **)(self + 0x2c00), DreamDraftTeam_CountLeftPitchers(v), 1, 0);
-    ((s32 (*)())NumberText_SetValue)(*(void **)(self + 0x2c18), DreamDraftTeam_CountPitchers(v), 1, 0);
-    ((s32 (*)())NumberText_SetValue)(*(void **)(self + 0x2c1c), DreamDraftTeam_CountCatchers(v), 1, 0);
-    ((s32 (*)())NumberText_SetValue)(*(void **)(self + 0x2c20), DreamDraftTeam_CountFirstBasemen(v), 1, 0);
-    ((s32 (*)())NumberText_SetValue)(*(void **)(self + 0x2c24), DreamDraftTeam_CountSecondBasemen(v), 1, 0);
-    ((s32 (*)())NumberText_SetValue)(*(void **)(self + 0x2c28), DreamDraftTeam_CountThirdBasemen(v), 1, 0);
-    ((s32 (*)())NumberText_SetValue)(*(void **)(self + 0x2c2c), DreamDraftTeam_CountShortstops(v), 1, 0);
-    ((s32 (*)())NumberText_SetValue)(*(void **)(self + 0x2c30), DreamDraftTeam_CountLeftFielders(v), 1, 0);
-    ((s32 (*)())NumberText_SetValue)(*(void **)(self + 0x2c34), DreamDraftTeam_CountCenterFielders(v), 1, 0);
-    ((s32 (*)())NumberText_SetValue)(*(void **)(self + 0x2c38), DreamDraftTeam_CountRightFielders(v), 1, 0);
-    ((s32 (*)())NumberText_SetValue)(*(void **)(self + 0x2c3c), DreamDraftTeam_CountSecondaryPitchers(v), 1, 0);
-    ((s32 (*)())NumberText_SetValue)(*(void **)(self + 0x2c40), DreamDraftTeam_CountSecondaryCatchers(v), 1, 0);
-    ((s32 (*)())NumberText_SetValue)(*(void **)(self + 0x2c44), DreamDraftTeam_CountSecondaryFirstBasemen(v), 1, 0);
-    ((s32 (*)())NumberText_SetValue)(*(void **)(self + 0x2c48), DreamDraftTeam_CountSecondarySecondBasemen(v), 1, 0);
-    ((s32 (*)())NumberText_SetValue)(*(void **)(self + 0x2c4c), DreamDraftTeam_CountSecondaryThirdBasemen(v), 1, 0);
-    ((s32 (*)())NumberText_SetValue)(*(void **)(self + 0x2c50), DreamDraftTeam_CountSecondaryShortstops(v), 1, 0);
-    ((s32 (*)())NumberText_SetValue)(*(void **)(self + 0x2c54), DreamDraftTeam_CountSecondaryLeftFielders(v), 1, 0);
-    ((s32 (*)())NumberText_SetValue)(*(void **)(self + 0x2c58), DreamDraftTeam_CountSecondaryCenterFielders(v), 1, 0);
-    ((s32 (*)())NumberText_SetValue)(*(void **)(self + 0x2c5c), DreamDraftTeam_CountSecondaryRightFielders(v), 1, 0);
-    ((s32 (*)())NumberText_SetValue)(*(void **)(self + 0x2be8), DreamDraftTeam_CountFieldersInSummaryRange(v, 0, 0x13), 1, 0);
-    ((s32 (*)())NumberText_SetValue)(*(void **)(self + 0x2c04), DreamDraftTeam_CountPitchersInSummaryRange(v, 0, 0x13), 1, 0);
-    ((s32 (*)())NumberText_SetValue)(*(void **)(self + 0x2bec), DreamDraftTeam_CountFieldersInSummaryRange(v, 0x14, 0x18), 1, 0);
-    ((s32 (*)())NumberText_SetValue)(*(void **)(self + 0x2c08), DreamDraftTeam_CountPitchersInSummaryRange(v, 0x14, 0x18), 1, 0);
-    ((s32 (*)())NumberText_SetValue)(*(void **)(self + 0x2bf0), DreamDraftTeam_CountFieldersInSummaryRange(v, 0x19, 0x1d), 1, 0);
-    ((s32 (*)())NumberText_SetValue)(*(void **)(self + 0x2c0c), DreamDraftTeam_CountPitchersInSummaryRange(v, 0x19, 0x1d), 1, 0);
-    ((s32 (*)())NumberText_SetValue)(*(void **)(self + 0x2bf4), DreamDraftTeam_CountFieldersInSummaryRange(v, 0x1e, 0x22), 1, 0);
-    ((s32 (*)())NumberText_SetValue)(*(void **)(self + 0x2c10), DreamDraftTeam_CountPitchersInSummaryRange(v, 0x1e, 0x22), 1, 0);
-    ((s32 (*)())NumberText_SetValue)(*(void **)(self + 0x2bf8), DreamDraftTeam_CountFieldersInSummaryRange(v, 0x23, 0x63), 1, 0);
-    ((s32 (*)())NumberText_SetValue)(*(void **)(self + 0x2c14), DreamDraftTeam_CountPitchersInSummaryRange(v, 0x23, 0x63), 1, 0);
+    ((s32 (*)())NumberText_SetValue)(((DreamDraftResultsMenu *)self)->unk2BDC, DreamDraftTeam_CountRightBatters(v), 1, 0);
+    ((s32 (*)())NumberText_SetValue)(((DreamDraftResultsMenu *)self)->unk2BE0, DreamDraftTeam_CountLeftBatters(v), 1, 0);
+    ((s32 (*)())NumberText_SetValue)(((DreamDraftResultsMenu *)self)->unk2BE4, DreamDraftTeam_CountSwitchHitters(v), 1, 0);
+    ((s32 (*)())NumberText_SetValue)(((DreamDraftResultsMenu *)self)->unk2BFC, DreamDraftTeam_CountRightPitchers(v), 1, 0);
+    ((s32 (*)())NumberText_SetValue)(((DreamDraftResultsMenu *)self)->unk2C00, DreamDraftTeam_CountLeftPitchers(v), 1, 0);
+    ((s32 (*)())NumberText_SetValue)(((DreamDraftResultsMenu *)self)->unk2C18, DreamDraftTeam_CountPitchers(v), 1, 0);
+    ((s32 (*)())NumberText_SetValue)(((DreamDraftResultsMenu *)self)->unk2C1C, DreamDraftTeam_CountCatchers(v), 1, 0);
+    ((s32 (*)())NumberText_SetValue)(((DreamDraftResultsMenu *)self)->unk2C20, DreamDraftTeam_CountFirstBasemen(v), 1, 0);
+    ((s32 (*)())NumberText_SetValue)(((DreamDraftResultsMenu *)self)->unk2C24, DreamDraftTeam_CountSecondBasemen(v), 1, 0);
+    ((s32 (*)())NumberText_SetValue)(((DreamDraftResultsMenu *)self)->unk2C28, DreamDraftTeam_CountThirdBasemen(v), 1, 0);
+    ((s32 (*)())NumberText_SetValue)(((DreamDraftResultsMenu *)self)->unk2C2C, DreamDraftTeam_CountShortstops(v), 1, 0);
+    ((s32 (*)())NumberText_SetValue)(((DreamDraftResultsMenu *)self)->unk2C30, DreamDraftTeam_CountLeftFielders(v), 1, 0);
+    ((s32 (*)())NumberText_SetValue)(((DreamDraftResultsMenu *)self)->unk2C34, DreamDraftTeam_CountCenterFielders(v), 1, 0);
+    ((s32 (*)())NumberText_SetValue)(((DreamDraftResultsMenu *)self)->unk2C38, DreamDraftTeam_CountRightFielders(v), 1, 0);
+    ((s32 (*)())NumberText_SetValue)(((DreamDraftResultsMenu *)self)->unk2C3C, DreamDraftTeam_CountSecondaryPitchers(v), 1, 0);
+    ((s32 (*)())NumberText_SetValue)(((DreamDraftResultsMenu *)self)->unk2C40, DreamDraftTeam_CountSecondaryCatchers(v), 1, 0);
+    ((s32 (*)())NumberText_SetValue)(((DreamDraftResultsMenu *)self)->unk2C44, DreamDraftTeam_CountSecondaryFirstBasemen(v), 1, 0);
+    ((s32 (*)())NumberText_SetValue)(((DreamDraftResultsMenu *)self)->unk2C48, DreamDraftTeam_CountSecondarySecondBasemen(v), 1, 0);
+    ((s32 (*)())NumberText_SetValue)(((DreamDraftResultsMenu *)self)->unk2C4C, DreamDraftTeam_CountSecondaryThirdBasemen(v), 1, 0);
+    ((s32 (*)())NumberText_SetValue)(((DreamDraftResultsMenu *)self)->unk2C50, DreamDraftTeam_CountSecondaryShortstops(v), 1, 0);
+    ((s32 (*)())NumberText_SetValue)(((DreamDraftResultsMenu *)self)->unk2C54, DreamDraftTeam_CountSecondaryLeftFielders(v), 1, 0);
+    ((s32 (*)())NumberText_SetValue)(((DreamDraftResultsMenu *)self)->unk2C58, DreamDraftTeam_CountSecondaryCenterFielders(v), 1, 0);
+    ((s32 (*)())NumberText_SetValue)(((DreamDraftResultsMenu *)self)->unk2C5C, DreamDraftTeam_CountSecondaryRightFielders(v), 1, 0);
+    ((s32 (*)())NumberText_SetValue)(((DreamDraftResultsMenu *)self)->unk2BE8, DreamDraftTeam_CountFieldersInSummaryRange(v, 0, 0x13), 1, 0);
+    ((s32 (*)())NumberText_SetValue)(((DreamDraftResultsMenu *)self)->unk2C04, DreamDraftTeam_CountPitchersInSummaryRange(v, 0, 0x13), 1, 0);
+    ((s32 (*)())NumberText_SetValue)(((DreamDraftResultsMenu *)self)->unk2BEC, DreamDraftTeam_CountFieldersInSummaryRange(v, 0x14, 0x18), 1, 0);
+    ((s32 (*)())NumberText_SetValue)(((DreamDraftResultsMenu *)self)->unk2C08, DreamDraftTeam_CountPitchersInSummaryRange(v, 0x14, 0x18), 1, 0);
+    ((s32 (*)())NumberText_SetValue)(((DreamDraftResultsMenu *)self)->unk2BF0, DreamDraftTeam_CountFieldersInSummaryRange(v, 0x19, 0x1d), 1, 0);
+    ((s32 (*)())NumberText_SetValue)(((DreamDraftResultsMenu *)self)->unk2C0C, DreamDraftTeam_CountPitchersInSummaryRange(v, 0x19, 0x1d), 1, 0);
+    ((s32 (*)())NumberText_SetValue)(((DreamDraftResultsMenu *)self)->unk2BF4, DreamDraftTeam_CountFieldersInSummaryRange(v, 0x1e, 0x22), 1, 0);
+    ((s32 (*)())NumberText_SetValue)(((DreamDraftResultsMenu *)self)->unk2C10, DreamDraftTeam_CountPitchersInSummaryRange(v, 0x1e, 0x22), 1, 0);
+    ((s32 (*)())NumberText_SetValue)(((DreamDraftResultsMenu *)self)->unk2BF8, DreamDraftTeam_CountFieldersInSummaryRange(v, 0x23, 0x63), 1, 0);
+    ((s32 (*)())NumberText_SetValue)(((DreamDraftResultsMenu *)self)->unk2C14, DreamDraftTeam_CountPitchersInSummaryRange(v, 0x23, 0x63), 1, 0);
 }
 
 #pragma cplusplus on
@@ -327,7 +372,7 @@ void DraftRosterSummaryMenu_SetStep(DraftRosterSummaryMenu *self, s32 arg1) {
 
 /* Installs the behavior of the active draft summary step. */
 void DraftRosterSummaryMenu_InstallStepMethod(void *__restrict arg0, Unk55CDA8 arg1) {
-    s32 *dst = (s32 *)((u8 *)arg0 + 0x2B98);
+    s32 *dst = (s32 *)(((DraftRosterSummaryMenu *)arg0)->obj2B98);
     s32 *src = (s32 *)&arg1;
     dst[0] = src[0];
     dst[1] = src[1];

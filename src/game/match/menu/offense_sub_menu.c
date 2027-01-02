@@ -132,25 +132,44 @@ extern void __construct_array(void *, void *, void *, int, int);
 extern void *ListCursor_Create(void *);
 void *OffenseRowList_Create(void *);
 
+typedef struct OffenseSubMenu {
+    /* 0000 */ u8 pad0[0x2B40];
+    /* 2B40 */ u8 obj2B40[0x600];
+    /* 3140 */ u8 obj3140[0x100];
+    /* 3240 */ u8 obj3240[0x1C];
+    /* 325C */ u8 obj325C[0x6C];
+    /* 32C8 */ int unk32C8;
+    /* 32CC */ int unk32CC;
+    /* 32D0 */ int unk32D0;
+    /* 32D4 */ int unk32D4;
+    /* 32D8 */ u8 pad32D8[0x8];
+    /* 32E0 */ u8 obj32E0[0x80];
+    /* 3360 */ u8 obj3360[0xE0];
+    /* 3440 */ u8 obj3440[0xE0];
+    /* 3520 */ void *unk3520;
+    /* 3524 */ void *unk3524;
+    /* 3528 */ s32 unk3528;
+    /* 352C */ u8 obj352C[0x4];
+} OffenseSubMenu;
 /* Initializes the base class shared by the in-match pinch-hitter and pinch-runner screens. */
 void *OffenseSubMenu_Create(void *arg0) {
     LineupMenu_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_64880);
-    __construct_array((u8 *)arg0 + 0x2B40, Picture_Create, Picture_Destroy, 0x100, 6);
-    Picture_Create((u8 *)arg0 + 0x3140);
-    CursorList_Create((u8 *)arg0 + 0x3240);
-    ListCursor_Create((u8 *)arg0 + 0x325C);
-    Slide_Create((u8 *)arg0 + 0x32E0);
-    Pane_Create((u8 *)arg0 + 0x3360);
-    Pane_Create((u8 *)arg0 + 0x3440);
-    OffenseRowList_Create((u8 *)arg0 + 0x352C);
-    *(int *)((u8 *)arg0 + 0x32C8) = 0;
-    *(int *)((u8 *)arg0 + 0x3528) = 0;
-    *(int *)((u8 *)arg0 + 0x32CC) = 0;
-    *(int *)((u8 *)arg0 + 0x32D0) = 0;
-    *(int *)((u8 *)arg0 + 0x32D4) = 0;
-    *(int *)((u8 *)arg0 + 0x3520) = 0;
-    *(int *)((u8 *)arg0 + 0x3524) = 0;
+    __construct_array(((OffenseSubMenu *)arg0)->obj2B40, Picture_Create, Picture_Destroy, 0x100, 6);
+    Picture_Create(((OffenseSubMenu *)arg0)->obj3140);
+    CursorList_Create(((OffenseSubMenu *)arg0)->obj3240);
+    ListCursor_Create(((OffenseSubMenu *)arg0)->obj325C);
+    Slide_Create(((OffenseSubMenu *)arg0)->obj32E0);
+    Pane_Create(((OffenseSubMenu *)arg0)->obj3360);
+    Pane_Create(((OffenseSubMenu *)arg0)->obj3440);
+    OffenseRowList_Create(((OffenseSubMenu *)arg0)->obj352C);
+    ((OffenseSubMenu *)arg0)->unk32C8 = 0;
+    *(int *)((u8 *)&((OffenseSubMenu *)arg0)->unk3528) = 0;
+    ((OffenseSubMenu *)arg0)->unk32CC = 0;
+    ((OffenseSubMenu *)arg0)->unk32D0 = 0;
+    ((OffenseSubMenu *)arg0)->unk32D4 = 0;
+    *(int *)((u8 *)&((OffenseSubMenu *)arg0)->unk3520) = 0;
+    *(int *)((u8 *)&((OffenseSubMenu *)arg0)->unk3524) = 0;
     return arg0;
 }
 
@@ -165,11 +184,19 @@ void *OffenseRowList_Create(void *arg0) {
 }
 
 void *OffenseRowNode_CreateSentinel(void *);
+typedef struct OffenseRowChain {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ u8 obj4[0x4];
+    /* 0008 */ void *unk8;
+    /* 000C */ int unkC;
+    /* 0010 */ u8 pad10[0x4];
+    /* 0014 */ int unk14;
+} OffenseRowChain;
 /* Initializes the internal doubly linked list of batting substitution row pointers. */
 void *OffenseRowChain_Create(void *arg0) {
     *(void **)arg0 = ((u8 *)lbl_1_data_649C8);
-    OffenseRowNode_CreateSentinel((char *)arg0 + 4);
-    *(int *)((char *)arg0 + 0x14) = 0;
+    OffenseRowNode_CreateSentinel(((OffenseRowChain *)arg0)->obj4);
+    ((OffenseRowChain *)arg0)->unk14 = 0;
     return arg0;
 }
 
@@ -211,9 +238,9 @@ void *OffenseRowChain_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_649C8);
         OffenseRowChain_Clear(arg0);
-        *(int *)((char *)arg0 + 8) = 0;
-        *(int *)((char *)arg0 + 0xc) = 0;
-        OffenseRowNode_Destroy((char *)arg0 + 4, -1);
+        *(int *)((u8 *)&((OffenseRowChain *)arg0)->unk8) = 0;
+        ((OffenseRowChain *)arg0)->unkC = 0;
+        OffenseRowNode_Destroy(((OffenseRowChain *)arg0)->obj4, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -236,7 +263,7 @@ struct VObj250884 { virtual ~VObj250884(); };
 /* Unlinks and deletes the first node from the batting substitution row linked list. */
 extern "C" void OffenseRowChain_PopFront(void *arg0) {
     s32 *list = (s32 *)arg0;
-    u8 *sentinel = (u8 *)list + 4;
+    u8 *sentinel = ((OffenseRowChain *)list)->obj4;
     u8 *node = (u8 *)list[2];
     *(u8 **)(*(u8 **)(node + 4) + 8) = sentinel;
     list[2] = *(s32 *)(list[2] + 4);
@@ -345,14 +372,14 @@ void OffenseRowIter_Assign(s32 *arg0, s32 *arg1) { *arg0 = *arg1; }
 /* Destroys the base batting substitution screen and all its embedded controls. */
 void *OffenseSubMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        OffenseRowList_Destroy((u8 *)arg0 + 0x352C, -1);
-        Pane_Destroy((u8 *)arg0 + 0x3440, -1);
-        Pane_Destroy((u8 *)arg0 + 0x3360, -1);
-        Slide_Destroy((u8 *)arg0 + 0x32E0, -1);
-        ListCursor_Destroy((u8 *)arg0 + 0x325C, -1);
-        CursorList_Destroy((u8 *)arg0 + 0x3240, -1);
-        Picture_Destroy((u8 *)arg0 + 0x3140, -1);
-        __destroy_arr((u8 *)arg0 + 0x2B40, Picture_Destroy, 0x100, 6);
+        OffenseRowList_Destroy(((OffenseSubMenu *)arg0)->obj352C, -1);
+        Pane_Destroy(((OffenseSubMenu *)arg0)->obj3440, -1);
+        Pane_Destroy(((OffenseSubMenu *)arg0)->obj3360, -1);
+        Slide_Destroy(((OffenseSubMenu *)arg0)->obj32E0, -1);
+        ListCursor_Destroy(((OffenseSubMenu *)arg0)->obj325C, -1);
+        CursorList_Destroy(((OffenseSubMenu *)arg0)->obj3240, -1);
+        Picture_Destroy(((OffenseSubMenu *)arg0)->obj3140, -1);
+        __destroy_arr(((OffenseSubMenu *)arg0)->obj2B40, Picture_Destroy, 0x100, 6);
         LineupMenu_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -401,10 +428,10 @@ const u32 packs250CC0[11] = { FILE_env_common, FILE_env_team_logo, FILE_env_team
 /* Frees the main panel and base resources of a batting substitution screen. */
 extern "C" void OffenseSubMenu_Release(void *self) {
     u8 *arg0 = (u8 *)self;
-    VObj250C60 *o = *(VObj250C60 **)(arg0 + 0x3524);
+    VObj250C60 *o = ((VObj250C60 *)((OffenseSubMenu *)arg0)->unk3524);
     if (o != 0) {
         delete o;
-        *(s32 *)(arg0 + 0x3524) = 0;
+        *(s32 *)((u8 *)&((OffenseSubMenu *)arg0)->unk3524) = 0;
     }
     LineupMenu_Release(arg0);
 }
@@ -454,7 +481,7 @@ extern "C" void OffenseSubMenu_UpdateScroll(Obj251B30 *);
 /* Updates one frame of a batting substitution screen in top-tabs, list, or scroll state. */
 extern "C" void OffenseSubMenu_Update(void *arg0) {
     LineupMenu_Update(arg0);
-    switch (*(int *)((u8 *)arg0 + 0x32C8)) {
+    switch (((OffenseSubMenu *)arg0)->unk32C8) {
     case 0:
         OffenseSubMenu_UpdateTopButtons(arg0);
         break;
@@ -812,27 +839,27 @@ extern "C" void OffenseSubMenu_BuildParts(O2514F4 *self) {
     V2514F4 a;
     Math_ClearVec4(&a);
     Layout_LoadPoint(&a, FILE_env_time_offense, titlePos2514);
-    *(void **)(o + 0x3524) = Screen_CreatePanel((void *)Screen_GetLayer(o, 4), 0);
-    Pane_SetRoot(*(void **)(o + 0x3524), 0);
-    (*(P2514F4 **)(o + 0x3524))->vf3C(499.0f, 267.0f);
-    Pane_SetPosXY(*(void **)(o + 0x3524), a.x, a.y);
+    ((OffenseSubMenu *)o)->unk3524 = Screen_CreatePanel((void *)Screen_GetLayer(o, 4), 0);
+    Pane_SetRoot(((OffenseSubMenu *)o)->unk3524, 0);
+    (((P2514F4 *)((OffenseSubMenu *)o)->unk3524))->vf3C(499.0f, 267.0f);
+    Pane_SetPosXY(((OffenseSubMenu *)o)->unk3524, a.x, a.y);
     Screen_AddPicture(o, FILE_env_time_offense, headerPic2514, 0xb);
     Screen_AddPicture(o, FILE_env_time_offense, footerPic2514, 0xb);
-    Screen_AttachNode(o + 0x3360, (void *)Screen_GetLayer(o, 0xb));
-    Pane_SetRoot(o + 0x3360, 0);
-    Pane_SetRect(o + 0x3360, &lbl_1_bss_E9C0);
-    Pane_SetRectTransformed(o + 0x3360, 1);
-    Pane_SetClipping(o + 0x3360, 1);
-    Screen_AttachNode(o + 0x3440, o + 0x3360);
-    Pane_SetRoot(o + 0x3440, 0);
+    Screen_AttachNode(((OffenseSubMenu *)o)->obj3360, (void *)Screen_GetLayer(o, 0xb));
+    Pane_SetRoot(((OffenseSubMenu *)o)->obj3360, 0);
+    Pane_SetRect(((OffenseSubMenu *)o)->obj3360, &lbl_1_bss_E9C0);
+    Pane_SetRectTransformed(((OffenseSubMenu *)o)->obj3360, 1);
+    Pane_SetClipping(((OffenseSubMenu *)o)->obj3360, 1);
+    Screen_AttachNode(((OffenseSubMenu *)o)->obj3440, ((OffenseSubMenu *)o)->obj3360);
+    Pane_SetRoot(((OffenseSubMenu *)o)->obj3440, 0);
     V2514F4 b;
     Math_ClearVec4(&b);
     Layout_LoadPoint(&b, FILE_env_time_offense, listPos2514);
     for (s32 i = 0; i < 0x27; i++) {
-        void *p = OffenseRow_New(o + 0x3440, o);
+        void *p = OffenseRow_New(((OffenseSubMenu *)o)->obj3440, o);
         Pane_SetRoot(p, 0);
         Pane_SetPosXY(p, b.x, b.y + (f32)(i * PlayerPlate_GetHeight()));
-        ((S2514F4 *)(o + 0x352c))->vf10(p);
+        ((S2514F4 *)(((OffenseSubMenu *)o)->obj352C))->vf10(p);
     }
     V2514F4 c;
     Math_ClearVec4(&c);
@@ -840,17 +867,17 @@ extern "C" void OffenseSubMenu_BuildParts(O2514F4 *self) {
     Math_ClearVec4(&d);
     Layout_LoadPoint(&c, FILE_env_time_offense, cursorTop2514);
     Layout_LoadPoint(&d, FILE_env_time_offense, cursorNext2514);
-    *(void **)(o + 0x3520) = ScrollBar_Add(o, 0.125f, (void *)Screen_GetLayer(o, 0xb), 0x28, 8, 7, (s32)(d.y - c.y), 0, 0);
-    Pane_SetRoot(fn_1_10D1C(*(void **)(o + 0x3520)), 0);
-    ScrollBar_SetPos(*(void **)(o + 0x3520), c.x, c.y);
+    ((OffenseSubMenu *)o)->unk3520 = ScrollBar_Add(o, 0.125f, (void *)Screen_GetLayer(o, 0xb), 0x28, 8, 7, (s32)(d.y - c.y), 0, 0);
+    Pane_SetRoot(fn_1_10D1C(((OffenseSubMenu *)o)->unk3520), 0);
+    ScrollBar_SetPos(((OffenseSubMenu *)o)->unk3520, c.x, c.y);
     self->vfE8();
     struct { s32 a[3]; } t = { { 6, 1, 1 } };
     for (s32 i = 0; i < 3; i++) {
         void *q = CursorFrame_New((void *)Screen_GetLayer(o, 0xc), t.a[i]);
         Pane_SetRoot(q, 0);
-        ((S2514F4 *)(o + 0x3240))->vf10(q);
+        ((S2514F4 *)(((OffenseSubMenu *)o)->obj3240))->vf10(q);
     }
-    ((S2514F4 *)(o + 0x3240))->vf1C(0);
+    ((S2514F4 *)(((OffenseSubMenu *)o)->obj3240))->vf1C(0);
 }
 #pragma ppc_iro_level reset
 #pragma dont_inline reset
@@ -873,11 +900,11 @@ void OffenseRowChain_PushFront(void *arg0, void *arg1) {
     if (node != 0) {
         node = OffenseRowNode_Create(node, *(void **)arg1);
     }
-    *(void **)((char *)node + 4) = *(void **)((char *)arg0 + 8);
-    *(void **)((char *)node + 8) = (char *)arg0 + 4;
-    *(void **)((char *)*(void **)((char *)arg0 + 8) + 8) = node;
-    *(void **)((char *)arg0 + 8) = node;
-    *(unsigned int *)((char *)arg0 + 0x14) += 1;
+    *(void **)((char *)node + 4) = ((OffenseRowChain *)arg0)->unk8;
+    *(void **)((char *)node + 8) = ((OffenseRowChain *)arg0)->obj4;
+    *(void **)((char *)((OffenseRowChain *)arg0)->unk8 + 8) = node;
+    ((OffenseRowChain *)arg0)->unk8 = node;
+    *(unsigned int *)((u8 *)&((OffenseRowChain *)arg0)->unk14) += 1;
 }
 
 #pragma dont_inline on
@@ -895,7 +922,7 @@ void *OffenseRowNode_Create(void *arg0, void *arg1) {
 #pragma cplusplus on
 /* Shows or hides the dimmed overlay over the reset button on batting substitution screens. */
 extern "C" void OffenseSubMenu_SetResetEnabled(void *arg0, int arg1) {
-    ((Obj25190C_Sub *)((u8 *)arg0 + 0x3140))->vf10(arg1 == 0);
+    ((Obj25190C_Sub *)(((OffenseSubMenu *)arg0)->obj3140))->vf10(arg1 == 0);
 }
 #pragma cplusplus reset
 
@@ -934,8 +961,8 @@ extern "C" void OffenseSubMenu_ScrollUp(Obj251984 *arg0) {
     f32 v = PlayerPlate_GetHeight();
     arg0->sub.vf28();
     arg0->sub.vf10(8, 0.0f, v);
-    arg0->sub.vf18((u8 *)arg0 + 0x3440);
-    ScrollBar_SetPosition((void *)M2C_FIELD(arg0, s32 *, 0x3520), --M2C_FIELD(arg0, s32 *, 0x3528) + 7, 0);
+    arg0->sub.vf18(((OffenseSubMenu *)arg0)->obj3440);
+    ScrollBar_SetPosition((void *)M2C_FIELD(arg0, s32 *, 0x3520), --((OffenseSubMenu *)arg0)->unk3528 + 7, 0);
     M2C_FIELD(arg0, s32 *, 0x32C8) = 2;
 }
 
@@ -968,13 +995,13 @@ extern "C" void OffenseSubMenu_UpdateScroll(Obj251B30 *object) {
 #pragma cplusplus reset
 /* Ends bench scrolling and restores cursor input on a batting substitution screen. */
 extern "C" void OffenseSubMenu_FinishScroll(Obj251BA4 *arg0) {
-    *(int *)((u8 *)arg0 + 0x32C8) = 1;
+    ((OffenseSubMenu *)arg0)->unk32C8 = 1;
     arg0->vfE8();
 }
 
 /* Checks whether the batting substitution bench list is scrolled past the top row. */
 extern "C" s32 OffenseSubMenu_CanScrollUp(void *arg0) {
-    return *(s32 *)((char *)arg0 + 0x3528) > 0;
+    return ((OffenseSubMenu *)arg0)->unk3528 > 0;
 }
 
 #pragma peephole off
@@ -1103,7 +1130,7 @@ void *OffenseRowNode_GetValuePtr(void *arg0) {
 
 /* Returns the element count of the batting substitution row linked list. */
 s32 OffenseRowChain_GetCount(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x14);
+    return ((s32)((OffenseRowChain *)arg0)->unk14);
 }
 
 /* Destroys the base batting substitution list node and optionally frees it. */

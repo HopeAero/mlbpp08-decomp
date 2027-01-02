@@ -225,12 +225,31 @@ s32 AngelStadium_Open(s32 arg0, s32 arg1, s32 arg2) {
     return result;
 }
 
+typedef struct AngelStadium {
+    /* 0000 */ u8 pad0[0x40];
+    /* 0040 */ u8 obj40[0x284];
+    /* 02C4 */ s32 unk2C4;
+    /* 02C8 */ u8 pad2C8[0x300];
+    /* 05C8 */ void *unk5C8;
+    /* 05CC */ u8 pad5CC[0xE0];
+    /* 06AC */ void *unk6AC;
+    /* 06B0 */ u8 pad6B0[0x4];
+    /* 06B4 */ u8 *unk6B4;
+    /* 06B8 */ u8 *unk6B8;
+    /* 06BC */ u8 pad6BC[0x17C];
+    /* 0838 */ s32 *unk838;
+    /* 083C */ u8 pad83C[0x4];
+    /* 0840 */ u8 obj840[0x40];
+    /* 0880 */ void *unk880;
+    /* 0884 */ u8 unk884;
+    /* 0885 */ u8 unk885;
+} AngelStadium;
 #pragma dont_inline off
 /* Frees Angel Stadium (Anaheim) and its fountains. */
 void AngelStadium_Release(s32 arg0) {
     Stadium_Release((void *)arg0);
-    if (*(void **)(arg0 + 0x880) != 0) {
-        fn_1_6FBB60_release((s32 *)(arg0 + 0x880));
+    if (((AngelStadium *)arg0)->unk880 != 0) {
+        fn_1_6FBB60_release((s32 *)((s32)&((AngelStadium *)arg0)->unk880));
     }
 }
 #pragma dont_inline reset
@@ -238,17 +257,17 @@ void AngelStadium_Release(s32 arg0) {
 /* Asks for the files of Angel Stadium (Anaheim), with the ones of the fireworks. */
 void AngelStadium_RequestFiles(void *arg0) {
     Stadium_RequestFiles(arg0);
-    FileList_AddFile(M2C_FIELD(arg0, void **, 0x5C8), FILE_stadium_hanabi);
+    FileList_AddFile(((AngelStadium *)arg0)->unk5C8, FILE_stadium_hanabi);
 }
 
 /* Moves the water of Angel Stadium (Anaheim) one frame. */
 void AngelStadium_Update(void *arg0) {
     s32 p;
     Stadium_Update(arg0);
-    TextureScroll_Update((u8 *)arg0 + 0x840);
-    p = *(s32 *)((u8 *)arg0 + 0x880);
+    TextureScroll_Update(((AngelStadium *)arg0)->obj840);
+    p = *(s32 *)((u8 *)&((AngelStadium *)arg0)->unk880);
     if (p != 0) {
-        if (*(u8 *)((u8 *)arg0 + 0x884) != 0) Fountains_UpdateRun(p);
+        if (((AngelStadium *)arg0)->unk884 != 0) Fountains_UpdateRun(p);
         else Fountains_UpdateStop(p);
     }
 }
@@ -261,10 +280,10 @@ void AngelStadium_StartSideChange(void *arg0) {
     s32 offset;
     s32 i;
     Stadium_StartSideChange(arg0);
-    *(u8 *)((u8 *)arg0 + 0x884) = 1;
-    for (i = 0, offset = 0; i < **(s32 **)((u8 *)arg0 + 0x838); offset += sizeof(E), i++) {
-        if (((E *)(*(u8 **)((u8 *)arg0 + 0x6B4) + offset))->kind == 0x18) {
-            (*(u8 **)((u8 *)arg0 + 0x6B8))[i] = 1;
+    ((AngelStadium *)arg0)->unk884 = 1;
+    for (i = 0, offset = 0; i < *((AngelStadium *)arg0)->unk838; offset += sizeof(E), i++) {
+        if (((E *)(((AngelStadium *)arg0)->unk6B4 + offset))->kind == 0x18) {
+            (((AngelStadium *)arg0)->unk6B8)[i] = 1;
         }
     }
 }
@@ -275,10 +294,10 @@ void AngelStadium_EndSideChange(void *arg0) {
     s32 offset;
     s32 i;
     Stadium_EndSideChange(arg0);
-    *(u8 *)((u8 *)arg0 + 0x884) = 0;
-    for (i = 0, offset = 0; i < **(s32 **)((u8 *)arg0 + 0x838); offset += sizeof(E), i++) {
-        if (((E *)(*(u8 **)((u8 *)arg0 + 0x6B4) + offset))->kind == 0x18) {
-            (*(u8 **)((u8 *)arg0 + 0x6B8))[i] = 0;
+    ((AngelStadium *)arg0)->unk884 = 0;
+    for (i = 0, offset = 0; i < *((AngelStadium *)arg0)->unk838; offset += sizeof(E), i++) {
+        if (((E *)(((AngelStadium *)arg0)->unk6B4 + offset))->kind == 0x18) {
+            (((AngelStadium *)arg0)->unk6B8)[i] = 0;
         }
     }
 }
@@ -321,7 +340,7 @@ extern "C" void AngelStadium_Build(Self6FF55C *self) {
 
 /* Tells whether the home run just hit gets the show of Angel Stadium (Anaheim): its fountains and fireworks. */
 s32 AngelStadium_GetHomeRunShow(void *arg0) {
-    void *p = *(void **)((u8 *)arg0 + 0x6AC);
+    void *p = ((AngelStadium *)arg0)->unk6AC;
     if (p != 0 && *(u8 *)((u8 *)p + 0x3CC) != 0) {
         return 0;
     }
@@ -412,7 +431,7 @@ extern f32 lbl_1_bss_25740[4] ;
 extern "C" void AngelStadium_StartHomeRunCamera(void *arg0, s32 arg1) {
     Self6FF95C *self = (Self6FF95C *)arg0;
     if (self->showOn != 0) {
-        PlayCamera_UsePlace((u8 *)self + 0x40, 1);
+        PlayCamera_UsePlace(((AngelStadium *)self)->obj40, 1);
         self->cameraFrames = 0xFA;
         if (!guard6FF95C) {
             lbl_1_bss_25740[0] = -135.61f;
@@ -426,10 +445,10 @@ extern "C" void AngelStadium_StartHomeRunCamera(void *arg0, s32 arg1) {
         ((FieldPlay *)gField)->cameraToZ = lbl_1_bss_25740[2] / 10.26739f;
         ((FieldPlay *)gField)->cameraToY = lbl_1_bss_25740[1] / 10.26739f;
         k = 15.5f;
-        ((FieldPlay *)gField)->unk6C = 165.811f * k / PlayCamera_GetDistance((u8 *)self + 0x40);
+        ((FieldPlay *)gField)->unk6C = 165.811f * k / PlayCamera_GetDistance(((AngelStadium *)self)->obj40);
         self->state = &V6FF95C::v9;
     } else {
-        PlayCamera_StartHomeRunTrot((u8 *)self + 0x40);
+        PlayCamera_StartHomeRunTrot(((AngelStadium *)self)->obj40);
     }
 }
 #pragma cplusplus reset
@@ -439,13 +458,13 @@ extern "C" void AngelStadium_StartHomeRunCamera(void *arg0, s32 arg1) {
 /* Keeps the camera on the show of Angel Stadium (Anaheim) for some seconds and then goes on to the batter. */
 void AngelStadium_UpdateHomeRunCamera(void *arg0, s32 arg1) {
     f32 v[4] __attribute__((aligned(16)));
-    if (M2C_FIELD(arg0, u8 *, 0x885) == 0) {
-        PlayCamera_UpdateHomeRunTrot((u8 *)arg0 + 0x40);
-    } else if (PlayCamera_TryCutGameEndingTrot((u8 *)arg0 + 0x40) == 0) {
-        if (M2C_FIELD(arg0, s32 *, 0x2C4) > 0) {
+    if (((AngelStadium *)arg0)->unk885 == 0) {
+        PlayCamera_UpdateHomeRunTrot(((AngelStadium *)arg0)->obj40);
+    } else if (PlayCamera_TryCutGameEndingTrot(((AngelStadium *)arg0)->obj40) == 0) {
+        if (((AngelStadium *)arg0)->unk2C4 > 0) {
             f32 k;
-            M2C_FIELD(arg0, s32 *, 0x2C4) -= 1;
-            PlayCamera_Approach((u8 *)arg0 + 0x40, 0.1f);
+            ((AngelStadium *)arg0)->unk2C4 -= 1;
+            PlayCamera_Approach(((AngelStadium *)arg0)->obj40, 0.1f);
             v[0] = -135.61f;
             v[1] = 242.77f;
             v[2] = -970.914f;
@@ -454,9 +473,9 @@ void AngelStadium_UpdateHomeRunCamera(void *arg0, s32 arg1) {
             ((FieldPlay *)gField)->cameraToZ = v[2] / 10.26739f;
             ((FieldPlay *)gField)->cameraToY = v[1] / 10.26739f;
             k = 15.5f;
-            ((FieldPlay *)gField)->unk6C = 165.811f * k / PlayCamera_GetDistance((u8 *)arg0 + 0x40);
-        } else if (M2C_FIELD(arg0, s32 *, 0x2C4) == 0) {
-            PlayCamera_StartHomeRunThirdBase((u8 *)arg0 + 0x40);
+            ((FieldPlay *)gField)->unk6C = 165.811f * k / PlayCamera_GetDistance(((AngelStadium *)arg0)->obj40);
+        } else if (((AngelStadium *)arg0)->unk2C4 == 0) {
+            PlayCamera_StartHomeRunThirdBase(((AngelStadium *)arg0)->obj40);
         }
     }
 }
@@ -464,7 +483,7 @@ void AngelStadium_UpdateHomeRunCamera(void *arg0, s32 arg1) {
 /* Removes Angel Stadium (Anaheim) from memory. */
 void *AngelStadium_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        TextureScroll_Destroy((u8 *)arg0 + 0x840, -1);
+        TextureScroll_Destroy(((AngelStadium *)arg0)->obj840, -1);
         Stadium_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);

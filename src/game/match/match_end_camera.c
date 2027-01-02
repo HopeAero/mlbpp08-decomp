@@ -939,18 +939,36 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V31C858;
 
 void RecordedCamera_Create(void *);
 
+typedef struct MatchEndCamera {
+    /* 0000 */ u8 pad0[0x80];
+    /* 0080 */ s32 unk80;
+    /* 0084 */ s32 unk84;
+    /* 0088 */ s32 unk88;
+    /* 008C */ void *unk8C;
+    /* 0090 */ s32 unk90;
+    /* 0094 */ s32 unk94;
+    /* 0098 */ u8 pad98[0x8];
+    /* 00A0 */ f32 unkA0;
+    /* 00A4 */ f32 unkA4;
+    /* 00A8 */ f32 unkA8;
+    /* 00AC */ f32 unkAC;
+    /* 00B0 */ f32 unkB0;
+    /* 00B4 */ f32 unkB4;
+    /* 00B8 */ f32 unkB8;
+    /* 00BC */ f32 unkBC;
+} MatchEndCamera;
 /* Prepares the camera of the scene of the end of the match. */
 void *MatchEndCamera_Create(void *arg0) {
     RecordedCamera_Create((f32 *)arg0);
-    *(s32 *)((u8 *)arg0 + 0x8C) = 0;
-    *(f32 *)((u8 *)arg0 + 0xA8) = 0.0f;
-    *(f32 *)((u8 *)arg0 + 0xA4) = 0.0f;
-    *(f32 *)((u8 *)arg0 + 0xA0) = 0.0f;
-    *(f32 *)((u8 *)arg0 + 0xAC) = 1.0f;
-    *(f32 *)((u8 *)arg0 + 0xB8) = 0.0f;
-    *(f32 *)((u8 *)arg0 + 0xB4) = 0.0f;
-    *(f32 *)((u8 *)arg0 + 0xB0) = 0.0f;
-    *(f32 *)((u8 *)arg0 + 0xBC) = 1.0f;
+    *(s32 *)((u8 *)&((MatchEndCamera *)arg0)->unk8C) = 0;
+    ((MatchEndCamera *)arg0)->unkA8 = 0.0f;
+    ((MatchEndCamera *)arg0)->unkA4 = 0.0f;
+    ((MatchEndCamera *)arg0)->unkA0 = 0.0f;
+    ((MatchEndCamera *)arg0)->unkAC = 1.0f;
+    ((MatchEndCamera *)arg0)->unkB8 = 0.0f;
+    ((MatchEndCamera *)arg0)->unkB4 = 0.0f;
+    ((MatchEndCamera *)arg0)->unkB0 = 0.0f;
+    ((MatchEndCamera *)arg0)->unkBC = 1.0f;
     return arg0;
 }
 
@@ -958,9 +976,9 @@ void *MatchEndCamera_Create(void *arg0) {
 /* Frees the camera of the scene of the end of the match. */
 void *MatchEndCamera_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        if (*(void **)((u8 *)arg0 + 0x8c) != 0) {
-            Memory_DeleteArray(*(void **)((u8 *)arg0 + 0x8c));
-            *(void **)((u8 *)arg0 + 0x8c) = 0;
+        if (((MatchEndCamera *)arg0)->unk8C != 0) {
+            Memory_DeleteArray(((MatchEndCamera *)arg0)->unk8C);
+            ((MatchEndCamera *)arg0)->unk8C = 0;
         }
         RecordedCamera_Destroy(arg0, -1);
         if (arg1 > 0) {
@@ -1053,27 +1071,27 @@ extern "C" void MatchEndCamera_Setup(Camera31EB *self, s32 type) {
 /* Starts a shot of the scene of the end of the match. */
 s32 MatchEndCamera_StartShot(u8 *self, s32 idx) {
     s32 *tbl;
-    if (idx >= *(s32 *)(self + 0x88)) {
+    if (idx >= ((MatchEndCamera *)self)->unk88) {
         return 0;
     }
-    if (*(s32 *)(self + 0x80) == 5) {
-        *(s32 *)(self + 0x84) = idx;
+    if (((MatchEndCamera *)self)->unk80 == 5) {
+        ((MatchEndCamera *)self)->unk84 = idx;
         return 1;
     }
-    tbl = *(s32 **)(self + 0x8c);
+    tbl = ((s32 *)((MatchEndCamera *)self)->unk8C);
     if (tbl[idx] == 5) {
         return 0;
     }
-    *(s32 *)(self + 0x84) = idx;
+    ((MatchEndCamera *)self)->unk84 = idx;
     RecordedCamera_SetFrame(self, tbl[idx], 0);
     return 1;
 }
 
 /* Tells whether the shot of the scene of the end is still going on. */
 s32 MatchEndCamera_IsPlaying(u8 *self) {
-    if (*(s32 *)(self + 0x80) == 5) {
-        *(s32 *)(self + 0x90) += 1;
-        return *(s32 *)(self + 0x94) >= *(s32 *)(self + 0x90);
+    if (((MatchEndCamera *)self)->unk80 == 5) {
+        ((MatchEndCamera *)self)->unk90 += 1;
+        return ((MatchEndCamera *)self)->unk94 >= ((MatchEndCamera *)self)->unk90;
     }
     return RecordedCamera_Advance(self);
 }

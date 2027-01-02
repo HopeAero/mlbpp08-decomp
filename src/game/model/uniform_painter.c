@@ -155,12 +155,17 @@ void *MotionClips_GetEntry(s32 arg0) {
     return gMotionClips[arg0];
 }
 
+typedef struct UniformPaintNode {
+    /* 0000 */ u8 pad0[0x40];
+    /* 0040 */ s32 unk40;
+    /* 0044 */ s32 unk44;
+} UniformPaintNode;
 /* Creates the piece of the scene that makes the uniform painter start afresh each frame. */
 void *UniformPaintNode_Create(void *arg0) {
     Node_Init(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_25858);
-    M2C_FIELD(arg0, s32 *, 0x40) = 0;
-    M2C_FIELD(arg0, s32 *, 0x44) = 0;
+    ((UniformPaintNode *)arg0)->unk40 = 0;
+    ((UniformPaintNode *)arg0)->unk44 = 0;
     Node_SetDrawPass(arg0, 5);
     return arg0;
 }
@@ -173,19 +178,19 @@ void* UniformPaintNode_Destroy(void* arg0, int arg1) {
 /* Hangs from the scene the piece that starts or ends the uniform painter. */
 int UniformPaintNode_Init(void *arg0, s32 arg1, s32 arg2) {
     Screen_AttachNode(arg0, (void *)arg1);
-    M2C_FIELD(arg0, s32 *, 0x40) = arg2;
+    ((UniformPaintNode *)arg0)->unk40 = arg2;
     return 1;
 }
 
 /* Tells that piece of the scene which uniform painter it belongs to. */
 void UniformPaintNode_SetPainter(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x44) = arg1;
+    ((UniformPaintNode *)arg0)->unk44 = arg1;
 }
 
 /* At its turn in the drawing, starts or ends the uniform painter. */
 void UniformPaintNode_Draw(void *arg0) {
     void *p;
-    switch (M2C_FIELD(arg0, s32 *, 0x40)) {
+    switch (((UniformPaintNode *)arg0)->unk40) {
     case 0:
         p = M2C_FIELD(arg0, void **, 0x44);
         if (p != NULL) {

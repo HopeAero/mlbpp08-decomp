@@ -24,7 +24,7 @@ typedef struct QuickPauseDetail {
     /* 0E0 */ void *surfBuilder;
     /* 0E4 */ void *empty;
     /* 0E8 */ void *playerPlate;
-    u8 padEC[0x18];
+    /* 00EC */ u8 objEC[0x18];
     /* 104 */ void *label;
     u8 pad108[0x8];
 } QuickPauseDetail;
@@ -67,7 +67,7 @@ void *QuickPauseDetail_Create(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xE0) = 0;
     M2C_FIELD(arg0, s32 *, 0xE4) = 0;
     M2C_FIELD(arg0, s32 *, 0xE8) = 0;
-    memset((u8 *)arg0 + 0xEC, 0, 0x18);
+    memset(((QuickPauseDetail *)arg0)->objEC, 0, 0x18);
     M2C_FIELD(arg0, s32 *, 0x104) = 0;
     return arg0;
 }
@@ -86,25 +86,25 @@ extern "C" void *QuickPauseDetail_Destroy(u8 *arg0, s32 arg1) {
                 *(VObjDel44E4D4 **)(arg0 + off + 0xEC) = 0;
             }
         }
-        if (*(VObjDel44E4D4 **)(arg0 + 0x104)) {
-            delete *(VObjDel44E4D4 **)(arg0 + 0x104);
-            *(VObjDel44E4D4 **)(arg0 + 0x104) = 0;
+        if (((VObjDel44E4D4 *)((QuickPauseDetail *)arg0)->label)) {
+            delete ((VObjDel44E4D4 *)((QuickPauseDetail *)arg0)->label);
+            *(VObjDel44E4D4 **)((u8 *)&((QuickPauseDetail *)arg0)->label) = 0;
         }
-        if (*(VObjDel44E4D4 **)(arg0 + 0xE8)) {
-            delete *(VObjDel44E4D4 **)(arg0 + 0xE8);
-            *(VObjDel44E4D4 **)(arg0 + 0xE8) = 0;
+        if (((VObjDel44E4D4 *)((QuickPauseDetail *)arg0)->playerPlate)) {
+            delete ((VObjDel44E4D4 *)((QuickPauseDetail *)arg0)->playerPlate);
+            *(VObjDel44E4D4 **)((u8 *)&((QuickPauseDetail *)arg0)->playerPlate) = 0;
         }
-        if (*(VObjDel44E4D4 **)(arg0 + 0xE4)) {
-            delete *(VObjDel44E4D4 **)(arg0 + 0xE4);
-            *(VObjDel44E4D4 **)(arg0 + 0xE4) = 0;
+        if (((VObjDel44E4D4 *)((QuickPauseDetail *)arg0)->empty)) {
+            delete ((VObjDel44E4D4 *)((QuickPauseDetail *)arg0)->empty);
+            *(VObjDel44E4D4 **)((u8 *)&((QuickPauseDetail *)arg0)->empty) = 0;
         }
-        if (*(VObjDel44E4D4 **)(arg0 + 0xE0)) {
-            delete *(VObjDel44E4D4 **)(arg0 + 0xE0);
-            *(VObjDel44E4D4 **)(arg0 + 0xE0) = 0;
+        if (((VObjDel44E4D4 *)((QuickPauseDetail *)arg0)->surfBuilder)) {
+            delete ((VObjDel44E4D4 *)((QuickPauseDetail *)arg0)->surfBuilder);
+            *(VObjDel44E4D4 **)((u8 *)&((QuickPauseDetail *)arg0)->surfBuilder) = 0;
         }
-        if (*(VObjDel44E4D4 **)(arg0 + 0xDC)) {
-            delete *(VObjDel44E4D4 **)(arg0 + 0xDC);
-            *(VObjDel44E4D4 **)(arg0 + 0xDC) = 0;
+        if (((VObjDel44E4D4 *)((QuickPauseDetail *)arg0)->panel)) {
+            delete ((VObjDel44E4D4 *)((QuickPauseDetail *)arg0)->panel);
+            *(VObjDel44E4D4 **)((u8 *)&((QuickPauseDetail *)arg0)->panel) = 0;
         }
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -321,7 +321,7 @@ extern "C" void QuickPauseDetail_Build(QuickPauseDetail *self) {
     self->panel = Screen_CreatePanel((u8 *)self, 2);
     Pane_SetRoot(self->panel, 0);
     Pane_SetPos(self->panel, a);
-    (*(V5158C0 **)((u8 *)self + 0xDC))->vf3C(lbl_1_bss_1E760[0], lbl_1_bss_1E760[1]);
+    (((V5158C0 *)((QuickPauseDetail *)self)->panel))->vf3C(lbl_1_bss_1E760[0], lbl_1_bss_1E760[1]);
     self->surfBuilder = SurfBuilder_Create(0x40);
     self->empty = Picture_AddEmpty((u8 *)self);
     Layout_LoadPoint(a, FILE_env_fast, lbl_1_data_144334);
@@ -329,9 +329,9 @@ extern "C" void QuickPauseDetail_Build(QuickPauseDetail *self) {
     Pane_SetRoot(self->playerPlate, 0);
     Pane_SetPos(self->playerPlate, a);
     for (i = 0; i < 6; i++) {
-        ((void **)((u8 *)self + 0xEC))[i] = NumberText_Create((u8 *)self, 0, 0x10);
-        Pane_SetRoot(((void **)((u8 *)self + 0xEC))[i], 0);
-        NumberText_SetAlign(((void **)((u8 *)self + 0xEC))[i], 1);
+        ((void **)(((QuickPauseDetail *)self)->objEC))[i] = NumberText_Create((u8 *)self, 0, 0x10);
+        Pane_SetRoot(((void **)(((QuickPauseDetail *)self)->objEC))[i], 0);
+        NumberText_SetAlign(((void **)(((QuickPauseDetail *)self)->objEC))[i], 1);
     }
     Layout_LoadPoint(a, FILE_env_fast, lbl_1_data_144350[6]);
     self->label = Label_Add((u8 *)self, 0x80, lbl_1_rodata_14CE8);

@@ -21,7 +21,8 @@
 
 /* Practice Course Menu: 0x2A30 bytes. */
 typedef struct PracticeCourseMenu {
-    u8 pad0[0x2A1C];
+    /* 0000 */ u8 pad0[0x2938];
+    /* 2938 */ u8 obj2938[0xE4];
     /* 2A1C */ void *playerCard;
     /* 2A20 */ void *zoneGrid;
     /* 2A24 */ void *teamCell;
@@ -290,11 +291,11 @@ void *PracticeCourseMenu_Create(void *arg0) {
     extern void *lbl_1_data_6F060[];
     MenuScreen_Create(arg0);
     *(void **)arg0 = lbl_1_data_6F060;
-    Player_Create((u8 *)arg0 + 0x2938);
-    *(s32 *)((u8 *)arg0 + 0x2a1c) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2a20) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2a24) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2a28) = 0;
+    Player_Create(((PracticeCourseMenu *)arg0)->obj2938);
+    *(s32 *)((u8 *)&((PracticeCourseMenu *)arg0)->playerCard) = 0;
+    *(s32 *)((u8 *)&((PracticeCourseMenu *)arg0)->zoneGrid) = 0;
+    *(s32 *)((u8 *)&((PracticeCourseMenu *)arg0)->teamCell) = 0;
+    *(s32 *)((u8 *)&((PracticeCourseMenu *)arg0)->panel) = 0;
     return arg0;
 }
 
@@ -302,22 +303,22 @@ void *PracticeCourseMenu_Create(void *arg0) {
 extern "C" void *PracticeCourseMenu_Destroy(void *arg0, s32 arg1) {
     extern void *lbl_1_data_6F060[];
     if (arg0 != 0) {
-        VDelObj *p = *(VDelObj **)((u8 *)arg0 + 0x2a24);
+        VDelObj *p = ((VDelObj *)((PracticeCourseMenu *)arg0)->teamCell);
         *(void **)arg0 = lbl_1_data_6F060;
         if (p != 0) {
             if (p != 0) {
                 p->vf08(1);
             }
-            *(VDelObj **)((u8 *)arg0 + 0x2a24) = 0;
+            *(VDelObj **)((u8 *)&((PracticeCourseMenu *)arg0)->teamCell) = 0;
         }
-        p = *(VDelObj **)((u8 *)arg0 + 0x2a28);
+        p = ((VDelObj *)((PracticeCourseMenu *)arg0)->panel);
         if (p != 0) {
             if (p != 0) {
                 p->vf08(1);
             }
-            *(VDelObj **)((u8 *)arg0 + 0x2a28) = 0;
+            *(VDelObj **)((u8 *)&((PracticeCourseMenu *)arg0)->panel) = 0;
         }
-        Player_Destroy((u8 *)arg0 + 0x2938, -1);
+        Player_Destroy(((PracticeCourseMenu *)arg0)->obj2938, -1);
         MenuScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -378,18 +379,18 @@ extern "C" void PracticeCourseMenu_Build(u8 *self) {
     Screen_AddTitle(self, FILE_env_camp_course_select, 0x40000194);
     ((PracticeCourseMenu *)self)->panel = Screen_CreatePanel((void *)Screen_GetLayer(self, 0xc), 4);
     Pane_SetRoot(((PracticeCourseMenu *)self)->panel, 0);
-    (*(ObjA2A8BD4 **)(self + 0x2a28))->vf3C(78.0f, 65.0f);
+    (((ObjA2A8BD4 *)((PracticeCourseMenu *)self)->panel))->vf3C(78.0f, 65.0f);
     p = Layout_GetPlace(FILE_env_camp_course_select, 0x40000050);
     Pane_SetPosXY(((PracticeCourseMenu *)self)->panel, p[0], p[1]);
     ((PracticeCourseMenu *)self)->teamCell = TeamCell_Create((void *)Screen_GetLayer(self, 0xc), Match_GetTeam(0), 2);
     if (Team_IsArrange(Match_GetTeam(0)) != 0) {
-        (*(ObjB2A8BD4 **)(self + 0x2a24))->vf40(Arrange_GetTeam(Match_GetTeam(0)));
+        (((ObjB2A8BD4 *)((PracticeCourseMenu *)self)->teamCell))->vf40(Arrange_GetTeam(Match_GetTeam(0)));
     }
         q = Layout_GetPlace(FILE_env_team_logo, 0x40068980);
         Pane_SetPosXY(((PracticeCourseMenu *)self)->teamCell, p[0] + q[0], p[1] + q[1]);
     Pane_SetRoot(((PracticeCourseMenu *)self)->teamCell, 0);
     if (Match_GetPracticeSettings()[0xa] == 0) {
-        Player_Copy(self + 0x2938, (void *)(*(s32 *)((u8 *)Lineup_FindPlayerByPosition(1, 1) + 0xc)));
+        Player_Copy(((PracticeCourseMenu *)self)->obj2938, (void *)(*(s32 *)((u8 *)Lineup_FindPlayerByPosition(1, 1) + 0xc)));
         ((PracticeCourseMenu *)self)->playerCard = PlayerCard_CreateIn(self, (void *)Screen_GetLayer(self, 9), 0, 0, 0);
         Pane_SetRoot((void *)PlayerCard_GetNode(((PracticeCourseMenu *)self)->playerCard), 0);
         PlayerCard_SetSide(((PracticeCourseMenu *)self)->playerCard, 0);
@@ -429,7 +430,7 @@ extern "C" void PracticeCourseMenu_StoreCourses(u8 *arg0) {
     u32 i;
     *(u16 *)(gGameState + 0x13E) = 0;
     for (i = 0; i < 9; i++) {
-        if ((*(VObj2A903C **)(arg0 + 0x2A20))->vf1C(i) != 0) {
+        if ((((VObj2A903C *)((PracticeCourseMenu *)arg0)->zoneGrid))->vf1C(i) != 0) {
             s32 bit = 1;
             bit <<= i;
             bit = (u16)bit;

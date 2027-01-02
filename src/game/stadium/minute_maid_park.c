@@ -26,7 +26,14 @@ typedef struct MinuteMaidPark {
     /* 000 */ u8 *vtable;
     u8 pad4[0x3C];
     /* 040 */ u8 *unk40;
-    u8 pad44[0x753];
+    /* 0044 */ u8 pad44[0x280];
+    /* 02C4 */ s32 unk2C4;
+    /* 02C8 */ u8 pad2C8[0x118];
+    /* 03E0 */ u8 obj3E0[0x1E8];
+    /* 05C8 */ void *unk5C8;
+    /* 05CC */ u8 pad5CC[0x24];
+    /* 05F0 */ void * *unk5F0;
+    /* 05F4 */ u8 pad5F4[0x1A3];
     /* 797 */ u8 unk797;
     u8 pad798[0x1D];
     /* 7B5 */ u8 unk7B5;
@@ -36,7 +43,10 @@ typedef struct MinuteMaidPark {
     u8 pad83E[0x2];
     /* 840 */ s32 unk840;
     /* 844 */ s32 unk844;
-    u8 pad848[0x68];
+    /* 0848 */ u8 pad848[0x8];
+    /* 0850 */ u8 obj850[0x20];
+    /* 0870 */ u8 obj870[0x30];
+    /* 08A0 */ u8 obj8A0[0x10];
     /* 8B0 */ s32 unk8B0;
     /* 8B4 */ s32 unk8B4;
     u8 pad8B8[0x8];
@@ -224,13 +234,13 @@ void *MinuteMaidPark_Create(MinuteMaidPark *self, s32 arg1) {
     self->unk83D = 0;
     self->unk840 = 0;
     self->unk844 = 0;
-    q = (Q6FBA00 *)((u8 *)self + 0x850);
+    q = (Q6FBA00 *)(((MinuteMaidPark *)self)->obj850);
     do {
         q->x = q->y = q->z = 0.0f;
         q->w = 1.0f;
         q++;
-    } while (q < (Q6FBA00 *)((u8 *)self + 0x870));
-    q = (Q6FBA00 *)((u8 *)self + 0x8A0);
+    } while (q < (Q6FBA00 *)(((MinuteMaidPark *)self)->obj870));
+    q = (Q6FBA00 *)(((MinuteMaidPark *)self)->obj8A0);
     q->x = q->y = q->z = 0.0f;
     q->w = 1.0f;
     self->unk8B0 = 0;
@@ -253,7 +263,7 @@ s32 MinuteMaidPark_Open(s32 arg0, s32 arg1, s32 arg2) {
 /* Asks for the files of Minute Maid Park (Houston), with the ones of the fireworks. */
 void MinuteMaidPark_RequestFiles(void *arg0) {
     Stadium_RequestFiles(arg0);
-    FileList_AddFile(M2C_FIELD(arg0, void **, 0x5C8), FILE_stadium_hanabi);
+    FileList_AddFile(((MinuteMaidPark *)arg0)->unk5C8, FILE_stadium_hanabi);
 }
 /* Minute Maid Park (Houston): the two cars of its train and the six moving parts of its roof. */
 typedef struct { u32 a, b, c; } Method_6FD7D4;
@@ -466,18 +476,18 @@ extern "C" void MinuteMaidPark_HideUnseenParts(MinuteMaidPark *self) {
     if (self->unk83C != 0) {
         p = ((u8 *)self);
         for (i = 0; i < 2; i++) {
-            VObj10 *obj = (VObj10 *)(*(void ***)((u8 *)self + 0x5F0))[*(s32 *)(p + 0x848)];
+            VObj10 *obj = (VObj10 *)(((MinuteMaidPark *)self)->unk5F0)[*(s32 *)(p + 0x848)];
             obj->vf10(1);
             p += 4;
         }
     }
     on = 1;
-    if (self->unk7B5 != 0 && Camera_TestPlane((u8 *)self + 0x3E0, (u8 *)self + 0x8A0) > 0) {
+    if (self->unk7B5 != 0 && Camera_TestPlane(((MinuteMaidPark *)self)->obj3E0, ((MinuteMaidPark *)self)->obj8A0) > 0) {
         on = 0;
     }
     p = ((u8 *)self);
     for (j = 0; j < 6; j++) {
-        VObj10 *obj = (VObj10 *)(*(void ***)((u8 *)self + 0x5F0))[*(s32 *)(p + 0x874)];
+        VObj10 *obj = (VObj10 *)(((MinuteMaidPark *)self)->unk5F0)[*(s32 *)(p + 0x874)];
         obj->vf10(on);
         p += 8;
     }
@@ -600,7 +610,7 @@ extern "C" void MinuteMaidPark_StartHomeRunCamera(void *self, s32 arg1) {
     O6FDBDC *arg0 = (O6FDBDC *)self;
     if (arg0->trainOn != 0) {
         s32 i;
-        PlayCamera_UsePlace((u8 *)arg0 + 0x40, 2);
+        PlayCamera_UsePlace((u8 *)&((MinuteMaidPark *)arg0)->unk40, 2);
         for (i = 0; i < 2; i++) {
             u8 *obj = (u8 *)arg0->parts[arg0->trainParts[i]];
             ((VObj10 *)obj)->vf10(1);
@@ -608,11 +618,11 @@ extern "C" void MinuteMaidPark_StartHomeRunCamera(void *self, s32 arg1) {
             ((FieldPlay *)gField)->cameraToZ = *(f32 *)(obj + 0x48) / 10.26739f;
             ((FieldPlay *)gField)->cameraToY = *(f32 *)(obj + 0x44) / 10.26739f;
         }
-        M2C_FIELD(arg0, s32 *, 0x2C4) = 0xC8;
-        ((FieldPlay *)gField)->unk6C = 1492.2991f / PlayCamera_GetDistance((u8 *)arg0 + 0x40);
+        ((MinuteMaidPark *)arg0)->unk2C4 = 0xC8;
+        ((FieldPlay *)gField)->unk6C = 1492.2991f / PlayCamera_GetDistance((u8 *)&((MinuteMaidPark *)arg0)->unk40);
         *(Vec3u_6F61B0 *)((u8 *)arg0 + 0xFC) = cameraMethod_6FE008;
     } else {
-        PlayCamera_StartHomeRunTrot((u8 *)arg0 + 0x40);
+        PlayCamera_StartHomeRunTrot((u8 *)&((MinuteMaidPark *)arg0)->unk40);
     }
 }
 #pragma pop
@@ -633,8 +643,8 @@ struct Camera_6FE130 {
 extern "C" void MinuteMaidPark_UpdateHomeRunCamera(void *view, s32) {
     Stadium_6FD7D4 *self = (Stadium_6FD7D4 *)view;
     if (self->trainOn == 0) {
-        PlayCamera_UpdateHomeRunTrot((u8 *)self + 0x40);
-    } else if (PlayCamera_TryCutGameEndingTrot((u8 *)self + 0x40) == 0) {
+        PlayCamera_UpdateHomeRunTrot((u8 *)&((MinuteMaidPark *)self)->unk40);
+    } else if (PlayCamera_TryCutGameEndingTrot((u8 *)&((MinuteMaidPark *)self)->unk40) == 0) {
         if (self->cameraFrames > 0) {
             self->cameraFrames--;
             for (s32 i = 0; i < 2; i++) {
@@ -644,13 +654,13 @@ extern "C" void MinuteMaidPark_UpdateHomeRunCamera(void *view, s32) {
                 (*(Camera_6FE130 **)&gField)->z = car->z / 10.26739f;
                 (*(Camera_6FE130 **)&gField)->y = car->y / 10.26739f;
             }
-            PlayCamera_Approach((u8 *)self + 0x40, 0.1f);
+            PlayCamera_Approach((u8 *)&((MinuteMaidPark *)self)->unk40, 0.1f);
             (*(Camera_6FE130 **)&gField)->target[0] += (*(Camera_6FE130 **)&gField)->step[0];
             (*(Camera_6FE130 **)&gField)->target[1] += (*(Camera_6FE130 **)&gField)->step[1];
             (*(Camera_6FE130 **)&gField)->target[2] += (*(Camera_6FE130 **)&gField)->step[2];
-            (*(Camera_6FE130 **)&gField)->scale = 1492.2991f / PlayCamera_GetDistance((u8 *)self + 0x40);
+            (*(Camera_6FE130 **)&gField)->scale = 1492.2991f / PlayCamera_GetDistance((u8 *)&((MinuteMaidPark *)self)->unk40);
         } else if (self->cameraFrames == 0) {
-            PlayCamera_StartHomeRunThirdBase((u8 *)self + 0x40);
+            PlayCamera_StartHomeRunThirdBase((u8 *)&((MinuteMaidPark *)self)->unk40);
             Announcer_PlayTrainEnd(Announcer_Get());
         }
     }
@@ -668,7 +678,7 @@ extern "C" void MinuteMaidPark_OpenRoof(u8 *arg0, s32 arg1) {
     if (((MinuteMaidPark *)arg0)->unk840 != 2 && arg1 == 0) {
         for (i = 0, off = 0; i < 6; i++, off += 8) {
             u8 *p = arg0 + off;
-            obj = (V6FD964 *)(*(void ***)(arg0 + 0x5F0))[*(s32 *)(p + 0x874)];
+            obj = (V6FD964 *)(((MinuteMaidPark *)arg0)->unk5F0)[*(s32 *)(p + 0x874)];
             *(f32 *)((u8 *)obj + 0x40) = 0.0f;
             *(f32 *)((u8 *)obj + 0x48) = 0.0f;
             Node3D_SetChanged(obj, 1);

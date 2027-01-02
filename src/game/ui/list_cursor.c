@@ -88,35 +88,63 @@ extern void *Player_Copy(void *, void *);
 #undef TAKE_80D58
 #undef PUT_BACK_80D58
 
+typedef struct ListCursor {
+    /* 0000 */ void *unk0;
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ s32 unk10;
+    /* 0014 */ s32 unk14;
+    /* 0018 */ s32 unk18;
+    /* 001C */ s32 unk1C;
+    /* 0020 */ s32 unk20;
+    /* 0024 */ s32 unk24;
+    /* 0028 */ s32 unk28;
+    /* 002C */ s32 unk2C;
+    /* 0030 */ u8 unk30;
+    /* 0031 */ u8 unk31;
+    /* 0032 */ u8 pad32[0x2];
+    /* 0034 */ s32 unk34;
+    /* 0038 */ s32 unk38;
+    /* 003C */ s32 unk3C;
+    /* 0040 */ s32 unk40;
+    /* 0044 */ s32 unk44;
+    /* 0048 */ s32 unk48;
+    /* 004C */ s32 unk4C;
+    /* 0050 */ s32 unk50;
+    /* 0054 */ s32 unk54;
+    /* 0058 */ s32 unk58;
+    /* 005C */ u8 obj5C[0x4];
+} ListCursor;
 /* Prepares an empty cursor for a list or a grid. */
 #pragma use_lmw_stmw reset
 #pragma dont_inline on
 void *ListCursor_Create(void *arg0) {
-    *(void **)((char *)arg0 + 0x0) = ((u8 *)lbl_1_data_8EE8);
-    *(s32 *)((char *)arg0 + 0x4) = 0;
-    *(s32 *)((char *)arg0 + 0x8) = 1;
-    *(s32 *)((char *)arg0 + 0xC) = 1;
-    *(s32 *)((char *)arg0 + 0x10) = 1;
-    *(s32 *)((char *)arg0 + 0x14) = 1;
-    *(s32 *)((char *)arg0 + 0x18) = 1;
-    *(s32 *)((char *)arg0 + 0x1C) = 1;
-    *(s32 *)((char *)arg0 + 0x20) = 1;
-    *(s32 *)((char *)arg0 + 0x24) = 0;
-    *(s32 *)((char *)arg0 + 0x28) = 0;
-    *(s32 *)((char *)arg0 + 0x2C) = 0;
-    *(u8 *)((char *)arg0 + 0x30) = 0;
-    *(u8 *)((char *)arg0 + 0x31) = 0;
-    *(s32 *)((char *)arg0 + 0x34) = 0;
-    *(s32 *)((char *)arg0 + 0x38) = 0;
-    *(s32 *)((char *)arg0 + 0x3C) = 0;
-    *(s32 *)((char *)arg0 + 0x40) = 1;
-    *(s32 *)((char *)arg0 + 0x44) = 1;
-    *(s32 *)((char *)arg0 + 0x48) = 0;
-    *(s32 *)((char *)arg0 + 0x4C) = 0;
-    *(s32 *)((char *)arg0 + 0x50) = 0;
-    *(s32 *)((char *)arg0 + 0x54) = 0;
-    *(s32 *)((char *)arg0 + 0x58) = 1;
-    NumberMap_Create((char *)arg0 + 0x5C);
+    ((ListCursor *)arg0)->unk0 = ((u8 *)lbl_1_data_8EE8);
+    ((ListCursor *)arg0)->unk4 = 0;
+    ((ListCursor *)arg0)->unk8 = 1;
+    ((ListCursor *)arg0)->unkC = 1;
+    ((ListCursor *)arg0)->unk10 = 1;
+    ((ListCursor *)arg0)->unk14 = 1;
+    ((ListCursor *)arg0)->unk18 = 1;
+    ((ListCursor *)arg0)->unk1C = 1;
+    ((ListCursor *)arg0)->unk20 = 1;
+    ((ListCursor *)arg0)->unk24 = 0;
+    ((ListCursor *)arg0)->unk28 = 0;
+    ((ListCursor *)arg0)->unk2C = 0;
+    ((ListCursor *)arg0)->unk30 = 0;
+    ((ListCursor *)arg0)->unk31 = 0;
+    ((ListCursor *)arg0)->unk34 = 0;
+    ((ListCursor *)arg0)->unk38 = 0;
+    ((ListCursor *)arg0)->unk3C = 0;
+    ((ListCursor *)arg0)->unk40 = 1;
+    ((ListCursor *)arg0)->unk44 = 1;
+    ((ListCursor *)arg0)->unk48 = 0;
+    ((ListCursor *)arg0)->unk4C = 0;
+    ((ListCursor *)arg0)->unk50 = 0;
+    ((ListCursor *)arg0)->unk54 = 0;
+    ((ListCursor *)arg0)->unk58 = 1;
+    NumberMap_Create(((ListCursor *)arg0)->obj5C);
     return arg0;
 }
 
@@ -127,7 +155,7 @@ extern void *lbl_1_data_8EE8[];
 /* Destroys the cursor of a list. */
 void *ListCursor_Destroy(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        NumberMap_Destroy((char *)arg0 + 0x5C, -1);
+        NumberMap_Destroy(((ListCursor *)arg0)->obj5C, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -160,10 +188,10 @@ void ListCursor_InitGrid(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     ListCursor_SetColumns(arg0, arg2);
     ListCursor_SetScrollByLine(arg0, 0);
     fn_1_8215C(arg0, 0);
-    *(s32 *)((u8 *)arg0 + 0x50) = 0;
-    *(s32 *)((u8 *)arg0 + 0x54) = 0;
+    ((ListCursor *)arg0)->unk50 = 0;
+    ((ListCursor *)arg0)->unk54 = 0;
     ListCursor_SetIndex(arg0, arg4);
-    *(s32 *)((u8 *)arg0 + 0x2C) = arg4;
+    ((ListCursor *)arg0)->unk2C = arg4;
     if (arg3 == 0) {
         ListCursor_SetVisibleColumns(arg0, ListCursor_CountColumnsAtCursor(arg0));
         ListCursor_SetVisibleRows(arg0, arg1);
@@ -180,7 +208,7 @@ void fn_1_8215C(void *arg0, s32 arg1) {
 
 /* Sets if the lines of a list are columns or rows. */
 void ListCursor_SetOrientation(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
+    ((ListCursor *)arg0)->unk4 = arg1;
 }
 
 void fn_1_8216C(void *arg0, s32 arg1) {
@@ -193,16 +221,16 @@ void fn_1_82174(void *arg0, s32 arg1) {
 
 /* Sets how many entries a list has. */
 void ListCursor_SetCount(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
+    ((ListCursor *)arg0)->unk1C = arg1;
 }
 
 /* Sets how many entries go on each line of a list. */
 void ListCursor_SetColumns(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x20) = arg1;
+    ((ListCursor *)arg0)->unk20 = arg1;
 }
 
 void ListCursor_SetLinesPerPage(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x24) = arg1;
+    ((ListCursor *)arg0)->unk24 = arg1;
 }
 typedef struct L82194 {
     u8 p0[0x28]; s32 cur; s32 prev; u8 p30[8]; s32 modeR; s32 modeC; s32 visR; s32 visC; s32 row; s32 col; s32 scrR; s32 scrC;
@@ -257,44 +285,44 @@ void ListCursor_SetIndex(void * s_, s32 idx) {
 
 /* Sets how many rows of a list are seen at once. */
 void ListCursor_SetVisibleRows(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x40) = arg1;
+    ((ListCursor *)arg0)->unk40 = arg1;
 }
 
 /* Sets how many columns of a list are seen at once. */
 void ListCursor_SetVisibleColumns(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x44) = arg1;
+    ((ListCursor *)arg0)->unk44 = arg1;
 }
 
 /* Tells how many entries a list has. */
 s32 ListCursor_GetCount(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x1C);
+    return ((ListCursor *)arg0)->unk1C;
 }
 
 /* Tells how many entries go on each line of a list. */
 s32 ListCursor_GetPerLine(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x20);
+    return ((ListCursor *)arg0)->unk20;
 }
 
 /* Tells which entry of a list is chosen. */
 s32 ListCursor_GetIndex(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x28);
+    return ((ListCursor *)arg0)->unk28;
 }
 
 /* Tells which entry was chosen before the last move. */
 s32 ListCursor_GetPreviousIndex(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x2C);
+    return ((ListCursor *)arg0)->unk2C;
 }
 
 /* Tells which column the chosen entry is in. */
 s32 ListCursor_GetColumn(void *arg0) {
     extern s32 ListCursor_GetColumnOf(void *, s32);
-    return ListCursor_GetColumnOf(arg0, M2C_FIELD(arg0, s32 *, 0x28));
+    return ListCursor_GetColumnOf(arg0, ((ListCursor *)arg0)->unk28);
 }
 
 /* Tells which row the chosen entry is in. */
 s32 ListCursor_GetRow(void *arg0) {
     extern s32 ListCursor_GetRowOf(void *, s32);
-    return ListCursor_GetRowOf(arg0, M2C_FIELD(arg0, s32 *, 0x28));
+    return ListCursor_GetRowOf(arg0, ((ListCursor *)arg0)->unk28);
 }
 
 /* Tells which column an entry is in. */
@@ -302,7 +330,7 @@ s32 ListCursor_GetColumnOf(void *arg0, s32 arg1) {
     extern s32 ListCursor_GetLineOf(void *, s32);
     extern s32 ListCursor_GetPlaceInLine(void *, s32);
     s32 ret = 0;
-    switch (M2C_FIELD(arg0, s32 *, 4)) {
+    switch (((ListCursor *)arg0)->unk4) {
     case 0:
         ret = ListCursor_GetLineOf(arg0, arg1);
         break;
@@ -318,7 +346,7 @@ s32 ListCursor_GetRowOf(void *arg0, s32 arg1) {
     extern s32 ListCursor_GetPlaceInLine(void *, s32);
     extern s32 ListCursor_GetLineOf(void *, s32);
     s32 ret = 0;
-    switch (M2C_FIELD(arg0, s32 *, 4)) {
+    switch (((ListCursor *)arg0)->unk4) {
     case 0:
         ret = ListCursor_GetPlaceInLine(arg0, arg1);
         break;
@@ -331,12 +359,12 @@ s32 ListCursor_GetRowOf(void *arg0, s32 arg1) {
 
 s32 ListCursor_CountColumnsAtCursor(void *arg0) {
     extern s32 ListCursor_CountColumns(void *, s32);
-    return ListCursor_CountColumns(arg0, M2C_FIELD(arg0, s32 *, 0x28));
+    return ListCursor_CountColumns(arg0, ((ListCursor *)arg0)->unk28);
 }
 
 s32 ListCursor_CountRowsAtCursor(void *arg0) {
     extern s32 ListCursor_CountRows(void *, s32);
-    return ListCursor_CountRows(arg0, M2C_FIELD(arg0, s32 *, 0x28));
+    return ListCursor_CountRows(arg0, ((ListCursor *)arg0)->unk28);
 }
 
 /* Tells how many columns a list has. */
@@ -344,7 +372,7 @@ s32 ListCursor_CountColumns(void *arg0, s32 arg1) {
     extern s32 ListCursor_CountLinesAt(void *, s32);
     extern s32 ListCursor_CountInLine(void *, s32);
     s32 ret = 0;
-    switch (M2C_FIELD(arg0, s32 *, 4)) {
+    switch (((ListCursor *)arg0)->unk4) {
     case 0:
         ret = ListCursor_CountLinesAt(arg0, arg1);
         break;
@@ -360,7 +388,7 @@ s32 ListCursor_CountRows(void *arg0, s32 arg1) {
     extern s32 ListCursor_CountInLine(void *, s32);
     extern s32 ListCursor_CountLinesAt(void *, s32);
     s32 ret = 0;
-    switch (M2C_FIELD(arg0, s32 *, 4)) {
+    switch (((ListCursor *)arg0)->unk4) {
     case 0:
         ret = ListCursor_CountInLine(arg0, arg1);
         break;
@@ -373,17 +401,17 @@ s32 ListCursor_CountRows(void *arg0, s32 arg1) {
 
 s32 ListCursor_GetCurrentRowStart(void *arg0) {
     extern s32 ListCursor_GetRowStart(void *, s32);
-    return ListCursor_GetRowStart(arg0, M2C_FIELD(arg0, s32 *, 0x28));
+    return ListCursor_GetRowStart(arg0, ((ListCursor *)arg0)->unk28);
 }
 
 s32 ListCursor_GetCurrentRowEnd(void *arg0) {
     extern s32 ListCursor_GetRowEnd(void *, s32);
-    return ListCursor_GetRowEnd(arg0, M2C_FIELD(arg0, s32 *, 0x28));
+    return ListCursor_GetRowEnd(arg0, ((ListCursor *)arg0)->unk28);
 }
 
 s32 ListCursor_GetCurrentColumnBottom(void *arg0) {
     extern s32 ListCursor_GetColumnBottom(void *, s32);
-    return ListCursor_GetColumnBottom(arg0, M2C_FIELD(arg0, s32 *, 0x28));
+    return ListCursor_GetColumnBottom(arg0, ((ListCursor *)arg0)->unk28);
 }
 
 /* Tells the first entry of the row where an entry of a list is. */
@@ -391,7 +419,7 @@ s32 ListCursor_GetRowStart(void *arg0, s32 arg1) {
     extern s32 ListCursor_GetFirstLineEntry(void *, s32);
     extern s32 ListCursor_GetLineStart(void *, s32);
     s32 ret = 0;
-    switch (M2C_FIELD(arg0, s32 *, 4)) {
+    switch (((ListCursor *)arg0)->unk4) {
     case 0:
         ret = ListCursor_GetFirstLineEntry(arg0, arg1);
         break;
@@ -407,7 +435,7 @@ s32 ListCursor_GetRowEnd(void *arg0, s32 arg1) {
     extern s32 ListCursor_GetLastLineEntry(void *, s32);
     extern s32 ListCursor_GetLineEnd(void *, s32);
     s32 ret = 0;
-    switch (M2C_FIELD(arg0, s32 *, 4)) {
+    switch (((ListCursor *)arg0)->unk4) {
     case 0:
         ret = ListCursor_GetLastLineEntry(arg0, arg1);
         break;
@@ -423,7 +451,7 @@ s32 ListCursor_GetColumnTop(void *arg0, s32 arg1) {
     extern s32 ListCursor_GetLineStart(void *, s32);
     extern s32 ListCursor_GetFirstLineEntry(void *, s32);
     s32 ret = 0;
-    switch (M2C_FIELD(arg0, s32 *, 4)) {
+    switch (((ListCursor *)arg0)->unk4) {
     case 0:
         ret = ListCursor_GetLineStart(arg0, arg1);
         break;
@@ -439,7 +467,7 @@ s32 ListCursor_GetColumnBottom(void *arg0, s32 arg1) {
     extern s32 ListCursor_GetLineEnd(void *, s32);
     extern s32 ListCursor_GetLastLineEntry(void *, s32);
     s32 ret = 0;
-    switch (M2C_FIELD(arg0, s32 *, 4)) {
+    switch (((ListCursor *)arg0)->unk4) {
     case 0:
         ret = ListCursor_GetLineEnd(arg0, arg1);
         break;
@@ -452,10 +480,10 @@ s32 ListCursor_GetColumnBottom(void *arg0, s32 arg1) {
 
 /* Tells which entry of a list is at a column and a row. */
 s32 ListCursor_GetIndexAt(void *arg0, s32 arg1, s32 arg2) {
-    s32 idx = M2C_FIELD(arg0, s32 *, 4) == 0 ? arg1 : arg2;
-    s32 base = M2C_FIELD(arg0, s32 *, 4) == 0 ? arg2 : arg1;
+    s32 idx = ((ListCursor *)arg0)->unk4 == 0 ? arg1 : arg2;
+    s32 base = ((ListCursor *)arg0)->unk4 == 0 ? arg2 : arg1;
     ListCursor_HasPages(arg0);
-    return base + M2C_FIELD(arg0, s32 *, 0x20) * idx;
+    return base + ((ListCursor *)arg0)->unk20 * idx;
 }
 
 s32 ListCursor_GetFirstColumn(void *arg0);
@@ -467,7 +495,7 @@ s32 ListCursor_GetVisibleColumn(void *arg0) {
 
 /* Tells which is the first column seen when a list is scrolled. */
 s32 ListCursor_GetFirstColumn(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x54);
+    return ((ListCursor *)arg0)->unk54;
 }
 
 /* Tells in which visible row the chosen entry is. */
@@ -476,7 +504,7 @@ s32 ListCursor_GetVisibleRow(void *arg0) {
 }
 
 s32 ListCursor_GetVisibleColumns(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x44);
+    return ((ListCursor *)arg0)->unk44;
 }
 
 /* Tells the last row of a list that can be seen, to place the scroll bar. */
@@ -867,11 +895,11 @@ void ListCursor_SetVisiblePlace(void *arg0, u8 arg1, u8 arg2) {
 void ListCursor_DisableEntry(void *arg0, s16 arg1) {
     s16 v = arg1;
     u8 out[4];
-    NumberMap_Insert(out, (u8 *)arg0 + 0x5C, &v, &v);
+    NumberMap_Insert(out, ((ListCursor *)arg0)->obj5C, &v, &v);
 }
 
 void ListCursor_EnableAllEntries(void *arg0) {
-    NumberMap_Clear((char *)arg0 + 0x5c);
+    NumberMap_Clear(((ListCursor *)arg0)->obj5C);
 }
 
 /* Tells whether an entry of a list cannot be chosen. */
@@ -880,7 +908,7 @@ int ListCursor_IsEntryDisabled(s32 arg0, s16 arg1) {
     s32 end;
     s16 key;
     key = arg1;
-    NumberMap_Find(&found, (void *)(arg0 + 0x5c), &key);
+    NumberMap_Find(&found, (void *)((s32)((ListCursor *)arg0)->obj5C), &key);
     NumberMap_End(&end, (void *)(arg0 + 0x5c));
     return NumberMap_AreDifferent(&found, &end);
 }
@@ -900,14 +928,14 @@ int NumberMap_AreSame(void *arg0, void *arg1) {
 /* Puts a cursor on the same entry as another one, with the same part of the list in view. */
 void ListCursor_CopyPlace(void *arg0, void *arg1) {
     ListCursor_SetIndex(arg0, ListCursor_GetIndex(arg1));
-    M2C_FIELD(arg0, s32 *, 0x38) = fn_1_83580(arg1);
-    M2C_FIELD(arg0, s32 *, 0x3C) = fn_1_83588(arg1);
-    M2C_FIELD(arg0, s32 *, 0x40) = ListCursor_GetVisibleRows(arg1);
-    M2C_FIELD(arg0, s32 *, 0x44) = ListCursor_GetVisibleColumns(arg1);
-    M2C_FIELD(arg0, s32 *, 0x48) = fn_1_83590(arg1);
-    M2C_FIELD(arg0, s32 *, 0x4C) = fn_1_83598(arg1);
-    M2C_FIELD(arg0, s32 *, 0x50) = ListCursor_GetFirstRow(arg1);
-    M2C_FIELD(arg0, s32 *, 0x54) = ListCursor_GetFirstColumn(arg1);
+    ((ListCursor *)arg0)->unk38 = fn_1_83580(arg1);
+    ((ListCursor *)arg0)->unk3C = fn_1_83588(arg1);
+    ((ListCursor *)arg0)->unk40 = ListCursor_GetVisibleRows(arg1);
+    ((ListCursor *)arg0)->unk44 = ListCursor_GetVisibleColumns(arg1);
+    ((ListCursor *)arg0)->unk48 = fn_1_83590(arg1);
+    ((ListCursor *)arg0)->unk4C = fn_1_83598(arg1);
+    ((ListCursor *)arg0)->unk50 = ListCursor_GetFirstRow(arg1);
+    ((ListCursor *)arg0)->unk54 = ListCursor_GetFirstColumn(arg1);
 }
 
 s32 fn_1_83580(void *arg0) {
@@ -928,12 +956,12 @@ s32 fn_1_83598(void *arg0) {
 
 s32 ListCursor_GetCurrentPage(void *arg0) {
     extern s32 ListCursor_GetPageOf(void *, s32);
-    return ListCursor_GetPageOf(arg0, M2C_FIELD(arg0, s32 *, 0x28));
+    return ListCursor_GetPageOf(arg0, ((ListCursor *)arg0)->unk28);
 }
 
 /* Tells on which page of a list an entry is. */
 s32 ListCursor_GetPageOf(void *arg0, s32 arg1) {
-    if (*(s32 *)((u8 *)arg0 + 0x24) != 0) {
+    if (((ListCursor *)arg0)->unk24 != 0) {
         return arg1 / ListCursor_GetPageSize(arg0);
     }
     return 0;
@@ -941,7 +969,7 @@ s32 ListCursor_GetPageOf(void *arg0, s32 arg1) {
 
 /* Tells how many entries fit on a page of a list. */
 s32 ListCursor_GetPageSize(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x20) * M2C_FIELD(arg0, s32 *, 0x24);
+    return ((ListCursor *)arg0)->unk20 * ((ListCursor *)arg0)->unk24;
 }
 
 extern s32 ListCursor_FindPreviousInLine(void *, s32, s32, s32);
@@ -953,18 +981,18 @@ s32 ListCursor_FindUp(void *arg0) {
     s32 r = 0;
     s32 a;
     s32 b;
-    M2C_FIELD(arg0, u8 *, 0x30) = 0;
-    M2C_FIELD(arg0, u8 *, 0x31) = 0;
-    switch (M2C_FIELD(arg0, s32 *, 0x4)) {
+    ((ListCursor *)arg0)->unk30 = 0;
+    ((ListCursor *)arg0)->unk31 = 0;
+    switch (((ListCursor *)arg0)->unk4) {
     case 0:
-        r = ListCursor_FindPreviousInLine(arg0, M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD(arg0, s32 *, 0x28), 1);
+        r = ListCursor_FindPreviousInLine(arg0, ((ListCursor *)arg0)->unkC, ((ListCursor *)arg0)->unk28, 1);
         break;
     case 1:
-        r = ListCursor_FindPreviousLine(arg0, M2C_FIELD(arg0, s32 *, 0xC), M2C_FIELD(arg0, s32 *, 0x28), 1);
+        r = ListCursor_FindPreviousLine(arg0, ((ListCursor *)arg0)->unkC, ((ListCursor *)arg0)->unk28, 1);
         break;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x24) != 0) {
-        a = ListCursor_GetPageOf(arg0, M2C_FIELD(arg0, s32 *, 0x28));
+    if (((ListCursor *)arg0)->unk24 != 0) {
+        a = ListCursor_GetPageOf(arg0, ((ListCursor *)arg0)->unk28);
         b = ListCursor_GetPageOf(arg0, r);
         ListCursor_NotePageChange(arg0, a, b, 3);
     }
@@ -978,18 +1006,18 @@ extern s32 ListCursor_FindNextLine(void *, s32, s32, s32);
 s32 ListCursor_FindDown(void *arg0) {
     s32 r = 0;
     s32 a;
-    M2C_FIELD(arg0, u8 *, 0x30) = 0;
-    M2C_FIELD(arg0, u8 *, 0x31) = 0;
-    switch (M2C_FIELD(arg0, s32 *, 4)) {
+    ((ListCursor *)arg0)->unk30 = 0;
+    ((ListCursor *)arg0)->unk31 = 0;
+    switch (((ListCursor *)arg0)->unk4) {
     case 0:
-        r = ListCursor_FindNextInLine(arg0, M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(arg0, s32 *, 0x28), 1);
+        r = ListCursor_FindNextInLine(arg0, ((ListCursor *)arg0)->unk10, ((ListCursor *)arg0)->unk28, 1);
         break;
     case 1:
-        r = ListCursor_FindNextLine(arg0, M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(arg0, s32 *, 0x28), 1);
+        r = ListCursor_FindNextLine(arg0, ((ListCursor *)arg0)->unk10, ((ListCursor *)arg0)->unk28, 1);
         break;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x24) != 0) {
-        a = ListCursor_GetPageOf(arg0, M2C_FIELD(arg0, s32 *, 0x28));
+    if (((ListCursor *)arg0)->unk24 != 0) {
+        a = ListCursor_GetPageOf(arg0, ((ListCursor *)arg0)->unk28);
         ListCursor_NotePageChange(arg0, a, ListCursor_GetPageOf(arg0, r), 4);
     }
     return r;
@@ -999,18 +1027,18 @@ s32 ListCursor_FindDown(void *arg0) {
 s32 ListCursor_FindLeft(void *arg0) {
     s32 r = 0;
     s32 a;
-    M2C_FIELD(arg0, u8 *, 0x30) = 0;
-    M2C_FIELD(arg0, u8 *, 0x31) = 0;
-    switch (M2C_FIELD(arg0, s32 *, 4)) {
+    ((ListCursor *)arg0)->unk30 = 0;
+    ((ListCursor *)arg0)->unk31 = 0;
+    switch (((ListCursor *)arg0)->unk4) {
     case 0:
-        r = ListCursor_FindPreviousLine(arg0, M2C_FIELD(arg0, s32 *, 0x18), M2C_FIELD(arg0, s32 *, 0x28), 1);
+        r = ListCursor_FindPreviousLine(arg0, ((ListCursor *)arg0)->unk18, ((ListCursor *)arg0)->unk28, 1);
         break;
     case 1:
-        r = ListCursor_FindPreviousInLine(arg0, M2C_FIELD(arg0, s32 *, 0x18), M2C_FIELD(arg0, s32 *, 0x28), 1);
+        r = ListCursor_FindPreviousInLine(arg0, ((ListCursor *)arg0)->unk18, ((ListCursor *)arg0)->unk28, 1);
         break;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x24) != 0) {
-        a = ListCursor_GetPageOf(arg0, M2C_FIELD(arg0, s32 *, 0x28));
+    if (((ListCursor *)arg0)->unk24 != 0) {
+        a = ListCursor_GetPageOf(arg0, ((ListCursor *)arg0)->unk28);
         ListCursor_NotePageChange(arg0, a, ListCursor_GetPageOf(arg0, r), 1);
     }
     return r;
@@ -1020,18 +1048,18 @@ s32 ListCursor_FindLeft(void *arg0) {
 s32 ListCursor_FindRight(void *arg0) {
     s32 r = 0;
     s32 a;
-    M2C_FIELD(arg0, u8 *, 0x30) = 0;
-    M2C_FIELD(arg0, u8 *, 0x31) = 0;
-    switch (M2C_FIELD(arg0, s32 *, 4)) {
+    ((ListCursor *)arg0)->unk30 = 0;
+    ((ListCursor *)arg0)->unk31 = 0;
+    switch (((ListCursor *)arg0)->unk4) {
     case 0:
-        r = ListCursor_FindNextLine(arg0, M2C_FIELD(arg0, s32 *, 0x14), M2C_FIELD(arg0, s32 *, 0x28), 1);
+        r = ListCursor_FindNextLine(arg0, ((ListCursor *)arg0)->unk14, ((ListCursor *)arg0)->unk28, 1);
         break;
     case 1:
-        r = ListCursor_FindNextInLine(arg0, M2C_FIELD(arg0, s32 *, 0x14), M2C_FIELD(arg0, s32 *, 0x28), 1);
+        r = ListCursor_FindNextInLine(arg0, ((ListCursor *)arg0)->unk14, ((ListCursor *)arg0)->unk28, 1);
         break;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x24) != 0) {
-        a = ListCursor_GetPageOf(arg0, M2C_FIELD(arg0, s32 *, 0x28));
+    if (((ListCursor *)arg0)->unk24 != 0) {
+        a = ListCursor_GetPageOf(arg0, ((ListCursor *)arg0)->unk28);
         ListCursor_NotePageChange(arg0, a, ListCursor_GetPageOf(arg0, r), 2);
     }
     return r;
@@ -1040,17 +1068,17 @@ s32 ListCursor_FindRight(void *arg0) {
 /* Tells on which line of its page an entry of a list is. */
 s32 ListCursor_GetLineOf(void *arg0, s32 arg1) {
     if (ListCursor_HasPages(arg0)) {
-        return arg1 / M2C_FIELD(arg0, s32 *, 0x20) % M2C_FIELD(arg0, s32 *, 0x24);
+        return arg1 / ((ListCursor *)arg0)->unk20 % ((ListCursor *)arg0)->unk24;
     }
-    return arg1 / M2C_FIELD(arg0, s32 *, 0x20);
+    return arg1 / ((ListCursor *)arg0)->unk20;
 }
 
 /* Tells the place of an entry of a list inside its line, counting the pages before. */
 s32 ListCursor_GetPlaceInLine(void *arg0, s32 arg1) {
     if (ListCursor_HasPages(arg0)) {
-        return arg1 % M2C_FIELD(arg0, s32 *, 0x20) + M2C_FIELD(arg0, s32 *, 0x20) * (arg1 / M2C_FIELD(arg0, s32 *, 0x20) / M2C_FIELD(arg0, s32 *, 0x24));
+        return arg1 % ((ListCursor *)arg0)->unk20 + ((ListCursor *)arg0)->unk20 * (arg1 / ((ListCursor *)arg0)->unk20 / ((ListCursor *)arg0)->unk24);
     }
-    return arg1 % M2C_FIELD(arg0, s32 *, 0x20);
+    return arg1 % ((ListCursor *)arg0)->unk20;
 }
 
 /* Tells how many lines of a list have an entry at the same place as a given one. */
@@ -1067,7 +1095,7 @@ s32 ListCursor_CountInLine(void *arg0, s32 arg1) {
     s32 b = ListCursor_GetLineEnd(arg0, arg1);
     s32 n;
     if (ListCursor_HasPages(arg0)) {
-        s32 c = M2C_FIELD(arg0, s32 *, 0x20);
+        s32 c = ((ListCursor *)arg0)->unk20;
         n = b % c + c * ((b - a) / ListCursor_GetPageSize(arg0));
     } else {
         n = b - a;
@@ -1078,9 +1106,9 @@ s32 ListCursor_CountInLine(void *arg0, s32 arg1) {
 /* Tells which entry is at the same place of the first line. */
 s32 ListCursor_GetFirstLineEntry(void *arg0, s32 arg1) {
     if (ListCursor_HasPages(arg0)) {
-        return arg1 % M2C_FIELD(arg0, s32 *, 0x20) + arg1 / ListCursor_GetPageSize(arg0) * ListCursor_GetPageSize(arg0);
+        return arg1 % ((ListCursor *)arg0)->unk20 + arg1 / ListCursor_GetPageSize(arg0) * ListCursor_GetPageSize(arg0);
     }
-    return arg1 % M2C_FIELD(arg0, s32 *, 0x20);
+    return arg1 % ((ListCursor *)arg0)->unk20;
 }
 
 #pragma no_register_save_helpers on
@@ -1088,16 +1116,16 @@ s32 ListCursor_GetFirstLineEntry(void *arg0, s32 arg1) {
 #pragma optimize_for_size on
 s32 ListCursor_GetLastLineEntry(void *arg0, s32 arg1) {
     if (ListCursor_HasPages(arg0)) {
-        s32 a = M2C_FIELD(arg0, s32 *, 0x20);
-        s32 v = arg1 % a + arg1 / ListCursor_GetPageSize(arg0) * ListCursor_GetPageSize(arg0) + (M2C_FIELD(arg0, s32 *, 0x24) - 1) * a;
-        while (v > M2C_FIELD(arg0, s32 *, 0x1C) - 1) {
+        s32 a = ((ListCursor *)arg0)->unk20;
+        s32 v = arg1 % a + arg1 / ListCursor_GetPageSize(arg0) * ListCursor_GetPageSize(arg0) + (((ListCursor *)arg0)->unk24 - 1) * a;
+        while (v > ((ListCursor *)arg0)->unk1C - 1) {
             v -= a;
         }
         return v;
     } else {
-        s32 v = arg1 % M2C_FIELD(arg0, s32 *, 0x20) + M2C_FIELD(arg0, s32 *, 0x20) * (M2C_FIELD(arg0, s32 *, 0x1C) / M2C_FIELD(arg0, s32 *, 0x20));
-        if (v > M2C_FIELD(arg0, s32 *, 0x1C) - 1) {
-            v -= M2C_FIELD(arg0, s32 *, 0x20);
+        s32 v = arg1 % ((ListCursor *)arg0)->unk20 + ((ListCursor *)arg0)->unk20 * (((ListCursor *)arg0)->unk1C / ((ListCursor *)arg0)->unk20);
+        if (v > ((ListCursor *)arg0)->unk1C - 1) {
+            v -= ((ListCursor *)arg0)->unk20;
         }
         return v;
     }
@@ -1108,28 +1136,28 @@ s32 ListCursor_GetLastLineEntry(void *arg0, s32 arg1) {
 #pragma optimize_for_size reset
 s32 ListCursor_GetLineStart(void *arg0, s32 arg1) {
     if (ListCursor_HasPages(arg0)) {
-        return M2C_FIELD(arg0, s32 *, 0x20) * (arg1 / M2C_FIELD(arg0, s32 *, 0x20) % M2C_FIELD(arg0, s32 *, 0x24));
+        return ((ListCursor *)arg0)->unk20 * (arg1 / ((ListCursor *)arg0)->unk20 % ((ListCursor *)arg0)->unk24);
     }
-    return M2C_FIELD(arg0, s32 *, 0x20) * (arg1 / M2C_FIELD(arg0, s32 *, 0x20));
+    return ((ListCursor *)arg0)->unk20 * (arg1 / ((ListCursor *)arg0)->unk20);
 }
 
 /* Tells the last entry of the line of a given one, through all the pages. */
 s32 ListCursor_GetLineEnd(void *arg0, s32 arg1) {
     s32 end;
     if (ListCursor_HasPages(arg0)) {
-        end = M2C_FIELD(arg0, s32 *, 0x20);
-        end = end * (arg1 / end % M2C_FIELD(arg0, s32 *, 0x24) + 1) + (M2C_FIELD(arg0, s32 *, 0x1C) / ListCursor_GetPageSize(arg0)) * ListCursor_GetPageSize(arg0) - 1;
-        if (ListCursor_GetLineOf(arg0, M2C_FIELD(arg0, s32 *, 0x1C) - 1) == ListCursor_GetLineOf(arg0, arg1)) {
-            if (end > M2C_FIELD(arg0, s32 *, 0x1C) - 1) {
-                end = M2C_FIELD(arg0, s32 *, 0x1C) - 1;
+        end = ((ListCursor *)arg0)->unk20;
+        end = end * (arg1 / end % ((ListCursor *)arg0)->unk24 + 1) + (((ListCursor *)arg0)->unk1C / ListCursor_GetPageSize(arg0)) * ListCursor_GetPageSize(arg0) - 1;
+        if (ListCursor_GetLineOf(arg0, ((ListCursor *)arg0)->unk1C - 1) == ListCursor_GetLineOf(arg0, arg1)) {
+            if (end > ((ListCursor *)arg0)->unk1C - 1) {
+                end = ((ListCursor *)arg0)->unk1C - 1;
             }
-        } else if (end > M2C_FIELD(arg0, s32 *, 0x1C) - 1) {
+        } else if (end > ((ListCursor *)arg0)->unk1C - 1) {
             end -= ListCursor_GetPageSize(arg0);
         }
     } else {
-        end = M2C_FIELD(arg0, s32 *, 0x20) * (arg1 / M2C_FIELD(arg0, s32 *, 0x20) + 1) - 1;
-        if (end > M2C_FIELD(arg0, s32 *, 0x1C) - 1) {
-            end = M2C_FIELD(arg0, s32 *, 0x1C) - 1;
+        end = ((ListCursor *)arg0)->unk20 * (arg1 / ((ListCursor *)arg0)->unk20 + 1) - 1;
+        if (end > ((ListCursor *)arg0)->unk1C - 1) {
+            end = ((ListCursor *)arg0)->unk1C - 1;
         }
     }
     return end;
@@ -1529,9 +1557,9 @@ s32 ListCursor_HasPages(void *p) {
 /* Notes towards which side a list changed page, if it did. */
 void ListCursor_NotePageChange(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg1 != arg2) {
-        M2C_FIELD(arg0, s32 *, 0x34) = arg3;
+        ((ListCursor *)arg0)->unk34 = arg3;
     } else {
-        M2C_FIELD(arg0, s32 *, 0x34) = 0;
+        ((ListCursor *)arg0)->unk34 = 0;
     }
 }
 

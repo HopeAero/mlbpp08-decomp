@@ -944,17 +944,28 @@ int SuccessStreaks_IsOpening(u8 *arg0) {
 }
 
 void SuccessFaces_ClearEntry(u8 *arg0, u8 *arg1);
+typedef struct SuccessFaces {
+    /* 0000 */ u8 pad0[0x6C];
+    /* 006C */ void *unk6C;
+    /* 0070 */ u8 pad70[0x90];
+    /* 0100 */ void *unk100;
+    /* 0104 */ u8 pad104[0x16];
+    /* 011A */ u8 obj11A[0x50];
+    /* 016A */ u8 obj16A[0x54];
+    /* 01BE */ u8 obj1BE[0x8];
+    /* 01C6 */ u8 unk1C6;
+} SuccessFaces;
 /* Takes a character off the stage. */
 void SuccessFaces_Remove(u8 *arg0, u16 arg1) {
     int i;
     u8 *p;
-    for (i = 0, p = arg0 + 0x11A; i < 4; i++, p += 0x14) {
+    for (i = 0, p = ((SuccessFaces *)arg0)->obj11A; i < 4; i++, p += 0x14) {
         if (p[2] == arg1) {
             SuccessFaces_ClearEntry(arg0, p);
             break;
         }
     }
-    for (i = 0, p = arg0 + 0x16A; i < 4; i++, p += 0x14) {
+    for (i = 0, p = ((SuccessFaces *)arg0)->obj16A; i < 4; i++, p += 0x14) {
         if (p[2] == arg1) {
             SuccessFaces_ClearEntry(arg0, p);
             break;
@@ -983,24 +994,24 @@ void SuccessFaces_Load(u8 *arg0, s32 arg1, s32 arg2) {
         return;
     }
     arg2 = SuccessFaces_GetActualCharacter(arg0, arg2);
-    if (SuccessFaceFiles_IsLoaded(*(void **)(arg0 + 0x100), arg2) == 1) {
+    if (SuccessFaceFiles_IsLoaded(((SuccessFaces *)arg0)->unk100, arg2) == 1) {
         return;
     }
-    if (SuccessFaceFiles_HasRoom(*(void **)(arg0 + 0x100)) == 0) {
+    if (SuccessFaceFiles_HasRoom(((SuccessFaces *)arg0)->unk100) == 0) {
         for (i = 5; i >= 0; i--) {
-            id = SuccessFaceFiles_GetAt(*(void **)(arg0 + 0x100), i);
+            id = SuccessFaceFiles_GetAt(((SuccessFaces *)arg0)->unk100, i);
             if (SuccessFaces_IsNeeded(arg0, 0, id) == 0) {
                 SuccessFaces_Hide(arg0, id);
-                SuccessFaceFiles_Unload(*(void **)(arg0 + 0x100), id);
+                SuccessFaceFiles_Unload(((SuccessFaces *)arg0)->unk100, id);
                 break;
             }
         }
         if (i < 0) {
             for (j = 5; j >= 0; j--) {
-                id2 = SuccessFaceFiles_GetAt(*(void **)(arg0 + 0x100), j);
+                id2 = SuccessFaceFiles_GetAt(((SuccessFaces *)arg0)->unk100, j);
                 if (SuccessFaces_IsNeeded(arg0, 1, id2) == 0) {
                     SuccessFaces_Hide(arg0, id2);
-                    SuccessFaceFiles_Unload(*(void **)(arg0 + 0x100), id2);
+                    SuccessFaceFiles_Unload(((SuccessFaces *)arg0)->unk100, id2);
                     break;
                 }
             }
@@ -1011,10 +1022,10 @@ void SuccessFaces_Load(u8 *arg0, s32 arg1, s32 arg2) {
     }
     if (arg1 != 0) {
         cur = arg0[0x1C4];
-        (arg0 + 0x1BE)[(s8)cur] = arg2;
+        (((SuccessFaces *)arg0)->obj1BE)[(s8)cur] = arg2;
         arg0[0x1C4] = (s8)(u8)(cur + 1) % 6;
     }
-    SuccessFaceFiles_Load(*(void **)(arg0 + 0x100), arg2);
+    SuccessFaceFiles_Load(((SuccessFaces *)arg0)->unk100, arg2);
     arg0[0x1C6] |= 1;
 }
 
@@ -1049,12 +1060,12 @@ s32 SuccessFaces_IsNeeded(u8 *arg0, s32 arg1, s32 arg2) {
 /* Takes all the characters off, and can leave only the player. */
 void SuccessFaces_Clear(u8 *arg0, s32 arg1) {
     s32 i;
-    u8 *p = arg0 + 0x11A;
+    u8 *p = ((SuccessFaces *)arg0)->obj11A;
     for (i = 0; i < 4; i++) {
         SuccessFaces_ClearEntry(arg0, p);
         p += 0x14;
     }
-    p = arg0 + 0x16A;
+    p = ((SuccessFaces *)arg0)->obj16A;
     for (i = 0; i < 4; i++) {
         SuccessFaces_ClearEntry(arg0, p);
         p += 0x14;
@@ -1248,7 +1259,7 @@ extern "C" void SuccessFaces_Update(u8 *arg0) {
         }
         arg0[0x1C6] ^= 2;
     }
-    if (SuccessFaceFiles_IsLoading(*(void **)(arg0 + 0x100)) != 0) {
+    if (SuccessFaceFiles_IsLoading(((SuccessFaces *)arg0)->unk100) != 0) {
         return;
     }
     arg0[0x1C6] = 0;
@@ -1361,7 +1372,7 @@ extern "C" void SuccessFaces_Hide(u8 *arg0, s32 arg1) {
         for (i = 0; i < 4; i++) {
             if (arg1 == arg0[0x1BA + i]) {
                 arg0[0x1BA + i] = 0;
-                (*(V1B2C8C **)(q + 0x6C))->vf10(0);
+                (((V1B2C8C *)((SuccessFaces *)q)->unk6C))->vf10(0);
             }
             q += 4;
         }
@@ -1404,7 +1415,7 @@ void SuccessFaces_Move(void *arg0, u8 *arg1) {
 /* Tells whether some character of the scene is not ready yet. */
 s32 SuccessFaces_AreLoading(void *arg0)
 {
-    if (*(u8 *)((u8 *)arg0 + 0x1C6) != 0 && SuccessFaceFiles_IsLoading(*(void **)((u8 *)arg0 + 0x100)) != 0) {
+    if (((SuccessFaces *)arg0)->unk1C6 != 0 && SuccessFaceFiles_IsLoading(((SuccessFaces *)arg0)->unk100) != 0) {
         return 1;
     }
     return 0;
@@ -1494,7 +1505,7 @@ s32 SuccessFaces_GetAtPlace(u8 *arg0, s32 arg1) {
 }
 /* Tells whether some character is still moving. */
 u32 SuccessFaces_AreMoving(u8 *arg0) {
-    u8 *slot = arg0 + 0x11A;
+    u8 *slot = ((SuccessFaces *)arg0)->obj11A;
     s32 i;
     for (i = 0; i < 4; i++) {
         if (slot[2] != 0 && *(s16 *)(slot + 8) != *(s16 *)(slot + 0xC)) {
@@ -1720,12 +1731,12 @@ extern "C" void SuccessMark_Draw(u8 *arg0, s32 arg1, s32 arg2, f32 alpha, f32 sc
 /* Empties the stage of characters and stand-ins. */
 extern "C" void SuccessFaces_Reset(u8 *arg0) {
     s32 i;
-    u8 *p = arg0 + 0x11A;
+    u8 *p = ((SuccessFaces *)arg0)->obj11A;
     for (i = 0; i < 4; i++) {
         SuccessFaces_ClearEntry(arg0, p);
         p += 0x14;
     }
-    p = arg0 + 0x16A;
+    p = ((SuccessFaces *)arg0)->obj16A;
     for (i = 0; i < 4; i++) {
         SuccessFaces_ClearEntry(arg0, p);
         p += 0x14;

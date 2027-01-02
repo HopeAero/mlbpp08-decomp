@@ -25,7 +25,11 @@
 
 /* Life Rumors Menu: 0x3EE0 bytes. */
 typedef struct LifeRumorsMenu {
-    u8 pad0[0x323C];
+    /* 0000 */ u8 pad0[0x2BBC];
+    /* 2BBC */ void *unk2BBC;
+    /* 2BC0 */ void *unk2BC0;
+    /* 2BC4 */ u8 pad2BC4[0x10];
+    /* 2BD4 */ u8 obj2BD4[0x668];
     /* 323C */ s32 rumorCount;
     u8 pad3240[0xCA0];
 } LifeRumorsMenu;
@@ -107,7 +111,7 @@ void *LifeRumorsMenu_Create(void *arg0) {
     int i, j, k;
     LifeCareerSheetMenu_Create(arg0);
     *(void **)arg0 = &(*(void * *)lbl_1_data_135F68);
-    *(int *)((char *)arg0 + 0x2BBC) = 0;
+    *(int *)((u8 *)&((LifeRumorsMenu *)arg0)->unk2BBC) = 0;
     q = (int *)arg0;
     row = (char *)arg0;
     i = 0;
@@ -148,17 +152,17 @@ extern "C" void LifeRumorsMenu_Release(u8 *arg0) {
     s32 j;
     VDel436128 *p;
     LifeCareerSheetMenu_Release(arg0);
-    p = *(VDel436128 **)(arg0 + 0x2BBC);
+    p = ((VDel436128 *)((LifeRumorsMenu *)arg0)->unk2BBC);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        *(void **)(arg0 + 0x2BBC) = 0;
+        ((LifeRumorsMenu *)arg0)->unk2BBC = 0;
     }
     row = arg0;
     for (i = 0; i < 5; i++, row += 0x140) {
-        p = *(VDel436128 **)(arg0 + 0x2BC0);
+        p = ((VDel436128 *)((LifeRumorsMenu *)arg0)->unk2BC0);
         if (p != 0) {
             if (p != 0) p->vf08(1);
-            *(void **)(arg0 + 0x2BC0) = 0;
+            ((LifeRumorsMenu *)arg0)->unk2BC0 = 0;
         }
         q = row;
         for (j = 0; j < 0x50; j++) {
@@ -230,13 +234,13 @@ extern "C" s32 PageArrows_GetIndex(void *);
 extern "C" void LifeRumorsMenu_Update(u8 *arg0) {
     LifeCareerSheetMenu_Update(arg0);
     if (Input_IsNextTabPressed(0) != 0) {
-        (*(V436AF0 **)(arg0 + 0x2BBC))->vf48();
-        ((V436AF0 **)(arg0 + 0x2BD4))[PageArrows_GetPreviousIndex(*(V436AF0 **)(arg0 + 0x2BBC))]->vf30(0);
-        ((V436AF0 **)(arg0 + 0x2BD4))[PageArrows_GetIndex(*(V436AF0 **)(arg0 + 0x2BBC))]->vf30(1);
+        (((V436AF0 *)((LifeRumorsMenu *)arg0)->unk2BBC))->vf48();
+        ((V436AF0 **)(((LifeRumorsMenu *)arg0)->obj2BD4))[PageArrows_GetPreviousIndex(((V436AF0 *)((LifeRumorsMenu *)arg0)->unk2BBC))]->vf30(0);
+        ((V436AF0 **)(arg0 + 0x2BD4))[PageArrows_GetIndex(((V436AF0 *)((LifeRumorsMenu *)arg0)->unk2BBC))]->vf30(1);
     } else if (Input_IsPreviousTabPressed(0) != 0) {
-        (*(V436AF0 **)(arg0 + 0x2BBC))->vf44();
-        ((V436AF0 **)(arg0 + 0x2BD4))[PageArrows_GetPreviousIndex(*(V436AF0 **)(arg0 + 0x2BBC))]->vf30(0);
-        ((V436AF0 **)(arg0 + 0x2BD4))[PageArrows_GetIndex(*(V436AF0 **)(arg0 + 0x2BBC))]->vf30(1);
+        (((V436AF0 *)((LifeRumorsMenu *)arg0)->unk2BBC))->vf44();
+        ((V436AF0 **)(((LifeRumorsMenu *)arg0)->obj2BD4))[PageArrows_GetPreviousIndex(((V436AF0 *)((LifeRumorsMenu *)arg0)->unk2BBC))]->vf30(0);
+        ((V436AF0 **)(arg0 + 0x2BD4))[PageArrows_GetIndex(((V436AF0 *)((LifeRumorsMenu *)arg0)->unk2BBC))]->vf30(1);
     }
 }
 #pragma cplusplus reset

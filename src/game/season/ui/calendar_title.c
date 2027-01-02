@@ -35,7 +35,9 @@ typedef struct CalendarTitle {
     /* 168 */ s32 unk168;
     /* 16C */ s32 unk16C;
     /* 170 */ s32 unk170;
-    u8 pad174[0x9C];
+    /* 0174 */ u8 pad174[0x30];
+    /* 01A4 */ u8 obj1A4[0x4];
+    /* 01A8 */ u8 pad1A8[0x68];
 } CalendarTitle;
 /* Picture ids (layout 0x369) of the June draft screen. Defined here and first in .data: DraftMenu_DrawProspect reads them
    from one base register (lbl_1_data_156E48 + offset), which the compiler only does for data of its own
@@ -1356,33 +1358,33 @@ extern "C" void *CalendarTitle_Destroy(void *arg0, s32 arg1) {
     VDel5557D4 *o;
     if (arg0 != NULL) {
         *(void **)arg0 = ((u8 *)lbl_1_data_155B90);
-        o = *(VDel5557D4 **)(p + 0x170);
+        o = *(VDel5557D4 **)((u8 *)&((CalendarTitle *)p)->unk170);
         if (o != NULL) {
             if (o != NULL) {
                 o->vf08(1);
             }
-            *(s32 *)(p + 0x170) = 0;
+            ((CalendarTitle *)p)->unk170 = 0;
         }
-        o = *(VDel5557D4 **)(p + 0x16C);
+        o = *(VDel5557D4 **)((u8 *)&((CalendarTitle *)p)->unk16C);
         if (o != NULL) {
             if (o != NULL) {
                 o->vf08(1);
             }
-            *(s32 *)(p + 0x16C) = 0;
+            ((CalendarTitle *)p)->unk16C = 0;
         }
-        o = *(VDel5557D4 **)(p + 0x168);
+        o = *(VDel5557D4 **)((u8 *)&((CalendarTitle *)p)->unk168);
         if (o != NULL) {
             if (o != NULL) {
                 o->vf08(1);
             }
-            *(s32 *)(p + 0x168) = 0;
+            ((CalendarTitle *)p)->unk168 = 0;
         }
-        o = *(VDel5557D4 **)(p + 0x164);
+        o = *(VDel5557D4 **)((u8 *)&((CalendarTitle *)p)->unk164);
         if (o != NULL) {
             if (o != NULL) {
                 o->vf08(1);
             }
-            *(s32 *)(p + 0x164) = 0;
+            ((CalendarTitle *)p)->unk164 = 0;
         }
         StandingsHelpPrompt_Destroy(arg0, 0);
         if (arg1 > 0) {
@@ -1496,7 +1498,7 @@ void CalendarTitle_SetMonthColor(void *arg0, s32 arg1) {
     v[1] = (u32)((CalendarTitle *)arg0)->unk168;
     v[2] = (u32)((CalendarTitle *)arg0)->unk16C;
     v[3] = (u32)((CalendarTitle *)arg0)->unk170;
-    dst = ((u32 (*)[2])((u8 *)arg0 + 0x1A4))[arg1];
+    dst = ((u32 (*)[2])(((CalendarTitle *)arg0)->obj1A4))[arg1];
     for (i = 0; i < 4; i++) {
         Picture_SetPalettes(v[i], dst);
     }

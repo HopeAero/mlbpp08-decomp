@@ -350,6 +350,21 @@ void *ScrollBar_Create(void *arg0, f32 k, void *font, void *n, void *page, void 
 }
 #pragma use_lmw_stmw reset
 
+typedef struct ScrollBar {
+    /* 0000 */ u8 pad0[0x3C];
+    /* 003C */ s32 unk3C;
+    /* 0040 */ s32 unk40;
+    /* 0044 */ u8 pad44[0x4];
+    /* 0048 */ s32 unk48;
+    /* 004C */ s32 unk4C;
+    /* 0050 */ u8 pad50[0x14];
+    /* 0064 */ void *unk64;
+    /* 0068 */ u8 pad68[0xC];
+    /* 0074 */ void *unk74;
+    /* 0078 */ void *unk78;
+    /* 007C */ void *unk7C;
+    /* 0080 */ void *unk80;
+} ScrollBar;
 #pragma cplusplus on
 /* Frees a scroll bar. */
 extern "C" void *ScrollBar_Destroy(void *arg0, s32 arg1) {
@@ -357,25 +372,25 @@ extern "C" void *ScrollBar_Destroy(void *arg0, s32 arg1) {
         s32 off;
         s32 i;
         *(void **)arg0 = ((u8 *)lbl_1_data_45548);
-        if (*(VObjDel44E4D4 **)((u8 *)arg0 + 0x74) != 0) {
-            delete *(VObjDel44E4D4 **)((u8 *)arg0 + 0x74);
-            *(VObjDel44E4D4 **)((u8 *)arg0 + 0x74) = 0;
+        if (((VObjDel44E4D4 *)((ScrollBar *)arg0)->unk74) != 0) {
+            delete ((VObjDel44E4D4 *)((ScrollBar *)arg0)->unk74);
+            *(VObjDel44E4D4 **)((u8 *)&((ScrollBar *)arg0)->unk74) = 0;
         }
-        if (*(VObjDel44E4D4 **)((u8 *)arg0 + 0x78) != 0) {
-            delete *(VObjDel44E4D4 **)((u8 *)arg0 + 0x78);
-            *(VObjDel44E4D4 **)((u8 *)arg0 + 0x78) = 0;
+        if (((VObjDel44E4D4 *)((ScrollBar *)arg0)->unk78) != 0) {
+            delete ((VObjDel44E4D4 *)((ScrollBar *)arg0)->unk78);
+            *(VObjDel44E4D4 **)((u8 *)&((ScrollBar *)arg0)->unk78) = 0;
         }
-        if (*(VObjDel44E4D4 **)((u8 *)arg0 + 0x64) != 0) {
-            delete *(VObjDel44E4D4 **)((u8 *)arg0 + 0x64);
-            *(VObjDel44E4D4 **)((u8 *)arg0 + 0x64) = 0;
+        if (((VObjDel44E4D4 *)((ScrollBar *)arg0)->unk64) != 0) {
+            delete ((VObjDel44E4D4 *)((ScrollBar *)arg0)->unk64);
+            *(VObjDel44E4D4 **)((u8 *)&((ScrollBar *)arg0)->unk64) = 0;
         }
-        if (*(VObjDel44E4D4 **)((u8 *)arg0 + 0x7C) != 0) {
-            delete *(VObjDel44E4D4 **)((u8 *)arg0 + 0x7C);
-            *(VObjDel44E4D4 **)((u8 *)arg0 + 0x7C) = 0;
+        if (((VObjDel44E4D4 *)((ScrollBar *)arg0)->unk7C) != 0) {
+            delete ((VObjDel44E4D4 *)((ScrollBar *)arg0)->unk7C);
+            *(VObjDel44E4D4 **)((u8 *)&((ScrollBar *)arg0)->unk7C) = 0;
         }
-        if (*(VObjDel44E4D4 **)((u8 *)arg0 + 0x80) != 0) {
-            delete *(VObjDel44E4D4 **)((u8 *)arg0 + 0x80);
-            *(VObjDel44E4D4 **)((u8 *)arg0 + 0x80) = 0;
+        if (((VObjDel44E4D4 *)((ScrollBar *)arg0)->unk80) != 0) {
+            delete ((VObjDel44E4D4 *)((ScrollBar *)arg0)->unk80);
+            *(VObjDel44E4D4 **)((u8 *)&((ScrollBar *)arg0)->unk80) = 0;
         }
         for (i = 0, off = 0; i < 2; i++, off += 4) {
             if (*(VObjDel44E4D4 **)((u8 *)((u32)arg0 + off) + 0x84) != 0) {
@@ -449,16 +464,16 @@ void fn_1_1BA590(void) {}
 /* Tells a scroll bar how many rows the list has. */
 s32 ScrollBar_SetCount(void *arg0, s32 arg1) {
     if (arg1 >= 0) {
-        M2C_FIELD(arg0, s32 *, 0x3C) = arg1;
-        return ScrollBar_Resize(arg0, M2C_FIELD(arg0, s32 *, 0x4C));
+        ((ScrollBar *)arg0)->unk3C = arg1;
+        return ScrollBar_Resize(arg0, ((ScrollBar *)arg0)->unk4C);
     }
 }
 
 /* Sets how many rows are seen at the same time. */
 s32 ScrollBar_SetPageRows(void *arg0, s32 arg1) {
     if (arg1 > 0) {
-        M2C_FIELD(arg0, s32 *, 0x40) = arg1;
-        return ScrollBar_Resize(arg0, M2C_FIELD(arg0, s32 *, 0x4C));
+        ((ScrollBar *)arg0)->unk40 = arg1;
+        return ScrollBar_Resize(arg0, ((ScrollBar *)arg0)->unk4C);
     }
 }
 
@@ -519,17 +534,17 @@ void ScrollBar_SetLength(u8 *arg0, s32 arg1) {
     if (arg1 <= 0) {
         return;
     }
-    if (*(s32 *)(arg0 + 0x4C) == 0) {
-        s32 i = *(s32 *)(arg0 + 0x4C);
-        *(s32 *)(arg0 + 0x48) = arg1 - (((const E14D28 *)lbl_1_rodata_14D28)[i].w[3] + ((const E14D28 *)lbl_1_rodata_14D28)[i].w[11]);
+    if (((ScrollBar *)arg0)->unk4C == 0) {
+        s32 i = ((ScrollBar *)arg0)->unk4C;
+        ((ScrollBar *)arg0)->unk48 = arg1 - (((const E14D28 *)lbl_1_rodata_14D28)[i].w[3] + ((const E14D28 *)lbl_1_rodata_14D28)[i].w[11]);
     } else {
-        s32 i = *(s32 *)(arg0 + 0x4C);
-        *(s32 *)(arg0 + 0x48) = arg1 - (((const E14D28 *)lbl_1_rodata_14D28)[i].w[2] + ((const E14D28 *)lbl_1_rodata_14D28)[i].w[10]);
+        s32 i = ((ScrollBar *)arg0)->unk4C;
+        ((ScrollBar *)arg0)->unk48 = arg1 - (((const E14D28 *)lbl_1_rodata_14D28)[i].w[2] + ((const E14D28 *)lbl_1_rodata_14D28)[i].w[10]);
     }
     if (*(s32 *)(arg0 + 0x48) <= 0) {
         *(s32 *)(arg0 + 0x48) = 1;
     }
-    ScrollBar_Resize(arg0, *(s32 *)(arg0 + 0x4C));
+    ScrollBar_Resize(arg0, ((ScrollBar *)arg0)->unk4C);
 }
 
 extern void ButtonIcon_SetFrame(void *, s32);
@@ -539,25 +554,25 @@ extern void Surf_SetQuadRect(void *, s32, s16, s16, s16, s16);
 f32 Pane_SetX(void *);
 /* Puts the bar at a place across the screen. */
 f32 ScrollBar_SetPosX(void *arg0, f32 arg1) {
-    return Pane_SetX(M2C_FIELD(arg0, void **, 0x64));
+    return Pane_SetX(((ScrollBar *)arg0)->unk64);
 }
 
 f32 Pane_SetY(void *);
 /* Puts the bar at a height of the screen. */
 f32 ScrollBar_SetPosY(void *arg0, f32 arg1) {
-    return Pane_SetY(M2C_FIELD(arg0, void **, 0x64));
+    return Pane_SetY(((ScrollBar *)arg0)->unk64);
 }
 
 /* Puts the bar at a place of the screen. */
 void ScrollBar_SetPos(void *arg0, f32 arg1, f32 arg2) {
-    ((void (*)(void *, f32))Pane_SetX)(M2C_FIELD(arg0, void **, 0x64), arg1);
-    ((void (*)(void *, f32))Pane_SetY)(M2C_FIELD(arg0, void **, 0x64), arg2);
+    ((void (*)(void *, f32))Pane_SetX)(((ScrollBar *)arg0)->unk64, arg1);
+    ((void (*)(void *, f32))Pane_SetY)(((ScrollBar *)arg0)->unk64, arg2);
 }
 
 #pragma cplusplus on
 /* Shows or hides the bar. */
 extern "C" void ScrollBar_Show(u8 *arg0, s32 arg1) {
-    (*(CObj1BA8B4 **)(arg0 + 0x64))->vf10();
+    (((CObj1BA8B4 *)((ScrollBar *)arg0)->unk64))->vf10();
 }
 #pragma cplusplus reset
 
@@ -756,18 +771,26 @@ s32 ScrollBar_Resize(void *arg0, s32 dir) {
         ButtonIcon_SetFrame(arrow, 0);
     }
 }
+typedef struct TableSlide {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ u8 unk4;
+    /* 0005 */ u8 unk5;
+    /* 0006 */ u8 pad6[0x2E];
+    /* 0034 */ u8 obj34[0xC];
+    /* 0040 */ u8 obj40[0x4];
+} TableSlide;
 #pragma opt_propagation reset
 /* Sets up the movement of a big table with fixed headings: six parts, each with what it follows. */
 void *TableSlide_Create(void *a) {
     u8 *p;
     u8 *arg0 = a;
-    p = arg0 + 4;
+    p = (u8 *)&((TableSlide *)arg0)->unk4;
     *(void **)arg0 = ((u8 *)lbl_1_data_45568);
     do {
         TableSlide_InitPart(p);
         p += 8;
-    } while (p < arg0 + 0x34);
-    Slide_Create(arg0 + 0x40);
+    } while (p < ((TableSlide *)arg0)->obj34);
+    Slide_Create(((TableSlide *)arg0)->obj40);
     TableSlide_SetFixedAcross(arg0, 0, 1);
     TableSlide_SetFixedDown(arg0, 0, 1);
     TableSlide_SetFixedAcross(arg0, 1, 1);
@@ -786,9 +809,9 @@ void *TableSlide_Create(void *a) {
 
 /* Leaves one part of the table empty. */
 void TableSlide_InitPart(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, u8 *, 4) = 0;
-    M2C_FIELD(arg0, u8 *, 5) = 0;
+    ((TableSlide *)arg0)->unk0 = 0;
+    ((TableSlide *)arg0)->unk4 = 0;
+    ((TableSlide *)arg0)->unk5 = 0;
 }
 
 /* Sets whether the slide forgets its drawings when it ends. */
@@ -799,7 +822,7 @@ void Slide_SetForgetsAtEnd(void *arg0, s32 arg1) {
 /* Frees the movement of a table. */
 void *TableSlide_Destroy(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        Slide_Destroy((char *)arg0 + 0x40, -1);
+        Slide_Destroy(((TableSlide *)arg0)->obj40, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -827,7 +850,7 @@ extern "C" void TableSlide_ScrollAcross(fn_1_1BB2E8_cls *arg0, f32 arg1, f32 arg
     s32 i;
     arg0->sub.vf28();
     arg0->sub.vf10(__cvt_fp2unsigned(arg2), arg1, lbl_1_rodata_14DD0[0]);
-    p = (u8 *)arg0 + 4;
+    p = (u8 *)&((TableSlide *)arg0)->unk4;
     for (i = 0; i < 6; i++, p += 8) {
         if (*(s32 *)p != 0 && p[4] == 0) {
             arg0->sub.vf18(*(s32 *)p);

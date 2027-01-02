@@ -248,6 +248,55 @@ void SeasonTeamStatsMenu_New(void *arg0) {
     }
 }
 
+typedef struct SeasonTeamStatsMenu {
+    /* 0000 */ u8 pad0[0x2BA4];
+    /* 2BA4 */ s32 unk2BA4;
+    /* 2BA8 */ void *unk2BA8;
+    /* 2BAC */ s32 unk2BAC;
+    /* 2BB0 */ u8 pad2BB0[0x10];
+    /* 2BC0 */ u8 obj2BC0[0x10];
+    /* 2BD0 */ void *unk2BD0;
+    /* 2BD4 */ void *unk2BD4;
+    /* 2BD8 */ s32 unk2BD8;
+    /* 2BDC */ s32 unk2BDC;
+    /* 2BE0 */ u8 pad2BE0[0x4];
+    /* 2BE4 */ void *unk2BE4;
+    /* 2BE8 */ void *unk2BE8;
+    /* 2BEC */ void *unk2BEC;
+    /* 2BF0 */ void *unk2BF0;
+    /* 2BF4 */ void *unk2BF4;
+    /* 2BF8 */ void *unk2BF8;
+    /* 2BFC */ void *unk2BFC;
+    /* 2C00 */ void *unk2C00;
+    /* 2C04 */ void *unk2C04;
+    /* 2C08 */ void *unk2C08;
+    /* 2C0C */ void *unk2C0C;
+    /* 2C10 */ void *unk2C10;
+    /* 2C14 */ void *unk2C14;
+    /* 2C18 */ void *unk2C18;
+    /* 2C1C */ void *unk2C1C;
+    /* 2C20 */ void *unk2C20;
+    /* 2C24 */ void *unk2C24;
+    /* 2C28 */ void *unk2C28;
+    /* 2C2C */ void *unk2C2C;
+    /* 2C30 */ void *unk2C30;
+    /* 2C34 */ void *unk2C34;
+    /* 2C38 */ void *unk2C38;
+    /* 2C3C */ void *unk2C3C;
+    /* 2C40 */ u8 obj2C40[0x50];
+    /* 2C90 */ u8 obj2C90[0x3C];
+    /* 2CCC */ u8 obj2CCC[0x78];
+    /* 2D44 */ u8 obj2D44[0x14];
+    /* 2D58 */ u8 obj2D58[0x14];
+    /* 2D6C */ u8 obj2D6C[0x14];
+    /* 2D80 */ void *unk2D80;
+    /* 2D84 */ void *unk2D84;
+    /* 2D88 */ void *unk2D88;
+    /* 2D8C */ u8 obj2D8C[0x10];
+    /* 2D9C */ u8 obj2D9C[0x10];
+    /* 2DAC */ u8 obj2DAC[0x10];
+    /* 2DBC */ u8 obj2DBC[0x4];
+} SeasonTeamStatsMenu;
 /* Prepares the team statistics display. */
 void *SeasonTeamStatsMenu_Create(void *arg0) {
     s32 *p = (s32 *)arg0;
@@ -255,7 +304,7 @@ void *SeasonTeamStatsMenu_Create(void *arg0) {
     *(void **)arg0 = ((u8 *)lbl_1_data_1497F8);
     p[0x2BA4 / 4] = 0;
     p[0x2BA8 / 4] = 0;
-    Math_ClearVec4((u8 *)arg0 + 0x2BC0);
+    Math_ClearVec4(((SeasonTeamStatsMenu *)arg0)->obj2BC0);
     p[0x2BD0 / 4] = 0;
     p[0x2BD4 / 4] = 0;
     p[0x2BD8 / 4] = -1;
@@ -265,17 +314,17 @@ void *SeasonTeamStatsMenu_Create(void *arg0) {
     p[0x2D80 / 4] = 0;
     p[0x2D84 / 4] = 0;
     p[0x2D88 / 4] = 0;
-    memset((u8 *)arg0 + 0x2D9C, 0, 0x10);
-    memset((u8 *)arg0 + 0x2DAC, 0, 0x10);
-    memset((u8 *)arg0 + 0x2D8C, 0, 0x10);
-    memset((u8 *)arg0 + 0x2BE8, 0, 0x58);
-    memset((u8 *)arg0 + 0x2C40, 0, 0x50);
-    memset((u8 *)arg0 + 0x2C90, 0, 0x3C);
-    memset((u8 *)arg0 + 0x2CCC, 0, 0x78);
-    memset((u8 *)arg0 + 0x2D6C, 0, 0x14);
-    memset((u8 *)arg0 + 0x2D44, 0, 0x14);
-    memset((u8 *)arg0 + 0x2D58, 0, 0x14);
-    memset((u8 *)arg0 + 0x2DBC, 0, 0x14);
+    memset(((SeasonTeamStatsMenu *)arg0)->obj2D9C, 0, 0x10);
+    memset(((SeasonTeamStatsMenu *)arg0)->obj2DAC, 0, 0x10);
+    memset(((SeasonTeamStatsMenu *)arg0)->obj2D8C, 0, 0x10);
+    memset((u8 *)&((SeasonTeamStatsMenu *)arg0)->unk2BE8, 0, 0x58);
+    memset(((SeasonTeamStatsMenu *)arg0)->obj2C40, 0, 0x50);
+    memset(((SeasonTeamStatsMenu *)arg0)->obj2C90, 0, 0x3C);
+    memset(((SeasonTeamStatsMenu *)arg0)->obj2CCC, 0, 0x78);
+    memset(((SeasonTeamStatsMenu *)arg0)->obj2D6C, 0, 0x14);
+    memset(((SeasonTeamStatsMenu *)arg0)->obj2D44, 0, 0x14);
+    memset(((SeasonTeamStatsMenu *)arg0)->obj2D58, 0, 0x14);
+    memset(((SeasonTeamStatsMenu *)arg0)->obj2DBC, 0, 0x14);
     return arg0;
 }
 
@@ -393,25 +442,25 @@ extern "C" void SeasonTeamStatsMenu_Release(Self56AB60 *self) {
 /* Starts the entrance to the team statistics display. */
 extern "C" void SeasonTeamStatsMenu_StartEnter(void *arg0) {
     fn_1_14348(arg0);
-    (*(Unk56093C **)((u8 *)arg0 + 0x2BE4))->vf10(0);
+    (((Unk56093C *)((SeasonTeamStatsMenu *)arg0)->unk2BE4))->vf10(0);
 }
 
 #pragma cplusplus on
 extern "C" void SeasonTeamStatsMenu_Refresh(void *arg0) {
     SeasonScreen_Refresh(arg0);
-    (*(Unk56093C **)((u8 *)arg0 + 0x2BE4))->vf10(1);
+    (((Unk56093C *)((SeasonTeamStatsMenu *)arg0)->unk2BE4))->vf10(1);
 }
 
 /* Starts leaving the team statistics display. */
 extern "C" void SeasonTeamStatsMenu_StartLeave(void *arg0) {
     fn_1_17308(arg0);
-    (*(Unk56093C **)((u8 *)arg0 + 0x2BE4))->vf10(0);
+    (((Unk56093C *)((SeasonTeamStatsMenu *)arg0)->unk2BE4))->vf10(0);
 }
 
 #pragma cplusplus on
 /* Loads the resources for the team statistics screen. */
 extern "C" void SeasonTeamStatsMenu_RequestFiles(void *arg0) {
-    *(void **)((u8 *)arg0 + 0x2BD0) = Season_GetMode()->vf28();
+    ((SeasonTeamStatsMenu *)arg0)->unk2BD0 = Season_GetMode()->vf28();
     fn_1_230268(arg0);
     Scene_SetFiles(Scene_GetManager(), ((u8 *)lbl_1_rodata_39D88), 1);
     SeasonScreen_RequestCommonFiles(arg0);
@@ -461,10 +510,10 @@ extern "C" void Math_CopyVec4_F118(void *, const void *);
 extern "C" void SeasonTeamStatsMenu_Build(void *arg0) {
     SeasonScreen_Build(arg0);
     SeasonTeamStatsMenu_BuildStatisticsViews((Screen_56A988 *)arg0);
-    *(s32 *)((u8 *)arg0 + 0x2BD4) = *(s32 *)((u8 *)arg0 + 0x2BD0);
+    *(s32 *)((u8 *)&((SeasonTeamStatsMenu *)arg0)->unk2BD4) = *(s32 *)((u8 *)&((SeasonTeamStatsMenu *)arg0)->unk2BD0);
     if (Match_IsSeasonMode() != 0 || Match_IsLifeMode() != 0) {
         Screen_AddTitle(arg0, FILE_season_team_stats, titles56A988[0]);
-        *(void **)((u8 *)arg0 + 0x2BA8) = (void *)Season_CountTeams();
+        ((SeasonTeamStatsMenu *)arg0)->unk2BA8 = (void *)Season_CountTeams();
         SeasonTeamStatsMenu_FillTeamRecord(arg0);
         SeasonTeamStatsMenu_FillPitchingStats((Screen_56A988 *)arg0);
         SeasonTeamStatsMenu_FillFieldingStats((Screen_56A988 *)arg0);
@@ -488,9 +537,9 @@ extern "C" void SeasonTeamStatsMenu_Update(Ptmf444AF4 *arg0) {
 extern "C" void SeasonTeamStatsMenu_SetStep(void *arg0, s32 arg1) {
     Unk56B0D0 tbl;
     Unk55CDA8 sel;
-    M2C_FIELD(arg0, s32 *, 0x2BD8) = arg1;
+    ((SeasonTeamStatsMenu *)arg0)->unk2BD8 = arg1;
     tbl = (*(Unk56B0D0 *)lbl_1_rodata_39E18);
-    sel = tbl.e[M2C_FIELD(arg0, s32 *, 0x2BD8)];
+    sel = tbl.e[((SeasonTeamStatsMenu *)arg0)->unk2BD8];
     SeasonTeamStatsMenu_InstallStepMethod(arg0, &sel);
 }
 
@@ -505,42 +554,42 @@ extern "C" void SeasonTeamStatsMenu_HandleTabInput(void *self) {
     if (Input_IsLeftPressed(0)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
         if (Match_IsSeasonMode() || Match_IsLifeMode()) {
-            if (--*(s32 *)((u8 *)self + 0x2ba4) < 0) {
-                *(s32 *)((u8 *)self + 0x2ba4) = 3;
+            if (--((SeasonTeamStatsMenu *)self)->unk2BA4 < 0) {
+                ((SeasonTeamStatsMenu *)self)->unk2BA4 = 3;
             }
         } else {
             s32 v = 1;
-            if (*(s32 *)((u8 *)self + 0x2ba4) == 1) {
+            if (((SeasonTeamStatsMenu *)self)->unk2BA4 == 1) {
                 v = 2;
             }
-            *(s32 *)((u8 *)self + 0x2ba4) = v;
+            ((SeasonTeamStatsMenu *)self)->unk2BA4 = v;
         }
-        Pane_SetPos(*(void **)((u8 *)self + 0x2be4), ((void *(*)(void *))Pane_GetPos)(*(void **)((u8 *)self + 0x2d9c + *(s32 *)((u8 *)self + 0x2ba4) * 4)));
+        Pane_SetPos(((SeasonTeamStatsMenu *)self)->unk2BE4, ((void *(*)(void *))Pane_GetPos)(*(void **)((u8 *)self + 0x2d9c + ((SeasonTeamStatsMenu *)self)->unk2BA4 * 4)));
     } else if (Input_IsRightPressed(0)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
         if (Match_IsSeasonMode() || Match_IsLifeMode()) {
-            if (++*(s32 *)((u8 *)self + 0x2ba4) == 4) {
-                *(s32 *)((u8 *)self + 0x2ba4) = 0;
+            if (++((SeasonTeamStatsMenu *)self)->unk2BA4 == 4) {
+                ((SeasonTeamStatsMenu *)self)->unk2BA4 = 0;
             }
         } else {
             s32 v = 1;
-            if (*(s32 *)((u8 *)self + 0x2ba4) == 1) {
+            if (((SeasonTeamStatsMenu *)self)->unk2BA4 == 1) {
                 v = 2;
             }
-            *(s32 *)((u8 *)self + 0x2ba4) = v;
+            ((SeasonTeamStatsMenu *)self)->unk2BA4 = v;
         }
-        Pane_SetPos(*(void **)((u8 *)self + 0x2be4), ((void *(*)(void *))Pane_GetPos)(*(void **)((u8 *)self + 0x2d9c + *(s32 *)((u8 *)self + 0x2ba4) * 4)));
+        Pane_SetPos(((SeasonTeamStatsMenu *)self)->unk2BE4, ((void *(*)(void *))Pane_GetPos)(*(void **)((u8 *)self + 0x2d9c + ((SeasonTeamStatsMenu *)self)->unk2BA4 * 4)));
     } else if (Input_IsAcceptPressed(0)) {
-        if (*(s32 *)((u8 *)self + 0x2bdc) != *(s32 *)((u8 *)self + 0x2ba4)) {
+        if (((SeasonTeamStatsMenu *)self)->unk2BDC != ((SeasonTeamStatsMenu *)self)->unk2BA4) {
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
-            *(s32 *)((u8 *)self + 0x2bac) = 0;
+            ((SeasonTeamStatsMenu *)self)->unk2BAC = 0;
             ((u8 *)self)[0x2bb0] = 0;
             SeasonTeamStatsMenu_SetStep(self, 5);
         }
     } else if (Input_IsCancelPressed(0)) {
         SeasonTeamStatsMenu_SetStep(self, 7);
     }
-    if ((Match_IsSeasonMode() || Match_IsLifeMode()) && ((s32 (*)(void *))TeamPicker_HandleInput)(*(void **)((u8 *)self + 0x2d88))) {
+    if ((Match_IsSeasonMode() || Match_IsLifeMode()) && ((s32 (*)(void *))TeamPicker_HandleInput)(((SeasonTeamStatsMenu *)self)->unk2D88)) {
         SeasonTeamStatsMenu_SetStep(self, 6);
     }
 }
@@ -674,29 +723,29 @@ extern "C" s32 TeamRecord_GetWins(void *);
 /* Shows the club's win rate and results against other divisions and leagues. */
 void SeasonTeamStatsMenu_FillTeamRecord(void * self_) {
     u8 * self = (u8 *)self_;
-    ((s32 (*)(s32, s32, s32))NumberText_SetPercentage)((s32)(*(void **)(self + 0x2be8)), (s32)((u16)((s32 (*)(s32))TeamRecord_GetWinRate)((s32)(*(void **)(self + 0x2bd4)))), (s32)(0));
-    NumberText_SetValue(*(void **)(self + 0x2bec), TeamRecord_GetWins(*(void **)(self + 0x2bd4)), 1, 0);
-    NumberText_SetValue(*(void **)(self + 0x2bf0), TeamRecord_GetLosses((s32)(*(void **)(self + 0x2bd4))), 1, 0);
-    NumberText_SetValue(*(void **)(self + 0x2c00), TeamRecord_GetHomeWins((s32)(*(void **)(self + 0x2bd4))), 1, 0);
-    NumberText_SetValue(*(void **)(self + 0x2c04), TeamRecord_GetHomeLosses(*(void **)(self + 0x2bd4)), 1, 0);
-    NumberText_SetValue(*(void **)(self + 0x2c08), TeamRecord_GetRoadWins((s32)(*(void **)(self + 0x2bd4))), 1, 0);
-    NumberText_SetValue(*(void **)(self + 0x2c0c), TeamRecord_GetRoadLosses(*(void **)(self + 0x2bd4)), 1, 0);
-    NumberText_SetValue(*(void **)(self + 0x2c10), TeamStats_GetWinsVsEast(*(void **)(self + 0x2bd4)), 1, 0);
-    NumberText_SetValue(*(void **)(self + 0x2c14), TeamStats_GetLossesVsEast(*(void **)(self + 0x2bd4)), 1, 0);
-    NumberText_SetValue(*(void **)(self + 0x2c18), TeamStats_GetWinsVsCentral(*(void **)(self + 0x2bd4)), 1, 0);
-    NumberText_SetValue(*(void **)(self + 0x2c1c), TeamStats_GetLossesVsCentral(*(void **)(self + 0x2bd4)), 1, 0);
-    NumberText_SetValue(*(void **)(self + 0x2c20), TeamStats_GetWinsVsWest(*(void **)(self + 0x2bd4)), 1, 0);
-    NumberText_SetValue(*(void **)(self + 0x2c24), TeamStats_GetLossesVsWest(*(void **)(self + 0x2bd4)), 1, 0);
-    NumberText_SetValue(*(void **)(self + 0x2c28), TeamStats_GetWinsVsNational(*(void **)(self + 0x2bd4)), 1, 0);
-    NumberText_SetValue(*(void **)(self + 0x2c2c), TeamStats_GetLossesVsNational(*(void **)(self + 0x2bd4)), 1, 0);
-    NumberText_SetValue(*(void **)(self + 0x2c30), TeamStats_GetWinsVsAmerican(*(void **)(self + 0x2bd4)), 1, 0);
-    NumberText_SetValue(*(void **)(self + 0x2c34), TeamStats_GetLossesVsAmerican(*(void **)(self + 0x2bd4)), 1, 0);
-    NumberText_SetValue(*(void **)(self + 0x2c38), TeamRecord_CountLast10Wins(*(void **)(self + 0x2bd4)), 1, 0);
-    NumberText_SetValue(*(void **)(self + 0x2c3c), TeamRecord_CountLast10Losses(*(void **)(self + 0x2bd4)), 1, 0);
-    NumberText_SetValue(*(void **)(self + 0x2bf4), TeamRecord_GetLongestWinStreak(*(void **)(self + 0x2bd4)), 1, 0);
-    NumberText_SetValue(*(void **)(self + 0x2bf8), TeamRecord_GetLongestLossStreak(*(void **)(self + 0x2bd4)), 1, 0);
-    NumberText_SetValue(*(void **)(self + 0x2bfc), 0xa2 - TeamRecord_GetGamesPlayed((s32)(*(void **)(self + 0x2bd4))), 1, 0);
-    *(s32 *)(self + 0x2bdc) = 0;
+    ((s32 (*)(s32, s32, s32))NumberText_SetPercentage)((s32)(((SeasonTeamStatsMenu *)self)->unk2BE8), (s32)((u16)((s32 (*)(s32))TeamRecord_GetWinRate)((s32)(((SeasonTeamStatsMenu *)self)->unk2BD4))), (s32)(0));
+    NumberText_SetValue(((SeasonTeamStatsMenu *)self)->unk2BEC, TeamRecord_GetWins(((SeasonTeamStatsMenu *)self)->unk2BD4), 1, 0);
+    NumberText_SetValue(((SeasonTeamStatsMenu *)self)->unk2BF0, TeamRecord_GetLosses((s32)(((SeasonTeamStatsMenu *)self)->unk2BD4)), 1, 0);
+    NumberText_SetValue(((SeasonTeamStatsMenu *)self)->unk2C00, TeamRecord_GetHomeWins((s32)(((SeasonTeamStatsMenu *)self)->unk2BD4)), 1, 0);
+    NumberText_SetValue(((SeasonTeamStatsMenu *)self)->unk2C04, TeamRecord_GetHomeLosses(((SeasonTeamStatsMenu *)self)->unk2BD4), 1, 0);
+    NumberText_SetValue(((SeasonTeamStatsMenu *)self)->unk2C08, TeamRecord_GetRoadWins((s32)(((SeasonTeamStatsMenu *)self)->unk2BD4)), 1, 0);
+    NumberText_SetValue(((SeasonTeamStatsMenu *)self)->unk2C0C, TeamRecord_GetRoadLosses(((SeasonTeamStatsMenu *)self)->unk2BD4), 1, 0);
+    NumberText_SetValue(((SeasonTeamStatsMenu *)self)->unk2C10, TeamStats_GetWinsVsEast(((SeasonTeamStatsMenu *)self)->unk2BD4), 1, 0);
+    NumberText_SetValue(((SeasonTeamStatsMenu *)self)->unk2C14, TeamStats_GetLossesVsEast(((SeasonTeamStatsMenu *)self)->unk2BD4), 1, 0);
+    NumberText_SetValue(((SeasonTeamStatsMenu *)self)->unk2C18, TeamStats_GetWinsVsCentral(((SeasonTeamStatsMenu *)self)->unk2BD4), 1, 0);
+    NumberText_SetValue(((SeasonTeamStatsMenu *)self)->unk2C1C, TeamStats_GetLossesVsCentral(((SeasonTeamStatsMenu *)self)->unk2BD4), 1, 0);
+    NumberText_SetValue(((SeasonTeamStatsMenu *)self)->unk2C20, TeamStats_GetWinsVsWest(((SeasonTeamStatsMenu *)self)->unk2BD4), 1, 0);
+    NumberText_SetValue(((SeasonTeamStatsMenu *)self)->unk2C24, TeamStats_GetLossesVsWest(((SeasonTeamStatsMenu *)self)->unk2BD4), 1, 0);
+    NumberText_SetValue(((SeasonTeamStatsMenu *)self)->unk2C28, TeamStats_GetWinsVsNational(((SeasonTeamStatsMenu *)self)->unk2BD4), 1, 0);
+    NumberText_SetValue(((SeasonTeamStatsMenu *)self)->unk2C2C, TeamStats_GetLossesVsNational(((SeasonTeamStatsMenu *)self)->unk2BD4), 1, 0);
+    NumberText_SetValue(((SeasonTeamStatsMenu *)self)->unk2C30, TeamStats_GetWinsVsAmerican(((SeasonTeamStatsMenu *)self)->unk2BD4), 1, 0);
+    NumberText_SetValue(((SeasonTeamStatsMenu *)self)->unk2C34, TeamStats_GetLossesVsAmerican(((SeasonTeamStatsMenu *)self)->unk2BD4), 1, 0);
+    NumberText_SetValue(((SeasonTeamStatsMenu *)self)->unk2C38, TeamRecord_CountLast10Wins(((SeasonTeamStatsMenu *)self)->unk2BD4), 1, 0);
+    NumberText_SetValue(((SeasonTeamStatsMenu *)self)->unk2C3C, TeamRecord_CountLast10Losses(((SeasonTeamStatsMenu *)self)->unk2BD4), 1, 0);
+    NumberText_SetValue(((SeasonTeamStatsMenu *)self)->unk2BF4, TeamRecord_GetLongestWinStreak(((SeasonTeamStatsMenu *)self)->unk2BD4), 1, 0);
+    NumberText_SetValue(((SeasonTeamStatsMenu *)self)->unk2BF8, TeamRecord_GetLongestLossStreak(((SeasonTeamStatsMenu *)self)->unk2BD4), 1, 0);
+    NumberText_SetValue(((SeasonTeamStatsMenu *)self)->unk2BFC, 0xa2 - TeamRecord_GetGamesPlayed((s32)(((SeasonTeamStatsMenu *)self)->unk2BD4)), 1, 0);
+    ((SeasonTeamStatsMenu *)self)->unk2BDC = 0;
     SeasonTeamStatsMenu_SetStep(self, 4);
 }
 #pragma dont_inline reset
@@ -896,7 +945,7 @@ void SeasonTeamStatsMenu_FillMonthlyResults(void * self_) {
     ((void (*)(void *, u16, s32))NumberText_SetPercentage)(S(0x2d38), ((s32 (*)(s32, s32))TeamMonth_GetWinRate)((s32)(L), (s32)(9)), 0);
     ((s32 (*)(s32, s32, s32, s32))NumberText_SetValue)((s32)(S(0x2d3c)), (s32)(((s32 (*)(s32, s32))TeamMonth_GetRuns)((s32)(L), (s32)(9))), (s32)(1), (s32)(0));
     ((s32 (*)(s32, s32, s32, s32))NumberText_SetValue)((s32)(S(0x2d40)), (s32)(((s32 (*)(s32, s32))TeamMonth_GetRunsAllowed)((s32)(L), (s32)(9))), (s32)(1), (s32)(0));
-    *(s32 *)(self + 0x2bdc) = 3;
+    ((SeasonTeamStatsMenu *)self)->unk2BDC = 3;
     SeasonTeamStatsMenu_SetStep(self, 4);
 }
 #undef S
@@ -906,14 +955,14 @@ void SeasonTeamStatsMenu_FillMonthlyResults(void * self_) {
 /* Refreshes the statistics once the team selector stops. */
 extern "C" void SeasonTeamStatsMenu_FinishTeamChange(void *arg0) {
     s32 n;
-    if (TeamPicker_IsMoving(*(void **)((u8 *)arg0 + 0x2D88)) == 0) {
-        n = SeasonTeamPicker_GetTeam(*(void **)((u8 *)arg0 + 0x2D88));
-        if (n < *(s32 *)((u8 *)arg0 + 0x2BA8)) {
-            *(s32 *)((u8 *)arg0 + 0x2BD4) = n;
+    if (TeamPicker_IsMoving(((SeasonTeamStatsMenu *)arg0)->unk2D88) == 0) {
+        n = SeasonTeamPicker_GetTeam(((SeasonTeamStatsMenu *)arg0)->unk2D88);
+        if (n < *(s32 *)((u8 *)&((SeasonTeamStatsMenu *)arg0)->unk2BA8)) {
+            *(s32 *)((u8 *)&((SeasonTeamStatsMenu *)arg0)->unk2BD4) = n;
         }
-        SeasonTeamWordmark_SetTeam(*(void **)((u8 *)arg0 + 0x2D80), *(s32 *)((u8 *)arg0 + 0x2BD4), 0);
-        SeasonTeamWordmark_SetTeam(*(void **)((u8 *)arg0 + 0x2D84), *(s32 *)((u8 *)arg0 + 0x2BD4), 0);
-        ((void (*)(void *, s32))SeasonTeamStatsMenu_SetStep)(arg0, *(s32 *)((u8 *)arg0 + 0x2BDC));
+        SeasonTeamWordmark_SetTeam(((SeasonTeamStatsMenu *)arg0)->unk2D80, *(s32 *)((u8 *)&((SeasonTeamStatsMenu *)arg0)->unk2BD4), 0);
+        SeasonTeamWordmark_SetTeam(((SeasonTeamStatsMenu *)arg0)->unk2D84, *(s32 *)((u8 *)&((SeasonTeamStatsMenu *)arg0)->unk2BD4), 0);
+        ((void (*)(void *, s32))SeasonTeamStatsMenu_SetStep)(arg0, ((SeasonTeamStatsMenu *)arg0)->unk2BDC);
     }
 }
 

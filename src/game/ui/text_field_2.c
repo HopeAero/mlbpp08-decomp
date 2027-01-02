@@ -703,6 +703,10 @@ int Voice_IsListC(u32 x) {
     return r;
 }
 
+typedef struct Voice {
+    /* 0000 */ u8 pad0[0x1231];
+    /* 1231 */ u8 obj1231[0x4];
+} Voice;
 /* Finds another recording of a player's name so that it does not always sound the same. */
 s32 Voice_GetNameVariant(s32 x, int flag) {
     int inRange;
@@ -711,7 +715,7 @@ s32 Voice_GetNameVariant(s32 x, int flag) {
     inRange = 0;
     if ((0x8802U < x && x < 0x8DF6U) || (0x11002U < x && x < 0x115F6U)) inRange = 1;
     if (inRange) {
-        if (flag != 0) r = x + 0x1231;
+        if (flag != 0) r = (s32)((Voice *)x)->obj1231;
         else r = Voice_GetMainName(x) + 0xE3E;
     }
     return r;

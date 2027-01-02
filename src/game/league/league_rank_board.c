@@ -29,7 +29,8 @@ typedef struct LeagueRankBoard {
     u8 pad0[0xDC];
     /* 0DC */ void *panel;
     /* 0E0 */ void *unkE0;
-    u8 padE4[0x12C];
+    /* 00E4 */ u8 objE4[0x4];
+    /* 00E8 */ u8 padE8[0x128];
 } LeagueRankBoard;
 extern u32 lbl_1_data_12A150[];
 extern void Window_AddPicture(void *, s32, u32, s32, u32);
@@ -725,7 +726,7 @@ void *LeagueRankBoard_Create(void *arg0) {
     *(void **)arg0 = ((u8 *)lbl_1_data_12B3D0);
     M2C_FIELD(arg0, s32 *, 0xDC) = 0;
     M2C_FIELD(arg0, s32 *, 0xE0) = 0;
-    LeagueRankRowList_Create((u8 *)arg0 + 0xE4);
+    LeagueRankRowList_Create(((LeagueRankBoard *)arg0)->objE4);
     return arg0;
 }
 
@@ -750,22 +751,22 @@ void *LeagueRankRowList_Destroy(register void *arg0, register int arg1) {
 extern "C" void *LeagueRankBoard_Destroy(void *arg0, s32 arg1) {
     u8 *self = (u8 *)arg0;
     if (arg0 != 0) {
-        Obj3979C4 *p = *(Obj3979C4 **)(self + 0xDC);
+        Obj3979C4 *p = ((Obj3979C4 *)((LeagueRankBoard *)self)->panel);
         *(void **)self = ((u8 *)lbl_1_data_12B3D0);
         if (p != 0) {
             if (p != 0) {
                 p->v08(1);
             }
-            *(void **)(self + 0xDC) = 0;
+            ((LeagueRankBoard *)self)->panel = 0;
         }
-        Obj3979C4 *q = *(Obj3979C4 **)(self + 0xE0);
+        Obj3979C4 *q = ((Obj3979C4 *)((LeagueRankBoard *)self)->unkE0);
         if (q != 0) {
             if (q != 0) {
                 q->v08(1);
             }
-            *(void **)(self + 0xE0) = 0;
+            ((LeagueRankBoard *)self)->unkE0 = 0;
         }
-        LeagueRankRowList_Destroy(self + 0xE4, -1);
+        LeagueRankRowList_Destroy(((LeagueRankBoard *)self)->objE4, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -799,16 +800,16 @@ extern "C" void LeagueRankBoard_AddRow(void *arg0, void *arg1) {
     s32 idx;
     s32 y;
     f32 h;
-    idx = LeagueRankRowList_GetCount((int *)(self + 0xE4));
+    idx = LeagueRankRowList_GetCount((int *)(((LeagueRankBoard *)self)->objE4));
     Screen_MoveNode(arg1, self, -1);
     SeasonLayout_GetPicturePosition(str, FILE_league_main, rowPos3A0[idx]);
     ((void (*)(void *, void *))Pane_SetPos)(arg1, str);
-    ((void (*)(void *, void *))LeagueRankRowList_Add)(self + 0xE4, &arg1);
+    ((void (*)(void *, void *))LeagueRankRowList_Add)(((LeagueRankBoard *)self)->objE4, &arg1);
     Pane_GetWorldPos(pos, arg1);
     h = pos[1];
     y = (s32)(56.0f + h);
-    Pane_GetWorldPos(size, *(void **)(self + 0xDC));
-    (*(VPos3A0824B **)(self + 0xDC))->vf44((f32)(y + 9) - size[1], size[1]);
+    Pane_GetWorldPos(size, ((LeagueRankBoard *)self)->panel);
+    (((VPos3A0824B *)((LeagueRankBoard *)self)->panel))->vf44((f32)(y + 9) - size[1], size[1]);
 }
 #pragma cplusplus reset
 
@@ -829,9 +830,9 @@ extern "C" void LeagueRankBoard_BuildParts(void *arg0) {
     f32 v[4] __attribute__((aligned(16)));
     void *h;
     Obj3A09 *o = (Obj3A09 *)Screen_CreatePanel(self, 0);
-    *(Obj3A09 **)((u8 *)self + 0xDC) = o;
+    *(Obj3A09 **)((u8 *)&((LeagueRankBoard *)self)->panel) = o;
     Pane_SetRoot(o, 0);
-    (*(Obj3A09 **)((u8 *)self + 0xDC))->v3C(182.0f, 339.0f);
+    (((Obj3A09 *)((LeagueRankBoard *)self)->panel))->v3C(182.0f, 339.0f);
     Panel_SetPalette(self->panel, 3);
     h = Picture_AddFromFile(self, FILE_league_com, baseTex3A0, 0);
     self->unkE0 = h;
@@ -843,15 +844,29 @@ extern "C" void LeagueRankBoard_BuildParts(void *arg0) {
 extern void *lbl_1_data_12B390[];
 extern "C" void *LeagueRankRow_Create(void *arg0);
 class Obj3A0B { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void vf20(s32, s32); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void vf3C(); };
+typedef struct LeagueRankRow {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ s32 unkDC;
+    /* 00E0 */ VDel5557D4 *unkE0;
+    /* 00E4 */ VDel5557D4 *unkE4;
+    /* 00E8 */ Obj3A1048 *unkE8;
+    /* 00EC */ Obj3A1048 *unkEC;
+    /* 00F0 */ VDel5557D4 *unkF0;
+    /* 00F4 */ Obj3A1048 *unkF4;
+    /* 00F8 */ s32 unkF8;
+    /* 00FC */ s32 *unkFC;
+    /* 0100 */ u8 pad100[0x28];
+    /* 0128 */ u8 obj128[0x4];
+} LeagueRankRow;
 extern "C" void *LeagueRankRow_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_12B390);
-    *(s32 *)((u8 *)arg0 + 0xE0) = 0;
-    *(s32 *)((u8 *)arg0 + 0xE4) = 0;
-    *(s32 *)((u8 *)arg0 + 0xE8) = 0;
-    *(s32 *)((u8 *)arg0 + 0xEC) = 0;
-    *(s32 *)((u8 *)arg0 + 0xF0) = 0;
-    *(s32 *)((u8 *)arg0 + 0xF4) = 0;
+    *(s32 *)((u8 *)&((LeagueRankRow *)arg0)->unkE0) = 0;
+    *(s32 *)((u8 *)&((LeagueRankRow *)arg0)->unkE4) = 0;
+    *(s32 *)((u8 *)&((LeagueRankRow *)arg0)->unkE8) = 0;
+    *(s32 *)((u8 *)&((LeagueRankRow *)arg0)->unkEC) = 0;
+    *(s32 *)((u8 *)&((LeagueRankRow *)arg0)->unkF0) = 0;
+    *(s32 *)((u8 *)&((LeagueRankRow *)arg0)->unkF4) = 0;
     return arg0;
 }
 
@@ -859,47 +874,47 @@ extern "C" void *LeagueRankRow_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VDel5557D4 *o;
         *(void **)arg0 = ((u8 *)lbl_1_data_12B390);
-        o = *(VDel5557D4 **)((char *)arg0 + 0xE0);
+        o = ((LeagueRankRow *)arg0)->unkE0;
         if (o != 0) {
             if (o != 0) {
                 o->vf08(1);
             }
-            *(VDel5557D4 **)((char *)arg0 + 0xE0) = 0;
+            ((LeagueRankRow *)arg0)->unkE0 = 0;
         }
-        o = *(VDel5557D4 **)((char *)arg0 + 0xE4);
+        o = ((LeagueRankRow *)arg0)->unkE4;
         if (o != 0) {
             if (o != 0) {
                 o->vf08(1);
             }
-            *(VDel5557D4 **)((char *)arg0 + 0xE4) = 0;
+            ((LeagueRankRow *)arg0)->unkE4 = 0;
         }
-        o = *(VDel5557D4 **)((char *)arg0 + 0xE8);
+        o = ((VDel5557D4 *)((LeagueRankRow *)arg0)->unkE8);
         if (o != 0) {
             if (o != 0) {
                 o->vf08(1);
             }
-            *(VDel5557D4 **)((char *)arg0 + 0xE8) = 0;
+            *(VDel5557D4 **)((u8 *)&((LeagueRankRow *)arg0)->unkE8) = 0;
         }
-        o = *(VDel5557D4 **)((char *)arg0 + 0xEC);
+        o = ((VDel5557D4 *)((LeagueRankRow *)arg0)->unkEC);
         if (o != 0) {
             if (o != 0) {
                 o->vf08(1);
             }
-            *(VDel5557D4 **)((char *)arg0 + 0xEC) = 0;
+            *(VDel5557D4 **)((u8 *)&((LeagueRankRow *)arg0)->unkEC) = 0;
         }
-        o = *(VDel5557D4 **)((char *)arg0 + 0xF0);
+        o = ((LeagueRankRow *)arg0)->unkF0;
         if (o != 0) {
             if (o != 0) {
                 o->vf08(1);
             }
-            *(VDel5557D4 **)((char *)arg0 + 0xF0) = 0;
+            ((LeagueRankRow *)arg0)->unkF0 = 0;
         }
-        o = *(VDel5557D4 **)((char *)arg0 + 0xF4);
+        o = ((VDel5557D4 *)((LeagueRankRow *)arg0)->unkF4);
         if (o != 0) {
             if (o != 0) {
                 o->vf08(1);
             }
-            *(VDel5557D4 **)((char *)arg0 + 0xF4) = 0;
+            *(VDel5557D4 **)((u8 *)&((LeagueRankRow *)arg0)->unkF4) = 0;
         }
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -965,37 +980,37 @@ extern s32 lbl_1_data_12B378[6];
 #pragma use_lmw_stmw on
 extern "C" void LeagueRankRow_LoadPalettes(u8 *arg0) {
     s32 *a = (s32 *)arg0;
-    s32 *b = (s32 *)(arg0 + 0x128);
+    s32 *b = (s32 *)(((LeagueRankRow *)arg0)->obj128);
     u8 *q = arg0;
     s32 i;
     for (i = 0; i < 6; i++) {
         a[0x4A] = (s32)FileData_LoadPalette(FILE_league_com, lbl_1_data_12B378[i]);
         a++;
-        *(s32 **)(q + 0xFC) = b;
+        ((LeagueRankRow *)q)->unkFC = b;
         b++;
-        *(s32 *)(q + 0xF8) = 1;
+        ((LeagueRankRow *)q)->unkF8 = 1;
         q += 8;
     }
 }
 
 extern "C" void LeagueRankRow_SetTeam(u8 *arg0, s32 arg1) {
-    SeasonTeamCell_SetTeam(*(void **)(arg0 + 0xf0), arg1, 2, 0);
+    SeasonTeamCell_SetTeam(((void *)((LeagueRankRow *)arg0)->unkF0), arg1, 2, 0);
 }
 
 extern "C" void LeagueRankRow_SetPlace(u8 *arg0, s32 arg1) {
     u8 v[16] __attribute__((aligned(16)));
-    Picture_Load(*(void **)(arg0 + 0xE4), FILE_league_com, frameTex3A0[arg1 - 1]);
+    Picture_Load(((void *)((LeagueRankRow *)arg0)->unkE4), FILE_league_com, frameTex3A0[arg1 - 1]);
     SeasonLayout_GetPicturePosition(v, FILE_league_main, framePos3A0);
-    Pane_SetPos(*(void **)(arg0 + 0xE4), v);
-    Picture_SetPalettes(*(void **)(arg0 + 0xE0), arg0 + (arg1 - 1) * 8 + 0xF8);
-    *(s32 *)(arg0 + 0xDC) = arg1;
+    Pane_SetPos(((void *)((LeagueRankRow *)arg0)->unkE4), v);
+    Picture_SetPalettes(((void *)((LeagueRankRow *)arg0)->unkE0), arg0 + (arg1 - 1) * 8 + 0xF8);
+    ((LeagueRankRow *)arg0)->unkDC = arg1;
 }
 
 extern "C" void LeagueRankRow_ShowGamesBehind(char *arg0, f32 arg1) {
-    (*(Obj3A1048 **)(arg0 + 0xf4))->vf10(1);
-    NumberText_SetDecimalOrBlank(*(void **)(arg0 + 0xf4), 1, arg1);
-    (*(Obj3A1048 **)(arg0 + 0xe8))->vf10(0);
-    (*(Obj3A1048 **)(arg0 + 0xec))->vf10(0);
+    (((LeagueRankRow *)arg0)->unkF4)->vf10(1);
+    NumberText_SetDecimalOrBlank(((void *)((LeagueRankRow *)arg0)->unkF4), 1, arg1);
+    (((LeagueRankRow *)arg0)->unkE8)->vf10(0);
+    (((LeagueRankRow *)arg0)->unkEC)->vf10(0);
 }
 #pragma cplusplus reset
 
@@ -1003,31 +1018,40 @@ extern "C" void LeagueRankRow_ShowGamesBehind(char *arg0, f32 arg1) {
 
 #pragma cplusplus on
 extern "C" void LeagueRankRow_ShowMagicNumber(char *arg0, s32 arg1) {
-    (*(Obj3A1048 **)(arg0 + 0xf4))->vf10(1);
-    (*(Obj3A1048 **)(arg0 + 0xe8))->vf10(1);
-    NumberText_SetValue((void *)(*(s32 *)(arg0 + 0xf4)), arg1, 1, 0);
-    (*(Obj3A1048 **)(arg0 + 0xec))->vf10(0);
+    (((LeagueRankRow *)arg0)->unkF4)->vf10(1);
+    (((LeagueRankRow *)arg0)->unkE8)->vf10(1);
+    NumberText_SetValue((void *)(*(s32 *)((u8 *)&((LeagueRankRow *)arg0)->unkF4)), arg1, 1, 0);
+    (((LeagueRankRow *)arg0)->unkEC)->vf10(0);
 }
 #pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void LeagueRankRow_ShowClinched(char *arg0) {
-    (*(Obj3A1048 **)(arg0 + 0xec))->vf10(1);
-    (*(Obj3A1048 **)(arg0 + 0xf4))->vf10(0);
-    (*(Obj3A1048 **)(arg0 + 0xe8))->vf10(0);
+    (((LeagueRankRow *)arg0)->unkEC)->vf10(1);
+    (((LeagueRankRow *)arg0)->unkF4)->vf10(0);
+    (((LeagueRankRow *)arg0)->unkE8)->vf10(0);
 }
 #pragma cplusplus reset
 
 extern void *lbl_1_data_12B41C[];
 void *LeagueRankRowStore_Create(void *);
 void LeagueRankRowChunk_Create(void *);
+typedef struct LeagueRankRowStore {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ u8 obj10[0x4];
+    /* 0014 */ void *unk14;
+    /* 0018 */ void *unk18;
+} LeagueRankRowStore;
 void *LeagueRankRowStore_Create(void *arg0) {
     u32 *fields = (u32 *)arg0;
     fields[0] = (u32)((u8 *)lbl_1_data_12B41C);
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    LeagueRankRowChunk_Create((char *)arg0 + 0x10);
+    LeagueRankRowChunk_Create(((LeagueRankRowStore *)arg0)->obj10);
     return arg0;
 }
 
@@ -1037,9 +1061,9 @@ void *LeagueRankRowStore_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_12B41C);
         LeagueRankRowStore_Clear(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        LeagueRankRowChunk_Destroy((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((LeagueRankRowStore *)arg0)->unk18) + 4) = 0;
+        *(int *)((u8 *)&((LeagueRankRowStore *)arg0)->unk18) = 0;
+        LeagueRankRowChunk_Destroy(((LeagueRankRowStore *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -1064,17 +1088,17 @@ int LeagueRankRowStore_GetCount(int* arg0) { return arg0[1]; }
 #pragma cplusplus on
 extern "C" int LeagueRankRowStore_Clear(void *arg0) {
     Obj3A11 *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(Obj3A11 **)((char *)arg0 + 0x14);
+    *(s32 *)(((char *)((LeagueRankRowStore *)arg0)->unk18) + 4) = 0;
+    *(s32 *)((u8 *)&((LeagueRankRowStore *)arg0)->unk18) = 0;
+    p = ((Obj3A11 *)((LeagueRankRowStore *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((LeagueRankRowStore *)arg0)->unk18 = ((LeagueRankRowStore *)arg0)->obj10;
+    ((LeagueRankRowStore *)arg0)->unk14 = ((LeagueRankRowStore *)arg0)->obj10;
+    ((LeagueRankRowStore *)arg0)->unk4 = 0;
+    ((LeagueRankRowStore *)arg0)->unk8 = 1;
+    ((LeagueRankRowStore *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -1086,12 +1110,12 @@ int LeagueRankRowStore_AddChunk(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)node + 8) = ((LeagueRankRowStore *)arg0)->unk18;
+    *(void **)((char *)node + 4) = ((LeagueRankRowStore *)arg0)->obj10;
+    *(void **)((char *)((LeagueRankRowStore *)arg0)->unk18 + 4) = node;
+    ((LeagueRankRowStore *)arg0)->unk18 = node;
+    ((LeagueRankRowStore *)arg0)->unk8 += 1;
+    ((LeagueRankRowStore *)arg0)->unkC = 0;
     return 1;
 }
 

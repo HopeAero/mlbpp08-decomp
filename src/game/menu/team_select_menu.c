@@ -84,15 +84,63 @@ typedef struct TeamSelectMenu {
     u8 pad2975[0xA1B];
     /* 03390 */ s16 unk3390;
     /* 03392 */ s16 unk3392;
-    u8 pad3394[0x31C];
+    /* 3394 */ u8 pad3394[0x70];
+    /* 3404 */ u32 unk3404;
+    /* 3408 */ u8 pad3408[0x9C];
+    /* 34A4 */ void *unk34A4;
+    /* 34A8 */ u8 pad34A8[0x8];
+    /* 34B0 */ u8 obj34B0[0x100];
+    /* 35B0 */ u8 obj35B0[0x100];
     /* 036B0 */ void *unk36B0;
     /* 036B4 */ void *unk36B4;
-    u8 pad36B8[0xB48];
+    /* 36B8 */ u8 pad36B8[0x8];
+    /* 36C0 */ u8 obj36C0[0x100];
+    /* 37C0 */ u8 obj37C0[0x110];
+    /* 38D0 */ u8 obj38D0[0x100];
+    /* 39D0 */ u8 obj39D0[0x100];
+    /* 3AD0 */ u8 obj3AD0[0x100];
+    /* 3BD0 */ u8 obj3BD0[0x108];
+    /* 3CD8 */ u8 obj3CD8[0x18];
+    /* 3CF0 */ u8 obj3CF0[0x100];
+    /* 3DF0 */ u8 obj3DF0[0x100];
+    /* 3EF0 */ void *unk3EF0;
+    /* 3EF4 */ u8 pad3EF4[0xC];
+    /* 3F00 */ u8 obj3F00[0x100];
+    /* 4000 */ void *unk4000;
+    /* 4004 */ u8 pad4004[0xC];
+    /* 4010 */ u8 obj4010[0x100];
+    /* 4110 */ u8 obj4110[0xF0];
     /* 04200 */ void *unk4200;
-    u8 pad4204[0x184];
+    /* 4204 */ void *unk4204;
+    /* 4208 */ u8 pad4208[0x8];
+    /* 4210 */ u8 obj4210[0x178];
     /* 04388 */ void *unk4388;
     /* 0438C */ void *unk438C;
-    u8 pad4390[0x8618];
+    /* 4390 */ u8 pad4390[0x210];
+    /* 45A0 */ u8 obj45A0[0x1050];
+    /* 55F0 */ u8 obj55F0[0x20];
+    /* 5610 */ u8 obj5610[0x100];
+    /* 5710 */ u8 obj5710[0x2C0];
+    /* 59D0 */ u8 obj59D0[0xE0];
+    /* 5AB0 */ u8 obj5AB0[0xE0];
+    /* 5B90 */ u8 obj5B90[0xE0];
+    /* 5C70 */ u8 obj5C70[0xE0];
+    /* 5D50 */ u8 obj5D50[0x100];
+    /* 5E50 */ u8 obj5E50[0x2C0];
+    /* 6110 */ u8 obj6110[0x100];
+    /* 6210 */ u8 obj6210[0x2C0];
+    /* 64D0 */ u8 obj64D0[0x40];
+    /* 6510 */ u8 obj6510[0x40];
+    /* 6550 */ u8 obj6550[0x20];
+    /* 6570 */ u8 obj6570[0x40];
+    /* 65B0 */ u8 obj65B0[0x20];
+    /* 65D0 */ u8 obj65D0[0x40];
+    /* 6610 */ u8 obj6610[0x40];
+    /* 6650 */ u8 obj6650[0x1990];
+    /* 7FE0 */ u8 obj7FE0[0x1C20];
+    /* 9C00 */ u8 obj9C00[0x1C20];
+    /* B820 */ u8 objB820[0x8C0];
+    /* C0E0 */ u8 objC0E0[0x8C8];
     /* 0C9A8 */ void *unkC9A8;
     /* 0C9AC */ void *unkC9AC;
     u8 padC9B0[0x82C0];
@@ -792,40 +840,40 @@ void *TeamSelectMenu_Create(Screen7606 *self) {
     __construct_array(self->signB, Picture_Create, Picture_Destroy, 0x100, 2);
     __construct_array(self->signC, Picture_Create, Picture_Destroy, 0x100, 2);
     __construct_array(self->signD, Picture_Create, Picture_Destroy, 0x100, 2);
-    *(void **)(arg0 + 0x3EF0) = 0;
-    ((void * (*)(void *))Picture_Create)(arg0 + 0x3F00);
-    *(void **)(arg0 + 0x4000) = 0;
-    ((void * (*)(void *))Picture_Create)(arg0 + 0x4010);
-    Node3D_Init(arg0 + 0x4110);
+    ((TeamSelectMenu *)arg0)->unk3EF0 = 0;
+    ((void * (*)(void *))Picture_Create)(((TeamSelectMenu *)arg0)->obj3F00);
+    ((TeamSelectMenu *)arg0)->unk4000 = 0;
+    ((void * (*)(void *))Picture_Create)(((TeamSelectMenu *)arg0)->obj4010);
+    Node3D_Init(((TeamSelectMenu *)arg0)->obj4110);
     self->w4200 = 0;
     self->w4204 = 0;
-    ((void * (*)(void *))Picture_Create)(arg0 + 0x4210);
+    ((void * (*)(void *))Picture_Create)(((TeamSelectMenu *)arg0)->obj4210);
     __construct_array(self->base, Picture_Create, Picture_Destroy, 0x100, 2);
     __construct_array(self->panel, Picture_Create, Picture_Destroy, 0x100, 2);
     __construct_array(self->icon, Picture_Create, Picture_Destroy, 0x100, 8);
     __construct_array(self->w4FD0, Picture_Create, Picture_Destroy, 0x100, 2);
     __construct_array(self->w51D0, Picture_Create, Picture_Destroy, 0x100, 2);
     __construct_array(self->w53F0, Picture_Create, Picture_Destroy, 0x100, 2);
-    SlideGroup_Create(arg0 + 0x55F0);
-    Scene_Init(arg0 + 0x5610);
-    Camera_Create(arg0 + 0x5710);
-    Pane_Create(arg0 + 0x59D0);
-    Pane_Create(arg0 + 0x5AB0);
-    Pane_Create(arg0 + 0x5B90);
-    Pane_Create(arg0 + 0x5C70);
-    Scene_Init(arg0 + 0x5D50);
-    Camera_Create(arg0 + 0x5E50);
-    Scene_Init(arg0 + 0x6110);
-    Camera_Create(arg0 + 0x6210);
-    AmbientLight_Init(arg0 + 0x64D0);
-    __construct_array(arg0 + 0x6510, DirectionalLight_Init, DirectionalLight_Destroy, 0x60, 2);
-    Node_Init(arg0 + 0x65D0);
-    Node_Init(arg0 + 0x6610);
-    ModelSet_Create(arg0 + 0x6650);
-    TeamSelectFigure_Create(arg0 + 0x7FE0);
-    TeamSelectFigure_Create(arg0 + 0x9C00);
-    TeamSelectBat_Create(arg0 + 0xB820);
-    TeamSelectBat_Create(arg0 + 0xC0E0);
+    SlideGroup_Create(((TeamSelectMenu *)arg0)->obj55F0);
+    Scene_Init(((TeamSelectMenu *)arg0)->obj5610);
+    Camera_Create(((TeamSelectMenu *)arg0)->obj5710);
+    Pane_Create(((TeamSelectMenu *)arg0)->obj59D0);
+    Pane_Create(((TeamSelectMenu *)arg0)->obj5AB0);
+    Pane_Create(((TeamSelectMenu *)arg0)->obj5B90);
+    Pane_Create(((TeamSelectMenu *)arg0)->obj5C70);
+    Scene_Init(((TeamSelectMenu *)arg0)->obj5D50);
+    Camera_Create(((TeamSelectMenu *)arg0)->obj5E50);
+    Scene_Init(((TeamSelectMenu *)arg0)->obj6110);
+    Camera_Create(((TeamSelectMenu *)arg0)->obj6210);
+    AmbientLight_Init(((TeamSelectMenu *)arg0)->obj64D0);
+    __construct_array(((TeamSelectMenu *)arg0)->obj6510, DirectionalLight_Init, DirectionalLight_Destroy, 0x60, 2);
+    Node_Init(((TeamSelectMenu *)arg0)->obj65D0);
+    Node_Init(((TeamSelectMenu *)arg0)->obj6610);
+    ModelSet_Create(((TeamSelectMenu *)arg0)->obj6650);
+    TeamSelectFigure_Create(((TeamSelectMenu *)arg0)->obj7FE0);
+    TeamSelectFigure_Create(((TeamSelectMenu *)arg0)->obj9C00);
+    TeamSelectBat_Create(((TeamSelectMenu *)arg0)->objB820);
+    TeamSelectBat_Create(((TeamSelectMenu *)arg0)->objC0E0);
     UniformPainter_Create(arg0 + 0xC9B0);
     __construct_array(self->slots, ArrangeTeam_CreatePlayers, fn_1_2CF18, 0x2448, 2);
     self->f14C48[0] = 1.0f;
@@ -1008,28 +1056,28 @@ extern "C" void *TeamSelectMenu_Destroy(Screen7606 *self, s32 kind) {
     if (self != 0) {
         *(u8 **)self = ((u8 *)lbl_1_data_16A3E8);
         *(u8 **)((u8 *)self + 0x2938) = ((u8 *)lbl_1_data_16A3E8) + 0xDC;
-        Screen_DetachNode((u8 *)self + 0x6110);
-        Screen_DetachNode((u8 *)self + 0x5610);
-        obj = *(VDelObj75CB **)((u8 *)self + 0x34A4);
+        Screen_DetachNode(((TeamSelectMenu *)self)->obj6110);
+        Screen_DetachNode(((TeamSelectMenu *)self)->obj5610);
+        obj = ((VDelObj75CB *)((TeamSelectMenu *)self)->unk34A4);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(VDelObj75CB **)((u8 *)self + 0x34A4) = 0;
+            *(VDelObj75CB **)((u8 *)&((TeamSelectMenu *)self)->unk34A4) = 0;
         }
-        obj = *(VDelObj75CB **)((u8 *)self + 0x3EF0);
+        obj = ((VDelObj75CB *)((TeamSelectMenu *)self)->unk3EF0);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(VDelObj75CB **)((u8 *)self + 0x3EF0) = 0;
+            *(VDelObj75CB **)((u8 *)&((TeamSelectMenu *)self)->unk3EF0) = 0;
         }
-        obj = *(VDelObj75CB **)((u8 *)self + 0x4000);
+        obj = ((VDelObj75CB *)((TeamSelectMenu *)self)->unk4000);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(VDelObj75CB **)((u8 *)self + 0x4000) = 0;
+            *(VDelObj75CB **)((u8 *)&((TeamSelectMenu *)self)->unk4000) = 0;
         }
         for (i = 0, off = 0, rowOff = 0, none1 = 0; i < 2; i++, off += 4, rowOff += 0x10) {
             part = (u8 *)self + off;
@@ -1116,19 +1164,19 @@ extern "C" void *TeamSelectMenu_Destroy(Screen7606 *self, s32 kind) {
                 *(VDelObj75CB **)(part + 0x53D8) = none1;
             }
         }
-        obj = *(VDelObj75CB **)((u8 *)self + 0x4200);
+        obj = ((VDelObj75CB *)((TeamSelectMenu *)self)->unk4200);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(VDelObj75CB **)((u8 *)self + 0x4200) = 0;
+            *(VDelObj75CB **)((u8 *)&((TeamSelectMenu *)self)->unk4200) = 0;
         }
-        obj = *(VDelObj75CB **)((u8 *)self + 0x4204);
+        obj = ((VDelObj75CB *)((TeamSelectMenu *)self)->unk4204);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(VDelObj75CB **)((u8 *)self + 0x4204) = 0;
+            *(VDelObj75CB **)((u8 *)&((TeamSelectMenu *)self)->unk4204) = 0;
         }
         for (j = 0, dotOff = 0, none2 = 0; j < 30; j++, dotOff += 4) {
             part = (u8 *)self + dotOff;
@@ -1141,19 +1189,19 @@ extern "C" void *TeamSelectMenu_Destroy(Screen7606 *self, s32 kind) {
                 *(VDelObj75CB **)(part + 0x4310) = none2;
             }
         }
-        obj = *(VDelObj75CB **)((u8 *)self + 0x4388);
+        obj = ((VDelObj75CB *)((TeamSelectMenu *)self)->unk4388);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(VDelObj75CB **)((u8 *)self + 0x4388) = 0;
+            *(VDelObj75CB **)((u8 *)&((TeamSelectMenu *)self)->unk4388) = 0;
         }
-        obj = *(VDelObj75CB **)((u8 *)self + 0x438C);
+        obj = ((VDelObj75CB *)((TeamSelectMenu *)self)->unk438C);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(VDelObj75CB **)((u8 *)self + 0x438C) = 0;
+            *(VDelObj75CB **)((u8 *)&((TeamSelectMenu *)self)->unk438C) = 0;
         }
         fn_1_DA87C(Scene_GetManager(), self->f3404[0]);
         fn_1_DA87C(Scene_GetManager(), self->f3404[1]);
@@ -1169,36 +1217,36 @@ extern "C" void *TeamSelectMenu_Destroy(Screen7606 *self, s32 kind) {
         }
         __destroy_arr(self->slots, (void *)fn_1_2CF18, 0x2448, 2);
         UniformPainter_Destroy(self->padC9B0, -1);
-        TeamSelectBat_Destroy((u8 *)self + 0xC0E0, -1);
-        TeamSelectBat_Destroy((u8 *)self + 0xB820, -1);
-        TeamSelectFigure_Destroy((u8 *)self + 0x9C00, -1);
-        TeamSelectFigure_Destroy((u8 *)self + 0x7FE0, -1);
-        ModelSet_Destroy((u8 *)self + 0x6650, -1);
-        Node_Destroy((u8 *)self + 0x6610, -1);
-        Node_Destroy((u8 *)self + 0x65D0, -1);
-        __destroy_arr((u8 *)self + 0x6510, (void *)DirectionalLight_Destroy, 0x60, 2);
-        AmbientLight_Destroy((u8 *)self + 0x64D0, -1);
-        Camera_Destroy((u8 *)self + 0x6210, -1);
-        Scene_Destroy((u8 *)self + 0x6110, -1);
-        Camera_Destroy((u8 *)self + 0x5E50, -1);
-        Scene_Destroy((u8 *)self + 0x5D50, -1);
-        ((void (*)(void *, s32))Pane_Destroy)((u8 *)self + 0x5C70, -1);
-        ((void (*)(void *, s32))Pane_Destroy)((u8 *)self + 0x5B90, -1);
-        ((void (*)(void *, s32))Pane_Destroy)((u8 *)self + 0x5AB0, -1);
-        ((void (*)(void *, s32))Pane_Destroy)((u8 *)self + 0x59D0, -1);
-        Camera_Destroy((u8 *)self + 0x5710, -1);
-        Scene_Destroy((u8 *)self + 0x5610, -1);
-        SlideGroup_Destroy((u8 *)self + 0x55F0, -1);
+        TeamSelectBat_Destroy(((TeamSelectMenu *)self)->objC0E0, -1);
+        TeamSelectBat_Destroy(((TeamSelectMenu *)self)->objB820, -1);
+        TeamSelectFigure_Destroy(((TeamSelectMenu *)self)->obj9C00, -1);
+        TeamSelectFigure_Destroy(((TeamSelectMenu *)self)->obj7FE0, -1);
+        ModelSet_Destroy(((TeamSelectMenu *)self)->obj6650, -1);
+        Node_Destroy(((TeamSelectMenu *)self)->obj6610, -1);
+        Node_Destroy(((TeamSelectMenu *)self)->obj65D0, -1);
+        __destroy_arr(((TeamSelectMenu *)self)->obj6510, (void *)DirectionalLight_Destroy, 0x60, 2);
+        AmbientLight_Destroy(((TeamSelectMenu *)self)->obj64D0, -1);
+        Camera_Destroy(((TeamSelectMenu *)self)->obj6210, -1);
+        Scene_Destroy(((TeamSelectMenu *)self)->obj6110, -1);
+        Camera_Destroy(((TeamSelectMenu *)self)->obj5E50, -1);
+        Scene_Destroy(((TeamSelectMenu *)self)->obj5D50, -1);
+        ((void (*)(void *, s32))Pane_Destroy)(((TeamSelectMenu *)self)->obj5C70, -1);
+        ((void (*)(void *, s32))Pane_Destroy)(((TeamSelectMenu *)self)->obj5B90, -1);
+        ((void (*)(void *, s32))Pane_Destroy)(((TeamSelectMenu *)self)->obj5AB0, -1);
+        ((void (*)(void *, s32))Pane_Destroy)(((TeamSelectMenu *)self)->obj59D0, -1);
+        Camera_Destroy(((TeamSelectMenu *)self)->obj5710, -1);
+        Scene_Destroy(((TeamSelectMenu *)self)->obj5610, -1);
+        SlideGroup_Destroy(((TeamSelectMenu *)self)->obj55F0, -1);
         __destroy_arr(self->w53F0, (void *)Picture_Destroy, 0x100, 2);
         __destroy_arr(self->w51D0, (void *)Picture_Destroy, 0x100, 2);
         __destroy_arr(self->w4FD0, (void *)Picture_Destroy, 0x100, 2);
         __destroy_arr(self->icon, (void *)Picture_Destroy, 0x100, 8);
         __destroy_arr(self->panel, (void *)Picture_Destroy, 0x100, 2);
         __destroy_arr(self->base, (void *)Picture_Destroy, 0x100, 2);
-        ((void (*)(void *, s32))Picture_Destroy)((u8 *)self + 0x4210, -1);
-        Node3D_Destroy((u8 *)self + 0x4110, -1);
-        ((void (*)(void *, s32))Picture_Destroy)((u8 *)self + 0x4010, -1);
-        ((void (*)(void *, s32))Picture_Destroy)((u8 *)self + 0x3F00, -1);
+        ((void (*)(void *, s32))Picture_Destroy)(((TeamSelectMenu *)self)->obj4210, -1);
+        Node3D_Destroy(((TeamSelectMenu *)self)->obj4110, -1);
+        ((void (*)(void *, s32))Picture_Destroy)(((TeamSelectMenu *)self)->obj4010, -1);
+        ((void (*)(void *, s32))Picture_Destroy)(((TeamSelectMenu *)self)->obj3F00, -1);
         __destroy_arr(self->signD, (void *)Picture_Destroy, 0x100, 2);
         __destroy_arr(self->signC, (void *)Picture_Destroy, 0x100, 2);
         __destroy_arr(self->signB, (void *)Picture_Destroy, 0x100, 2);
@@ -1230,7 +1278,7 @@ void TeamSelectMenu_LoadFiles(u8 *arg0) {
     Scene_SetFiles(Scene_GetManager(), (u8 *)lbl_1_rodata_4D468, 1);
     p = arg0;
     for (i = 0; i < 2; i++) {
-        TeamSelectMenu_LoadTeamName(arg0, i, *(s32 *)(p + 0x2954));
+        TeamSelectMenu_LoadTeamName(arg0, i, ((s32)((TeamSelectMenu *)p)->unk2954));
         p += 4;
     }
     Model_LoadFiles(ModelFiles_Get(), 6);
@@ -1282,43 +1330,43 @@ void TeamSelectMenu_Build(Screen7606 *self) {
     }
     fn_1_16070(Scr7606_vfD0(self), 0);
     MenuScreen_Build(arg0);
-    Screen_AttachNode(arg0 + 0x5D50, Engine_GetRootNode());
-    Screen_AttachNode(arg0 + 0x5E50, arg0 + 0x5D50);
-    Camera_SetLookAt(arg0 + 0x5E50, Math_SetVec4(eye.v, 0.0f, 0.0f, 640.0f), targetA = Math_SetVec4(target.v, 0.0f, 0.0f, -1.0f), upA = Math_SetVec4(up.v, 0.0f, 1.0f, 0.0f));
-    Camera_SetFov(arg0 + 0x5E50, 0.6733497f);
+    Screen_AttachNode(((TeamSelectMenu *)arg0)->obj5D50, Engine_GetRootNode());
+    Screen_AttachNode(((TeamSelectMenu *)arg0)->obj5E50, ((TeamSelectMenu *)arg0)->obj5D50);
+    Camera_SetLookAt(((TeamSelectMenu *)arg0)->obj5E50, Math_SetVec4(eye.v, 0.0f, 0.0f, 640.0f), targetA = Math_SetVec4(target.v, 0.0f, 0.0f, -1.0f), upA = Math_SetVec4(up.v, 0.0f, 1.0f, 0.0f));
+    Camera_SetFov(((TeamSelectMenu *)arg0)->obj5E50, 0.6733497f);
     pos = (s16 *)Layout_GetArea(FILE_env_vs, 0x40151ACC);
     Math_SetRect(area.v, pos[0], pos[1], pos[2], pos[3]);
     area.v[0] = 1.25f * (pos[0] - 256.0f);
     area.v[1] = pos[1] - 224.0f;
     area.v[2] = 1.25f * (pos[0] + pos[2] - 256.0f);
     area.v[3] = pos[1] + pos[3] - 224.0f;
-    Camera_SetCenteredScissor(arg0 + 0x5E50, area.v);
-    Scr7606_vf18(arg0 + 0x5E50);
-    Screen_AttachNode(arg0 + 0x6110, Engine_GetRootNode());
-    V7606Obj_show(arg0 + 0x6110, 0);
-    Screen_AttachNode(arg0 + 0x6210, arg0 + 0x6110);
-    Camera_SetLookAt(arg0 + 0x6210, Math_SetVec4(eye2.v, 0.0f, 10.0f, 100.0f), targetB = Math_SetVec4(target2.v, 0.0f, 10.0f, 0.0f), upB = Math_SetVec4(up2.v, 0.0f, 1.0f, 0.0f));
-    Camera_SetFov(arg0 + 0x6210, 0.38397247f);
+    Camera_SetCenteredScissor(((TeamSelectMenu *)arg0)->obj5E50, area.v);
+    Scr7606_vf18(((TeamSelectMenu *)arg0)->obj5E50);
+    Screen_AttachNode(((TeamSelectMenu *)arg0)->obj6110, Engine_GetRootNode());
+    V7606Obj_show(((TeamSelectMenu *)arg0)->obj6110, 0);
+    Screen_AttachNode(((TeamSelectMenu *)arg0)->obj6210, ((TeamSelectMenu *)arg0)->obj6110);
+    Camera_SetLookAt(((TeamSelectMenu *)arg0)->obj6210, Math_SetVec4(eye2.v, 0.0f, 10.0f, 100.0f), targetB = Math_SetVec4(target2.v, 0.0f, 10.0f, 0.0f), upB = Math_SetVec4(up2.v, 0.0f, 1.0f, 0.0f));
+    Camera_SetFov(((TeamSelectMenu *)arg0)->obj6210, 0.38397247f);
     light = (f32 *)((u8 *)FileData_GetAddress(FILE_PWM_light_desc, 0x40000020) + lbl_1_data_16A268[0] * 60);
-    Screen_AttachNode(arg0 + 0x64D0, arg0 + 0x6110);
-    Node_SetColor(arg0 + 0x64D0, Math_SetFourFloats(&colA, light[1], light[2], light[3], 1.0f));
-    Screen_AttachNode(arg0 + 0x6510, arg0 + 0x6110);
-    Node_SetColor(arg0 + 0x6510, Math_SetFourFloats(&colB, light[4], light[5], light[6], 1.0f));
-    Vec4_Set(arg0 + 0x6550, light[7], light[8], light[9], 1.0f);
-    Vec_NormalizeSelf(arg0 + 0x6550);
-    Screen_AttachNode(arg0 + 0x6570, arg0 + 0x6110);
-    Node_SetColor(arg0 + 0x6570, Math_SetFourFloats(&colC, light[10], light[11], light[12], 1.0f));
-    Vec4_Set(arg0 + 0x65B0, light[13], light[14], light[15], 1.0f);
-    Vec_NormalizeSelf(arg0 + 0x65B0);
-    Screen_AttachNode(arg0 + 0x6610, arg0 + 0x6110);
-    Screen_AttachNode(arg0 + 0x65D0, arg0 + 0x6110);
-    Screen_AttachNode(arg0 + 0x5610, Engine_GetRootNode());
-    V7606Obj_show(arg0 + 0x5610, 0);
-    Screen_AttachNode(arg0 + 0x5710, arg0 + 0x5610);
-    Screen_AttachNode(arg0 + 0x59D0, arg0 + 0x5610);
-    Screen_AttachNode(arg0 + 0x5AB0, arg0 + 0x5610);
-    Screen_AttachNode(arg0 + 0x5B90, arg0 + 0x5610);
-    Screen_AttachNode(arg0 + 0x5C70, arg0 + 0x5610);
+    Screen_AttachNode(((TeamSelectMenu *)arg0)->obj64D0, ((TeamSelectMenu *)arg0)->obj6110);
+    Node_SetColor(((TeamSelectMenu *)arg0)->obj64D0, Math_SetFourFloats(&colA, light[1], light[2], light[3], 1.0f));
+    Screen_AttachNode(((TeamSelectMenu *)arg0)->obj6510, ((TeamSelectMenu *)arg0)->obj6110);
+    Node_SetColor(((TeamSelectMenu *)arg0)->obj6510, Math_SetFourFloats(&colB, light[4], light[5], light[6], 1.0f));
+    Vec4_Set(((TeamSelectMenu *)arg0)->obj6550, light[7], light[8], light[9], 1.0f);
+    Vec_NormalizeSelf(((TeamSelectMenu *)arg0)->obj6550);
+    Screen_AttachNode(((TeamSelectMenu *)arg0)->obj6570, ((TeamSelectMenu *)arg0)->obj6110);
+    Node_SetColor(((TeamSelectMenu *)arg0)->obj6570, Math_SetFourFloats(&colC, light[10], light[11], light[12], 1.0f));
+    Vec4_Set(((TeamSelectMenu *)arg0)->obj65B0, light[13], light[14], light[15], 1.0f);
+    Vec_NormalizeSelf(((TeamSelectMenu *)arg0)->obj65B0);
+    Screen_AttachNode(((TeamSelectMenu *)arg0)->obj6610, ((TeamSelectMenu *)arg0)->obj6110);
+    Screen_AttachNode(((TeamSelectMenu *)arg0)->obj65D0, ((TeamSelectMenu *)arg0)->obj6110);
+    Screen_AttachNode(((TeamSelectMenu *)arg0)->obj5610, Engine_GetRootNode());
+    V7606Obj_show(((TeamSelectMenu *)arg0)->obj5610, 0);
+    Screen_AttachNode(((TeamSelectMenu *)arg0)->obj5710, ((TeamSelectMenu *)arg0)->obj5610);
+    Screen_AttachNode(((TeamSelectMenu *)arg0)->obj59D0, ((TeamSelectMenu *)arg0)->obj5610);
+    Screen_AttachNode(((TeamSelectMenu *)arg0)->obj5AB0, ((TeamSelectMenu *)arg0)->obj5610);
+    Screen_AttachNode(((TeamSelectMenu *)arg0)->obj5B90, ((TeamSelectMenu *)arg0)->obj5610);
+    Screen_AttachNode(((TeamSelectMenu *)arg0)->obj5C70, ((TeamSelectMenu *)arg0)->obj5610);
     TeamSelectMenu_BuildParts(self);
     if (self->f2945 != 0) {
         TeamSelectMenu_AimMapAway(self);
@@ -1330,8 +1378,8 @@ void TeamSelectMenu_Build(Screen7606 *self) {
 #pragma pop
 /* Waits until the two players have face and uniform before the team choice comes in. */
 void TeamSelectMenu_WaitFigures(u8 *arg0) {
-    if (Model_IsFaceSet(arg0 + 0x7FE0) != 0 && Model_IsUniformSet(arg0 + 0x7FE0) != 0 &&
-        Model_IsFaceSet(arg0 + 0x9C00) != 0 && Model_IsUniformSet(arg0 + 0x9C00) != 0) {
+    if (Model_IsFaceSet(((TeamSelectMenu *)arg0)->obj7FE0) != 0 && Model_IsUniformSet(arg0 + 0x7FE0) != 0 &&
+        Model_IsFaceSet(((TeamSelectMenu *)arg0)->obj9C00) != 0 && Model_IsUniformSet(arg0 + 0x9C00) != 0) {
         Screen_UpdateEnter(arg0);
     }
 }
@@ -1436,7 +1484,7 @@ extern "C" void TeamSelectMenu_WaitMiis(u8 *arg0) {
 void TeamSelectMenu_SlideFiguresIn(Screen7606 *self) {
     Vec7606 a, b;
     fn_1_14344(self);
-    V7606Obj_show((u8 *)self + 0x6110, 1);
+    V7606Obj_show(((TeamSelectMenu *)self)->obj6110, 1);
     self->slide -= 0.2f;
     if (self->slide <= 0.0) {
         self->slide = 0.0f;
@@ -1479,7 +1527,7 @@ static inline void Attach7606Child(u8 *child, u8 *screen, s32 side) {
 void TeamSelectMenu_SlideFiguresOut(Screen7606 *self) {
     Vec7606 a, b;
     fn_1_14338(self);
-    V7606Obj_show((u8 *)self + 0x6110, 1);
+    V7606Obj_show(((TeamSelectMenu *)self)->obj6110, 1);
     self->slide += 0.2f;
     if (self->slide >= 1.0f) {
         self->slide = 1.0f;
@@ -1590,19 +1638,19 @@ void TeamSelectMenu_BuildParts(Screen7606 *self) {
         Screen_AddHelpItem(arg0, 6);
     }
 
-    M2C_FIELD(arg0, void **, 0x3EF0) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(M2C_FIELD(arg0, void **, 0x3EF0), FILE_env_vs, 0x40153524);
-    Screen_AttachNode(arg0 + 0x3F00, (void *)Screen_GetLayer(arg0, 5));
+    ((TeamSelectMenu *)arg0)->unk3EF0 = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup(((TeamSelectMenu *)arg0)->unk3EF0, FILE_env_vs, 0x40153524);
+    Screen_AttachNode(((TeamSelectMenu *)arg0)->obj3F00, (void *)Screen_GetLayer(arg0, 5));
     Pane_SetRoot(arg0 + 0x3F00, 0);
-    Picture_SetData(arg0 + 0x3F00, SurfBuilder_Build(M2C_FIELD(arg0, void **, 0x3EF0), 1));
+    Picture_SetData(arg0 + 0x3F00, SurfBuilder_Build(((TeamSelectMenu *)arg0)->unk3EF0, 1));
 
-    M2C_FIELD(arg0, void **, 0x4000) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(M2C_FIELD(arg0, void **, 0x4000), FILE_env_vs, 0x40152504);
-    Screen_AttachNode(arg0 + 0x4010, (void *)Screen_GetLayer(arg0, 4));
+    ((TeamSelectMenu *)arg0)->unk4000 = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup(((TeamSelectMenu *)arg0)->unk4000, FILE_env_vs, 0x40152504);
+    Screen_AttachNode(((TeamSelectMenu *)arg0)->obj4010, (void *)Screen_GetLayer(arg0, 4));
     Pane_SetRoot(arg0 + 0x4010, 0);
-    Picture_SetData(arg0 + 0x4010, SurfBuilder_Build(M2C_FIELD(arg0, void **, 0x4000), 1));
+    Picture_SetData(arg0 + 0x4010, SurfBuilder_Build(((TeamSelectMenu *)arg0)->unk4000, 1));
 
-    Screen_AttachNode(arg0 + 0x4110, arg0 + 0x5D50);
+    Screen_AttachNode(((TeamSelectMenu *)arg0)->obj4110, ((TeamSelectMenu *)arg0)->obj5D50);
     Node3D_SetY(arg0 + 0x4110, -55.0f);
     tex = FileData_LoadTexture(FILE_env_vs, 0x40236C60);
     pal = FileData_LoadPalette(FILE_env_vs, 0x40276EA0);
@@ -1610,11 +1658,11 @@ void TeamSelectMenu_BuildParts(Screen7606 *self) {
     cornerB = *(C7606_Color *)Math_SetFourFloats(&b, 1.0f, 1.0f, 1.0f, 1.0f);
     cornerC = *(C7606_Color *)Math_SetFourFloats(&c, 1.0f, 1.0f, 1.0f, 1.0f);
     cornerD = *(C7606_Color *)Math_SetFourFloats(&d, 1.0f, 1.0f, 1.0f, 1.0f);
-    M2C_FIELD(arg0, void **, 0x4200) = TexQuad_New(arg0 + 0x4110, tex, pal, 0x12, &cornerD, &cornerC, &cornerB, &cornerA);
-    TexQuad_SetIgnoreParent(M2C_FIELD(arg0, void **, 0x4200), 0);
-    TexQuad_SetSize(M2C_FIELD(arg0, void **, 0x4200), 512.0f, 512.0f);
-    TexQuad_SetTexelRect(M2C_FIELD(arg0, void **, 0x4200), 0, 0, 0x200, 0x200);
-    Screen_SetQuadAlpha(M2C_FIELD(arg0, void **, 0x4200), 0.0f);
+    ((TeamSelectMenu *)arg0)->unk4200 = TexQuad_New(arg0 + 0x4110, tex, pal, 0x12, &cornerD, &cornerC, &cornerB, &cornerA);
+    TexQuad_SetIgnoreParent(((TeamSelectMenu *)arg0)->unk4200, 0);
+    TexQuad_SetSize(((TeamSelectMenu *)arg0)->unk4200, 512.0f, 512.0f);
+    TexQuad_SetTexelRect(((TeamSelectMenu *)arg0)->unk4200, 0, 0, 0x200, 0x200);
+    Screen_SetQuadAlpha(((TeamSelectMenu *)arg0)->unk4200, 0.0f);
 
     {
         void *tex;
@@ -1630,7 +1678,7 @@ void TeamSelectMenu_BuildParts(Screen7606 *self) {
             dB = *(C7606_Color *)Math_SetFourFloats(&b2, 1.0f, 1.0f, 1.0f, 0.5f);
             dC = *(C7606_Color *)Math_SetFourFloats(&c2, 1.0f, 1.0f, 1.0f, 0.5f);
             dD = *(C7606_Color *)Math_SetFourFloats(&d2, 1.0f, 1.0f, 1.0f, 0.5f);
-            self->dots[i] = TexQuad_New(TexQuad_GetModel(M2C_FIELD(arg0, void **, 0x4200)), tex, pal, 0x12, &dD, &dC, &dB, &dA);
+            self->dots[i] = TexQuad_New(TexQuad_GetModel(((TeamSelectMenu *)arg0)->unk4200), tex, pal, 0x12, &dD, &dC, &dB, &dA);
             TexQuad_SetIgnoreParent(self->dots[i], 0);
             TexQuad_SetSize(self->dots[i], 10.0f, 10.0f);
             TexQuad_SetTexelRect(self->dots[i], 0, 0, 0x20, 0x20);
@@ -1657,7 +1705,7 @@ void TeamSelectMenu_BuildParts(Screen7606 *self) {
             cornerB = *(C7606_Color *)Math_SetFourFloats(&b3, 1.0f, 1.0f, 1.0f, 1.0f);
             cornerC = *(C7606_Color *)Math_SetFourFloats(&c3, 1.0f, 1.0f, 1.0f, 1.0f);
             cornerD = *(C7606_Color *)Math_SetFourFloats(&d3, 1.0f, 1.0f, 1.0f, 1.0f);
-            self->mark[i] = TexQuad_New(TexQuad_GetModel(M2C_FIELD(arg0, void **, 0x4200)), tex, pals[i], 0x12, &cornerD, &cornerC, &cornerB, &cornerA);
+            self->mark[i] = TexQuad_New(TexQuad_GetModel(((TeamSelectMenu *)arg0)->unk4200), tex, pals[i], 0x12, &cornerD, &cornerC, &cornerB, &cornerA);
             TexQuad_SetIgnoreParent(self->mark[i], 0);
             TexQuad_SetSize(self->mark[i], 20.0f, 20.0f);
             TexQuad_SetTexelRect(self->mark[i], 0, 0, 0x20, 0x20);
@@ -1669,68 +1717,68 @@ void TeamSelectMenu_BuildParts(Screen7606 *self) {
         }
     }
 
-    M2C_FIELD(arg0, void **, 0x4204) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(M2C_FIELD(arg0, void **, 0x4204), FILE_env_vs, 0x4015346C);
-    SurfBuilder_AddFromFile(M2C_FIELD(arg0, void **, 0x4204), FILE_env_vs, 0x401531A8);
-    SurfBuilder_AddGroup(M2C_FIELD(arg0, void **, 0x4204), FILE_env_vs, 0x40153348);
-    Screen_AttachNode(arg0 + 0x4210, arg0 + 0x6610);
-    Picture_SetData(arg0 + 0x4210, SurfBuilder_Build(M2C_FIELD(arg0, void **, 0x4204), 1));
+    ((TeamSelectMenu *)arg0)->unk4204 = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup(((TeamSelectMenu *)arg0)->unk4204, FILE_env_vs, 0x4015346C);
+    SurfBuilder_AddFromFile(((TeamSelectMenu *)arg0)->unk4204, FILE_env_vs, 0x401531A8);
+    SurfBuilder_AddGroup(((TeamSelectMenu *)arg0)->unk4204, FILE_env_vs, 0x40153348);
+    Screen_AttachNode(((TeamSelectMenu *)arg0)->obj4210, ((TeamSelectMenu *)arg0)->obj6610);
+    Picture_SetData(arg0 + 0x4210, SurfBuilder_Build(((TeamSelectMenu *)arg0)->unk4204, 1));
     Node_SetAlphaTree(arg0 + 0x4210, 0.0f);
     if (arg0[0x2945] == 0) {
         if (gGameState[0xE] != 1) {
-            M2C_FIELD(arg0, void **, 0x34A4) = SurfBuilder_Create(0x40);
-            SurfBuilder_AddGroup(M2C_FIELD(arg0, void **, 0x34A4), FILE_env_vs, 0x4015285C);
-            Screen_AttachNode(arg0 + 0x34B0, arg0 + 0x5AB0);
+            ((TeamSelectMenu *)arg0)->unk34A4 = SurfBuilder_Create(0x40);
+            SurfBuilder_AddGroup(((TeamSelectMenu *)arg0)->unk34A4, FILE_env_vs, 0x4015285C);
+            Screen_AttachNode(((TeamSelectMenu *)arg0)->obj34B0, ((TeamSelectMenu *)arg0)->obj5AB0);
             Pane_SetRoot(arg0 + 0x34B0, 0);
-            Picture_SetData(arg0 + 0x34B0, SurfBuilder_Build(M2C_FIELD(arg0, void **, 0x34A4), 1));
+            Picture_SetData(arg0 + 0x34B0, SurfBuilder_Build(((TeamSelectMenu *)arg0)->unk34A4, 1));
             pos = Layout_GetPlace(FILE_env_vs, 0x40151A38);
             ((void (*)(void *, f32, f32))Pane_SetPosXY)(arg0 + 0x34B0, pos[0], pos[1]);
             count = 3;
             if (Input_GetControllerType(0) == 0)
                 count = 5;
-            M2C_FIELD(arg0, void **, 0x36B0) = TeamGrid_New(arg0, arg0 + 0x5AB0, count, 10, 4, M2C_FIELD(arg0, s32 *, 0x2954), 0, 1, 0.0f);
-            fn_1_3EAEC(M2C_FIELD(arg0, void **, 0x36B0), 0);
+            ((TeamSelectMenu *)arg0)->unk36B0 = TeamGrid_New(arg0, arg0 + 0x5AB0, count, 10, 4, ((s32)((TeamSelectMenu *)arg0)->unk2954), 0, 1, 0.0f);
+            fn_1_3EAEC(((TeamSelectMenu *)arg0)->unk36B0, 0);
             if (gGameState[0xE] == 2) {
-                TeamGrid_SetCursorTag(M2C_FIELD(arg0, void **, 0x36B0), 2, 0);
-                TeamGrid_SetCursorTag(M2C_FIELD(arg0, void **, 0x36B0), 2, 1);
+                TeamGrid_SetCursorTag(((TeamSelectMenu *)arg0)->unk36B0, 2, 0);
+                TeamGrid_SetCursorTag(((TeamSelectMenu *)arg0)->unk36B0, 2, 1);
             } else {
-                TeamGrid_SetCursorTag(M2C_FIELD(arg0, void **, 0x36B0), 0, 0);
-                TeamGrid_SetCursorTag(M2C_FIELD(arg0, void **, 0x36B0), 2, 1);
+                TeamGrid_SetCursorTag(((TeamSelectMenu *)arg0)->unk36B0, 0, 0);
+                TeamGrid_SetCursorTag(((TeamSelectMenu *)arg0)->unk36B0, 2, 1);
             }
             pos = Layout_GetPlace(FILE_env_vs, 0x40151A3C);
-            TeamGrid_SetPos(M2C_FIELD(arg0, void **, 0x36B0), pos[0], pos[1]);
-            TeamGrid_Show(M2C_FIELD(arg0, void **, 0x36B0), 0);
+            TeamGrid_SetPos(((TeamSelectMenu *)arg0)->unk36B0, pos[0], pos[1]);
+            TeamGrid_Show(((TeamSelectMenu *)arg0)->unk36B0, 0);
         } else {
-            M2C_FIELD(arg0, void **, 0x34A4) = SurfBuilder_Create(0x40);
-            SurfBuilder_AddGroup(M2C_FIELD(arg0, void **, 0x34A4), FILE_env_vs, 0x40152960);
-            Screen_AttachNode(arg0 + 0x34B0, arg0 + 0x5AB0);
+            ((TeamSelectMenu *)arg0)->unk34A4 = SurfBuilder_Create(0x40);
+            SurfBuilder_AddGroup(((TeamSelectMenu *)arg0)->unk34A4, FILE_env_vs, 0x40152960);
+            Screen_AttachNode(((TeamSelectMenu *)arg0)->obj34B0, ((TeamSelectMenu *)arg0)->obj5AB0);
             Pane_SetRoot(arg0 + 0x34B0, 0);
-            Picture_SetData(arg0 + 0x34B0, SurfBuilder_Build(M2C_FIELD(arg0, void **, 0x34A4), 1));
+            Picture_SetData(arg0 + 0x34B0, SurfBuilder_Build(((TeamSelectMenu *)arg0)->unk34A4, 1));
             pos = Layout_GetPlace(FILE_env_vs, 0x40151A40);
             ((void (*)(void *, f32, f32))Pane_SetPosXY)(arg0 + 0x34B0, pos[0], pos[1]);
             count = 3;
             if (Input_GetControllerType(0) == 0)
                 count = 6;
-            M2C_FIELD(arg0, void **, 0x36B0) = TeamGrid_New(arg0, arg0 + 0x5AB0, count, 5, 4, M2C_FIELD(arg0, s32 *, 0x2954), 1, 1, -2.0f);
-            fn_1_3EAEC(M2C_FIELD(arg0, void **, 0x36B0), 0);
-            TeamGrid_SetCursorTag(M2C_FIELD(arg0, void **, 0x36B0), 0, 0);
+            ((TeamSelectMenu *)arg0)->unk36B0 = TeamGrid_New(arg0, arg0 + 0x5AB0, count, 5, 4, ((s32)((TeamSelectMenu *)arg0)->unk2954), 1, 1, -2.0f);
+            fn_1_3EAEC(((TeamSelectMenu *)arg0)->unk36B0, 0);
+            TeamGrid_SetCursorTag(((TeamSelectMenu *)arg0)->unk36B0, 0, 0);
             pos = Layout_GetPlace(FILE_env_vs, 0x40151A44);
-            TeamGrid_SetPos(M2C_FIELD(arg0, void **, 0x36B0), pos[0], pos[1]);
-            TeamGrid_Show(M2C_FIELD(arg0, void **, 0x36B0), 0);
-            Screen_AttachNode(arg0 + 0x35B0, arg0 + 0x5AB0);
+            TeamGrid_SetPos(((TeamSelectMenu *)arg0)->unk36B0, pos[0], pos[1]);
+            TeamGrid_Show(((TeamSelectMenu *)arg0)->unk36B0, 0);
+            Screen_AttachNode(((TeamSelectMenu *)arg0)->obj35B0, arg0 + 0x5AB0);
             Pane_SetRoot(arg0 + 0x35B0, 0);
-            Picture_SetData(arg0 + 0x35B0, SurfBuilder_Build(M2C_FIELD(arg0, void **, 0x34A4), 1));
+            Picture_SetData(arg0 + 0x35B0, SurfBuilder_Build(((TeamSelectMenu *)arg0)->unk34A4, 1));
             pos = Layout_GetPlace(FILE_env_vs, 0x40151A48);
             ((void (*)(void *, f32, f32))Pane_SetPosXY)(arg0 + 0x35B0, pos[0], pos[1]);
             count = 3;
             if (Input_GetControllerType(0) == 0)
                 count = 7;
-            M2C_FIELD(arg0, void **, 0x36B4) = TeamGrid_New(arg0, arg0 + 0x5AB0, count, 5, 4, M2C_FIELD(arg0, s32 *, 0x2958), 0, 1, -2.0f);
-            fn_1_3EAEC(M2C_FIELD(arg0, void **, 0x36B4), 0);
-            TeamGrid_SetCursorTag(M2C_FIELD(arg0, void **, 0x36B4), 1, 0);
+            ((TeamSelectMenu *)arg0)->unk36B4 = TeamGrid_New(arg0, arg0 + 0x5AB0, count, 5, 4, ((s32)((TeamSelectMenu *)arg0)->unk2958), 0, 1, -2.0f);
+            fn_1_3EAEC(((TeamSelectMenu *)arg0)->unk36B4, 0);
+            TeamGrid_SetCursorTag(((TeamSelectMenu *)arg0)->unk36B4, 1, 0);
             pos = Layout_GetPlace(FILE_env_vs, 0x40151A4C);
-            TeamGrid_SetPos(M2C_FIELD(arg0, void **, 0x36B4), pos[0], pos[1]);
-            TeamGrid_Show(M2C_FIELD(arg0, void **, 0x36B4), 0);
+            TeamGrid_SetPos(((TeamSelectMenu *)arg0)->unk36B4, pos[0], pos[1]);
+            TeamGrid_Show(((TeamSelectMenu *)arg0)->unk36B4, 0);
         }
     }
     for (i = 0; i < 2; i++) {
@@ -1901,8 +1949,8 @@ void TeamSelectMenu_BuildParts(Screen7606 *self) {
         UniformPainter_PrepareLeagueTeams();
     else
         UniformPainter_PrepareArrangeTeams();
-    TeamSelectMenu_ShowTeam(arg0, 0, *(s32 *)(arg0 + 0x2954), (u16)*(s32 *)(arg0 + 0x295C), (u16)*(s32 *)(arg0 + 0x296C), 1);
-    TeamSelectMenu_ShowTeam(arg0, 1, *(s32 *)(arg0 + 0x2958), (u16)*(s32 *)(arg0 + 0x2960), (u16)*(s32 *)(arg0 + 0x296C), 1);
+    TeamSelectMenu_ShowTeam(arg0, 0, ((s32)((TeamSelectMenu *)arg0)->unk2954), (u16)((TeamSelectMenu *)arg0)->unk295C, (u16)((TeamSelectMenu *)arg0)->unk296C, 1);
+    TeamSelectMenu_ShowTeam(arg0, 1, ((s32)((TeamSelectMenu *)arg0)->unk2958), (u16)((TeamSelectMenu *)arg0)->unk2960, (u16)((TeamSelectMenu *)arg0)->unk296C, 1);
     {
         f32 leftPos[4], leftRot[4], rightPos[4], rightRot[4];
         Model_SetPosition(self->wC9A0[0], Math_SetVec4(leftPos, -68.0f, -3.0f, 0.0f));
@@ -1923,43 +1971,43 @@ void TeamSelectMenu_BuildParts(Screen7606 *self) {
             V7606Obj_show((u8 *)&self->signD[i], 1);
         }
     } else {
-        if (M2C_FIELD(arg0, void **, 0x36B0))
-            TeamGrid_Show(M2C_FIELD(arg0, void **, 0x36B0), 1);
-        if (M2C_FIELD(arg0, void **, 0x36B4))
-            TeamGrid_Show(M2C_FIELD(arg0, void **, 0x36B4), 1);
+        if (((TeamSelectMenu *)arg0)->unk36B0)
+            TeamGrid_Show(((TeamSelectMenu *)arg0)->unk36B0, 1);
+        if (((TeamSelectMenu *)arg0)->unk36B4)
+            TeamGrid_Show(((TeamSelectMenu *)arg0)->unk36B4, 1);
     }
-    TeamSelectMenu_ShowTeam(arg0, 0, *(s32 *)(arg0 + 0x2954), (u16)*(s32 *)(arg0 + 0x295C), (u16)*(s32 *)(arg0 + 0x296C), 1);
-    TeamSelectMenu_ShowTeam(arg0, 1, *(s32 *)(arg0 + 0x2958), (u16)*(s32 *)(arg0 + 0x2960), (u16)*(s32 *)(arg0 + 0x296C), 1);
-    TeamSelectMenu_DrawUniformName(arg0, 0, *(s32 *)(arg0 + 0x2954), (u16)*(s32 *)(arg0 + 0x295C));
-    TeamSelectMenu_DrawUniformName(arg0, 1, *(s32 *)(arg0 + 0x2958), (u16)*(s32 *)(arg0 + 0x2960));
+    TeamSelectMenu_ShowTeam(arg0, 0, ((s32)((TeamSelectMenu *)arg0)->unk2954), (u16)((TeamSelectMenu *)arg0)->unk295C, (u16)((TeamSelectMenu *)arg0)->unk296C, 1);
+    TeamSelectMenu_ShowTeam(arg0, 1, ((s32)((TeamSelectMenu *)arg0)->unk2958), (u16)((TeamSelectMenu *)arg0)->unk2960, (u16)((TeamSelectMenu *)arg0)->unk296C, 1);
+    TeamSelectMenu_DrawUniformName(arg0, 0, ((s32)((TeamSelectMenu *)arg0)->unk2954), (u16)((TeamSelectMenu *)arg0)->unk295C);
+    TeamSelectMenu_DrawUniformName(arg0, 1, ((s32)((TeamSelectMenu *)arg0)->unk2958), (u16)((TeamSelectMenu *)arg0)->unk2960);
 }
 
 #pragma cplusplus on
 extern "C" void SlideGroup_Add(void *, void *);
 /* Starts to slide in the four edges of the team choice. */
 extern "C" void TeamSelectMenu_StartEnter(u8 *arg0) {
-    ((V17B4B0 *)(arg0 + 0x5610))->v10(1);
-    SlideGroup_Add(Screen_GetTransitions(arg0), arg0 + 0x59D0);
+    ((V17B4B0 *)(((TeamSelectMenu *)arg0)->obj5610))->v10(1);
+    SlideGroup_Add(Screen_GetTransitions(arg0), ((TeamSelectMenu *)arg0)->obj59D0);
     SlideGroup_Start(Screen_GetTransitions(arg0), arg0 + 0x59D0, 1, 1, 0, 5);
-    SlideGroup_Add(Screen_GetTransitions(arg0), arg0 + 0x5AB0);
+    SlideGroup_Add(Screen_GetTransitions(arg0), ((TeamSelectMenu *)arg0)->obj5AB0);
     SlideGroup_Start(Screen_GetTransitions(arg0), arg0 + 0x5AB0, 1, 0, 0, 5);
-    SlideGroup_Add(Screen_GetTransitions(arg0), arg0 + 0x5B90);
+    SlideGroup_Add(Screen_GetTransitions(arg0), ((TeamSelectMenu *)arg0)->obj5B90);
     SlideGroup_Start(Screen_GetTransitions(arg0), arg0 + 0x5B90, 1, 2, 0, 5);
-    SlideGroup_Add(Screen_GetTransitions(arg0), arg0 + 0x5C70);
+    SlideGroup_Add(Screen_GetTransitions(arg0), ((TeamSelectMenu *)arg0)->obj5C70);
     SlideGroup_Start(Screen_GetTransitions(arg0), arg0 + 0x5C70, 1, 3, 0, 5);
 }
 
 #pragma cplusplus on
 /* Starts to slide out the four edges of the team choice. */
 extern "C" void TeamSelectMenu_StartLeave(u8 *arg0) {
-    ((V17B4B0 *)(arg0 + 0x5610))->v10(1);
-    SlideGroup_Add(Screen_GetTransitions(arg0), arg0 + 0x59D0);
+    ((V17B4B0 *)(((TeamSelectMenu *)arg0)->obj5610))->v10(1);
+    SlideGroup_Add(Screen_GetTransitions(arg0), ((TeamSelectMenu *)arg0)->obj59D0);
     SlideGroup_Start(Screen_GetTransitions(arg0), arg0 + 0x59D0, 2, 1, 0, 5);
-    SlideGroup_Add(Screen_GetTransitions(arg0), arg0 + 0x5AB0);
+    SlideGroup_Add(Screen_GetTransitions(arg0), ((TeamSelectMenu *)arg0)->obj5AB0);
     SlideGroup_Start(Screen_GetTransitions(arg0), arg0 + 0x5AB0, 2, 0, 0, 5);
-    SlideGroup_Add(Screen_GetTransitions(arg0), arg0 + 0x5B90);
+    SlideGroup_Add(Screen_GetTransitions(arg0), ((TeamSelectMenu *)arg0)->obj5B90);
     SlideGroup_Start(Screen_GetTransitions(arg0), arg0 + 0x5B90, 2, 2, 0, 5);
-    SlideGroup_Add(Screen_GetTransitions(arg0), arg0 + 0x5C70);
+    SlideGroup_Add(Screen_GetTransitions(arg0), ((TeamSelectMenu *)arg0)->obj5C70);
     SlideGroup_Start(Screen_GetTransitions(arg0), arg0 + 0x5C70, 2, 3, 0, 5);
 }
 #pragma cplusplus on
@@ -2004,8 +2052,8 @@ extern "C" void TeamSelectMenu_UpdateListsIn(u8 *arg0) {
         Screen_FinishHelpBar(arg0);
         StepState_GoToNextPart((s32 *)(arg0 + 0x2938));
     case 1:
-        SlideGroup_Update(arg0 + 0x55F0);
-        if (SlideGroup_IsOver(arg0 + 0x55F0) != 0) {
+        SlideGroup_Update(((TeamSelectMenu *)arg0)->obj55F0);
+        if (SlideGroup_IsOver(((TeamSelectMenu *)arg0)->obj55F0) != 0) {
             StepState_Set(arg0 + 0x2938, 2);
         }
         break;
@@ -2351,17 +2399,17 @@ extern "C" void TeamSelectMenu_UpdateListsOut(char *arg0) {
         ((TeamSelectMenu *)arg0)->unk2974 = 0;
         TeamSelectMenu_ResetSlides(arg0, 0);
         if (((TeamSelectMenu *)arg0)->unk36B0 != 0) {
-            TeamSelectMenu_SlideFromTop(arg0, 2, (VDelObj75CB *)(arg0 + 0x34B0));
+            TeamSelectMenu_SlideFromTop(arg0, 2, (VDelObj75CB *)(((TeamSelectMenu *)arg0)->obj34B0));
             TeamSelectMenu_SlideFromTop(arg0, 2, (VDelObj75CB *)TeamGrid_GetRoot(((TeamSelectMenu *)arg0)->unk36B0));
         }
         if (((TeamSelectMenu *)arg0)->unk36B4 != 0) {
-            TeamSelectMenu_SlideFromTop(arg0, 2, (VDelObj75CB *)(arg0 + 0x35B0));
+            TeamSelectMenu_SlideFromTop(arg0, 2, (VDelObj75CB *)(((TeamSelectMenu *)arg0)->obj35B0));
             TeamSelectMenu_SlideFromTop(arg0, 2, (VDelObj75CB *)TeamGrid_GetRoot(((TeamSelectMenu *)arg0)->unk36B4));
         }
         StepState_GoToNextPart((s32 *)(arg0 + 0x2938));
     case 1:
-        SlideGroup_Update(arg0 + 0x55F0);
-        if (SlideGroup_IsOver(arg0 + 0x55F0) != 0) {
+        SlideGroup_Update(((TeamSelectMenu *)arg0)->obj55F0);
+        if (SlideGroup_IsOver(((TeamSelectMenu *)arg0)->obj55F0) != 0) {
             StepState_Set(arg0 + 0x2938, 4);
         }
         break;
@@ -2405,22 +2453,22 @@ void TeamSelectMenu_UpdateMatchupIn(char *self) {
     case 0:
         TeamSelectMenu_ShowMatchup((Screen7606 *)self);
         TeamSelectMenu_ResetSlides(self, 0);
-            TeamSelectMenu_SlideFromLeft(self, 1, (void *)(self + 0x36c0));
-            TeamSelectMenu_SlideFromRight(self, 1, (void *)(self + 0x37c0));
+            TeamSelectMenu_SlideFromLeft(self, 1, (void *)(((TeamSelectMenu *)self)->obj36C0));
+            TeamSelectMenu_SlideFromRight(self, 1, (void *)(((TeamSelectMenu *)self)->obj37C0));
         if (((TeamSelectMenu *)self)->unk296C == 0) {
-            TeamSelectMenu_SlideFromLeft(self, 1, (void *)(self + 0x38d0));
-            TeamSelectMenu_SlideFromLeft(self, 1, (void *)(self + 0x3ad0));
-            TeamSelectMenu_SlideFromLeft(self, 1, (void *)(self + 0x3cf0));
-            TeamSelectMenu_SlideFromRight(self, 1, (void *)(self + 0x39d0));
-            TeamSelectMenu_SlideFromRight(self, 1, (void *)(self + 0x3bd0));
-            TeamSelectMenu_SlideFromRight(self, 1, (void *)(self + 0x3df0));
+            TeamSelectMenu_SlideFromLeft(self, 1, (void *)(((TeamSelectMenu *)self)->obj38D0));
+            TeamSelectMenu_SlideFromLeft(self, 1, (void *)(((TeamSelectMenu *)self)->obj3AD0));
+            TeamSelectMenu_SlideFromLeft(self, 1, (void *)(((TeamSelectMenu *)self)->obj3CF0));
+            TeamSelectMenu_SlideFromRight(self, 1, (void *)(((TeamSelectMenu *)self)->obj39D0));
+            TeamSelectMenu_SlideFromRight(self, 1, (void *)(((TeamSelectMenu *)self)->obj3BD0));
+            TeamSelectMenu_SlideFromRight(self, 1, (void *)(((TeamSelectMenu *)self)->obj3DF0));
         } else {
-            TeamSelectMenu_SlideFromLeft(self, 1, (void *)(self + 0x39d0));
-            TeamSelectMenu_SlideFromLeft(self, 1, (void *)(self + 0x3bd0));
-            TeamSelectMenu_SlideFromLeft(self, 1, (void *)(self + 0x3df0));
-            TeamSelectMenu_SlideFromRight(self, 1, (void *)(self + 0x38d0));
-            TeamSelectMenu_SlideFromRight(self, 1, (void *)(self + 0x3ad0));
-            TeamSelectMenu_SlideFromRight(self, 1, (void *)(self + 0x3cf0));
+            TeamSelectMenu_SlideFromLeft(self, 1, (void *)(((TeamSelectMenu *)self)->obj39D0));
+            TeamSelectMenu_SlideFromLeft(self, 1, (void *)(((TeamSelectMenu *)self)->obj3BD0));
+            TeamSelectMenu_SlideFromLeft(self, 1, (void *)(((TeamSelectMenu *)self)->obj3DF0));
+            TeamSelectMenu_SlideFromRight(self, 1, (void *)(((TeamSelectMenu *)self)->obj38D0));
+            TeamSelectMenu_SlideFromRight(self, 1, (void *)(((TeamSelectMenu *)self)->obj3AD0));
+            TeamSelectMenu_SlideFromRight(self, 1, (void *)(((TeamSelectMenu *)self)->obj3CF0));
         }
         Screen_ClearHelpBar(self);
         Screen_AddHelpItem(self, 0);
@@ -2429,7 +2477,7 @@ void TeamSelectMenu_UpdateMatchupIn(char *self) {
         Screen_FinishHelpBar(self);
         StepState_GoToNextPart((s32 *)(self + 0x2938));
     case 1:
-        SlideGroup_Update(self + 0x55f0);
+        SlideGroup_Update(((TeamSelectMenu *)self)->obj55F0);
         if (SlideGroup_IsOver(self + 0x55f0) != 0) {
             StepState_Set(self + 0x2938, 7);
         }
@@ -2658,26 +2706,26 @@ void TeamSelectMenu_UpdateMatchupOut(char *arg0) {
     switch (fn_1_8B58C(arg0 + 0x2938)) {
     case 0:
         TeamSelectMenu_ResetSlides(arg0, 0);
-        TeamSelectMenu_SlideFromLeft(arg0, 2, (struct VDelObj75CB *)(arg0 + 0x36C0));
-        TeamSelectMenu_SlideFromRight(arg0, 2, (struct VDelObj75CB *)(arg0 + 0x37C0));
+        TeamSelectMenu_SlideFromLeft(arg0, 2, (struct VDelObj75CB *)(((TeamSelectMenu *)arg0)->obj36C0));
+        TeamSelectMenu_SlideFromRight(arg0, 2, (struct VDelObj75CB *)(((TeamSelectMenu *)arg0)->obj37C0));
         if (((TeamSelectMenu *)arg0)->unk296C == 0) {
-            TeamSelectMenu_SlideFromLeft(arg0, 2, (struct VDelObj75CB *)(arg0 + 0x38D0));
-            TeamSelectMenu_SlideFromLeft(arg0, 2, (struct VDelObj75CB *)(arg0 + 0x3AD0));
-            TeamSelectMenu_SlideFromLeft(arg0, 2, (struct VDelObj75CB *)(arg0 + 0x3CF0));
-            TeamSelectMenu_SlideFromRight(arg0, 2, (struct VDelObj75CB *)(arg0 + 0x39D0));
-            TeamSelectMenu_SlideFromRight(arg0, 2, (struct VDelObj75CB *)(arg0 + 0x3BD0));
-            TeamSelectMenu_SlideFromRight(arg0, 2, (struct VDelObj75CB *)(arg0 + 0x3DF0));
+            TeamSelectMenu_SlideFromLeft(arg0, 2, (struct VDelObj75CB *)(((TeamSelectMenu *)arg0)->obj38D0));
+            TeamSelectMenu_SlideFromLeft(arg0, 2, (struct VDelObj75CB *)(((TeamSelectMenu *)arg0)->obj3AD0));
+            TeamSelectMenu_SlideFromLeft(arg0, 2, (struct VDelObj75CB *)(((TeamSelectMenu *)arg0)->obj3CF0));
+            TeamSelectMenu_SlideFromRight(arg0, 2, (struct VDelObj75CB *)(((TeamSelectMenu *)arg0)->obj39D0));
+            TeamSelectMenu_SlideFromRight(arg0, 2, (struct VDelObj75CB *)(((TeamSelectMenu *)arg0)->obj3BD0));
+            TeamSelectMenu_SlideFromRight(arg0, 2, (struct VDelObj75CB *)(((TeamSelectMenu *)arg0)->obj3DF0));
         } else {
-            TeamSelectMenu_SlideFromLeft(arg0, 2, (struct VDelObj75CB *)(arg0 + 0x39D0));
-            TeamSelectMenu_SlideFromLeft(arg0, 2, (struct VDelObj75CB *)(arg0 + 0x3BD0));
-            TeamSelectMenu_SlideFromLeft(arg0, 2, (struct VDelObj75CB *)(arg0 + 0x3DF0));
-            TeamSelectMenu_SlideFromRight(arg0, 2, (struct VDelObj75CB *)(arg0 + 0x38D0));
-            TeamSelectMenu_SlideFromRight(arg0, 2, (struct VDelObj75CB *)(arg0 + 0x3AD0));
-            TeamSelectMenu_SlideFromRight(arg0, 2, (struct VDelObj75CB *)(arg0 + 0x3CF0));
+            TeamSelectMenu_SlideFromLeft(arg0, 2, (struct VDelObj75CB *)(((TeamSelectMenu *)arg0)->obj39D0));
+            TeamSelectMenu_SlideFromLeft(arg0, 2, (struct VDelObj75CB *)(((TeamSelectMenu *)arg0)->obj3BD0));
+            TeamSelectMenu_SlideFromLeft(arg0, 2, (struct VDelObj75CB *)(((TeamSelectMenu *)arg0)->obj3DF0));
+            TeamSelectMenu_SlideFromRight(arg0, 2, (struct VDelObj75CB *)(((TeamSelectMenu *)arg0)->obj38D0));
+            TeamSelectMenu_SlideFromRight(arg0, 2, (struct VDelObj75CB *)(((TeamSelectMenu *)arg0)->obj3AD0));
+            TeamSelectMenu_SlideFromRight(arg0, 2, (struct VDelObj75CB *)(((TeamSelectMenu *)arg0)->obj3CF0));
         }
         StepState_GoToNextPart((s32 *)(arg0 + 0x2938));
     case 1:
-        SlideGroup_Update(arg0 + 0x55F0);
+        SlideGroup_Update(((TeamSelectMenu *)arg0)->obj55F0);
         if (SlideGroup_IsOver(arg0 + 0x55F0) != 0) {
             StepState_Set(arg0 + 0x2938, 1);
         }
@@ -2698,7 +2746,7 @@ void TeamSelectMenu_UpdateFadeIn(Screen7606 *self) {
     s32 i;
     switch (fn_1_8B58C(arg0 + 0x2938)) {
     case 0:
-        alpha = Node_GetAlpha(arg0 + 0x4210) + 0.1f;
+        alpha = Node_GetAlpha(((TeamSelectMenu *)arg0)->obj4210) + 0.1f;
         if (alpha > 1.0f) {
             alpha = 1.0f;
         }
@@ -2758,7 +2806,7 @@ void TeamSelectMenu_UpdateFadeOut(u8 *arg0) {
             StepState_GoToNextPart((s32 *)(arg0 + 0x2938));
         }
     case 1:
-        t = Node_GetAlpha(arg0 + 0x4210) - 0.1f;
+        t = Node_GetAlpha(((TeamSelectMenu *)arg0)->obj4210) - 0.1f;
         if (t < 0.0f) {
             t = 0.0f;
         }
@@ -2851,10 +2899,10 @@ void TeamSelectMenu_ShowTeam(u8 *arg0, s32 side, s32 team, s32 uniform, s32 batt
     }
     plain = IsStockTeam(info);
     if (batting == 0) {
-        self->wC9A0[0] = arg0 + 0x7FE0;
-        self->wC9A0[1] = arg0 + 0x9C00;
-        self->wC9A0[2] = arg0 + 0xB820;
-        self->wC9A0[3] = arg0 + 0xC0E0;
+        self->wC9A0[0] = ((TeamSelectMenu *)arg0)->obj7FE0;
+        self->wC9A0[1] = ((TeamSelectMenu *)arg0)->obj9C00;
+        self->wC9A0[2] = ((TeamSelectMenu *)arg0)->objB820;
+        self->wC9A0[3] = ((TeamSelectMenu *)arg0)->objC0E0;
         Model_SetRotation(self->wC9A0[0], Math_SetVec4(turnA.v, 0.0f, 0.0f, 0.0f));
         Model_SetRotation(self->wC9A0[1], Math_SetVec4(turnB.v, 0.0f, 0.0f, 0.0f));
         if (side == 0) {
@@ -2863,10 +2911,10 @@ void TeamSelectMenu_ShowTeam(u8 *arg0, s32 side, s32 team, s32 uniform, s32 batt
             TeamSelectBat_ApplyLook(self->wC9A0[3], entry, 3, plain);
         }
     } else {
-        self->wC9A0[0] = arg0 + 0x7FE0;
-        self->wC9A0[1] = arg0 + 0x9C00;
-        self->wC9A0[2] = arg0 + 0xB820;
-        self->wC9A0[3] = arg0 + 0xC0E0;
+        self->wC9A0[0] = ((TeamSelectMenu *)arg0)->obj7FE0;
+        self->wC9A0[1] = ((TeamSelectMenu *)arg0)->obj9C00;
+        self->wC9A0[2] = ((TeamSelectMenu *)arg0)->objB820;
+        self->wC9A0[3] = ((TeamSelectMenu *)arg0)->objC0E0;
         Model_SetRotation(self->wC9A0[0], Math_SetVec4(turnC.v, 0.0f, 0.0f, 0.0f));
         Model_SetRotation(self->wC9A0[1], Math_SetVec4(turnD.v, 0.0f, 0.0f, 0.0f));
         if (side == 0) {
@@ -3045,11 +3093,11 @@ void TeamSelectMenu_StoreUniforms(u8 *arg0) {
     u8 *q = arg0;
     s32 i;
     for (i = 0; i < 2; i++, q += 4) {
-        s32 team = *(s32 *)(q + 0x2954);
+        s32 team = ((s32)((TeamSelectMenu *)q)->unk2954);
         if (Team_IsMii(team) != 0) {
             gGameState[0x18 + i] = (i == 0) ? 0 : 2;
         } else {
-            u32 idx = *(u32 *)(q + 0x295C);
+            u32 idx = ((u32)((TeamSelectMenu *)q)->unk295C);
             u32 val = *(u32 *)(arg0 + team * 0x1C + (u16)idx * 4 + 0x2980);
             gGameState[0x18 + i] = lbl_1_data_16A0B8[team][(u16)val];
         }
@@ -3061,13 +3109,13 @@ void TeamSelectMenu_StoreUniforms(u8 *arg0) {
 /* Slides a piece of the team choice in or out on the left. */
 extern "C" void TeamSelectMenu_SlideFromLeft(char *arg0, s32 arg1, VDelObj75CB *arg2) {
     arg2->vf10(1);
-    SlideGroup_AddFullScreen(arg0 + 0x55f0, arg2);
+    SlideGroup_AddFullScreen(((TeamSelectMenu *)arg0)->obj55F0, arg2);
     SlideGroup_Start(arg0 + 0x55f0, arg2, arg1, 2, 0, 5);
 }
 /* Slides a piece of the team choice in or out on the right. */
 extern "C" void TeamSelectMenu_SlideFromRight(char *arg0, s32 arg1, VDelObj75CB *arg2) {
     arg2->vf10(1);
-    SlideGroup_AddFullScreen(arg0 + 0x55f0, arg2);
+    SlideGroup_AddFullScreen(((TeamSelectMenu *)arg0)->obj55F0, arg2);
     SlideGroup_Start(arg0 + 0x55f0, arg2, arg1, 3, 0, 5);
 }
 #pragma cplusplus reset
@@ -3076,13 +3124,13 @@ extern "C" void TeamSelectMenu_SlideFromRight(char *arg0, s32 arg1, VDelObj75CB 
 /* Slides a piece of the team choice in or out at the top. */
 extern "C" void TeamSelectMenu_SlideFromTop(char *arg0, s32 arg1, VDelObj75CB *arg2) {
     arg2->vf10(1);
-    SlideGroup_AddFullScreen(arg0 + 0x55f0, arg2);
+    SlideGroup_AddFullScreen(((TeamSelectMenu *)arg0)->obj55F0, arg2);
     SlideGroup_Start(arg0 + 0x55f0, arg2, arg1, 0, 0, 5);
 }
 #pragma cplusplus reset
 /* Hides the sliding pieces of the team choice and puts them back in place. */
 void TeamSelectMenu_ResetSlides(char *arg0, s32 arg1) {
-    SlideGroup_ShowAll(arg0 + 0x55f0);
+    SlideGroup_ShowAll(((TeamSelectMenu *)arg0)->obj55F0);
     SlideGroup_Reset(arg0 + 0x55f0);
 }
 #pragma cplusplus on
@@ -3143,12 +3191,12 @@ void TeamSelectMenu_LoadLogos(void *arg0) {
                 v = League_GetTeamLogoFile((u32)League_GetSecondTeam());
             }
         } else {
-            v = (u32)TeamLogo_GetFile(*(s32 *)(q + 0x2954));
+            v = (u32)TeamLogo_GetFile(((s32)((TeamSelectMenu *)q)->unk2954));
         }
-        if (v != *(u32 *)(q + 0x3404)) {
-            *(u32 *)(q + 0x3404) = v;
-            if (Scene_AddFile(Scene_GetManager(), *(u32 *)(q + 0x3404)) == 0) {
-                *(u32 *)(q + 0x3404) = 0;
+        if (v != ((TeamSelectMenu *)q)->unk3404) {
+            ((TeamSelectMenu *)q)->unk3404 = v;
+            if (Scene_AddFile(Scene_GetManager(), ((TeamSelectMenu *)q)->unk3404) == 0) {
+                ((TeamSelectMenu *)q)->unk3404 = 0;
             }
         }
     }
@@ -3188,15 +3236,15 @@ void TeamSelectMenu_DrawWordmark(u8 *arg0, s32 arg1, s32 team) {
             info = (u8 *)Arrange_GetTeam(team);
         }
         if (info[0] == 0 || ((info[0x5D] & 1) != 0 && (info[0x5D] & 0x10) != 0)) {
-            TeamWordmark_ShowArrangeTeam(((void **)(arg0 + 0x45A0))[arg1], info, 2, 3);
+            TeamWordmark_ShowArrangeTeam(((void **)(((TeamSelectMenu *)arg0)->obj45A0))[arg1], info, 2, 3);
         } else if (Scene_IsFileLoaded(Scene_GetManager(), lbl_1_rodata_4D490[info[2] - 1]) != 0) {
-            TeamWordmark_ShowArrangeTeam(((void **)(arg0 + 0x45A0))[arg1], info, 2, 3);
+            TeamWordmark_ShowArrangeTeam(((void **)(((TeamSelectMenu *)arg0)->obj45A0))[arg1], info, 2, 3);
         }
     } else {
         void *save = Scene_GetManager();
         s32 index = team - 1;
         if (Scene_IsFileLoaded(save, lbl_1_rodata_4D490[index]) != 0) {
-            TeamWordmark_SetTeam(((void **)(arg0 + 0x45A0))[arg1], team);
+            TeamWordmark_SetTeam(((void **)(((TeamSelectMenu *)arg0)->obj45A0))[arg1], team);
         }
     }
 }

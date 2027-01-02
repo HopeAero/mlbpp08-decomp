@@ -1790,6 +1790,31 @@ extern "C" inline void Math_ClearVec4(void *arg) {
 }
 #pragma cplusplus reset
 
+typedef struct CustomLeagueMenu {
+    /* 0000 */ u8 pad0[0x2B98];
+    /* 2B98 */ u8 obj2B98[0xC];
+    /* 2BA4 */ s32 unk2BA4;
+    /* 2BA8 */ u8 obj2BA8[0x6C];
+    /* 2C14 */ u8 obj2C14[0x6C];
+    /* 2C80 */ s32 unk2C80;
+    /* 2C84 */ u8 pad2C84[0xAC];
+    /* 2D30 */ u8 obj2D30[0x2A0];
+    /* 2FD0 */ s32 unk2FD0;
+    /* 2FD4 */ s32 unk2FD4;
+    /* 2FD8 */ u8 obj2FD8[0x5E8];
+    /* 35C0 */ u8 obj35C0[0x5E8];
+    /* 3BA8 */ s32 unk3BA8;
+    /* 3BAC */ u8 obj3BAC[0x10];
+    /* 3BBC */ void *unk3BBC;
+    /* 3BC0 */ void *unk3BC0;
+    /* 3BC4 */ void *unk3BC4;
+    /* 3BC8 */ void *unk3BC8;
+    /* 3BCC */ s32 unk3BCC;
+    /* 3BD0 */ u8 obj3BD0[0xA8];
+    /* 3C78 */ s32 unk3C78;
+    /* 3C7C */ u8 obj3C7C[0x18];
+    /* 3C94 */ void *unk3C94;
+} CustomLeagueMenu;
 /* Prepares the custom league grid and selection controls. */
 void *CustomLeagueMenu_Create(void *arg0) {
     u8 *p = (u8 *)arg0;
@@ -1799,18 +1824,18 @@ void *CustomLeagueMenu_Create(void *arg0) {
     u8 *e2;
     SeasonScreen_Create(arg0);
     *(void **)p = ((u8 *)lbl_1_data_156D58);
-    *(s32 *)(p + 0x2BA4) = -1;
-    ListCursor_Create(p + 0x2BA8);
-    ListCursor_Create(p + 0x2C14);
-    *(s32 *)(p + 0x2C80) = 0;
-    a = p + 0x2D30;
-    e1 = p + 0x2FD0;
+    ((CustomLeagueMenu *)p)->unk2BA4 = -1;
+    ListCursor_Create(((CustomLeagueMenu *)p)->obj2BA8);
+    ListCursor_Create(((CustomLeagueMenu *)p)->obj2C14);
+    ((CustomLeagueMenu *)p)->unk2C80 = 0;
+    a = ((CustomLeagueMenu *)p)->obj2D30;
+    e1 = (u8 *)&((CustomLeagueMenu *)p)->unk2FD0;
     do {
         Math_ClearVec4(a);
         a += 0x10;
     } while (a < e1);
-    b = p + 0x2FD8;
-    e2 = p + 0x35C0;
+    b = ((CustomLeagueMenu *)p)->obj2FD8;
+    e2 = ((CustomLeagueMenu *)p)->obj35C0;
     do {
         SeasonTeamEntry_Init(b);
         b += 0x24;
@@ -1819,37 +1844,49 @@ void *CustomLeagueMenu_Create(void *arg0) {
         SeasonTeamEntry_Init(e2);
         e2 += 0x24;
     } while (e2 < p + 0x3BA8);
-    *(s32 *)(p + 0x3BA8) = 0;
-    *(s32 *)(p + 0x3BCC) = 0;
-    *(s32 *)(p + 0x3C78) = 0;
-    *(s32 *)(p + 0x3C94) = 0;
-    memset(p + 0x3BAC, 0, 0x10);
-    memset(p + 0x3BC4, 0, 8);
-    memset(p + 0x3BD0, 0, 0xA8);
-    memset(p + 0x3BBC, 0, 8);
-    memset(p + 0x3C7C, 0, 0x18);
+    ((CustomLeagueMenu *)p)->unk3BA8 = 0;
+    ((CustomLeagueMenu *)p)->unk3BCC = 0;
+    ((CustomLeagueMenu *)p)->unk3C78 = 0;
+    *(s32 *)((u8 *)&((CustomLeagueMenu *)p)->unk3C94) = 0;
+    memset(((CustomLeagueMenu *)p)->obj3BAC, 0, 0x10);
+    memset((u8 *)&((CustomLeagueMenu *)p)->unk3BC4, 0, 8);
+    memset(((CustomLeagueMenu *)p)->obj3BD0, 0, 0xA8);
+    memset((u8 *)&((CustomLeagueMenu *)p)->unk3BBC, 0, 8);
+    memset(((CustomLeagueMenu *)p)->obj3C7C, 0, 0x18);
     memset(p + 0x2FD8, 0, 0x5E8);
     return arg0;
 }
 
+typedef struct SeasonTeamEntry {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ s32 unk10;
+    /* 0014 */ s32 unk14;
+    /* 0018 */ s32 unk18;
+    /* 001C */ u8 unk1C;
+    /* 001D */ u8 pad1D[0x3];
+    /* 0020 */ s32 unk20;
+} SeasonTeamEntry;
 void SeasonTeamEntry_Init(void *arg0) {
     *(s32 *)arg0 = 0;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 2;
-    *(s32 *)((char *)arg0 + 0xc) = 3;
-    *(s32 *)((char *)arg0 + 0x10) = 0;
-    *(s32 *)((char *)arg0 + 0x14) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    *(u8 *)((char *)arg0 + 0x1c) = 0;
-    *(s32 *)((char *)arg0 + 0x20) = 0;
+    ((SeasonTeamEntry *)arg0)->unk4 = 0;
+    ((SeasonTeamEntry *)arg0)->unk8 = 2;
+    ((SeasonTeamEntry *)arg0)->unkC = 3;
+    ((SeasonTeamEntry *)arg0)->unk10 = 0;
+    ((SeasonTeamEntry *)arg0)->unk14 = 0;
+    ((SeasonTeamEntry *)arg0)->unk18 = 0;
+    ((SeasonTeamEntry *)arg0)->unk1C = 0;
+    ((SeasonTeamEntry *)arg0)->unk20 = 0;
 }
 
 /* Cleans up the custom league setup screen when it closes. */
 void *CustomLeagueMenu_Destroy(void *arg0, s32 arg1) {
     extern void *ListCursor_Destroy(void *, s32);
     if (arg0 != 0) {
-        ListCursor_Destroy((u8 *)arg0 + 0x2C14, -1);
-        ListCursor_Destroy((u8 *)arg0 + 0x2BA8, -1);
+        ListCursor_Destroy(((CustomLeagueMenu *)arg0)->obj2C14, -1);
+        ListCursor_Destroy(((CustomLeagueMenu *)arg0)->obj2BA8, -1);
         SeasonScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -1967,7 +2004,7 @@ __declspec(section ".rodata") static struct TT555A84 stateMethods642 = { { { 0, 
 void CustomLeagueMenu_SetStep(void *arg0, s32 arg1) {
     struct TT555A84 tbl;
     struct T555A84 sel;
-    M2C_FIELD(arg0, s32 *, 0x2BA4) = arg1;
+    ((CustomLeagueMenu *)arg0)->unk2BA4 = arg1;
     tbl = stateMethods642;
     sel = tbl.t[arg1];
     CustomLeagueMenu_InstallStepMethod(arg0, sel);
@@ -1976,7 +2013,7 @@ void CustomLeagueMenu_SetStep(void *arg0, s32 arg1) {
 /* Installs the active custom league editing behavior. */
 void CustomLeagueMenu_InstallStepMethod(void *__restrict arg0, struct T555A84 arg1) {
     s32 *__restrict src = (s32 *)&arg1;
-    s32 *__restrict dst = (s32 *)((u8 *)arg0 + 0x2B98);
+    s32 *__restrict dst = (s32 *)(((CustomLeagueMenu *)arg0)->obj2B98);
     dst[0] = src[0];
     dst[1] = src[1];
     dst[2] = src[2];
@@ -2003,38 +2040,38 @@ extern void SeasonScreen_OpenHelpOverlay(void *p);
 /* Lets the player move between the league grid, confirmation and undo controls. */
 void CustomLeagueMenu_HandleLayoutButtons(u8 *arg0) {
     if (Input_IsUpPressed(0)) {
-        ListCursor_SetIndex(arg0 + 0x2BA8, 0x29);
-        ListCursor_SetIndex(arg0 + 0x2C14, 0);
+        ListCursor_SetIndex(((CustomLeagueMenu *)arg0)->obj2BA8, 0x29);
+        ListCursor_SetIndex(((CustomLeagueMenu *)arg0)->obj2C14, 0);
         CustomLeagueMenu_RefreshLayoutCursor(arg0, 0);
         CustomLeagueMenu_SetStep(arg0, 1);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsDownPressed(0)) {
-        ListCursor_SetIndex(arg0 + 0x2BA8, 0);
-        ListCursor_SetIndex(arg0 + 0x2C14, 0);
+        ListCursor_SetIndex(((CustomLeagueMenu *)arg0)->obj2BA8, 0);
+        ListCursor_SetIndex(((CustomLeagueMenu *)arg0)->obj2C14, 0);
         CustomLeagueMenu_RefreshLayoutCursor(arg0, 0);
         CustomLeagueMenu_SetStep(arg0, 1);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsLeftPressed(0)) {
-        if (ListCursor_MoveLeft(arg0 + 0x2C14)) {
+        if (ListCursor_MoveLeft(((CustomLeagueMenu *)arg0)->obj2C14)) {
             CustomLeagueMenu_RefreshLayoutCursor(arg0, 1);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsRightPressed(0)) {
-        if (ListCursor_MoveRight(arg0 + 0x2C14)) {
+        if (ListCursor_MoveRight(((CustomLeagueMenu *)arg0)->obj2C14)) {
             CustomLeagueMenu_RefreshLayoutCursor(arg0, 1);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsAcceptPressed(0)) {
-        if (ListCursor_GetIndex(arg0 + 0x2C14) == 0) {
-            if (Menu_IsButtonDisabled(*(void **)(arg0 + 0x3BC4))) {
+        if (ListCursor_GetIndex(((CustomLeagueMenu *)arg0)->obj2C14) == 0) {
+            if (Menu_IsButtonDisabled(((CustomLeagueMenu *)arg0)->unk3BC4)) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1003);
             } else {
-                CursorFrame_SetStill(*(void **)(arg0 + 0x3BC0), 1);
-                YesNoWindow_Open(*(void **)(arg0 + 0x3C94), 1, 1);
+                CursorFrame_SetStill(((CustomLeagueMenu *)arg0)->unk3BC0, 1);
+                YesNoWindow_Open(((CustomLeagueMenu *)arg0)->unk3C94, 1, 1);
                 CustomLeagueMenu_SetStep(arg0, 3);
             }
         } else {
-            if (Menu_IsButtonDisabled(*(void **)(arg0 + 0x3BC8))) {
+            if (Menu_IsButtonDisabled(((CustomLeagueMenu *)arg0)->unk3BC8)) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1003);
             } else {
                 CustomLeague_LoadTeams(arg0);
@@ -2042,7 +2079,7 @@ void CustomLeagueMenu_HandleLayoutButtons(u8 *arg0) {
             }
         }
     } else if (Input_IsCancelPressed(0)) {
-        if (ListCursor_GetIndex(arg0 + 0x2C14) == 0) {
+        if (ListCursor_GetIndex(((CustomLeagueMenu *)arg0)->obj2C14) == 0) {
             SeasonScreen_FinishWithSound(arg0, 0, 1);
         } else {
             ListCursor_SetIndex(arg0 + 0x2C14, 0);
@@ -2077,30 +2114,30 @@ extern "C" void CustomLeagueMenu_HandleTeamGrid(u8 *arg0) {
     s32 idx;
 
     if (Input_IsUpPressed(0)) {
-        if (ListCursor_MoveUp(arg0 + 0x2BA8)) {
+        if (ListCursor_MoveUp(((CustomLeagueMenu *)arg0)->obj2BA8)) {
             CustomLeagueMenu_RefreshLayoutCursor(arg0, ListCursor_DidWrap(arg0 + 0x2BA8));
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsDownPressed(0)) {
-        if (ListCursor_MoveDown(arg0 + 0x2BA8)) {
+        if (ListCursor_MoveDown(((CustomLeagueMenu *)arg0)->obj2BA8)) {
             CustomLeagueMenu_RefreshLayoutCursor(arg0, ListCursor_DidWrap(arg0 + 0x2BA8));
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsLeftPressed(0)) {
-        if (ListCursor_MoveLeft(arg0 + 0x2BA8)) {
+        if (ListCursor_MoveLeft(((CustomLeagueMenu *)arg0)->obj2BA8)) {
             CustomLeagueMenu_RefreshLayoutCursor(arg0, 0);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsRightPressed(0)) {
-        if (ListCursor_MoveRight(arg0 + 0x2BA8)) {
+        if (ListCursor_MoveRight(((CustomLeagueMenu *)arg0)->obj2BA8)) {
             CustomLeagueMenu_RefreshLayoutCursor(arg0, 0);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsAcceptPressed(0)) {
-        idx = ListCursor_GetIndex(arg0 + 0x2BA8);
-        *(s32 *)(arg0 + 0x2C80) = idx;
-        Pane_SetPos(*(void **)(arg0 + 0x3BBC), Pane_GetPos(*(void **)(arg0 + idx * 4 + 0x3BD0)));
-        (*(VCls621B58 **)(arg0 + 0x3BBC))->vf10(1);
+        idx = ListCursor_GetIndex(((CustomLeagueMenu *)arg0)->obj2BA8);
+        ((CustomLeagueMenu *)arg0)->unk2C80 = idx;
+        Pane_SetPos(((CustomLeagueMenu *)arg0)->unk3BBC, Pane_GetPos(*(void **)(arg0 + idx * 4 + 0x3BD0)));
+        (((VCls621B58 *)((CustomLeagueMenu *)arg0)->unk3BBC))->vf10(1);
         CustomLeagueMenu_SetStep(arg0, 2);
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
     } else if (Input_IsCancelPressed(0)) {
@@ -2115,33 +2152,33 @@ extern "C" void CustomLeagueMenu_HandleTeamGrid(u8 *arg0) {
 /* Lets the player choose where to move the selected team. */
 extern "C" void CustomLeagueMenu_HandleTeamSwapInput(u8 *arg0) {
     if (Input_IsUpPressed(0)) {
-        if (ListCursor_MoveUp(arg0 + 0x2BA8)) {
+        if (ListCursor_MoveUp(((CustomLeagueMenu *)arg0)->obj2BA8)) {
             CustomLeagueMenu_RefreshLayoutCursor(arg0, 0);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsDownPressed(0)) {
-        if (ListCursor_MoveDown(arg0 + 0x2BA8)) {
+        if (ListCursor_MoveDown(((CustomLeagueMenu *)arg0)->obj2BA8)) {
             CustomLeagueMenu_RefreshLayoutCursor(arg0, 0);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsLeftPressed(0)) {
-        if (ListCursor_MoveLeft(arg0 + 0x2BA8)) {
+        if (ListCursor_MoveLeft(((CustomLeagueMenu *)arg0)->obj2BA8)) {
             CustomLeagueMenu_RefreshLayoutCursor(arg0, 0);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsRightPressed(0)) {
-        if (ListCursor_MoveRight(arg0 + 0x2BA8)) {
+        if (ListCursor_MoveRight(((CustomLeagueMenu *)arg0)->obj2BA8)) {
             CustomLeagueMenu_RefreshLayoutCursor(arg0, 0);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsAcceptPressed(0)) {
-        (*(VCls621B58 **)(arg0 + 0x3BBC))->vf10(0);
-        CustomLeague_SwapTeams((L643_Obj *)arg0, ListCursor_GetIndex(arg0 + 0x2BA8), *(s32 *)(arg0 + 0x2C80));
+        (((VCls621B58 *)((CustomLeagueMenu *)arg0)->unk3BBC))->vf10(0);
+        CustomLeague_SwapTeams((L643_Obj *)arg0, ListCursor_GetIndex(((CustomLeagueMenu *)arg0)->obj2BA8), ((CustomLeagueMenu *)arg0)->unk2C80);
         CustomLeagueMenu_SetStep(arg0, 1);
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
     } else if (Input_IsCancelPressed(0)) {
-        (*(VCls621B58 **)(arg0 + 0x3BBC))->vf10(0);
-        ListCursor_SetIndex(arg0 + 0x2BA8, *(s32 *)(arg0 + 0x2C80));
+        (((VCls621B58 *)((CustomLeagueMenu *)arg0)->unk3BBC))->vf10(0);
+        ListCursor_SetIndex(((CustomLeagueMenu *)arg0)->obj2BA8, ((CustomLeagueMenu *)arg0)->unk2C80);
         CustomLeagueMenu_RefreshLayoutCursor(arg0, 0);
         CustomLeagueMenu_SetStep(arg0, 1);
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
@@ -2156,13 +2193,13 @@ extern void CustomLeague_Confirm(void *);
 #pragma cplusplus on
 /* Applies the custom league and returns to setup when the player confirms. */
 extern "C" void CustomLeagueMenu_FinishLayoutPrompt(u8 *arg0) {
-    if (YesNoWindow_IsWaiting(*(void **)(arg0 + 0x3C94)) == 0) {
-        if (YesNoWindow_ReadAnswer(*(void **)(arg0 + 0x3C94)) != 0) {
+    if (YesNoWindow_IsWaiting(((CustomLeagueMenu *)arg0)->unk3C94) == 0) {
+        if (YesNoWindow_ReadAnswer(((CustomLeagueMenu *)arg0)->unk3C94) != 0) {
             CustomLeague_Confirm(arg0);
             ((VObj64160C *)arg0)->vfC0(0xC7, 0);
             Screen_SetState(arg0, 7);
         } else {
-            CursorFrame_SetStill(*(void **)(arg0 + 0x3BC0), 0);
+            CursorFrame_SetStill(((CustomLeagueMenu *)arg0)->unk3BC0, 0);
             CustomLeagueMenu_SetStep(arg0, 0);
         }
     }
@@ -2173,14 +2210,14 @@ extern "C" void CustomLeagueMenu_FinishLayoutPrompt(u8 *arg0) {
 void CustomLeagueMenu_RefreshLayoutCursor(void *arg0, s32 arg1) {
     s32 idx;
     if (arg1) {
-        idx = ListCursor_GetIndex((u8 *)arg0 + 0x2C14);
-        CursorFrame_SetSizeKind(*(void **)((u8 *)arg0 + 0x3BC0), 6);
-        Pane_SetPos(*(void **)((u8 *)arg0 + 0x3BC0), Pane_GetPos(*(void **)((u8 *)arg0 + idx * 4 + 0x3BC4)));
+        idx = ListCursor_GetIndex(((CustomLeagueMenu *)arg0)->obj2C14);
+        CursorFrame_SetSizeKind(((CustomLeagueMenu *)arg0)->unk3BC0, 6);
+        Pane_SetPos(((CustomLeagueMenu *)arg0)->unk3BC0, Pane_GetPos(*(void **)((u8 *)arg0 + idx * 4 + 0x3BC4)));
         CustomLeagueMenu_SetStep(arg0, 0);
     } else {
-        idx = ListCursor_GetIndex((u8 *)arg0 + 0x2BA8);
-        CursorFrame_SetSizeKind(*(void **)((u8 *)arg0 + 0x3BC0), 8);
-        Pane_SetPos(*(void **)((u8 *)arg0 + 0x3BC0), Pane_GetPos(*(void **)((u8 *)arg0 + idx * 4 + 0x3BD0)));
+        idx = ListCursor_GetIndex(((CustomLeagueMenu *)arg0)->obj2BA8);
+        CursorFrame_SetSizeKind(((CustomLeagueMenu *)arg0)->unk3BC0, 8);
+        Pane_SetPos(((CustomLeagueMenu *)arg0)->unk3BC0, Pane_GetPos(*(void **)((u8 *)arg0 + idx * 4 + 0x3BD0)));
     }
 }
 
@@ -2363,7 +2400,7 @@ void CustomLeagueMenu_RefreshTeamBadge(void *arg0, s32 arg1, s32 arg2) {
 void CustomLeagueMenu_ShowMissingTeams(void *a0, long arg1) {
     u8 *arg0 = (u8 *)a0;
     int idx = arg1 / 7;
-    s32 (*p)[9] = (s32 (*)[9])(arg0 + 0x2FD8) + idx * 7;
+    s32 (*p)[9] = (s32 (*)[9])(((CustomLeagueMenu *)arg0)->obj2FD8) + idx * 7;
     int n = 0;
     int d;
     if (p[0][0] != 0) n++;
@@ -2409,15 +2446,15 @@ extern "C" void CustomLeagueMenu_CheckLayout(void *arg0) {
         odd = 0;
     }
     for (s32 i = 0; i < 42; i++) {
-        if (*(s32 *)((u8 *)self + 0x2FD0) == self->ent[i].a && *(s32 *)((u8 *)self + 0x2FD4) == self->ent[i].f) {
+        if (((CustomLeagueMenu *)self)->unk2FD0 == self->ent[i].a && ((CustomLeagueMenu *)self)->unk2FD4 == self->ent[i].f) {
             void *team = SeasonSetup_GetShownTeam(SeasonSetup_Get(), (const u8 *)&self->ent[i]);
-            SeasonTeamCell_ShowTeamWithNumber(*(void **)((u8 *)self + 0x3BCC), team, self->ent[i].c, self->ent[i].e, (u8)self->ent[i].f);
+            SeasonTeamCell_ShowTeamWithNumber(*(void **)((u8 *)&((CustomLeagueMenu *)self)->unk3BCC), team, self->ent[i].c, self->ent[i].e, (u8)self->ent[i].f);
         }
         if (self->saved[i].a != self->ent[i].a || self->saved[i].f != self->ent[i].f) same = 0;
     }
-    (*(V643970 **)((u8 *)self + 0x3C78))->vf10(odd);
-    Menu_SetButtonDisabled(*(void **)((u8 *)self + 0x3BC4), invalid);
-    Menu_SetButtonDisabled(*(void **)((u8 *)self + 0x3BC8), same);
+    (*(V643970 **)((u8 *)&((CustomLeagueMenu *)self)->unk3C78))->vf10(odd);
+    Menu_SetButtonDisabled(((CustomLeagueMenu *)self)->unk3BC4, invalid);
+    Menu_SetButtonDisabled(((CustomLeagueMenu *)self)->unk3BC8, same);
 }
 #pragma cplusplus reset
 #pragma cplusplus on

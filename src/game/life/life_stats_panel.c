@@ -586,27 +586,47 @@ static inline void *at_4D78E4(Texts4D78E4 *list, u32 index) {
 
 #pragma cplusplus reset
 
+typedef struct LifeStatsPanel {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ s32 unkDC;
+    /* 00E0 */ u8 objE0[0x4];
+    /* 00E4 */ u8 objE4[0x4];
+    /* 00E8 */ u8 objE8[0x4];
+    /* 00EC */ u8 objEC[0x4];
+    /* 00F0 */ u8 objF0[0x4];
+    /* 00F4 */ u8 objF4[0x4];
+    /* 00F8 */ u8 objF8[0x4];
+    /* 00FC */ u8 objFC[0x4];
+    /* 0100 */ u8 obj100[0x100];
+    /* 0200 */ u8 obj200[0x4];
+    /* 0204 */ u8 obj204[0x4];
+    /* 0208 */ s32 unk208;
+    /* 020C */ u8 pad20C[0x4];
+    /* 0210 */ u8 obj210[0x100];
+    /* 0310 */ s16 unk310;
+    /* 0312 */ s16 unk312;
+} LifeStatsPanel;
 /* Starts the panel of statistics of the MLB Life menu. */
 void *LifeStatsPanel_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u32 *)lbl_1_data_140908);
-    __construct_array((u8 *)arg0 + 0xE0, (void *)NumberTextHolder_InitNull, (void *)NumberTextHolder_Destroy, 4, 7);
-    NumberTextHolder_Init((u8 *)arg0 + 0xFC, 0);
-    Picture_Create((u8 *)arg0 + 0x100);
-    ComposedPictureHolder_Init((u8 *)arg0 + 0x200, 0);
-    LifePortraitFrameHolder_Init((s32 *)((u8 *)arg0 + 0x204), 0);
-    Picture_Create((u8 *)arg0 + 0x210);
+    __construct_array(((LifeStatsPanel *)arg0)->objE0, (void *)NumberTextHolder_InitNull, (void *)NumberTextHolder_Destroy, 4, 7);
+    NumberTextHolder_Init(((LifeStatsPanel *)arg0)->objFC, 0);
+    Picture_Create(((LifeStatsPanel *)arg0)->obj100);
+    ComposedPictureHolder_Init(((LifeStatsPanel *)arg0)->obj200, 0);
+    LifePortraitFrameHolder_Init((s32 *)(((LifeStatsPanel *)arg0)->obj204), 0);
+    Picture_Create(((LifeStatsPanel *)arg0)->obj210);
     return arg0;
 }
 
 extern "C" void *LifeStatsPanel_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Picture_Destroy((u8 *)arg0 + 0x210, -1);
-        LifePortraitFrameHolder_Destroy((u8 *)arg0 + 0x204, -1);
-        ComposedPictureHolder_Destroy((u8 *)arg0 + 0x200, -1);
-        Picture_Destroy((u8 *)arg0 + 0x100, -1);
-        NumberTextHolder_Destroy((u8 *)arg0 + 0xFC, -1);
-        __destroy_arr((u8 *)arg0 + 0xE0, (void *)NumberTextHolder_Destroy, 4, 7);
+        Picture_Destroy(((LifeStatsPanel *)arg0)->obj210, -1);
+        LifePortraitFrameHolder_Destroy(((LifeStatsPanel *)arg0)->obj204, -1);
+        ComposedPictureHolder_Destroy(((LifeStatsPanel *)arg0)->obj200, -1);
+        Picture_Destroy(((LifeStatsPanel *)arg0)->obj100, -1);
+        NumberTextHolder_Destroy(((LifeStatsPanel *)arg0)->objFC, -1);
+        __destroy_arr(((LifeStatsPanel *)arg0)->objE0, (void *)NumberTextHolder_Destroy, 4, 7);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -696,24 +716,24 @@ extern "C" void LifeStatsPanel_SetValues(u8 *self, s32 *d) {
     s32 v;
     s32 p;
     s32 n;
-    ((s32 (*)(s32, s32, s32))NumberText_SetWithCommas)((s32)(NumberTextHolder_Access(self + 0xF4)), (s32)(d[0] * 100), (s32)(0));
-    ((s32 (*)(s32, s32, s32))NumberText_SetWithCommas)((s32)(NumberTextHolder_Access(self + 0xF8)), (s32)(d[1]), (s32)(0));
-    if (*(s32 *)(self + 0xDC) == 0) {
-        ((s32 (*)(s32, s32, s32))NumberText_SetEra)((s32)(NumberTextHolder_Access(self + 0xE0)), (s32)((u16)d[2]), (s32)(0));
-        ((s32 (*)(s32, s32, s32, s32))NumberText_SetValue)((s32)(NumberTextHolder_Access(self + 0xE4)), (s32)(d[3]), (s32)(1), (s32)(0));
+    ((s32 (*)(s32, s32, s32))NumberText_SetWithCommas)((s32)(NumberTextHolder_Access(((LifeStatsPanel *)self)->objF4)), (s32)(d[0] * 100), (s32)(0));
+    ((s32 (*)(s32, s32, s32))NumberText_SetWithCommas)((s32)(NumberTextHolder_Access(((LifeStatsPanel *)self)->objF8)), (s32)(d[1]), (s32)(0));
+    if (((LifeStatsPanel *)self)->unkDC == 0) {
+        ((s32 (*)(s32, s32, s32))NumberText_SetEra)((s32)(NumberTextHolder_Access(((LifeStatsPanel *)self)->objE0)), (s32)((u16)d[2]), (s32)(0));
+        ((s32 (*)(s32, s32, s32, s32))NumberText_SetValue)((s32)(NumberTextHolder_Access(((LifeStatsPanel *)self)->objE4)), (s32)(d[3]), (s32)(1), (s32)(0));
         NumberText_SetAlign(NumberTextHolder_Access(self + 0xE4), 2);
-        ((s32 (*)(s32, s32, s32, s32))NumberText_SetValue)((s32)(NumberTextHolder_Access(self + 0xE8)), (s32)(d[4]), (s32)(1), (s32)(0));
+        ((s32 (*)(s32, s32, s32, s32))NumberText_SetValue)((s32)(NumberTextHolder_Access(((LifeStatsPanel *)self)->objE8)), (s32)(d[4]), (s32)(1), (s32)(0));
         NumberText_SetAlign(NumberTextHolder_Access(self + 0xE8), 2);
-        ((s32 (*)(s32, s32, s32, s32))NumberText_SetValue)((s32)(NumberTextHolder_Access(self + 0xEC)), (s32)(d[5]), (s32)(1), (s32)(0));
-        ((s32 (*)(s32, s32, s32, s32))NumberText_SetValue)((s32)(NumberTextHolder_Access(self + 0xF0)), (s32)(d[6]), (s32)(1), (s32)(0));
-        ((V4D81FC *)NumberTextHolder_Access(self + 0xFC))->vf10(1);
+        ((s32 (*)(s32, s32, s32, s32))NumberText_SetValue)((s32)(NumberTextHolder_Access(((LifeStatsPanel *)self)->objEC)), (s32)(d[5]), (s32)(1), (s32)(0));
+        ((s32 (*)(s32, s32, s32, s32))NumberText_SetValue)((s32)(NumberTextHolder_Access(((LifeStatsPanel *)self)->objF0)), (s32)(d[6]), (s32)(1), (s32)(0));
+        ((V4D81FC *)NumberTextHolder_Access(((LifeStatsPanel *)self)->objFC))->vf10(1);
     } else {
-        ((s32 (*)(s32, s32, s32))NumberText_SetAverage)((s32)(NumberTextHolder_Access(self + 0xE0)), (s32)((u16)d[2]), (s32)(0));
-        ((s32 (*)(s32, s32, s32, s32))NumberText_SetValue)((s32)(NumberTextHolder_Access(self + 0xE4)), (s32)(d[3]), (s32)(1), (s32)(0));
-        ((s32 (*)(s32, s32, s32, s32))NumberText_SetValue)((s32)(NumberTextHolder_Access(self + 0xE8)), (s32)(d[4]), (s32)(1), (s32)(0));
-        ((s32 (*)(s32, s32, s32, s32))NumberText_SetValue)((s32)(NumberTextHolder_Access(self + 0xEC)), (s32)(d[5]), (s32)(1), (s32)(0));
-        ((V4D81FC *)NumberTextHolder_Access(self + 0xF0))->vf10(0);
-        ((V4D81FC *)NumberTextHolder_Access(self + 0xFC))->vf10(0);
+        ((s32 (*)(s32, s32, s32))NumberText_SetAverage)((s32)(NumberTextHolder_Access(((LifeStatsPanel *)self)->objE0)), (s32)((u16)d[2]), (s32)(0));
+        ((s32 (*)(s32, s32, s32, s32))NumberText_SetValue)((s32)(NumberTextHolder_Access(((LifeStatsPanel *)self)->objE4)), (s32)(d[3]), (s32)(1), (s32)(0));
+        ((s32 (*)(s32, s32, s32, s32))NumberText_SetValue)((s32)(NumberTextHolder_Access(((LifeStatsPanel *)self)->objE8)), (s32)(d[4]), (s32)(1), (s32)(0));
+        ((s32 (*)(s32, s32, s32, s32))NumberText_SetValue)((s32)(NumberTextHolder_Access(((LifeStatsPanel *)self)->objEC)), (s32)(d[5]), (s32)(1), (s32)(0));
+        ((V4D81FC *)NumberTextHolder_Access(((LifeStatsPanel *)self)->objF0))->vf10(0);
+        ((V4D81FC *)NumberTextHolder_Access(((LifeStatsPanel *)self)->objFC))->vf10(0);
     }
     v = d[0] * 100;
     p = 1;
@@ -722,14 +742,14 @@ extern "C" void LifeStatsPanel_SetValues(u8 *self, s32 *d) {
         p *= 10;
         n++;
     } while (p <= v);
-    ((SetPosition4D0774)Pane_SetPosXY)(self + 0x210, *(s16 *)(self + 0x310) - *(s32 *)(self + 0x208) * (n + (n - 1) / 3), *(s16 *)(self + 0x312));
+    ((SetPosition4D0774)Pane_SetPosXY)(((LifeStatsPanel *)self)->obj210, ((LifeStatsPanel *)self)->unk310 - ((LifeStatsPanel *)self)->unk208 * (n + (n - 1) / 3), ((LifeStatsPanel *)self)->unk312);
 }
 #pragma cplusplus reset
 #pragma dont_inline reset
 #pragma function_align reset
 
 extern "C" void LifeStatsPanel_GetFacePlace(u8 *arg0) {
-    LifePortraitFrameHolder_Get(arg0 + 0x204);
+    LifePortraitFrameHolder_Get(((LifeStatsPanel *)arg0)->obj204);
     LifePortraitFrame_GetFacePlace();
 }
 

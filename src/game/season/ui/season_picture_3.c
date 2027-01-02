@@ -19,7 +19,9 @@ typedef struct SeasonPictureFrame {
     /* 38 */ s32 unk38;
     /* 3C */ s32 unk3C;
     /* 40 */ s32 unk40;
-    u8 pad44[0x48];
+    /* 0044 */ void *unk44;
+    /* 0048 */ void *unk48;
+    /* 004C */ u8 pad4C[0x40];
 } SeasonPictureFrame;
 #pragma cplusplus on
 /* The Season day object (0x80B5C4D4 starts each day): +0x38/+0x3C/+0x40 tasks it starts. */
@@ -323,8 +325,8 @@ extern "C" void *TimedValueHolder_Destroy(void *arg0, s32 arg1) {
 void *SeasonPictureFrame_Create(void *arg0) {
     UpdateTask_Create(arg0);
     *(void **)arg0 = ((u32 *)lbl_1_data_152DA8);
-    __construct_array((u8 *)arg0 + 0x38, SeasonPictureBandHolder_InitNull, SeasonPictureBandHolder_Destroy, 4, 3);
-    __construct_array((u8 *)arg0 + 0x44, SeasonPictureLightsHolder_InitNull, SeasonPictureLightsHolder_Destroy, 4, 2);
+    __construct_array((u8 *)&((SeasonPictureFrame *)arg0)->unk38, SeasonPictureBandHolder_InitNull, SeasonPictureBandHolder_Destroy, 4, 3);
+    __construct_array((u8 *)&((SeasonPictureFrame *)arg0)->unk44, SeasonPictureLightsHolder_InitNull, SeasonPictureLightsHolder_Destroy, 4, 2);
     return arg0;
 }
 
@@ -338,8 +340,8 @@ void SeasonPictureBandHolder_InitNull(s32 *arg0) {
 
 void *SeasonPictureFrame_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        __destroy_arr((u8 *)arg0 + 0x44, SeasonPictureLightsHolder_Destroy, 4, 2);
-        __destroy_arr((u8 *)arg0 + 0x38, SeasonPictureBandHolder_Destroy, 4, 3);
+        __destroy_arr((u8 *)&((SeasonPictureFrame *)arg0)->unk44, SeasonPictureLightsHolder_Destroy, 4, 2);
+        __destroy_arr((u8 *)&((SeasonPictureFrame *)arg0)->unk38, SeasonPictureBandHolder_Destroy, 4, 3);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -364,32 +366,32 @@ extern "C" void SeasonPictureFrame_BuildSides(u8 *arg0, void *arg1) {
     VObjV08 *n;
     VObjV08 *old;
     n = (VObjV08 *)SeasonPictureBand_New(arg1);
-    old = *(VObjV08 **)(arg0 + 0x38);
+    old = *(VObjV08 **)((u8 *)&((SeasonPictureFrame *)arg0)->unk38);
     if (old != 0 && old != n && old != 0) {
         old->vf08(1);
     }
-    *(VObjV08 **)(arg0 + 0x38) = n;
+    *(VObjV08 **)((u8 *)&((SeasonPictureFrame *)arg0)->unk38) = n;
     SeasonPictureBand_SetPlace(n, 0);
     n = (VObjV08 *)SeasonPictureLights_New(arg1);
-    old = *(VObjV08 **)(arg0 + 0x44);
+    old = ((VObjV08 *)((SeasonPictureFrame *)arg0)->unk44);
     if (old != 0 && old != n && old != 0) {
         old->vf08(1);
     }
-    *(VObjV08 **)(arg0 + 0x44) = n;
+    *(VObjV08 **)((u8 *)&((SeasonPictureFrame *)arg0)->unk44) = n;
     SeasonPictureLights_SetPlace(n, 0);
     n = (VObjV08 *)SeasonPictureBand_New(arg1);
-    old = *(VObjV08 **)(arg0 + 0x3C);
+    old = *(VObjV08 **)((u8 *)&((SeasonPictureFrame *)arg0)->unk3C);
     if (old != 0 && old != n && old != 0) {
         old->vf08(1);
     }
-    *(VObjV08 **)(arg0 + 0x3C) = n;
+    *(VObjV08 **)((u8 *)&((SeasonPictureFrame *)arg0)->unk3C) = n;
     SeasonPictureBand_SetPlace(n, 1);
     n = (VObjV08 *)SeasonPictureLights_New(arg1);
-    old = *(VObjV08 **)(arg0 + 0x48);
+    old = ((VObjV08 *)((SeasonPictureFrame *)arg0)->unk48);
     if (old != 0 && old != n && old != 0) {
         old->vf08(1);
     }
-    *(VObjV08 **)(arg0 + 0x48) = n;
+    *(VObjV08 **)((u8 *)&((SeasonPictureFrame *)arg0)->unk48) = n;
     SeasonPictureLights_SetPlace(n, 1);
 }
 #pragma cplusplus reset
@@ -443,8 +445,8 @@ void SeasonPictureFrame_StartLights(u8 *arg0, s32 arg1) {
     u8 *p = arg0;
     s32 i;
     for (i = 0; i < 2; i++) {
-        if (((*(u8 **)(p + 0x38))[0x24] >> 6) & 1) {
-            fn_1_5ED0E8(*(s32 *)(p + 0x44), arg1);
+        if (((*(u8 **)((u8 *)&((SeasonPictureFrame *)p)->unk38))[0x24] >> 6) & 1) {
+            fn_1_5ED0E8(*(s32 *)((u8 *)&((SeasonPictureFrame *)p)->unk44), arg1);
         }
         p += 4;
     }

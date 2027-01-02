@@ -38,17 +38,27 @@
 typedef struct VoicePlayerMenu {
     u8 pad0[0x2938];
     /* 2938 */ void *unk2938;
-    u8 pad293C[0x27C];
+    /* 293C */ void *unk293C;
+    /* 2940 */ u8 obj2940[0x70];
+    /* 29B0 */ u8 obj29B0[0x100];
+    /* 2AB0 */ u8 obj2AB0[0x100];
+    /* 2BB0 */ void *unk2BB0;
+    /* 2BB4 */ void *unk2BB4;
     /* 2BB8 */ void *helpBox;
-    u8 pad2BBC[0x4];
+    /* 2BBC */ void *unk2BBC;
     /* 2BC0 */ void *surfBuilder;
-    u8 pad2BC4[0x60C];
+    /* 2BC4 */ u8 pad2BC4[0xC];
+    /* 2BD0 */ u8 obj2BD0[0x100];
+    /* 2CD0 */ u8 obj2CD0[0x100];
+    /* 2DD0 */ u8 obj2DD0[0x200];
+    /* 2FD0 */ u8 obj2FD0[0x200];
     /* 31D0 */ s32 result;
-    u8 pad31D4[0x4];
+    /* 31D4 */ s32 *unk31D4;
     /* 31D8 */ s32 unk31D8;
-    u8 pad31DC[0x14];
+    /* 31DC */ u8 obj31DC[0x14];
     /* 31F0 */ void *unk31F0;
-    u8 pad31F4[0x20C];
+    /* 31F4 */ u8 pad31F4[0xC];
+    /* 3200 */ u8 obj3200[0x200];
     /* 3400 */ s32 unk3400;
     /* 3404 */ s32 unk3404;
     u8 pad3408[0x8];
@@ -423,15 +433,15 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 void *VoicePlayerMenu_Create(void *arg0, void *arg1, void *arg2, void *arg3) {
     MenuScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_65D94);
-    ListCursor_Create((u8 *)arg0 + 0x2940);
-    Picture_Create((u8 *)arg0 + 0x29B0);
-    Picture_Create((u8 *)arg0 + 0x2AB0);
-    Picture_Create((u8 *)arg0 + 0x2BD0);
-    Picture_Create((u8 *)arg0 + 0x2CD0);
-    __construct_array((u8 *)arg0 + 0x2DD0, Picture_Create, Picture_Destroy, 0x100, 4);
-    VoicePreview_Create((u8 *)arg0 + 0x31DC);
-    __construct_array((u8 *)arg0 + 0x3200, Picture_Create, Picture_Destroy, 0x100, 2);
-    M2C_FIELD(arg0, void **, 0x2938) = arg3;
+    ListCursor_Create(((VoicePlayerMenu *)arg0)->obj2940);
+    Picture_Create(((VoicePlayerMenu *)arg0)->obj29B0);
+    Picture_Create(((VoicePlayerMenu *)arg0)->obj2AB0);
+    Picture_Create(((VoicePlayerMenu *)arg0)->obj2BD0);
+    Picture_Create(((VoicePlayerMenu *)arg0)->obj2CD0);
+    __construct_array(((VoicePlayerMenu *)arg0)->obj2DD0, Picture_Create, Picture_Destroy, 0x100, 4);
+    VoicePreview_Create(((VoicePlayerMenu *)arg0)->obj31DC);
+    __construct_array(((VoicePlayerMenu *)arg0)->obj3200, Picture_Create, Picture_Destroy, 0x100, 2);
+    ((VoicePlayerMenu *)arg0)->unk2938 = arg3;
     M2C_FIELD(arg0, s32 *, 0x293C) = 0;
     M2C_FIELD(arg0, s32 *, 0x2BB0) = 0;
     M2C_FIELD(arg0, s32 *, 0x2BB4) = 0;
@@ -440,9 +450,9 @@ void *VoicePlayerMenu_Create(void *arg0, void *arg1, void *arg2, void *arg3) {
     M2C_FIELD(arg0, s32 *, 0x2BC0) = 0;
     M2C_FIELD(arg0, void **, 0x31D4) = arg1;
     M2C_FIELD(arg0, void **, 0x31D8) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x31D0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x3404) = 1;
-    M2C_FIELD(arg0, s32 *, 0x3400) = 1;
+    ((VoicePlayerMenu *)arg0)->result = 0;
+    ((VoicePlayerMenu *)arg0)->unk3404 = 1;
+    ((VoicePlayerMenu *)arg0)->unk3400 = 1;
     VoiceMenu_LowerPhrases();
     return arg0;
 }
@@ -451,14 +461,14 @@ void *VoicePlayerMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_65D94);
         VoiceMenu_RestorePhrases();
-        __destroy_arr((u8 *)arg0 + 0x3200, Picture_Destroy, 0x100, 2);
-        VoicePreview_Destroy((u8 *)arg0 + 0x31DC, -1);
-        __destroy_arr((u8 *)arg0 + 0x2DD0, Picture_Destroy, 0x100, 4);
-        Picture_Destroy((u8 *)arg0 + 0x2CD0, -1);
-        Picture_Destroy((u8 *)arg0 + 0x2BD0, -1);
-        Picture_Destroy((u8 *)arg0 + 0x2AB0, -1);
-        Picture_Destroy((u8 *)arg0 + 0x29B0, -1);
-        ListCursor_Destroy((u8 *)arg0 + 0x2940, -1);
+        __destroy_arr(((VoicePlayerMenu *)arg0)->obj3200, Picture_Destroy, 0x100, 2);
+        VoicePreview_Destroy(((VoicePlayerMenu *)arg0)->obj31DC, -1);
+        __destroy_arr(((VoicePlayerMenu *)arg0)->obj2DD0, Picture_Destroy, 0x100, 4);
+        Picture_Destroy(((VoicePlayerMenu *)arg0)->obj2CD0, -1);
+        Picture_Destroy(((VoicePlayerMenu *)arg0)->obj2BD0, -1);
+        Picture_Destroy(((VoicePlayerMenu *)arg0)->obj2AB0, -1);
+        Picture_Destroy(((VoicePlayerMenu *)arg0)->obj29B0, -1);
+        ListCursor_Destroy(((VoicePlayerMenu *)arg0)->obj2940, -1);
         MenuScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -474,20 +484,20 @@ void VoicePlayerMenu_Init(void *arg0) {
 #pragma cplusplus on
 extern "C" void VoicePlayerMenu_Release(u8 *arg0) {
     VDelObj *p;
-    p = *(VDelObj **)(arg0 + 0x293C);
-    if (p) { delete p; *(VDelObj **)(arg0 + 0x293C) = 0; }
-    p = *(VDelObj **)(arg0 + 0x2BB0);
-    if (p) { delete p; *(VDelObj **)(arg0 + 0x2BB0) = 0; }
-    p = *(VDelObj **)(arg0 + 0x2BB4);
-    if (p) { delete p; *(VDelObj **)(arg0 + 0x2BB4) = 0; }
-    p = *(VDelObj **)(arg0 + 0x2BBC);
-    if (p) { delete p; *(VDelObj **)(arg0 + 0x2BBC) = 0; }
-    p = *(VDelObj **)(arg0 + 0x2BB8);
-    if (p) { delete p; *(VDelObj **)(arg0 + 0x2BB8) = 0; }
-    p = *(VDelObj **)(arg0 + 0x2BC0);
-    if (p) { delete p; *(VDelObj **)(arg0 + 0x2BC0) = 0; }
-    p = *(VDelObj **)(arg0 + 0x31F0);
-    if (p) { delete p; *(VDelObj **)(arg0 + 0x31F0) = 0; }
+    p = ((VDelObj *)((VoicePlayerMenu *)arg0)->unk293C);
+    if (p) { delete p; *(VDelObj **)((u8 *)&((VoicePlayerMenu *)arg0)->unk293C) = 0; }
+    p = ((VDelObj *)((VoicePlayerMenu *)arg0)->unk2BB0);
+    if (p) { delete p; *(VDelObj **)((u8 *)&((VoicePlayerMenu *)arg0)->unk2BB0) = 0; }
+    p = ((VDelObj *)((VoicePlayerMenu *)arg0)->unk2BB4);
+    if (p) { delete p; *(VDelObj **)((u8 *)&((VoicePlayerMenu *)arg0)->unk2BB4) = 0; }
+    p = ((VDelObj *)((VoicePlayerMenu *)arg0)->unk2BBC);
+    if (p) { delete p; *(VDelObj **)((u8 *)&((VoicePlayerMenu *)arg0)->unk2BBC) = 0; }
+    p = ((VDelObj *)((VoicePlayerMenu *)arg0)->helpBox);
+    if (p) { delete p; *(VDelObj **)((u8 *)&((VoicePlayerMenu *)arg0)->helpBox) = 0; }
+    p = ((VDelObj *)((VoicePlayerMenu *)arg0)->surfBuilder);
+    if (p) { delete p; *(VDelObj **)((u8 *)&((VoicePlayerMenu *)arg0)->surfBuilder) = 0; }
+    p = ((VDelObj *)((VoicePlayerMenu *)arg0)->unk31F0);
+    if (p) { delete p; *(VDelObj **)((u8 *)&((VoicePlayerMenu *)arg0)->unk31F0) = 0; }
     fn_1_E4D1C(arg0);
 }
 #pragma cplusplus reset
@@ -525,7 +535,7 @@ void VoicePlayerMenu_Refresh(void *arg0) {
 #pragma cplusplus on
 extern "C" void VoicePlayerMenu_StartLeave(u8 *arg0) {
     fn_1_17308(arg0);
-    (*(VObj2777 **)(arg0 + 0x293C))->vf10(0);
+    (((VObj2777 *)((VoicePlayerMenu *)arg0)->unk293C))->vf10(0);
 }
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -551,7 +561,7 @@ extern "C" void VoicePlayerMenu_Update(u8 *self) {
             VoicePlayerMenu_RefreshCursor(self);
         } else if (Input_IsAcceptPressed(0) != 0) {
             if (((VoicePlayerMenu *)self)->unk3404 == 0) {
-                **(s32 **)(self + 0x31d4) = ((VoicePlayerMenu *)self)->unk31D8;
+                *((VoicePlayerMenu *)self)->unk31D4 = ((VoicePlayerMenu *)self)->unk31D8;
                 Screen_SetState(self, 7);
                 Sound_PlayEffect(Engine_GetSound(), 0x1001);
             } else {
@@ -563,7 +573,7 @@ extern "C" void VoicePlayerMenu_Update(u8 *self) {
         } else if (Input_IsCancelPressed(0) != 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1002);
             if (VoicePlayerMenu_CanRestoreVoice(self) != 0) {
-                **(s32 **)(self + 0x31d4) = ((VoicePlayerMenu *)self)->unk31D8;
+                *((VoicePlayerMenu *)self)->unk31D4 = ((VoicePlayerMenu *)self)->unk31D8;
                 VoicePlayerMenu_DrawVoice(self);
             }
             if (((V277764 *)self)->vBC() != 0) {
@@ -582,24 +592,24 @@ extern "C" void VoicePlayerMenu_Update(u8 *self) {
         break;
     case 1:
         if (Input_IsAcceptPressed(0) != 0) {
-            if (ListCursor_GetIndex(self + 0x2940) == 3) {
+            if (ListCursor_GetIndex(((VoicePlayerMenu *)self)->obj2940) == 3) {
                 if (VoicePlayerMenu_CanRestoreVoice(self) != 0) {
-                    **(s32 **)(self + 0x31d4) = ((VoicePlayerMenu *)self)->unk31D8;
+                    *((VoicePlayerMenu *)self)->unk31D4 = ((VoicePlayerMenu *)self)->unk31D8;
                     VoicePlayerMenu_DrawVoice(self);
                     Sound_PlayEffect(Engine_GetSound(), 0x1001);
                 } else {
                     Sound_PlayEffect(Engine_GetSound(), 0x1003);
                 }
-            } else if (ListCursor_GetIndex(self + 0x2940) == 2) {
+            } else if (ListCursor_GetIndex(((VoicePlayerMenu *)self)->obj2940) == 2) {
                 if (VoicePlayerMenu_CanClearVoice(self) != 0) {
-                    **(s32 **)(self + 0x31d4) = 0;
+                    *((VoicePlayerMenu *)self)->unk31D4 = 0;
                     VoicePlayerMenu_DrawVoice(self);
                     Sound_PlayEffect(Engine_GetSound(), 0x1001);
                 } else {
                     Sound_PlayEffect(Engine_GetSound(), 0x1003);
                 }
             } else {
-                if (((V277764 *)self)->vB8(ListCursor_GetIndex(self + 0x2940)) != 0) {
+                if (((V277764 *)self)->vB8(ListCursor_GetIndex(((VoicePlayerMenu *)self)->obj2940)) != 0) {
                     Screen_SetState(self, 7);
                     Sound_PlayEffect(Engine_GetSound(), 0x1001);
                 }
@@ -610,20 +620,20 @@ extern "C" void VoicePlayerMenu_Update(u8 *self) {
             ((VoicePlayerMenu *)self)->unk3404 = 1;
             VoicePlayerMenu_RefreshCursor(self);
         } else if (Input_IsPreviousTabPressed(0) != 0) {
-            if (VoicePreview_ChooseMain(self + 0x31dc) != 0) {
+            if (VoicePreview_ChooseMain(((VoicePlayerMenu *)self)->obj31DC) != 0) {
                 VoicePlayerMenu_PlayVoice(self);
             }
         } else if (Input_IsNextTabPressed(0) != 0) {
-            if (VoicePreview_ChooseColor(self + 0x31dc) != 0) {
+            if (VoicePreview_ChooseColor(((VoicePlayerMenu *)self)->obj31DC) != 0) {
                 VoicePlayerMenu_PlayVoice(self);
             }
         } else if (Input_IsLeftPressed(0) != 0) {
-            if (ListCursor_MoveLeft(self + 0x2940) != 0) {
+            if (ListCursor_MoveLeft(((VoicePlayerMenu *)self)->obj2940) != 0) {
                 VoicePlayerMenu_RefreshCursor(self);
                 Sound_PlayEffect(Engine_GetSound(), 0x1000);
             }
         } else if (Input_IsRightPressed(0) != 0) {
-            if (ListCursor_MoveRight(self + 0x2940) != 0) {
+            if (ListCursor_MoveRight(((VoicePlayerMenu *)self)->obj2940) != 0) {
                 VoicePlayerMenu_RefreshCursor(self);
                 Sound_PlayEffect(Engine_GetSound(), 0x1000);
             }
@@ -638,7 +648,7 @@ extern "C" void VoicePlayerMenu_Update(u8 *self) {
 #pragma cplusplus reset
 
 s32 VoicePlayerMenu_SelectOption(VoicePlayerMenu *self) {
-    switch (ListCursor_GetIndex((char *)self + 0x2940)) {
+    switch (ListCursor_GetIndex(((VoicePlayerMenu *)self)->obj2940)) {
     case 0:
         self->result = 2;
         break;
@@ -686,7 +696,7 @@ extern "C" void VoicePlayerMenu_BuildPanels(void *selfv) {
         Pane_SetPosXY(&((S277B90 *)self)->e[i], (f32)(i * 0x46 + 0x140), 15.0f);
         Pane_SetRoot(&((S277B90 *)self)->e[i], 0);
     }
-    ((O277B90 *)(self + 0x3200))->vf10(0);
+    ((O277B90 *)(((VoicePlayerMenu *)self)->obj3200))->vf10(0);
     PX(0x31F0) = CursorFrame_New((void *)Screen_GetLayer(self, 0xC), 0);
     CursorFrame_SetKind(PX(0x31F0), 0);
     CursorFrame_SetSize(PX(0x31F0), 65.0f, 45.0f);
@@ -695,15 +705,15 @@ extern "C" void VoicePlayerMenu_BuildPanels(void *selfv) {
     V2_277B90 v30;
     Math_ClearVec4(&v30);
     V2_277B90 v20;
-    Pane_GetWorldPos((f32 *)&v20, self + *(s32 *)(self + 0x3404) * 0x100 + 0x3200);
+    Pane_GetWorldPos((f32 *)&v20, self + ((VoicePlayerMenu *)self)->unk3404 * 0x100 + 0x3200);
     Math_CopyVec4_F118(&v30, &v20);
     Pane_SetPosXY(PX(0x31F0), v30.x, v30.y);
     Screen_AddTitle(self, FILE_env_voice, 0x40006DF0);
     Screen_AddPicture(self, FILE_env_voice, 0x40006EF4, 0xC);
     Screen_AddPicture(self, FILE_env_voice, 0x40007184, 0xC);
-    Screen_AttachNode(self + 0x29B0, (void *)Screen_GetLayer(self, 0xC));
-    Pane_SetRoot(self + 0x29B0, 0);
-    ((O277B90 *)(self + 0x29B0))->vf10(0);
+    Screen_AttachNode(((VoicePlayerMenu *)self)->obj29B0, (void *)Screen_GetLayer(self, 0xC));
+    Pane_SetRoot(((VoicePlayerMenu *)self)->obj29B0, 0);
+    ((O277B90 *)(((VoicePlayerMenu *)self)->obj29B0))->vf10(0);
     Layout_LoadPoint(&pos, FILE_env_voice, 0x400000EC);
     PX(0x2BBC) = Label_Add((void *)Screen_GetLayer(self, 0xC), (void *)0x20, (void *)(u32)(u16)lbl_1_rodata_14CE8);
     Pane_SetRoot(PX(0x2BBC), 0);
@@ -719,7 +729,7 @@ extern "C" void VoicePlayerMenu_BuildPanels(void *selfv) {
     Pane_SetRoot(PX(0x293C), 0);
     OBX(0x293C)->vf10(0);
     CursorFrame_SetSize(PX(0x293C), 75.0f, 45.0f);
-    ListCursor_InitLine(self + 0x2940, 4, 1, 0);
+    ListCursor_InitLine(((VoicePlayerMenu *)self)->obj2940, 4, 1, 0);
 }
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
@@ -743,15 +753,15 @@ extern "C" void VoicePlayerMenu_BuildOptions(u8 *self) {
     }
     ((VoicePlayerMenu *)self)->surfBuilder = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(((VoicePlayerMenu *)self)->surfBuilder, FILE_env_voice, 0x40000D98);
-    Screen_AttachNode(self + 0x2BD0, (void *)Screen_GetLayer(self, 0xC));
+    Screen_AttachNode(((VoicePlayerMenu *)self)->obj2BD0, (void *)Screen_GetLayer(self, 0xC));
     Pane_SetRoot(self + 0x2BD0, 0);
     Picture_SetData(self + 0x2BD0, SurfBuilder_Build(((VoicePlayerMenu *)self)->surfBuilder, 1));
     ((O277FB8 *)(self + 0x2BD0))->Show(0);
     Node_SetAlpha(self + 0x2BD0, 0.5f);
     V2_277FB8 v;
-    Pane_GetWorldPos((f32 *)&v, self + 0x2FD0);
+    Pane_GetWorldPos((f32 *)&v, ((VoicePlayerMenu *)self)->obj2FD0);
     Math_CopyVec4_F118(&pos, &v);
-    Screen_AttachNode(self + 0x2CD0, (void *)Screen_GetLayer(self, 0xC));
+    Screen_AttachNode(((VoicePlayerMenu *)self)->obj2CD0, (void *)Screen_GetLayer(self, 0xC));
     Pane_SetRoot(self + 0x2CD0, 0);
     Picture_SetData(self + 0x2CD0, SurfBuilder_Build(((VoicePlayerMenu *)self)->surfBuilder, 1));
     ((O277FB8 *)(self + 0x2CD0))->Show(0);
@@ -773,24 +783,24 @@ extern "C" void VoicePlayerMenu_DrawVoice(void *arg0) {
     s32 id;
     void *p;
 
-    ((VObj2777 *)((u8 *)arg0 + 0x29B0))->vf10(0);
-    (*(VObj2777 **)((u8 *)arg0 + 0x2BBC))->vf10(0);
-    id = **(s32 **)((u8 *)arg0 + 0x31D4);
+    ((VObj2777 *)(((VoicePlayerMenu *)arg0)->obj29B0))->vf10(0);
+    (((VObj2777 *)((VoicePlayerMenu *)arg0)->unk2BBC))->vf10(0);
+    id = *((VoicePlayerMenu *)arg0)->unk31D4;
     type = Voice_GetNameList(id);
     if (type == 1) {
-        ((VObj2777 *)((u8 *)arg0 + 0x29B0))->vf10(1);
-        Picture_Load((u8 *)arg0 + 0x29B0, FILE_env_voice, lbl_1_data_65D88);
+        ((VObj2777 *)(((VoicePlayerMenu *)arg0)->obj29B0))->vf10(1);
+        Picture_Load(((VoicePlayerMenu *)arg0)->obj29B0, FILE_env_voice, lbl_1_data_65D88);
     } else if (type == 2) {
-        ((VObj2777 *)((u8 *)arg0 + 0x29B0))->vf10(1);
-        Picture_Load((u8 *)arg0 + 0x29B0, FILE_env_voice, lbl_1_data_65D8C);
+        ((VObj2777 *)(((VoicePlayerMenu *)arg0)->obj29B0))->vf10(1);
+        Picture_Load(((VoicePlayerMenu *)arg0)->obj29B0, FILE_env_voice, lbl_1_data_65D8C);
     }
     p = Voice_GetNameText(id);
     if (p != 0) {
-        (*(VObj2777 **)((u8 *)arg0 + 0x2BBC))->vf10(1);
-        (*(VObj270154b **)((u8 *)arg0 + 0x2BBC))->vf40(p);
+        (((VObj2777 *)((VoicePlayerMenu *)arg0)->unk2BBC))->vf10(1);
+        (((VObj270154b *)((VoicePlayerMenu *)arg0)->unk2BBC))->vf40(p);
     }
-    VoicePlayerMenu_SetRestoreEnabled((u8 *)arg0, **(s32 **)((u8 *)arg0 + 0x31D4) != ((VoicePlayerMenu *)arg0)->unk31D8);
-    VoicePlayerMenu_SetClearEnabled((u8 *)arg0, **(s32 **)((u8 *)arg0 + 0x31D4) != 0);
+    VoicePlayerMenu_SetRestoreEnabled((u8 *)arg0, *((VoicePlayerMenu *)arg0)->unk31D4 != ((VoicePlayerMenu *)arg0)->unk31D8);
+    VoicePlayerMenu_SetClearEnabled((u8 *)arg0, *((VoicePlayerMenu *)arg0)->unk31D4 != 0);
 }
 #pragma opt_common_subs reset
 #pragma cplusplus reset
@@ -801,22 +811,22 @@ extern "C" void VoicePlayerMenu_RefreshCursor(void *p) {
     extern void VoicePlayerMenu_ShowHelp(u8 *, s32);
     u8 *arg0 = (u8 *)p;
     f32 pos[2] __attribute__((aligned(16)));
-    switch (*(s32 *)(arg0 + 0x3400)) {
+    switch (((VoicePlayerMenu *)arg0)->unk3400) {
     case 0:
-        CursorFrame_SetStill((void *)(*(s32 *)(arg0 + 0x31F0)), 0);
-        (*(VObj2777 **)(arg0 + 0x31F0))->vf10(1);
-        (*(VObj2777 **)(arg0 + 0x293C))->vf10(0);
-        (*(VObj2777 **)(arg0 + 0x2BB8))->vf10(1);
-        VoicePlayerMenu_ShowHelp(arg0, ListCursor_GetIndex(arg0 + 0x2940));
+        CursorFrame_SetStill((void *)(*(s32 *)((u8 *)&((VoicePlayerMenu *)arg0)->unk31F0)), 0);
+        (((VObj2777 *)((VoicePlayerMenu *)arg0)->unk31F0))->vf10(1);
+        (((VObj2777 *)((VoicePlayerMenu *)arg0)->unk293C))->vf10(0);
+        (((VObj2777 *)((VoicePlayerMenu *)arg0)->helpBox))->vf10(1);
+        VoicePlayerMenu_ShowHelp(arg0, ListCursor_GetIndex(((VoicePlayerMenu *)arg0)->obj2940));
         break;
     case 1:
-        CursorFrame_SetStill((void *)(*(s32 *)(arg0 + 0x31F0)), 1);
-        (*(VObj2777 **)(arg0 + 0x31F0))->vf10(0);
-        Pane_GetWorldPos((f32 *)pos, arg0 + ListCursor_GetIndex(arg0 + 0x2940) * 0x100 + 0x2DD0);
-        Pane_SetPosXY(*(void **)(arg0 + 0x293C), pos[0], pos[1]);
-        (*(VObj2777 **)(arg0 + 0x293C))->vf10(1);
-        (*(VObj2777 **)(arg0 + 0x2BB8))->vf10(1);
-        VoicePlayerMenu_ShowHelp(arg0, ListCursor_GetIndex(arg0 + 0x2940));
+        CursorFrame_SetStill((void *)(*(s32 *)((u8 *)&((VoicePlayerMenu *)arg0)->unk31F0)), 1);
+        (((VObj2777 *)((VoicePlayerMenu *)arg0)->unk31F0))->vf10(0);
+        Pane_GetWorldPos((f32 *)pos, arg0 + ListCursor_GetIndex(((VoicePlayerMenu *)arg0)->obj2940) * 0x100 + 0x2DD0);
+        Pane_SetPosXY(((VoicePlayerMenu *)arg0)->unk293C, pos[0], pos[1]);
+        (((VObj2777 *)((VoicePlayerMenu *)arg0)->unk293C))->vf10(1);
+        (((VObj2777 *)((VoicePlayerMenu *)arg0)->helpBox))->vf10(1);
+        VoicePlayerMenu_ShowHelp(arg0, ListCursor_GetIndex(((VoicePlayerMenu *)arg0)->obj2940));
         break;
     }
 }
@@ -847,28 +857,28 @@ void VoicePlayerMenu_ShowHelp(u8 *arg0, s32 arg1) {
 
 extern s32 Node_IsVisible(void *);
 int VoicePlayerMenu_CanRestoreVoice(u8 *arg0) {
-    return !Node_IsVisible(arg0 + 0x2bd0);
+    return !Node_IsVisible(((VoicePlayerMenu *)arg0)->obj2BD0);
 }
 
 int VoicePlayerMenu_CanClearVoice(u8 *arg0) {
-    return !Node_IsVisible(arg0 + 0x2cd0);
+    return !Node_IsVisible(((VoicePlayerMenu *)arg0)->obj2CD0);
 }
 
 #pragma cplusplus on
 extern "C" void VoicePlayerMenu_SetRestoreEnabled(u8 *arg0, int arg1) {
-    ((VObj2777 *)(arg0 + 0x2BD0))->vf10(arg1 == 0);
+    ((VObj2777 *)(((VoicePlayerMenu *)arg0)->obj2BD0))->vf10(arg1 == 0);
 }
 
 extern "C" void VoicePlayerMenu_SetClearEnabled(u8 *arg0, int arg1) {
-    ((VObj2777 *)(arg0 + 0x2CD0))->vf10(arg1 == 0);
+    ((VObj2777 *)(((VoicePlayerMenu *)arg0)->obj2CD0))->vf10(arg1 == 0);
 }
 
 extern "C" void *lbl_1_data_65E70[];
 extern "C" void *VoiceMenu_Create(void *arg0, void *arg1);
 extern "C" void VoicePlayerMenu_PlayVoice(u8 *arg0) {
-    s32 p = **(s32 **)(arg0 + 0x31D4);
+    s32 p = *((VoicePlayerMenu *)arg0)->unk31D4;
     if (Voice_IsSet(p) != 0) {
-        VoicePreview_Play(arg0 + 0x31DC, p);
+        VoicePreview_Play(((VoicePlayerMenu *)arg0)->obj31DC, p);
     }
 }
 

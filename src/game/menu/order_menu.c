@@ -33,11 +33,28 @@ typedef struct OrderMenu {
     /* 0000 */ u8 unk0;
     /* 0001 */ u8 unk1;
     /* 0002 */ u8 unk2;
-    u8 pad3[0x3EBD];
+    /* 0003 */ u8 pad3[0x2B3D];
+    /* 2B40 */ u8 obj2B40[0xB60];
+    /* 36A0 */ u8 obj36A0[0x300];
+    /* 39A0 */ u8 obj39A0[0x300];
+    /* 3CA0 */ s32 unk3CA0;
+    /* 3CA4 */ s32 unk3CA4;
+    /* 3CA8 */ s32 unk3CA8;
+    /* 3CAC */ s32 unk3CAC;
+    /* 3CB0 */ s32 unk3CB0;
+    /* 3CB4 */ s32 unk3CB4;
+    /* 3CB8 */ u8 pad3CB8[0x8];
+    /* 3CC0 */ u8 obj3CC0[0x200];
     /* 3EC0 */ void *unk3EC0;
-    u8 pad3EC4[0x74];
+    /* 3EC4 */ void *unk3EC4;
+    /* 3EC8 */ u8 obj3EC8[0x1C];
+    /* 3EE4 */ u8 obj3EE4[0x1C];
+    /* 3F00 */ u8 obj3F00[0x1C];
+    /* 3F1C */ u8 obj3F1C[0x1C];
     /* 3F38 */ s32 unk3F38;
-    u8 pad3F3C[0xF8];
+    /* 3F3C */ u8 obj3F3C[0x74];
+    /* 3FB0 */ u8 obj3FB0[0x80];
+    /* 4030 */ u8 obj4030[0x4];
     /* 4034 */ s32 unk4034;
     /* 4038 */ u8 unk4038;
     u8 pad4039[0x7];
@@ -175,41 +192,51 @@ void *OrderMenu_New(void *arg0) {
 void *OrderMenu_Create(void *arg0) {
     LineupMenu_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_18AF0);
-    __construct_array((u8 *)arg0 + 0x2B40, OrderMenuTab_Create, OrderMenuTab_Destroy, 0x5B0, 2);
-    __construct_array((u8 *)arg0 + 0x36A0, Picture_Create, Picture_Destroy, 0x100, 3);
-    __construct_array((u8 *)arg0 + 0x39A0, Picture_Create, Picture_Destroy, 0x100, 3);
-    __construct_array((u8 *)arg0 + 0x3CC0, Picture_Create, Picture_Destroy, 0x100, 2);
-    RowNodeList_Create((u8 *)arg0 + 0x3EC8);
-    RowNodeList_Create((u8 *)arg0 + 0x3EE4);
-    RowNodeList_Create((u8 *)arg0 + 0x3F00);
-    RowNodeList_Create((u8 *)arg0 + 0x3F1C);
-    ListCursor_Create((u8 *)arg0 + 0x3F3C);
-    Slide_Create((u8 *)arg0 + 0x3FB0);
-    OrderMenu_InitFlags((u8 *)arg0 + 0x4030);
-    *(s32 *)((u8 *)arg0 + 0x4034) = 0;
-    *(s32 *)((u8 *)arg0 + 0x3EC4) = 0;
-    *(s32 *)((u8 *)arg0 + 0x3EC0) = 0;
-    *(s32 *)((u8 *)arg0 + 0x3F38) = 0;
-    *(s32 *)((u8 *)arg0 + 0x3CA0) = 0;
-    *(s32 *)((u8 *)arg0 + 0x3CA4) = 0;
-    *(s32 *)((u8 *)arg0 + 0x3CA8) = 0;
-    *(s32 *)((u8 *)arg0 + 0x3CAC) = 0;
-    *(s32 *)((u8 *)arg0 + 0x3CB0) = 0;
-    *(s32 *)((u8 *)arg0 + 0x3CB4) = 0;
-    *((u8 *)arg0 + 0x4038) = (*(u32 *)Match_GetRules() >> 5) & 1;
+    __construct_array(((OrderMenu *)arg0)->obj2B40, OrderMenuTab_Create, OrderMenuTab_Destroy, 0x5B0, 2);
+    __construct_array(((OrderMenu *)arg0)->obj36A0, Picture_Create, Picture_Destroy, 0x100, 3);
+    __construct_array(((OrderMenu *)arg0)->obj39A0, Picture_Create, Picture_Destroy, 0x100, 3);
+    __construct_array(((OrderMenu *)arg0)->obj3CC0, Picture_Create, Picture_Destroy, 0x100, 2);
+    RowNodeList_Create(((OrderMenu *)arg0)->obj3EC8);
+    RowNodeList_Create(((OrderMenu *)arg0)->obj3EE4);
+    RowNodeList_Create(((OrderMenu *)arg0)->obj3F00);
+    RowNodeList_Create(((OrderMenu *)arg0)->obj3F1C);
+    ListCursor_Create(((OrderMenu *)arg0)->obj3F3C);
+    Slide_Create(((OrderMenu *)arg0)->obj3FB0);
+    OrderMenu_InitFlags(((OrderMenu *)arg0)->obj4030);
+    ((OrderMenu *)arg0)->unk4034 = 0;
+    *(s32 *)((u8 *)&((OrderMenu *)arg0)->unk3EC4) = 0;
+    *(s32 *)((u8 *)&((OrderMenu *)arg0)->unk3EC0) = 0;
+    ((OrderMenu *)arg0)->unk3F38 = 0;
+    ((OrderMenu *)arg0)->unk3CA0 = 0;
+    ((OrderMenu *)arg0)->unk3CA4 = 0;
+    ((OrderMenu *)arg0)->unk3CA8 = 0;
+    ((OrderMenu *)arg0)->unk3CAC = 0;
+    ((OrderMenu *)arg0)->unk3CB0 = 0;
+    ((OrderMenu *)arg0)->unk3CB4 = 0;
+    *((u8 *)&((OrderMenu *)arg0)->unk4038) = (*(u32 *)Match_GetRules() >> 5) & 1;
     return arg0;
 }
 
+typedef struct OrderMenuTab {
+    /* 0000 */ u8 pad0[0xE0];
+    /* 00E0 */ u8 objE0[0xE0];
+    /* 01C0 */ u8 obj1C0[0xE0];
+    /* 02A0 */ u8 obj2A0[0x100];
+    /* 03A0 */ u8 obj3A0[0x200];
+    /* 05A0 */ s32 unk5A0;
+    /* 05A4 */ s32 unk5A4;
+    /* 05A8 */ s32 unk5A8;
+} OrderMenuTab;
 /* Initializes one majors or minors tab panel on the lineup overview screen. */
 void *OrderMenuTab_Create(void *arg0) {
     Pane_Create(arg0);
-    Pane_Create((u8 *)arg0 + 0xE0);
-    Pane_Create((u8 *)arg0 + 0x1C0);
-    Picture_Create((u8 *)arg0 + 0x2A0);
-    __construct_array((u8 *)arg0 + 0x3A0, Picture_Create, Picture_Destroy, 0x100, 2);
-    *(s32 *)((u8 *)arg0 + 0x5A4) = 0;
-    *(s32 *)((u8 *)arg0 + 0x5A8) = 0;
-    *(s32 *)((u8 *)arg0 + 0x5A0) = 0;
+    Pane_Create(((OrderMenuTab *)arg0)->objE0);
+    Pane_Create(((OrderMenuTab *)arg0)->obj1C0);
+    Picture_Create(((OrderMenuTab *)arg0)->obj2A0);
+    __construct_array(((OrderMenuTab *)arg0)->obj3A0, Picture_Create, Picture_Destroy, 0x100, 2);
+    ((OrderMenuTab *)arg0)->unk5A4 = 0;
+    ((OrderMenuTab *)arg0)->unk5A8 = 0;
+    ((OrderMenuTab *)arg0)->unk5A0 = 0;
     return arg0;
 }
 
@@ -223,10 +250,10 @@ void OrderMenu_InitFlags(u8 *arg0) {
 /* Destroys one majors or minors tab panel on the lineup overview screen. */
 void *OrderMenuTab_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        __destroy_arr((u8 *)arg0 + 0x3A0, Picture_Destroy, 0x100, 2);
-        Picture_Destroy((u8 *)arg0 + 0x2A0, -1);
-        Pane_Destroy((u8 *)arg0 + 0x1C0, -1);
-        Pane_Destroy((u8 *)arg0 + 0xE0, -1);
+        __destroy_arr(((OrderMenuTab *)arg0)->obj3A0, Picture_Destroy, 0x100, 2);
+        Picture_Destroy(((OrderMenuTab *)arg0)->obj2A0, -1);
+        Pane_Destroy(((OrderMenuTab *)arg0)->obj1C0, -1);
+        Pane_Destroy(((OrderMenuTab *)arg0)->objE0, -1);
         Pane_Destroy(arg0, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -238,16 +265,16 @@ void *OrderMenuTab_Destroy(void *arg0, s32 arg1) {
 /* Destroys the team lineup overview screen. */
 void *OrderMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Slide_Destroy((u8 *)arg0 + 0x3FB0, -1);
-        ListCursor_Destroy((u8 *)arg0 + 0x3F3C, -1);
-        RowNodeList_Destroy((u8 *)arg0 + 0x3F1C, -1);
-        RowNodeList_Destroy((u8 *)arg0 + 0x3F00, -1);
-        RowNodeList_Destroy((u8 *)arg0 + 0x3EE4, -1);
-        RowNodeList_Destroy((u8 *)arg0 + 0x3EC8, -1);
-        __destroy_arr((u8 *)arg0 + 0x3CC0, Picture_Destroy, 0x100, 2);
-        __destroy_arr((u8 *)arg0 + 0x39A0, Picture_Destroy, 0x100, 3);
-        __destroy_arr((u8 *)arg0 + 0x36A0, Picture_Destroy, 0x100, 3);
-        __destroy_arr((u8 *)arg0 + 0x2B40, OrderMenuTab_Destroy, 0x5B0, 2);
+        Slide_Destroy(((OrderMenu *)arg0)->obj3FB0, -1);
+        ListCursor_Destroy(((OrderMenu *)arg0)->obj3F3C, -1);
+        RowNodeList_Destroy(((OrderMenu *)arg0)->obj3F1C, -1);
+        RowNodeList_Destroy(((OrderMenu *)arg0)->obj3F00, -1);
+        RowNodeList_Destroy(((OrderMenu *)arg0)->obj3EE4, -1);
+        RowNodeList_Destroy(((OrderMenu *)arg0)->obj3EC8, -1);
+        __destroy_arr(((OrderMenu *)arg0)->obj3CC0, Picture_Destroy, 0x100, 2);
+        __destroy_arr(((OrderMenu *)arg0)->obj39A0, Picture_Destroy, 0x100, 3);
+        __destroy_arr(((OrderMenu *)arg0)->obj36A0, Picture_Destroy, 0x100, 3);
+        __destroy_arr(((OrderMenu *)arg0)->obj2B40, OrderMenuTab_Destroy, 0x5B0, 2);
         LineupMenu_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -273,7 +300,7 @@ void OrderMenu_SetMinorsTabVisible(u8 *arg0, u8 arg1) { *arg0 = arg1; }
 #pragma dont_inline on
 /* Gets the tab and lock flag block of the lineup overview screen. */
 void *OrderMenu_GetFlags(void *arg0) {
-    return (u8 *)arg0 + 0x4030;
+    return ((OrderMenu *)arg0)->obj4030;
 }
 #pragma dont_inline reset
 
@@ -303,10 +330,10 @@ extern "C" void OrderMenu_Release(u8 *arg0) {
         p = *(FnF324CDel **)(arg0 + i * 4 + 0x3CB0);
         if (p != 0) { delete p; *(FnF324CDel **)(arg0 + i * 4 + 0x3CB0) = 0; }
     }
-    p = *(FnF324CDel **)(arg0 + 0x3EC4);
-    if (p != 0) { delete p; *(FnF324CDel **)(arg0 + 0x3EC4) = 0; }
-    p = *(FnF324CDel **)(arg0 + 0x3EC0);
-    if (p != 0) { delete p; *(FnF324CDel **)(arg0 + 0x3EC0) = 0; }
+    p = ((FnF324CDel *)((OrderMenu *)arg0)->unk3EC4);
+    if (p != 0) { delete p; *(FnF324CDel **)((u8 *)&((OrderMenu *)arg0)->unk3EC4) = 0; }
+    p = ((FnF324CDel *)((OrderMenu *)arg0)->unk3EC0);
+    if (p != 0) { delete p; *(FnF324CDel **)((u8 *)&((OrderMenu *)arg0)->unk3EC0) = 0; }
     LineupMenu_Release(arg0);
 }
 #pragma cplusplus reset
@@ -435,14 +462,14 @@ extern "C" void OrderMenu_Update(u8 *self) {
     }
     pad = Input_GetSidePort(scene->activeTeam());
     if (Input_IsAcceptPressed(pad) != 0) {
-        if (scene->choose(ListCursor_GetIndex(self + 0x3f3c)) != 0) {
+        if (scene->choose(ListCursor_GetIndex(((OrderMenu *)self)->obj3F3C)) != 0) {
             Screen_SetState(self, 7);
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
         } else {
             Sound_PlayEffect(Engine_GetSound(), 0x1003);
         }
     } else if (Input_IsCancelPressed(pad) != 0) {
-        if (ListCursor_GetIndex(self + 0x3f3c) == 0) {
+        if (ListCursor_GetIndex(((OrderMenu *)self)->obj3F3C) == 0) {
             if (scene->goBack() != 0) {
                 Screen_SetState(self, 7);
             }
@@ -469,13 +496,13 @@ extern "C" void OrderMenu_Update(u8 *self) {
         }
     } else if (Input_IsLeftPressed(pad) != 0) {
         if (scene->isBusy() == 0) {
-            ListCursor_MoveLeft(self + 0x3f3c);
+            ListCursor_MoveLeft(((OrderMenu *)self)->obj3F3C);
             scene->refresh();
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsRightPressed(pad) != 0) {
         if (scene->isBusy() == 0) {
-            ListCursor_MoveRight(self + 0x3f3c);
+            ListCursor_MoveRight(((OrderMenu *)self)->obj3F3C);
             scene->refresh();
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
@@ -491,7 +518,7 @@ extern "C" void OrderMenu_Update(u8 *self) {
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
         }
     } else if (scene->isBusy() != 0) {
-        if (++*(u32 *)(self + 0x4034) > 0xb4) {
+        if (++*(u32 *)((u8 *)&((OrderMenu *)self)->unk4034) > 0xb4) {
             if (scene->choose(0) != 0) {
                 Screen_SetState(self, 7);
                 Sound_PlayEffect(Engine_GetSound(), 0x1001);
@@ -949,8 +976,8 @@ public:
 extern "C" void OrderMenu_DrawCursor(void *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
     s32 idx;
-    M2C_FIELD(arg0, UnkF60B8Sub **, 0x3EC0)->vf10(1);
-    idx = ListCursor_GetIndex((u8 *)arg0 + 0x3F3C);
+    ((UnkF60B8Sub *)((OrderMenu *)arg0)->unk3EC0)->vf10(1);
+    idx = ListCursor_GetIndex(((OrderMenu *)arg0)->obj3F3C);
     Pane_GetWorldPos(pos, (u8 *)arg0 + (idx << 8) + 0x36A0);
     Pane_SetPosXY(((OrderMenu *)arg0)->unk3EC0, pos[0], pos[1]);
 }

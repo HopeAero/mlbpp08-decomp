@@ -367,7 +367,7 @@ void *SeasonFloatEffect_Create(void *arg0) {
     SeasonAnimatedPicture_Init(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_14A954);
     *(Words3 *)((u8 *)arg0 + 0xFC) = (*(Words3 *)&lbl_1_data_14A918);
-    *(s32 *)((u8 *)arg0 + 0x108) = 0;
+    *(s32 *)((u8 *)&((SeasonFloatEffect *)arg0)->timedValue) = 0;
     return arg0;
 }
 #pragma pool_data reset
@@ -381,13 +381,13 @@ public:
 };
 extern "C" void *SeasonFloatEffect_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        Unk5737DC *obj = *(Unk5737DC **)((u8 *)arg0 + 0x108);
+        Unk5737DC *obj = ((Unk5737DC *)((SeasonFloatEffect *)arg0)->timedValue);
         *(void **)arg0 = ((u8 *)lbl_1_data_14A954);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf18(1);
             }
-            *(void **)((u8 *)arg0 + 0x108) = 0;
+            ((SeasonFloatEffect *)arg0)->timedValue = 0;
         }
         SeasonAnimatedPicture_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -473,13 +473,13 @@ void SeasonFloatEffect_StepIdle(void) {
 #pragma cplusplus on
 #pragma pool_data off
 extern "C" void SeasonFloatEffect_StepGrow(void *arg0) {
-    Unk573A64 *o = *(Unk573A64 **)((u8 *)arg0 + 0x108);
+    Unk573A64 *o = ((Unk573A64 *)((SeasonFloatEffect *)arg0)->timedValue);
     f32 f;
     o->vf10();
     f = TimedValue_GetCurrentValue(((SeasonFloatEffect *)arg0)->timedValue);
     SeasonAnimatedPicture_GetPicture(arg0);
     Pane_SetScaleXY(f, f);
-    if ((*(Unk573A64 **)((u8 *)arg0 + 0x108))->vf14() == 0) {
+    if ((((Unk573A64 *)((SeasonFloatEffect *)arg0)->timedValue))->vf14() == 0) {
         *(Words3_5739 *)((u8 *)arg0 + 0xFC) = (*(Words3_5739 *)&lbl_1_data_14A924);
     }
 }

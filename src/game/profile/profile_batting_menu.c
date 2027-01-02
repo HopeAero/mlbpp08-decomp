@@ -54,29 +54,50 @@ void *ProfileBattingMenu_New(void *arg0) {
     return p;
 }
 
+typedef struct ProfileBattingMenu {
+    /* 0000 */ u8 pad0[0x2940];
+    /* 2940 */ u8 obj2940[0xE0];
+    /* 2A20 */ void *unk2A20;
+    /* 2A24 */ u8 pad2A24[0xC];
+    /* 2A30 */ u8 obj2A30[0x100];
+    /* 2B30 */ u8 obj2B30[0x60];
+    /* 2B90 */ u8 obj2B90[0x100];
+    /* 2C90 */ u8 obj2C90[0x100];
+    /* 2D90 */ void *unk2D90;
+    /* 2D94 */ void *unk2D94;
+    /* 2D98 */ s32 unk2D98;
+    /* 2D9C */ s32 unk2D9C;
+    /* 2DA0 */ f32 unk2DA0;
+    /* 2DA4 */ f32 unk2DA4;
+    /* 2DA8 */ f32 unk2DA8;
+    /* 2DAC */ f32 unk2DAC;
+    /* 2DB0 */ f32 unk2DB0;
+    /* 2DB4 */ f32 unk2DB4;
+    /* 2DB8 */ void *unk2DB8;
+} ProfileBattingMenu;
 void *ProfileBattingMenu_Create(void *arg0) {
     u8 *p = (u8 *)arg0;
     s32 i;
     MenuScreen_Create(arg0);
     *(void **)p = ((u8 *)lbl_1_data_144AA0);
-    Pane_Create(p + 0x2940, ((u8 *)lbl_1_data_144AA0));
-    *(s32 *)(p + 0x2A20) = 0;
-    Picture_Create(p + 0x2A30);
-    Picture_Create(p + 0x2B90);
-    Picture_Create(p + 0x2C90);
-    *(s32 *)(p + 0x2D90) = 0;
-    *(s32 *)(p + 0x2D94) = 0;
-    *(s32 *)(p + 0x2D98) = 0;
-    *(s32 *)(p + 0x2D9C) = 0;
-    *(f32 *)(p + 0x2DA0) = 0.0f;
-    *(f32 *)(p + 0x2DA4) = 0.0f;
-    *(f32 *)(p + 0x2DA8) = 0.0f;
-    *(f32 *)(p + 0x2DAC) = 0.0f;
-    *(f32 *)(p + 0x2DB0) = 0.0f;
-    *(f32 *)(p + 0x2DB4) = 0.0f;
-    *(void **)(p + 0x2DB8) = ProfileTable_GetSelectedRecord();
+    Pane_Create(((ProfileBattingMenu *)p)->obj2940, ((u8 *)lbl_1_data_144AA0));
+    *(s32 *)((u8 *)&((ProfileBattingMenu *)p)->unk2A20) = 0;
+    Picture_Create(((ProfileBattingMenu *)p)->obj2A30);
+    Picture_Create(((ProfileBattingMenu *)p)->obj2B90);
+    Picture_Create(((ProfileBattingMenu *)p)->obj2C90);
+    *(s32 *)((u8 *)&((ProfileBattingMenu *)p)->unk2D90) = 0;
+    *(s32 *)((u8 *)&((ProfileBattingMenu *)p)->unk2D94) = 0;
+    ((ProfileBattingMenu *)p)->unk2D98 = 0;
+    ((ProfileBattingMenu *)p)->unk2D9C = 0;
+    ((ProfileBattingMenu *)p)->unk2DA0 = 0.0f;
+    ((ProfileBattingMenu *)p)->unk2DA4 = 0.0f;
+    ((ProfileBattingMenu *)p)->unk2DA8 = 0.0f;
+    ((ProfileBattingMenu *)p)->unk2DAC = 0.0f;
+    ((ProfileBattingMenu *)p)->unk2DB0 = 0.0f;
+    ((ProfileBattingMenu *)p)->unk2DB4 = 0.0f;
+    ((ProfileBattingMenu *)p)->unk2DB8 = ProfileTable_GetSelectedRecord();
     for (i = 0; i < 24; i++) {
-        ((s32 *)(p + 0x2B30))[i] = 0;
+        ((s32 *)(((ProfileBattingMenu *)p)->obj2B30))[i] = 0;
     }
     return arg0;
 }
@@ -89,13 +110,13 @@ extern "C" void *ProfileBattingMenu_Destroy(void *arg0, s32 arg1) {
     u8 *self = (u8 *)arg0;
 
     if (arg0 != 0) {
-        V52373C *obj = *(V52373C **)(self + 0x2A20);
+        V52373C *obj = ((V52373C *)((ProfileBattingMenu *)self)->unk2A20);
         *(void **)self = ((u8 *)lbl_1_data_144AA0);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(V52373C **)(self + 0x2A20) = 0;
+            *(V52373C **)((u8 *)&((ProfileBattingMenu *)self)->unk2A20) = 0;
         }
         for (i = 0, off = 0; i < 24; i++, off += 4) {
             V52373C *a = *(V52373C **)(self + off + 0x2B30);
@@ -106,24 +127,24 @@ extern "C" void *ProfileBattingMenu_Destroy(void *arg0, s32 arg1) {
                 *(V52373C **)(self + (u32)off + 0x2B30) = 0;
             }
         }
-        V52373C *b = *(V52373C **)(self + 0x2D90);
+        V52373C *b = ((V52373C *)((ProfileBattingMenu *)self)->unk2D90);
         if (b != 0) {
             if (b != 0) {
                 b->vf08(1);
             }
-            *(V52373C **)(self + 0x2D90) = 0;
+            *(V52373C **)((u8 *)&((ProfileBattingMenu *)self)->unk2D90) = 0;
         }
-        V52373C *c = *(V52373C **)(self + 0x2D94);
+        V52373C *c = ((V52373C *)((ProfileBattingMenu *)self)->unk2D94);
         if (c != 0) {
             if (c != 0) {
                 c->vf08(1);
             }
-            *(V52373C **)(self + 0x2D94) = 0;
+            *(V52373C **)((u8 *)&((ProfileBattingMenu *)self)->unk2D94) = 0;
         }
-        Picture_Destroy(self + 0x2C90, -1);
-        Picture_Destroy(self + 0x2B90, -1);
-        Picture_Destroy(self + 0x2A30, -1);
-        Pane_Destroy(self + 0x2940, -1);
+        Picture_Destroy(((ProfileBattingMenu *)self)->obj2C90, -1);
+        Picture_Destroy(((ProfileBattingMenu *)self)->obj2B90, -1);
+        Picture_Destroy(((ProfileBattingMenu *)self)->obj2A30, -1);
+        Pane_Destroy(((ProfileBattingMenu *)self)->obj2940, -1);
         MenuScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);

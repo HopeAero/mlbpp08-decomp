@@ -39,16 +39,18 @@
 /* Trade Player Menu: 0x2D80 bytes. */
 typedef struct TradePlayerMenu {
     /* 0000 */ void *vtable;
-    u8 pad4[0x2BA0];
+    /* 0004 */ u8 pad4[0x2B94];
+    /* 2B98 */ u8 obj2B98[0xC];
     /* 2BA4 */ s32 unk2BA4;
     u8 pad2BA8[0x58];
     /* 2C00 */ s32 unk2C00;
     /* 2C04 */ s32 unk2C04;
     /* 2C08 */ void *unk2C08;
     /* 2C0C */ s32 unk2C0C;
-    u8 pad2C10[0xB0];
+    /* 2C10 */ u8 obj2C10[0xB0];
     /* 2CC0 */ void *seasonPlayerCard;
-    u8 pad2CC4[0xBC];
+    /* 2CC4 */ u8 obj2CC4[0x4];
+    /* 2CC8 */ u8 pad2CC8[0xB8];
 } TradePlayerMenu;
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
@@ -1139,8 +1141,8 @@ void *TradePlayerMenu_Create(void *arg0) {
     M2C_FIELD(self, s32 *, 0x2C08) = 0;
     self->unk2C0C = 0;
     M2C_FIELD(self, s32 *, 0x2CC0) = 0;
-    memset((u8 *)self + 0x2C10, 0, 0xB0);
-    memset((u8 *)self + 0x2CC4, 0, 0xB0);
+    memset(((TradePlayerMenu *)self)->obj2C10, 0, 0xB0);
+    memset(((TradePlayerMenu *)self)->obj2CC4, 0, 0xB0);
     return self;
 }
 
@@ -1162,17 +1164,17 @@ extern "C" void TradePlayerMenu_Release(u8 *arg0) {
             *(Obj657618 **)(arg0 + i * 4 + 0x2CC4) = 0;
         }
     }
-    if (*(Obj657618 **)(arg0 + 0x2C0C) != 0) {
-        delete *(Obj657618 **)(arg0 + 0x2C0C);
-        *(Obj657618 **)(arg0 + 0x2C0C) = 0;
+    if (*(Obj657618 **)((u8 *)&((TradePlayerMenu *)arg0)->unk2C0C) != 0) {
+        delete *(Obj657618 **)((u8 *)&((TradePlayerMenu *)arg0)->unk2C0C);
+        *(Obj657618 **)((u8 *)&((TradePlayerMenu *)arg0)->unk2C0C) = 0;
     }
-    if (*(Obj657618 **)(arg0 + 0x2C04) != 0) {
-        delete *(Obj657618 **)(arg0 + 0x2C04);
-        *(Obj657618 **)(arg0 + 0x2C04) = 0;
+    if (*(Obj657618 **)((u8 *)&((TradePlayerMenu *)arg0)->unk2C04) != 0) {
+        delete *(Obj657618 **)((u8 *)&((TradePlayerMenu *)arg0)->unk2C04);
+        *(Obj657618 **)((u8 *)&((TradePlayerMenu *)arg0)->unk2C04) = 0;
     }
-    if (*(Obj657618 **)(arg0 + 0x2C00) != 0) {
-        delete *(Obj657618 **)(arg0 + 0x2C00);
-        *(Obj657618 **)(arg0 + 0x2C00) = 0;
+    if (*(Obj657618 **)((u8 *)&((TradePlayerMenu *)arg0)->unk2C00) != 0) {
+        delete *(Obj657618 **)((u8 *)&((TradePlayerMenu *)arg0)->unk2C00);
+        *(Obj657618 **)((u8 *)&((TradePlayerMenu *)arg0)->unk2C00) = 0;
     }
 }
 #pragma cplusplus reset
@@ -1180,19 +1182,19 @@ extern "C" void TradePlayerMenu_Release(u8 *arg0) {
 #pragma cplusplus on
 extern "C" void TradePlayerMenu_StartEnter(u8 *arg0) {
     fn_1_14348(arg0);
-    (*(VObj64B **)(arg0 + 0x2C00))->vf10(0);
+    (*(VObj64B **)((u8 *)&((TradePlayerMenu *)arg0)->unk2C00))->vf10(0);
 }
 
 #pragma cplusplus on
 extern "C" void TradePlayerMenu_Refresh(u8 *arg0) {
     SeasonScreen_Refresh(arg0);
-    (*(VObj64B **)(arg0 + 0x2C00))->vf10(1);
+    (*(VObj64B **)((u8 *)&((TradePlayerMenu *)arg0)->unk2C00))->vf10(1);
 }
 
 #pragma cplusplus on
 extern "C" void TradePlayerMenu_StartLeave(u8 *arg0) {
     fn_1_17308(arg0);
-    (*(VObj64B **)(arg0 + 0x2C00))->vf10(0);
+    (*(VObj64B **)((u8 *)&((TradePlayerMenu *)arg0)->unk2C00))->vf10(0);
 }
 
 extern "C" void TradePlayerMenu_RequestFiles(void *arg0) {
@@ -1239,9 +1241,9 @@ void TradePlayerMenu_SetStep(void *arg0, s32 arg1) {
 }
 
 void TradePlayerMenu_InstallStepMethod(void *__restrict arg0, void *__restrict arg1) {
-    ((struct T555A84 *)((u8 *)arg0 + 0x2B98))->a = ((struct T555A84 *)arg1)->a;
-    ((struct T555A84 *)((u8 *)arg0 + 0x2B98))->b = ((struct T555A84 *)arg1)->b;
-    ((struct T555A84 *)((u8 *)arg0 + 0x2B98))->c = ((struct T555A84 *)arg1)->c;
+    ((struct T555A84 *)(((TradePlayerMenu *)arg0)->obj2B98))->a = ((struct T555A84 *)arg1)->a;
+    ((struct T555A84 *)(((TradePlayerMenu *)arg0)->obj2B98))->b = ((struct T555A84 *)arg1)->b;
+    ((struct T555A84 *)(((TradePlayerMenu *)arg0)->obj2B98))->c = ((struct T555A84 *)arg1)->c;
 }
 
 #pragma dont_inline off

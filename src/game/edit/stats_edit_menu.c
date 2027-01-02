@@ -35,7 +35,17 @@
 typedef struct StatsEditMenu {
     u8 pad0[0x2938];
     /* 2938 */ s32 unk2938;
-    u8 pad293C[0x88C];
+    /* 293C */ u8 pad293C[0x1C];
+    /* 2958 */ u16 unk2958;
+    /* 295A */ u16 unk295A;
+    /* 295C */ u16 unk295C;
+    /* 295E */ u16 unk295E;
+    /* 2960 */ u8 pad2960[0xE0];
+    /* 2A40 */ void *unk2A40;
+    /* 2A44 */ u8 pad2A44[0x35C];
+    /* 2DA0 */ u8 obj2DA0[0x310];
+    /* 30B0 */ void *unk30B0;
+    /* 30B4 */ u8 pad30B4[0x114];
     /* 31C8 */ s32 menuSavePort;
     u8 pad31CC[0x8004];
 } StatsEditMenu;
@@ -956,19 +966,19 @@ u8 Player_GetMainPosition(void *);
 void Node_SetColor(void *, void *);
 #pragma cplusplus on
 extern "C" void StatsEditMenu_Refresh(u8 *arg0) {
-    (*(Node2DA73C **)(arg0 + 0x30B0))->setVisible(1);
-    ((Node2DA73C *)(arg0 + 0x2DA0))->setVisible(1);
+    (((Node2DA73C *)((StatsEditMenu *)arg0)->unk30B0))->setVisible(1);
+    ((Node2DA73C *)(((StatsEditMenu *)arg0)->obj2DA0))->setVisible(1);
 }
 
 extern "C" void StatsEditMenu_StartLeave(u8 *arg0) {
-    (*(Node2DA73C **)(arg0 + 0x30B0))->setVisible(0);
-    ((Node2DA73C *)(arg0 + 0x2DA0))->setVisible(0);
-    if (*(void **)(arg0 + 0x2A40) != 0) {
-        Player_SetRunsBattedIn(*(void **)(arg0 + 0x2A40), *(u16 *)(arg0 + 0x2958));
-        Player_SetHomeRuns(*(void **)(arg0 + 0x2A40), *(u16 *)(arg0 + 0x295A));
-        Player_SetBattingAverage(*(void **)(arg0 + 0x2A40), *(u16 *)(arg0 + 0x295C));
-        if (Player_GetMainPosition(*(void **)(arg0 + 0x2A40)) == 1) {
-            Player_SetEarnedRunAverage(*(void **)(arg0 + 0x2A40), *(u16 *)(arg0 + 0x295E));
+    (((Node2DA73C *)((StatsEditMenu *)arg0)->unk30B0))->setVisible(0);
+    ((Node2DA73C *)(((StatsEditMenu *)arg0)->obj2DA0))->setVisible(0);
+    if (((StatsEditMenu *)arg0)->unk2A40 != 0) {
+        Player_SetRunsBattedIn(((StatsEditMenu *)arg0)->unk2A40, ((StatsEditMenu *)arg0)->unk2958);
+        Player_SetHomeRuns(((StatsEditMenu *)arg0)->unk2A40, ((StatsEditMenu *)arg0)->unk295A);
+        Player_SetBattingAverage(((StatsEditMenu *)arg0)->unk2A40, ((StatsEditMenu *)arg0)->unk295C);
+        if (Player_GetMainPosition(((StatsEditMenu *)arg0)->unk2A40) == 1) {
+            Player_SetEarnedRunAverage(((StatsEditMenu *)arg0)->unk2A40, ((StatsEditMenu *)arg0)->unk295E);
         }
     }
 }

@@ -16,13 +16,16 @@
 
 /* All Star Panel: 0xC70 bytes. */
 typedef struct AllStarPanel {
-    u8 pad0[0xE4];
+    /* 0000 */ u8 pad0[0xE0];
+    /* 00E0 */ u8 objE0[0x4];
     /* 0E4 */ f32 unkE4;
-    u8 padE8[0xC];
+    /* 00E8 */ u8 padE8[0x8];
+    /* 00F0 */ u8 objF0[0x4];
     /* 0F4 */ f32 unkF4;
     u8 padF8[0x8];
     /* 100 */ void *pageScrollList;
-    u8 pad104[0xB68];
+    /* 0104 */ u8 obj104[0x28];
+    /* 012C */ u8 obj12C[0xB40];
     /* C6C */ f32 unkC6C;
 } AllStarPanel;
 
@@ -32,10 +35,12 @@ typedef struct AllStarRowList {
     /* 004 */ s32 unk4;
     /* 008 */ s32 unk8;
     /* 00C */ s32 unkC;
-    u8 pad10[0x4];
+    /* 0010 */ u8 obj10[0x4];
     /* 014 */ void *unk14;
     /* 018 */ void *unk18;
     u8 pad1C[0xF0];
+    /* 010C */ u8 pad10C[0x10];
+    /* 011C */ void *unk11C;
 } AllStarRowList;
 extern void *PageScrollList_New(void *, void *, void *);
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
@@ -434,12 +439,12 @@ const s32 lbl_1_rodata_3D060[8] = { 1, 1, 1, 1, 1, 3, 1, 1 };
 void *AllStarPanel_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = lbl_1_data_150148;
-    Math_ClearVec4((char *)arg0 + 0xE0);
-    Math_ClearVec4((char *)arg0 + 0xF0);
-    *(s32 *)((char *)arg0 + 0x100) = 0;
-    __construct_array((char *)arg0 + 0x104, AllStarHeadingHolder_InitNull, AllStarHeadingHolder_Destroy, 4, 10);
-    __construct_array((char *)arg0 + 0x12C, AllStarRowList_Create, AllStarRowList_Destroy, 0x120, 10);
-    *(f32 *)((char *)arg0 + 0xC6C) = 0.0f;
+    Math_ClearVec4(((AllStarPanel *)arg0)->objE0);
+    Math_ClearVec4(((AllStarPanel *)arg0)->objF0);
+    *(s32 *)((u8 *)&((AllStarPanel *)arg0)->pageScrollList) = 0;
+    __construct_array(((AllStarPanel *)arg0)->obj104, AllStarHeadingHolder_InitNull, AllStarHeadingHolder_Destroy, 4, 10);
+    __construct_array(((AllStarPanel *)arg0)->obj12C, AllStarRowList_Create, AllStarRowList_Destroy, 0x120, 10);
+    ((AllStarPanel *)arg0)->unkC6C = 0.0f;
     return arg0;
 }
 
@@ -448,7 +453,7 @@ void AllStarHeadingHolder_InitNull(void *arg0) {
 }
 
 void *AllStarRowList_Create(void *arg0) {
-    *(void **)((char *)arg0 + 0x11C) = lbl_1_data_150190;
+    ((AllStarRowList *)arg0)->unk11C = lbl_1_data_150190;
     AllStarRowList_Init(arg0);
     return arg0;
 }
@@ -498,8 +503,8 @@ extern "C" void *AllStarPanel_Destroy(void *arg0, s32 arg1) {
                 AllStarRowListIter_Next(it);
             }
         }
-        __destroy_arr((u8 *)arg0 + 0x12C, AllStarRowList_Destroy, 0x120, 10);
-        __destroy_arr((u8 *)arg0 + 0x104, AllStarHeadingHolder_Destroy, 4, 10);
+        __destroy_arr(((AllStarPanel *)arg0)->obj12C, AllStarRowList_Destroy, 0x120, 10);
+        __destroy_arr(((AllStarPanel *)arg0)->obj104, AllStarHeadingHolder_Destroy, 4, 10);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -677,11 +682,11 @@ extern "C" void AllStarPanel_Fill(S5C56C8 *self, s32 a, s32 b) {
     s32 k;
     Vec5C56C8 v;
     Vec5C56C8 pos;
-    *(f32 *)((u8 *)self + 0xC6C) = 0.0f;
+    ((AllStarPanel *)self)->unkC6C = 0.0f;
     for (i = 0; i < 10; i++) {
         self->v44(i, a, b);
     }
-    list = (u8 *)self + 0x12C;
+    list = ((AllStarPanel *)self)->obj12C;
     count = 0;
     walk = list;
     for (j = 0; j < 10; j++, walk += 0x120) {
@@ -691,27 +696,27 @@ extern "C" void AllStarPanel_Fill(S5C56C8 *self, s32 a, s32 b) {
         count += ((s32 (*)(void *))AllStarRowList_GetCount)(walk);
     }
     if (count != 0) {
-        ScrollListBase_SetExtraRows((*(O5C56C8 **)((u8 *)self + 0x100)), 2);
+        ScrollListBase_SetExtraRows((((O5C56C8 *)((AllStarPanel *)self)->pageScrollList)), 2);
         void *pp = ((void *(*)(void *))Math_ClearVec4)(&pos);
-        PageScrollList_Init((*(O5C56C8 **)((u8 *)self + 0x100)), 6, count, pp);
-        ScrollListBase_AddScrollBarByIds((*(O5C56C8 **)((u8 *)self + 0x100)), FILE_season_stats_all_star, lbl_1_data_150120, 1);
-        for (ids = (u8 *)self + 0x104, k = 0; k < 10; k++, list += 0x120, ids += 4) {
+        PageScrollList_Init((((O5C56C8 *)((AllStarPanel *)self)->pageScrollList)), 6, count, pp);
+        ScrollListBase_AddScrollBarByIds((((O5C56C8 *)((AllStarPanel *)self)->pageScrollList)), FILE_season_stats_all_star, lbl_1_data_150120, 1);
+        for (ids = ((AllStarPanel *)self)->obj104, k = 0; k < 10; k++, list += 0x120, ids += 4) {
             It5C56C8 it;
             It5C56C8 end;
             if (((int (*)(void *))AllStarRowList_IsEmpty)(list) == 0) {
-                ScrollListBase_AddRowNode((*(O5C56C8 **)((u8 *)self + 0x100)), (void *)(AllStarHeadingHolder_Get((int *)ids)), 0);
-                (*(O5C56C8 **)((u8 *)self + 0x100))->v1C((u8 *)self + 0xF0);
+                ScrollListBase_AddRowNode((((O5C56C8 *)((AllStarPanel *)self)->pageScrollList)), (void *)(AllStarHeadingHolder_Get((int *)ids)), 0);
+                (((O5C56C8 *)((AllStarPanel *)self)->pageScrollList))->v1C(((AllStarPanel *)self)->objF0);
             }
             for (((void (*)(void *, void *))AllStarRowList_Begin)(&it, list); ((void (*)(void *, void *))AllStarRowList_End)(&end, list), ((int (*)(void *, void *))AllStarRowListIter_NotEqual)(&it, &end); ((void (*)(void *))AllStarRowListIter_Next)(&it)) {
-                ScrollListBase_AddRowNode((*(O5C56C8 **)((u8 *)self + 0x100)), (void *)(*((s32 *(*)(void *))AllStarRowListIter_Get)(&it)), 0);
-                (*(O5C56C8 **)((u8 *)self + 0x100))->v1C((u8 *)self + 0xE0);
+                ScrollListBase_AddRowNode((((O5C56C8 *)((AllStarPanel *)self)->pageScrollList)), (void *)(*((s32 *(*)(void *))AllStarRowListIter_Get)(&it)), 0);
+                (((O5C56C8 *)((AllStarPanel *)self)->pageScrollList))->v1C(((AllStarPanel *)self)->objE0);
             }
         }
         SeasonLayout_GetPictureBoundsByPair(&v, FILE_season_stats_all_star, lbl_1_data_150140);
         v.x = 0.0f;
         v.z = (f32)Layout_GetWidth();
-        PageScrollList_SetClipRect((*(O5C56C8 **)((u8 *)self + 0x100)), &v);
-        PageScrollList_UpdateVisibleRows((*(O5C56C8 **)((u8 *)self + 0x100)), lbl_1_rodata_3D084[0]);
+        PageScrollList_SetClipRect((((O5C56C8 *)((AllStarPanel *)self)->pageScrollList)), &v);
+        PageScrollList_UpdateVisibleRows((((O5C56C8 *)((AllStarPanel *)self)->pageScrollList)), lbl_1_rodata_3D084[0]);
     }
 }
 #pragma cplusplus reset
@@ -758,7 +763,7 @@ void *AllStarRowList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    AllStarRowList_InitBlock((char *)arg0 + 0x10);
+    AllStarRowList_InitBlock(((AllStarRowList *)arg0)->obj10);
     return arg0;
 }
 
@@ -768,9 +773,9 @@ void *AllStarRowList_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = lbl_1_data_1501CC;
         AllStarRowList_Clear(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        AllStarRowList_DestroyBlock((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((AllStarRowList *)arg0)->unk18) + 4) = 0;
+        *(int *)((u8 *)&((AllStarRowList *)arg0)->unk18) = 0;
+        AllStarRowList_DestroyBlock(((AllStarRowList *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -809,14 +814,14 @@ int AllStarRowList_ReadCount(int* arg0) {
 #pragma cplusplus on
 extern "C" int AllStarRowList_Clear(AllStarRowList *self) {
     VClsE0 *p;
-    *(s32 *)(*(char **)((char *)self + 0x18) + 4) = 0;
-    *(s32 *)((char *)self + 0x18) = 0;
-    p = *(VClsE0 **)((char *)self + 0x14);
+    *(s32 *)(((char *)((AllStarRowList *)self)->unk18) + 4) = 0;
+    *(s32 *)((u8 *)&((AllStarRowList *)self)->unk18) = 0;
+    p = ((VClsE0 *)((AllStarRowList *)self)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    self->unk18 = (char *)self + 0x10;
-    self->unk14 = (char *)self + 0x10;
+    self->unk18 = ((AllStarRowList *)self)->obj10;
+    self->unk14 = ((AllStarRowList *)self)->obj10;
     self->unk4 = 0;
     self->unk8 = 1;
     self->unkC = 0;
@@ -833,7 +838,7 @@ int AllStarRowList_AddBlock(AllStarRowList *self) {
         return 0;
     }
     *(void **)((char *)node + 8) = self->unk18;
-    *(void **)((char *)node + 4) = (char *)self + 0x10;
+    *(void **)((char *)node + 4) = ((AllStarRowList *)self)->obj10;
     *(void **)((char *)self->unk18 + 4) = node;
     self->unk18 = node;
     self->unk8 += 1;
@@ -912,11 +917,11 @@ extern "C" void AllStarHeading_SetPosition(void *arg0, s32 arg1);
 
 extern "C" void *AllStarRowList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VCls5B9 *p = *(VCls5B9 **)((u8 *)arg0 + 4);
+        VCls5B9 *p = *(VCls5B9 **)((u8 *)&((AllStarRowList *)arg0)->unk4);
         *(void **)arg0 = lbl_1_data_1501D8;
         if (p != 0) {
             if (p != 0) p->vf08(1);
-            *(VCls5B9 **)((u8 *)arg0 + 4) = 0;
+            *(VCls5B9 **)((u8 *)&((AllStarRowList *)arg0)->unk4) = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }

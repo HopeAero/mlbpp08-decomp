@@ -24,7 +24,12 @@
 typedef struct SpeechWindows {
     u8 pad0[0x35];
     /* 35 */ u8 unk35;
-    u8 pad36[0x3A];
+    /* 0036 */ u8 pad36[0x2];
+    /* 0038 */ int unk38;
+    /* 003C */ int unk3C;
+    /* 0040 */ u8 obj40[0x18];
+    /* 0058 */ u8 obj58[0x4];
+    /* 005C */ u8 pad5C[0x14];
 } SpeechWindows;
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
 #pragma cplusplus on
@@ -244,26 +249,37 @@ int arg2;
 }
 #pragma dont_inline reset
 
+typedef struct TalkPanel {
+    /* 0000 */ u8 pad0[0x17C];
+    /* 017C */ void *unk17C;
+    /* 0180 */ void *unk180;
+    /* 0184 */ void *unk184;
+    /* 0188 */ void *unk188;
+    /* 018C */ s32 unk18C;
+    /* 0190 */ s32 unk190;
+    /* 0194 */ u8 *unk194;
+    /* 0198 */ u8 obj198[0x4];
+} TalkPanel;
 extern void *InsertPanel_Destroy(void *, s32);
 #pragma cplusplus on
 extern "C" void *TalkPanel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = &(*(void * *)lbl_1_data_153AC8);
-        if (*(VObjDel44E4D4 **)((char *)arg0 + 0x180) != 0) {
-            delete *(VObjDel44E4D4 **)((char *)arg0 + 0x180);
-            *(VObjDel44E4D4 **)((char *)arg0 + 0x180) = 0;
+        if (((VObjDel44E4D4 *)((TalkPanel *)arg0)->unk180) != 0) {
+            delete ((VObjDel44E4D4 *)((TalkPanel *)arg0)->unk180);
+            *(VObjDel44E4D4 **)((u8 *)&((TalkPanel *)arg0)->unk180) = 0;
         }
-        if (*(VObjDel44E4D4 **)((char *)arg0 + 0x17C) != 0) {
-            delete *(VObjDel44E4D4 **)((char *)arg0 + 0x17C);
-            *(VObjDel44E4D4 **)((char *)arg0 + 0x17C) = 0;
+        if (((VObjDel44E4D4 *)((TalkPanel *)arg0)->unk17C) != 0) {
+            delete ((VObjDel44E4D4 *)((TalkPanel *)arg0)->unk17C);
+            *(VObjDel44E4D4 **)((u8 *)&((TalkPanel *)arg0)->unk17C) = 0;
         }
-        if (*(VObjDel44E4D4 **)((char *)arg0 + 0x184) != 0) {
-            delete *(VObjDel44E4D4 **)((char *)arg0 + 0x184);
-            *(VObjDel44E4D4 **)((char *)arg0 + 0x184) = 0;
+        if (((VObjDel44E4D4 *)((TalkPanel *)arg0)->unk184) != 0) {
+            delete ((VObjDel44E4D4 *)((TalkPanel *)arg0)->unk184);
+            *(VObjDel44E4D4 **)((u8 *)&((TalkPanel *)arg0)->unk184) = 0;
         }
-        if (*(VObjDel44E4D4 **)((char *)arg0 + 0x188) != 0) {
-            delete *(VObjDel44E4D4 **)((char *)arg0 + 0x188);
-            *(VObjDel44E4D4 **)((char *)arg0 + 0x188) = 0;
+        if (((VObjDel44E4D4 *)((TalkPanel *)arg0)->unk188) != 0) {
+            delete ((VObjDel44E4D4 *)((TalkPanel *)arg0)->unk188);
+            *(VObjDel44E4D4 **)((u8 *)&((TalkPanel *)arg0)->unk188) = 0;
         }
         InsertPanel_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -285,21 +301,21 @@ void TalkPanel_Build(void *arg0) {
     char *p = (char *)arg0;
     void *o;
     InsertPanel_GetParent(p);
-    *(void **)(p + 0x180) = Node_AddChild();
+    ((TalkPanel *)p)->unk180 = Node_AddChild();
     o = Node_AddChild();
-    *(void **)(p + 0x17C) = o;
+    ((TalkPanel *)p)->unk17C = o;
     Call10_5EF468((struct VObj5EF468 *)o);
-    o = Screen_CreatePanel(*(void **)(p + 0x17C), 0);
-    *(void **)(p + 0x184) = o;
+    o = Screen_CreatePanel(((TalkPanel *)p)->unk17C, 0);
+    ((TalkPanel *)p)->unk184 = o;
     Pane_SetRoot(o, 0);
-    Panel_SetPalette(*(void **)(p + 0x184), 0);
+    Panel_SetPalette(((TalkPanel *)p)->unk184, 0);
     {
         f32 a = 498.0f;
         f32 b = 240.0f;
-        Call3C_5EF468(*(struct VObj5EF468 **)(p + 0x184), a, b);
+        Call3C_5EF468(((struct VObj5EF468 *)((TalkPanel *)p)->unk184), a, b);
     }
-    Call10_5EF468(*(struct VObj5EF468 **)(p + 0x184));
-    *(void **)(p + 0x188) = Slide_New();
+    Call10_5EF468(((struct VObj5EF468 *)((TalkPanel *)p)->unk184));
+    ((TalkPanel *)p)->unk188 = Slide_New();
 }
 
 #pragma cplusplus on
@@ -331,7 +347,7 @@ void fn_1_5EF5F4(void) {
 
 #pragma cplusplus on
 extern "C" void TalkPanel_SlideWait(u8 *arg0) {
-    if ((*(V5EF5F8 **)(arg0 + 0x188))->v1C() == 0 || (*(V5EF5F8 **)(arg0 + 0x188))->v2C() != 0) {
+    if ((((V5EF5F8 *)((TalkPanel *)arg0)->unk188))->v1C() == 0 || (((V5EF5F8 *)((TalkPanel *)arg0)->unk188))->v2C() != 0) {
         return;
     }
     *(Vec5EDA8C *)(arg0 + 0x170) = *(Vec5EDA8C *)((u32 *)lbl_1_data_153A40);
@@ -354,11 +370,11 @@ extern "C" void TalkPanel_SlideTurnPage(Self5EF680 *arg0) {
 extern "C" void TalkPanel_StartEnter(u8 *arg0) {
     s32 v;
     InsertPanel_StartEnter(arg0);
-    (*(VObj606088 **)(arg0 + 0x17C))->vf10(1);
+    (((VObj606088 *)((TalkPanel *)arg0)->unk17C))->vf10(1);
     v = Layout_GetWidth();
-    ((void (*)(void *, f32))Pane_SetX)(*(void **)(arg0 + 0x17C), v);
+    ((void (*)(void *, f32))Pane_SetX)(((TalkPanel *)arg0)->unk17C, v);
     TalkPanel_StartSlide(arg0, v);
-    (*(s32 *)(arg0 + 0x18C))++;
+    (((TalkPanel *)arg0)->unk18C)++;
     Sound_PlayEffect(Engine_GetSound(), 0x2193);
 }
 
@@ -366,7 +382,7 @@ extern "C" void TalkPanel_StartLeave(u8 *arg0) {
     s32 v;
     InsertPanel_StartLeave(arg0);
     v = Layout_GetWidth();
-    ((void (*)(void *, f32))Pane_SetX)(*(void **)(arg0 + 0x17C), 0.0f);
+    ((void (*)(void *, f32))Pane_SetX)(((TalkPanel *)arg0)->unk17C, 0.0f);
     TalkPanel_StartSlide(arg0, v);
 }
 
@@ -377,10 +393,10 @@ extern "C" void TalkPanel_TurnPage(VObj5EF468 *arg0) {
 }
 
 extern "C" void TalkPanel_StartSlide(void *self, s32 arg1) {
-    (*(V5EF860Sub **)((u8 *)self + 0x188))->v28();
-    (*(V5EF860Sub **)((u8 *)self + 0x188))->v18(*(s32 *)((u8 *)self + 0x17C));
-    (*(V5EF860Sub **)((u8 *)self + 0x188))->v10((f32)-arg1, 0.0f, 8);
-    *((u8 *)self + 0x198) = 0;
+    (((V5EF860Sub *)((TalkPanel *)self)->unk188))->v28();
+    (((V5EF860Sub *)((TalkPanel *)self)->unk188))->v18(*(s32 *)((u8 *)&((TalkPanel *)self)->unk17C));
+    (((V5EF860Sub *)((TalkPanel *)self)->unk188))->v10((f32)-arg1, 0.0f, 8);
+    *(((TalkPanel *)self)->obj198) = 0;
     InsertPanel_SetStepDone(self, 0);
     *(Vec5EF804 *)((u8 *)self + 0x170) = (*(Vec5EF804 *)lbl_1_data_153A58);
 }
@@ -397,28 +413,28 @@ extern s32 lbl_1_data_153A20[];
 extern s32 InsertPanel_GetPlace(void *);
 
 void *TalkPanel_GetContent(void *arg0) {
-    return M2C_FIELD(arg0, void **, 0x17C);
+    return ((TalkPanel *)arg0)->unk17C;
 }
 
 #pragma dont_inline on
 void *TalkPanel_GetOuterNode(void *arg0) {
-    return M2C_FIELD(arg0, void **, 0x180);
+    return ((TalkPanel *)arg0)->unk180;
 }
 #pragma dont_inline reset
 
 s32 TalkPanel_GetPage(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x18C);
+    return ((TalkPanel *)arg0)->unk18C;
 }
 
 void TalkPanel_SetPageCount(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x190) = arg1;
+    ((TalkPanel *)arg0)->unk190 = arg1;
 }
 
 void *TalkPanel_GetPageCount(void *arg0) {
     return M2C_FIELD(arg0, void **, 0x190);
 }
 
-int TalkPanel_HasMorePages(u8 *arg0) { return *(s32 *)(arg0 + 0x18c) < *(s32 *)(arg0 + 0x190); }
+int TalkPanel_HasMorePages(u8 *arg0) { return ((TalkPanel *)arg0)->unk18C < ((TalkPanel *)arg0)->unk190; }
 
 #pragma cplusplus on
 #pragma inline_depth reset
@@ -426,7 +442,7 @@ extern "C" void TalkPanel_ShowBack(Owner5EF97C *arg0, s32 arg1) { arg0->unk184->
 #pragma cplusplus reset
 #pragma inline_depth (smart)
 
-u8 *TalkPanel_GetKind(u8 *arg0) { return *(u8 **)(arg0 + 0x194); }
+u8 *TalkPanel_GetKind(u8 *arg0) { return ((TalkPanel *)arg0)->unk194; }
 
 void TalkPanel_NeedsAccept(void) { InsertPanel_NeedsAccept(); }
 
@@ -459,10 +475,14 @@ void EventPanel_LoadFiles(void *arg0, void *arg1) {
     InsertPanel_LoadFiles(arg0, arg1);
 }
 
+typedef struct TimedTalkPanel {
+    /* 0000 */ u8 pad0[0x19C];
+    /* 019C */ s32 unk19C;
+} TimedTalkPanel;
 void *TimedTalkPanel_Create(void *arg0) {
     TalkPanel_Create(arg0);
     *(void **)arg0 = ((unsigned char *)lbl_1_data_153B28);
-    *(s32 *)((u8 *)arg0 + 0x19C) = 0;
+    ((TimedTalkPanel *)arg0)->unk19C = 0;
     return arg0;
 }
 
@@ -476,14 +496,14 @@ extern void InsertPanel_SetNeedsAccept(void *, s32);
 extern void *SpeechWindowList_Create(void *);
 void TimedTalkPanel_Build(void *arg0) {
     TalkPanel_Build(arg0);
-    *(s32 *)((u8 *)arg0 + 0x19C) = 0;
+    ((TimedTalkPanel *)arg0)->unk19C = 0;
 }
 
 void TimedTalkPanel_UpdateOpen(void *arg0) {
-    *(s32 *)((u8 *)arg0 + 0x19C) += 1;
+    ((TimedTalkPanel *)arg0)->unk19C += 1;
     if (Input_IsAcceptPressed(0) != 0) {
         InsertPanel_SetStepDone(arg0, 1);
-    } else if (*(s32 *)((u8 *)arg0 + 0x19C) > 0x78) {
+    } else if (((TimedTalkPanel *)arg0)->unk19C > 0x78) {
         InsertPanel_SetNeedsAccept(arg0, 0);
         InsertPanel_SetStepDone(arg0, 1);
     }
@@ -492,18 +512,26 @@ void TimedTalkPanel_UpdateOpen(void *arg0) {
 void *SpeechWindows_Create(void *arg0) {
     UpdateTask_Create(arg0);
     *(void **)arg0 = ((unsigned char *)lbl_1_data_153B88);
-    *((u8 *)arg0 + 0x35) = 0;
-    *(s32 *)((u8 *)arg0 + 0x38) = 0;
-    *(s32 *)((u8 *)arg0 + 0x3C) = 0;
-    SpeechWindowList_Create((u8 *)arg0 + 0x40);
-    SpeechWindowList_Create((u8 *)arg0 + 0x58);
+    *((u8 *)&((SpeechWindows *)arg0)->unk35) = 0;
+    *(s32 *)((u8 *)&((SpeechWindows *)arg0)->unk38) = 0;
+    *(s32 *)((u8 *)&((SpeechWindows *)arg0)->unk3C) = 0;
+    SpeechWindowList_Create(((SpeechWindows *)arg0)->obj40);
+    SpeechWindowList_Create(((SpeechWindows *)arg0)->obj58);
     return arg0;
 }
 
+typedef struct SpeechWindowList {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ u8 obj4[0x4];
+    /* 0008 */ void *unk8;
+    /* 000C */ int unkC;
+    /* 0010 */ u8 pad10[0x4];
+    /* 0014 */ int unk14;
+} SpeechWindowList;
 void *SpeechWindowList_Create(void *arg0) {
     *(void **)arg0 = ((unsigned int *)lbl_1_data_153BA4);
-    SpeechWindowListNode_Create((char *)arg0 + 4);
-    *(int *)((char *)arg0 + 0x14) = 0;
+    SpeechWindowListNode_Create(((SpeechWindowList *)arg0)->obj4);
+    ((SpeechWindowList *)arg0)->unk14 = 0;
     return arg0;
 }
 
@@ -539,9 +567,9 @@ void *SpeechWindowList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((unsigned int *)lbl_1_data_153BA4);
         SpeechWindowList_Clear(arg0);
-        *(int *)((char *)arg0 + 8) = 0;
-        *(int *)((char *)arg0 + 0xc) = 0;
-        SpeechWindowListNode_Destroy((char *)arg0 + 4, -1);
+        *(int *)((u8 *)&((SpeechWindowList *)arg0)->unk8) = 0;
+        ((SpeechWindowList *)arg0)->unkC = 0;
+        SpeechWindowListNode_Destroy(((SpeechWindowList *)arg0)->obj4, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -564,7 +592,7 @@ void SpeechWindowList_Clear(void *arg0) {
 #pragma cplusplus on
 void SpeechWindowList_PopBack(void *arg0) {
     s32 *list = (s32 *)arg0;
-    u8 *sentinel = (u8 *)list + 4;
+    u8 *sentinel = ((SpeechWindowList *)list)->obj4;
     u8 *node = (u8 *)list[2];
     *(u8 **)(*(u8 **)(node + 4) + 8) = sentinel;
     list[2] = *(s32 *)(list[2] + 4);
@@ -603,8 +631,8 @@ int SpeechWindowListIter_NotEqual(void *arg0, void *arg1) { return *(int *)arg0 
 #pragma dont_inline on
 void *SpeechWindows_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        SpeechWindowList_Destroy((char *)arg0 + 0x58, -1);
-        SpeechWindowList_Destroy((char *)arg0 + 0x40, -1);
+        SpeechWindowList_Destroy(((SpeechWindows *)arg0)->obj58, -1);
+        SpeechWindowList_Destroy(((SpeechWindows *)arg0)->obj40, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -651,7 +679,7 @@ void SpeechWindows_Update(u8 *arg0) {
     s32 type;
     s32 n;
     SpeechWindowList_Create(list);
-    for (SpeechWindowList_Begin(&it, arg0 + 0x40);
+    for (SpeechWindowList_Begin(&it, ((SpeechWindows *)arg0)->obj40);
          SpeechWindowList_End(&end, arg0 + 0x40), SpeechWindowListIter_NotEqual(&it, &end);
          SpeechWindowListIter_Next(&it)) {
         type = Script_GetOutcome(*(void **)SpeechWindowListIter_Get(&it));
@@ -721,7 +749,7 @@ s32 SpeechWindowList_IsEmpty(void *arg0) {
 }
 
 s32 SpeechWindowList_GetCount(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x14);
+    return ((s32)((SpeechWindowList *)arg0)->unk14);
 }
 
 #pragma dont_inline on
@@ -741,11 +769,11 @@ void SpeechWindowList_PushBack(void *arg0, void *arg1) {
     if (node != 0) {
         node = SpeechWindowListNode_Init(node, *(void **)arg1);
     }
-    *(void **)((char *)node + 4) = *(void **)((char *)arg0 + 8);
-    *(void **)((char *)node + 8) = (char *)arg0 + 4;
-    *(void **)((char *)*(void **)((char *)arg0 + 8) + 8) = node;
-    *(void **)((char *)arg0 + 8) = node;
-    *(unsigned int *)((char *)arg0 + 0x14) += 1;
+    *(void **)((char *)node + 4) = ((SpeechWindowList *)arg0)->unk8;
+    *(void **)((char *)node + 8) = ((SpeechWindowList *)arg0)->obj4;
+    *(void **)((char *)((SpeechWindowList *)arg0)->unk8 + 8) = node;
+    ((SpeechWindowList *)arg0)->unk8 = node;
+    *(unsigned int *)((u8 *)&((SpeechWindowList *)arg0)->unk14) += 1;
 }
 
 void *SpeechWindowListNode_Init(void *arg0, void *arg1) {
@@ -773,8 +801,8 @@ extern void SpeechWindow_SetScreen(void *, int);
 extern s32 Script_Open(void *, s32, s32);
 void SpeechWindows_SetScreen(void *arg0, void *arg1_, int arg2) {
     int arg1 = (int)arg1_;
-    *(int *)((char *)arg0 + 0x3c) = arg1;
-    *(int *)((char *)arg0 + 0x38) = arg2;
+    ((SpeechWindows *)arg0)->unk3C = arg1;
+    ((SpeechWindows *)arg0)->unk38 = arg2;
 }
 
 void SpeechWindows_Open(void *arg0, int arg1, int arg2) {
@@ -784,19 +812,19 @@ void SpeechWindows_Open(void *arg0, int arg1, int arg2) {
     } else if (Match_IsLifeMode() != 0) {
         obj = LifeSpeechWindow_New(arg0);
     }
-    Script_SetWindow(obj, *(int *)((char *)arg0 + 0x38));
-    SpeechWindow_SetScreen(obj, *(int *)((char *)arg0 + 0x3c));
+    Script_SetWindow(obj, ((SpeechWindows *)arg0)->unk38);
+    SpeechWindow_SetScreen(obj, ((SpeechWindows *)arg0)->unk3C);
     Script_Open(obj, arg1, arg2);
-    SpeechWindowList_PushBack((char *)arg0 + 0x40, &obj);
+    SpeechWindowList_PushBack(((SpeechWindows *)arg0)->obj40, &obj);
 }
 
 extern s32 SpeechWindowList_IsEmpty(void*);
 s32 SpeechWindows_IsEmpty(void* arg0) {
-    return SpeechWindowList_IsEmpty((u8*)arg0 + 0x40);
+    return SpeechWindowList_IsEmpty(((SpeechWindows *)arg0)->obj40);
 }
 
 u8 SpeechWindows_MustLeave(void *p) {
-    return *((u8 *)p + 0x35);
+    return *((u8 *)&((SpeechWindows *)p)->unk35);
 }
 
 int SpeechWindowListNode_GetPrev(int* arg0) { return arg0[1]; }

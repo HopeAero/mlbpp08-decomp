@@ -46,9 +46,16 @@ typedef struct EditSelectMenu {
     u8 pad0[0x2938];
     /* 2938 */ s32 unk2938;
     /* 293C */ s32 unk293C;
-    u8 pad2940[0x2C0];
+    /* 2940 */ u8 pad2940[0x14];
+    /* 2954 */ u8 obj2954[0x2AC];
     /* 2C00 */ void *unk2C00;
-    u8 pad2C04[0x1DC];
+    /* 2C04 */ u8 pad2C04[0xB4];
+    /* 2CB8 */ void *unk2CB8;
+    /* 2CBC */ u8 pad2CBC[0x14];
+    /* 2CD0 */ u8 obj2CD0[0x100];
+    /* 2DD0 */ u8 unk2DD0;
+    /* 2DD1 */ u8 obj2DD1[0xB];
+    /* 2DDC */ s32 unk2DDC;
     /* 2DE0 */ void *unk2DE0;
     /* 2DE4 */ void *unk2DE4;
     /* 2DE8 */ void *unk2DE8;
@@ -138,7 +145,7 @@ void *EditSelectMenu_Create(void *arg0) {
     int v;
     HomeRunPlayerMenu_Create(arg0);
     *(void **)arg0 = ((u32 *)lbl_1_data_143394);
-    Picture_Create((u8 *)arg0 + 0x2CD0);
+    Picture_Create(((EditSelectMenu *)arg0)->obj2CD0);
     if (Scene_GetPrevious(Scene_GetManager()) == 0x6C) {
         if (fn_1_502F74(arg0, (u8 *)EditSession_Get() + 0x24, (u8 *)EditSession_Get() + 0x108) != 0) {
             *((u8 *)EditSession_Get() + 1) = 1;
@@ -150,12 +157,12 @@ void *EditSelectMenu_Create(void *arg0) {
         *(u8 *)EditSession_Get() = v;
     }
     v = 0;
-    *((u8 *)arg0 + 0x2DD0) = v;
-    *((u8 *)arg0 + 0x2DD1) = v;
+    *((u8 *)&((EditSelectMenu *)arg0)->unk2DD0) = v;
+    *(((EditSelectMenu *)arg0)->obj2DD1) = v;
     Player_SetSavedNameLetter((u8 *)EditSession_Get() + 0x24, 0, 0xFFFF);
-    *(s32 *)((u8 *)arg0 + 0x2938) = *(s32 *)((u8 *)EditSession_Get() + 0xC);
-    *(s32 *)((u8 *)arg0 + 0x293C) = v;
-    *(s32 *)((u8 *)arg0 + 0x2DDC) = -1;
+    ((EditSelectMenu *)arg0)->unk2938 = *(s32 *)((u8 *)EditSession_Get() + 0xC);
+    ((EditSelectMenu *)arg0)->unk293C = v;
+    ((EditSelectMenu *)arg0)->unk2DDC = -1;
     return arg0;
 }
 
@@ -167,11 +174,11 @@ void *EditSelectMenu_Destroy(void *arg0, s32 arg1) {
         s32 a;
         u16 b;
         *(void **)arg0 = ((u32 *)lbl_1_data_143394);
-        a = *(s32 *)((u8 *)arg0 + 0x2938);
+        a = ((EditSelectMenu *)arg0)->unk2938;
         *(s32 *)((u8 *)EditSession_Get() + 0xc) = a;
-        b = Player_GetId((u8 *)arg0 + 0x2954);
+        b = Player_GetId(((EditSelectMenu *)arg0)->obj2954);
         *(s32 *)((u8 *)EditSession_Get() + 0x10) = b;
-        Picture_Destroy((u8 *)arg0 + 0x2cd0, -1);
+        Picture_Destroy(((EditSelectMenu *)arg0)->obj2CD0, -1);
         HomeRunPlayerMenu_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -205,7 +212,7 @@ struct VObj5024DC {
 
 /* Creates the picture of the reset option and finds the original data of the players. */
 void EditSelectMenu_BuildReset(u8 *arg0) {
-    Pane_SetRoot(arg0 + 0x2cd0, 0);
+    Pane_SetRoot(((EditSelectMenu *)arg0)->obj2CD0, 0);
     Picture_Load(arg0 + 0x2cd0, FILE_env_player_edit_select, lbl_1_data_143390);
     Screen_AttachNode(arg0 + 0x2cd0, (void *)Screen_GetLayer(arg0, 7));
     ((EditSelectMenu *)arg0)->unk2DE0 = FileData_GetAddress(FILE_game_data, 0x40000020);
@@ -522,12 +529,12 @@ void PlayerCard_SetInputLocked(void *arg0, int arg1);
 /* Shows the card of the player under the cursor, or hides it on the reset option. */
 void EditSelectMenu_ShowPlayer(void *arg0) {
     HomeRunPlayerMenu_ShowPlayer(arg0);
-    if (Player_IsUsed((char *)arg0 + 0x2954)) {
-        PlayerCard_SetSideByPosition(*(void **)((char *)arg0 + 0x2CB8));
+    if (Player_IsUsed(((EditSelectMenu *)arg0)->obj2954)) {
+        PlayerCard_SetSideByPosition(((EditSelectMenu *)arg0)->unk2CB8);
     }
-    if (*(u8 *)((char *)arg0 + 0x2DD0)) {
-        PlayerCard_SetVisible(*(void **)((char *)arg0 + 0x2CB8), 0);
-        PlayerCard_SetInputLocked(*(void **)((char *)arg0 + 0x2CB8), 1);
+    if (((EditSelectMenu *)arg0)->unk2DD0) {
+        PlayerCard_SetVisible(((EditSelectMenu *)arg0)->unk2CB8, 0);
+        PlayerCard_SetInputLocked(((EditSelectMenu *)arg0)->unk2CB8, 1);
     }
 }
 

@@ -163,21 +163,35 @@ void *HomeRunPanel_New(void *arg0) {
     return p;
 }
 
+typedef struct HomeRunPanel {
+    /* 0000 */ u8 pad0[0xE0];
+    /* 00E0 */ u8 objE0[0xE0];
+    /* 01C0 */ s32 unk1C0;
+    /* 01C4 */ u8 pad1C4[0xC];
+    /* 01D0 */ u8 obj1D0[0x100];
+    /* 02D0 */ u8 obj2D0[0x11C];
+    /* 03EC */ s32 unk3EC;
+    /* 03F0 */ s32 unk3F0;
+    /* 03F4 */ s32 unk3F4;
+    /* 03F8 */ s32 unk3F8;
+    /* 03FC */ void *unk3FC;
+    /* 0400 */ void *unk400;
+} HomeRunPanel;
 /* Prepares the empty panel of Home Run mode. */
 void *HomeRunPanel_Create(void *a) {
     u8 *arg0 = (u8 *)a;
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_AA44);
-    Pane_Create(arg0 + 0xE0);
-    *(s32 *)(arg0 + 0x1C0) = 0;
-    Picture_Create(arg0 + 0x1D0);
-    Picture_Create(arg0 + 0x2D0);
-    *(s32 *)(arg0 + 0x400) = 0;
-    *(s32 *)(arg0 + 0x3EC) = 0;
-    *(s32 *)(arg0 + 0x3F0) = 0;
-    *(s32 *)(arg0 + 0x3F4) = 0;
-    *(s32 *)(arg0 + 0x3F8) = 0;
-    *(s32 *)(arg0 + 0x3FC) = 0;
+    Pane_Create(((HomeRunPanel *)arg0)->objE0);
+    ((HomeRunPanel *)arg0)->unk1C0 = 0;
+    Picture_Create(((HomeRunPanel *)arg0)->obj1D0);
+    Picture_Create(((HomeRunPanel *)arg0)->obj2D0);
+    *(s32 *)((u8 *)&((HomeRunPanel *)arg0)->unk400) = 0;
+    ((HomeRunPanel *)arg0)->unk3EC = 0;
+    ((HomeRunPanel *)arg0)->unk3F0 = 0;
+    ((HomeRunPanel *)arg0)->unk3F4 = 0;
+    ((HomeRunPanel *)arg0)->unk3F8 = 0;
+    *(s32 *)((u8 *)&((HomeRunPanel *)arg0)->unk3FC) = 0;
     return a;
 }
 
@@ -189,13 +203,13 @@ extern "C" void *HomeRunPanel_Destroy(void *arg0, s32 arg1) {
     s32 i;
     u8 *self = (u8 *)arg0;
     if (arg0 != 0) {
-        VCallObj89274 *obj = *(VCallObj89274 **)(self + 0x1C0);
+        VCallObj89274 *obj = *(VCallObj89274 **)((u8 *)&((HomeRunPanel *)self)->unk1C0);
         *(void **)self = ((u8 *)lbl_1_data_AA44);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(void **)(self + 0x1C0) = 0;
+            *(void **)((u8 *)&((HomeRunPanel *)self)->unk1C0) = 0;
         }
         for (i = 0, off = 0; i < 5; i++, off += 4) {
             VCallObj89274 *a = *(VCallObj89274 **)(self + off + 0x3EC);
@@ -206,16 +220,16 @@ extern "C" void *HomeRunPanel_Destroy(void *arg0, s32 arg1) {
                 *(VCallObj89274 **)(self + (u32)off + 0x3EC) = 0;
             }
         }
-        VCallObj89274 *b = *(VCallObj89274 **)(self + 0x400);
+        VCallObj89274 *b = ((VCallObj89274 *)((HomeRunPanel *)self)->unk400);
         if (b != 0) {
             if (b != 0) {
                 b->vf08(1);
             }
-            *(void **)(self + 0x400) = 0;
+            ((HomeRunPanel *)self)->unk400 = 0;
         }
-        Picture_Destroy(self + 0x2D0, -1);
-        Picture_Destroy(self + 0x1D0, -1);
-        Pane_Destroy(self + 0xE0, -1);
+        Picture_Destroy(((HomeRunPanel *)self)->obj2D0, -1);
+        Picture_Destroy(((HomeRunPanel *)self)->obj1D0, -1);
+        Pane_Destroy(((HomeRunPanel *)self)->objE0, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -236,26 +250,26 @@ static inline void V10_A0DC4(void *o, int a) { ((VA0DC4 *)o)->v10(a); }
 /* Writes the home runs and the distance of now and of the record, and how many pitches are left. */
 void HomeRunPanel_Refresh(u8 *self) {
     u16 n;
-    NumberText_SetValue(*(void **)(self + 0x3EC), (u16)(*(u16 *)(gAtBat + 0x37C0E) > 999 ? 999 : *(u16 *)(gAtBat + 0x37C0E)), 1, 0);
-    { u16 b = (u16)(*(u8 *)(gAtBat + 0x37C10) > 999 ? 999 : *(u8 *)(gAtBat + 0x37C10)); u16 m = 3.2808f * b; NumberText_SetValue(*(void **)(self + 0x3F0), (u16)(m > 999 ? 999 : m), 1, 0); }
-    NumberText_SetValue(*(void **)(self + 0x3F4), (u16)(*(u16 *)(gAtBat + 0x37C0A) > 999 ? 999 : *(u16 *)(gAtBat + 0x37C0A)), 1, 0);
-    { u16 b = (u16)(*(u8 *)(gAtBat + 0x37C0C) > 999 ? 999 : *(u8 *)(gAtBat + 0x37C0C)); u16 m = 3.2808f * b; NumberText_SetValue(*(void **)(self + 0x3F8), (u16)(m > 999 ? 999 : m), 1, 0); }
+    NumberText_SetValue(*(void **)((u8 *)&((HomeRunPanel *)self)->unk3EC), (u16)(*(u16 *)(gAtBat + 0x37C0E) > 999 ? 999 : *(u16 *)(gAtBat + 0x37C0E)), 1, 0);
+    { u16 b = (u16)(*(u8 *)(gAtBat + 0x37C10) > 999 ? 999 : *(u8 *)(gAtBat + 0x37C10)); u16 m = 3.2808f * b; NumberText_SetValue(*(void **)((u8 *)&((HomeRunPanel *)self)->unk3F0), (u16)(m > 999 ? 999 : m), 1, 0); }
+    NumberText_SetValue(*(void **)((u8 *)&((HomeRunPanel *)self)->unk3F4), (u16)(*(u16 *)(gAtBat + 0x37C0A) > 999 ? 999 : *(u16 *)(gAtBat + 0x37C0A)), 1, 0);
+    { u16 b = (u16)(*(u8 *)(gAtBat + 0x37C0C) > 999 ? 999 : *(u8 *)(gAtBat + 0x37C0C)); u16 m = 3.2808f * b; NumberText_SetValue(*(void **)((u8 *)&((HomeRunPanel *)self)->unk3F8), (u16)(m > 999 ? 999 : m), 1, 0); }
     {
         u8 *g = gAtBat;
         n = (u16)(*(u16 *)(g + 0x37C08) > 99 ? 99 : *(u16 *)(g + 0x37C08));
         if (*(u16 *)(g + 0x37C0E) > 9 && *(u16 *)(((MatchState *)gMatch)->fielder[0].record + 4) == *(u16 *)(g + 0x37C0E)) {
-            Picture_SetData(self + 0x2D0, SurfBuilder_Build(*(void **)(self + 0x400), 1));
-            V10_A0DC4(*(void **)(self + 0x3FC), 0);
+            Picture_SetData(((HomeRunPanel *)self)->obj2D0, SurfBuilder_Build(((HomeRunPanel *)self)->unk400, 1));
+            V10_A0DC4(((HomeRunPanel *)self)->unk3FC, 0);
             return;
         }
     }
     if (n == 1) {
-        Picture_Load(self + 0x2D0, FILE_env_homerun_game, 0x400003B8);
+        Picture_Load(((HomeRunPanel *)self)->obj2D0, FILE_env_homerun_game, 0x400003B8);
     } else {
-        Picture_Load(self + 0x2D0, FILE_env_homerun_game, 0x400002AC);
+        Picture_Load(((HomeRunPanel *)self)->obj2D0, FILE_env_homerun_game, 0x400002AC);
     }
-    V10_A0DC4(*(void **)(self + 0x3FC), 1);
-    NumberText_SetValue(*(void **)(self + 0x3FC), n, 1, 0);
+    V10_A0DC4(((HomeRunPanel *)self)->unk3FC, 1);
+    NumberText_SetValue(((HomeRunPanel *)self)->unk3FC, n, 1, 0);
 }
 #pragma pop
 #pragma pop

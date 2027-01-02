@@ -72,6 +72,12 @@ typedef void (Obj5E6988::*Obj5E6988Fn)();
 #pragma cplusplus reset
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
 
+typedef struct DraftPicksPanel {
+    /* 0000 */ u8 pad0[0x19C];
+    /* 019C */ u8 obj19C[0x8];
+    /* 01A4 */ u8 obj1A4[0x8];
+    /* 01AC */ u8 obj1AC[0x4];
+} DraftPicksPanel;
 extern void __construct_array(void *, void *, void *, s32, s32);
 extern void __destroy_arr(void *, void *, s32, s32);
 extern void EventPanel_Create();
@@ -142,17 +148,17 @@ void DraftPicksPanel_New(void *arg0, int arg1, int arg2) {
 void *DraftPicksPanel_Create(void *arg0, int arg1, int arg2) {
     EventPanel_Create(arg0);
     *(void **)arg0 = ((u32 *)lbl_1_data_1529A8);
-    __construct_array((u8 *)arg0 + 0x19C, PlayerRowHolder_InitNull, PlayerRowHolder_Destroy, 4, 2);
-    __construct_array((u8 *)arg0 + 0x1A4, PictureHolder_InitNull, PictureHolder_Destroy, 4, 2);
-    WindowHolder_Init((u8 *)arg0 + 0x1AC, 0);
+    __construct_array(((DraftPicksPanel *)arg0)->obj19C, PlayerRowHolder_InitNull, PlayerRowHolder_Destroy, 4, 2);
+    __construct_array(((DraftPicksPanel *)arg0)->obj1A4, PictureHolder_InitNull, PictureHolder_Destroy, 4, 2);
+    WindowHolder_Init(((DraftPicksPanel *)arg0)->obj1AC, 0);
     return arg0;
 }
 
 void *DraftPicksPanel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        WindowHolder_Destroy((u8 *)arg0 + 0x1AC, -1);
-        __destroy_arr((u8 *)arg0 + 0x1A4, PictureHolder_Destroy, 4, 2);
-        __destroy_arr((u8 *)arg0 + 0x19C, PlayerRowHolder_Destroy, 4, 2);
+        WindowHolder_Destroy(((DraftPicksPanel *)arg0)->obj1AC, -1);
+        __destroy_arr(((DraftPicksPanel *)arg0)->obj1A4, PictureHolder_Destroy, 4, 2);
+        __destroy_arr(((DraftPicksPanel *)arg0)->obj19C, PlayerRowHolder_Destroy, 4, 2);
         EventPanel_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }

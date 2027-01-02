@@ -1647,13 +1647,22 @@ int ClubSet_FindSuccessor(int arg0) {
 extern void *lbl_1_data_155878[];
 int GameBlockList_Clear(void *);
 void *GameBlockList_DestroyBlock(void *, s32);
+typedef struct GameBlockList {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ void *unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ u8 obj10[0x4];
+    /* 0014 */ void *unk14;
+    /* 0018 */ char *unk18;
+} GameBlockList;
 void *GameBlockList_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_155878);
         GameBlockList_Clear(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        GameBlockList_DestroyBlock((char *)arg0 + 0x10, -1);
+        *(int *)(((GameBlockList *)arg0)->unk18 + 4) = 0;
+        *(int *)((u8 *)&((GameBlockList *)arg0)->unk18) = 0;
+        GameBlockList_DestroyBlock(((GameBlockList *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -1662,17 +1671,17 @@ void *GameBlockList_DestroyBase(void *arg0, int arg1) {
 #pragma cplusplus on
 extern "C" int GameBlockList_Clear(void *arg0) {
     VObj610A34 *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(VObj610A34 **)((char *)arg0 + 0x14);
+    *(s32 *)(((GameBlockList *)arg0)->unk18 + 4) = 0;
+    *(s32 *)((u8 *)&((GameBlockList *)arg0)->unk18) = 0;
+    p = ((VObj610A34 *)((GameBlockList *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((u8 *)&((GameBlockList *)arg0)->unk18) = ((GameBlockList *)arg0)->obj10;
+    ((GameBlockList *)arg0)->unk14 = ((GameBlockList *)arg0)->obj10;
+    *(s32 *)((u8 *)&((GameBlockList *)arg0)->unk4) = 0;
+    ((GameBlockList *)arg0)->unk8 = 1;
+    ((GameBlockList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -1680,15 +1689,15 @@ extern "C" int GameBlockList_Clear(void *arg0) {
 #pragma cplusplus on
 extern "C" void *GameBlockList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        L62E_VObj *obj = *(L62E_VObj **)((char *)arg0 + 4);
+        L62E_VObj *obj = ((L62E_VObj *)((GameBlockList *)arg0)->unk4);
         *(void **)arg0 = ((u8 *)lbl_1_data_155884);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(L62E_VObj **)((char *)arg0 + 4) = 0;
+            *(L62E_VObj **)((u8 *)&((GameBlockList *)arg0)->unk4) = 0;
         }
-        __destroy_arr((char *)arg0 + 0xC, ScheduleGame_Destroy, 0x10, 0x40);
+        __destroy_arr((u8 *)&((GameBlockList *)arg0)->unkC, ScheduleGame_Destroy, 0x10, 0x40);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;

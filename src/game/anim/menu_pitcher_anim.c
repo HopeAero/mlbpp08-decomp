@@ -884,24 +884,36 @@ void MenuPitcherAnim_SetModel(void *arg0, void *arg1) {
     Anim_SetMoverControl(arg0, (s32)((u8 *)arg1 + 0x250));
 }
 
+typedef struct MenuPitcherAnim {
+    /* 0000 */ u8 pad0[0x10];
+    /* 0010 */ s32 unk10;
+    /* 0014 */ s32 unk14;
+    /* 0018 */ u8 unk18;
+    /* 0019 */ u8 pad19[0xF];
+    /* 0028 */ s32 unk28;
+    /* 002C */ u8 pad2C[0xC];
+    /* 0038 */ s32 unk38;
+    /* 003C */ s32 unk3C;
+    /* 0040 */ s32 unk40;
+} MenuPitcherAnim;
 /* Asks for the motions of a pitching form to show it in a menu. */
 void MenuPitcherAnim_SetForm(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0x14) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x10) = (s32)MotionFiles_GetPitchingForm(MotionFiles_Get(), M2C_FIELD(arg0, s32 *, 0x14));
-    M2C_FIELD(arg0, u8 *, 0x18) = 0;
-    MotionFiles_LoadPitchingForm(MotionFiles_Get(), arg1, M2C_FIELD(arg0, s32 *, 0x14));
+    ((MenuPitcherAnim *)arg0)->unk14 = arg2;
+    ((MenuPitcherAnim *)arg0)->unk10 = (s32)MotionFiles_GetPitchingForm(MotionFiles_Get(), ((MenuPitcherAnim *)arg0)->unk14);
+    ((MenuPitcherAnim *)arg0)->unk18 = 0;
+    MotionFiles_LoadPitchingForm(MotionFiles_Get(), arg1, ((MenuPitcherAnim *)arg0)->unk14);
 }
 
 /* Shows the whole pitching form: from the windup and from the set position. */
 void MenuPitcherAnim_StartDemo(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x3C) = 1;
-    M2C_FIELD(arg0, s32 *, 0x40) = 0;
-    M2C_FIELD(arg0, s32 *, 0x28) = 0;
+    ((MenuPitcherAnim *)arg0)->unk3C = 1;
+    ((MenuPitcherAnim *)arg0)->unk40 = 0;
+    ((MenuPitcherAnim *)arg0)->unk28 = 0;
 }
 
 /* Tells whether the pitching form has been shown to the end. */
 s32 MenuPitcherAnim_IsDemoOver(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x40) == 0x13;
+    return ((MenuPitcherAnim *)arg0)->unk40 == 0x13;
 }
 
 /* Makes the character of a menu throw a ball, as in the practice of the season. */
@@ -913,13 +925,13 @@ void MenuPitcherAnim_StartThrowing(s32 *arg0) {
 
 /* Tells whether the character of a menu has finished his throw. */
 s32 MenuPitcherAnim_IsThrowingOver(u8 *arg0) {
-    return *(s32 *)(arg0 + 0x40) == 9;
+    return ((MenuPitcherAnim *)arg0)->unk40 == 9;
 }
 
 /* Tells whether the character of a menu is letting go of the ball at this moment. */
 s32 MenuPitcherAnim_IsReleaseFrame(u8 *arg0) {
-    if (*(s32 *)(arg0 + 0x38) == 1 && *(s32 *)(arg0 + 0x3C) == 2 && *(s32 *)(arg0 + 0x40) == 5) {
-        PitchingForm_GetNumber(*(void **)(arg0 + 0x10));
+    if (((MenuPitcherAnim *)arg0)->unk38 == 1 && ((MenuPitcherAnim *)arg0)->unk3C == 2 && ((MenuPitcherAnim *)arg0)->unk40 == 5) {
+        PitchingForm_GetNumber(*(void **)((u8 *)&((MenuPitcherAnim *)arg0)->unk10));
         PitchingForm_GetReleaseFrame();
         if (((s32 (*)(void *))Anim_IsOnFrame)(arg0) != 0) {
             return 1;
@@ -939,7 +951,7 @@ u8 MenuPitcherAnim_IsLoaded(u8* arg0) {
 #pragma scheduling on
 /* Tells whether the pitching form asked for now is loaded. */
 s32 MenuPitcherAnim_IsFormReady(u8 *__restrict arg0) {
-    if (arg0[0x30] != 0 && MotionFiles_IsPitchingFormReady(MotionFiles_Get(), *(s32 *)(arg0 + 0x14)) != 0) {
+    if (arg0[0x30] != 0 && MotionFiles_IsPitchingFormReady(MotionFiles_Get(), ((MenuPitcherAnim *)arg0)->unk14) != 0) {
         return 1;
     }
     return 0;

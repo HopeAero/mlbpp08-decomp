@@ -306,6 +306,81 @@ extern "C" {
 extern void *lbl_1_data_73870[];
 void *ListCursor_Destroy(void *, s32);
 void __destroy_arr(void *, void *, s32, s32);
+typedef struct PasswordPlayersMenu {
+    /* 0000 */ u8 pad0[0x29B8];
+    /* 29B8 */ void *unk29B8;
+    /* 29BC */ u8 pad29BC[0x4];
+    /* 29C0 */ u8 obj29C0[0xE0];
+    /* 2AA0 */ u8 obj2AA0[0xE0];
+    /* 2B80 */ u8 obj2B80[0xE0];
+    /* 2C60 */ u8 obj2C60[0x1CC];
+    /* 2E2C */ void *unk2E2C;
+    /* 2E30 */ u8 obj2E30[0x300];
+    /* 3130 */ u8 obj3130[0x100];
+    /* 3230 */ D2CD834 *unk3230;
+    /* 3234 */ u8 pad3234[0xC];
+    /* 3240 */ u8 obj3240[0x1E00];
+    /* 5040 */ void *unk5040;
+    /* 5044 */ u8 pad5044[0xC];
+    /* 5050 */ u8 obj5050[0x100];
+    /* 5150 */ D2CD834 *unk5150;
+    /* 5154 */ u8 pad5154[0xC];
+    /* 5160 */ u8 obj5160[0x100];
+    /* 5260 */ void *unk5260;
+    /* 5264 */ void *unk5264;
+    /* 5268 */ u8 pad5268[0x8];
+    /* 5270 */ u8 obj5270[0xE0];
+    /* 5350 */ u8 obj5350[0xE0];
+    /* 5430 */ s32 unk5430;
+    /* 5434 */ s32 unk5434;
+    /* 5438 */ s32 unk5438;
+    /* 543C */ s32 unk543C;
+    /* 5440 */ u8 obj5440[0x6C];
+    /* 54AC */ u8 unk54AC;
+    /* 54AD */ u8 pad54AD[0x3];
+    /* 54B0 */ s32 unk54B0;
+    /* 54B4 */ s32 unk54B4;
+    /* 54B8 */ s32 unk54B8;
+    /* 54BC */ s32 unk54BC;
+    /* 54C0 */ u8 unk54C0;
+    /* 54C1 */ u8 pad54C1[0x3];
+    /* 54C4 */ void *unk54C4;
+    /* 54C8 */ void *unk54C8;
+    /* 54CC */ void *unk54CC;
+    /* 54D0 */ void *unk54D0;
+    /* 54D4 */ void *unk54D4;
+    /* 54D8 */ void *unk54D8;
+    /* 54DC */ void *unk54DC;
+    /* 54E0 */ D2CD834 *unk54E0;
+    /* 54E4 */ D2CD834 *unk54E4;
+    /* 54E8 */ u8 pad54E8[0x8];
+    /* 54F0 */ u8 obj54F0[0xE0];
+    /* 55D0 */ s32 unk55D0;
+    /* 55D4 */ f32 unk55D4;
+    /* 55D8 */ f32 unk55D8;
+    /* 55DC */ u8 pad55DC[0x8];
+    /* 55E4 */ f32 unk55E4;
+    /* 55E8 */ f32 unk55E8;
+    /* 55EC */ u8 pad55EC[0x28];
+    /* 5614 */ f32 unk5614;
+    /* 5618 */ f32 unk5618;
+    /* 561C */ s32 unk561C;
+    /* 5620 */ s32 unk5620;
+    /* 5624 */ s32 unk5624;
+    /* 5628 */ u8 obj5628[0x14A30];
+    /* 1A058 */ f32 unk1A058;
+    /* 1A05C */ f32 unk1A05C;
+    /* 1A060 */ f32 unk1A060;
+    /* 1A064 */ f32 unk1A064;
+    /* 1A068 */ u8 obj1A068[0xB220];
+    /* 25288 */ s32 unk25288;
+    /* 2528C */ u8 obj2528C[0x63C];
+    /* 258C8 */ u32 unk258C8;
+    /* 258CC */ s32 unk258CC;
+    /* 258D0 */ u8 unk258D0;
+    /* 258D1 */ u8 unk258D1;
+    /* 258D2 */ u8 unk258D2;
+} PasswordPlayersMenu;
 /* Destroys the saved custom players browser and password display screen. */
 void *PasswordPlayersMenu_Destroy(u8 *self, s32 flag) {
     if (self != 0) {
@@ -316,33 +391,33 @@ void *PasswordPlayersMenu_Destroy(u8 *self, s32 flag) {
         for (i = 0, off = 0, n = 0; i < 0x20; i++, off += 4) {
         if (*(D2CD834 **)(self + off + 0x2938) != 0) { if (*(D2CD834 **)(self + off + 0x2938) != 0) { delete *(D2CD834 **)(self + off + 0x2938); *(D2CD834 **)(self + off + 0x2938) = n; } }
         }
-        if (*(D2CD834 **)(self + 0x54d0) != 0) { if (*(D2CD834 **)(self + 0x54d0) != 0) { delete *(D2CD834 **)(self + 0x54d0); *(D2CD834 **)(self + 0x54d0) = 0; } }
-        if (*(D2CD834 **)(self + 0x54d4) != 0) { if (*(D2CD834 **)(self + 0x54d4) != 0) { delete *(D2CD834 **)(self + 0x54d4); *(D2CD834 **)(self + 0x54d4) = 0; } }
-        if (*(D2CD834 **)(self + 0x5264) != 0) { if (*(D2CD834 **)(self + 0x5264) != 0) { delete *(D2CD834 **)(self + 0x5264); *(D2CD834 **)(self + 0x5264) = 0; } }
-        if (*(D2CD834 **)(self + 0x3230) != 0) { if (*(D2CD834 **)(self + 0x3230) != 0) { delete *(D2CD834 **)(self + 0x3230); *(D2CD834 **)(self + 0x3230) = 0; } }
+        if (((D2CD834 *)((PasswordPlayersMenu *)self)->unk54D0) != 0) { if (((D2CD834 *)((PasswordPlayersMenu *)self)->unk54D0) != 0) { delete ((D2CD834 *)((PasswordPlayersMenu *)self)->unk54D0); *(D2CD834 **)((u8 *)&((PasswordPlayersMenu *)self)->unk54D0) = 0; } }
+        if (((D2CD834 *)((PasswordPlayersMenu *)self)->unk54D4) != 0) { if (((D2CD834 *)((PasswordPlayersMenu *)self)->unk54D4) != 0) { delete ((D2CD834 *)((PasswordPlayersMenu *)self)->unk54D4); *(D2CD834 **)((u8 *)&((PasswordPlayersMenu *)self)->unk54D4) = 0; } }
+        if (((D2CD834 *)((PasswordPlayersMenu *)self)->unk5264) != 0) { if (((D2CD834 *)((PasswordPlayersMenu *)self)->unk5264) != 0) { delete ((D2CD834 *)((PasswordPlayersMenu *)self)->unk5264); *(D2CD834 **)((u8 *)&((PasswordPlayersMenu *)self)->unk5264) = 0; } }
+        if (((PasswordPlayersMenu *)self)->unk3230 != 0) { if (((PasswordPlayersMenu *)self)->unk3230 != 0) { delete ((PasswordPlayersMenu *)self)->unk3230; ((PasswordPlayersMenu *)self)->unk3230 = 0; } }
         for (i = 0, off = 0, n = 0; i < 4; i++, off += 4) {
         if (*(D2CD834 **)(self + off + 0x2e20) != 0) { if (*(D2CD834 **)(self + off + 0x2e20) != 0) { delete *(D2CD834 **)(self + off + 0x2e20); *(D2CD834 **)(self + off + 0x2e20) = n; } }
         }
-        if (*(D2CD834 **)(self + 0x54d8) != 0) { if (*(D2CD834 **)(self + 0x54d8) != 0) { delete *(D2CD834 **)(self + 0x54d8); *(D2CD834 **)(self + 0x54d8) = 0; } }
-        if (*(D2CD834 **)(self + 0x54dc) != 0) { if (*(D2CD834 **)(self + 0x54dc) != 0) { delete *(D2CD834 **)(self + 0x54dc); *(D2CD834 **)(self + 0x54dc) = 0; } }
-        if (*(D2CD834 **)(self + 0x54e0) != 0) { if (*(D2CD834 **)(self + 0x54e0) != 0) { delete *(D2CD834 **)(self + 0x54e0); *(D2CD834 **)(self + 0x54e0) = 0; } }
-        if (*(D2CD834 **)(self + 0x54e4) != 0) { if (*(D2CD834 **)(self + 0x54e4) != 0) { delete *(D2CD834 **)(self + 0x54e4); *(D2CD834 **)(self + 0x54e4) = 0; } }
-        if (*(D2CD834 **)(self + 0x5150) != 0) { if (*(D2CD834 **)(self + 0x5150) != 0) { delete *(D2CD834 **)(self + 0x5150); *(D2CD834 **)(self + 0x5150) = 0; } }
-        if (*(D2CD834 **)(self + 0x5040) != 0) { if (*(D2CD834 **)(self + 0x5040) != 0) { delete *(D2CD834 **)(self + 0x5040); *(D2CD834 **)(self + 0x5040) = 0; } }
-        if (*(D2CD834 **)(self + 0x54c4) != 0) { if (*(D2CD834 **)(self + 0x54c4) != 0) { delete *(D2CD834 **)(self + 0x54c4); *(D2CD834 **)(self + 0x54c4) = 0; } }
-        if (*(D2CD834 **)(self + 0x54c8) != 0) { if (*(D2CD834 **)(self + 0x54c8) != 0) { delete *(D2CD834 **)(self + 0x54c8); *(D2CD834 **)(self + 0x54c8) = 0; } }
-        __destroy_arr(self + 0x1a068, (void *)Player_Destroy, 0xe4, 0xc8);
-        SavedPlayersStore_Destroy(self + 0x5628, -1);
-        Pane_Destroy(self + 0x54f0, -1);
-        ((void (*)(void *, s32))ListCursor_Destroy)(self + 0x5440, -1);
-        Pane_Destroy(self + 0x5350, -1);
-        Pane_Destroy(self + 0x5270, -1);
-        Picture_Destroy(self + 0x5160, -1);
-        Picture_Destroy(self + 0x5050, -1);
-        __destroy_arr(self + 0x3240, (void *)Picture_Destroy, 0x100, 0x1e);
-        __destroy_arr(self + 0x2e30, (void *)Picture_Destroy, 0x100, 4);
-        __destroy_arr(self + 0x2aa0, (void *)Pane_Destroy, 0xe0, 4);
-        Pane_Destroy(self + 0x29c0, -1);
+        if (((D2CD834 *)((PasswordPlayersMenu *)self)->unk54D8) != 0) { if (((D2CD834 *)((PasswordPlayersMenu *)self)->unk54D8) != 0) { delete ((D2CD834 *)((PasswordPlayersMenu *)self)->unk54D8); *(D2CD834 **)((u8 *)&((PasswordPlayersMenu *)self)->unk54D8) = 0; } }
+        if (((D2CD834 *)((PasswordPlayersMenu *)self)->unk54DC) != 0) { if (((D2CD834 *)((PasswordPlayersMenu *)self)->unk54DC) != 0) { delete ((D2CD834 *)((PasswordPlayersMenu *)self)->unk54DC); *(D2CD834 **)((u8 *)&((PasswordPlayersMenu *)self)->unk54DC) = 0; } }
+        if (((PasswordPlayersMenu *)self)->unk54E0 != 0) { if (((PasswordPlayersMenu *)self)->unk54E0 != 0) { delete ((PasswordPlayersMenu *)self)->unk54E0; ((PasswordPlayersMenu *)self)->unk54E0 = 0; } }
+        if (((PasswordPlayersMenu *)self)->unk54E4 != 0) { if (((PasswordPlayersMenu *)self)->unk54E4 != 0) { delete ((PasswordPlayersMenu *)self)->unk54E4; ((PasswordPlayersMenu *)self)->unk54E4 = 0; } }
+        if (((PasswordPlayersMenu *)self)->unk5150 != 0) { if (((PasswordPlayersMenu *)self)->unk5150 != 0) { delete ((PasswordPlayersMenu *)self)->unk5150; ((PasswordPlayersMenu *)self)->unk5150 = 0; } }
+        if (((D2CD834 *)((PasswordPlayersMenu *)self)->unk5040) != 0) { if (((D2CD834 *)((PasswordPlayersMenu *)self)->unk5040) != 0) { delete ((D2CD834 *)((PasswordPlayersMenu *)self)->unk5040); *(D2CD834 **)((u8 *)&((PasswordPlayersMenu *)self)->unk5040) = 0; } }
+        if (((D2CD834 *)((PasswordPlayersMenu *)self)->unk54C4) != 0) { if (((D2CD834 *)((PasswordPlayersMenu *)self)->unk54C4) != 0) { delete ((D2CD834 *)((PasswordPlayersMenu *)self)->unk54C4); *(D2CD834 **)((u8 *)&((PasswordPlayersMenu *)self)->unk54C4) = 0; } }
+        if (((D2CD834 *)((PasswordPlayersMenu *)self)->unk54C8) != 0) { if (((D2CD834 *)((PasswordPlayersMenu *)self)->unk54C8) != 0) { delete ((D2CD834 *)((PasswordPlayersMenu *)self)->unk54C8); *(D2CD834 **)((u8 *)&((PasswordPlayersMenu *)self)->unk54C8) = 0; } }
+        __destroy_arr(((PasswordPlayersMenu *)self)->obj1A068, (void *)Player_Destroy, 0xe4, 0xc8);
+        SavedPlayersStore_Destroy(((PasswordPlayersMenu *)self)->obj5628, -1);
+        Pane_Destroy(((PasswordPlayersMenu *)self)->obj54F0, -1);
+        ((void (*)(void *, s32))ListCursor_Destroy)(((PasswordPlayersMenu *)self)->obj5440, -1);
+        Pane_Destroy(((PasswordPlayersMenu *)self)->obj5350, -1);
+        Pane_Destroy(((PasswordPlayersMenu *)self)->obj5270, -1);
+        Picture_Destroy(((PasswordPlayersMenu *)self)->obj5160, -1);
+        Picture_Destroy(((PasswordPlayersMenu *)self)->obj5050, -1);
+        __destroy_arr(((PasswordPlayersMenu *)self)->obj3240, (void *)Picture_Destroy, 0x100, 0x1e);
+        __destroy_arr(((PasswordPlayersMenu *)self)->obj2E30, (void *)Picture_Destroy, 0x100, 4);
+        __destroy_arr(((PasswordPlayersMenu *)self)->obj2AA0, (void *)Pane_Destroy, 0xe0, 4);
+        Pane_Destroy(((PasswordPlayersMenu *)self)->obj29C0, -1);
         MenuScreen_Destroy(self, 0);
         if (flag > 0) Memory_Delete(self);
     }
@@ -389,10 +464,10 @@ extern "C" void PasswordPlayersMenu_BuildStep(void *arg0) {
         t[8] = 4;
         t[9] = 5;
     }
-    *(void **)((u8 *)arg0 + 0x5260) = ButtonCodeTask_New(arg0, 0);
-    ButtonCodeTask_SetCode(*(void **)((u8 *)arg0 + 0x5260), 0, t);
+    ((PasswordPlayersMenu *)arg0)->unk5260 = ButtonCodeTask_New(arg0, 0);
+    ButtonCodeTask_SetCode(((PasswordPlayersMenu *)arg0)->unk5260, 0, t);
     PasswordPlayersMenu_Build(arg0);
-    SavedPlayersStore_Init((s32 *)((u8 *)arg0 + 0x5628), arg0, 1);
+    SavedPlayersStore_Init((s32 *)(((PasswordPlayersMenu *)arg0)->obj5628), arg0, 1);
     Screen_SetState(arg0, 5);
 }
 #pragma legacy_struct_alignment reset
@@ -479,7 +554,7 @@ public:
 extern "C" void PasswordPlayersMenu_Update(u8 *self) {
     s32 r;
     Screen_Update(self);
-    switch (*(u32 *)(self + 0x5620)) {
+    switch (((u32)((PasswordPlayersMenu *)self)->unk5620)) {
     case 0: ((V2CDDE4 *)self)->s0(); break;
     case 1: ((V2CDDE4 *)self)->s1(); break;
     case 2: ((V2CDDE4 *)self)->s2(); break;
@@ -496,18 +571,18 @@ extern "C" void PasswordPlayersMenu_Update(u8 *self) {
     case 13: ((V2CDDE4 *)self)->s13(); break;
     case 14: ((V2CDDE4 *)self)->s14(); break;
     }
-    if (SavedPlayersStore_IsBusy(self + 0x5628) == 0 && SavedPlayersStore_IsJobBusy((void **)(self + 0x5628)) == 0 && (u32)(*(s32 *)(self + 0x5620) - 0xd) > 1 && self[0x54c0] == 0) {
-        if (*(s32 *)(self + 0x5620) == 1 && self[0x258d0] == 0) {
+    if (SavedPlayersStore_IsBusy(((PasswordPlayersMenu *)self)->obj5628) == 0 && SavedPlayersStore_IsJobBusy((void **)(self + 0x5628)) == 0 && (u32)(((PasswordPlayersMenu *)self)->unk5620 - 0xd) > 1 && self[0x54c0] == 0) {
+        if (((PasswordPlayersMenu *)self)->unk5620 == 1 && self[0x258d0] == 0) {
             SavedPlayersStore_PollStatus(self + 0x5628);
             if (SavedPlayersStore_IsBusy(self + 0x5628) == 0 && SavedPlayersStore_IsJobBusy((void **)(self + 0x5628)) == 0) {
-                *(s32 *)(self + 0x5624) = 0;
-                *(s32 *)(self + 0x5620) = 0xd;
+                ((PasswordPlayersMenu *)self)->unk5624 = 0;
+                ((PasswordPlayersMenu *)self)->unk5620 = 0xd;
             }
         } else {
             r = SavedPlayersStore_PollStatus(self + 0x5628);
             if ((u32)(r & 4) != 4) {
-                if (self[0x258d2] == 1 || (*(u32 *)(self + 0x258c8) & 1) != (u32)(r & 1)) {
-                    *(s32 *)(self + 0x258c8) = r;
+                if (self[0x258d2] == 1 || (((PasswordPlayersMenu *)self)->unk258C8 & 1) != (u32)(r & 1)) {
+                    *(s32 *)((u8 *)&((PasswordPlayersMenu *)self)->unk258C8) = r;
                     self[0x258d2] = 0;
                     self[0x258d0] = 0;
                     SavedPlayersStore_SetPaused(self + 0x5628, 1);
@@ -557,9 +632,9 @@ extern "C" void PasswordPlayersMenu_Build(void *self_) {
     u8 *q;
     s32 *id;
     mode = Input_GetControllerType(0);
-    Screen_AttachNode(self + 0x29C0, (void *)Screen_GetLayer(self, 7));
+    Screen_AttachNode(((PasswordPlayersMenu *)self)->obj29C0, (void *)Screen_GetLayer(self, 7));
     Pane_SetRoot(self + 0x29C0, 0);
-    Screen_AttachNode(self + 0x54F0, (void *)Screen_GetLayer(self, 5));
+    Screen_AttachNode(((PasswordPlayersMenu *)self)->obj54F0, (void *)Screen_GetLayer(self, 5));
     Pane_SetRoot(self + 0x54F0, 1);
     ((V2CE080 *)(self + 0x54F0))->vf10(0);
     Screen_AttachNode(self + 0x2AA0, (void *)Screen_GetLayer(self, 0xB));
@@ -571,7 +646,7 @@ extern "C" void PasswordPlayersMenu_Build(void *self_) {
     Pane_SetRoot(self + 0x2C60, 1);
     ((V2CE080 *)(self + 0x2C60))->vf10(0);
     Pane_SetRoot(*(void **)(self + 0x3230) = PasswordGrid_New(self + 0x54F0), 0);
-    Pane_SetY(*(void **)(self + 0x3230), -8.0f);
+    Pane_SetY(((void *)((PasswordPlayersMenu *)self)->unk3230), -8.0f);
     lbl_1_bss_F860 = 0.0f;
     camX2CE080 = 322.0f;
     camY2CE080 = 512.0f;
@@ -584,13 +659,13 @@ extern "C" void PasswordPlayersMenu_Build(void *self_) {
     Screen_AttachNode(self + 0x5350, self + 0x5270);
     Pane_SetRoot(self + 0x5350, 0);
     p = (s16 *)FileData_GetAddress(FILE_env_password, 0x4001D0FC);
-    *(f32 *)(self + 0x1A058) = p[0];
-    *(f32 *)(self + 0x1A05C) = p[1];
+    ((PasswordPlayersMenu *)self)->unk1A058 = p[0];
+    ((PasswordPlayersMenu *)self)->unk1A05C = p[1];
     p = (s16 *)FileData_GetAddress(FILE_env_password, 0x4001D100);
-    *(f32 *)(self + 0x1A060) = (f32)p[0] - *(f32 *)(self + 0x1A058);
+    ((PasswordPlayersMenu *)self)->unk1A060 = (f32)p[0] - *(f32 *)(self + 0x1A058);
     p = (s16 *)FileData_GetAddress(FILE_env_password, 0x4001D104);
-    *(f32 *)(self + 0x1A064) = (f32)p[1] - *(f32 *)(self + 0x1A05C);
-    Pane_SetY(self + 0x5350, -*(f32 *)(self + 0x1A064));
+    ((PasswordPlayersMenu *)self)->unk1A064 = (f32)p[1] - *(f32 *)(self + 0x1A05C);
+    Pane_SetY(self + 0x5350, -((PasswordPlayersMenu *)self)->unk1A064);
     {
         T2CE080 t = { 0x00DF, 0x0110, 0x0108, 0x0108, 0x0114, 0xFFFF }; /* Dummy */
         for (i = 0; i < 32; i++) {
@@ -603,9 +678,9 @@ extern "C" void PasswordPlayersMenu_Build(void *self_) {
         }
     }
     if (mode == 1) {
-        *(void **)(self + 0x54C4) = Screen_CreateButtonIcon(self + 0x2AA0, 8);
+        ((PasswordPlayersMenu *)self)->unk54C4 = Screen_CreateButtonIcon(self + 0x2AA0, 8);
     } else {
-        *(void **)(self + 0x54C4) = Screen_CreateButtonIcon(self + 0x2AA0, 0);
+        ((PasswordPlayersMenu *)self)->unk54C4 = Screen_CreateButtonIcon(self + 0x2AA0, 0);
     }
     Pane_SetRoot(*(void **)(self + 0x54C4), 0);
     if (mode == 1) {
@@ -617,9 +692,9 @@ extern "C" void PasswordPlayersMenu_Build(void *self_) {
     Pane_SetY(*(void **)(self + 0x54C4), p[1]);
     (*(V2CE080 **)(self + 0x54C4))->vf10(0);
     if (mode == 1) {
-        *(void **)(self + 0x54C8) = Screen_CreateButtonIcon(self + 0x2AA0, 9);
+        ((PasswordPlayersMenu *)self)->unk54C8 = Screen_CreateButtonIcon(self + 0x2AA0, 9);
     } else {
-        *(void **)(self + 0x54C8) = Screen_CreateButtonIcon(self + 0x2AA0, 1);
+        ((PasswordPlayersMenu *)self)->unk54C8 = Screen_CreateButtonIcon(self + 0x2AA0, 1);
     }
     Pane_SetRoot(*(void **)(self + 0x54C8), 0);
     if (mode == 1) {
@@ -630,52 +705,52 @@ extern "C" void PasswordPlayersMenu_Build(void *self_) {
     Pane_SetX(*(void **)(self + 0x54C8), p[0]);
     Pane_SetY(*(void **)(self + 0x54C8), p[1]);
     (*(V2CE080 **)(self + 0x54C8))->vf10(0);
-    *(void **)(self + 0x54CC) = ScrollBar_Add(self, self + 0x2AA0, 0, 0, 0, 0.125f, 0x58, 0, 0);
+    ((PasswordPlayersMenu *)self)->unk54CC = ScrollBar_Add(self, self + 0x2AA0, 0, 0, 0, 0.125f, 0x58, 0, 0);
     p = Layout_GetPlace(FILE_env_password, 0x4001D108);
-    Pane_SetRoot(fn_1_10D1C(*(void **)(self + 0x54CC)), 0);
-    ScrollBar_SetPos(*(void **)(self + 0x54CC), p[0], p[1]);
-    Pane_SetRoot(*(void **)(self + 0x54D0) = HelpBox_New(self + 0x2C60, 0x100, 0x30), 0);
-    HelpBox_SetLines(*(void **)(self + 0x54D0), 2);
+    Pane_SetRoot(fn_1_10D1C(((PasswordPlayersMenu *)self)->unk54CC), 0);
+    ScrollBar_SetPos(((PasswordPlayersMenu *)self)->unk54CC, p[0], p[1]);
+    Pane_SetRoot(((PasswordPlayersMenu *)self)->unk54D0 = HelpBox_New(self + 0x2C60, 0x100, 0x30), 0);
+    HelpBox_SetLines(((PasswordPlayersMenu *)self)->unk54D0, 2);
     p = Layout_GetPlace(FILE_env_password, 0x4001D6B0);
-    Pane_SetPosXY(*(void **)(self + 0x54D0), 12.0f, (f32)(p[1] - 8));
-    HelpBox_SetText(*(void **)(self + 0x54D0), DataMenu_GetText(1));
-    Pane_SetRoot(*(void **)(self + 0x54D4) = HelpBox_New(self + 0x2B80, 0x100, 0x30), 0);
-    HelpBox_SetLines(*(void **)(self + 0x54D4), 1);
+    Pane_SetPosXY(((PasswordPlayersMenu *)self)->unk54D0, 12.0f, (f32)(p[1] - 8));
+    HelpBox_SetText(((PasswordPlayersMenu *)self)->unk54D0, DataMenu_GetText(1));
+    Pane_SetRoot(((PasswordPlayersMenu *)self)->unk54D4 = HelpBox_New(self + 0x2B80, 0x100, 0x30), 0);
+    HelpBox_SetLines(((PasswordPlayersMenu *)self)->unk54D4, 1);
     p = Layout_GetPlace(FILE_env_password, 0x4001D6B0);
-    Pane_SetPosXY(*(void **)(self + 0x54D4), 8.0f, (f32)(p[1] + 0x19));
-    HelpBox_SetText(*(void **)(self + 0x54D4), DataMenu_GetText(1));
-    *(void **)(self + 0x29B8) = PlayerSheet_CreateIn(self, self + 0x29C0);
-    if (*(s32 *)(self + 0x25288) != 0) {
-        PlayerSheet_ShowPlayer(*(void **)(self + 0x29B8), (void *)(*(s32 *)(self + 0x25288)));
+    Pane_SetPosXY(((PasswordPlayersMenu *)self)->unk54D4, 8.0f, (f32)(p[1] + 0x19));
+    HelpBox_SetText(((PasswordPlayersMenu *)self)->unk54D4, DataMenu_GetText(1));
+    ((PasswordPlayersMenu *)self)->unk29B8 = PlayerSheet_CreateIn(self, self + 0x29C0);
+    if (((PasswordPlayersMenu *)self)->unk25288 != 0) {
+        PlayerSheet_ShowPlayer(((PasswordPlayersMenu *)self)->unk29B8, (void *)(((PasswordPlayersMenu *)self)->unk25288));
     } else {
-        PlayerSheet_SetFilled(*(void **)(self + 0x29B8), 0);
+        PlayerSheet_SetFilled(((PasswordPlayersMenu *)self)->unk29B8, 0);
     }
-    PlayerSheet_SetInputLocked(*(void **)(self + 0x29B8), 1);
-    PlayerSheet_SetAllowPageSwitch(*(void **)(self + 0x29B8), 1);
-    Pane_SetRoot((void *)PlayerSheet_GetNode(*(void **)(self + 0x29B8)), 0);
-    PlayerSheet_SetVisible(*(void **)(self + 0x29B8), 1);
-    fn_1_DB74(*(void **)(self + 0x29B8), 0);
-    *(void **)(self + 0x5040) = SurfBuilder_Create(0x40);
+    PlayerSheet_SetInputLocked(((PasswordPlayersMenu *)self)->unk29B8, 1);
+    PlayerSheet_SetAllowPageSwitch(((PasswordPlayersMenu *)self)->unk29B8, 1);
+    Pane_SetRoot((void *)PlayerSheet_GetNode(((PasswordPlayersMenu *)self)->unk29B8), 0);
+    PlayerSheet_SetVisible(((PasswordPlayersMenu *)self)->unk29B8, 1);
+    fn_1_DB74(((PasswordPlayersMenu *)self)->unk29B8, 0);
+    ((PasswordPlayersMenu *)self)->unk5040 = SurfBuilder_Create(0x40);
     if (mode == 1) {
-        SurfBuilder_AddFromFileAtPlace(*(void **)(self + 0x5040), FILE_env_common, Input_GetButtonPicture(8, 0),
+        SurfBuilder_AddFromFileAtPlace(((PasswordPlayersMenu *)self)->unk5040, FILE_env_common, Input_GetButtonPicture(8, 0),
             FILE_env_password, 0x4001D0DC);
-        SurfBuilder_AddFromFileAtPlace(*(void **)(self + 0x5040), FILE_env_common, Input_GetButtonPicture(9, 0),
+        SurfBuilder_AddFromFileAtPlace(((PasswordPlayersMenu *)self)->unk5040, FILE_env_common, Input_GetButtonPicture(9, 0),
             FILE_env_password, 0x4001D0E0);
     } else {
-        SurfBuilder_AddFromFileAtPlace(*(void **)(self + 0x5040), FILE_env_common, Input_GetButtonPicture(8, 0),
+        SurfBuilder_AddFromFileAtPlace(((PasswordPlayersMenu *)self)->unk5040, FILE_env_common, Input_GetButtonPicture(8, 0),
             FILE_env_password, 0x4001D0D0);
-        SurfBuilder_AddFromFileAtPlace(*(void **)(self + 0x5040), FILE_env_common, Input_GetButtonPicture(9, 0),
+        SurfBuilder_AddFromFileAtPlace(((PasswordPlayersMenu *)self)->unk5040, FILE_env_common, Input_GetButtonPicture(9, 0),
             FILE_env_password, 0x4001D0D4);
     }
     Screen_AttachNode(self + 0x5050, self + 0x2AA0);
     Pane_SetRoot(self + 0x5050, 0);
-    Picture_SetData(self + 0x5050, SurfBuilder_Build(*(void **)(self + 0x5040), 1));
+    Picture_SetData(self + 0x5050, SurfBuilder_Build(((PasswordPlayersMenu *)self)->unk5040, 1));
     ((V2CE080 *)(self + 0x5050))->vf10(0);
-    *(void **)(self + 0x5264) = YesNoWindow_Add(self + 0x29C0, 1, 5, 0, 0);
-    YesNoWindow_SetText(*(void **)(self + 0x5264), DataMenu_GetText(0), 1, 1, 0x19);
-    (*(V2CE080 **)(self + 0x5264))->vf10(0);
-    fn_1_4C488(*(void **)(self + 0x5264), 0);
-    (*(V2CE080 **)(self + 0x5264))->vf10(0);
+    ((PasswordPlayersMenu *)self)->unk5264 = YesNoWindow_Add(self + 0x29C0, 1, 5, 0, 0);
+    YesNoWindow_SetText(((PasswordPlayersMenu *)self)->unk5264, DataMenu_GetText(0), 1, 1, 0x19);
+    (((V2CE080 *)((PasswordPlayersMenu *)self)->unk5264))->vf10(0);
+    fn_1_4C488(((PasswordPlayersMenu *)self)->unk5264, 0);
+    (((V2CE080 *)((PasswordPlayersMenu *)self)->unk5264))->vf10(0);
     {
         for (q = self + 0x3240, id = cardParts2CE080; *id != 0; q += 0x100, id++) {
             Screen_AttachNode(q, (void *)Screen_GetLayer(self, 0xB));
@@ -684,35 +759,35 @@ extern "C" void PasswordPlayersMenu_Build(void *self_) {
             ((V2CE080 *)q)->vf10(0);
         }
     }
-    SurfBuilder_AddGroup(*(void **)(self + 0x2E2C) = SurfBuilder_Create(0x40), FILE_env_password, 0x4001D974);
+    SurfBuilder_AddGroup(((PasswordPlayersMenu *)self)->unk2E2C = SurfBuilder_Create(0x40), FILE_env_password, 0x4001D974);
     Screen_AttachNode(self + 0x3130, self + 0x2B80);
     Pane_SetRoot(self + 0x3130, 0);
-    Picture_SetData(self + 0x3130, SurfBuilder_Build(*(void **)(self + 0x2E2C), 1));
+    Picture_SetData(self + 0x3130, SurfBuilder_Build(((PasswordPlayersMenu *)self)->unk2E2C, 1));
     SurfBuilder_AddGroup(*(void **)(self + 0x5150) = SurfBuilder_Create(0x40), FILE_env_password, 0x4001D654);
     Screen_AttachNode(self + 0x5160, self + 0x2B80);
     Pane_SetRoot(self + 0x5160, 0);
-    Picture_SetData(self + 0x5160, SurfBuilder_Build(*(void **)(self + 0x5150), 1));
+    Picture_SetData(self + 0x5160, SurfBuilder_Build(((void *)((PasswordPlayersMenu *)self)->unk5150), 1));
     ((V2CE080 *)(self + 0x5160))->vf10(0);
-    *(void **)(self + 0x54D8) = CursorFrame_New(self + 0x2AA0, 0);
-    CursorFrame_SetSize(*(void **)(self + 0x54D8), 98.0f, 28.0f);
-    Pane_SetRoot(*(void **)(self + 0x54D8), 0);
-    (*(V2CE080 **)(self + 0x54D8))->vf10(0);
-    CursorFrame_SetKind(*(void **)(self + 0x54D8), 0);
+    ((PasswordPlayersMenu *)self)->unk54D8 = CursorFrame_New(self + 0x2AA0, 0);
+    CursorFrame_SetSize(((PasswordPlayersMenu *)self)->unk54D8, 98.0f, 28.0f);
+    Pane_SetRoot(((PasswordPlayersMenu *)self)->unk54D8, 0);
+    (((V2CE080 *)((PasswordPlayersMenu *)self)->unk54D8))->vf10(0);
+    CursorFrame_SetKind(((PasswordPlayersMenu *)self)->unk54D8, 0);
     p = Layout_GetPlace(FILE_env_password, 0x4001D0FC);
-    *(f32 *)(self + 0x55D4) = p[0];
-    *(f32 *)(self + 0x55E4) = p[1];
-    *(void **)(self + 0x54DC) = CursorFrame_New(self + 0x2B80, 0);
-    CursorFrame_SetSize(*(void **)(self + 0x54DC), 130.0f, 29.0f);
-    Pane_SetRoot(*(void **)(self + 0x54DC), 0);
-    (*(V2CE080 **)(self + 0x54DC))->vf10(0);
-    CursorFrame_SetKind(*(void **)(self + 0x54DC), 0);
+    ((PasswordPlayersMenu *)self)->unk55D4 = p[0];
+    ((PasswordPlayersMenu *)self)->unk55E4 = p[1];
+    ((PasswordPlayersMenu *)self)->unk54DC = CursorFrame_New(self + 0x2B80, 0);
+    CursorFrame_SetSize(((PasswordPlayersMenu *)self)->unk54DC, 130.0f, 29.0f);
+    Pane_SetRoot(((PasswordPlayersMenu *)self)->unk54DC, 0);
+    (((V2CE080 *)((PasswordPlayersMenu *)self)->unk54DC))->vf10(0);
+    CursorFrame_SetKind(((PasswordPlayersMenu *)self)->unk54DC, 0);
     p = Layout_GetPlace(FILE_env_password, 0x4001D6B0);
-    *(f32 *)(self + 0x55D8) = p[0] + 9;
-    *(f32 *)(self + 0x55E8) = p[1] - 5;
+    ((PasswordPlayersMenu *)self)->unk55D8 = p[0] + 9;
+    ((PasswordPlayersMenu *)self)->unk55E8 = p[1] - 5;
     Screen_AddHelpItem(self, 0);
     Screen_AddHelpItem(self, 1);
     Screen_AddHelpItem(self, 4);
-    Pane_SetPosXY(*(void **)(self + 0x54DC), *(f32 *)(self + 0x55D8) + (f32)(*(s32 *)(self + 0x54B4) % 6 * 0x9D), *(f32 *)(self + 0x55E8) + (f32)(*(s32 *)(self + 0x54B4) / 6 * 0x1E));
+    Pane_SetPosXY(((PasswordPlayersMenu *)self)->unk54DC, ((PasswordPlayersMenu *)self)->unk55D8 + (f32)(((PasswordPlayersMenu *)self)->unk54B4 % 6 * 0x9D), ((PasswordPlayersMenu *)self)->unk55E8 + (f32)(((PasswordPlayersMenu *)self)->unk54B4 / 6 * 0x1E));
 }
 #pragma fp_contract reset
 #pragma legacy_struct_alignment reset
@@ -721,23 +796,23 @@ extern "C" void PasswordPlayersMenu_Build(void *self_) {
 #pragma cplusplus on
 /* Slides the custom player list grid onto the screen. */
 extern "C" void PasswordPlayersMenu_SlideListIn(u8 *arg0) {
-    switch (*(s32 *)(arg0 + 0x5624)) {
+    switch (((PasswordPlayersMenu *)arg0)->unk5624) {
     case 0:
-        Pane_SetPosXY(arg0 + 0x2AA0, 0.0f, 0.0f);
+        Pane_SetPosXY(((PasswordPlayersMenu *)arg0)->obj2AA0, 0.0f, 0.0f);
         SlideGroup_Add(Screen_GetTransitions(arg0), arg0 + 0x2AA0);
         SlideGroup_Start(Screen_GetTransitions(arg0), arg0 + 0x2AA0, 1, 1, 0, 5);
         ((VCls2D4A68 *)(arg0 + 0x2AA0))->vf10(1);
-        (*(VCls2D4A68 **)(arg0 + 0x54C4))->vf10(*(u8 *)(arg0 + 0x54C0));
-        (*(VCls2D4A68 **)(arg0 + 0x54C8))->vf10(*(u8 *)(arg0 + 0x54C0));
-        ((VCls2D4A68 *)(arg0 + 0x5050))->vf10(*(u8 *)(arg0 + 0x54C0));
-        (*(s32 *)(arg0 + 0x5624))++;
+        (((VCls2D4A68 *)((PasswordPlayersMenu *)arg0)->unk54C4))->vf10(((PasswordPlayersMenu *)arg0)->unk54C0);
+        (((VCls2D4A68 *)((PasswordPlayersMenu *)arg0)->unk54C8))->vf10(((PasswordPlayersMenu *)arg0)->unk54C0);
+        ((VCls2D4A68 *)(((PasswordPlayersMenu *)arg0)->obj5050))->vf10(((PasswordPlayersMenu *)arg0)->unk54C0);
+        (((PasswordPlayersMenu *)arg0)->unk5624)++;
     case 1:
         SlideGroup_Update(Screen_GetTransitions(arg0));
         if (SlideGroup_IsOver(Screen_GetTransitions(arg0)) != 0) {
             SlideGroup_Clear(Screen_GetTransitions(arg0));
-            *(s32 *)(arg0 + 0x5620) = 1;
-            *(s32 *)(arg0 + 0x5624) = 0;
-            (*(VCls2D4A68 **)(arg0 + 0x54DC))->vf10(1);
+            ((PasswordPlayersMenu *)arg0)->unk5620 = 1;
+            ((PasswordPlayersMenu *)arg0)->unk5624 = 0;
+            (((VCls2D4A68 *)((PasswordPlayersMenu *)arg0)->unk54DC))->vf10(1);
         }
         break;
     }
@@ -778,22 +853,22 @@ extern "C" void PasswordPlayersMenu_UpdateList(u8 *self) {
         return;
     }
     redraw = 0;
-    PlayerSheet_SetInputLocked(*(void **)(self + 0x29B8), 0);
-    PlayerSheet_SetAllowPageSwitch(*(void **)(self + 0x29B8), 1);
+    PlayerSheet_SetInputLocked(((PasswordPlayersMenu *)self)->unk29B8, 0);
+    PlayerSheet_SetAllowPageSwitch(((PasswordPlayersMenu *)self)->unk29B8, 1);
     ((V2CED3C *)(self + 0x2AA0))->vf10(1);
-    if (*(u8 *)(self + 0x54C0) == 1) {
+    if (((PasswordPlayersMenu *)self)->unk54C0 == 1) {
         n = ListCursor_GetCount(self + 0x5440) / 4;
         ((s32 (*)(void *))ListCursor_GetIndex)(self + 0x5440);
         if (ListCursor_GetCount(self + 0x5440) > n * 4) {
             n++;
         }
         {
-            u16 cur = *(s32 *)(self + 0x54B0);
-            ScrollBar_SetCount(*(void **)(self + 0x54CC), n);
+            u16 cur = ((PasswordPlayersMenu *)self)->unk54B0;
+            ScrollBar_SetCount(((PasswordPlayersMenu *)self)->unk54CC, n);
             n = cur;
         }
-        ScrollBar_SetPageRows(*(void **)(self + 0x54CC), 3);
-        ScrollBar_SetPosition(*(void **)(self + 0x54CC), n + 2, 0);
+        ScrollBar_SetPageRows(((PasswordPlayersMenu *)self)->unk54CC, 3);
+        ScrollBar_SetPosition(((PasswordPlayersMenu *)self)->unk54CC, n + 2, 0);
     } else {
         n = ListCursor_GetCount(self + 0x5440) / 4;
         ((s32 (*)(void *))ListCursor_GetIndex)(self + 0x5440);
@@ -801,16 +876,16 @@ extern "C" void PasswordPlayersMenu_UpdateList(u8 *self) {
             n++;
         }
         {
-            u16 cur = *(s32 *)(self + 0x54B0);
-            ScrollBar_SetCount(*(void **)(self + 0x54CC), n);
+            u16 cur = ((PasswordPlayersMenu *)self)->unk54B0;
+            ScrollBar_SetCount(((PasswordPlayersMenu *)self)->unk54CC, n);
             n = cur;
         }
-        ScrollBar_SetPageRows(*(void **)(self + 0x54CC), 3);
-        ScrollBar_SetPosition(*(void **)(self + 0x54CC), n + 2, 0);
+        ScrollBar_SetPageRows(((PasswordPlayersMenu *)self)->unk54CC, 3);
+        ScrollBar_SetPosition(((PasswordPlayersMenu *)self)->unk54CC, n + 2, 0);
     }
-    if (*(u8 *)(self + 0x54AC) != 0) {
-        f32 target = -((f32)*(s32 *)(self + 0x54B0) * *(f32 *)(self + 0x1A064));
-        f32 pos = *(f32 *)(self + 0x5614);
+    if (((PasswordPlayersMenu *)self)->unk54AC != 0) {
+        f32 target = -((f32)*(s32 *)(self + 0x54B0) * ((PasswordPlayersMenu *)self)->unk1A064);
+        f32 pos = ((PasswordPlayersMenu *)self)->unk5614;
         if (pos < target) {
             next = 8.0f + pos;
             next = next < target ? next : target;
@@ -826,17 +901,17 @@ extern "C" void PasswordPlayersMenu_UpdateList(u8 *self) {
             Pane_SetY(self + 0x5350, -*(f32 *)(self + 0x1A064));
             Pane_SetChanged(self + 0x5350, 1);
             PasswordPlayersMenu_RefreshPlates(self);
-            *(u8 *)(self + 0x54AC) = 0;
+            ((PasswordPlayersMenu *)self)->unk54AC = 0;
         }
-        *(f32 *)(self + 0x5614) = next;
+        ((PasswordPlayersMenu *)self)->unk5614 = next;
         return;
     }
-    if (*(u8 *)(self + 0x54C0) != 0 && *(s32 *)(self + 0x54BC) != 0) {
+    if (((PasswordPlayersMenu *)self)->unk54C0 != 0 && *(s32 *)(self + 0x54BC) != 0) {
         f32 v;
-        switch (*(s32 *)(self + 0x5624)) {
+        switch (((PasswordPlayersMenu *)self)->unk5624) {
         case 0:
             v = Pane_GetX(self + 0x5350);
-            if (*(s32 *)(self + 0x54BC) == 1) {
+            if (((PasswordPlayersMenu *)self)->unk54BC == 1) {
                 f32 t = 128.0f + v;
                 next = t > 512.0f ? 512.0f : t;
             } else {
@@ -846,14 +921,14 @@ extern "C" void PasswordPlayersMenu_UpdateList(u8 *self) {
             Pane_SetX(self + 0x5350, next);
             if (512.0f == Math_GetAbsoluteFloat(next)) {
                 ((s32 (*)(void *))ListCursor_GetIndex)(self + 0x5440);
-                (*(s32 *)(self + 0x5624))++;
+                (((PasswordPlayersMenu *)self)->unk5624)++;
                 ListCursor_SetIndex(self + 0x5440, 0);
-                *(s32 *)(self + 0x543C) = 0;
+                ((PasswordPlayersMenu *)self)->unk543C = 0;
                 *(s32 *)(self + 0x54B0) = 0;
-                *(s32 *)(self + 0x561C) = 0;
-                *(f32 *)(self + 0x5614) = 0.0f;
-                *(f32 *)(self + 0x5618) = 0.0f;
-                Pane_SetY(self + 0x5350, -*(f32 *)(self + 0x1A064));
+                ((PasswordPlayersMenu *)self)->unk561C = 0;
+                ((PasswordPlayersMenu *)self)->unk5614 = 0.0f;
+                ((PasswordPlayersMenu *)self)->unk5618 = 0.0f;
+                Pane_SetY(self + 0x5350, -((PasswordPlayersMenu *)self)->unk1A064);
             }
             break;
         case 1:
@@ -862,13 +937,13 @@ extern "C" void PasswordPlayersMenu_UpdateList(u8 *self) {
             } else {
                 Pane_SetX(self + 0x5350, 512.0f);
             }
-            ((void (*)(u8 *, s32))PasswordPlayersMenu_LoadTeamPlayers)(self, *(s32 *)(self + 0x5430));
+            ((void (*)(u8 *, s32))PasswordPlayersMenu_LoadTeamPlayers)(self, ((PasswordPlayersMenu *)self)->unk5430);
             PasswordPlayersMenu_ShowSelected(self, ((s32 (*)(void *))ListCursor_GetIndex)(self + 0x5440));
-            (*(s32 *)(self + 0x5624))++;
+            (((PasswordPlayersMenu *)self)->unk5624)++;
             break;
         case 2:
             v = Pane_GetX(self + 0x5350);
-            if (*(s32 *)(self + 0x54BC) == 1) {
+            if (((PasswordPlayersMenu *)self)->unk54BC == 1) {
                 f32 t = 128.0f + v;
                 next = t > 0.0f ? 0.0f : t;
             } else {
@@ -877,42 +952,42 @@ extern "C" void PasswordPlayersMenu_UpdateList(u8 *self) {
             }
             Pane_SetX(self + 0x5350, next);
             if (0.0f == Math_GetAbsoluteFloat(next)) {
-                (*(s32 *)(self + 0x5624))++;
+                (((PasswordPlayersMenu *)self)->unk5624)++;
             }
             break;
         case 3:
-            *(s32 *)(self + 0x54BC) = 0;
-            *(s32 *)(self + 0x5624) = 0;
+            ((PasswordPlayersMenu *)self)->unk54BC = 0;
+            ((PasswordPlayersMenu *)self)->unk5624 = 0;
             break;
         }
         return;
     }
-    if (((s32 (*)(void *, s32))CheatCode_IsTriggered)(*(void **)(self + 0x5260), 0) != 0) {
+    if (((s32 (*)(void *, s32))CheatCode_IsTriggered)(((PasswordPlayersMenu *)self)->unk5260, 0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
-        if (*(u8 *)(self + 0x54C0) == 0) {
-            *(u8 *)(self + 0x54C0) = 1;
+        if (((PasswordPlayersMenu *)self)->unk54C0 == 0) {
+            ((PasswordPlayersMenu *)self)->unk54C0 = 1;
             ListCursor_SetIndex(self + 0x5440, 0);
-            *(s32 *)(self + 0x543C) = 0;
+            ((PasswordPlayersMenu *)self)->unk543C = 0;
             *(s32 *)(self + 0x54B0) = 0;
-            *(s32 *)(self + 0x561C) = 0;
-            *(f32 *)(self + 0x5614) = 0.0f;
-            *(f32 *)(self + 0x5618) = 0.0f;
+            ((PasswordPlayersMenu *)self)->unk561C = 0;
+            ((PasswordPlayersMenu *)self)->unk5614 = 0.0f;
+            ((PasswordPlayersMenu *)self)->unk5618 = 0.0f;
             {
-                ListCursor_SetIndex(self + 0x5440, *(s32 *)(self + 0x543C) * 4 + ListCursor_GetColumn(self + 0x5440));
+                ListCursor_SetIndex(self + 0x5440, ((PasswordPlayersMenu *)self)->unk543C * 4 + ListCursor_GetColumn(self + 0x5440));
             }
-            *(s32 *)(self + 0x5430) = 0;
+            ((PasswordPlayersMenu *)self)->unk5430 = 0;
             PasswordPlayersMenu_ClearList(self);
-            ((void (*)(u8 *, s32))PasswordPlayersMenu_LoadTeamPlayers)(self, *(s32 *)(self + 0x5430));
+            ((void (*)(u8 *, s32))PasswordPlayersMenu_LoadTeamPlayers)(self, ((PasswordPlayersMenu *)self)->unk5430);
             PasswordPlayersMenu_ShowSelected(self, ((s32 (*)(void *))ListCursor_GetIndex)(self + 0x5440));
             *(s32 *)(self + 0x54B0) = 0;
-            *(s32 *)(self + 0x561C) = 0;
-            Pane_SetY(self + 0x5350, -*(f32 *)(self + 0x1A064));
-            (*(V2CED3C **)(self + 0x54C4))->vf10(*(u8 *)(self + 0x54C0));
-            (*(V2CED3C **)(self + 0x54C8))->vf10(*(u8 *)(self + 0x54C0));
-            ((V2CED3C *)(self + 0x5050))->vf10(*(u8 *)(self + 0x54C0));
+            ((PasswordPlayersMenu *)self)->unk561C = 0;
+            Pane_SetY(self + 0x5350, -((PasswordPlayersMenu *)self)->unk1A064);
+            (((V2CED3C *)((PasswordPlayersMenu *)self)->unk54C4))->vf10(((PasswordPlayersMenu *)self)->unk54C0);
+            (((V2CED3C *)((PasswordPlayersMenu *)self)->unk54C8))->vf10(((PasswordPlayersMenu *)self)->unk54C0);
+            ((V2CED3C *)(self + 0x5050))->vf10(((PasswordPlayersMenu *)self)->unk54C0);
         } else {
             ListCursor_SetIndex(self + 0x5440, 0);
-            *(s32 *)(self + 0x543C) = 0;
+            ((PasswordPlayersMenu *)self)->unk543C = 0;
             *(s32 *)(self + 0x54B0) = 0;
             *(s32 *)(self + 0x561C) = 0;
             *(f32 *)(self + 0x5614) = 0.0f;
@@ -1051,19 +1126,19 @@ u8 CheatCode_IsTriggered(void *arg0, s32 arg1) {
 #pragma cplusplus on
 /* Slides the custom player list grid off screen before opening the player action menu. */
 extern "C" void PasswordPlayersMenu_SlideListOut(u8 *arg0) {
-    switch (*(s32 *)(arg0 + 0x5624)) {
+    switch (((PasswordPlayersMenu *)arg0)->unk5624) {
     case 0:
-        SlideGroup_Add(Screen_GetTransitions(arg0), arg0 + 0x2AA0);
+        SlideGroup_Add(Screen_GetTransitions(arg0), ((PasswordPlayersMenu *)arg0)->obj2AA0);
         SlideGroup_Start(Screen_GetTransitions(arg0), arg0 + 0x2AA0, 2, 1, 0, 5);
-        (*(s32 *)(arg0 + 0x5624))++;
-        (*(VCls2D4A68 **)(arg0 + 0x54DC))->vf10(0);
-        (*(VCls2D4A68 **)(arg0 + 0x54D8))->vf10(0);
+        (((PasswordPlayersMenu *)arg0)->unk5624)++;
+        (((VCls2D4A68 *)((PasswordPlayersMenu *)arg0)->unk54DC))->vf10(0);
+        (((VCls2D4A68 *)((PasswordPlayersMenu *)arg0)->unk54D8))->vf10(0);
     case 1:
         SlideGroup_Update(Screen_GetTransitions(arg0));
         if (SlideGroup_IsOver(Screen_GetTransitions(arg0)) != 0) {
             SlideGroup_Clear(Screen_GetTransitions(arg0));
-            *(s32 *)(arg0 + 0x5620) = 3;
-            *(s32 *)(arg0 + 0x5624) = 0;
+            ((PasswordPlayersMenu *)arg0)->unk5620 = 3;
+            ((PasswordPlayersMenu *)arg0)->unk5624 = 0;
         }
         break;
     }
@@ -1072,15 +1147,15 @@ extern "C" void PasswordPlayersMenu_SlideListOut(u8 *arg0) {
 #pragma cplusplus on
 /* Slides in the three-option action bar for inspecting abilities, viewing the password, or deleting a player. */
 extern "C" void PasswordPlayersMenu_SlideActionsIn(u8 *arg0) {
-    switch (*(s32 *)(arg0 + 0x5624)) {
+    switch (((PasswordPlayersMenu *)arg0)->unk5624) {
     case 0:
-        Pane_SetPosXY(arg0 + 0x2B80, 0.0f, 0.0f);
+        Pane_SetPosXY(((PasswordPlayersMenu *)arg0)->obj2B80, 0.0f, 0.0f);
         SlideGroup_Add(Screen_GetTransitions(arg0), arg0 + 0x2B80);
         SlideGroup_Start(Screen_GetTransitions(arg0), arg0 + 0x2B80, 1, 1, 0, 5);
         ((VCls2D4A68 *)(arg0 + 0x2B80))->vf10(1);
-        ((VCls2D4A68 *)(arg0 + 0x2AA0))->vf10(0);
-        ((VCls2D4A68 *)(arg0 + 0x5160))->vf10(*(u8 *)(arg0 + 0x54C0));
-        (*(s32 *)(arg0 + 0x5624))++;
+        ((VCls2D4A68 *)(((PasswordPlayersMenu *)arg0)->obj2AA0))->vf10(0);
+        ((VCls2D4A68 *)(((PasswordPlayersMenu *)arg0)->obj5160))->vf10(((PasswordPlayersMenu *)arg0)->unk54C0);
+        (((PasswordPlayersMenu *)arg0)->unk5624)++;
         Screen_ClearHelpBar(arg0);
         Screen_AddHelpItem(arg0, 0);
         Screen_AddHelpItem(arg0, 1);
@@ -1090,9 +1165,9 @@ extern "C" void PasswordPlayersMenu_SlideActionsIn(u8 *arg0) {
         SlideGroup_Update(Screen_GetTransitions(arg0));
         if (SlideGroup_IsOver(Screen_GetTransitions(arg0)) != 0) {
             SlideGroup_Clear(Screen_GetTransitions(arg0));
-            *(s32 *)(arg0 + 0x5620) = 4;
-            *(s32 *)(arg0 + 0x5624) = 0;
-            (*(VCls2D4A68 **)(arg0 + 0x54DC))->vf10(1);
+            ((PasswordPlayersMenu *)arg0)->unk5620 = 4;
+            ((PasswordPlayersMenu *)arg0)->unk5624 = 0;
+            (((VCls2D4A68 *)((PasswordPlayersMenu *)arg0)->unk54DC))->vf10(1);
         }
         break;
     }
@@ -1112,39 +1187,39 @@ extern "C" void PasswordPlayersMenu_UpdateActions(u8 *self) {
     Popup_Get(self);
     if (fn_1_B8908() != 0) return;
     if (self[0x258d0] == 0) {
-        *(s32 *)(self + 0x5620) = 5;
-        *(s32 *)(self + 0x54b8) = 0;
+        ((PasswordPlayersMenu *)self)->unk5620 = 5;
+        ((PasswordPlayersMenu *)self)->unk54B8 = 0;
         return;
     }
-    PlayerSheet_SetInputLocked(*(void **)(self + 0x29b8), 0);
-    PlayerSheet_SetAllowPageSwitch(*(void **)(self + 0x29b8), 1);
-    ((V2CFA78 *)(self + 0x2aa0))->v10(0);
+    PlayerSheet_SetInputLocked(((PasswordPlayersMenu *)self)->unk29B8, 0);
+    PlayerSheet_SetAllowPageSwitch(((PasswordPlayersMenu *)self)->unk29B8, 1);
+    ((V2CFA78 *)(((PasswordPlayersMenu *)self)->obj2AA0))->v10(0);
     if (Input_IsRightPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        if (++*(s32 *)(self + 0x54b4) > 2) *(s32 *)(self + 0x54b4) = 0;
-        if (self[0x54c0] != 0) HelpBox_SetText(*(void **)(self + 0x54d4), DataMenu_GetText(lbl_1_rodata_251D4[*(s32 *)(self + 0x54b4)]));
-        else HelpBox_SetText(*(void **)(self + 0x54d4), DataMenu_GetText(lbl_1_rodata_251E0[*(s32 *)(self + 0x54b4)]));
+        if (++((PasswordPlayersMenu *)self)->unk54B4 > 2) ((PasswordPlayersMenu *)self)->unk54B4 = 0;
+        if (self[0x54c0] != 0) HelpBox_SetText(((PasswordPlayersMenu *)self)->unk54D4, DataMenu_GetText(lbl_1_rodata_251D4[((PasswordPlayersMenu *)self)->unk54B4]));
+        else HelpBox_SetText(((PasswordPlayersMenu *)self)->unk54D4, DataMenu_GetText(lbl_1_rodata_251E0[((PasswordPlayersMenu *)self)->unk54B4]));
     } else if (Input_IsLeftPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        if (--*(s32 *)(self + 0x54b4) < 0) *(s32 *)(self + 0x54b4) = 2;
-        if (self[0x54c0] != 0) HelpBox_SetText(*(void **)(self + 0x54d4), DataMenu_GetText(lbl_1_rodata_251D4[*(s32 *)(self + 0x54b4)]));
-        else HelpBox_SetText(*(void **)(self + 0x54d4), DataMenu_GetText(lbl_1_rodata_251E0[*(s32 *)(self + 0x54b4)]));
+        if (--((PasswordPlayersMenu *)self)->unk54B4 < 0) ((PasswordPlayersMenu *)self)->unk54B4 = 2;
+        if (self[0x54c0] != 0) HelpBox_SetText(((PasswordPlayersMenu *)self)->unk54D4, DataMenu_GetText(lbl_1_rodata_251D4[((PasswordPlayersMenu *)self)->unk54B4]));
+        else HelpBox_SetText(((PasswordPlayersMenu *)self)->unk54D4, DataMenu_GetText(lbl_1_rodata_251E0[((PasswordPlayersMenu *)self)->unk54B4]));
     } else if (Input_IsUpPressed(0) == 0 && Input_IsDownPressed(0) == 0) {
         if (Input_IsAcceptPressed(0) != 0) {
-            if (self[0x54c0] != 0 && (u32)(*(s32 *)(self + 0x54b4) - 1) <= 1) {
+            if (self[0x54c0] != 0 && (u32)(((PasswordPlayersMenu *)self)->unk54B4 - 1) <= 1) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1003);
                 return;
             }
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
-            *(s32 *)(self + 0x5620) = 5;
-            *(s32 *)(self + 0x54b8) = 1;
+            ((PasswordPlayersMenu *)self)->unk5620 = 5;
+            ((PasswordPlayersMenu *)self)->unk54B8 = 1;
         } else if (Input_IsCancelPressed(0) != 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1002);
-            *(s32 *)(self + 0x5620) = 5;
-            *(s32 *)(self + 0x54b8) = 0;
+            ((PasswordPlayersMenu *)self)->unk5620 = 5;
+            ((PasswordPlayersMenu *)self)->unk54B8 = 0;
         }
     }
-    Pane_SetPosXY(*(void **)(self + 0x54dc), *(f32 *)(self + 0x55d8) + (f32)(*(s32 *)(self + 0x54b4) % 6 * 0x9c), *(f32 *)(self + 0x55e8));
+    Pane_SetPosXY(((PasswordPlayersMenu *)self)->unk54DC, ((PasswordPlayersMenu *)self)->unk55D8 + (f32)(((PasswordPlayersMenu *)self)->unk54B4 % 6 * 0x9c), ((PasswordPlayersMenu *)self)->unk55E8);
 }
 #pragma cplusplus reset
 
@@ -1153,27 +1228,27 @@ extern "C" void HelpBox_SetText(void *, void *);
 #pragma cplusplus on
 /* Slides the player action bar off screen and transitions to the chosen action or back to the list. */
 extern "C" void PasswordPlayersMenu_SlideActionsOut(u8 *arg0) {
-    switch (*(s32 *)(arg0 + 0x5624)) {
+    switch (((PasswordPlayersMenu *)arg0)->unk5624) {
     case 0:
-        SlideGroup_Add(Screen_GetTransitions(arg0), arg0 + 0x2B80);
+        SlideGroup_Add(Screen_GetTransitions(arg0), ((PasswordPlayersMenu *)arg0)->obj2B80);
         SlideGroup_Start(Screen_GetTransitions(arg0), arg0 + 0x2B80, 2, 1, 0, 5);
-        (*(s32 *)(arg0 + 0x5624))++;
-        (*(VCls2D4A68 **)(arg0 + 0x54DC))->vf10(0);
+        (((PasswordPlayersMenu *)arg0)->unk5624)++;
+        (((VCls2D4A68 *)((PasswordPlayersMenu *)arg0)->unk54DC))->vf10(0);
     case 1:
         SlideGroup_Update(Screen_GetTransitions(arg0));
         if (SlideGroup_IsOver(Screen_GetTransitions(arg0)) != 0) {
             SlideGroup_Clear(Screen_GetTransitions(arg0));
-            if (*(s32 *)(arg0 + 0x54B8) == 0) {
-                *(s32 *)(arg0 + 0x5620) = 0;
-            } else if (*(s32 *)(arg0 + 0x54B4) == 0) {
-                *(s32 *)(arg0 + 0x5620) = 6;
-            } else if (*(s32 *)(arg0 + 0x54B4) == 1) {
-                *(s32 *)(arg0 + 0x5620) = 9;
+            if (((PasswordPlayersMenu *)arg0)->unk54B8 == 0) {
+                ((PasswordPlayersMenu *)arg0)->unk5620 = 0;
+            } else if (((PasswordPlayersMenu *)arg0)->unk54B4 == 0) {
+                ((PasswordPlayersMenu *)arg0)->unk5620 = 6;
+            } else if (((PasswordPlayersMenu *)arg0)->unk54B4 == 1) {
+                ((PasswordPlayersMenu *)arg0)->unk5620 = 9;
             } else {
-                *(s32 *)(arg0 + 0x5620) = 12;
+                ((PasswordPlayersMenu *)arg0)->unk5620 = 12;
             }
-            ((VCls2D4A68 *)(arg0 + 0x2B80))->vf10(0);
-            *(s32 *)(arg0 + 0x5624) = 0;
+            ((VCls2D4A68 *)(((PasswordPlayersMenu *)arg0)->obj2B80))->vf10(0);
+            ((PasswordPlayersMenu *)arg0)->unk5624 = 0;
         }
         break;
     }
@@ -1183,21 +1258,21 @@ extern "C" void PasswordPlayersMenu_SlideActionsOut(u8 *arg0) {
 extern "C" void PlayerSheet_SetAbilityCursorEnabled(void *, u8);
 /* Slides in the ability description help bar and enables the player sheet's ability cursor. */
 extern "C" void PasswordPlayersMenu_SlideAbilityHelpIn(u8 *arg0) {
-    switch (*(s32 *)(arg0 + 0x5624)) {
+    switch (((PasswordPlayersMenu *)arg0)->unk5624) {
     case 0:
-        Pane_SetPosXY(arg0 + 0x2C60, 0.0f, 0.0f);
+        Pane_SetPosXY(((PasswordPlayersMenu *)arg0)->obj2C60, 0.0f, 0.0f);
         SlideGroup_Add(Screen_GetTransitions(arg0), arg0 + 0x2C60);
         SlideGroup_Start(Screen_GetTransitions(arg0), arg0 + 0x2C60, 1, 1, 0, 5);
         ((VCls2D4A68 *)(arg0 + 0x2C60))->vf10(1);
-        HelpBox_SetText(*(void **)(arg0 + 0x54D0), emptyText2CE080);
-        (*(s32 *)(arg0 + 0x5624))++;
+        HelpBox_SetText(((PasswordPlayersMenu *)arg0)->unk54D0, emptyText2CE080);
+        (((PasswordPlayersMenu *)arg0)->unk5624)++;
     case 1:
         SlideGroup_Update(Screen_GetTransitions(arg0));
         if (SlideGroup_IsOver(Screen_GetTransitions(arg0)) != 0) {
             SlideGroup_Clear(Screen_GetTransitions(arg0));
-            PlayerSheet_SetAbilityCursorEnabled(*(void **)(arg0 + 0x29B8), 1);
-            *(s32 *)(arg0 + 0x5620) = 7;
-            *(s32 *)(arg0 + 0x5624) = 0;
+            PlayerSheet_SetAbilityCursorEnabled(((PasswordPlayersMenu *)arg0)->unk29B8, 1);
+            ((PasswordPlayersMenu *)arg0)->unk5620 = 7;
+            ((PasswordPlayersMenu *)arg0)->unk5624 = 0;
         }
         break;
     }
@@ -1220,18 +1295,18 @@ void PlayerSheet_SetAbilityCursorEnabled(void *arg0, u8 arg1) {
 extern "C" void PasswordPlayersMenu_UpdateAbilityHelp(u8 *arg0) {
     Popup_Get(arg0);
     if (fn_1_B8908() == 0) {
-        PlayerSheet_SetInputLocked(*(void **)(arg0 + 0x29B8), 0);
-        PlayerSheet_SetAllowPageSwitch(*(void **)(arg0 + 0x29B8), 1);
-        if (PlayerSheet_GetAbilityHelp(*(void **)(arg0 + 0x29B8)) != 0) {
-            (*(VCls2D4A68 **)(arg0 + 0x54D0))->vf10(1);
-            HelpBox_SetText(*(void **)(arg0 + 0x54D0), PlayerSheet_GetAbilityHelp(*(void **)(arg0 + 0x29B8)));
+        PlayerSheet_SetInputLocked(((PasswordPlayersMenu *)arg0)->unk29B8, 0);
+        PlayerSheet_SetAllowPageSwitch(((PasswordPlayersMenu *)arg0)->unk29B8, 1);
+        if (PlayerSheet_GetAbilityHelp(((PasswordPlayersMenu *)arg0)->unk29B8) != 0) {
+            (((VCls2D4A68 *)((PasswordPlayersMenu *)arg0)->unk54D0))->vf10(1);
+            HelpBox_SetText(((PasswordPlayersMenu *)arg0)->unk54D0, PlayerSheet_GetAbilityHelp(((PasswordPlayersMenu *)arg0)->unk29B8));
         } else {
-            (*(VCls2D4A68 **)(arg0 + 0x54D0))->vf10(1);
-            HelpBox_SetText(*(void **)(arg0 + 0x54D0), emptyText2CE080);
+            (((VCls2D4A68 *)((PasswordPlayersMenu *)arg0)->unk54D0))->vf10(1);
+            HelpBox_SetText(((PasswordPlayersMenu *)arg0)->unk54D0, emptyText2CE080);
         }
         if (Input_IsCancelPressed(0) != 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1002);
-            *(s32 *)(arg0 + 0x5620) = 8;
+            ((PasswordPlayersMenu *)arg0)->unk5620 = 8;
         }
     }
 }
@@ -1241,19 +1316,19 @@ extern "C" void PasswordPlayersMenu_UpdateAbilityHelp(u8 *arg0) {
 #pragma dont_inline on
 /* Slides out the ability help bar and disables the ability cursor to return to the action menu. */
 extern "C" void PasswordPlayersMenu_SlideAbilityHelpOut(u8 *arg0) {
-    switch (*(s32 *)(arg0 + 0x5624)) {
+    switch (((PasswordPlayersMenu *)arg0)->unk5624) {
     case 0:
-        SlideGroup_Add(Screen_GetTransitions(arg0), arg0 + 0x2C60);
+        SlideGroup_Add(Screen_GetTransitions(arg0), ((PasswordPlayersMenu *)arg0)->obj2C60);
         SlideGroup_Start(Screen_GetTransitions(arg0), arg0 + 0x2C60, 2, 1, 0, 5);
-        (*(s32 *)(arg0 + 0x5624))++;
-        PlayerSheet_SetAbilityCursorEnabled(*(void **)(arg0 + 0x29B8), 0);
+        (((PasswordPlayersMenu *)arg0)->unk5624)++;
+        PlayerSheet_SetAbilityCursorEnabled(((PasswordPlayersMenu *)arg0)->unk29B8, 0);
     case 1:
         SlideGroup_Update(Screen_GetTransitions(arg0));
         if (SlideGroup_IsOver(Screen_GetTransitions(arg0)) != 0) {
             SlideGroup_Clear(Screen_GetTransitions(arg0));
-            *(s32 *)(arg0 + 0x5620) = 3;
-            ((VCls2D4A68 *)(arg0 + 0x2C60))->vf10(0);
-            *(s32 *)(arg0 + 0x5624) = 0;
+            ((PasswordPlayersMenu *)arg0)->unk5620 = 3;
+            ((VCls2D4A68 *)(((PasswordPlayersMenu *)arg0)->obj2C60))->vf10(0);
+            ((PasswordPlayersMenu *)arg0)->unk5624 = 0;
         }
         break;
     }
@@ -1262,18 +1337,18 @@ extern "C" void PasswordPlayersMenu_SlideAbilityHelpOut(u8 *arg0) {
 struct V2D010C { virtual void vf08(); virtual void vf0C(); virtual void vf10(s32); };
 /* Shows the password of the chosen player. */
 extern "C" void PasswordPlayersMenu_ShowPassword(u8 *self) {
-    switch (*(s32 *)(self + 0x5624)) {
+    switch (((PasswordPlayersMenu *)self)->unk5624) {
     case 0:
-        Pane_SetPosXY(self + 0x54f0, 0.0f, 0.0f);
+        Pane_SetPosXY(((PasswordPlayersMenu *)self)->obj54F0, 0.0f, 0.0f);
         SlideGroup_Add(Screen_GetTransitions(self), self + 0x54f0);
         SlideGroup_Start(Screen_GetTransitions(self), self + 0x54f0, 1, 0, 0, 5);
-        SlideGroup_Add(Screen_GetTransitions(self), self + 0x29c0);
+        SlideGroup_Add(Screen_GetTransitions(self), ((PasswordPlayersMenu *)self)->obj29C0);
         SlideGroup_Start(Screen_GetTransitions(self), self + 0x29c0, 2, 0, 0, 5);
-        (*(s32 *)(self + 0x5624))++;
+        (((PasswordPlayersMenu *)self)->unk5624)++;
         ((V2D010C *)(self + 0x54f0))->vf10(1);
-        (*(V2D010C **)(self + 0x3230))->vf10(1);
-        PlayerSheet_SetInputLocked(*(void **)(self + 0x29b8), 1);
-        ((void (*)(void *, s32))PasswordGrid_ShowPlayer)(*(void **)(self + 0x3230), *(s32 *)(self + 0x20000 + ((s32 (*)(void *))ListCursor_GetIndex)(self + 0x5440) * 8 + 0x5288));
+        (((V2D010C *)((PasswordPlayersMenu *)self)->unk3230))->vf10(1);
+        PlayerSheet_SetInputLocked(((PasswordPlayersMenu *)self)->unk29B8, 1);
+        ((void (*)(void *, s32))PasswordGrid_ShowPlayer)(((void *)((PasswordPlayersMenu *)self)->unk3230), *(s32 *)(self + 0x20000 + ((s32 (*)(void *))ListCursor_GetIndex)(((PasswordPlayersMenu *)self)->obj5440) * 8 + 0x5288));
         Screen_ClearHelpBar(self);
         Screen_AddHelpItem(self, 0);
         Screen_AddHelpItem(self, 1);
@@ -1282,9 +1357,9 @@ extern "C" void PasswordPlayersMenu_ShowPassword(u8 *self) {
         SlideGroup_Update(Screen_GetTransitions(self));
         if (SlideGroup_IsOver(Screen_GetTransitions(self))) {
             SlideGroup_Clear(Screen_GetTransitions(self));
-            *(s32 *)(self + 0x5620) = 10;
-            ((V2D010C *)(self + 0x29c0))->vf10(0);
-            *(s32 *)(self + 0x5624) = 0;
+            ((PasswordPlayersMenu *)self)->unk5620 = 10;
+            ((V2D010C *)(((PasswordPlayersMenu *)self)->obj29C0))->vf10(0);
+            ((PasswordPlayersMenu *)self)->unk5624 = 0;
         }
         break;
     }
@@ -1298,16 +1373,16 @@ extern "C" void PasswordPlayersMenu_ClearList(u8 *);
 extern "C" void PasswordPlayersMenu_UpdatePassword(void *arg0) {
     Popup_Get(arg0);
     if (fn_1_B8908() == 0) {
-        if (M2C_FIELD(arg0, u8 *, 0x258D0) == 0) {
-            M2C_FIELD(arg0, s32 *, 0x5620) = 11;
+        if (((PasswordPlayersMenu *)arg0)->unk258D0 == 0) {
+            ((PasswordPlayersMenu *)arg0)->unk5620 = 11;
         } else {
-            ((VCls2D4A68 *)((u8 *)arg0 + 0x54F0))->vf10(1);
+            ((VCls2D4A68 *)(((PasswordPlayersMenu *)arg0)->obj54F0))->vf10(1);
             if (Input_IsAcceptPressed(0) != 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1001);
-                M2C_FIELD(arg0, s32 *, 0x5620) = 11;
+                ((PasswordPlayersMenu *)arg0)->unk5620 = 11;
             } else if (Input_IsCancelPressed(0) != 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1002);
-                M2C_FIELD(arg0, s32 *, 0x5620) = 11;
+                ((PasswordPlayersMenu *)arg0)->unk5620 = 11;
             }
         }
     }
@@ -1315,24 +1390,24 @@ extern "C" void PasswordPlayersMenu_UpdatePassword(void *arg0) {
 
 /* Slides the password grid away, brings back the player detail card, and clears the password display. */
 extern "C" void PasswordPlayersMenu_HidePassword(u8 *arg0) {
-    switch (*(s32 *)(arg0 + 0x5624)) {
+    switch (((PasswordPlayersMenu *)arg0)->unk5624) {
     case 0:
-        SlideGroup_Add(Screen_GetTransitions(arg0), arg0 + 0x54F0);
+        SlideGroup_Add(Screen_GetTransitions(arg0), ((PasswordPlayersMenu *)arg0)->obj54F0);
         SlideGroup_Start(Screen_GetTransitions(arg0), arg0 + 0x54F0, 2, 0, 0, 5);
-        Pane_SetPosXY(arg0 + 0x29C0, 0.0f, 0.0f);
+        Pane_SetPosXY(((PasswordPlayersMenu *)arg0)->obj29C0, 0.0f, 0.0f);
         SlideGroup_Add(Screen_GetTransitions(arg0), arg0 + 0x29C0);
         SlideGroup_Start(Screen_GetTransitions(arg0), arg0 + 0x29C0, 1, 0, 0, 5);
-        (*(s32 *)(arg0 + 0x5624))++;
+        (((PasswordPlayersMenu *)arg0)->unk5624)++;
         ((VCls2D4A68 *)(arg0 + 0x29C0))->vf10(1);
-        PlayerSheet_SetInputLocked(*(void **)(arg0 + 0x29B8), 0);
+        PlayerSheet_SetInputLocked(((PasswordPlayersMenu *)arg0)->unk29B8, 0);
     case 1:
         SlideGroup_Update(Screen_GetTransitions(arg0));
         if (SlideGroup_IsOver(Screen_GetTransitions(arg0)) != 0) {
             SlideGroup_Clear(Screen_GetTransitions(arg0));
-            PasswordGrid_Clear(*(u8 **)(arg0 + 0x3230));
-            *(s32 *)(arg0 + 0x5620) = 3;
-            ((VCls2D4A68 *)(arg0 + 0x54F0))->vf10(0);
-            *(s32 *)(arg0 + 0x5624) = 0;
+            PasswordGrid_Clear(((u8 *)((PasswordPlayersMenu *)arg0)->unk3230));
+            ((PasswordPlayersMenu *)arg0)->unk5620 = 3;
+            ((VCls2D4A68 *)(((PasswordPlayersMenu *)arg0)->obj54F0))->vf10(0);
+            ((PasswordPlayersMenu *)arg0)->unk5624 = 0;
         }
         break;
     }
@@ -1345,7 +1420,7 @@ struct P2D0498 { s32 a, b; };
 struct V2D0498 { virtual void v0(); virtual void v1(); virtual void v2(s32); };
 /* Confirms deletion of the selected custom player, erases them from storage, and refreshes the list. */
 extern "C" void PasswordPlayersMenu_UpdateDelete(u8 *self) {
-    s32 st = *(s32 *)(self + 0x5624);
+    s32 st = ((PasswordPlayersMenu *)self)->unk5624;
     if (st == 0) goto c0;
     if (st == 1) goto c1;
     if (st == 2) goto c2;
@@ -1355,61 +1430,61 @@ extern "C" void PasswordPlayersMenu_UpdateDelete(u8 *self) {
     if (st == 6) goto c6;
     goto end;
     c0:
-        PlayerSheet_SetInputLocked(*(void **)(self + 0x29B8), 1);
-        PlayerSheet_SetAllowPageSwitch(*(void **)(self + 0x29B8), 0);
-        (*(V2D0498 **)(self + 0x5264))->v2(1);
-        YesNoWindow_Open(*(void **)(self + 0x5264), 1, 1);
-        (*(s32 *)(self + 0x5624))++;
+        PlayerSheet_SetInputLocked(((PasswordPlayersMenu *)self)->unk29B8, 1);
+        PlayerSheet_SetAllowPageSwitch(((PasswordPlayersMenu *)self)->unk29B8, 0);
+        (((V2D0498 *)((PasswordPlayersMenu *)self)->unk5264))->v2(1);
+        YesNoWindow_Open(((PasswordPlayersMenu *)self)->unk5264, 1, 1);
+        (((PasswordPlayersMenu *)self)->unk5624)++;
     c1:
-        if (YesNoWindow_IsWaiting(*(void **)(self + 0x5264)) == 0) {
-            (*(V2D0498 **)(self + 0x5264))->v2(0);
-            if (YesNoWindow_ReadAnswer(*(void **)(self + 0x5264))) {
+        if (YesNoWindow_IsWaiting(((PasswordPlayersMenu *)self)->unk5264) == 0) {
+            (((V2D0498 *)((PasswordPlayersMenu *)self)->unk5264))->v2(0);
+            if (YesNoWindow_ReadAnswer(((PasswordPlayersMenu *)self)->unk5264)) {
                 self[0x54C1] = 1;
-                (*(s32 *)(self + 0x5624))++;
+                (((PasswordPlayersMenu *)self)->unk5624)++;
             } else {
-                PlayerSheet_SetAllowPageSwitch(*(void **)(self + 0x29B8), 1);
-                *(s32 *)(self + 0x5620) = 3;
-                *(s32 *)(self + 0x5624) = 0;
-                PlayerSheet_SetInputLocked(*(void **)(self + 0x29B8), 0);
+                PlayerSheet_SetAllowPageSwitch(((PasswordPlayersMenu *)self)->unk29B8, 1);
+                ((PasswordPlayersMenu *)self)->unk5620 = 3;
+                ((PasswordPlayersMenu *)self)->unk5624 = 0;
+                PlayerSheet_SetInputLocked(((PasswordPlayersMenu *)self)->unk29B8, 0);
                 self[0x54C1] = 1;
             }
         }
         goto end;
     c2:
-        if (SavedPlayersStore_IsBusy(self + 0x5628) == 0 && SavedPlayersStore_IsJobBusy((void **)(self + 0x5628)) == 0) {
-            SavedPlayersStore_DeletePlayer(self + 0x5628, 0, ((P2D0498 *)(self + 0x2528C))[((s32 (*)(void *))ListCursor_GetIndex)(self + 0x5440)].a);
+        if (SavedPlayersStore_IsBusy(((PasswordPlayersMenu *)self)->obj5628) == 0 && SavedPlayersStore_IsJobBusy((void **)(self + 0x5628)) == 0) {
+            SavedPlayersStore_DeletePlayer(self + 0x5628, 0, ((P2D0498 *)(((PasswordPlayersMenu *)self)->obj2528C))[((s32 (*)(void *))ListCursor_GetIndex)(((PasswordPlayersMenu *)self)->obj5440)].a);
             PasswordPlayersMenu_ClearList(self);
-            PlayerSheet_SetInputLocked(*(void **)(self + 0x29B8), 1);
-            (*(s32 *)(self + 0x5624))++;
+            PlayerSheet_SetInputLocked(((PasswordPlayersMenu *)self)->unk29B8, 1);
+            (((PasswordPlayersMenu *)self)->unk5624)++;
         }
         goto end;
     c3:
-        if (SavedPlayersStore_IsBusy(self + 0x5628) == 0 && SavedPlayersStore_IsJobBusy((void **)(self + 0x5628)) == 0) {
+        if (SavedPlayersStore_IsBusy(((PasswordPlayersMenu *)self)->obj5628) == 0 && SavedPlayersStore_IsJobBusy((void **)(self + 0x5628)) == 0) {
             PasswordPlayersMenu_LoadSavedPlayers(self);
             PasswordPlayersMenu_SyncToMatch(self);
-            (*(s32 *)(self + 0x5624))++;
+            (((PasswordPlayersMenu *)self)->unk5624)++;
         }
         goto end;
     c4:
-        (*(s32 *)(self + 0x5624))++;
+        (((PasswordPlayersMenu *)self)->unk5624)++;
         goto end;
     c5:
-        (*(s32 *)(self + 0x5624))++;
+        (((PasswordPlayersMenu *)self)->unk5624)++;
         goto end;
     c6:
         self[0x258D2] = 1;
-        *(s32 *)(self + 0x5620) = 0;
-        *(s32 *)(self + 0x5624) = 0;
-        ListCursor_SetIndex(self + 0x5440, 0);
-        *(s32 *)(self + 0x543C) = 0;
-        *(s32 *)(self + 0x54B0) = 0;
-        *(s32 *)(self + 0x561C) = 0;
+        ((PasswordPlayersMenu *)self)->unk5620 = 0;
+        ((PasswordPlayersMenu *)self)->unk5624 = 0;
+        ListCursor_SetIndex(((PasswordPlayersMenu *)self)->obj5440, 0);
+        ((PasswordPlayersMenu *)self)->unk543C = 0;
+        ((PasswordPlayersMenu *)self)->unk54B0 = 0;
+        ((PasswordPlayersMenu *)self)->unk561C = 0;
 
-        *(f32 *)(self + 0x5614) = 0.0f;
-        *(f32 *)(self + 0x5618) = 0.0f;
-        *(s32 *)(self + 0x54B4) = 0;
-        PlayerSheet_SetInputLocked(*(void **)(self + 0x29B8), 0);
-        PlayerSheet_SetAllowPageSwitch(*(void **)(self + 0x29B8), 1);
+        ((PasswordPlayersMenu *)self)->unk5614 = 0.0f;
+        ((PasswordPlayersMenu *)self)->unk5618 = 0.0f;
+        ((PasswordPlayersMenu *)self)->unk54B4 = 0;
+        PlayerSheet_SetInputLocked(((PasswordPlayersMenu *)self)->unk29B8, 0);
+        PlayerSheet_SetAllowPageSwitch(((PasswordPlayersMenu *)self)->unk29B8, 1);
         end:;
 }
 #pragma dont_inline reset
@@ -1420,40 +1495,40 @@ extern "C" void PasswordPlayersMenu_UpdateDelete(u8 *self) {
 #pragma dont_inline on
 /* Reads the saved custom players from storage and populates or clears the on-screen list. */
 extern "C" void PasswordPlayersMenu_UpdateLoad(u8 *arg0) {
-    switch (*(s32 *)(arg0 + 0x5624)) {
+    switch (((PasswordPlayersMenu *)arg0)->unk5624) {
     case 0:
-        PlayerSheet_SetInputLocked(*(void **)(arg0 + 0x29B8), 1);
-        if (SavedPlayersStore_IsBusy(arg0 + 0x5628) == 0 && SavedPlayersStore_IsJobBusy((void **)(arg0 + 0x5628)) == 0) {
+        PlayerSheet_SetInputLocked(((PasswordPlayersMenu *)arg0)->unk29B8, 1);
+        if (SavedPlayersStore_IsBusy(((PasswordPlayersMenu *)arg0)->obj5628) == 0 && SavedPlayersStore_IsJobBusy((void **)(arg0 + 0x5628)) == 0) {
             SavedPlayersStore_ReadSlot(arg0 + 0x5628, 0, 0);
-            *(s32 *)(arg0 + 0x5624) = 1;
+            ((PasswordPlayersMenu *)arg0)->unk5624 = 1;
         }
         break;
     case 1:
-        if (SavedPlayersStore_IsBusy(arg0 + 0x5628) == 0 && SavedPlayersStore_IsJobBusy((void **)(arg0 + 0x5628)) == 0) {
+        if (SavedPlayersStore_IsBusy(((PasswordPlayersMenu *)arg0)->obj5628) == 0 && SavedPlayersStore_IsJobBusy((void **)(arg0 + 0x5628)) == 0) {
             if (((s32 (*)(void **))SavedPlayersStore_GetLastResult)((void **)(arg0 + 0x5628)) == 1) {
-                *(s32 *)(arg0 + 0x5624) = 2;
+                ((PasswordPlayersMenu *)arg0)->unk5624 = 2;
             } else {
-                *(s32 *)(arg0 + 0x5624) = 3;
+                ((PasswordPlayersMenu *)arg0)->unk5624 = 3;
             }
         }
         break;
     case 2:
-        ListCursor_SetIndex(arg0 + 0x5440, 0);
-        *(s32 *)(arg0 + 0x543C) = 0;
-        *(s32 *)(arg0 + 0x54B0) = 0;
-        *(s32 *)(arg0 + 0x561C) = 0;
-        *(f32 *)(arg0 + 0x5614) = 0.0f;
-        *(f32 *)(arg0 + 0x5618) = 0.0f;
+        ListCursor_SetIndex(((PasswordPlayersMenu *)arg0)->obj5440, 0);
+        ((PasswordPlayersMenu *)arg0)->unk543C = 0;
+        ((PasswordPlayersMenu *)arg0)->unk54B0 = 0;
+        ((PasswordPlayersMenu *)arg0)->unk561C = 0;
+        ((PasswordPlayersMenu *)arg0)->unk5614 = 0.0f;
+        ((PasswordPlayersMenu *)arg0)->unk5618 = 0.0f;
         PasswordPlayersMenu_LoadSavedPlayers(arg0);
-        *(s32 *)(arg0 + 0x5620) = 1;
-        *(s32 *)(arg0 + 0x5624) = 0;
-        SavedPlayersStore_SetPaused(arg0 + 0x5628, 0);
+        ((PasswordPlayersMenu *)arg0)->unk5620 = 1;
+        ((PasswordPlayersMenu *)arg0)->unk5624 = 0;
+        SavedPlayersStore_SetPaused(((PasswordPlayersMenu *)arg0)->obj5628, 0);
         break;
     case 3:
         PasswordPlayersMenu_ClearList(arg0);
-        *(s32 *)(arg0 + 0x5620) = 1;
-        *(s32 *)(arg0 + 0x5624) = 0;
-        SavedPlayersStore_SetPaused(arg0 + 0x5628, 0);
+        ((PasswordPlayersMenu *)arg0)->unk5620 = 1;
+        ((PasswordPlayersMenu *)arg0)->unk5624 = 0;
+        SavedPlayersStore_SetPaused(((PasswordPlayersMenu *)arg0)->obj5628, 0);
         break;
     }
 }
@@ -1475,7 +1550,7 @@ extern "C" void PasswordPlayersMenu_SyncToMatch(void *self) {
     b.id = 0xffff;
     Player_SetSavedName((u8 *)&name, (u16 *)&b);
     for (i = 0; i < 0xc8; i++) {
-        p = SavedPlayersStore_GetPlayer((u8 *)self + 0x5628, 0, i);
+        p = SavedPlayersStore_GetPlayer(((PasswordPlayersMenu *)self)->obj5628, 0, i);
         if (p != 0) {
             if (Player_GetSavedNameLetter(p, 0) == 0xffff) {
                 Player_Copy(gMatch + 0x10000 - 0x1330 + i * 0xe4, &name);
@@ -1494,27 +1569,27 @@ extern "C" void PasswordPlayersMenu_SyncToMatch(void *self) {
 extern "C" void PasswordPlayersMenu_SyncToMatch(void *);
 /* Synchronizes custom players to match memory if needed and starts exiting the screen. */
 extern "C" void PasswordPlayersMenu_UpdateExit(u8 *arg0) {
-    switch (*(s32 *)(arg0 + 0x5624)) {
+    switch (((PasswordPlayersMenu *)arg0)->unk5624) {
     case 0:
-        *(s32 *)(arg0 + 0x5624) = 0xA;
+        ((PasswordPlayersMenu *)arg0)->unk5624 = 0xA;
     case 1:
-        if (((VSub2D0964 *)(arg0 + 0x5628))->vf0C() == 0 || ((VSub2D0964 *)(arg0 + 0x5628))->vf0C() == 5) {
+        if (((VSub2D0964 *)(((PasswordPlayersMenu *)arg0)->obj5628))->vf0C() == 0 || ((VSub2D0964 *)(arg0 + 0x5628))->vf0C() == 5) {
             if (((s32 (*)(u8 *))SavedPlayersStore_HasSlot0)(arg0 + 0x5628) != 0) {
                 PasswordPlayersMenu_SyncToMatch(arg0);
             }
             Screen_SetState(arg0, 7);
-            (*(s32 *)(arg0 + 0x5624))++;
+            (((PasswordPlayersMenu *)arg0)->unk5624)++;
         } else {
             if (((s32 (*)(u8 *))SavedPlayersStore_HasSlot0)(arg0 + 0x5628) != 0) {
                 PasswordPlayersMenu_SyncToMatch(arg0);
             }
             Screen_SetState(arg0, 7);
-            (*(s32 *)(arg0 + 0x5624))++;
+            (((PasswordPlayersMenu *)arg0)->unk5624)++;
         }
         break;
     case 0xA:
         Screen_SetState(arg0, 7);
-        (*(s32 *)(arg0 + 0x5624))++;
+        (((PasswordPlayersMenu *)arg0)->unk5624)++;
         break;
     }
 }
@@ -1576,13 +1651,13 @@ extern f32 lbl_1_bss_F860;
 void *Math_SetRect(void *, f32, f32, f32, f32);
 /* Resets the clipping rectangle of the saved custom players grid. */
 void PasswordPlayersMenu_ResetClip(u8 *arg0) {
-    if (*(u8 *)(arg0 + 0x54C0) == 0) {
+    if (((PasswordPlayersMenu *)arg0)->unk54C0 == 0) {
         u8 buf[16];
-        Pane_SetTreeRect(arg0 + 0x5270, Math_SetRect(buf, lbl_1_bss_F860, camX2CE080, camY2CE080, 30.0f + camZ2CE080));
+        Pane_SetTreeRect(((PasswordPlayersMenu *)arg0)->obj5270, Math_SetRect(buf, lbl_1_bss_F860, camX2CE080, camY2CE080, 30.0f + camZ2CE080));
     }
-    if (*(u8 *)(arg0 + 0x54C0) == 0) {
+    if (((PasswordPlayersMenu *)arg0)->unk54C0 == 0) {
         u8 buf2[16];
-        Pane_SetTreeRect(arg0 + 0x5270, Math_SetRect(buf2, lbl_1_bss_F860, camX2CE080, camY2CE080, camZ2CE080));
+        Pane_SetTreeRect(((PasswordPlayersMenu *)arg0)->obj5270, Math_SetRect(buf2, lbl_1_bss_F860, camX2CE080, camY2CE080, camZ2CE080));
     }
 }
 
@@ -1593,10 +1668,10 @@ void PasswordPlayersMenu_ShowSelected(u8 *arg0, s32 arg1) {
         arg1 = 199;
     }
     if (arg1 >= 200 || (e = arg0 + 0x20000 + arg1 * 8, *(s32 *)(e + 0x5288) == 0)) {
-        PlayerSheet_SetFilled(*(void **)(arg0 + 0x29B8), 0);
+        PlayerSheet_SetFilled(((PasswordPlayersMenu *)arg0)->unk29B8, 0);
     } else {
-        PlayerSheet_SetFilled(*(void **)(arg0 + 0x29B8), 1);
-        PlayerSheet_ShowPlayer(*(void **)(arg0 + 0x29B8), (void *)(*(s32 *)(e + 0x5288)));
+        PlayerSheet_SetFilled(((PasswordPlayersMenu *)arg0)->unk29B8, 1);
+        PlayerSheet_ShowPlayer(((PasswordPlayersMenu *)arg0)->unk29B8, (void *)(*(s32 *)(e + 0x5288)));
     }
 }
 typedef struct { u8 b[0xe4]; } R2D0CDC;
@@ -1626,7 +1701,7 @@ void PasswordPlayersMenu_LoadSavedPlayers(u8 *obj) {
     u16 mask;
     void *p;
     s32 m;
-    ListCursor_SetIndex(obj + 0x5440, ((s32 (*)())ListCursor_GetColumn)(obj + 0x5440) + self->x543c * 4);
+    ListCursor_SetIndex(((PasswordPlayersMenu *)obj)->obj5440, ((s32 (*)())ListCursor_GetColumn)(obj + 0x5440) + self->x543c * 4);
     self->n = 0;
     mask = lbl_1_rodata_14CF4;
     for (i = 0; i < 200; i++) {
@@ -1648,12 +1723,12 @@ void PasswordPlayersMenu_LoadSavedPlayers(u8 *obj) {
         self->p[i].v = -1;
     }
     i = 0;
-    *(s32 *)(obj + 0x54b0) = i;
-    ((s32 (*)())Pane_SetY)(obj + 0x5350, -self->f);
+    ((PasswordPlayersMenu *)obj)->unk54B0 = i;
+    ((s32 (*)())Pane_SetY)(((PasswordPlayersMenu *)obj)->obj5350, -self->f);
     ((s32 (*)())PasswordPlayersMenu_SortByIndex)(obj);
     PasswordPlayersMenu_RefreshPlates(obj);
     ((void (*)(u8 *, s32))PasswordPlayersMenu_ShowSelected)(obj, ((s32 (*)(void *))ListCursor_GetIndex)(obj + 0x5440));
-    PlayerSheet_SetInputLocked(*(void **)(obj + 0x29b8), 0);
+    PlayerSheet_SetInputLocked(((PasswordPlayersMenu *)obj)->unk29B8, 0);
     self->a = 1;
     self->b = i;
 }
@@ -1667,23 +1742,23 @@ extern void PasswordPlayersMenu_RefreshPlates(u8 *);
 /* Clears the displayed custom player list and hides its name plates. */
 void PasswordPlayersMenu_ClearList(u8 *arg0) {
     s32 i;
-    ListCursor_SetIndex(arg0 + 0x5440, *(s32 *)(arg0 + 0x543C) * 4 + ListCursor_GetColumn(arg0 + 0x5440));
-    *(s32 *)(arg0 + 0x5434) = 0;
+    ListCursor_SetIndex(((PasswordPlayersMenu *)arg0)->obj5440, ((PasswordPlayersMenu *)arg0)->unk543C * 4 + ListCursor_GetColumn(arg0 + 0x5440));
+    ((PasswordPlayersMenu *)arg0)->unk5434 = 0;
     ListCursor_SetCount(arg0 + 0x5440, 12);
-    *(s32 *)(arg0 + 0x258CC) = 0;
-    *(s32 *)(arg0 + 0x5438) = ListCursor_GetCount(arg0 + 0x5440) / 4;
+    ((PasswordPlayersMenu *)arg0)->unk258CC = 0;
+    ((PasswordPlayersMenu *)arg0)->unk5438 = ListCursor_GetCount(arg0 + 0x5440) / 4;
     for (i = 0; i < 200; i++) {
         *(s32 *)(arg0 + i * 8 + 0x25288) = 0;
         *(s32 *)(arg0 + i * 8 + 0x2528C) = -1;
     }
-    *(s32 *)(arg0 + 0x54B0) = 0;
-    Pane_SetY(arg0 + 0x5350, -*(f32 *)(arg0 + 0x1A064));
+    ((PasswordPlayersMenu *)arg0)->unk54B0 = 0;
+    Pane_SetY(((PasswordPlayersMenu *)arg0)->obj5350, -((PasswordPlayersMenu *)arg0)->unk1A064);
     PasswordPlayersMenu_SortByIndex(arg0);
     PasswordPlayersMenu_RefreshPlates(arg0);
     PasswordPlayersMenu_ShowSelected(arg0, ((s32 (*)(void *))ListCursor_GetIndex)(arg0 + 0x5440));
-    PlayerSheet_SetInputLocked(*(void **)(arg0 + 0x29B8), 0);
-    *(u8 *)(arg0 + 0x258D0) = 1;
-    *(u8 *)(arg0 + 0x258D1) = 0;
+    PlayerSheet_SetInputLocked(((PasswordPlayersMenu *)arg0)->unk29B8, 0);
+    ((PasswordPlayersMenu *)arg0)->unk258D0 = 1;
+    ((PasswordPlayersMenu *)arg0)->unk258D1 = 0;
 }
 
 #pragma use_lmw_stmw on
@@ -1728,15 +1803,15 @@ void PasswordPlayersMenu_LoadTeamPlayers(u8 *arg0) {
     if (n % 4 == 0) {
         m = n;
     }
-    ListCursor_SetCount(arg0 + 0x5440, m > 12 ? m : 12);
-    *(s32 *)(arg0 + 0x5438) = ListCursor_GetCount(arg0 + 0x5440) / 4;
+    ListCursor_SetCount(((PasswordPlayersMenu *)arg0)->obj5440, m > 12 ? m : 12);
+    ((PasswordPlayersMenu *)arg0)->unk5438 = ListCursor_GetCount(arg0 + 0x5440) / 4;
     for (i = n; i < 200; i++) {
         ((Work *)arg0)->tbl[i].obj = 0;
         ((Work *)arg0)->tbl[i].idx = -1;
     }
     PasswordPlayersMenu_SortByIndex(arg0);
     PasswordPlayersMenu_RefreshPlates(arg0);
-    *(u8 *)(arg0 + 0x258D1) = 0;
+    ((PasswordPlayersMenu *)arg0)->unk258D1 = 0;
 }
 #pragma use_lmw_stmw reset
 

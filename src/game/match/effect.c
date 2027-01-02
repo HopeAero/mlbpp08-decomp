@@ -1062,14 +1062,14 @@ void *Effect_CreateSet(void *arg0) {
 /* Frees the effects of the field. */
 extern "C" void *Effect_DestroySet(void *arg0, int arg1) {
     if (arg0 != 0) {
-        V31A444 *obj = *(V31A444 **)((u8 *)arg0 + 0x38);
+        V31A444 *obj = *(V31A444 **)((u8 *)&((Effect *)arg0)->archive);
         *(void **)arg0 = lbl_1_data_1256AC;
         if (obj != 0) {
             if (obj != 0) {
                 if (obj != 0) {
                     obj->vf08(1);
                 }
-                *(void **)((u8 *)arg0 + 0x38) = 0;
+                *(void **)((u8 *)&((Effect *)arg0)->archive) = 0;
             }
         }
         UpdateTask_Destroy(arg0, 0);

@@ -16,10 +16,13 @@
 
 /* Life Past Player Options: 0x970 bytes. */
 typedef struct LifePastPlayerOptions {
-    u8 pad0[0x160];
+    /* 0000 */ u8 pad0[0xE0];
+    /* 00E0 */ u8 objE0[0x80];
     /* 160 */ void *unk160;
     /* 164 */ void *unk164;
-    u8 pad168[0x808];
+    /* 0168 */ u8 pad168[0x8];
+    /* 0170 */ u8 obj170[0x4];
+    /* 0174 */ u8 pad174[0x7FC];
 } LifePastPlayerOptions;
 extern void __construct_array(void *, void *, void *, int, int);
 extern void __destroy_arr(void *, void *, int, int);
@@ -136,36 +139,36 @@ void *LifePastPlayerOptions_Create(u8 *arg0) {
     u8 *p;
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_133744);
-    p = arg0 + 0xE0;
+    p = ((LifePastPlayerOptions *)arg0)->objE0;
     do {
         Math_ClearVec4(p);
         p += 0x10;
-    } while (p < arg0 + 0x160);
+    } while (p < (u8 *)&((LifePastPlayerOptions *)arg0)->unk160);
     *(s32 *)(arg0 + 0x160) = 0;
-    *(s32 *)(arg0 + 0x164) = 0;
-    __construct_array(arg0 + 0x170, Picture_Create, Picture_Destroy, 0x100, 8);
+    *(s32 *)((u8 *)&((LifePastPlayerOptions *)arg0)->unk164) = 0;
+    __construct_array(((LifePastPlayerOptions *)arg0)->obj170, Picture_Create, Picture_Destroy, 0x100, 8);
     return arg0;
 }
 
 #pragma cplusplus on
 extern "C" void *LifePastPlayerOptions_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
-        V40D3C4Obj *p = *(V40D3C4Obj **)(arg0 + 0x160);
+        V40D3C4Obj *p = ((V40D3C4Obj *)((LifePastPlayerOptions *)arg0)->unk160);
         u16 i;
         *(void **)arg0 = ((u8 *)lbl_1_data_133744);
         if (p != 0) {
             if (p != 0) p->vf08(1);
-            *(void **)(arg0 + 0x160) = 0;
+            ((LifePastPlayerOptions *)arg0)->unk160 = 0;
         }
-        p = *(V40D3C4Obj **)(arg0 + 0x164);
+        p = ((V40D3C4Obj *)((LifePastPlayerOptions *)arg0)->unk164);
         if (p != 0) {
             if (p != 0) p->vf08(1);
-            *(void **)(arg0 + 0x164) = 0;
+            ((LifePastPlayerOptions *)arg0)->unk164 = 0;
         }
         for (i = 0; i < 8; i++) {
             Screen_DetachNode(arg0 + 0x170 + i * 0x100);
         }
-        __destroy_arr(arg0 + 0x170, (void *)Picture_Destroy, 0x100, 8);
+        __destroy_arr(((LifePastPlayerOptions *)arg0)->obj170, (void *)Picture_Destroy, 0x100, 8);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -246,14 +249,14 @@ extern "C" void LifePastPlayerOptions_BuildFrames(LifePastPlayerOptions *self) {
     Layout_LoadPoint(&d, (s32)slotFile40D, (s32)boxBPos40D[1]);
     self->unk160 = (Screen_CreatePanel)((u8 *)self, 0);
     Pane_SetRoot(self->unk160, 0);
-    (*(VObj40D6F0 **)((u8 *)self + 0x160))->vf3C(b.x - a.x, b.y - a.y);
+    (((VObj40D6F0 *)((LifePastPlayerOptions *)self)->unk160))->vf3C(b.x - a.x, b.y - a.y);
     Pane_SetPos(self->unk160, &a);
-    (*(VObj40D6F0 **)((u8 *)self + 0x160))->vf10(1);
+    (((VObj40D6F0 *)((LifePastPlayerOptions *)self)->unk160))->vf10(1);
     self->unk164 = (Screen_CreatePanel)((u8 *)self, 1);
     Pane_SetRoot(self->unk164, 0);
-    (*(VObj40D6F0 **)((u8 *)self + 0x164))->vf3C(d.x - c.x, d.y - c.y);
+    (((VObj40D6F0 *)((LifePastPlayerOptions *)self)->unk164))->vf3C(d.x - c.x, d.y - c.y);
     Pane_SetPos(self->unk164, &c);
-    (*(VObj40D6F0 **)((u8 *)self + 0x164))->vf10(1);
+    (((VObj40D6F0 *)((LifePastPlayerOptions *)self)->unk164))->vf10(1);
 }
 #pragma cplusplus reset
 #pragma cplusplus reset

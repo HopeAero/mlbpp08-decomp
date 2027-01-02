@@ -125,17 +125,23 @@ void LifeStats_FindEasyBatters(void *arg0)
     IdList_CreateCopy(arg0, lbl_1_bss_1DCD8);
 }
 
+typedef struct LifeMatchup {
+    /* 0000 */ s16 unk0;
+    /* 0002 */ u8 pad2[0x2];
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+} LifeMatchup;
 #pragma dont_inline on
 void LifeMatchup_Clear(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((LifeMatchup *)arg0)->unk0 = 0;
+    ((LifeMatchup *)arg0)->unk4 = 0;
+    ((LifeMatchup *)arg0)->unk8 = 0;
 }
 
 void LifeMatchup_Copy(void *arg0, const void *arg1) {
     M2C_FIELD(arg0, u16 *, 0) = M2C_FIELD(arg1, u16 *, 0);
-    M2C_FIELD(arg0, s32 *, 4) = M2C_FIELD(arg1, s32 *, 4);
-    M2C_FIELD(arg0, s32 *, 8) = M2C_FIELD(arg1, s32 *, 8);
+    ((LifeMatchup *)arg0)->unk4 = M2C_FIELD(arg1, s32 *, 4);
+    ((LifeMatchup *)arg0)->unk8 = M2C_FIELD(arg1, s32 *, 8);
 }
 #pragma dont_inline reset
 

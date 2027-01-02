@@ -36,10 +36,13 @@ typedef struct InitialMenu {
     /* 2B50 */ void *cursorFrame;
     /* 2B54 */ s32 unk2B54;
     /* 2B58 */ s32 unk2B58;
-    u8 pad2B5C[0x6C];
+    /* 2B5C */ u8 obj2B5C[0x6C];
     /* 2BC8 */ s32 unk2BC8;
     /* 2BCC */ void *teamPanel;
-    u8 pad2BD0[0x130];
+    /* 2BD0 */ u8 obj2BD0[0x20];
+    /* 2BF0 */ u8 obj2BF0[0x100];
+    /* 2CF0 */ u8 obj2CF0[0x4];
+    /* 2CF4 */ u8 pad2CF4[0xC];
 } InitialMenu;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
@@ -105,9 +108,9 @@ void *InitialMenu_Create(InitialMenu *self) {
     s32 i;
     KeyboardScreen_Create(self);
     self->vtable = ((u8 *)lbl_1_data_3BF8);
-    ListCursor_Create((u8 *)self + 0x2B5C);
-    PictureList_Create((u8 *)self + 0x2BD0);
-    Picture_Create((u8 *)self + 0x2BF0);
+    ListCursor_Create(((InitialMenu *)self)->obj2B5C);
+    PictureList_Create(((InitialMenu *)self)->obj2BD0);
+    Picture_Create(((InitialMenu *)self)->obj2BF0);
     M2C_FIELD(self, s32 *, 0x2BCC) = 0;
     M2C_FIELD(self, s32 *, 0x2B50) = 0;
     self->unk2B54 = 0;
@@ -118,16 +121,16 @@ void *InitialMenu_Create(InitialMenu *self) {
         s[i] = ((u16 *)&lbl_1_rodata_2C70)[i];
     }
     s[0] = p[0x57] + 0xDC;
-    Text_Copy((u8 *)self + 0x2CF0, s);
+    Text_Copy(((InitialMenu *)self)->obj2CF0, s);
     return self;
 }
 
 /* Frees the initial screen. */
 void *InitialMenu_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        Picture_Destroy((u8 *)arg0 + 0x2BF0, -1);
-        PictureList_Destroy((u8 *)arg0 + 0x2BD0, -1);
-        ListCursor_Destroy((u8 *)arg0 + 0x2B5C, -1);
+        Picture_Destroy(((InitialMenu *)arg0)->obj2BF0, -1);
+        PictureList_Destroy(((InitialMenu *)arg0)->obj2BD0, -1);
+        ListCursor_Destroy(((InitialMenu *)arg0)->obj2B5C, -1);
         KeyboardScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -143,33 +146,33 @@ void InitialMenu_Init(void *arg0) {
 /* Frees the parts of the initial screen when it closes. */
 extern "C" void InitialMenu_Release(void *arg0) {
     u8 *self = (u8 *)arg0;
-    VObjDel41418 *p = *(VObjDel41418 **)(self + 0x2B50);
+    VObjDel41418 *p = ((VObjDel41418 *)((InitialMenu *)self)->cursorFrame);
     if (p != 0) {
         if (p != 0) {
             p->v08(1);
         }
-        *(VObjDel41418 **)(self + 0x2B50) = 0;
+        *(VObjDel41418 **)((u8 *)&((InitialMenu *)self)->cursorFrame) = 0;
     }
-    p = *(VObjDel41418 **)(self + 0x2BCC);
+    p = ((VObjDel41418 *)((InitialMenu *)self)->teamPanel);
     if (p != 0) {
         if (p != 0) {
             p->v08(1);
         }
-        *(VObjDel41418 **)(self + 0x2BCC) = 0;
+        *(VObjDel41418 **)((u8 *)&((InitialMenu *)self)->teamPanel) = 0;
     }
-    p = *(VObjDel41418 **)(self + 0x2B54);
+    p = *(VObjDel41418 **)((u8 *)&((InitialMenu *)self)->unk2B54);
     if (p != 0) {
         if (p != 0) {
             p->v08(1);
         }
-        *(VObjDel41418 **)(self + 0x2B54) = 0;
+        *(VObjDel41418 **)((u8 *)&((InitialMenu *)self)->unk2B54) = 0;
     }
-    p = *(VObjDel41418 **)(self + 0x2B58);
+    p = *(VObjDel41418 **)((u8 *)&((InitialMenu *)self)->unk2B58);
     if (p != 0) {
         if (p != 0) {
             p->v08(1);
         }
-        *(VObjDel41418 **)(self + 0x2B58) = 0;
+        *(VObjDel41418 **)((u8 *)&((InitialMenu *)self)->unk2B58) = 0;
     }
     KeyboardScreen_Release(arg0);
 }
@@ -244,7 +247,7 @@ s32 ListCursor_MoveDown(void *);
 void InitialMenu_UpdateButtons(void * self_) {
     u8 * self = (u8 *)self_;
     if (Input_IsAcceptPressed(0) != 0) {
-        s32 state = ((s32 (*)(s32))ListCursor_GetIndex)((s32)(self + 0x2B5C));
+        s32 state = ((s32 (*)(s32))ListCursor_GetIndex)((s32)(((InitialMenu *)self)->obj2B5C));
         if (state == 0) goto s0;
         if (state == 1) goto s1;
         if (state == 2) goto s2;
@@ -255,10 +258,10 @@ void InitialMenu_UpdateButtons(void * self_) {
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
         goto done;
     s1:
-        if (KeyboardScreen_CompareText((u16 *)(self + 0x2CF0), (u16 *)TextField_GetChars(fn_1_CA6FC(self)), 1) != 0) {
+        if (KeyboardScreen_CompareText((u16 *)(((InitialMenu *)self)->obj2CF0), (u16 *)TextField_GetChars(fn_1_CA6FC(self)), 1) != 0) {
             fn_1_E4000(fn_1_CA6FC(self), self + 0x2CF0);
-            ((s32 (*)(s32, s32))TeamPanel_ShowInitial)((s32)(*(void **)(self + 0x2BCC)), (s32)(*(u16 *)TextField_GetChars(fn_1_CA6FC(self))));
-            M10_41698(self + 0x2BF0, 1);
+            ((s32 (*)(s32, s32))TeamPanel_ShowInitial)((s32)(((InitialMenu *)self)->teamPanel), (s32)(*(u16 *)TextField_GetChars(fn_1_CA6FC(self))));
+            M10_41698(((InitialMenu *)self)->obj2BF0, 1);
             Sound_PlayEffect(Engine_GetSound(), 0x1002);
         } else {
             Sound_PlayEffect(Engine_GetSound(), 0x1003);
@@ -277,30 +280,30 @@ void InitialMenu_UpdateButtons(void * self_) {
     done:;
     } else if (Input_IsCancelPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
-        if (((s32 (*)(s32))ListCursor_GetIndex)((s32)(self + 0x2B5C)) != 2) {
+        if (((s32 (*)(s32))ListCursor_GetIndex)((s32)(((InitialMenu *)self)->obj2B5C)) != 2) {
             ListCursor_SetIndex(self + 0x2B5C, 2);
             FF0_41698(self);
         } else if (FBC_41698(self) != 0) {
             Screen_SetState(self, 7);
         }
     } else if (Input_IsLeftPressed(0) != 0) {
-        if (((s32 (*)(s32))ListCursor_GetIndex)((s32)(self + 0x2B5C)) == 0) {
+        if (((s32 (*)(s32))ListCursor_GetIndex)((s32)(((InitialMenu *)self)->obj2B5C)) == 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
             InitialMenu_SetOnKeyboard(self, 1);
             ((void (*)(void *))Keyboard_GoToLastColumn)(fn_1_CA6F4(self));
         }
     } else if (Input_IsRightPressed(0) != 0) {
-        if (((s32 (*)(s32))ListCursor_GetIndex)((s32)(self + 0x2B5C)) == 0) {
+        if (((s32 (*)(s32))ListCursor_GetIndex)((s32)(((InitialMenu *)self)->obj2B5C)) == 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
             InitialMenu_SetOnKeyboard(self, 1);
             ((void (*)(void *))Keyboard_GoToFirstColumn)(fn_1_CA6F4(self));
         }
     } else if (Input_IsUpPressed(0) != 0) {
-        ListCursor_MoveUp(self + 0x2B5C);
+        ListCursor_MoveUp(((InitialMenu *)self)->obj2B5C);
         FF0_41698(self);
         Sound_PlayEffect(Engine_GetSound(), 0x1004);
     } else if (Input_IsDownPressed(0) != 0) {
-        ListCursor_MoveDown(self + 0x2B5C);
+        ListCursor_MoveDown(((InitialMenu *)self)->obj2B5C);
         FF0_41698(self);
         Sound_PlayEffect(Engine_GetSound(), 0x1004);
     }
@@ -353,7 +356,7 @@ extern "C" void InitialMenu_TypeLetter(InitialMenu *self, s32 arg1) {
 #pragma cplusplus on
 /* Goes back from the keyboard to the side buttons. */
 extern "C" void InitialMenu_LeaveKeyboard(VObj41298 *arg0) {
-    ListCursor_SetIndex((u8 *)arg0 + 0x2B5C, 0);
+    ListCursor_SetIndex(((InitialMenu *)arg0)->obj2B5C, 0);
     arg0->vF0();
     InitialMenu_SetOnKeyboard(arg0, 0);
 }
@@ -389,30 +392,30 @@ void InitialMenu_BuildParts(u8 *p) {
     Math_ClearVec4(&v);
     Layout_LoadPoint(&v, FILE_env_arrange_team_initial, 0x40000070);
     o = (C41BB8 *)Screen_CreatePanel((void *)Screen_GetLayer(p, 5), 0);
-    *(C41BB8 **)(p + 0x2b54) = o;
+    *(C41BB8 **)((u8 *)&((InitialMenu *)p)->unk2B54) = o;
     Pane_SetRoot(o, 0);
-    (*(C41BB8 **)(p + 0x2b54))->m13(F(0x24), F(0x28));
-    Pane_SetPosXY(*(C41BB8 **)(p + 0x2b54), v.x, v.y);
+    (*(C41BB8 **)((u8 *)&((InitialMenu *)p)->unk2B54))->m13(F(0x24), F(0x28));
+    Pane_SetPosXY(*(C41BB8 **)((u8 *)&((InitialMenu *)p)->unk2B54), v.x, v.y);
     Layout_LoadPoint(&v, FILE_env_arrange_team_initial, 0x40000074);
     o = (C41BB8 *)Screen_CreatePanel((void *)Screen_GetLayer(p, 5), 0);
-    *(C41BB8 **)(p + 0x2b58) = o;
+    *(C41BB8 **)((u8 *)&((InitialMenu *)p)->unk2B58) = o;
     Pane_SetRoot(o, 0);
-    (*(C41BB8 **)(p + 0x2b58))->m13(F(0x2c), F(0x30));
-    Pane_SetPosXY(*(C41BB8 **)(p + 0x2b58), v.x, v.y);
-    Panel_SetPalette(*(C41BB8 **)(p + 0x2b58), 3);
+    (*(C41BB8 **)((u8 *)&((InitialMenu *)p)->unk2B58))->m13(F(0x2c), F(0x30));
+    Pane_SetPosXY(*(C41BB8 **)((u8 *)&((InitialMenu *)p)->unk2B58), v.x, v.y);
+    Panel_SetPalette(*(C41BB8 **)((u8 *)&((InitialMenu *)p)->unk2B58), 3);
     Screen_AddPictureGroup(p, FILE_env_arrange_team_initial, 0x400006b8, 0xc);
     Layout_LoadPoint(&v, FILE_env_arrange_team_initial, 0x40000080);
     o = (C41BB8 *)((s32 (*)(s32, s32, s32))TeamPanel_CreateIn)(Screen_GetLayer(p, 0xc), 0, 0);
-    *(C41BB8 **)(p + 0x2bcc) = o;
+    *(C41BB8 **)((u8 *)&((InitialMenu *)p)->teamPanel) = o;
     Pane_SetRoot(o, 0);
-    Pane_SetPosXY(*(C41BB8 **)(p + 0x2bcc), v.x, v.y);
+    Pane_SetPosXY(((C41BB8 *)((InitialMenu *)p)->teamPanel), v.x, v.y);
     KeyboardScreen_BuildParts(p, (void *)Screen_GetLayer(p, 0xb), 1, 1, 0);
     InitialMenu_BuildButtons(p);
     o = (C41BB8 *)CursorFrame_New((void *)Screen_GetLayer(p, 0xb), 6);
-    *(C41BB8 **)(p + 0x2b50) = o;
+    *(C41BB8 **)((u8 *)&((InitialMenu *)p)->cursorFrame) = o;
     Pane_SetRoot(o, 0);
-    CursorFrame_SetSize(*(C41BB8 **)(p + 0x2b50), F(0x34), F(0x38));
-    (*(C41BB8 **)(p + 0x2b50))->m2(0);
+    CursorFrame_SetSize(((C41BB8 *)((InitialMenu *)p)->cursorFrame), F(0x34), F(0x38));
+    (((C41BB8 *)((InitialMenu *)p)->cursorFrame))->m2(0);
 }
 }
 #undef F
@@ -425,7 +428,7 @@ void InitialMenu_Start(InitialMenu *self) {
     TeamPanel_SetInitial(self->teamPanel, p[0x15]);
     TeamPanel_SetInitialColor(self->teamPanel, p[0x1C]);
     TeamPanel_SetCity(self->teamPanel, p[0x16]);
-    fn_1_E4000(fn_1_CA6FC(self), (u8 *)self + 0x2CF0);
+    fn_1_E4000(fn_1_CA6FC(self), ((InitialMenu *)self)->obj2CF0);
     InitialMenu_SetOnKeyboard(self, 0);
     Keyboard_SetLetterSet(fn_1_CA6F4(self), 6);
     fn_1_CC690(fn_1_CA6F4(self), 0);
@@ -441,8 +444,8 @@ extern "C" void InitialMenu_BuildButtons(u8 *arg0) {
     for (i = 0; i < 3; i++) {
         ((V41E48 *)(arg0 + 0x2BD0))->vf10(Picture_AddFromFile(Screen_GetLayer(arg0, 0xB), FILE_env_arrange_team_initial, tbl.a[i], 0));
     }
-    ListCursor_InitLine(arg0 + 0x2B5C, 3, 0, 0);
-    Screen_AttachNode(arg0 + 0x2BF0, (void *)Screen_GetLayer(arg0, 0xB));
+    ListCursor_InitLine(((InitialMenu *)arg0)->obj2B5C, 3, 0, 0);
+    Screen_AttachNode(((InitialMenu *)arg0)->obj2BF0, (void *)Screen_GetLayer(arg0, 0xB));
     Pane_SetRoot(arg0 + 0x2BF0, 0);
     Picture_Load(arg0 + 0x2BF0, FILE_env_arrange_team_initial, 0x400004C0);
     ((V41E48 *)(arg0 + 0x2BF0))->vf10((void *)1);
@@ -455,9 +458,9 @@ void Keyboard_ShowCursors(void *, s32);
 extern "C" void InitialMenu_MoveHighlight(InitialMenu *self) {
     f32 v[2] __attribute__((aligned(16)));
     s32 n;
-    M2C_FIELD(self, VObj41F54 **, 0x2B50)->v10(1);
-    n = ListCursor_GetIndex((u8 *)self + 0x2B5C);
-    Pane_GetWorldPos(v, ((VObj41F54 *)((u8 *)self + 0x2BD0))->v14(n));
+    ((VObj41F54 *)((InitialMenu *)self)->cursorFrame)->v10(1);
+    n = ListCursor_GetIndex(((InitialMenu *)self)->obj2B5C);
+    Pane_GetWorldPos(v, ((VObj41F54 *)(((InitialMenu *)self)->obj2BD0))->v14(n));
     Pane_SetPosXY(self->cursorFrame, v[0], v[1]);
     switch (n) {
     case 0:
@@ -534,6 +537,19 @@ const Tbl2C94 lbl_1_rodata_2C94 = { { 0x400006f4, 0x4000073c, 0x40000478 } };
 extern u32 lbl_1_data_3CF0[32];
 extern u32 lbl_1_data_3D70[32];
 __declspec(section ".rodata") static void *lbl_1_rodata_2CA0[2] = { (void *)lbl_1_data_3CF0, (void *)lbl_1_data_3D70 };
+typedef struct TeamInitial {
+    /* 0000 */ u8 pad0[0x10C];
+    /* 010C */ s32 unk10C;
+    /* 0110 */ u8 obj110[0xC];
+    /* 011C */ s32 unk11C;
+    /* 0120 */ u8 pad120[0x4];
+    /* 0124 */ s16 unk124;
+    /* 0126 */ s16 unk126;
+    /* 0128 */ s16 unk128;
+    /* 012A */ s16 unk12A;
+    /* 012C */ s32 unk12C;
+    /* 0130 */ s32 unk130;
+} TeamInitial;
 /* Creates the letter drawn over a team's mark. */
 void *TeamInitial_Create(void *arg0, s32 n) {
     static Sprite42090 sprite;
@@ -541,9 +557,9 @@ void *TeamInitial_Create(void *arg0, s32 n) {
     Sprite42090 *dst;
 
     Sprite_Create(p);
-    *(s32 *)(p + 0x10C) = n;
+    ((TeamInitial *)p)->unk10C = n;
     *(void **)p = ((u8 *)lbl_1_data_3DF0);
-    *(s32 *)(p + 0x130) = *(s32 *)(p + 0x12C) = 0;
+    ((TeamInitial *)p)->unk130 = ((TeamInitial *)p)->unk12C = 0;
     switch (n) {
     case 0: {
         Sprite42090 t = {0x53505244, 0x1C, 0x40022CA0, 0x40026D20, 0, 0, 0, 0, 0x15, 0x1F};
@@ -574,7 +590,7 @@ void *TeamInitial_Create(void *arg0, s32 n) {
         break;
     }
     }
-    dst = (Sprite42090 *)(p + 0x110);
+    dst = (Sprite42090 *)(((TeamInitial *)p)->obj110);
     dst->id = sprite.id;
     dst->size = sprite.size;
     dst->image = sprite.image;
@@ -605,33 +621,33 @@ void TeamInitial_SetChar(void *arg0, s32 arg1) {
 
 /* Changes the letter drawn over a team's mark. */
 void TeamInitial_SetLetter(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x12C) = arg1;
-    switch (M2C_FIELD(arg0, s32 *, 0x10C)) {
+    ((TeamInitial *)arg0)->unk12C = arg1;
+    switch (((TeamInitial *)arg0)->unk10C) {
     case 0:
-        M2C_FIELD(arg0, s16 *, 0x124) = (arg1 % 12) * M2C_FIELD(arg0, s16 *, 0x128);
-        M2C_FIELD(arg0, s16 *, 0x126) = (arg1 / 12) * M2C_FIELD(arg0, s16 *, 0x12A);
+        ((TeamInitial *)arg0)->unk124 = (arg1 % 12) * ((TeamInitial *)arg0)->unk128;
+        ((TeamInitial *)arg0)->unk126 = (arg1 / 12) * ((TeamInitial *)arg0)->unk12A;
         break;
     case 1:
-        M2C_FIELD(arg0, s16 *, 0x124) = (arg1 % 13) * M2C_FIELD(arg0, s16 *, 0x128);
-        M2C_FIELD(arg0, s16 *, 0x126) = (arg1 / 13) * M2C_FIELD(arg0, s16 *, 0x12A);
+        ((TeamInitial *)arg0)->unk124 = (arg1 % 13) * ((TeamInitial *)arg0)->unk128;
+        ((TeamInitial *)arg0)->unk126 = (arg1 / 13) * ((TeamInitial *)arg0)->unk12A;
         break;
     }
-    Sprite_LoadImage(arg0, FILE_env_arrange_teamflag, (u8 *)arg0 + 0x110);
+    Sprite_LoadImage(arg0, FILE_env_arrange_teamflag, ((TeamInitial *)arg0)->obj110);
 }
 
 /* Changes the colour of the letter drawn over a team's mark. */
 void TeamInitial_SetColor(void *arg0, u32 arg1) {
     struct Tbl423A0 { s32 *v[2]; } t;
     s32 *p;
-    M2C_FIELD(arg0, s32 *, 0x130) = arg1;
+    ((TeamInitial *)arg0)->unk130 = arg1;
     t = *(struct Tbl423A0 *)lbl_1_rodata_2CA0;
-    if ((u32)M2C_FIELD(arg0, s32 *, 0x10C) <= 1) {
-        p = t.v[M2C_FIELD(arg0, s32 *, 0x10C)];
+    if ((u32)((TeamInitial *)arg0)->unk10C <= 1) {
+        p = t.v[((TeamInitial *)arg0)->unk10C];
     } else {
         p = 0;
     }
-    M2C_FIELD(arg0, s32 *, 0x11C) = p[M2C_FIELD(arg0, s32 *, 0x130)];
-    Sprite_LoadImage(arg0, FILE_env_arrange_teamflag, (u8 *)arg0 + 0x110);
+    ((TeamInitial *)arg0)->unk11C = p[((TeamInitial *)arg0)->unk130];
+    Sprite_LoadImage(arg0, FILE_env_arrange_teamflag, ((TeamInitial *)arg0)->obj110);
 }
 
 void *TeamInitial_Create(void *, s32);

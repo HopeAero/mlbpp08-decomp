@@ -21,15 +21,21 @@
 
 /* Team Flag: 0x410 bytes. */
 typedef struct TeamFlag {
-    u8 pad0[0xE0];
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ s32 unkDC;
     /* 0E0 */ u8 unkE0;
-    u8 padE1[0x10F];
+    /* 00E1 */ u8 padE1[0xF];
+    /* 00F0 */ u8 objF0[0x100];
     /* 1F0 */ s32 unk1F0;
     /* 1F4 */ void *unk1F4;
-    u8 pad1F8[0x108];
+    /* 01F8 */ s32 unk1F8;
+    /* 01FC */ u8 pad1FC[0x4];
+    /* 0200 */ u8 obj200[0x100];
     /* 300 */ void *teamInitial;
     /* 304 */ void *teamLogo;
-    u8 pad308[0x108];
+    /* 0308 */ u8 pad308[0x8];
+    /* 0310 */ u8 obj310[0x4];
+    /* 0314 */ u8 pad314[0xFC];
 } TeamFlag;
 
 extern void* lbl_1_data_4CD0[16];
@@ -45,14 +51,14 @@ void TeamFlag_SetMode(void *, s32);
 /* Prepares the flag of a team, empty. */
 void* TeamFlag_Create(void* arg0, s32 arg1) {
     Pane_Create(arg0);
-    *((u8*)arg0 + 0xE0) = arg1;
+    *((u8 *)&((TeamFlag *)arg0)->unkE0) = arg1;
     *(void***)arg0 = lbl_1_data_4CD0;
-    Picture_Create((u8*)arg0 + 0xF0);
-    *(s32*)((u8*)arg0 + 0x1F8) = 0;
-    Picture_Create((u8*)arg0 + 0x200);
-    *(s32*)((u8*)arg0 + 0x300) = 0;
-    *(s32*)((u8*)arg0 + 0x304) = 0;
-    Picture_Create((u8*)arg0 + 0x310);
+    Picture_Create(((TeamFlag *)arg0)->objF0);
+    ((TeamFlag *)arg0)->unk1F8 = 0;
+    Picture_Create(((TeamFlag *)arg0)->obj200);
+    *(s32*)((u8 *)&((TeamFlag *)arg0)->teamInitial) = 0;
+    *(s32*)((u8 *)&((TeamFlag *)arg0)->teamLogo) = 0;
+    Picture_Create(((TeamFlag *)arg0)->obj310);
     return arg0;
 }
 
@@ -60,24 +66,24 @@ void* TeamFlag_Create(void* arg0, s32 arg1) {
 /* Frees the flag of a team. */
 extern "C" void *TeamFlag_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VObj532A4 *p = *(VObj532A4 **)(arg0 + 0x300);
+        VObj532A4 *p = ((VObj532A4 *)((TeamFlag *)arg0)->teamInitial);
         *(void ***)arg0 = lbl_1_data_4CD0;
         if (p != 0) {
             if (p != 0) {
                 p->vf08(1);
             }
-            *(VObj532A4 **)(arg0 + 0x300) = 0;
+            *(VObj532A4 **)((u8 *)&((TeamFlag *)arg0)->teamInitial) = 0;
         }
-        p = *(VObj532A4 **)(arg0 + 0x304);
+        p = ((VObj532A4 *)((TeamFlag *)arg0)->teamLogo);
         if (p != 0) {
             if (p != 0) {
                 p->vf08(1);
             }
-            *(VObj532A4 **)(arg0 + 0x304) = 0;
+            *(VObj532A4 **)((u8 *)&((TeamFlag *)arg0)->teamLogo) = 0;
         }
-        Picture_Destroy(arg0 + 0x310, -1);
-        Picture_Destroy(arg0 + 0x200, -1);
-        Picture_Destroy(arg0 + 0xF0, -1);
+        Picture_Destroy(((TeamFlag *)arg0)->obj310, -1);
+        Picture_Destroy(((TeamFlag *)arg0)->obj200, -1);
+        Picture_Destroy(((TeamFlag *)arg0)->objF0, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -121,21 +127,21 @@ extern "C" void TeamFlag_Build(TeamFlag *self) {
     f32 v[4] __attribute__((aligned(16)));
     Math_ClearVec4(v);
     self->unk1F0 = 1;
-    self->unk1F4 = (u8 *)self + 0x1F8;
-    Screen_AttachNode((u8 *)self + 0xF0, (u8 *)self);
-    Pane_SetRoot((u8 *)self + 0xF0, 0);
-    Picture_Load((u8 *)self + 0xF0, FILE_env_arrange_teamflag, 0x40020950);
-    Picture_SetPalettes((u8 *)self + 0xF0, (u8 *)self + 0x1F0);
-    Screen_AttachNode((u8 *)self + 0x200, (u8 *)self);
-    Pane_SetRoot((u8 *)self + 0x200, 0);
-    Picture_Load((u8 *)self + 0x200, FILE_env_arrange_teamflag, 0x4002087C);
+    self->unk1F4 = (u8 *)&((TeamFlag *)self)->unk1F8;
+    Screen_AttachNode(((TeamFlag *)self)->objF0, (u8 *)self);
+    Pane_SetRoot(((TeamFlag *)self)->objF0, 0);
+    Picture_Load(((TeamFlag *)self)->objF0, FILE_env_arrange_teamflag, 0x40020950);
+    Picture_SetPalettes(((TeamFlag *)self)->objF0, (u8 *)&((TeamFlag *)self)->unk1F0);
+    Screen_AttachNode(((TeamFlag *)self)->obj200, (u8 *)self);
+    Pane_SetRoot(((TeamFlag *)self)->obj200, 0);
+    Picture_Load(((TeamFlag *)self)->obj200, FILE_env_arrange_teamflag, 0x4002087C);
     self->teamInitial = TeamInitial_CreateIn((u8 *)self, 1);
     Pane_SetRoot(self->teamInitial, 0);
     Layout_LoadPoint(v, FILE_env_arrange_teamflag, 0x4001FAD0);
     Pane_SetPos(self->teamInitial, v);
-    Screen_AttachNode((u8 *)self + 0x310, (u8 *)self);
-    Pane_SetRoot((u8 *)self + 0x310, 0);
-    Picture_Load((u8 *)self + 0x310, FILE_env_team_logo_bg, 0x40008D74);
+    Screen_AttachNode(((TeamFlag *)self)->obj310, (u8 *)self);
+    Pane_SetRoot(((TeamFlag *)self)->obj310, 0);
+    Picture_Load(((TeamFlag *)self)->obj310, FILE_env_team_logo_bg, 0x40008D74);
     if (self->unkE0 != 0) {
         self->teamLogo = TeamLogo_CreateOtherIn((u8 *)self);
     } else {
@@ -219,21 +225,21 @@ extern "C" s32 TeamFlag_GetMode(void *);
 /* Chooses whether the flag shows the cap with the initial or the MLB logo. */
 extern "C" void TeamFlag_SetMode(void *arg0, s32 arg1) {
     u8 *a = (u8 *)arg0;
-    *(s32 *)(a + 0xDC) = arg1;
+    ((TeamFlag *)a)->unkDC = arg1;
     switch (TeamFlag_GetMode(arg0)) {
     case 0:
-        ((VObj52164 *)(a + 0xF0))->vf10(1);
-        ((VObj52164 *)(a + 0x200))->vf10(1);
-        (*(VObj52164 **)(a + 0x300))->vf10(1);
-        (*(VObj52164 **)(a + 0x304))->vf10(0);
-        ((VObj52164 *)(a + 0x310))->vf10(0);
+        ((VObj52164 *)(((TeamFlag *)a)->objF0))->vf10(1);
+        ((VObj52164 *)(((TeamFlag *)a)->obj200))->vf10(1);
+        (((VObj52164 *)((TeamFlag *)a)->teamInitial))->vf10(1);
+        (((VObj52164 *)((TeamFlag *)a)->teamLogo))->vf10(0);
+        ((VObj52164 *)(((TeamFlag *)a)->obj310))->vf10(0);
         break;
     case 1:
-        ((VObj52164 *)(a + 0xF0))->vf10(0);
-        ((VObj52164 *)(a + 0x200))->vf10(0);
-        (*(VObj52164 **)(a + 0x300))->vf10(0);
-        (*(VObj52164 **)(a + 0x304))->vf10(1);
-        ((VObj52164 *)(a + 0x310))->vf10(1);
+        ((VObj52164 *)(((TeamFlag *)a)->objF0))->vf10(0);
+        ((VObj52164 *)(((TeamFlag *)a)->obj200))->vf10(0);
+        (((VObj52164 *)((TeamFlag *)a)->teamInitial))->vf10(0);
+        (((VObj52164 *)((TeamFlag *)a)->teamLogo))->vf10(1);
+        ((VObj52164 *)(((TeamFlag *)a)->obj310))->vf10(1);
         break;
     }
 }
@@ -244,7 +250,7 @@ extern "C" void TeamFlag_SetMode(void *arg0, s32 arg1) {
 
 /* Tells whether the flag shows the cap or the MLB logo. */
 s32 TeamFlag_GetMode(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xDC);
+    return ((TeamFlag *)arg0)->unkDC;
 }
 
 /* Creates the Home Stadium screen for the scene manager. */

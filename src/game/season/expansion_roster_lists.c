@@ -25,10 +25,12 @@ typedef struct ExpansionCountryList {
     /* 004 */ s32 unk4;
     /* 008 */ s32 unk8;
     /* 00C */ s32 unkC;
-    u8 pad10[0x4];
+    /* 0010 */ u8 obj10[0x4];
     /* 014 */ void *unk14;
     /* 018 */ void *unk18;
     u8 pad1C[0xF0];
+    /* 010C */ u8 pad10C[0x10];
+    /* 011C */ u32 unk11C;
 } ExpansionCountryList;
 
 /* Expansion Grade List: 0x10C bytes. */
@@ -37,10 +39,12 @@ typedef struct ExpansionGradeList {
     /* 004 */ s32 unk4;
     /* 008 */ s32 unk8;
     /* 00C */ s32 unkC;
-    u8 pad10[0x4];
+    /* 0010 */ u8 obj10[0x4];
     /* 014 */ void *unk14;
     /* 018 */ void *unk18;
     u8 pad1C[0xF0];
+    /* 010C */ u8 pad10C[0x10];
+    /* 011C */ u32 unk11C;
 } ExpansionGradeList;
 
 /* Expansion Position List: 0x8C bytes. */
@@ -49,10 +53,12 @@ typedef struct ExpansionPositionList {
     /* 04 */ s32 unk4;
     /* 08 */ s32 unk8;
     /* 0C */ s32 unkC;
-    u8 pad10[0x4];
+    /* 0010 */ u8 obj10[0x4];
     /* 14 */ void *unk14;
     /* 18 */ void *unk18;
     u8 pad1C[0x70];
+    /* 008C */ u8 pad8C[0x10];
+    /* 009C */ u32 unk9C;
 } ExpansionPositionList;
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
@@ -1125,7 +1131,7 @@ void *ExpansionCountryList_Init(void *);
 extern void *lbl_1_data_15E04C[];
 
 void *ExpansionCountryList_Create(void *arg0) {
-    M2C_FIELD(arg0, u32 *, 0x11C) = (u32)((u8 *)lbl_1_data_15E04C);
+    ((ExpansionCountryList *)arg0)->unk11C = (u32)((u8 *)lbl_1_data_15E04C);
     ExpansionCountryList_Init(arg0);
     return arg0;
 }
@@ -1144,7 +1150,7 @@ void *ExpansionCountryList_Destroy(register void *arg0, s32 arg1) {
 void *ExpansionGradeList_Init(void *);
 extern void *lbl_1_data_15E040[];
 void *ExpansionGradeList_Create(void *arg0) {
-    M2C_FIELD(arg0, u32 *, 0x11C) = (u32)((u8 *)lbl_1_data_15E040);
+    ((ExpansionGradeList *)arg0)->unk11C = (u32)((u8 *)lbl_1_data_15E040);
     ExpansionGradeList_Init(arg0);
     return arg0;
 }
@@ -1163,7 +1169,7 @@ void *ExpansionGradeList_Destroy(register void *arg0, s32 arg1) {
 void *ExpansionPositionList_Init(void *);
 extern void *lbl_1_data_15E034[];
 void *ExpansionPositionList_Create(void *arg0) {
-    M2C_FIELD(arg0, u32 *, 0x9C) = (u32)((u8 *)lbl_1_data_15E034);
+    ((ExpansionPositionList *)arg0)->unk9C = (u32)((u8 *)lbl_1_data_15E034);
     ExpansionPositionList_Init(arg0);
     return arg0;
 }
@@ -1406,7 +1412,7 @@ void *ExpansionPositionList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    ExpansionPositionList_InitBlock((char *)arg0 + 0x10);
+    ExpansionPositionList_InitBlock(((ExpansionPositionList *)arg0)->obj10);
     return arg0;
 }
 
@@ -1416,16 +1422,16 @@ void *ExpansionPositionList_Free(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_15E064);
         ExpansionPositionList_Clear(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        ExpansionPositionList_DestroyBlock((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((ExpansionPositionList *)arg0)->unk18) + 4) = 0;
+        *(int *)((u8 *)&((ExpansionPositionList *)arg0)->unk18) = 0;
+        ExpansionPositionList_DestroyBlock(((ExpansionPositionList *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
 }
 
 int ExpansionPositionList_Append(void *arg0, void *arg1) {
-    ExpansionPositionList_CopyEntry(*(char **)((char *)arg0 + 0x18) + ((ExpansionPositionList *)arg0)->unkC * 2 + 0xc, arg1);
+    ExpansionPositionList_CopyEntry(((char *)((ExpansionPositionList *)arg0)->unk18) + ((ExpansionPositionList *)arg0)->unkC * 2 + 0xc, arg1);
     ((ExpansionPositionList *)arg0)->unk4 += 1;
     if (++((ExpansionPositionList *)arg0)->unkC >= 0x40) {
         ExpansionPositionList_AddBlock(arg0);
@@ -1468,14 +1474,14 @@ int ExpansionPositionList_GetCount(int* arg0) { return arg0[1]; }
 #pragma cplusplus on
 extern "C" int ExpansionPositionList_Clear(void *arg0) {
     VObj676B78 *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(VObj676B78 **)((char *)arg0 + 0x14);
+    *(s32 *)(((char *)((ExpansionPositionList *)arg0)->unk18) + 4) = 0;
+    *(s32 *)((u8 *)&((ExpansionPositionList *)arg0)->unk18) = 0;
+    p = ((VObj676B78 *)((ExpansionPositionList *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    ((ExpansionPositionList *)arg0)->unk18 = (char *)arg0 + 0x10;
-    ((ExpansionPositionList *)arg0)->unk14 = (char *)arg0 + 0x10;
+    ((ExpansionPositionList *)arg0)->unk18 = ((ExpansionPositionList *)arg0)->obj10;
+    ((ExpansionPositionList *)arg0)->unk14 = ((ExpansionPositionList *)arg0)->obj10;
     ((ExpansionPositionList *)arg0)->unk4 = 0;
     ((ExpansionPositionList *)arg0)->unk8 = 1;
     ((ExpansionPositionList *)arg0)->unkC = 0;
@@ -1496,7 +1502,7 @@ int ExpansionPositionList_AddBlock(void *arg0) {
         return 0;
     }
     *(void **)((char *)node + 8) = ((ExpansionPositionList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
+    *(void **)((char *)node + 4) = ((ExpansionPositionList *)arg0)->obj10;
     *(void **)((char *)((ExpansionPositionList *)arg0)->unk18 + 4) = node;
     ((ExpansionPositionList *)arg0)->unk18 = node;
     ((ExpansionPositionList *)arg0)->unk8 += 1;
@@ -1511,8 +1517,8 @@ struct ListNode684704 {
     ListNode684704 *prev;
 };
 extern "C" int ExpansionPositionList_DropLastBlock(void *arg0) {
-    ListNode684704 *node = *(ListNode684704 **)((char *)arg0 + 0x18);
-    if ((void *)node == (char *)arg0 + 0x10) {
+    ListNode684704 *node = ((ListNode684704 *)((ExpansionPositionList *)arg0)->unk18);
+    if ((void *)node == ((ExpansionPositionList *)arg0)->obj10) {
         return 0;
     }
     node->prev->next = node->next;
@@ -1534,7 +1540,7 @@ void *ExpansionGradeList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    ExpansionGradeList_InitBlock((char *)arg0 + 0x10);
+    ExpansionGradeList_InitBlock(((ExpansionGradeList *)arg0)->obj10);
     return arg0;
 }
 
@@ -1544,9 +1550,9 @@ void *ExpansionGradeList_Free(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_15E07C);
         ExpansionGradeList_Clear(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        ExpansionGradeList_DestroyBlock((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((ExpansionGradeList *)arg0)->unk18) + 4) = 0;
+        *(int *)((u8 *)&((ExpansionGradeList *)arg0)->unk18) = 0;
+        ExpansionGradeList_DestroyBlock(((ExpansionGradeList *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -1602,14 +1608,14 @@ int ExpansionGradeList_GetCount(int* arg0) { return arg0[1]; }
 #pragma cplusplus on
 extern "C" int ExpansionGradeList_Clear(void *arg0) {
     VObj676B78 *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(VObj676B78 **)((char *)arg0 + 0x14);
+    *(s32 *)(((char *)((ExpansionGradeList *)arg0)->unk18) + 4) = 0;
+    *(s32 *)((u8 *)&((ExpansionGradeList *)arg0)->unk18) = 0;
+    p = ((VObj676B78 *)((ExpansionGradeList *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    ((ExpansionGradeList *)arg0)->unk18 = (char *)arg0 + 0x10;
-    ((ExpansionGradeList *)arg0)->unk14 = (char *)arg0 + 0x10;
+    ((ExpansionGradeList *)arg0)->unk18 = ((ExpansionGradeList *)arg0)->obj10;
+    ((ExpansionGradeList *)arg0)->unk14 = ((ExpansionGradeList *)arg0)->obj10;
     ((ExpansionGradeList *)arg0)->unk4 = 0;
     ((ExpansionGradeList *)arg0)->unk8 = 1;
     ((ExpansionGradeList *)arg0)->unkC = 0;
@@ -1626,7 +1632,7 @@ int ExpansionGradeList_AddBlock(void *arg0) {
         return 0;
     }
     *(void **)((char *)node + 8) = ((ExpansionGradeList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
+    *(void **)((char *)node + 4) = ((ExpansionGradeList *)arg0)->obj10;
     *(void **)((char *)((ExpansionGradeList *)arg0)->unk18 + 4) = node;
     ((ExpansionGradeList *)arg0)->unk18 = node;
     ((ExpansionGradeList *)arg0)->unk8 += 1;
@@ -1636,8 +1642,8 @@ int ExpansionGradeList_AddBlock(void *arg0) {
 
 #pragma cplusplus on
 extern "C" int ExpansionGradeList_DropLastBlock(void *arg0) {
-    ListNode684704 *node = *(ListNode684704 **)((char *)arg0 + 0x18);
-    if ((void *)node == (char *)arg0 + 0x10) {
+    ListNode684704 *node = ((ListNode684704 *)((ExpansionGradeList *)arg0)->unk18);
+    if ((void *)node == ((ExpansionGradeList *)arg0)->obj10) {
         return 0;
     }
     node->prev->next = node->next;
@@ -1661,7 +1667,7 @@ void *ExpansionCountryList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    ExpansionCountryList_InitBlock((char *)arg0 + 0x10);
+    ExpansionCountryList_InitBlock(((ExpansionCountryList *)arg0)->obj10);
     return arg0;
 }
 
@@ -1671,9 +1677,9 @@ void *ExpansionCountryList_Free(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_15E094);
         ExpansionCountryList_Clear(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        ExpansionCountryList_DestroyBlock((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((ExpansionCountryList *)arg0)->unk18) + 4) = 0;
+        *(int *)((u8 *)&((ExpansionCountryList *)arg0)->unk18) = 0;
+        ExpansionCountryList_DestroyBlock(((ExpansionCountryList *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -1728,14 +1734,14 @@ int ExpansionCountryList_GetCount(int* arg0) { return arg0[1]; }
 #pragma cplusplus on
 extern "C" int ExpansionCountryList_Clear(void *arg0) {
     VObj676B78 *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(VObj676B78 **)((char *)arg0 + 0x14);
+    *(s32 *)(((char *)((ExpansionCountryList *)arg0)->unk18) + 4) = 0;
+    *(s32 *)((u8 *)&((ExpansionCountryList *)arg0)->unk18) = 0;
+    p = ((VObj676B78 *)((ExpansionCountryList *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    ((ExpansionCountryList *)arg0)->unk18 = (char *)arg0 + 0x10;
-    ((ExpansionCountryList *)arg0)->unk14 = (char *)arg0 + 0x10;
+    ((ExpansionCountryList *)arg0)->unk18 = ((ExpansionCountryList *)arg0)->obj10;
+    ((ExpansionCountryList *)arg0)->unk14 = ((ExpansionCountryList *)arg0)->obj10;
     ((ExpansionCountryList *)arg0)->unk4 = 0;
     ((ExpansionCountryList *)arg0)->unk8 = 1;
     ((ExpansionCountryList *)arg0)->unkC = 0;
@@ -1752,7 +1758,7 @@ int ExpansionCountryList_AddBlock(void *arg0) {
         return 0;
     }
     *(void **)((char *)node + 8) = ((ExpansionCountryList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
+    *(void **)((char *)node + 4) = ((ExpansionCountryList *)arg0)->obj10;
     *(void **)((char *)((ExpansionCountryList *)arg0)->unk18 + 4) = node;
     ((ExpansionCountryList *)arg0)->unk18 = node;
     ((ExpansionCountryList *)arg0)->unk8 += 1;
@@ -1762,8 +1768,8 @@ int ExpansionCountryList_AddBlock(void *arg0) {
 
 #pragma cplusplus on
 extern "C" int ExpansionCountryList_DropLastBlock(void *arg0) {
-    DCF0Obj *node = *(DCF0Obj **)((char *)arg0 + 0x18);
-    if ((void *)node == (char *)arg0 + 0x10) {
+    DCF0Obj *node = ((DCF0Obj *)((ExpansionCountryList *)arg0)->unk18);
+    if ((void *)node == ((ExpansionCountryList *)arg0)->obj10) {
         return 0;
     }
     node->prev->next = node->next;
@@ -1790,13 +1796,13 @@ void *ExpansionCountryList_InitBlock(void *arg0) {
 #pragma cplusplus on
 extern "C" void *ExpansionCountryList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VObj676B78 *obj = *(VObj676B78 **)((char *)arg0 + 4);
+        VObj676B78 *obj = *(VObj676B78 **)((u8 *)&((ExpansionCountryList *)arg0)->unk4);
         *(void **)arg0 = ((u32 *)lbl_1_data_15E0A0);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(VObj676B78 **)((char *)arg0 + 4) = 0;
+            *(VObj676B78 **)((u8 *)&((ExpansionCountryList *)arg0)->unk4) = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1815,13 +1821,13 @@ void *ExpansionGradeList_InitBlock(void *arg0) {
 #pragma cplusplus on
 extern "C" void *ExpansionGradeList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VObj676B78 *obj = *(VObj676B78 **)((char *)arg0 + 4);
+        VObj676B78 *obj = *(VObj676B78 **)((u8 *)&((ExpansionGradeList *)arg0)->unk4);
         *(void **)arg0 = ((u32 *)lbl_1_data_15E088);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(VObj676B78 **)((char *)arg0 + 4) = 0;
+            *(VObj676B78 **)((u8 *)&((ExpansionGradeList *)arg0)->unk4) = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1846,13 +1852,13 @@ void *ExpansionPositionList_InitBlock(void *arg0) {
 #pragma cplusplus on
 extern "C" void *ExpansionPositionList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VObj676B78 *obj = *(VObj676B78 **)((char *)arg0 + 4);
+        VObj676B78 *obj = *(VObj676B78 **)((u8 *)&((ExpansionPositionList *)arg0)->unk4);
         *(void **)arg0 = ((u32 *)lbl_1_data_15E070);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(VObj676B78 **)((char *)arg0 + 4) = 0;
+            *(VObj676B78 **)((u8 *)&((ExpansionPositionList *)arg0)->unk4) = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }

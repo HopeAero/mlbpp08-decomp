@@ -38,7 +38,11 @@ typedef struct LineupColumn {
     /* 0DC */ s32 unkDC;
     /* 0E0 */ s32 unkE0;
     /* 0E4 */ s32 unkE4;
-    u8 padE8[0x2D8];
+    /* 00E8 */ u8 padE8[0x8];
+    /* 00F0 */ u8 objF0[0x100];
+    /* 01F0 */ u8 obj1F0[0x100];
+    /* 02F0 */ u8 obj2F0[0x4];
+    /* 02F4 */ u8 pad2F4[0xCC];
 } LineupColumn;
 typedef struct {
     void *number;
@@ -920,9 +924,9 @@ void *LineupColumn_Create(void *arg0) {
     LineupColumn *self = (LineupColumn *)arg0;
     Pane_Create(self);
     self->vtable = ((u8 *)lbl_1_data_612E0);
-    Picture_Create((u8 *)self + 0xF0);
-    Picture_Create((u8 *)self + 0x1F0);
-    __construct_array((u8 *)self + 0x2F0, LineupColumnRow_Create, LineupColumnRow_Destroy, 0x14, 0xA);
+    Picture_Create(((LineupColumn *)self)->objF0);
+    Picture_Create(((LineupColumn *)self)->obj1F0);
+    __construct_array(((LineupColumn *)self)->obj2F0, LineupColumnRow_Create, LineupColumnRow_Destroy, 0x14, 0xA);
     self->unkE0 = 0;
     self->unkE4 = 0;
     self->unkDC = 0;
@@ -950,26 +954,33 @@ s32 LineupColumnRow_Destroy(s32 arg0, int arg1) {
     return arg0;
 }
 
+typedef struct LineupColumnRow {
+    /* 0000 */ void *unk0;
+    /* 0004 */ void *unk4;
+    /* 0008 */ void *unk8;
+    /* 000C */ void *unkC;
+    /* 0010 */ void *unk10;
+} LineupColumnRow;
 #pragma cplusplus on
 extern "C" void LineupColumnRow_Clear(void *arg0) {
-    if (M2C_FIELD(arg0, VObj231348 **, 0) != 0) {
-        delete M2C_FIELD(arg0, VObj231348 **, 0);
+    if (((VObj231348 *)((LineupColumnRow *)arg0)->unk0) != 0) {
+        delete ((VObj231348 *)((LineupColumnRow *)arg0)->unk0);
         M2C_FIELD(arg0, VObj231348 **, 0) = 0;
     }
-    if (M2C_FIELD(arg0, VObj231348 **, 4) != 0) {
-        delete M2C_FIELD(arg0, VObj231348 **, 4);
+    if (((VObj231348 *)((LineupColumnRow *)arg0)->unk4) != 0) {
+        delete ((VObj231348 *)((LineupColumnRow *)arg0)->unk4);
         M2C_FIELD(arg0, VObj231348 **, 4) = 0;
     }
-    if (M2C_FIELD(arg0, VObj231348 **, 8) != 0) {
-        delete M2C_FIELD(arg0, VObj231348 **, 8);
+    if (((VObj231348 *)((LineupColumnRow *)arg0)->unk8) != 0) {
+        delete ((VObj231348 *)((LineupColumnRow *)arg0)->unk8);
         M2C_FIELD(arg0, VObj231348 **, 8) = 0;
     }
-    if (M2C_FIELD(arg0, VObj231348 **, 0xC) != 0) {
-        delete M2C_FIELD(arg0, VObj231348 **, 0xC);
+    if (((VObj231348 *)((LineupColumnRow *)arg0)->unkC) != 0) {
+        delete ((VObj231348 *)((LineupColumnRow *)arg0)->unkC);
         M2C_FIELD(arg0, VObj231348 **, 0xC) = 0;
     }
-    if (M2C_FIELD(arg0, VObj231348 **, 0x10) != 0) {
-        delete M2C_FIELD(arg0, VObj231348 **, 0x10);
+    if (((VObj231348 *)((LineupColumnRow *)arg0)->unk10) != 0) {
+        delete ((VObj231348 *)((LineupColumnRow *)arg0)->unk10);
         M2C_FIELD(arg0, VObj231348 **, 0x10) = 0;
     }
 }
@@ -980,20 +991,20 @@ extern "C" void *LineupColumn_Destroy(u8 *arg0, s32 arg1) {
     s32 i;
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_612E0);
-        if (*(VObj231348 **)(arg0 + 0xE0) != 0) {
-            delete *(VObj231348 **)(arg0 + 0xE0);
-            *(VObj231348 **)(arg0 + 0xE0) = 0;
+        if (*(VObj231348 **)((u8 *)&((LineupColumn *)arg0)->unkE0) != 0) {
+            delete *(VObj231348 **)((u8 *)&((LineupColumn *)arg0)->unkE0);
+            *(VObj231348 **)((u8 *)&((LineupColumn *)arg0)->unkE0) = 0;
         }
-        if (*(VObj231348 **)(arg0 + 0xE4) != 0) {
-            delete *(VObj231348 **)(arg0 + 0xE4);
-            *(VObj231348 **)(arg0 + 0xE4) = 0;
+        if (*(VObj231348 **)((u8 *)&((LineupColumn *)arg0)->unkE4) != 0) {
+            delete *(VObj231348 **)((u8 *)&((LineupColumn *)arg0)->unkE4);
+            *(VObj231348 **)((u8 *)&((LineupColumn *)arg0)->unkE4) = 0;
         }
         for (i = 0, off = 0; i < 10; i++, off += 0x14) {
             LineupColumnRow_Clear(arg0 + off + 0x2F0);
         }
-        __destroy_arr(arg0 + 0x2F0, (void *)LineupColumnRow_Destroy, 0x14, 0xA);
-        Picture_Destroy(arg0 + 0x1F0, -1);
-        Picture_Destroy(arg0 + 0xF0, -1);
+        __destroy_arr(((LineupColumn *)arg0)->obj2F0, (void *)LineupColumnRow_Destroy, 0x14, 0xA);
+        Picture_Destroy(((LineupColumn *)arg0)->obj1F0, -1);
+        Picture_Destroy(((LineupColumn *)arg0)->objF0, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);

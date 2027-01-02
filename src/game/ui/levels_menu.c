@@ -628,11 +628,19 @@ void CursorFrameHolder_InitNull(void *arg0) {
     CursorFrameHolder_Init(arg0, 0);
 }
 
+typedef struct LevelList {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ u8 obj4[0x4];
+    /* 0008 */ int unk8;
+    /* 000C */ int unkC;
+    /* 0010 */ u8 pad10[0xC];
+    /* 001C */ int unk1C;
+} LevelList;
 /* Initializes an empty player list for a roster level column. */
 void *LevelList_Create(void *arg0) {
     *(void **)arg0 = ((u8 *)lbl_1_data_1466E0);
-    LevelListSentinel_Create((char *)arg0 + 4);
-    *(int *)((char *)arg0 + 0x1c) = 0;
+    LevelListSentinel_Create(((LevelList *)arg0)->obj4);
+    ((LevelList *)arg0)->unk1C = 0;
     return arg0;
 }
 
@@ -671,9 +679,9 @@ void *LevelList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_1466E0);
         LevelList_Clear(arg0);
-        *(int *)((char *)arg0 + 8) = 0;
-        *(int *)((char *)arg0 + 0xc) = 0;
-        LevelListSentinel_Destroy((char *)arg0 + 4, -1);
+        ((LevelList *)arg0)->unk8 = 0;
+        ((LevelList *)arg0)->unkC = 0;
+        LevelListSentinel_Destroy(((LevelList *)arg0)->obj4, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -695,7 +703,7 @@ void LevelList_Clear(void *arg0) {
 /* Removes and deletes the last player node from a roster level list. */
 extern "C" void LevelList_PopBack(void *arg0) {
     s32 *list = (s32 *)arg0;
-    u8 *sentinel = (u8 *)list + 4;
+    u8 *sentinel = ((LevelList *)list)->obj4;
     u8 *node = (u8 *)list[2];
     *(u8 **)(*(u8 **)(node + 4) + 8) = sentinel;
     list[2] = *(s32 *)(list[2] + 4);
@@ -1476,7 +1484,7 @@ extern "C" void LevelsMenu_UpdateButtons(void *arg0) {
 
 /* Gets the number of players currently in a roster level list. */
 s32 LevelList_GetCount(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x1C);
+    return ((s32)((LevelList *)arg0)->unk1C);
 }
 
 #pragma cplusplus on

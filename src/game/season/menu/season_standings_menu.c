@@ -31,16 +31,41 @@
 
 /* Season Standings Menu: 0x7860 bytes. */
 typedef struct SeasonStandingsMenu {
-    u8 pad0[0x2BAC];
+    /* 0000 */ u8 pad0[0x2B98];
+    /* 2B98 */ u8 obj2B98[0x14];
     /* 2BAC */ void *userTeam;
     /* 2BB0 */ s32 unk2BB0;
     /* 2BB4 */ s32 unk2BB4;
     /* 2BB8 */ s32 unk2BB8;
     /* 2BBC */ s32 unk2BBC;
     /* 2BC0 */ s32 unk2BC0;
-    u8 pad2BC4[0x4AB4];
+    /* 2BC4 */ u8 pad2BC4[0x30];
+    /* 2BF4 */ u8 obj2BF4[0x48C0];
+    /* 74B4 */ void *unk74B4;
+    /* 74B8 */ u8 obj74B8[0x1C];
+    /* 74D4 */ u8 obj74D4[0x1C];
+    /* 74F0 */ u8 obj74F0[0xA8];
+    /* 7598 */ u8 obj7598[0xA8];
+    /* 7640 */ u8 obj7640[0x1C];
+    /* 765C */ u8 obj765C[0x1C];
     /* 7678 */ void *unk7678;
-    u8 pad767C[0x1E4];
+    /* 767C */ void *unk767C;
+    /* 7680 */ void *unk7680;
+    /* 7684 */ void *unk7684;
+    /* 7688 */ void *unk7688;
+    /* 768C */ void *unk768C;
+    /* 7690 */ u8 pad7690[0x14];
+    /* 76A4 */ void *unk76A4;
+    /* 76A8 */ u8 pad76A8[0x14];
+    /* 76BC */ void *unk76BC;
+    /* 76C0 */ u8 pad76C0[0x18];
+    /* 76D8 */ void *unk76D8;
+    /* 76DC */ u8 pad76DC[0x18];
+    /* 76F4 */ u8 obj76F4[0xA8];
+    /* 779C */ u8 obj779C[0xA8];
+    /* 7844 */ u8 obj7844[0x8];
+    /* 784C */ u8 obj784C[0x4];
+    /* 7850 */ u8 pad7850[0x10];
 } SeasonStandingsMenu;
 #pragma cplusplus on
 extern "C" s32 Input_IsAcceptPressed(s32);
@@ -224,33 +249,33 @@ void *SeasonStandingsMenu_Create(void *arg0) {
     p[0x2BB8 / 4] = 0;
     p[0x2BBC / 4] = -1;
     p[0x2BC0 / 4] = 0;
-    __construct_array((u8 *)arg0 + 0x2BF4, TeamFigureList_Create, TeamFigureList_Destroy, 0xC20, 6);
+    __construct_array(((SeasonStandingsMenu *)arg0)->obj2BF4, TeamFigureList_Create, TeamFigureList_Destroy, 0xC20, 6);
     p[0x74B4 / 4] = 0;
     p[0x7678 / 4] = 0;
     p[0x7684 / 4] = 0;
     p[0x7688 / 4] = 0;
-    memset((u8 *)arg0 + 0x765C, 0, 0x1C);
-    memset((u8 *)arg0 + 0x7640, 0, 0x1C);
-    memset((u8 *)arg0 + 0x7844, 0, 8);
-    memset((u8 *)arg0 + 0x784C, 0, 8);
-    memset((u8 *)arg0 + 0x767C, 0, 8);
-    memset((u8 *)arg0 + 0x7598, 0, 0xA8);
-    memset((u8 *)arg0 + 0x74F0, 0, 0xA8);
-    memset((u8 *)arg0 + 0x74D4, 0, 0x1C);
-    memset((u8 *)arg0 + 0x74B8, 0, 0x1C);
-    memset((u8 *)arg0 + 0x76A4, 0, 0x18);
-    memset((u8 *)arg0 + 0x768C, 0, 0x18);
-    memset((u8 *)arg0 + 0x76D8, 0, 0x1C);
-    memset((u8 *)arg0 + 0x76BC, 0, 0x1C);
-    memset((u8 *)arg0 + 0x779C, 0, 0xA8);
-    memset((u8 *)arg0 + 0x76F4, 0, 0xA8);
+    memset(((SeasonStandingsMenu *)arg0)->obj765C, 0, 0x1C);
+    memset(((SeasonStandingsMenu *)arg0)->obj7640, 0, 0x1C);
+    memset(((SeasonStandingsMenu *)arg0)->obj7844, 0, 8);
+    memset(((SeasonStandingsMenu *)arg0)->obj784C, 0, 8);
+    memset((u8 *)&((SeasonStandingsMenu *)arg0)->unk767C, 0, 8);
+    memset(((SeasonStandingsMenu *)arg0)->obj7598, 0, 0xA8);
+    memset(((SeasonStandingsMenu *)arg0)->obj74F0, 0, 0xA8);
+    memset(((SeasonStandingsMenu *)arg0)->obj74D4, 0, 0x1C);
+    memset(((SeasonStandingsMenu *)arg0)->obj74B8, 0, 0x1C);
+    memset((u8 *)&((SeasonStandingsMenu *)arg0)->unk76A4, 0, 0x18);
+    memset((u8 *)&((SeasonStandingsMenu *)arg0)->unk768C, 0, 0x18);
+    memset((u8 *)&((SeasonStandingsMenu *)arg0)->unk76D8, 0, 0x1C);
+    memset((u8 *)&((SeasonStandingsMenu *)arg0)->unk76BC, 0, 0x1C);
+    memset(((SeasonStandingsMenu *)arg0)->obj779C, 0, 0xA8);
+    memset(((SeasonStandingsMenu *)arg0)->obj76F4, 0, 0xA8);
     return arg0;
 }
 
 /* Cleans up the division standings screen when it closes. */
 void *SeasonStandingsMenu_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        __destroy_arr((u8 *)arg0 + 0x2BF4, TeamFigureList_Destroy, 0xC20, 6);
+        __destroy_arr(((SeasonStandingsMenu *)arg0)->obj2BF4, TeamFigureList_Destroy, 0xC20, 6);
         SeasonScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -383,7 +408,7 @@ extern "C" void SeasonStandingsMenu_StartEnter(SeasonStandingsMenu *self) {
     s32 v;
     s32 i;
     fn_1_14348((u8 *)self);
-    (*(Unk56093C **)((u8 *)self + 0x74B4))->vf10(0);
+    (((Unk56093C *)((SeasonStandingsMenu *)self)->unk74B4))->vf10(0);
     v = *(s32 *)((u8 *)self + self->unk2BB4 * 0xC + 0x2BDC + self->unk2BB8 * 4);
     p = ((u8 *)self);
     for (i = 0; i < 7; i++) {
@@ -391,15 +416,15 @@ extern "C" void SeasonStandingsMenu_StartEnter(SeasonStandingsMenu *self) {
         (*(Unk56093C **)(p + 0x76D8))->vf10(0);
         p += 4;
     }
-    (*(Unk56093C **)((u8 *)self + 0x767C))->vf10(1);
-    (*(Unk56093C **)((u8 *)self + 0x7680))->vf10(0);
+    (((Unk56093C *)((SeasonStandingsMenu *)self)->unk767C))->vf10(1);
+    (((Unk56093C *)((SeasonStandingsMenu *)self)->unk7680))->vf10(0);
 }
 #pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" void SeasonStandingsMenu_Refresh(void *arg0) {
     SeasonScreen_Refresh(arg0);
-    (*(Unk56093C **)((u8 *)arg0 + 0x74B4))->vf10(1);
+    (((Unk56093C *)((SeasonStandingsMenu *)arg0)->unk74B4))->vf10(1);
 }
 #pragma cplusplus reset
 
@@ -407,7 +432,7 @@ extern "C" void SeasonStandingsMenu_Refresh(void *arg0) {
 /* Starts leaving the division standings. */
 extern "C" void SeasonStandingsMenu_StartLeave(void *arg0) {
     fn_1_17308(arg0);
-    (*(Unk56093C **)((u8 *)arg0 + 0x74B4))->vf10(0);
+    (((Unk56093C *)((SeasonStandingsMenu *)arg0)->unk74B4))->vf10(0);
 }
 #pragma cplusplus reset
 extern const s32 lbl_1_rodata_39D50[];
@@ -503,7 +528,7 @@ extern "C" void SeasonStandingsMenu_Update(Ptmf444AF4 *arg0) {
 /* Hides the standings and its selection frame. */
 extern "C" void SeasonStandingsMenu_UpdateHide(void *arg0) {
     Screen_UpdateHide(arg0);
-    (*(Unk56093C **)((u8 *)arg0 + 0x74B4))->vf10(0);
+    (((Unk56093C *)((SeasonStandingsMenu *)arg0)->unk74B4))->vf10(0);
 }
 #pragma cplusplus reset
 
@@ -512,10 +537,10 @@ extern "C" void SeasonStandingsMenu_UpdateHide(void *arg0) {
 extern "C" void SeasonStandingsMenu_ShowHiddenStandingsTab(s32 arg0) {
     s32 i;
     fn_1_230DD0((void *)arg0);
-    (*(Obj5712E4 **)(arg0 + 0x74B4))->vf10(0);
-    SeasonStandingsMenu_ShowSelectedStandingsView((void *)arg0, *(s32 *)(arg0 + 0x2BC0));
+    (((Obj5712E4 *)((SeasonStandingsMenu *)arg0)->unk74B4))->vf10(0);
+    SeasonStandingsMenu_ShowSelectedStandingsView((void *)arg0, ((SeasonStandingsMenu *)arg0)->unk2BC0);
     for (i = 0; i < 2; i++) {
-        if (i == *(s32 *)(arg0 + 0x2BC0)) {
+        if (i == ((SeasonStandingsMenu *)arg0)->unk2BC0) {
             (*(Obj5712E4 **)(arg0 + i * 4 + 0x767C))->vf10(1);
         } else {
             (*(Obj5712E4 **)(arg0 + i * 4 + 0x767C))->vf10(0);
@@ -529,7 +554,7 @@ void SeasonStandingsMenu_InstallStepMethod(void *, Unk55CDA8 *);
 /* Brings the standings back after changing the view. */
 extern "C" void SeasonStandingsMenu_UpdateReturn(void *arg0) {
     Screen_UpdateReturn(arg0);
-    (*(Unk56093C **)((u8 *)arg0 + 0x74B4))->vf10(0);
+    (((Unk56093C *)((SeasonStandingsMenu *)arg0)->unk74B4))->vf10(0);
 }
 #pragma cplusplus reset
 
@@ -555,7 +580,7 @@ void SeasonStandingsMenu_SetStep(void *arg0, s32 arg1) {
 
 /* Installs the behavior for the active step of the division standings. */
 void SeasonStandingsMenu_InstallStepMethod(void *__restrict arg0, Unk55CDA8 *__restrict arg1) {
-    Unk55CDA8 *dst = (Unk55CDA8 *)((u8 *)arg0 + 0x2B98);
+    Unk55CDA8 *dst = (Unk55CDA8 *)(((SeasonStandingsMenu *)arg0)->obj2B98);
     dst->unk0 = arg1->unk0;
     dst->unk4 = arg1->unk4;
     dst->unk8 = arg1->unk8;
@@ -692,10 +717,10 @@ extern "C" void SeasonStandingsMenu_FillBattingRows(void *arg0) {
 void SeasonStandingsMenu_DrawBattingFigures(u8 *arg0, void *arg1, s32 arg2, s32 arg3) {
     void **slot;
     if (arg2 == 0) {
-        slot = &((void *(*)[6])(arg0 + 0x7598))[arg3][arg2];
+        slot = &((void *(*)[6])(((SeasonStandingsMenu *)arg0)->obj7598))[arg3][arg2];
         NumberText_SetAverage(*slot, (u16)*(s32 *)((u8 *)arg1 + 4), 0);
     } else {
-        slot = &((void *(*)[6])(arg0 + 0x7598))[arg3][arg2];
+        slot = &((void *(*)[6])(((SeasonStandingsMenu *)arg0)->obj7598))[arg3][arg2];
         NumberText_SetValue(*slot, *(s32 *)((u8 *)arg1 + 4), 1, 0);
     }
     if (TeamFigure_IsPlain(arg1) != 0) {
@@ -757,10 +782,10 @@ extern "C" void SeasonStandingsMenu_FillPitchingRows(void *arg0) {
 void SeasonStandingsMenu_DrawPitchingFigures(u8 *arg0, void *arg1, s32 arg2, s32 arg3) {
     void **slot;
     if (arg2 == 0) {
-        slot = &((void *(*)[6])(arg0 + 0x74F0))[arg3][arg2];
+        slot = &((void *(*)[6])(((SeasonStandingsMenu *)arg0)->obj74F0))[arg3][arg2];
         NumberText_SetEra(*slot, (u16)*(s32 *)((u8 *)arg1 + 4), 0);
     } else {
-        slot = &((void *(*)[6])(arg0 + 0x74F0))[arg3][arg2];
+        slot = &((void *(*)[6])(((SeasonStandingsMenu *)arg0)->obj74F0))[arg3][arg2];
         NumberText_SetValue(*slot, *(s32 *)((u8 *)arg1 + 4), 1, 0);
     }
     if (TeamFigure_IsPlain(arg1) != 0) {
@@ -829,22 +854,22 @@ extern "C" void SeasonStandingsMenu_ShowSelectedStandingsView(void *arg0, s32 ar
     u8 *p;
     s32 first = arg1 == 0;
     s32 second = arg1 == 1;
-    (*(V55CB78 **)((u8 *)arg0 + 0x7684))->vf10(first);
-    (*(V55CB78 **)((u8 *)arg0 + 0x7688))->vf10(second);
+    (((V55CB78 *)((SeasonStandingsMenu *)arg0)->unk7684))->vf10(first);
+    (((V55CB78 *)((SeasonStandingsMenu *)arg0)->unk7688))->vf10(second);
     p = (u8 *)arg0;
     for (i = 0; i < 7; i++) {
-        (*(V55CB78 **)(p + 0x76BC))->vf10(first);
-        (*(V55CB78 **)(p + 0x76D8))->vf10(second);
+        (((V55CB78 *)((SeasonStandingsMenu *)p)->unk76BC))->vf10(first);
+        (((V55CB78 *)((SeasonStandingsMenu *)p)->unk76D8))->vf10(second);
         p += 4;
     }
     p = (u8 *)arg0;
     for (i = 0; i < 6; i++) {
-        (*(V55CB78 **)(p + 0x768C))->vf10(first);
+        (((V55CB78 *)((SeasonStandingsMenu *)p)->unk768C))->vf10(first);
         p += 4;
     }
     p = (u8 *)arg0;
     for (i = 0; i < 6; i++) {
-        (*(V55CB78 **)(p + 0x76A4))->vf10(second);
+        (((V55CB78 *)((SeasonStandingsMenu *)p)->unk76A4))->vf10(second);
         p += 4;
     }
     if (first) {

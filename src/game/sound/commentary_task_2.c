@@ -59,7 +59,8 @@ typedef struct CommentaryTask {
     /* 0A4 */ s32 unkA4;
     /* 0A8 */ u32 unkA8;
     /* 0AC */ u32 unkAC;
-    u8 padB0[0x270];
+    /* 00B0 */ s32 unkB0;
+    /* 00B4 */ u8 padB4[0x26C];
     /* 320 */ u8 unk320;
     /* 321 */ u8 unk321;
     /* 322 */ u8 unk322;
@@ -2388,7 +2389,7 @@ void *CommentaryTask_Create(void *arg0) {
     Task_Init(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_65990);
     CommentaryTask_Reset(arg0);
-    *(s32 *)((u8 *)arg0 + 0x34) = 0;
+    ((CommentaryTask *)arg0)->unk34 = 0;
     return arg0;
 }
 
@@ -2510,8 +2511,8 @@ void CommentaryTask_Reset(void *arg0) {
     ((CommentaryTask *)arg0)->unk5C = 0;
     ((CommentaryTask *)arg0)->unk60 = 0;
     ((CommentaryTask *)arg0)->unk64 = 0;
-    *(s32 *)((u8 *)arg0 + 0xA8) = 0;
-    *(s32 *)((u8 *)arg0 + 0xAC) = 0;
+    *(s32 *)((u8 *)&((CommentaryTask *)arg0)->unkA8) = 0;
+    *(s32 *)((u8 *)&((CommentaryTask *)arg0)->unkAC) = 0;
     for (i = 0; i < 156; i++) {
         ((s32 *)arg0)[i + 0x2C] = 0;
     }
@@ -2542,7 +2543,7 @@ void CommentaryTask_LoadScripts(u8 *arg0) {
     u32 i;
     for (i = 0; i < 0x9C; i++, p += 4) {
         if (gCommentaryScripts[i] != 0) {
-            *(s32 *)(p + 0xB0) = CommentaryTask_ResolveScript(arg0, gCommentaryScripts[i]);
+            ((CommentaryTask *)p)->unkB0 = CommentaryTask_ResolveScript(arg0, gCommentaryScripts[i]);
         }
     }
     ((CommentaryTask *)arg0)->unk34 = 3;
@@ -3171,8 +3172,8 @@ void CommentaryTask_RunScript(u8 *arg0, s32 arg1) {
     if (((CommentaryTask *)arg0)->unk322 != 0) {
         return;
     }
-    if (((CommentaryTask *)arg0)->unk320 != 0 && ((void **)(arg0 + 0xB0))[arg1] != 0) {
-        fn_1_188880(gFirstCommentator, ((void **)(arg0 + 0xB0))[arg1]);
+    if (((CommentaryTask *)arg0)->unk320 != 0 && ((void **)((u8 *)&((CommentaryTask *)arg0)->unkB0))[arg1] != 0) {
+        fn_1_188880(gFirstCommentator, ((void **)((u8 *)&((CommentaryTask *)arg0)->unkB0))[arg1]);
     }
     if (((CommentaryTask *)arg0)->unk321 != 0) {
         if (((CommentaryTask *)arg0)->unk320 != 0) {
@@ -3181,8 +3182,8 @@ void CommentaryTask_RunScript(u8 *arg0, s32 arg1) {
                 Commentary_AddVoiceName(gSecondCommentator, (void *)Commentary_GetKeptName(gFirstCommentator, i));
             }
             fn_1_18872C(gSecondCommentator, fn_1_188724(gFirstCommentator));
-        } else if (((void **)(arg0 + 0xB0))[arg1] != 0) {
-            fn_1_188880(gSecondCommentator, ((void **)(arg0 + 0xB0))[arg1]);
+        } else if (((void **)((u8 *)&((CommentaryTask *)arg0)->unkB0))[arg1] != 0) {
+            fn_1_188880(gSecondCommentator, ((void **)((u8 *)&((CommentaryTask *)arg0)->unkB0))[arg1]);
         }
     }
 }
@@ -3192,11 +3193,11 @@ void *Commentary_GetTeamNameLine(u8 *arg0) {
 }
 
 void CommentaryTask_RunLastScript(u8 *arg0, s32 arg1) {
-    if (((CommentaryTask *)arg0)->unk320 != 0 && ((void **)(arg0 + 0xB0))[arg1] != 0) {
-        fn_1_188880(gFirstCommentator, ((void **)(arg0 + 0xB0))[arg1]);
+    if (((CommentaryTask *)arg0)->unk320 != 0 && ((void **)((u8 *)&((CommentaryTask *)arg0)->unkB0))[arg1] != 0) {
+        fn_1_188880(gFirstCommentator, ((void **)((u8 *)&((CommentaryTask *)arg0)->unkB0))[arg1]);
     }
-    if (((CommentaryTask *)arg0)->unk321 != 0 && ((void **)(arg0 + 0xB0))[arg1] != 0) {
-        fn_1_188880(gSecondCommentator, ((void **)(arg0 + 0xB0))[arg1]);
+    if (((CommentaryTask *)arg0)->unk321 != 0 && ((void **)((u8 *)&((CommentaryTask *)arg0)->unkB0))[arg1] != 0) {
+        fn_1_188880(gSecondCommentator, ((void **)((u8 *)&((CommentaryTask *)arg0)->unkB0))[arg1]);
     }
     ((CommentaryTask *)arg0)->unk322 = 1;
 }

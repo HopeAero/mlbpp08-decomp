@@ -138,29 +138,39 @@ public:
 
 #pragma dont_inline on
 
+typedef struct TeamName {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ s32 unkDC;
+    /* 00E0 */ s32 *unkE0;
+    /* 00E4 */ s32 unkE4;
+    /* 00E8 */ void *unkE8;
+    /* 00EC */ void *unkEC;
+    /* 00F0 */ s32 unkF0;
+    /* 00F4 */ u8 unkF4;
+} TeamName;
 void *TeamName_Init(void *arg0, void *arg1, s32 arg2, u8 arg3) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_14F990);
-    *(s32 *)((u8 *)arg0 + 0xE8) = 0;
-    *(s32 *)((u8 *)arg0 + 0xEC) = 0;
-    *(s32 *)((u8 *)arg0 + 0xF0) = arg2;
-    *(u8 *)((u8 *)arg0 + 0xF4) = arg3;
+    *(s32 *)((u8 *)&((TeamName *)arg0)->unkE8) = 0;
+    *(s32 *)((u8 *)&((TeamName *)arg0)->unkEC) = 0;
+    ((TeamName *)arg0)->unkF0 = arg2;
+    ((TeamName *)arg0)->unkF4 = arg3;
     return arg0;
 }
 
 #pragma cplusplus on
 extern "C" void *TeamName_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VObj5BBA30 *obj = *(VObj5BBA30 **)((char *)arg0 + 0xE8);
+        VObj5BBA30 *obj = ((VObj5BBA30 *)((TeamName *)arg0)->unkE8);
         *(void **)arg0 = ((u8 *)lbl_1_data_14F990);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((char *)arg0 + 0xE8) = 0;
+            ((TeamName *)arg0)->unkE8 = 0;
         }
-        obj = *(VObj5BBA30 **)((char *)arg0 + 0xEC);
+        obj = ((VObj5BBA30 *)((TeamName *)arg0)->unkEC);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((char *)arg0 + 0xEC) = 0;
+            ((TeamName *)arg0)->unkEC = 0;
         }
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -206,14 +216,14 @@ extern "C" void TeamName_ShowTeam(u8 *arg0, s32 arg1) {
     extern void TeamName_Show(void *, void *, s32, s32);
     extern s32 Team_GetLeague(void *);
     if (arg1 == 0x2B) {
-        if (*(void **)(arg0 + 0xE8) != 0 || TeamName_AddPicture(arg0) != 0) {
-            Picture_Load(*(void **)(arg0 + 0xE8), lbl_1_data_14F898[0], head_5BBC9C_14F920);
-            *(s32 *)(arg0 + 0xE4) = (s32)FileData_LoadPalette(lbl_1_data_14F898[0], lbl_1_data_14F980[3]);
-            *(s32 **)(arg0 + 0xE0) = (s32 *)(arg0 + 0xE4);
-            Picture_LoadPalettes(*(void **)(arg0 + 0xE8), lbl_1_data_14F898[0], arg0 + 0xDC);
-            (*(VObj5BBB7C **)(arg0 + 0xE8))->vf10(1);
-            if (*(VObj5BBB7C **)(arg0 + 0xEC) != 0) {
-                (*(VObj5BBB7C **)(arg0 + 0xEC))->vf10(0);
+        if (((TeamName *)arg0)->unkE8 != 0 || TeamName_AddPicture(arg0) != 0) {
+            Picture_Load(((TeamName *)arg0)->unkE8, lbl_1_data_14F898[0], head_5BBC9C_14F920);
+            ((TeamName *)arg0)->unkE4 = (s32)FileData_LoadPalette(lbl_1_data_14F898[0], lbl_1_data_14F980[3]);
+            ((TeamName *)arg0)->unkE0 = (s32 *)(arg0 + 0xE4);
+            Picture_LoadPalettes(((TeamName *)arg0)->unkE8, lbl_1_data_14F898[0], (u8 *)&((TeamName *)arg0)->unkDC);
+            (((VObj5BBB7C *)((TeamName *)arg0)->unkE8))->vf10(1);
+            if (((VObj5BBB7C *)((TeamName *)arg0)->unkEC) != 0) {
+                (((VObj5BBB7C *)((TeamName *)arg0)->unkEC))->vf10(0);
             }
         }
     } else {
@@ -247,44 +257,44 @@ extern "C" void TeamName_Show(void *self_, void *id, s32 w, s32 x_) {
     self = (u8 *)self_;
     x = x_;
     if (((s32 (*)(s32))Team_IsClub)((s32)id) != 0) {
-        if (*(void **)(self + 0xE8) != 0 || TeamName_AddPicture(self) != 0) {
-            Picture_Load(*(void **)(self + 0xE8), lbl_1_data_14F898[0], lbl_1_data_14F8A0[(s32)id]);
-            if (*(u8 *)(self + 0xF4) != 0) {
-                *(s32 *)(self + 0xE4) = (s32)FileData_LoadPalette(lbl_1_data_14F898[0], lbl_1_data_14F980[3]);
-                *(s32 **)(self + 0xE0) = (s32 *)(self + 0xE4);
+        if (((TeamName *)self)->unkE8 != 0 || TeamName_AddPicture(self) != 0) {
+            Picture_Load(((TeamName *)self)->unkE8, lbl_1_data_14F898[0], lbl_1_data_14F8A0[(s32)id]);
+            if (((TeamName *)self)->unkF4 != 0) {
+                ((TeamName *)self)->unkE4 = (s32)FileData_LoadPalette(lbl_1_data_14F898[0], lbl_1_data_14F980[3]);
+                ((TeamName *)self)->unkE0 = (s32 *)(self + 0xE4);
             } else {
                 ((s32 *)self)[0x39] = (s32)FileData_LoadPalette(lbl_1_data_14F898[0], lbl_1_data_14F980[3]);
                 ((s32 **)self)[0x38] = &((s32 *)self)[0x39];
             }
-            Picture_LoadPalettes(*(void **)(self + 0xE8), lbl_1_data_14F898[0], self + 0xDC);
+            Picture_LoadPalettes(((TeamName *)self)->unkE8, lbl_1_data_14F898[0], (u8 *)&((TeamName *)self)->unkDC);
             Show5BBC9C(self);
         }
     } else if (Team_IsExpansion((s32)id) != 0 || ((s32 (*)(s32))Team_IsArrange)((s32)id) != 0) {
-        if (*(void **)(self + 0xEC) != 0 || TeamName_AddText(self) != 0) {
+        if (((TeamName *)self)->unkEC != 0 || TeamName_AddText(self) != 0) {
             Vec5BBC9C v;
             Math_ClearVec4(&v);
-            NameText_SetColor(*(void **)(self + 0xEC), 3);
-            (*(VObj5BBC9C **)(self + 0xEC))->vf40(x);
-            TeamName_SetAlign(self, *(s32 *)(self + 0xF0));
-            (*(VObj5BBC9C **)(self + 0xEC))->vf10(1);
-            if (*(VObj5BBC9C **)(self + 0xE8) != 0) {
-                (*(VObj5BBC9C **)(self + 0xE8))->vf10(0);
+            NameText_SetColor(((TeamName *)self)->unkEC, 3);
+            (((VObj5BBC9C *)((TeamName *)self)->unkEC))->vf40(x);
+            TeamName_SetAlign(self, ((TeamName *)self)->unkF0);
+            (((VObj5BBC9C *)((TeamName *)self)->unkEC))->vf10(1);
+            if (((VObj5BBC9C *)((TeamName *)self)->unkE8) != 0) {
+                (((VObj5BBC9C *)((TeamName *)self)->unkE8))->vf10(0);
             }
         }
     } else if (fn_1_7139DC((s32)id) != 0) {
-        if (*(void **)(self + 0xE8) != 0 || TeamName_AddPicture(self) != 0) {
-            Picture_Load(*(void **)(self + 0xE8), lbl_1_data_14F898[0], lbl_1_data_14F924[(u32)((s32)id - 0x7B)]);
-            *(s32 *)(self + 0xE4) = (s32)FileData_LoadPalette(lbl_1_data_14F898[0], lbl_1_data_14F980[3]);
-            *(s32 **)(self + 0xE0) = (s32 *)(self + 0xE4);
-            Picture_LoadPalettes(*(void **)(self + 0xE8), lbl_1_data_14F898[0], self + 0xDC);
+        if (((TeamName *)self)->unkE8 != 0 || TeamName_AddPicture(self) != 0) {
+            Picture_Load(((TeamName *)self)->unkE8, lbl_1_data_14F898[0], lbl_1_data_14F924[(u32)((s32)id - 0x7B)]);
+            ((TeamName *)self)->unkE4 = (s32)FileData_LoadPalette(lbl_1_data_14F898[0], lbl_1_data_14F980[3]);
+            ((TeamName *)self)->unkE0 = (s32 *)(self + 0xE4);
+            Picture_LoadPalettes(((TeamName *)self)->unkE8, lbl_1_data_14F898[0], (u8 *)&((TeamName *)self)->unkDC);
             Show5BBC9C(self);
         }
     } else if ((s32)id == 0x99) {
-        if (*(void **)(self + 0xE8) != 0 || TeamName_AddPicture(self) != 0) {
-            Picture_Load(*(void **)(self + 0xE8), lbl_1_data_14F898[0], lbl_1_data_14F8A0[0]);
-            *(s32 *)(self + 0xE4) = (s32)FileData_LoadPalette(lbl_1_data_14F898[0], lbl_1_data_14F980[3]);
-            *(s32 **)(self + 0xE0) = (s32 *)(self + 0xE4);
-            Picture_LoadPalettes(*(void **)(self + 0xE8), lbl_1_data_14F898[0], self + 0xDC);
+        if (((TeamName *)self)->unkE8 != 0 || TeamName_AddPicture(self) != 0) {
+            Picture_Load(((TeamName *)self)->unkE8, lbl_1_data_14F898[0], lbl_1_data_14F8A0[0]);
+            ((TeamName *)self)->unkE4 = (s32)FileData_LoadPalette(lbl_1_data_14F898[0], lbl_1_data_14F980[3]);
+            ((TeamName *)self)->unkE0 = (s32 *)(self + 0xE4);
+            Picture_LoadPalettes(((TeamName *)self)->unkE8, lbl_1_data_14F898[0], (u8 *)&((TeamName *)self)->unkDC);
             Show5BBC9C(self);
         }
     }
@@ -294,11 +304,11 @@ extern "C" void TeamName_Show(void *self_, void *id, s32 w, s32 x_) {
 void TeamName_SetAlign(u8 *arg0, s32 arg1) {
     f32 v = 0.0f;
     f32 one = 1.0f;
-    *(s32 *)(arg0 + 0xF0) = arg1;
+    ((TeamName *)arg0)->unkF0 = arg1;
     if (arg1 == 1) {
-        v = 0.5f * (136.0f - (f32)NameText_GetWidth(*(void **)(arg0 + 0xEC)));
+        v = 0.5f * (136.0f - (f32)NameText_GetWidth(((TeamName *)arg0)->unkEC));
     }
-    TeamName_SetTextX(*(void **)(arg0 + 0xEC), v);
+    TeamName_SetTextX(((TeamName *)arg0)->unkEC, v);
 }
 
 void TeamName_SetTextX(void *arg0, f32 arg1) {
@@ -307,23 +317,23 @@ void TeamName_SetTextX(void *arg0, f32 arg1) {
 
 #pragma cplusplus on
 extern "C" s32 TeamName_AddPicture(u8 *arg0) {
-    if (*(void **)(arg0 + 0xE8) != 0) {
+    if (((TeamName *)arg0)->unkE8 != 0) {
         return 1;
     }
     VCls5BC0 *o = (VCls5BC0 *)Picture_AddEmpty();
-    *(VCls5BC0 **)(arg0 + 0xE8) = o;
+    *(VCls5BC0 **)((u8 *)&((TeamName *)arg0)->unkE8) = o;
     o->vf10(0);
-    *(s32 *)(arg0 + 0xDC) = 1;
+    ((TeamName *)arg0)->unkDC = 1;
     return 1;
 }
 #pragma cplusplus reset
 
 s32 TeamName_AddText(u8 *arg0) {
-    if (*(void **)(arg0 + 0xEC) != 0) {
+    if (((TeamName *)arg0)->unkEC != 0) {
         return 1;
     }
-    *(void **)(arg0 + 0xEC) = TeamNameText_CreateIn(arg0, 1, (u16)lbl_1_rodata_14CE8);
-    fn_1_25CF0(*(void **)(arg0 + 0xEC), 0);
+    ((TeamName *)arg0)->unkEC = TeamNameText_CreateIn(arg0, 1, (u16)lbl_1_rodata_14CE8);
+    fn_1_25CF0(((TeamName *)arg0)->unkEC, 0);
     return 1;
 }
 
@@ -348,9 +358,19 @@ void *TeamScoreList_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
+typedef struct TeamScoreList {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ s32 unk4;
+    /* 0008 */ u8 pad8[0x8];
+    /* 0010 */ s32 unk10;
+    /* 0014 */ s32 unk14;
+    /* 0018 */ void *unk18;
+    /* 001C */ void *unk1C;
+    /* 0020 */ s32 unk20;
+} TeamScoreList;
 void TeamScoreList_SetAllTeams(u8 *arg0, s32 arg1) {
-    *(s32 *)(arg0 + 0x10) = 1;
-    *(s32 *)(arg0 + 0x14) = arg1;
+    ((TeamScoreList *)arg0)->unk10 = 1;
+    ((TeamScoreList *)arg0)->unk14 = arg1;
     TeamScoreList_Build(arg0);
 }
 
@@ -362,11 +382,11 @@ void TeamScoreList_SortByKey(u8 *arg0, s32 arg1, s32 arg2) {
     extern void *TeamScoreList_SortNodes(void *, s32, s32, s32);
     TeamScoreList_CalcScores(arg0, arg1, -1);
     if (PlayerRanking_IsKeyLowerBetter(arg1)) {
-        *(s32 *)(arg0 + 4) = arg2 != 0;
+        ((TeamScoreList *)arg0)->unk4 = arg2 != 0;
     } else {
-        *(s32 *)(arg0 + 4) = arg2 == 0;
+        ((TeamScoreList *)arg0)->unk4 = arg2 == 0;
     }
-    *(void **)(arg0 + 0x1C) = TeamScoreList_SortNodes(*(void **)(arg0 + 0x1C), *(s32 *)(arg0 + 4), -1, 0);
+    ((TeamScoreList *)arg0)->unk1C = TeamScoreList_SortNodes(((TeamScoreList *)arg0)->unk1C, *(s32 *)(arg0 + 4), -1, 0);
 }
 
 void TeamScoreList_CalcScores(void *, s32, s32);
@@ -393,12 +413,12 @@ u8 TeamScoreList_GetCount(u32 *arg0) {
 }
 
 void TeamScoreList_Clear(void *arg0) {
-    if (M2C_FIELD(arg0, void **, 0x18) != 0) {
-        Memory_DeleteArray(M2C_FIELD(arg0, void **, 0x18));
-        M2C_FIELD(arg0, void **, 0x18) = 0;
+    if (((TeamScoreList *)arg0)->unk18 != 0) {
+        Memory_DeleteArray(((TeamScoreList *)arg0)->unk18);
+        ((TeamScoreList *)arg0)->unk18 = 0;
     }
     M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x20) = 0;
+    ((TeamScoreList *)arg0)->unk20 = 0;
 }
 #pragma dont_inline on
 #pragma cplusplus  on
@@ -507,7 +527,7 @@ int TeamScoreList_PassesFilter(void *arg0, void *arg1, void *arg2) {
     int result = 1;
     int i;
     for (i = 0; i < 2; i++) {
-        s32 (*fn)(void *) = gTeamScoreFilters[M2C_FIELD(arg0, s32 *, 0x14)][i];
+        s32 (*fn)(void *) = gTeamScoreFilters[((TeamScoreList *)arg0)->unk14][i];
         if (fn == 0) {
             break;
         }

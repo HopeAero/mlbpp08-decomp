@@ -110,28 +110,35 @@ s32 GreatAmericanPark_GetHomeRunShow(void *arg0) {
     return 0;
 }
 
+typedef struct GreatAmericanPark {
+    /* 0000 */ u8 pad0[0x40];
+    /* 0040 */ u8 obj40[0x284];
+    /* 02C4 */ s32 unk2C4;
+    /* 02C8 */ u8 pad2C8[0x57C];
+    /* 0844 */ u8 unk844;
+} GreatAmericanPark;
 /* After a home run in Great American Ball Park (Cincinnati), points the camera at its show before following the
    batter. */
 void GreatAmericanPark_StartHomeRunCamera(void *arg0, s32 arg1) {
     f32 v[4] __attribute__((aligned(16)));
     f32 size;
     f32 far;
-    if (M2C_FIELD(arg0, u8 *, 0x844) != 0) {
-        PlayCamera_UsePlace((u8 *)arg0 + 0x40, 1);
+    if (((GreatAmericanPark *)arg0)->unk844 != 0) {
+        PlayCamera_UsePlace(((GreatAmericanPark *)arg0)->obj40, 1);
         v[0] = 230.0f;
         v[1] = 265.0f;
         v[2] = -1320.0f;
         v[3] = 1.0f;
-        M2C_FIELD(arg0, s32 *, 0x2C4) = 0x122;
+        ((GreatAmericanPark *)arg0)->unk2C4 = 0x122;
         ((FieldPlay *)gField)->cameraToX = v[0] / 10.26739f;
         ((FieldPlay *)gField)->cameraToZ = v[2] / 10.26739f;
         ((FieldPlay *)gField)->cameraToY = v[1] / 10.26739f;
         { f32 size[1];
         size[0] = 15.5f;
-        ((FieldPlay *)gField)->unk6C = 165.811f * size[0] / PlayCamera_GetDistance((u8 *)arg0 + 0x40); }
+        ((FieldPlay *)gField)->unk6C = 165.811f * size[0] / PlayCamera_GetDistance(((GreatAmericanPark *)arg0)->obj40); }
         *(Vec3u_6F61B0 *)((u8 *)arg0 + 0xFC) = *(Vec3u_6F61B0 *)lbl_1_data_16543C;
     } else {
-        PlayCamera_StartHomeRunTrot((u8 *)arg0 + 0x40);
+        PlayCamera_StartHomeRunTrot(((GreatAmericanPark *)arg0)->obj40);
     }
 }
 
@@ -141,12 +148,12 @@ void GreatAmericanPark_UpdateHomeRunCamera(void *arg0, s32 arg1) {
     f32 v[4] __attribute__((aligned(16)));
     f32 size;
     f32 far;
-    if (M2C_FIELD(arg0, u8 *, 0x844) == 0) {
-        PlayCamera_UpdateHomeRunTrot((u8 *)arg0 + 0x40);
-    } else if (PlayCamera_TryCutGameEndingTrot((u8 *)arg0 + 0x40) == 0) {
-        if (M2C_FIELD(arg0, s32 *, 0x2C4) > 0) {
-            M2C_FIELD(arg0, s32 *, 0x2C4) -= 1;
-            PlayCamera_Approach((u8 *)arg0 + 0x40, 0.1f);
+    if (((GreatAmericanPark *)arg0)->unk844 == 0) {
+        PlayCamera_UpdateHomeRunTrot(((GreatAmericanPark *)arg0)->obj40);
+    } else if (PlayCamera_TryCutGameEndingTrot(((GreatAmericanPark *)arg0)->obj40) == 0) {
+        if (((GreatAmericanPark *)arg0)->unk2C4 > 0) {
+            ((GreatAmericanPark *)arg0)->unk2C4 -= 1;
+            PlayCamera_Approach(((GreatAmericanPark *)arg0)->obj40, 0.1f);
             v[0] = 230.0f;
             v[1] = 265.0f;
             v[2] = -1320.0f;
@@ -155,10 +162,10 @@ void GreatAmericanPark_UpdateHomeRunCamera(void *arg0, s32 arg1) {
             ((FieldPlay *)gField)->cameraToZ = v[2] / 10.26739f;
             ((FieldPlay *)gField)->cameraToY = v[1] / 10.26739f;
             size = 15.5f;
-            far = PlayCamera_GetDistance((u8 *)arg0 + 0x40);
+            far = PlayCamera_GetDistance(((GreatAmericanPark *)arg0)->obj40);
             ((FieldPlay *)gField)->unk6C = 165.811f * size / far;
-        } else if (M2C_FIELD(arg0, s32 *, 0x2C4) == 0) {
-            PlayCamera_StartHomeRunThirdBase((u8 *)arg0 + 0x40);
+        } else if (((GreatAmericanPark *)arg0)->unk2C4 == 0) {
+            PlayCamera_StartHomeRunThirdBase(((GreatAmericanPark *)arg0)->obj40);
         }
     }
 }

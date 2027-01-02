@@ -39,14 +39,19 @@ typedef struct ProfileMatchSave {
     /* 293C */ void *yesNoWindow;
     /* 2940 */ void *messageWindow;
     /* 2944 */ u8 unk2944;
-    u8 pad2945[0xB];
+    /* 2945 */ u8 pad2945[0x3];
+    /* 2948 */ u8 obj2948[0x4];
+    /* 294C */ u8 pad294C[0x4];
 } ProfileMatchSave;
 
 /* Table Row: 0x220 bytes. */
 typedef struct TableRow {
-    u8 pad0[0x1E0];
+    /* 0000 */ u8 pad0[0xE0];
+    /* 00E0 */ u8 objE0[0x100];
     /* 1E0 */ void *surfBuilder;
-    u8 pad1E4[0x3C];
+    /* 01E4 */ u8 obj1E4[0x1C];
+    /* 0200 */ u8 obj200[0x4];
+    /* 0204 */ u8 pad204[0x1C];
 } TableRow;
 void fn_1_14348(void *);
 s32 Screen_GetLayer(void *, s32);
@@ -210,7 +215,7 @@ extern "C" void *ProfileMatchSave_Create(void *p) {
 
 extern "C" void *ProfileMatchSave_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        ProfileMatch_Destroy((s32)((u8 *)arg0 + 0x2948), -1);
+        ProfileMatch_Destroy((s32)(((ProfileMatchSave *)arg0)->obj2948), -1);
         MenuScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -229,12 +234,12 @@ extern "C" void ProfileMatchSave_Init(Obj1A3FA4 *arg0) {
 }
 
 extern "C" void ProfileMatchSave_Release(void *arg0) {
-    Obj1A400C *p = *(Obj1A400C **)((u8 *)arg0 + 0x293C);
+    Obj1A400C *p = ((Obj1A400C *)((ProfileMatchSave *)arg0)->yesNoWindow);
     if (p != 0) {
         delete p;
         ((ProfileMatchSave *)arg0)->yesNoWindow = 0;
     }
-    p = *(Obj1A400C **)((u8 *)arg0 + 0x2940);
+    p = ((Obj1A400C *)((ProfileMatchSave *)arg0)->messageWindow);
     if (p != 0) {
         delete p;
         ((ProfileMatchSave *)arg0)->messageWindow = 0;
@@ -248,8 +253,8 @@ void ProfileMatchSave_Build(void *arg0) {
     MenuScreen_Build(arg0);
     Screen_AddHelpItem(arg0, 2);
     ProfileSaveJob_Start(arg0);
-    *(s32 *)((u8 *)arg0 + 0x293C) = YesNoWindow_Add(Screen_GetLayer(arg0, 0xD), 1, 5, 0, 0);
-    *(s32 *)((u8 *)arg0 + 0x2940) = (s32)MessageWindow_New((void *)Screen_GetLayer(arg0, 0xD), 1, 5);
+    *(s32 *)((u8 *)&((ProfileMatchSave *)arg0)->yesNoWindow) = YesNoWindow_Add(Screen_GetLayer(arg0, 0xD), 1, 5, 0, 0);
+    *(s32 *)((u8 *)&((ProfileMatchSave *)arg0)->messageWindow) = (s32)MessageWindow_New((void *)Screen_GetLayer(arg0, 0xD), 1, 5);
     Screen_SetState(arg0, 5);
 }
 
@@ -310,16 +315,16 @@ extern "C" int ProfileMatchSave_SelectOption(Obj1A4140 *arg0) {
 
 extern "C" void ProfileMatchSave_RecordMatch(void *p) {
     u8 *arg0 = (u8 *)p;
-    ProfileMatch_AddResult(arg0 + 0x2948);
-    MessageWindow_SetText(*(void **)(arg0 + 0x2940), Profile_GetText(9), 1);
-    MessageWindow_Open(*(void **)(arg0 + 0x2940), 0, 1);
-    *(int *)(arg0 + 0x2938) = 1;
+    ProfileMatch_AddResult(((ProfileMatchSave *)arg0)->obj2948);
+    MessageWindow_SetText(((ProfileMatchSave *)arg0)->messageWindow, Profile_GetText(9), 1);
+    MessageWindow_Open(((ProfileMatchSave *)arg0)->messageWindow, 0, 1);
+    *(int *)((u8 *)&((ProfileMatchSave *)arg0)->unk2938) = 1;
 }
 
 extern "C" void ProfileMatchSave_WaitMessage(void *p) {
     u8 *arg0 = (u8 *)p;
-    if (Window_IsMoving(*(void **)(arg0 + 0x2940)) == 0) {
-        *(int *)(arg0 + 0x2938) = 3;
+    if (Window_IsMoving(((ProfileMatchSave *)arg0)->messageWindow) == 0) {
+        *(int *)((u8 *)&((ProfileMatchSave *)arg0)->unk2938) = 3;
         Screen_ShowHelpBar(arg0, 0);
         ProfileSaveJob_GetCurrent()->vf14();
     }
@@ -329,9 +334,9 @@ extern "C" void ProfileMatchSave_WaitSave(void *p) {
     u8 *arg0 = (u8 *)p;
     if (ProfileSaveJob_GetCurrent()->vf30() != 0) {
         if (ProfileSaveJob_GetCurrent()->vf34() == 1) {
-            *(int *)(arg0 + 0x2938) = 4;
+            *(int *)((u8 *)&((ProfileMatchSave *)arg0)->unk2938) = 4;
         } else {
-            *(int *)(arg0 + 0x2938) = 2;
+            *(int *)((u8 *)&((ProfileMatchSave *)arg0)->unk2938) = 2;
         }
     }
 }
@@ -365,32 +370,40 @@ extern void *lbl_1_data_3FAD4[];
 void *TableRow_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_3FAD4);
-    Picture_Create((char *)arg0 + 0xE0);
-    TableCellList_Create((char *)arg0 + 0x1E4);
-    NumberPaneList_Create((char *)arg0 + 0x200);
-    *(s32 *)((char *)arg0 + 0x1E0) = 0;
+    Picture_Create(((TableRow *)arg0)->objE0);
+    TableCellList_Create(((TableRow *)arg0)->obj1E4);
+    NumberPaneList_Create(((TableRow *)arg0)->obj200);
+    *(s32 *)((u8 *)&((TableRow *)arg0)->surfBuilder) = 0;
     return arg0;
 }
 
+typedef struct TableCellList {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ void *unk4;
+    /* 0008 */ void *unk8;
+    /* 000C */ int unkC;
+    /* 0010 */ u8 pad10[0x4];
+    /* 0014 */ int unk14;
+} TableCellList;
 void *TableCellList_Create(void *arg0) {
     *(void **)arg0 = ((u8 *)lbl_1_data_3FB10);
-    TableCellList_CreateItems((char *)arg0 + 4);
+    TableCellList_CreateItems((u8 *)&((TableCellList *)arg0)->unk4);
     return arg0;
 }
 
 extern void *lbl_1_data_3FB30[];
 void *TableCellList_CreateItems(void *arg0) {
     *(void **)arg0 = ((u8 *)lbl_1_data_3FB30);
-    TableCellList_CreateEnd((char *)arg0 + 4);
-    *(int *)((char *)arg0 + 0x14) = 0;
+    TableCellList_CreateEnd((u8 *)&((TableCellList *)arg0)->unk4);
+    ((TableCellList *)arg0)->unk14 = 0;
     return arg0;
 }
 
 void *TableCellList_CreateEnd(void *arg0) {
     TableCellList_InitLink(arg0);
     *(void **)arg0 = ((unsigned char *)lbl_1_data_3FB40);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    ((TableCellList *)arg0)->unk8 = arg0;
+    ((TableCellList *)arg0)->unk4 = arg0;
     return arg0;
 }
 
@@ -412,9 +425,9 @@ void *TableCellList_DestroyItems(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_3FB30);
         TableCellList_ClearLinks(arg0);
-        *(int *)((char *)arg0 + 8) = 0;
-        *(int *)((char *)arg0 + 0xc) = 0;
-        TableCellList_DestroyEnd((char *)arg0 + 4, -1);
+        *(int *)((u8 *)&((TableCellList *)arg0)->unk8) = 0;
+        ((TableCellList *)arg0)->unkC = 0;
+        TableCellList_DestroyEnd((u8 *)&((TableCellList *)arg0)->unk4, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -433,7 +446,7 @@ void TableCellList_ClearLinks(void *arg0) {
 #pragma cplusplus on
 extern "C" void TableCellList_RemoveFirst(void *arg0) {
     s32 *list = (s32 *)arg0;
-    u8 *sentinel = (u8 *)list + 4;
+    u8 *sentinel = (u8 *)&((TableCellList *)list)->unk4;
     u8 *node = (u8 *)list[2];
     *(u8 **)(*(u8 **)(node + 4) + 8) = sentinel;
     list[2] = *(s32 *)(list[2] + 4);
@@ -462,7 +475,7 @@ extern "C" void *TableCellList_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_3FB10);
         ((V1A47AC *)arg0)->vf18();
-        TableCellList_DestroyItems((char *)arg0 + 4, -1);
+        TableCellList_DestroyItems((u8 *)&((TableCellList *)arg0)->unk4, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -481,7 +494,7 @@ extern "C" void TableCellList_Clear(s32 arg0) {
     s32 end;
 
     TableCellList_ClearPlace(&it);
-    for (TableCellList_GetFirst(&begin, (void *)(arg0 + 4)), TableCellList_SetPlace(&it, &begin);
+    for (TableCellList_GetFirst(&begin, (void *)((s32)&((TableCellList *)arg0)->unk4)), TableCellList_SetPlace(&it, &begin);
          TableCellList_GetEnd(&end, (void *)(arg0 + 4)), TableCellList_AreDifferent(&it, &end);
          TableCellList_MoveNext(&next, &it, 0)) {
         Obj1A400C *obj = *(Obj1A400C **)TableCellList_GetEntry(&it);
@@ -521,15 +534,15 @@ void TableCellList_CopyPlace(s32 *arg0, s32 *arg1) { *arg0 = *arg1; }
 #pragma cplusplus on
 extern "C" void *TableRow_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Obj1A4960Child *obj = *(Obj1A4960Child **)((char *)arg0 + 0x1E0);
+        Obj1A4960Child *obj = ((Obj1A4960Child *)((TableRow *)arg0)->surfBuilder);
         *(void **)arg0 = ((u8 *)lbl_1_data_3FAD4);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((char *)arg0 + 0x1E0) = 0;
+            ((TableRow *)arg0)->surfBuilder = 0;
         }
-        NumberPaneList_Destroy((char *)arg0 + 0x200, -1);
-        TableCellList_Destroy((char *)arg0 + 0x1E4, -1);
-        Picture_Destroy((char *)arg0 + 0xE0, -1);
+        NumberPaneList_Destroy(((TableRow *)arg0)->obj200, -1);
+        TableCellList_Destroy(((TableRow *)arg0)->obj1E4, -1);
+        Picture_Destroy(((TableRow *)arg0)->objE0, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -557,7 +570,7 @@ extern "C" void TableRow_AddCell(void *arg0, s32 arg1, f32 a, f32 b, f32 c) {
     StretchBar_SetWidth(obj, a);
     Pane_SetRoot(obj, 0);
     Pane_SetPosXY(obj, b, c);
-    ((Obj2 *)((u8 *)arg0 + 0x1E4))->vf10((s32)obj);
+    ((Obj2 *)(((TableRow *)arg0)->obj1E4))->vf10((s32)obj);
     if (((TableRow *)arg0)->surfBuilder == 0) {
         ((TableRow *)arg0)->surfBuilder = SurfBuilder_Create(0x40);
     }
@@ -578,7 +591,7 @@ s32 StretchBar_GetSurface(s32 arg0) {
 void TableCellList_AddLink(void *, void *);
 void TableCellList_Add(void *arg0, void *arg1) {
     void *local = arg1;
-    TableCellList_AddLink((char *)arg0 + 4, &local);
+    TableCellList_AddLink((u8 *)&((TableCellList *)arg0)->unk4, &local);
 }
 
 void *TableCellList_CreateLink(void *, void *);
@@ -587,29 +600,29 @@ void TableCellList_AddLink(void *arg0, void *arg1) {
     if (node != 0) {
         node = TableCellList_CreateLink(node, *(void **)arg1);
     }
-    *(void **)((char *)node + 4) = *(void **)((char *)arg0 + 8);
-    *(void **)((char *)node + 8) = (char *)arg0 + 4;
-    *(void **)((char *)*(void **)((char *)arg0 + 8) + 8) = node;
-    *(void **)((char *)arg0 + 8) = node;
-    *(unsigned int *)((char *)arg0 + 0x14) += 1;
+    *(void **)((char *)node + 4) = ((TableCellList *)arg0)->unk8;
+    *(void **)((char *)node + 8) = (u8 *)&((TableCellList *)arg0)->unk4;
+    *(void **)((char *)((TableCellList *)arg0)->unk8 + 8) = node;
+    ((TableCellList *)arg0)->unk8 = node;
+    *(unsigned int *)((u8 *)&((TableCellList *)arg0)->unk14) += 1;
 }
 
 void *TableCellList_CreateLink(void *arg0, void *arg1) {
     TableCellList_InitLink(arg0);
-    *(void **)((char *)arg0 + 0xc) = arg1;
+    *(void **)((u8 *)&((TableCellList *)arg0)->unkC) = arg1;
     *(void **)arg0 = (void *)((unsigned char *)lbl_1_data_3FB40);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    ((TableCellList *)arg0)->unk8 = arg0;
+    ((TableCellList *)arg0)->unk4 = arg0;
     return arg0;
 }
 
 #pragma cplusplus on
 extern "C" void TableRow_AddNumber(u8 *arg0, void *arg1) {
-    ((Obj1A4CB0 *)(arg0 + 0x200))->vf08();
+    ((Obj1A4CB0 *)(((TableRow *)arg0)->obj200))->vf08();
 }
 extern "C" void TableRow_BuildPicture(u8 *arg0) {
-    Picture_SetData(arg0 + 0xE0, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + 0x1E0)), 1)));
-    ((Obj1A4CB0 *)(arg0 + 0x1E4))->vf14(0);
+    Picture_SetData(((TableRow *)arg0)->objE0, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)((u8 *)&((TableRow *)arg0)->surfBuilder)), 1)));
+    ((Obj1A4CB0 *)(((TableRow *)arg0)->obj1E4))->vf14(0);
 }
 
 #pragma cplusplus on
@@ -621,7 +634,7 @@ extern "C" void TableCellList_ShowAll(s32 arg0, s32 arg1) {
     s32 end;
 
     TableCellList_ClearPlace(&it);
-    for (TableCellList_GetFirst(&begin, (void *)(arg0 + 4)), TableCellList_SetPlace(&it, &begin);
+    for (TableCellList_GetFirst(&begin, (void *)((s32)&((TableCellList *)arg0)->unk4)), TableCellList_SetPlace(&it, &begin);
          TableCellList_GetEnd(&end, (void *)(arg0 + 4)), TableCellList_AreDifferent(&it, &end);
          TableCellList_MoveNext(&next, &it, 0)) {
         (*(Obj2 **)TableCellList_GetEntry(&it))->vf10(arg1);
@@ -644,7 +657,7 @@ s32 TableCellList_GetAt(s32 arg0, int arg1) {
     s32 end;
 
     TableCellList_ClearPlace(&it);
-    for (TableCellList_GetFirst(&begin, (void *)(arg0 + 4)), TableCellList_SetPlace(&it, &begin);
+    for (TableCellList_GetFirst(&begin, (void *)((s32)&((TableCellList *)arg0)->unk4)), TableCellList_SetPlace(&it, &begin);
          TableCellList_GetEnd(&end, (void *)(arg0 + 4)), TableCellList_AreDifferent(&it, &end);
          TableCellList_MoveNext(&next, &it, 0)) {
         s32 value = *(s32 *)TableCellList_GetEntry(&it);
@@ -658,10 +671,10 @@ s32 TableCellList_GetAt(s32 arg0, int arg1) {
 extern s32 gTableCellPictures[][3];
 s32 TableCellList_CountLinks(u8 *arg0);
 void TableCellList_GetCount(u8 *arg0) {
-    TableCellList_CountLinks(arg0 + 4);
+    TableCellList_CountLinks((u8 *)&((TableCellList *)arg0)->unk4);
 }
 s32 TableCellList_CountLinks(u8 *arg0) {
-    return *(s32 *)(arg0 + 0x14);
+    return ((s32)((TableCellList *)arg0)->unk14);
 }
 
 s32 TableRow_GetCellPicture(s32 arg0, s32 arg1, s32 arg2) {
@@ -677,7 +690,7 @@ s32 TableCellList_GetNextLink(void *arg0) {
 }
 
 void *TableCellList_GetLinkValue(void *arg0) {
-    return (char *)arg0 + 0xC;
+    return (u8 *)&((TableCellList *)arg0)->unkC;
 }
 
 void *TableCellList_DestroyLink(void *arg0, int arg1) {
@@ -689,6 +702,30 @@ void *TableCellList_DestroyLink(void *arg0, int arg1) {
     return arg0;
 }
 
+typedef struct PitchResult {
+    /* 0000 */ u8 pad0[0x2B3C];
+    /* 2B3C */ u8 unk2B3C;
+    /* 2B3D */ u8 pad2B3D[0x3];
+    /* 2B40 */ u8 obj2B40[0xE0];
+    /* 2C20 */ u8 obj2C20[0xE0];
+    /* 2D00 */ u8 obj2D00[0xE0];
+    /* 2DE0 */ u8 obj2DE0[0x100];
+    /* 2EE0 */ u8 obj2EE0[0x100];
+    /* 2FE0 */ s32 unk2FE0;
+    /* 2FE4 */ u8 obj2FE4[0x1C];
+    /* 3000 */ u8 obj3000[0x1C];
+    /* 301C */ s32 unk301C;
+    /* 3020 */ s32 unk3020;
+    /* 3024 */ s32 unk3024;
+    /* 3028 */ u8 obj3028[0x78];
+    /* 30A0 */ u8 obj30A0[0x80];
+    /* 3120 */ s32 unk3120;
+    /* 3124 */ s32 unk3124;
+    /* 3128 */ s32 unk3128;
+    /* 312C */ u8 pad312C[0x4];
+    /* 3130 */ u8 obj3130[0xE0];
+    /* 3210 */ u8 obj3210[0x4];
+} PitchResult;
 extern void *lbl_1_data_3FC18[];
 extern void *NodeGroup_Create(void *);
 extern void *ListCursor_Create(void *);
@@ -698,29 +735,29 @@ void *PitchResult_Create(void *arg0) {
     u8 *p;
     ResultScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_3FC18);
-    Pane_Create((u8 *)arg0 + 0x2B40);
-    Pane_Create((u8 *)arg0 + 0x2C20);
-    Pane_Create((u8 *)arg0 + 0x2D00);
-    Picture_Create((u8 *)arg0 + 0x2DE0);
-    Picture_Create((u8 *)arg0 + 0x2EE0);
-    CursorList_Create((u8 *)arg0 + 0x2FE4);
-    NodeGroup_Create((u8 *)arg0 + 0x3000);
-    ListCursor_Create((u8 *)arg0 + 0x3028);
-    Slide_Create((u8 *)arg0 + 0x30A0);
-    p = (u8 *)arg0 + 0x3130;
-    end = (u8 *)arg0 + 0x3210;
+    Pane_Create(((PitchResult *)arg0)->obj2B40);
+    Pane_Create(((PitchResult *)arg0)->obj2C20);
+    Pane_Create(((PitchResult *)arg0)->obj2D00);
+    Picture_Create(((PitchResult *)arg0)->obj2DE0);
+    Picture_Create(((PitchResult *)arg0)->obj2EE0);
+    CursorList_Create(((PitchResult *)arg0)->obj2FE4);
+    NodeGroup_Create(((PitchResult *)arg0)->obj3000);
+    ListCursor_Create(((PitchResult *)arg0)->obj3028);
+    Slide_Create(((PitchResult *)arg0)->obj30A0);
+    p = ((PitchResult *)arg0)->obj3130;
+    end = ((PitchResult *)arg0)->obj3210;
     do {
         PitchResultColumn_Create(p);
         p += 0x20;
     } while (p < end);
     PlayerRowList_Create(end);
-    *(s32 *)((u8 *)arg0 + 0x2FE0) = 0;
-    *(s32 *)((u8 *)arg0 + 0x301C) = 0;
-    *(s32 *)((u8 *)arg0 + 0x3020) = 0;
-    *(s32 *)((u8 *)arg0 + 0x3024) = 0;
-    *(s32 *)((u8 *)arg0 + 0x3120) = 0;
-    *(s32 *)((u8 *)arg0 + 0x3124) = 0;
-    *(s32 *)((u8 *)arg0 + 0x3128) = 0;
+    ((PitchResult *)arg0)->unk2FE0 = 0;
+    ((PitchResult *)arg0)->unk301C = 0;
+    ((PitchResult *)arg0)->unk3020 = 0;
+    ((PitchResult *)arg0)->unk3024 = 0;
+    ((PitchResult *)arg0)->unk3120 = 0;
+    ((PitchResult *)arg0)->unk3124 = 0;
+    ((PitchResult *)arg0)->unk3128 = 0;
     return arg0;
 }
 
@@ -740,15 +777,15 @@ void* ResultScreen_Destroy(void* arg0, int arg1) {
 
 void *PitchResult_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Slide_Destroy((u8 *)arg0 + 0x30A0, -1);
-        ListCursor_Destroy((u8 *)arg0 + 0x3028, -1);
-        NodeGroup_Destroy((u8 *)arg0 + 0x3000, -1);
-        CursorList_Destroy((u8 *)arg0 + 0x2FE4, -1);
-        Picture_Destroy((u8 *)arg0 + 0x2EE0, -1);
-        Picture_Destroy((u8 *)arg0 + 0x2DE0, -1);
-        Pane_Destroy((u8 *)arg0 + 0x2D00, -1);
-        Pane_Destroy((u8 *)arg0 + 0x2C20, -1);
-        Pane_Destroy((u8 *)arg0 + 0x2B40, -1);
+        Slide_Destroy(((PitchResult *)arg0)->obj30A0, -1);
+        ListCursor_Destroy(((PitchResult *)arg0)->obj3028, -1);
+        NodeGroup_Destroy(((PitchResult *)arg0)->obj3000, -1);
+        CursorList_Destroy(((PitchResult *)arg0)->obj2FE4, -1);
+        Picture_Destroy(((PitchResult *)arg0)->obj2EE0, -1);
+        Picture_Destroy(((PitchResult *)arg0)->obj2DE0, -1);
+        Pane_Destroy(((PitchResult *)arg0)->obj2D00, -1);
+        Pane_Destroy(((PitchResult *)arg0)->obj2C20, -1);
+        Pane_Destroy(((PitchResult *)arg0)->obj2B40, -1);
         ResultScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -774,20 +811,20 @@ extern "C" void PitchResult_Release(void *arg0) {
     s32 i;
     u8 *self = (u8 *)arg0;
     Obj1A4960Child *o;
-    o = *(Obj1A4960Child **)(self + 0x2FE0);
+    o = *(Obj1A4960Child **)((u8 *)&((PitchResult *)self)->unk2FE0);
     if (o != 0) {
         if (o != 0) o->vf08(1);
-        *(void **)(self + 0x2FE0) = 0;
+        *(void **)((u8 *)&((PitchResult *)self)->unk2FE0) = 0;
     }
-    o = *(Obj1A4960Child **)(self + 0x3020);
+    o = *(Obj1A4960Child **)((u8 *)&((PitchResult *)self)->unk3020);
     if (o != 0) {
         if (o != 0) o->vf08(1);
-        *(void **)(self + 0x3020) = 0;
+        *(void **)((u8 *)&((PitchResult *)self)->unk3020) = 0;
     }
-    o = *(Obj1A4960Child **)(self + 0x3024);
+    o = *(Obj1A4960Child **)((u8 *)&((PitchResult *)self)->unk3024);
     if (o != 0) {
         if (o != 0) o->vf08(1);
-        *(void **)(self + 0x3024) = 0;
+        *(void **)((u8 *)&((PitchResult *)self)->unk3024) = 0;
     }
     p = self;
     for (i = 0; i < 7; i++) {
@@ -824,17 +861,17 @@ extern "C" void PitchResult_Build(Obj1A52DC *arg0) {
 #pragma cplusplus reset
 void PitchResult_PlaceParts(void *arg0) {
     fn_1_14348(arg0);
-    if (M2C_FIELD(arg0, u8 *, 0x2B3C) != 0) {
-        Screen_AttachNode((char *)arg0 + 0x2B40, (void *)Screen_GetLayer(arg0, 9));
+    if (((PitchResult *)arg0)->unk2B3C != 0) {
+        Screen_AttachNode(((PitchResult *)arg0)->obj2B40, (void *)Screen_GetLayer(arg0, 9));
     } else {
-        Screen_AttachNode((char *)arg0 + 0x2B40, (void *)Screen_GetLayer(arg0, 11));
+        Screen_AttachNode(((PitchResult *)arg0)->obj2B40, (void *)Screen_GetLayer(arg0, 11));
     }
 }
 
 void PitchResult_Refresh(void *arg0) {
     MenuScreen_Refresh(arg0);
     PitchResult_PlaceCursors(arg0);
-    M2C_FIELD(arg0, u8 *, 0x2B3C) = 0;
+    ((PitchResult *)arg0)->unk2B3C = 0;
 }
 
 void fn_1_14348(void *);
@@ -941,12 +978,12 @@ struct V1A5674Sub {
 };
 extern "C" void PitchResult_PlacePartsForExit(void *arg0) {
     fn_1_17308(arg0);
-    if (M2C_FIELD(arg0, u8 *, 0x2B3C) != 0) {
-        Screen_AttachNode((char *)arg0 + 0x2B40, (void *)Screen_GetLayer(arg0, 9));
+    if (((PitchResult *)arg0)->unk2B3C != 0) {
+        Screen_AttachNode(((PitchResult *)arg0)->obj2B40, (void *)Screen_GetLayer(arg0, 9));
     } else {
-        Screen_AttachNode((char *)arg0 + 0x2B40, (void *)Screen_GetLayer(arg0, 11));
+        Screen_AttachNode(((PitchResult *)arg0)->obj2B40, (void *)Screen_GetLayer(arg0, 11));
     }
-    ((V1A5674Sub *)((char *)arg0 + 0x2FE4))->vf1C(0);
+    ((V1A5674Sub *)(((PitchResult *)arg0)->obj2FE4))->vf1C(0);
 }
 #pragma cplusplus reset
 
@@ -962,18 +999,18 @@ extern "C" void PitchResult_Cancel(Obj1A52DC *arg0) {
 #pragma cplusplus reset
 
 void PitchResult_MoveUp(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x3128) == 1 && M2C_FIELD(arg0, s32 *, 0x3124) > 0) {
+    if (((PitchResult *)arg0)->unk3128 == 1 && ((PitchResult *)arg0)->unk3124 > 0) {
         PitchResult_ScrollUp(arg0);
     } else {
-        if (M2C_FIELD(arg0, s32 *, 0x3128) > 0) {
-            M2C_FIELD(arg0, s32 *, 0x3128)--;
+        if (((PitchResult *)arg0)->unk3128 > 0) {
+            ((PitchResult *)arg0)->unk3128--;
         } else {
-            M2C_FIELD(arg0, s32 *, 0x3128) = 8;
+            ((PitchResult *)arg0)->unk3128 = 8;
             if (PitchResult_HasRowsBelow(arg0) != 0) {
-                M2C_FIELD(arg0, s32 *, 0x3128) = 7;
+                ((PitchResult *)arg0)->unk3128 = 7;
             }
-            if (M2C_FIELD(arg0, s32 *, 0x3128) > M2C_FIELD(arg0, s32 *, 0x3120) - 1) {
-                M2C_FIELD(arg0, s32 *, 0x3128) = M2C_FIELD(arg0, s32 *, 0x3120) - 1;
+            if (((PitchResult *)arg0)->unk3128 > ((PitchResult *)arg0)->unk3120 - 1) {
+                ((PitchResult *)arg0)->unk3128 = ((PitchResult *)arg0)->unk3120 - 1;
             }
         }
         PitchResult_PlaceCursors(arg0);
@@ -983,13 +1020,13 @@ void PitchResult_MoveUp(void *arg0) {
 }
 
 void PitchResult_MoveDown(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x3128) == 7 && M2C_FIELD(arg0, s32 *, 0x3124) + 9 < M2C_FIELD(arg0, s32 *, 0x3120)) {
+    if (((PitchResult *)arg0)->unk3128 == 7 && ((PitchResult *)arg0)->unk3124 + 9 < ((PitchResult *)arg0)->unk3120) {
         PitchResult_ScrollDown(arg0);
     } else {
-        if (M2C_FIELD(arg0, s32 *, 0x3128) + M2C_FIELD(arg0, s32 *, 0x3124) < M2C_FIELD(arg0, s32 *, 0x3120) - 1) {
-            M2C_FIELD(arg0, s32 *, 0x3128)++;
+        if (((PitchResult *)arg0)->unk3128 + ((PitchResult *)arg0)->unk3124 < ((PitchResult *)arg0)->unk3120 - 1) {
+            ((PitchResult *)arg0)->unk3128++;
         } else {
-            M2C_FIELD(arg0, s32 *, 0x3128) = PitchResult_HasRowsAbove(arg0);
+            ((PitchResult *)arg0)->unk3128 = PitchResult_HasRowsAbove(arg0);
         }
         PitchResult_PlaceCursors(arg0);
         PitchResult_ShowChosen(arg0);
@@ -999,7 +1036,7 @@ void PitchResult_MoveDown(void *arg0) {
 
 s32 ListCursor_MoveLeft(void *);
 void PitchResult_MoveLeft(void *arg0) {
-    ListCursor_MoveLeft((char *)arg0 + 0x3028);
+    ListCursor_MoveLeft(((PitchResult *)arg0)->obj3028);
     PitchResult_PlaceCursors(arg0);
     PitchResult_ShowChosen(arg0);
     Sound_PlayEffect(Engine_GetSound(), 0x1000);
@@ -1007,7 +1044,7 @@ void PitchResult_MoveLeft(void *arg0) {
 
 s32 ListCursor_MoveRight(void *);
 void PitchResult_MoveRight(void *arg0) {
-    ListCursor_MoveRight((char *)arg0 + 0x3028);
+    ListCursor_MoveRight(((PitchResult *)arg0)->obj3028);
     PitchResult_PlaceCursors(arg0);
     PitchResult_ShowChosen(arg0);
     Sound_PlayEffect(Engine_GetSound(), 0x1000);
@@ -1148,13 +1185,13 @@ extern "C" void PitchResult_BuildParts(u8 *self) {
     u8 *dat = ((u8 *)lbl_1_data_3FB70);
     s32 i;
     Screen_AddTitle(self, FILE_env_result_common, D1A5910(0x24));
-    Screen_AttachNode(self + 0x2B40, (void *)Screen_GetLayer(self, 0xB));
-    Pane_SetRoot(self + 0x2B40, 0);
+    Screen_AttachNode(((PitchResult *)self)->obj2B40, (void *)Screen_GetLayer(self, 0xB));
+    Pane_SetRoot(((PitchResult *)self)->obj2B40, 0);
     Vec1A5910 a;
     Math_ClearVec4(&a);
     Layout_LoadPoint(&a, FILE_env_result_haikyu, 0x40000130);
     {
-        void *h = Screen_CreatePanel(self + 0x2B40, 0);
+        void *h = Screen_CreatePanel(((PitchResult *)self)->obj2B40, 0);
         P1A5910(0x3020) = h;
         Pane_SetRoot(h, 0);
     }
@@ -1162,19 +1199,19 @@ extern "C" void PitchResult_BuildParts(u8 *self) {
     Pane_SetPosXY(P1A5910(0x3020), a.x, a.y);
     Layout_LoadPoint(&a, FILE_env_result_haikyu, 0x40000134);
     {
-        void *h = Screen_CreatePanel(self + 0x2B40, 0);
+        void *h = Screen_CreatePanel(((PitchResult *)self)->obj2B40, 0);
         P1A5910(0x3024) = h;
         Pane_SetRoot(h, 0);
     }
     ((Obj1A5910 *)P1A5910(0x3024))->v3C(377.0f, 259.0f);
     Pane_SetPosXY(P1A5910(0x3024), a.x, a.y);
-    Screen_AttachNode(self + 0x2C20, (void *)((self + 0x2B40)));
-    Pane_SetRoot(self + 0x2C20, 0);
-    Pane_SetRect(self + 0x2C20, lbl_1_bss_92E8);
-    Pane_SetRectTransformed(self + 0x2C20, 1);
-    Pane_SetClipping(self + 0x2C20, 1);
-    Screen_AttachNode(self + 0x2D00, (void *)((self + 0x2C20)));
-    Pane_SetRoot(self + 0x2D00, 0);
+    Screen_AttachNode(((PitchResult *)self)->obj2C20, (void *)((((PitchResult *)self)->obj2B40)));
+    Pane_SetRoot(((PitchResult *)self)->obj2C20, 0);
+    Pane_SetRect(((PitchResult *)self)->obj2C20, lbl_1_bss_92E8);
+    Pane_SetRectTransformed(((PitchResult *)self)->obj2C20, 1);
+    Pane_SetClipping(((PitchResult *)self)->obj2C20, 1);
+    Screen_AttachNode(((PitchResult *)self)->obj2D00, (void *)((((PitchResult *)self)->obj2C20)));
+    Pane_SetRoot(((PitchResult *)self)->obj2D00, 0);
     s32 ids[7] = {0x4000013C, 0x40000140, 0x40000144, 0x40000148, 0x4000014C, 0x40000150, 0x40000154};
     P1A5910(0x2FE0) = SurfBuilder_Create(0x40);
     for (i = 0; i < 7; i++) {
@@ -1185,9 +1222,9 @@ extern "C" void PitchResult_BuildParts(u8 *self) {
         Math_CopyVec4_F118(((Pos1A5910 *)self)->pos[i], &v);
     }
     SurfBuilder_AddGroup(P1A5910(0x2FE0), FILE_env_result_haikyu, D1A5910(0x30));
-    Screen_AttachNode(self + 0x2EE0, (void *)((self + 0x2B40)));
-    Pane_SetRoot(self + 0x2EE0, 0);
-    Picture_SetData(self + 0x2EE0, (void *)((s32)SurfBuilder_Build((void *)P1A5910(0x2FE0), 1)));
+    Screen_AttachNode(((PitchResult *)self)->obj2EE0, (void *)((((PitchResult *)self)->obj2B40)));
+    Pane_SetRoot(((PitchResult *)self)->obj2EE0, 0);
+    Picture_SetData(((PitchResult *)self)->obj2EE0, (void *)((s32)SurfBuilder_Build((void *)P1A5910(0x2FE0), 1)));
     Vec1A5910 b;
     Vec1A5910 c;
     Math_ClearVec4(&b);
@@ -1197,7 +1234,7 @@ extern "C" void PitchResult_BuildParts(u8 *self) {
         void *h;
         Layout_LoadPoint(&c, FILE_env_result_haikyu, ids[i]);
         Vec_AddSelf(&c, &b);
-        h = NumberText_Create(self + 0x2B40, 0, 0x10);
+        h = NumberText_Create(((PitchResult *)self)->obj2B40, 0, 0x10);
         NumberText_SetAlign(h, 1);
         Pane_SetPosXY(h, c.x, c.y);
         Pane_SetRoot(h, 0);
@@ -1212,22 +1249,22 @@ extern "C" void PitchResult_BuildParts(u8 *self) {
     Math_ClearVec4(&e);
     Layout_LoadPoint(&d, FILE_env_result_haikyu, 0x40000224);
     Layout_LoadPoint(&e, FILE_env_result_haikyu, 0x40000228);
-    P1A5910(0x301C) = ScrollBar_Add(self, self + 0x2B40, *(s32 *)(self + 0x3120), 9, 8, (s32)(e.y - d.y), 0, 0, 0.125f);
+    P1A5910(0x301C) = ScrollBar_Add(self, ((PitchResult *)self)->obj2B40, ((PitchResult *)self)->unk3120, 9, 8, (s32)(e.y - d.y), 0, 0, 0.125f);
     Pane_SetRoot(fn_1_10D1C(), 0);
     ScrollBar_SetPos(P1A5910(0x301C), d.x, d.y);
     {
-        void *h = CursorFrame_New(self + 0x2B40, 6);
+        void *h = CursorFrame_New(((PitchResult *)self)->obj2B40, 6);
         Pane_SetRoot(h, 0);
         CursorFrame_SetSize(h, 66.0f, 70.0f);
-        ((Obj1A5910 *)(self + 0x2FE4))->v10(h);
+        ((Obj1A5910 *)(((PitchResult *)self)->obj2FE4))->v10(h);
     }
     {
-        void *h = CursorFrame_New(self + 0x2B40, 1);
+        void *h = CursorFrame_New(((PitchResult *)self)->obj2B40, 1);
         Pane_SetRoot(h, 0);
-        ((Obj1A5910 *)(self + 0x2FE4))->v10(h);
+        ((Obj1A5910 *)(((PitchResult *)self)->obj2FE4))->v10(h);
     }
-    ((Obj1A5910 *)(self + 0x2FE4))->v1C(0);
-    ListCursor_InitLine(self + 0x3028, 7, 1, 0);
+    ((Obj1A5910 *)(((PitchResult *)self)->obj2FE4))->v1C(0);
+    ListCursor_InitLine(((PitchResult *)self)->obj3028, 7, 1, 0);
 }
 #undef D1A5910
 #undef P1A5910
@@ -1243,8 +1280,8 @@ extern "C" void PitchResult_BuildPitcherList(u8 *self) {
     void *o;
 
     team = (void *)Match_GetSide((s32)(((Obj1A5DA0 *)self)->fDC()));
-    Match_ListPitchersUsed(((Obj1A5DA0 *)self)->fDC(), self + 0x3210);
-    Screen_AttachNode(self + 0x2DE0, (void *)((self + 0x2D00)));
+    Match_ListPitchersUsed(((Obj1A5DA0 *)self)->fDC(), ((PitchResult *)self)->obj3210);
+    Screen_AttachNode(((PitchResult *)self)->obj2DE0, (void *)((((PitchResult *)self)->obj2D00)));
     Pane_SetRoot(self + 0x2DE0, 0);
     Picture_Load(self + 0x2DE0, FILE_env_result_haikyu, lbl_1_data_3FB9C[0]);
     Math_ClearVec4(&v);
@@ -1258,7 +1295,7 @@ extern "C" void PitchResult_BuildPitcherList(u8 *self) {
         ((Obj1A5DA0 *)(self + 0x3000))->f10(o);
         v.y += (s16)PlayerPlate_GetHeight();
     }
-    *(s32 *)(self + 0x3120) = (u8)PlayerRowList_GetCount(self + 0x3210) + 1;
+    ((PitchResult *)self)->unk3120 = (u8)PlayerRowList_GetCount(self + 0x3210) + 1;
 }
 
 extern "C" s32 PitchResult_UpdateScroll(void *arg0) {
@@ -1309,19 +1346,19 @@ extern "C" void PitchResult_PlaceCursors(void *arg0) {
     u8 *p = (u8 *)arg0;
     s32 n;
 
-    ((V1A618CObj *)(p + 0x2FE4))->vf1C(1);
+    ((V1A618CObj *)(((PitchResult *)p)->obj2FE4))->vf1C(1);
     Math_ClearVec4(pos);
-    Math_CopyVec4_F118(pos, p + (ListCursor_GetIndex(p + 0x3028) << 5) + 0x3140);
-    Pane_SetPosXY(((V1A618CObj *)(p + 0x2FE4))->vf14(0), pos[0], pos[1]);
-    n = *(s32 *)(p + 0x3128) + *(s32 *)(p + 0x3124);
+    Math_CopyVec4_F118(pos, p + (ListCursor_GetIndex(((PitchResult *)p)->obj3028) << 5) + 0x3140);
+    Pane_SetPosXY(((V1A618CObj *)(((PitchResult *)p)->obj2FE4))->vf14(0), pos[0], pos[1]);
+    n = ((PitchResult *)p)->unk3128 + ((PitchResult *)p)->unk3124;
     if (n == 0) {
-        Pane_GetWorldPos(v1, p + 0x2DE0);
+        Pane_GetWorldPos(v1, ((PitchResult *)p)->obj2DE0);
         Math_CopyVec4_F118(pos, v1);
     } else {
-        Pane_GetWorldPos(v2, ((V1A618CObj *)(p + 0x3000))->vf14(n - 1));
+        Pane_GetWorldPos(v2, ((V1A618CObj *)(((PitchResult *)p)->obj3000))->vf14(n - 1));
         Math_CopyVec4_F118(pos, v2);
     }
-    Pane_SetPosXY(((V1A618CObj *)(p + 0x2FE4))->vf14(1), pos[0], pos[1]);
+    Pane_SetPosXY(((V1A618CObj *)(((PitchResult *)p)->obj2FE4))->vf14(1), pos[0], pos[1]);
 }
 #pragma cplusplus reset
 
@@ -1351,7 +1388,7 @@ public:
 
 extern "C" void PitchResult_ShowChosen(void *arg0) {
     Obj1A62A4 *obj = (Obj1A62A4 *)arg0;
-    s32 n = M2C_FIELD(arg0, s32 *, 0x3128) + M2C_FIELD(arg0, s32 *, 0x3124);
+    s32 n = ((PitchResult *)arg0)->unk3128 + ((PitchResult *)arg0)->unk3124;
     if (n == 0) {
         obj->vf110();
     } else {
@@ -1449,7 +1486,7 @@ void PitchResult_ShowTeam(u8 *self) {
 
 s32 PlayerRowList_GetCount(void *);
 u8 PitchResult_GetPitcherCount(void *arg0) {
-    return PlayerRowList_GetCount((u8 *)arg0 + 0x3210);
+    return PlayerRowList_GetCount(((PitchResult *)arg0)->obj3210);
 }
 
 typedef struct Unk1A65B0 {
@@ -1484,7 +1521,7 @@ extern "C" void PitchResult_ShowPitcher(void *arg0, s32 arg1) {
 
 u8 PlayerRowList_GetAt(void *);
 u8 PitchResult_GetPitcherRow(void *arg0, s32 arg1) {
-    return PlayerRowList_GetAt((u8 *)arg0 + 0x3210);
+    return PlayerRowList_GetAt(((PitchResult *)arg0)->obj3210);
 }
 
 s32 PitchResult_GetTypePicture(u8 arg0) {
@@ -1517,7 +1554,7 @@ void PitchResult_MirrorCounts(void *arg0, Unk1A65B0 *arg1) {
 }
 
 s32 PitchResult_GetChosenResult(void *arg0) {
-    return ListCursor_GetIndex((u8 *)arg0 + 0x3028);
+    return ListCursor_GetIndex(((PitchResult *)arg0)->obj3028);
 }
 
 void NumberText_SetValue(void *, s32, s32, s32);

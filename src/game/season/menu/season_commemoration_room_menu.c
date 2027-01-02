@@ -156,6 +156,20 @@ void SeasonCommemorationRoomMenu_New(void *arg0) {
     }
 }
 
+typedef struct SeasonCommemorationRoomMenu {
+    /* 0000 */ u8 pad0[0x2B98];
+    /* 2B98 */ u8 obj2B98[0x28];
+    /* 2BC0 */ u8 obj2BC0[0x1C];
+    /* 2BDC */ u8 obj2BDC[0x18];
+    /* 2BF4 */ u8 obj2BF4[0x28];
+    /* 2C1C */ void *unk2C1C;
+    /* 2C20 */ u8 pad2C20[0x10];
+    /* 2C30 */ void *unk2C30;
+    /* 2C34 */ u8 pad2C34[0x10];
+    /* 2C44 */ void *unk2C44;
+    /* 2C48 */ u8 pad2C48[0x10];
+    /* 2C58 */ void *unk2C58;
+} SeasonCommemorationRoomMenu;
 #pragma dont_inline on
 /* Prepares the commemoration room. */
 void *SeasonCommemorationRoomMenu_Create(void *arg0) {
@@ -166,7 +180,7 @@ void *SeasonCommemorationRoomMenu_Create(void *arg0) {
     p[0x2BA8 / 4] = 0;
     p[0x2BAC / 4] = 0;
     p[0x2BB4 / 4] = 0;
-    Math_ClearVec4((u8 *)arg0 + 0x2BC0);
+    Math_ClearVec4(((SeasonCommemorationRoomMenu *)arg0)->obj2BC0);
     p[0x2BD0 / 4] = 0;
     p[0x2BD4 / 4] = 0;
     p[0x2BD8 / 4] = 0;
@@ -175,12 +189,12 @@ void *SeasonCommemorationRoomMenu_Create(void *arg0) {
     p[0x2C14 / 4] = 0;
     p[0x2C18 / 4] = 0;
     p[0x2C6C / 4] = 0;
-    memset((u8 *)arg0 + 0x2BDC, 0, 0x18);
-    memset((u8 *)arg0 + 0x2BF4, 0, 0x18);
-    memset((u8 *)arg0 + 0x2C1C, 0, 0x14);
-    memset((u8 *)arg0 + 0x2C30, 0, 0x14);
-    memset((u8 *)arg0 + 0x2C44, 0, 0x14);
-    memset((u8 *)arg0 + 0x2C58, 0, 0x14);
+    memset(((SeasonCommemorationRoomMenu *)arg0)->obj2BDC, 0, 0x18);
+    memset(((SeasonCommemorationRoomMenu *)arg0)->obj2BF4, 0, 0x18);
+    memset((u8 *)&((SeasonCommemorationRoomMenu *)arg0)->unk2C1C, 0, 0x14);
+    memset((u8 *)&((SeasonCommemorationRoomMenu *)arg0)->unk2C30, 0, 0x14);
+    memset((u8 *)&((SeasonCommemorationRoomMenu *)arg0)->unk2C44, 0, 0x14);
+    memset((u8 *)&((SeasonCommemorationRoomMenu *)arg0)->unk2C58, 0, 0x14);
     return arg0;
 }
 
@@ -273,9 +287,9 @@ void SeasonCommemorationRoomMenu_SetStep(void *arg0, s32 arg1) {
 
 /* Installs the behavior for the active step of the commemoration room. */
 void SeasonCommemorationRoomMenu_InstallStepMethod(void *__restrict arg0, void *__restrict arg1) {
-    ((s32 *)((u8 *)arg0 + 0x2B98))[0] = ((s32 *)arg1)[0];
-    ((s32 *)((u8 *)arg0 + 0x2B98))[1] = ((s32 *)arg1)[1];
-    ((s32 *)((u8 *)arg0 + 0x2B98))[2] = ((s32 *)arg1)[2];
+    ((s32 *)(((SeasonCommemorationRoomMenu *)arg0)->obj2B98))[0] = ((s32 *)arg1)[0];
+    ((s32 *)(((SeasonCommemorationRoomMenu *)arg0)->obj2B98))[1] = ((s32 *)arg1)[1];
+    ((s32 *)(((SeasonCommemorationRoomMenu *)arg0)->obj2B98))[2] = ((s32 *)arg1)[2];
 }
 #pragma dont_inline on
 #pragma opt_optimizecontrolflow off
@@ -521,13 +535,13 @@ extern "C" void SeasonCommemorationRoomMenu_DrawItemCounts(Screen550 *self, s32 
 /* Hides the previous page and its item indicators. */
 extern "C" void SeasonCommemorationRoomMenu_HidePreviousPage(u8 *self, s32 arg1) {
     s32 i;
-    ((VObj55AE30 **)(self + 0x2BDC))[arg1]->vf10(0);
-    ((VObj55AE30 **)(self + 0x2BF4))[arg1]->vf10(0);
+    ((VObj55AE30 **)(((SeasonCommemorationRoomMenu *)self)->obj2BDC))[arg1]->vf10(0);
+    ((VObj55AE30 **)(((SeasonCommemorationRoomMenu *)self)->obj2BF4))[arg1]->vf10(0);
     for (i = 0; i < 5; i++) {
-        ((VObj55AE30 *)*(void **)(self + 0x2C30))->vf10(0);
-        ((VObj55AE30 *)*(void **)(self + 0x2C1C))->vf10(0);
-        ((VObj55AE30 *)*(void **)(self + 0x2C44))->vf10(0);
-        ((VObj55AE30 *)*(void **)(self + 0x2C58))->vf10(0);
+        ((VObj55AE30 *)((SeasonCommemorationRoomMenu *)self)->unk2C30)->vf10(0);
+        ((VObj55AE30 *)((SeasonCommemorationRoomMenu *)self)->unk2C1C)->vf10(0);
+        ((VObj55AE30 *)((SeasonCommemorationRoomMenu *)self)->unk2C44)->vf10(0);
+        ((VObj55AE30 *)((SeasonCommemorationRoomMenu *)self)->unk2C58)->vf10(0);
         self += 4;
     }
 }

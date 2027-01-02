@@ -524,6 +524,17 @@ void SideChangeCamera_SetShot(void *arg0, void *arg1) {
     }
 }
 
+typedef struct SideChangeCamera {
+    /* 0000 */ u8 pad0[0x10];
+    /* 0010 */ u8 obj10[0x10];
+    /* 0020 */ u8 obj20[0x10];
+    /* 0030 */ f32 unk30;
+    /* 0034 */ u8 pad34[0xC];
+    /* 0040 */ u8 obj40[0x10];
+    /* 0050 */ s32 unk50;
+    /* 0054 */ u8 pad54[0x4];
+    /* 0058 */ f32 unk58;
+} SideChangeCamera;
 extern void Vec_Subtract(void *, void *, void *);
 extern f32 *Mtx_RotateY(void *, f32);
 extern void Mtx_MultVec4(f32 *, void *, void *);
@@ -537,17 +548,17 @@ void SideChangeCamera_UpdatePan(u8 *arg0)
     Mtx34T mtx;
     f32 ang;
 
-    ang = *(f32 *)(arg0 + 0x30);
-    Vec_Subtract(a, arg0 + 0x20, arg0 + 0x10);
+    ang = ((SideChangeCamera *)arg0)->unk30;
+    Vec_Subtract(a, ((SideChangeCamera *)arg0)->obj20, ((SideChangeCamera *)arg0)->obj10);
     mtx = *(Mtx34T *)Mtx_SetIdentity(&mtx);
     Mtx_RotateY(&mtx, ang);
     Mtx_MultVec4(b, &mtx, a);
-    Vec_Add(c, arg0 + 0x10, b);
-    ((f32 *)(arg0 + 0x20))[0] = c[0];
-    ((f32 *)(arg0 + 0x20))[1] = c[1];
-    ((f32 *)(arg0 + 0x20))[2] = c[2];
-    ((f32 *)(arg0 + 0x20))[3] = c[3];
-    Vec_AddSelf(arg0 + 0x20, arg0 + 0x40);
+    Vec_Add(c, ((SideChangeCamera *)arg0)->obj10, b);
+    ((f32 *)(((SideChangeCamera *)arg0)->obj20))[0] = c[0];
+    ((f32 *)(((SideChangeCamera *)arg0)->obj20))[1] = c[1];
+    ((f32 *)(((SideChangeCamera *)arg0)->obj20))[2] = c[2];
+    ((f32 *)(((SideChangeCamera *)arg0)->obj20))[3] = c[3];
+    Vec_AddSelf(((SideChangeCamera *)arg0)->obj20, ((SideChangeCamera *)arg0)->obj40);
 }
 
 /* Camera of the change of sides: turns, moves and changes the zoom slowly. */
@@ -560,24 +571,24 @@ void SideChangeCamera_UpdatePanAndZoom(u8 *arg0)
     Mtx34T mtx;
     f32 ang;
 
-    ang = *(f32 *)(arg0 + 0x30);
-    Vec_Subtract(a, arg0 + 0x20, arg0 + 0x10);
+    ang = ((SideChangeCamera *)arg0)->unk30;
+    Vec_Subtract(a, ((SideChangeCamera *)arg0)->obj20, ((SideChangeCamera *)arg0)->obj10);
     mtx = *(Mtx34T *)Mtx_SetIdentity(&mtx);
     Mtx_RotateY(&mtx, ang);
     Mtx_MultVec4(b, &mtx, a);
-    Vec_Add(c, arg0 + 0x10, b);
-    ((f32 *)(arg0 + 0x20))[0] = c[0];
-    ((f32 *)(arg0 + 0x20))[1] = c[1];
-    ((f32 *)(arg0 + 0x20))[2] = c[2];
-    ((f32 *)(arg0 + 0x20))[3] = c[3];
-    Vec_AddSelf(arg0 + 0x20, arg0 + 0x40);
-    *(f32 *)(arg0 + 0x58) += 0.0205f;
+    Vec_Add(c, ((SideChangeCamera *)arg0)->obj10, b);
+    ((f32 *)(((SideChangeCamera *)arg0)->obj20))[0] = c[0];
+    ((f32 *)(((SideChangeCamera *)arg0)->obj20))[1] = c[1];
+    ((f32 *)(((SideChangeCamera *)arg0)->obj20))[2] = c[2];
+    ((f32 *)(((SideChangeCamera *)arg0)->obj20))[3] = c[3];
+    Vec_AddSelf(((SideChangeCamera *)arg0)->obj20, ((SideChangeCamera *)arg0)->obj40);
+    ((SideChangeCamera *)arg0)->unk58 += 0.0205f;
 }
 
 #pragma dont_inline reset
 /* Camera of the change of sides: only changes the zoom slowly. */
 void SideChangeCamera_UpdateZoom(u8 *arg0) {
-    *(f32 *)(arg0 + 0x58) += 0.0205f;
+    ((SideChangeCamera *)arg0)->unk58 += 0.0205f;
 }
 
 extern void SideChangeCamera_UpdatePanCounting(u8 *);
@@ -600,27 +611,27 @@ void SideChangeCamera_StartHomeStands(u8 *arg0) {
     a[1] = 32.0f;
     a[2] = -400.0f;
     a[3] = 1.0f;
-    ((f32 *)(arg0 + 0x10))[0] = a[0];
-    ((f32 *)(arg0 + 0x10))[1] = a[1];
-    ((f32 *)(arg0 + 0x10))[2] = a[2];
-    ((f32 *)(arg0 + 0x10))[3] = a[3];
-    *(f32 *)(arg0 + 0x58) = 35.0f;
-    PlayCamera_GetPlace((u8 *)Ballpark_GetStadium() + 0x40, arg0 + 0x20, 0xB);
+    ((f32 *)(((SideChangeCamera *)arg0)->obj10))[0] = a[0];
+    ((f32 *)(((SideChangeCamera *)arg0)->obj10))[1] = a[1];
+    ((f32 *)(((SideChangeCamera *)arg0)->obj10))[2] = a[2];
+    ((f32 *)(((SideChangeCamera *)arg0)->obj10))[3] = a[3];
+    ((SideChangeCamera *)arg0)->unk58 = 35.0f;
+    PlayCamera_GetPlace((u8 *)Ballpark_GetStadium() + 0x40, ((SideChangeCamera *)arg0)->obj20, 0xB);
     b[0] = 0.0f;
     b[1] = 155.0f;
     b[2] = 165.0f;
     b[3] = 1.0f;
-    ((f32 *)(arg0 + 0x20))[0] = b[0];
-    ((f32 *)(arg0 + 0x20))[1] = b[1];
-    ((f32 *)(arg0 + 0x20))[2] = b[2];
-    ((f32 *)(arg0 + 0x20))[3] = b[3];
+    ((f32 *)(((SideChangeCamera *)arg0)->obj20))[0] = b[0];
+    ((f32 *)(((SideChangeCamera *)arg0)->obj20))[1] = b[1];
+    ((f32 *)(((SideChangeCamera *)arg0)->obj20))[2] = b[2];
+    ((f32 *)(((SideChangeCamera *)arg0)->obj20))[3] = b[3];
     ret.raw = Ballpark_GetDugoutSpot(gStadium[0], 0);
     if (ret.f[0] < 0.0f) {
-        *(f32 *)(arg0 + 0x30) = -0.001f;
+        ((SideChangeCamera *)arg0)->unk30 = -0.001f;
     } else {
-        *(f32 *)(arg0 + 0x30) = 0.001f;
+        ((SideChangeCamera *)arg0)->unk30 = 0.001f;
     }
-    *(s32 *)(arg0 + 0x50) = 0;
+    ((SideChangeCamera *)arg0)->unk50 = 0;
     *(Unk6F388 *)(arg0 + 0x5C) = (*(Unk6F388 *)lbl_1_data_6F37C);
 }
 #pragma pop
@@ -650,18 +661,18 @@ void SideChangeCamera_UpdatePanCounting(u8 *arg0)
     Mtx34T mtx;
     f32 ang;
 
-    ang = *(f32 *)(arg0 + 0x30);
-    Vec_Subtract(a, arg0 + 0x20, arg0 + 0x10);
+    ang = ((SideChangeCamera *)arg0)->unk30;
+    Vec_Subtract(a, ((SideChangeCamera *)arg0)->obj20, ((SideChangeCamera *)arg0)->obj10);
     mtx = *(Mtx34T *)Mtx_SetIdentity(&mtx);
     Mtx_RotateY(&mtx, ang);
     Mtx_MultVec4(b, &mtx, a);
-    Vec_Add(c, arg0 + 0x10, b);
-    ((f32 *)(arg0 + 0x20))[0] = c[0];
-    ((f32 *)(arg0 + 0x20))[1] = c[1];
-    ((f32 *)(arg0 + 0x20))[2] = c[2];
-    ((f32 *)(arg0 + 0x20))[3] = c[3];
-    Vec_AddSelf(arg0 + 0x20, arg0 + 0x40);
-    *(s32 *)(arg0 + 0x50) += 1;
+    Vec_Add(c, ((SideChangeCamera *)arg0)->obj10, b);
+    ((f32 *)(((SideChangeCamera *)arg0)->obj20))[0] = c[0];
+    ((f32 *)(((SideChangeCamera *)arg0)->obj20))[1] = c[1];
+    ((f32 *)(((SideChangeCamera *)arg0)->obj20))[2] = c[2];
+    ((f32 *)(((SideChangeCamera *)arg0)->obj20))[3] = c[3];
+    Vec_AddSelf(((SideChangeCamera *)arg0)->obj20, ((SideChangeCamera *)arg0)->obj40);
+    ((SideChangeCamera *)arg0)->unk50 += 1;
 }
 
 /* Camera of the change of sides: puts the next shot of the list, so that they do not repeat. */
@@ -703,7 +714,7 @@ void SideChangeCamera_StartFirstInning(u8 *arg0) {
 
 /* Camera that follows a fielder: changes the zoom slowly. */
 void SideChangeCamera_UpdateFollow(u8 *arg0) {
-    *(f32 *)(arg0 + 0x58) += 0.0205f;
+    ((SideChangeCamera *)arg0)->unk58 += 0.0205f;
 }
 extern f32 *Vec_NormalizeSelf(void *);
 extern void *lbl_1_data_6F3A0[];
@@ -754,18 +765,18 @@ void SideChangeCamera_UpdateOrbit(u8 *arg0)
     Mtx34T mtx;
     f32 ang;
 
-    Vec_AddSelf(arg0 + 0x10, arg0 + 0x40);
-    Vec_AddSelf(arg0 + 0x20, arg0 + 0x40);
-    ang = *(f32 *)(arg0 + 0x30);
-    Vec_Subtract(a, arg0 + 0x20, arg0 + 0x10);
+    Vec_AddSelf(((SideChangeCamera *)arg0)->obj10, ((SideChangeCamera *)arg0)->obj40);
+    Vec_AddSelf(((SideChangeCamera *)arg0)->obj20, ((SideChangeCamera *)arg0)->obj40);
+    ang = ((SideChangeCamera *)arg0)->unk30;
+    Vec_Subtract(a, ((SideChangeCamera *)arg0)->obj20, ((SideChangeCamera *)arg0)->obj10);
     mtx = *(Mtx34T *)Mtx_SetIdentity(&mtx);
     Mtx_RotateY(&mtx, ang);
     Mtx_MultVec4(b, &mtx, a);
-    Vec_Add(c, arg0 + 0x10, b);
-    ((f32 *)(arg0 + 0x20))[0] = c[0];
-    ((f32 *)(arg0 + 0x20))[1] = c[1];
-    ((f32 *)(arg0 + 0x20))[2] = c[2];
-    ((f32 *)(arg0 + 0x20))[3] = c[3];
+    Vec_Add(c, ((SideChangeCamera *)arg0)->obj10, b);
+    ((f32 *)(((SideChangeCamera *)arg0)->obj20))[0] = c[0];
+    ((f32 *)(((SideChangeCamera *)arg0)->obj20))[1] = c[1];
+    ((f32 *)(((SideChangeCamera *)arg0)->obj20))[2] = c[2];
+    ((f32 *)(((SideChangeCamera *)arg0)->obj20))[3] = c[3];
 }
 
 void fn_1_2AD194(void **arg0) {

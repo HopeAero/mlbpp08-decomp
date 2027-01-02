@@ -23,14 +23,17 @@ typedef struct TalkLog {
     u8 pad0[0x38];
     /* 038 */ void *unk38;
     /* 03C */ void *unk3C;
-    u8 pad40[0x1A8];
+    /* 0040 */ u8 obj40[0x88];
+    /* 00C8 */ u8 objC8[0x120];
     /* 1E8 */ void *unk1E8;
     /* 1EC */ void *unk1EC;
-    u8 pad1F0[0xA0];
+    /* 01F0 */ void *unk1F0;
+    /* 01F4 */ u8 pad1F4[0x9C];
     /* 290 */ s32 unk290;
     /* 294 */ s32 unk294;
     /* 298 */ f32 unk298;
-    u8 pad29C[0x4];
+    /* 029C */ u8 unk29C;
+    /* 029D */ u8 pad29D[0x3];
 } TalkLog;
 
 /* Window Line List: 0x10C bytes. */
@@ -39,10 +42,12 @@ typedef struct WindowLineList {
     /* 004 */ s32 unk4;
     /* 008 */ s32 unk8;
     /* 00C */ s32 unkC;
-    u8 pad10[0x4];
+    /* 0010 */ u8 obj10[0x4];
     /* 014 */ void *unk14;
     /* 018 */ void *unk18;
     u8 pad1C[0xF0];
+    /* 010C */ u8 pad10C[0x10];
+    /* 011C */ u32 unk11C;
 } WindowLineList;
 #pragma cplusplus on
 struct VDelObj { virtual ~VDelObj(); };
@@ -543,37 +548,45 @@ void *TalkLog_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 i;
     UpdateTask_Create(arg0);
     *(void **)p = ((u8 *)lbl_1_data_6DBC0);
-    *(s32 *)(p + 0x38) = 0;
-    *(s32 *)(p + 0x3C) = 0;
-    TalkLogList_Create(p + 0x40);
-    WindowLineList_Create(p + 0xC8);
-    *(s32 *)(p + 0x1E8) = 0;
-    *(s32 *)(p + 0x1EC) = 0;
-    *(s32 *)(p + 0x290) = 0;
-    *(s32 *)(p + 0x294) = 0;
-    *(f32 *)(p + 0x298) = 0.0f;
-    *(u8 *)(p + 0x29C) = (*(u8 *)(p + 0x29C) | 0xC0) & ~0x30;
+    *(s32 *)((u8 *)&((TalkLog *)p)->unk38) = 0;
+    *(s32 *)((u8 *)&((TalkLog *)p)->unk3C) = 0;
+    TalkLogList_Create(((TalkLog *)p)->obj40);
+    WindowLineList_Create(((TalkLog *)p)->objC8);
+    *(s32 *)((u8 *)&((TalkLog *)p)->unk1E8) = 0;
+    *(s32 *)((u8 *)&((TalkLog *)p)->unk1EC) = 0;
+    ((TalkLog *)p)->unk290 = 0;
+    ((TalkLog *)p)->unk294 = 0;
+    ((TalkLog *)p)->unk298 = 0.0f;
+    ((TalkLog *)p)->unk29C = (((TalkLog *)p)->unk29C | 0xC0) & ~0x30;
     TalkLogList_ClearLinks(p + 0x40);
     for (i = 0; i < 40; i++) {
-        ((s32 *)(p + 0x1F0))[i] = 0;
+        ((s32 *)((u8 *)&((TalkLog *)p)->unk1F0))[i] = 0;
     }
     return arg0;
 }
 #pragma optimization_level reset
 void *TalkLogList_CreateEnd(void *);
+typedef struct TalkLogList {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ void *unk4;
+    /* 0008 */ void *unk8;
+    /* 000C */ u8 *unkC;
+    /* 0010 */ u8 pad10[0x74];
+    /* 0084 */ int unk84;
+} TalkLogList;
 void *TalkLogList_Create(void *arg0) {
     *(void **)arg0 = ((unsigned int *)lbl_1_data_6DBDC);
-    TalkLogList_CreateEnd((char *)arg0 + 4);
-    *(int *)((char *)arg0 + 0x84) = 0;
+    TalkLogList_CreateEnd((u8 *)&((TalkLogList *)arg0)->unk4);
+    ((TalkLogList *)arg0)->unk84 = 0;
     return arg0;
 }
 
 void *TalkLogList_CreateEnd(void *arg0) {
     TalkLogList_InitLink(arg0);
     *(void **)arg0 = ((unsigned int *)lbl_1_data_6DBE8);
-    TalkLogLine_Clear((char *)arg0 + 0xc);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    TalkLogLine_Clear((u8 *)&((TalkLogList *)arg0)->unkC);
+    ((TalkLogList *)arg0)->unk8 = arg0;
+    ((TalkLogList *)arg0)->unk4 = arg0;
     return arg0;
 }
 
@@ -600,9 +613,9 @@ s32 TalkLogList_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((unsigned int *)lbl_1_data_6DBDC);
         TalkLogList_ClearLinks(arg0);
-        *(int *)((char *)arg0 + 8) = 0;
-        *(int *)((char *)arg0 + 0xc) = 0;
-        TalkLogList_DestroyEnd((char *)arg0 + 4, -1);
+        *(int *)((u8 *)&((TalkLogList *)arg0)->unk8) = 0;
+        *(int *)((u8 *)&((TalkLogList *)arg0)->unkC) = 0;
+        TalkLogList_DestroyEnd((u8 *)&((TalkLogList *)arg0)->unk4, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return (s32)arg0;
@@ -611,7 +624,7 @@ s32 TalkLogList_Destroy(void *arg0, s32 arg1) {
 extern u8 lbl_1_data_19C78[12];
 void *WindowLineList_Init(void *);
 void *WindowLineList_Create(void *arg0) {
-    M2C_FIELD(arg0, u32 *, 0x11C) = (u32)lbl_1_data_19C78;
+    ((WindowLineList *)arg0)->unk11C = (u32)lbl_1_data_19C78;
     WindowLineList_Init(arg0);
     return arg0;
 }
@@ -630,17 +643,17 @@ void TalkLogList_ClearLinks(void *arg0) {
 #pragma cplusplus on
 extern "C" void TalkLogList_RemoveLast(void *arg0) {
     char *self = (char *)arg0;
-    DCF0Obj *node = *(DCF0Obj **)(self + 8);
-    node->next->prev = (DCF0Obj *)(self + 4);
-    *(DCF0Obj **)(self + 8) = (*(DCF0Obj **)(self + 8))->next;
-    if (node != (DCF0Obj *)(self + 4)) {
+    DCF0Obj *node = ((DCF0Obj *)((TalkLogList *)self)->unk8);
+    node->next->prev = (DCF0Obj *)((u8 *)&((TalkLogList *)self)->unk4);
+    *(DCF0Obj **)((u8 *)&((TalkLogList *)self)->unk8) = (((DCF0Obj *)((TalkLogList *)self)->unk8))->next;
+    if (node != (DCF0Obj *)((u8 *)&((TalkLogList *)self)->unk4)) {
         node->prev = 0;
         node->next = 0;
         if (node != 0) {
             node->vf08(1);
         }
     }
-    *(int *)(self + 0x84) -= 1;
+    ((TalkLogList *)self)->unk84 -= 1;
 }
 #pragma cplusplus reset
 void TalkLogIter_Set(int* arg0, int arg1);
@@ -657,8 +670,8 @@ int TalkLogIter_NotEqual(void *arg0, void *arg1) { return *(int *)arg0 != *(int 
 extern s32 TalkLogList_Destroy(void *, s32);
 void *TalkLog_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        WindowLineList_DestroyInline((char *)arg0 + 0xC8, -1);
-        TalkLogList_Destroy((char *)arg0 + 0x40, -1);
+        WindowLineList_DestroyInline(((TalkLog *)arg0)->objC8, -1);
+        TalkLogList_Destroy(((TalkLog *)arg0)->obj40, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -736,26 +749,26 @@ extern "C" void TalkLog_End(char *arg0) {
     VObj25EC40 *p;
     char *q;
     s32 i;
-    p = *(VObj25EC40 **)(arg0 + 0x38);
+    p = ((VObj25EC40 *)((TalkLog *)arg0)->unk38);
     if (p != 0) {
         if (p != 0) p->vf08(1);
         ((TalkLog *)arg0)->unk38 = 0;
     }
-    p = *(VObj25EC40 **)(arg0 + 0x3C);
+    p = ((VObj25EC40 *)((TalkLog *)arg0)->unk3C);
     if (p != 0) {
         if (p != 0) p->vf08(1);
         ((TalkLog *)arg0)->unk3C = 0;
     }
     q = arg0;
     for (i = 0; i < 40; i++) {
-        p = *(VObj25EC40 **)(q + 0x1F0);
+        p = ((VObj25EC40 *)((TalkLog *)q)->unk1F0);
         if (p != 0) {
             if (p != 0) p->vf08(1);
-            *(void **)(q + 0x1F0) = 0;
+            ((TalkLog *)q)->unk1F0 = 0;
         }
         q += 4;
     }
-    p = *(VObj25EC40 **)(arg0 + 0x1E8);
+    p = ((VObj25EC40 *)((TalkLog *)arg0)->unk1E8);
     if (p != 0) {
         if (p != 0) p->vf08(1);
         ((TalkLog *)arg0)->unk1E8 = 0;
@@ -778,9 +791,9 @@ void TalkLog_ClearWindow(void *arg0) {
 #pragma cplusplus on
 extern "C" void TalkLog_SetVisible(void *p, int arg1) {
     u8 *arg0 = (u8 *)p;
-    ((Flags29C *)(arg0 + 0x29C))->f20 = arg1;
-    (*(VObj27E198 **)(arg0 + 0x3C))->vf10(arg1);
-    (*(VObj27E198 **)(arg0 + 0x38))->vf10(arg1);
+    ((Flags29C *)((u8 *)&((TalkLog *)arg0)->unk29C))->f20 = arg1;
+    (((VObj27E198 *)((TalkLog *)arg0)->unk3C))->vf10(arg1);
+    (((VObj27E198 *)((TalkLog *)arg0)->unk38))->vf10(arg1);
 }
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -842,7 +855,7 @@ void TalkLog_UpdateInput(void * self_) {
 #pragma cplusplus reset
 
 void TalkLog_Update(void *arg0) {
-    Flags29C *fl = (Flags29C *)((u8 *)arg0 + 0x29C);
+    Flags29C *fl = (Flags29C *)((u8 *)&((TalkLog *)arg0)->unk29C);
     fn_1_32EB0(arg0);
     if (!fl->f80) {
         TalkLog_SetVisible(arg0, 0);
@@ -884,19 +897,19 @@ public:
 extern "C" void TalkLog_FillLastLine(void *arg0) {
     u8 buf[16];
     void *obj;
-    if (TalkLogList_GetCount((u8 *)arg0 + 0x40) >= 1) {
+    if (TalkLogList_GetCount(((TalkLog *)arg0)->obj40) >= 1) {
         TalkLogList_End(buf, (void *)((s32)arg0 + 0x40));
         TalkLogIter_MovePrev(buf);
         memcpy(TalkLogIter_Get(buf), (u8 *)((TalkLog *)arg0)->unk1EC + 0x36, 0x6E);
         obj = TalkLogIter_Get(buf);
         (*(VObj27E4C4 **)((u8 *)TalkLogIter_Get(buf) + 0x70))->vf40(obj);
-        *((u8 *)arg0 + 0x29C) |= 0x40;
+        *((u8 *)&((TalkLog *)arg0)->unk29C) |= 0x40;
     }
 }
 
 #pragma cplusplus reset
 u32 TalkLogList_GetCount(void *arg0) {
-    return M2C_FIELD(arg0, u32 *, 0x84);
+    return ((u32)((TalkLogList *)arg0)->unk84);
 }
 #pragma cplusplus on
 
@@ -936,23 +949,23 @@ extern "C" void TalkLog_AddLine(void *arg0) {
     void *end;
     VObj27E5C8 *p;
     s32 i;
-    if ((*((u8 *)arg0 + 0x29C) >> 6) & 1) {
-        *((u8 *)arg0 + 0x29C) = *((u8 *)arg0 + 0x29C) & 0xFFFFFFBF;
-        if (TalkLogList_GetCount((u8 *)arg0 + 0x40) >= 0x28) {
-            WindowLineList_Push((u8 *)arg0 + 0xC8, (u8 *)TalkLogList_GetFirst((u8 *)arg0 + 0x40) + 0x70);
-            TalkLogList_RemoveFirst((u8 *)arg0 + 0x40);
+    if ((*((u8 *)&((TalkLog *)arg0)->unk29C) >> 6) & 1) {
+        *((u8 *)&((TalkLog *)arg0)->unk29C) = *((u8 *)&((TalkLog *)arg0)->unk29C) & 0xFFFFFFBF;
+        if (TalkLogList_GetCount(((TalkLog *)arg0)->obj40) >= 0x28) {
+            WindowLineList_Push(((TalkLog *)arg0)->objC8, (u8 *)TalkLogList_GetFirst(((TalkLog *)arg0)->obj40) + 0x70);
+            TalkLogList_RemoveFirst(((TalkLog *)arg0)->obj40);
         }
         TalkLogLine_Clear(&blob);
-        WindowLineList_GetLast(res, (u8 *)arg0 + 0xC8);
+        WindowLineList_GetLast(res, ((TalkLog *)arg0)->objC8);
         p = *(VObj27E5C8 **)WindowLineIter_Get(res);
         *(VObj27E5C8 **)((u8 *)&blob + 0x70) = p;
         if (p != 0) {
             p->vf40(*(const Id27E5C8 *)&lbl_1_rodata_230A8);
         }
-        WindowLineList_Pop((u8 *)arg0 + 0xC8);
-        TalkLogList_Add((u8 *)arg0 + 0x40, &blob);
-        TalkLogList_Begin(&it, (u8 *)arg0 + 0x40);
-        for (i = 0; (TalkLogList_End(&end, (u8 *)arg0 + 0x40), TalkLogIter_NotEqual(&it, &end)); i++) {
+        WindowLineList_Pop(((TalkLog *)arg0)->objC8);
+        TalkLogList_Add(((TalkLog *)arg0)->obj40, &blob);
+        TalkLogList_Begin(&it, ((TalkLog *)arg0)->obj40);
+        for (i = 0; (TalkLogList_End(&end, ((TalkLog *)arg0)->obj40), TalkLogIter_NotEqual(&it, &end)); i++) {
             Pane_SetY(*(void **)((u8 *)TalkLogIter_Get(&it) + 0x70), (f32)(((TalkLog *)arg0)->unk290 * i));
             TalkLogIter_MoveNext(&it);
         }
@@ -965,8 +978,8 @@ extern "C" void TalkLog_AddLine(void *arg0) {
 extern u8 lbl_1_bss_EA60[116];
 #pragma cplusplus on
 extern "C" void *TalkLogList_GetFirst(void *arg0) {
-    VObj27E5B4 *node = M2C_FIELD(arg0, VObj27E5B4 **, 0xC);
-    if (node != (VObj27E5B4 *)((char *)arg0 + 4)) {
+    VObj27E5B4 *node = ((VObj27E5B4 *)((TalkLogList *)arg0)->unkC);
+    if (node != (VObj27E5B4 *)((u8 *)&((TalkLogList *)arg0)->unk4)) {
         return node->vf14();
     }
     return lbl_1_bss_EA60;
@@ -974,7 +987,7 @@ extern "C" void *TalkLogList_GetFirst(void *arg0) {
 #pragma cplusplus reset
 
 void *TalkLogList_GetLinkValue(void *arg0) {
-    return (char *)arg0 + 0xC;
+    return (u8 *)&((TalkLogList *)arg0)->unkC;
 }
 
 #pragma cplusplus on
@@ -989,10 +1002,10 @@ void WindowLineList_Push(void *arg0, void *arg1) {
 #pragma cplusplus on
 extern "C" void TalkLogList_RemoveFirst(void *arg0) {
     u8 *list = (u8 *)arg0;
-    u8 *node = *(u8 **)(list + 0xC);
-    *(u8 **)(*(u8 **)(node + 8) + 4) = list + 4;
-    *(s32 *)(list + 0xC) = *(s32 *)(*(u8 **)(list + 0xC) + 8);
-    if (node != list + 4) {
+    u8 *node = ((TalkLogList *)list)->unkC;
+    *(u8 **)(*(u8 **)(node + 8) + 4) = (u8 *)&((TalkLogList *)list)->unk4;
+    *(s32 *)((u8 *)&((TalkLogList *)list)->unkC) = *(s32 *)(((TalkLogList *)list)->unkC + 8);
+    if (node != (u8 *)&((TalkLogList *)list)->unk4) {
         *(s32 *)(node + 8) = 0;
         *(s32 *)(node + 4) = 0;
         if (node != 0) {
@@ -1050,17 +1063,17 @@ void TalkLogList_Add(u8 *arg0, Blob27E8F4 *arg1) {
         tmp = *arg1;
         node = TalkLogList_CreateLink(node, &tmp);
     }
-    *(void **)((char *)node + 4) = *(void **)(arg0 + 8);
-    *(void **)((char *)node + 8) = arg0 + 4;
-    *(void **)(*(char **)(arg0 + 8) + 8) = node;
-    *(void **)(arg0 + 8) = node;
+    *(void **)((char *)node + 4) = ((TalkLogList *)arg0)->unk8;
+    *(void **)((char *)node + 8) = (u8 *)&((TalkLogList *)arg0)->unk4;
+    *(void **)(((char *)((TalkLogList *)arg0)->unk8) + 8) = node;
+    ((TalkLogList *)arg0)->unk8 = node;
     (*(s32 *)(arg0 + 0x84))++;
 }
 
 void TalkLogList_InitLink();
 void *TalkLogList_CreateLink(void *, void *);
 void TalkLogLine_Copy(void *, void *);
-void *TalkLogList_CreateLink(void *arg0, void *arg1) { TalkLogList_InitLink(); *(void **)arg0 = (void *)((unsigned int *)lbl_1_data_6DBE8); TalkLogLine_Copy((char *)arg0 + 0xc, arg1); *(void **)((char *)arg0 + 8) = arg0; *(void **)((char *)arg0 + 4) = arg0; return arg0; }
+void *TalkLogList_CreateLink(void *arg0, void *arg1) { TalkLogList_InitLink(); *(void **)arg0 = (void *)((unsigned int *)lbl_1_data_6DBE8); TalkLogLine_Copy((u8 *)&((TalkLogList *)arg0)->unkC, arg1); ((TalkLogList *)arg0)->unk8 = arg0; ((TalkLogList *)arg0)->unk4 = arg0; return arg0; }
 
 #pragma optimize_for_size on
 #pragma scheduling off
@@ -1091,23 +1104,23 @@ extern "C" void *TalkLogIter_MoveNext(void *arg0) {
 extern "C" void TalkLog_ScrollToEnd(void *arg0) {
     Obj25E1B4 *obj;
     s32 n;
-    obj = M2C_FIELD(arg0, Obj25E1B4 **, 0x1E8);
+    obj = ((Obj25E1B4 *)((TalkLog *)arg0)->unk1E8);
     if (obj != 0) {
         obj->vf20();
     }
-    n = TalkLogList_GetCount((char *)arg0 + 0x40) + 1;
+    n = TalkLogList_GetCount(((TalkLog *)arg0)->obj40) + 1;
     ((TalkLog *)arg0)->unk298 = (f32)Layout_GetHeight() - (f32)(n * ((TalkLog *)arg0)->unk290);
     Pane_SetY(((TalkLog *)arg0)->unk38, ((TalkLog *)arg0)->unk298);
     ((TalkLog *)arg0)->unk294 = 0;
 }
 #pragma cplusplus reset
 s32 TalkLog_CanScrollUp(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x294) < (s32)TalkLogList_GetCount((char *)arg0 + 0x40);
+    return ((TalkLog *)arg0)->unk294 < (s32)TalkLogList_GetCount(((TalkLog *)arg0)->obj40);
 }
 #pragma dont_inline reset
 
 s32 TalkLog_CanScrollDown(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x294) > 0;
+    return ((TalkLog *)arg0)->unk294 > 0;
 }
 
 #pragma cplusplus on
@@ -1119,7 +1132,7 @@ extern "C" void TalkLog_HideOutsideLines(void *arg0) {
     void *end;
     VObj2777 *obj;
     f32 x;
-    for (TalkLogList_Begin(&it, (u8 *)arg0 + 0x40); (TalkLogList_End(&end, (u8 *)arg0 + 0x40), TalkLogIter_NotEqual(&it, &end));
+    for (TalkLogList_Begin(&it, ((TalkLog *)arg0)->obj40); (TalkLogList_End(&end, ((TalkLog *)arg0)->obj40), TalkLogIter_NotEqual(&it, &end));
          TalkLogIter_MoveNext(&it)) {
         obj = *(VObj2777 **)((u8 *)TalkLogIter_Get(&it) + 0x70);
         x = Pane_GetWorldY(obj);
@@ -1149,11 +1162,11 @@ extern "C" void TalkLog_SetActive(Unk27EF90 *arg0, u32 arg1) {
                     arg0->icons[i] = 0;
                 }
             }
-            for (TalkLogList_Begin(&it, (u8 *)arg0 + 0x40); (TalkLogList_End(&end, (u8 *)arg0 + 0x40), TalkLogIter_NotEqual(&it, &end));
+            for (TalkLogList_Begin(&it, ((TalkLog *)arg0)->obj40); (TalkLogList_End(&end, ((TalkLog *)arg0)->obj40), TalkLogIter_NotEqual(&it, &end));
                  TalkLogIter_MoveNext(&it)) {
                 *(void **)((u8 *)TalkLogIter_Get(&it) + 0x70) = 0;
             }
-            WindowLineList_Clear((u8 *)arg0 + 0xC8);
+            WindowLineList_Clear(((TalkLog *)arg0)->objC8);
         } else {
             TalkLog_BuildLines(arg0);
         }
@@ -1215,7 +1228,7 @@ extern "C" void TalkLog_BuildLines(Unk27EF90 *arg0) {
 void TalkLogIter_Copy(s32 *arg0, s32 *arg1) { *arg0 = *arg1; }
 
 u32 TalkLog_IsVisible(void *arg0) {
-    return (M2C_FIELD(arg0, u8 *, 0x29C) >> 5) & 1;
+    return (((TalkLog *)arg0)->unk29C >> 5) & 1;
 }
 
 void TalkLog_SetEnabled(Unk27EF90 *arg0, s32 arg1) {
@@ -1231,7 +1244,7 @@ void *WindowLineList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    WindowLineList_InitBlock((char *)arg0 + 0x10);
+    WindowLineList_InitBlock(((WindowLineList *)arg0)->obj10);
     return arg0;
 }
 
@@ -1277,12 +1290,12 @@ extern "C" int WindowLineList_FreeBlocks(void *arg0) {
     DCF0Obj *p;
     M2C_FIELD(((WindowLineList *)arg0)->unk18, s32 *, 4) = 0;
     M2C_FIELD(arg0, s32 *, 0x18) = 0;
-    p = M2C_FIELD(arg0, DCF0Obj **, 0x14);
+    p = ((DCF0Obj *)((WindowLineList *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    ((WindowLineList *)arg0)->unk18 = (char *)arg0 + 0x10;
-    ((WindowLineList *)arg0)->unk14 = (char *)arg0 + 0x10;
+    ((WindowLineList *)arg0)->unk18 = ((WindowLineList *)arg0)->obj10;
+    ((WindowLineList *)arg0)->unk14 = ((WindowLineList *)arg0)->obj10;
     ((WindowLineList *)arg0)->unk4 = 0;
     ((WindowLineList *)arg0)->unk8 = 1;
     ((WindowLineList *)arg0)->unkC = 0;
@@ -1300,7 +1313,7 @@ int WindowLineList_AddBlock(void *arg0) {
         return 0;
     }
     *(void **)((char *)node + 8) = ((WindowLineList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
+    *(void **)((char *)node + 4) = ((WindowLineList *)arg0)->obj10;
     *(void **)((char *)((WindowLineList *)arg0)->unk18 + 4) = node;
     ((WindowLineList *)arg0)->unk18 = node;
     ((WindowLineList *)arg0)->unk8 += 1;
@@ -1311,8 +1324,8 @@ int WindowLineList_AddBlock(void *arg0) {
 
 #pragma cplusplus on
 extern "C" int WindowLineList_DropBlock(void *arg0) {
-    DCF0Obj *node = M2C_FIELD(arg0, DCF0Obj **, 0x18);
-    if ((void *)node == (char *)arg0 + 0x10) {
+    DCF0Obj *node = ((DCF0Obj *)((WindowLineList *)arg0)->unk18);
+    if ((void *)node == ((WindowLineList *)arg0)->obj10) {
         return 0;
     }
     node->prev->next = node->next;

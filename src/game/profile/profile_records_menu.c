@@ -102,20 +102,34 @@ void *ProfileRecordsMenu_New(void *arg0) {
 
 /* packs the screen needs (0 ends the list) */
 const u32 packs_51F064[2] = { FILE_env_profile_record_main, 0 };
+typedef struct ProfileRecordsMenu {
+    /* 0000 */ u8 pad0[0x2938];
+    /* 2938 */ u8 obj2938[0x6C];
+    /* 29A4 */ s32 unk29A4;
+    /* 29A8 */ s32 unk29A8;
+    /* 29AC */ u8 pad29AC[0x4];
+    /* 29B0 */ u8 obj29B0[0x300];
+    /* 2CB0 */ s32 unk2CB0;
+    /* 2CB4 */ s32 unk2CB4;
+    /* 2CB8 */ f32 unk2CB8;
+    /* 2CBC */ f32 unk2CBC;
+    /* 2CC0 */ f32 unk2CC0;
+    /* 2CC4 */ f32 unk2CC4;
+} ProfileRecordsMenu;
 void *ProfileRecordsMenu_Create(void *arg0) {
     u8 *p = arg0;
     MenuScreen_Create(arg0);
     *(void **)p = ((u8 *)lbl_1_data_144D18);
-    ListCursor_Create(p + 0x2938);
-    *(s32 *)(p + 0x29A4) = 0;
-    *(s32 *)(p + 0x29A8) = 0;
-    __construct_array(p + 0x29B0, Picture_Create, Picture_Destroy, 0x100, 3);
-    *(s32 *)(p + 0x2CB0) = 0;
-    *(s32 *)(p + 0x2CB4) = 0;
-    *(f32 *)(p + 0x2CB8) = 0.0f;
-    *(f32 *)(p + 0x2CBC) = 0.0f;
-    *(f32 *)(p + 0x2CC0) = 0.0f;
-    *(f32 *)(p + 0x2CC4) = 0.0f;
+    ListCursor_Create(((ProfileRecordsMenu *)p)->obj2938);
+    ((ProfileRecordsMenu *)p)->unk29A4 = 0;
+    ((ProfileRecordsMenu *)p)->unk29A8 = 0;
+    __construct_array(((ProfileRecordsMenu *)p)->obj29B0, Picture_Create, Picture_Destroy, 0x100, 3);
+    ((ProfileRecordsMenu *)p)->unk2CB0 = 0;
+    ((ProfileRecordsMenu *)p)->unk2CB4 = 0;
+    ((ProfileRecordsMenu *)p)->unk2CB8 = 0.0f;
+    ((ProfileRecordsMenu *)p)->unk2CBC = 0.0f;
+    ((ProfileRecordsMenu *)p)->unk2CC0 = 0.0f;
+    ((ProfileRecordsMenu *)p)->unk2CC4 = 0.0f;
     ListCursor_InitGrid(p + 0x2938, 7, 2, 1, Scene_LoadCursor(Scene_GetManager(), 0x76, 0));
     return arg0;
 }
@@ -126,28 +140,28 @@ extern "C" void *ProfileRecordsMenu_Destroy(void *arg0, s32 arg1) {
     Fn51F124Del *o;
     if (arg0 != NULL) {
         *(void **)arg0 = ((u8 *)lbl_1_data_144D18);
-        o = *(Fn51F124Del **)(p + 0x29A4);
+        o = *(Fn51F124Del **)((u8 *)&((ProfileRecordsMenu *)p)->unk29A4);
         if (o != NULL) {
             delete o;
-            *(s32 *)(p + 0x29A4) = 0;
+            ((ProfileRecordsMenu *)p)->unk29A4 = 0;
         }
-        o = *(Fn51F124Del **)(p + 0x29A8);
+        o = *(Fn51F124Del **)((u8 *)&((ProfileRecordsMenu *)p)->unk29A8);
         if (o != NULL) {
             delete o;
-            *(s32 *)(p + 0x29A8) = 0;
+            ((ProfileRecordsMenu *)p)->unk29A8 = 0;
         }
-        o = *(Fn51F124Del **)(p + 0x2CB0);
+        o = *(Fn51F124Del **)((u8 *)&((ProfileRecordsMenu *)p)->unk2CB0);
         if (o != NULL) {
             delete o;
-            *(s32 *)(p + 0x2CB0) = 0;
+            ((ProfileRecordsMenu *)p)->unk2CB0 = 0;
         }
-        o = *(Fn51F124Del **)(p + 0x2CB4);
+        o = *(Fn51F124Del **)((u8 *)&((ProfileRecordsMenu *)p)->unk2CB4);
         if (o != NULL) {
             delete o;
-            *(s32 *)(p + 0x2CB4) = 0;
+            ((ProfileRecordsMenu *)p)->unk2CB4 = 0;
         }
-        __destroy_arr(p + 0x29B0, Picture_Destroy, 0x100, 3);
-        ListCursor_Destroy(p + 0x2938, -1);
+        __destroy_arr(((ProfileRecordsMenu *)p)->obj29B0, Picture_Destroy, 0x100, 3);
+        ListCursor_Destroy(((ProfileRecordsMenu *)p)->obj2938, -1);
         MenuScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);

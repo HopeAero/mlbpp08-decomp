@@ -17,7 +17,8 @@
 
 /* Season Team Cell: 0x110 bytes. */
 typedef struct SeasonTeamCell {
-    u8 pad0[0xF8];
+    /* 0000 */ u8 pad0[0xF4];
+    /* 00F4 */ s32 unkF4;
     /* 0F8 */ void *panel;
     /* 0FC */ void *numberText;
     /* 100 */ s32 unk100;
@@ -63,27 +64,27 @@ extern void *lbl_1_data_14F698[];
 void *SeasonTeamCell_Create(void *arg0, s32 arg1, s32 arg2, u8 arg3) {
     TeamCell_Init(arg0, arg1, arg2, 0);
     *(void **)arg0 = ((u8 *)lbl_1_data_14F698);
-    M2C_FIELD(arg0, s32 *, 0xF4) = 0x2C;
+    ((SeasonTeamCell *)arg0)->unkF4 = 0x2C;
     M2C_FIELD(arg0, s32 *, 0xF8) = 0;
     M2C_FIELD(arg0, s32 *, 0xFC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x100) = arg2;
-    M2C_FIELD(arg0, u8 *, 0x104) = arg3;
+    ((SeasonTeamCell *)arg0)->unk100 = arg2;
+    ((SeasonTeamCell *)arg0)->unk104 = arg3;
     return arg0;
 }
 
 #pragma cplusplus on
 extern "C" void *SeasonTeamCell_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Obj5B912C *obj = *(Obj5B912C **)((char *)arg0 + 0xF8);
+        Obj5B912C *obj = ((Obj5B912C *)((SeasonTeamCell *)arg0)->panel);
         *(void **)arg0 = ((u8 *)lbl_1_data_14F698);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((char *)arg0 + 0xF8) = 0;
+            ((SeasonTeamCell *)arg0)->panel = 0;
         }
-        obj = *(Obj5B912C **)((char *)arg0 + 0xFC);
+        obj = ((Obj5B912C *)((SeasonTeamCell *)arg0)->numberText);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((char *)arg0 + 0xFC) = 0;
+            ((SeasonTeamCell *)arg0)->numberText = 0;
         }
         TeamCell_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -133,14 +134,14 @@ extern "C" void Pane_SetPos(void *, void *);
 extern "C" void SeasonTeamCell_Build(SeasonTeamCell *self) {
     self->panel = Screen_CreatePanel(self, 4);
     Pane_SetRoot(self->panel, 0);
-    M2C_FIELD(self, Obj5B928C **, 0xF8)->vf3C(lbl_1_bss_20430.v[0], lbl_1_bss_20430.v[1]);
-    M2C_FIELD(self, Obj5B928C **, 0xF8)->vf10(0);
+    ((Obj5B928C *)((SeasonTeamCell *)self)->panel)->vf3C(lbl_1_bss_20430.v[0], lbl_1_bss_20430.v[1]);
+    ((Obj5B928C *)((SeasonTeamCell *)self)->panel)->vf10(0);
     Pane_SetPosXY(self->panel, -lbl_1_bss_20440.v[0], -lbl_1_bss_20440.v[1]);
     SeasonTeamCell_SetPanelVisible(self, self->unk104);
     TeamCell_Build(self);
     self->numberText = NumberText_Create(self, 1, 0x10);
     Pane_SetRoot(self->numberText, 0);
-    M2C_FIELD(self, Obj5B928C **, 0xFC)->vf10(0);
+    ((Obj5B928C *)((SeasonTeamCell *)self)->numberText)->vf10(0);
     NumberText_SetAlign(self->numberText, 1);
     if (self->unk100 == 2) {
         Pane_SetPos(self->numberText, &lbl_1_bss_20450);
@@ -152,7 +153,7 @@ extern "C" void SeasonTeamCell_Build(SeasonTeamCell *self) {
 }
 
 extern "C" void SeasonTeamCell_SetPanelVisible(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, Obj5B8BCC **, 0xF8)->vf10(arg1);
+    ((Obj5B8BCC *)((SeasonTeamCell *)arg0)->panel)->vf10(arg1);
 }
 #pragma cplusplus reset
 
@@ -206,7 +207,7 @@ extern "C" void SeasonTeamCell_ShowTeam(void *arg0, s32 arg1, s32 arg2, s32 arg3
 #pragma cplusplus reset
 
 void SeasonTeamCell_SetTeam(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    *(s32 *)((char *)arg0 + 0xF4) = arg1;
+    ((SeasonTeamCell *)arg0)->unkF4 = arg1;
     SeasonTeamCell_ShowTeam(arg0, arg1, arg2, arg3);
 }
 

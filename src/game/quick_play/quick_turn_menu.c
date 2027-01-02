@@ -21,9 +21,25 @@
 
 /* Quick Turn Menu: 0xEC bytes. */
 typedef struct QuickTurnMenu {
-    u8 pad0[0x44];
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ u8 obj38[0xC];
     /* 44 */ s32 unk44;
-    u8 pad48[0xA4];
+    /* 0048 */ u8 obj48[0x6C];
+    /* 00B4 */ u8 unkB4;
+    /* 00B5 */ u8 padB5[0x3];
+    /* 00B8 */ s32 unkB8;
+    /* 00BC */ s32 unkBC;
+    /* 00C0 */ void *unkC0;
+    /* 00C4 */ void *unkC4;
+    /* 00C8 */ void *unkC8;
+    /* 00CC */ void *unkCC;
+    /* 00D0 */ void *unkD0;
+    /* 00D4 */ u8 padD4[0x4];
+    /* 00D8 */ void *unkD8;
+    /* 00DC */ void *unkDC;
+    /* 00E0 */ void *unkE0;
+    /* 00E4 */ void *unkE4;
+    /* 00E8 */ void *unkE8;
 } QuickTurnMenu;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
@@ -99,26 +115,26 @@ void *QuickTurnMenu_Create(void *arg0) {
     u8 *p = (u8 *)arg0;
     UpdateTask_Create(arg0);
     *(void **)p = ((u8 *)lbl_1_data_144400);
-    *(s32 *)(p + 0x44) = -1;
-    ListCursor_Create(p + 0x48);
-    *(u8 *)(p + 0xB4) = 1;
-    *(s32 *)(p + 0xB8) = 0;
-    *(s32 *)(p + 0xBC) = -1;
-    *(s32 *)(p + 0xC0) = 0;
-    *(s32 *)(p + 0xC4) = 0;
-    *(s32 *)(p + 0xC8) = 0;
-    *(s32 *)(p + 0xCC) = 0;
-    *(s32 *)(p + 0xDC) = 0;
-    *(s32 *)(p + 0xE0) = 0;
-    *(s32 *)(p + 0xE4) = 0;
-    *(s32 *)(p + 0xE8) = 0;
-    memset(p + 0xD0, 0, 0xC);
+    ((QuickTurnMenu *)p)->unk44 = -1;
+    ListCursor_Create(((QuickTurnMenu *)p)->obj48);
+    ((QuickTurnMenu *)p)->unkB4 = 1;
+    ((QuickTurnMenu *)p)->unkB8 = 0;
+    ((QuickTurnMenu *)p)->unkBC = -1;
+    *(s32 *)((u8 *)&((QuickTurnMenu *)p)->unkC0) = 0;
+    *(s32 *)((u8 *)&((QuickTurnMenu *)p)->unkC4) = 0;
+    *(s32 *)((u8 *)&((QuickTurnMenu *)p)->unkC8) = 0;
+    *(s32 *)((u8 *)&((QuickTurnMenu *)p)->unkCC) = 0;
+    *(s32 *)((u8 *)&((QuickTurnMenu *)p)->unkDC) = 0;
+    *(s32 *)((u8 *)&((QuickTurnMenu *)p)->unkE0) = 0;
+    *(s32 *)((u8 *)&((QuickTurnMenu *)p)->unkE4) = 0;
+    *(s32 *)((u8 *)&((QuickTurnMenu *)p)->unkE8) = 0;
+    memset((u8 *)&((QuickTurnMenu *)p)->unkD0, 0, 0xC);
     return arg0;
 }
 
 extern "C" void *QuickTurnMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        ListCursor_Destroy((u8 *)arg0 + 0x48, -1);
+        ListCursor_Destroy(((QuickTurnMenu *)arg0)->obj48, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -133,49 +149,49 @@ extern "C" void QuickTurnMenu_Release(u8 *arg0) {
     s32 i;
     p = arg0;
     for (i = 0; i < 3; i++) {
-        if (*(Obj516AAC **)(p + 0xD0) != 0) {
-            delete *(Obj516AAC **)(p + 0xD0);
-            *(Obj516AAC **)(p + 0xD0) = 0;
+        if (((Obj516AAC *)((QuickTurnMenu *)p)->unkD0) != 0) {
+            delete ((Obj516AAC *)((QuickTurnMenu *)p)->unkD0);
+            *(Obj516AAC **)((u8 *)&((QuickTurnMenu *)p)->unkD0) = 0;
         }
         p += 4;
     }
-    if (*(Obj516AAC **)(arg0 + 0xE4) != 0) {
-        delete *(Obj516AAC **)(arg0 + 0xE4);
-        *(Obj516AAC **)(arg0 + 0xE4) = 0;
+    if (((Obj516AAC *)((QuickTurnMenu *)arg0)->unkE4) != 0) {
+        delete ((Obj516AAC *)((QuickTurnMenu *)arg0)->unkE4);
+        *(Obj516AAC **)((u8 *)&((QuickTurnMenu *)arg0)->unkE4) = 0;
     }
-    if (*(Obj516AAC **)(arg0 + 0xE0) != 0) {
-        delete *(Obj516AAC **)(arg0 + 0xE0);
-        *(Obj516AAC **)(arg0 + 0xE0) = 0;
+    if (((Obj516AAC *)((QuickTurnMenu *)arg0)->unkE0) != 0) {
+        delete ((Obj516AAC *)((QuickTurnMenu *)arg0)->unkE0);
+        *(Obj516AAC **)((u8 *)&((QuickTurnMenu *)arg0)->unkE0) = 0;
     }
-    if (*(Obj516AAC **)(arg0 + 0xDC) != 0) {
-        delete *(Obj516AAC **)(arg0 + 0xDC);
-        *(Obj516AAC **)(arg0 + 0xDC) = 0;
+    if (((Obj516AAC *)((QuickTurnMenu *)arg0)->unkDC) != 0) {
+        delete ((Obj516AAC *)((QuickTurnMenu *)arg0)->unkDC);
+        *(Obj516AAC **)((u8 *)&((QuickTurnMenu *)arg0)->unkDC) = 0;
     }
-    if (*(Obj516AAC **)(arg0 + 0xCC) != 0) {
-        delete *(Obj516AAC **)(arg0 + 0xCC);
-        *(Obj516AAC **)(arg0 + 0xCC) = 0;
+    if (((Obj516AAC *)((QuickTurnMenu *)arg0)->unkCC) != 0) {
+        delete ((Obj516AAC *)((QuickTurnMenu *)arg0)->unkCC);
+        *(Obj516AAC **)((u8 *)&((QuickTurnMenu *)arg0)->unkCC) = 0;
     }
-    if (*(Obj516AAC **)(arg0 + 0xC8) != 0) {
-        delete *(Obj516AAC **)(arg0 + 0xC8);
-        *(Obj516AAC **)(arg0 + 0xC8) = 0;
+    if (((Obj516AAC *)((QuickTurnMenu *)arg0)->unkC8) != 0) {
+        delete ((Obj516AAC *)((QuickTurnMenu *)arg0)->unkC8);
+        *(Obj516AAC **)((u8 *)&((QuickTurnMenu *)arg0)->unkC8) = 0;
     }
-    if (*(Obj516AAC **)(arg0 + 0xC4) != 0) {
-        delete *(Obj516AAC **)(arg0 + 0xC4);
-        *(Obj516AAC **)(arg0 + 0xC4) = 0;
+    if (((Obj516AAC *)((QuickTurnMenu *)arg0)->unkC4) != 0) {
+        delete ((Obj516AAC *)((QuickTurnMenu *)arg0)->unkC4);
+        *(Obj516AAC **)((u8 *)&((QuickTurnMenu *)arg0)->unkC4) = 0;
     }
-    if (*(Obj516AAC **)(arg0 + 0xC0) != 0) {
-        delete *(Obj516AAC **)(arg0 + 0xC0);
-        *(Obj516AAC **)(arg0 + 0xC0) = 0;
+    if (((Obj516AAC *)((QuickTurnMenu *)arg0)->unkC0) != 0) {
+        delete ((Obj516AAC *)((QuickTurnMenu *)arg0)->unkC0);
+        *(Obj516AAC **)((u8 *)&((QuickTurnMenu *)arg0)->unkC0) = 0;
     }
 }
 #pragma cplusplus reset
 
 extern "C" void QuickTurnMenu_Update(void *arg0) {
     fn_1_515DA8_obj *o = (fn_1_515DA8_obj *)arg0;
-    if (*(s32*)((u8*)arg0 + 0xB8) != *(s32*)((u8*)arg0 + 0xBC)) {
+    if (((QuickTurnMenu *)arg0)->unkB8 != ((QuickTurnMenu *)arg0)->unkBC) {
         s32 r = Text_GetSeasonText(0x1B);
-        HelpBox_SetText(*(void**)((u8*)arg0 + 0xE4), (void *)r);
-        *(s32*)((u8*)arg0 + 0xBC) = *(s32*)((u8*)arg0 + 0xB8);
+        HelpBox_SetText(((QuickTurnMenu *)arg0)->unkE4, (void *)r);
+        ((QuickTurnMenu *)arg0)->unkBC = ((QuickTurnMenu *)arg0)->unkB8;
     }
     (o->*(o->pm))();
 }
@@ -188,7 +204,7 @@ void QuickTurnMenu_SetStep(void *arg0, s32 arg1) {
 }
 
 void QuickTurnMenu_CopyStep(void *__restrict arg0, Unk1443E8 *__restrict arg1) {
-    Unk1443E8 *__restrict dst = (Unk1443E8 *)((u8 *)arg0 + 0x38);
+    Unk1443E8 *__restrict dst = (Unk1443E8 *)(((QuickTurnMenu *)arg0)->obj38);
     dst->a = arg1->a;
     dst->b = arg1->b;
     dst->c = arg1->c;
@@ -201,41 +217,41 @@ extern "C" void QuickTurnMenu_UpdateButtons(void *arg0) {
         return;
     }
     if (Input_IsUpPressed(0) != 0) {
-        SeasonOwnPartPanel_Enter(*(void **)(self + 0xE8), 1);
+        SeasonOwnPartPanel_Enter(((QuickTurnMenu *)self)->unkE8, 1);
         QuickTurnMenu_SetButtonFocus(arg0, 0);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsDownPressed(0) != 0) {
-        SeasonOwnPartPanel_Enter(*(void **)(self + 0xE8), 0);
+        SeasonOwnPartPanel_Enter(((QuickTurnMenu *)self)->unkE8, 0);
         QuickTurnMenu_SetButtonFocus(arg0, 0);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsLeftPressed(0) != 0) {
-        if (((s32 (*)(void *))ListCursor_MoveLeft)(self + 0x48) != 0) {
+        if (((s32 (*)(void *))ListCursor_MoveLeft)(((QuickTurnMenu *)self)->obj48) != 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
             QuickTurnMenu_SetButtonFocus(arg0, 1);
         }
     } else if (Input_IsRightPressed(0) != 0) {
-        if (((s32 (*)(void *))ListCursor_MoveRight)(self + 0x48) != 0) {
+        if (((s32 (*)(void *))ListCursor_MoveRight)(((QuickTurnMenu *)self)->obj48) != 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
             QuickTurnMenu_SetButtonFocus(arg0, 1);
         }
     } else if (Input_IsAcceptPressed(0) != 0) {
-        s32 r = ListCursor_GetIndex(self + 0x48);
+        s32 r = ListCursor_GetIndex(((QuickTurnMenu *)self)->obj48);
         if (r == 0) {
-            SeasonOwnPartPanel_SaveOptions(*(void **)(self + 0xE8));
-            *(u8 *)(self + 0xB4) = 1;
+            SeasonOwnPartPanel_SaveOptions(((QuickTurnMenu *)self)->unkE8);
+            ((QuickTurnMenu *)self)->unkB4 = 1;
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
         } else if (r == 1) {
-            if (Node_IsVisible(*(void **)(self + 0xD8)) != 0) {
+            if (Node_IsVisible(((QuickTurnMenu *)self)->unkD8) != 0) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1003);
             } else {
-                SeasonOwnPartPanel_LoadOptions(*(void **)(self + 0xE8));
-                ((Obj2 *)*(void **)(self + 0xD8))->vf10(1);
+                SeasonOwnPartPanel_LoadOptions(((QuickTurnMenu *)self)->unkE8);
+                ((Obj2 *)((QuickTurnMenu *)self)->unkD8)->vf10(1);
                 Sound_PlayEffect(Engine_GetSound(), 0x1002);
             }
         }
     } else if (Input_IsCancelPressed(0) != 0) {
-        if (ListCursor_GetIndex(self + 0x48) == 0) {
-            *(u8 *)(self + 0xB4) = 1;
+        if (ListCursor_GetIndex(((QuickTurnMenu *)self)->obj48) == 0) {
+            ((QuickTurnMenu *)self)->unkB4 = 1;
         } else {
             ListCursor_SetIndex(self + 0x48, 0);
             QuickTurnMenu_SetButtonFocus(arg0, 1);
@@ -246,14 +262,14 @@ extern "C" void QuickTurnMenu_UpdateButtons(void *arg0) {
 #pragma cplusplus reset
 
 void QuickTurnMenu_UpdateOptions(void* arg0) {
-    if (CursorFrame_IsBlinking((u8 *)(*(void**)((u8*)arg0 + 0xDC))) != 0) {
-        if (SeasonOwnPartPanel_IsReleased(*(void**)((u8*)arg0 + 0xE8)) != 0) {
-            ListCursor_SetIndex((u8*)arg0 + 0x48, 0);
+    if (CursorFrame_IsBlinking((u8 *)(((QuickTurnMenu *)arg0)->unkDC)) != 0) {
+        if (SeasonOwnPartPanel_IsReleased(((QuickTurnMenu *)arg0)->unkE8) != 0) {
+            ListCursor_SetIndex(((QuickTurnMenu *)arg0)->obj48, 0);
             QuickTurnMenu_SetButtonFocus(arg0, 1);
-        } else if (SeasonOwnPartPanel_HasMoved(*(void**)((u8*)arg0 + 0xE8)) != 0) {
-            s32 v = SeasonOwnPartPanel_IsUnchanged(*(void**)((u8*)arg0 + 0xE8));
-            ((fn_1_516448_cls *)*(void**)((u8*)arg0 + 0xD8))->vf10(v);
-            *(s32*)((u8*)arg0 + 0xB8) = SeasonOwnPartPanel_GetHelpTextId(*(void**)((u8*)arg0 + 0xE8));
+        } else if (SeasonOwnPartPanel_HasMoved(((QuickTurnMenu *)arg0)->unkE8) != 0) {
+            s32 v = SeasonOwnPartPanel_IsUnchanged(((QuickTurnMenu *)arg0)->unkE8);
+            ((fn_1_516448_cls *)((QuickTurnMenu *)arg0)->unkD8)->vf10(v);
+            ((QuickTurnMenu *)arg0)->unkB8 = SeasonOwnPartPanel_GetHelpTextId(((QuickTurnMenu *)arg0)->unkE8);
         }
     }
 }
@@ -268,30 +284,30 @@ s32 SeasonOwnPartPanel_HasMoved(void* arg0) {
 }
 
 void QuickTurnMenu_SetStill(void* arg0, s32 arg1) {
-    SeasonOwnPartPanel_SetLocked(*(void**)((u8*)arg0 + 0xE8));
+    SeasonOwnPartPanel_SetLocked(((QuickTurnMenu *)arg0)->unkE8);
 }
 
 void QuickTurnMenu_ReloadOptions(void* arg0) {
-    SeasonOwnPartPanel_LoadOptions(*(void**)((u8*)arg0 + 0xE8));
+    SeasonOwnPartPanel_LoadOptions(((QuickTurnMenu *)arg0)->unkE8);
 }
 
 void QuickTurnMenu_GetPlayerId(void* arg0) {
-    SeasonOwnPartPanel_GetPlayerUnderCursor(*(void**)((u8*)arg0 + 0xE8));
+    SeasonOwnPartPanel_GetPlayerUnderCursor(((QuickTurnMenu *)arg0)->unkE8);
 }
 
 #pragma dont_inline on
 #pragma cplusplus on
 extern "C" void QuickTurnMenu_SetButtonFocus(void* arg0, s32 arg1) {
     if (arg1 != 0) {
-        s32 idx = ListCursor_GetIndex((u8*)arg0 + 0x48);
-        CursorFrame_SetSizeKind(*(void**)((u8*)arg0 + 0xDC), 6);
-        Pane_SetPos(*(void**)((u8*)arg0 + 0xDC), Pane_GetPos(((void**)((u8*)arg0 + 0xD0))[idx]));
+        s32 idx = ListCursor_GetIndex(((QuickTurnMenu *)arg0)->obj48);
+        CursorFrame_SetSizeKind(((QuickTurnMenu *)arg0)->unkDC, 6);
+        Pane_SetPos(((QuickTurnMenu *)arg0)->unkDC, Pane_GetPos(((void**)((u8 *)&((QuickTurnMenu *)arg0)->unkD0))[idx]));
         QuickTurnMenu_SetStep(arg0, 0);
-        *(s32*)((u8*)arg0 + 0xB8) = idx;
+        ((QuickTurnMenu *)arg0)->unkB8 = idx;
     } else {
         QuickTurnMenu_SetStep(arg0, 1);
     }
-    ((Obj2 *)*(void**)((u8*)arg0 + 0xDC))->vf10(arg1);
+    ((Obj2 *)((QuickTurnMenu *)arg0)->unkDC)->vf10(arg1);
 }
 #pragma cplusplus reset
 #pragma dont_inline reset
@@ -321,36 +337,36 @@ extern "C" void QuickTurnMenu_Build(void *self, void **arg1) {
     Math_ClearVec4((f32 *)&w);
     Layout_LoadPoint((f32 *)&v, FILE_env_fast, lbl_1_data_1443D0[0]);
     Layout_LoadPoint((f32 *)&w, FILE_env_fast, lbl_1_data_1443D0[1]);
-    *(void **)(p + 0xE0) = Screen_CreatePanel(arg1[1], 0);
-    SEL(*(void **)(p + 0xE0), 0);
-    Pane_SetPos(*(void **)(p + 0xE0), &v);
-    (*(V5161F0 **)(p + 0xE0))->set(w.x - v.x, w.y - v.y);
-    *(void **)(p + 0xC4) = AL(0x40);
-    SurfBuilder_Clear(*(void **)(p + 0xC4));
-    DC(*(void **)(p + 0xC4), 0x647, lbl_1_data_1443B0[0]);
-    DC(*(void **)(p + 0xC4), 0x647, lbl_1_data_1443B0[1]);
-    DC(*(void **)(p + 0xC4), 0x647, lbl_1_data_1443B0[2]);
-    DC(*(void **)(p + 0xC4), 0xBEB, lbl_1_data_1443B0[3]);
-    *(void **)(p + 0xCC) = Picture_AddEmpty(arg1[0]);
-    ST(*(void **)(p + 0xCC), G(*(void **)(p + 0xC4), 1));
-    *(void **)(p + 0xC0) = AL(0x40);
-    SurfBuilder_Clear(*(void **)(p + 0xC0));
-    DC(*(void **)(p + 0xC0), 0xBEB, lbl_1_data_1443C0[0]);
-    *(void **)(p + 0xC8) = Picture_AddEmpty(arg1[1]);
-    ST(*(void **)(p + 0xC8), G(*(void **)(p + 0xC0), 1));
+    ((QuickTurnMenu *)p)->unkE0 = Screen_CreatePanel(arg1[1], 0);
+    SEL(((QuickTurnMenu *)p)->unkE0, 0);
+    Pane_SetPos(((QuickTurnMenu *)p)->unkE0, &v);
+    (((V5161F0 *)((QuickTurnMenu *)p)->unkE0))->set(w.x - v.x, w.y - v.y);
+    ((QuickTurnMenu *)p)->unkC4 = AL(0x40);
+    SurfBuilder_Clear(((QuickTurnMenu *)p)->unkC4);
+    DC(((QuickTurnMenu *)p)->unkC4, 0x647, lbl_1_data_1443B0[0]);
+    DC(((QuickTurnMenu *)p)->unkC4, 0x647, lbl_1_data_1443B0[1]);
+    DC(((QuickTurnMenu *)p)->unkC4, 0x647, lbl_1_data_1443B0[2]);
+    DC(((QuickTurnMenu *)p)->unkC4, 0xBEB, lbl_1_data_1443B0[3]);
+    ((QuickTurnMenu *)p)->unkCC = Picture_AddEmpty(arg1[0]);
+    ST(((QuickTurnMenu *)p)->unkCC, G(((QuickTurnMenu *)p)->unkC4, 1));
+    ((QuickTurnMenu *)p)->unkC0 = AL(0x40);
+    SurfBuilder_Clear(((QuickTurnMenu *)p)->unkC0);
+    DC(((QuickTurnMenu *)p)->unkC0, 0xBEB, lbl_1_data_1443C0[0]);
+    ((QuickTurnMenu *)p)->unkC8 = Picture_AddEmpty(arg1[1]);
+    ST(((QuickTurnMenu *)p)->unkC8, G(((QuickTurnMenu *)p)->unkC0, 1));
     for (i = 0; i < 3; i++) {
         Layout_LoadPoint((f32 *)&v, FILE_season_turn, lbl_1_data_1443DC[i]);
         { void *r = Picture_AddFromFile(arg1[0], FILE_env_fast, lbl_1_data_1443C4[i], 0); *(void **)(p + i * 4 + 0xD0) = r;
         Pane_SetPos(r, &v); }
     }
     Layout_LoadPoint((f32 *)&v, FILE_season_turn, lbl_1_data_1443D8[0]);
-    *(void **)(p + 0xE4) = HelpBox_New(arg1[1], 0x100, 0x30);
-    SEL(*(void **)(p + 0xE4), 0);
-    HelpBox_SetLines(*(void **)(p + 0xE4), 2);
-    Pane_SetPos(*(void **)(p + 0xE4), &v);
-    *(void **)(p + 0xDC) = CursorFrame_New(arg1[0], 0);
-    SEL(*(void **)(p + 0xDC), 0);
-    *(void **)(p + 0xE8) = SeasonOwnPartPanel_New(self, arg1[1]);
+    ((QuickTurnMenu *)p)->unkE4 = HelpBox_New(arg1[1], 0x100, 0x30);
+    SEL(((QuickTurnMenu *)p)->unkE4, 0);
+    HelpBox_SetLines(((QuickTurnMenu *)p)->unkE4, 2);
+    Pane_SetPos(((QuickTurnMenu *)p)->unkE4, &v);
+    ((QuickTurnMenu *)p)->unkDC = CursorFrame_New(arg1[0], 0);
+    SEL(((QuickTurnMenu *)p)->unkDC, 0);
+    ((QuickTurnMenu *)p)->unkE8 = SeasonOwnPartPanel_New(self, arg1[1]);
     QuickTurnMenu_SetStep(self, 0);
 }
 #pragma dont_inline reset

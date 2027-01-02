@@ -118,6 +118,22 @@ void InsertPanel_SetStepDone(void *, s32);
 
 extern s32 InsertPanel_GetParent(void *);
 
+typedef struct LifeOfferPanel {
+    /* 0000 */ u8 pad0[0x180];
+    /* 0180 */ u8 obj180[0x100];
+    /* 0280 */ void *unk280;
+    /* 0284 */ void *unk284;
+    /* 0288 */ u8 pad288[0x8];
+    /* 0290 */ u8 obj290[0x100];
+    /* 0390 */ void *unk390;
+    /* 0394 */ u8 pad394[0xC];
+    /* 03A0 */ u8 obj3A0[0x100];
+    /* 04A0 */ u8 obj4A0[0x100];
+    /* 05A0 */ u8 obj5A0[0x10];
+    /* 05B0 */ s32 unk5B0;
+    /* 05B4 */ u8 pad5B4[0xC];
+    /* 05C0 */ u8 obj5C0[0x4];
+} LifeOfferPanel;
 /* Gives the panel with a contract offer of MLB Life its starting values. */
 #pragma dont_inline on
 void *LifeOfferPanel_Create(void *arg0, void *arg1, void *arg2) {
@@ -125,16 +141,16 @@ void *LifeOfferPanel_Create(void *arg0, void *arg1, void *arg2) {
     InsertPanel_Create(arg0);
     *(u32 *)p = (u32)((u8 *)lbl_1_data_13A2E8);
     *(Unk13A2D0 *)(p + 0x170) = (*(Unk13A2D0 *)lbl_1_data_13A2D0);
-    Picture_Create(p + 0x180);
-    *(s32 *)(p + 0x280) = 0;
-    *(s32 *)(p + 0x284) = 0;
-    Picture_Create(p + 0x290);
-    *(s32 *)(p + 0x390) = 0;
-    Picture_Create(p + 0x3A0);
-    Picture_Create(p + 0x4A0);
-    Math_ClearVec4(p + 0x5A0);
-    *(s32 *)(p + 0x5B0) = 0;
-    Picture_Create(p + 0x5C0);
+    Picture_Create(((LifeOfferPanel *)p)->obj180);
+    *(s32 *)((u8 *)&((LifeOfferPanel *)p)->unk280) = 0;
+    *(s32 *)((u8 *)&((LifeOfferPanel *)p)->unk284) = 0;
+    Picture_Create(((LifeOfferPanel *)p)->obj290);
+    *(s32 *)((u8 *)&((LifeOfferPanel *)p)->unk390) = 0;
+    Picture_Create(((LifeOfferPanel *)p)->obj3A0);
+    Picture_Create(((LifeOfferPanel *)p)->obj4A0);
+    Math_ClearVec4(((LifeOfferPanel *)p)->obj5A0);
+    ((LifeOfferPanel *)p)->unk5B0 = 0;
+    Picture_Create(((LifeOfferPanel *)p)->obj5C0);
     return arg0;
 }
 
@@ -142,11 +158,11 @@ void *LifeOfferPanel_Create(void *arg0, void *arg1, void *arg2) {
 #pragma dont_inline reset
 void *LifeOfferPanel_Destroy(u8 *arg0, int arg1) {
     if (arg0 != 0) {
-        Picture_Destroy(arg0 + 0x5C0, -1);
-        Picture_Destroy(arg0 + 0x4A0, -1);
-        Picture_Destroy(arg0 + 0x3A0, -1);
-        Picture_Destroy(arg0 + 0x290, -1);
-        Picture_Destroy(arg0 + 0x180, -1);
+        Picture_Destroy(((LifeOfferPanel *)arg0)->obj5C0, -1);
+        Picture_Destroy(((LifeOfferPanel *)arg0)->obj4A0, -1);
+        Picture_Destroy(((LifeOfferPanel *)arg0)->obj3A0, -1);
+        Picture_Destroy(((LifeOfferPanel *)arg0)->obj290, -1);
+        Picture_Destroy(((LifeOfferPanel *)arg0)->obj180, -1);
         InsertPanel_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -177,17 +193,17 @@ public:
 
 /* Frees what the panel of a contract offer made. */
 extern "C" void LifeOfferPanel_Release(void *arg0) {
-    if (*(VObj458754 **)((char *)arg0 + 0x390) != 0) {
-        delete *(VObj458754 **)((char *)arg0 + 0x390);
-        *(VObj458754 **)((char *)arg0 + 0x390) = 0;
+    if (((VObj458754 *)((LifeOfferPanel *)arg0)->unk390) != 0) {
+        delete ((VObj458754 *)((LifeOfferPanel *)arg0)->unk390);
+        *(VObj458754 **)((u8 *)&((LifeOfferPanel *)arg0)->unk390) = 0;
     }
-    if (*(VObj458754 **)((char *)arg0 + 0x284) != 0) {
-        delete *(VObj458754 **)((char *)arg0 + 0x284);
-        *(VObj458754 **)((char *)arg0 + 0x284) = 0;
+    if (((VObj458754 *)((LifeOfferPanel *)arg0)->unk284) != 0) {
+        delete ((VObj458754 *)((LifeOfferPanel *)arg0)->unk284);
+        *(VObj458754 **)((u8 *)&((LifeOfferPanel *)arg0)->unk284) = 0;
     }
-    if (*(VObj458754 **)((char *)arg0 + 0x280) != 0) {
-        delete *(VObj458754 **)((char *)arg0 + 0x280);
-        *(VObj458754 **)((char *)arg0 + 0x280) = 0;
+    if (((VObj458754 *)((LifeOfferPanel *)arg0)->unk280) != 0) {
+        delete ((VObj458754 *)((LifeOfferPanel *)arg0)->unk280);
+        *(VObj458754 **)((u8 *)&((LifeOfferPanel *)arg0)->unk280) = 0;
     }
     UpdateTask_End_4B1C(arg0);
 }
@@ -628,11 +644,15 @@ extern "C" void WinterFreeAgents_SignFromRow(void *, s32);
 extern "C" void RosterRow_Copy(void *, void *);
 extern "C" u8 gLifeSignedOffer[];
 
+typedef struct LifeOffer {
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ s32 unk38;
+} LifeOffer;
 /* Says how much the salary goes up or down with the new contract. */
 #pragma dont_inline on
 extern "C" void LifeOffer_TalkAboutRaise(u8 *arg0) {
     fn_1_5E7784(arg0);
-    if (*(s32 *)(arg0 + 0x38) == 3) {
+    if (((LifeOffer *)arg0)->unk38 == 3) {
         void *p;
         u32 pct;
         LifeMsg4594F4 *msg;
@@ -666,10 +686,10 @@ extern "C" void LifeOffer_TalkAboutRaise(u8 *arg0) {
         }
         Life_AddMoney(-(s32)(Life_GetNextSalary() * 5 / 100));
     }
-    if (*(s32 *)(arg0 + 0x38) == 4) {
+    if (((LifeOffer *)arg0)->unk38 == 4) {
         fn_1_4A3974(1);
     }
-    if (*(s32 *)(arg0 + 0x38) == 0x31) {
+    if (((LifeOffer *)arg0)->unk38 == 0x31) {
         Row4594F4 empty;
         LifeMsg4594F4 *msg = ((MsgMgr4594F4 *)SeasonMessage_GetQueue())->vf0C(EV_FA_MOVE_2, 1);
         msg->team = ((Row4594F4 *)gLifeSignedOffer)->signTeam;

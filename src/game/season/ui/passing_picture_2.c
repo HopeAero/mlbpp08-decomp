@@ -264,17 +264,27 @@ void *memset(void *, int, unsigned long);
 #pragma cplusplus reset
 
 __declspec(section ".rodata") static f32 lbl_1_rodata_3CAA0[4] = { -5.0f, -0.9f, -5.0f, 0.0f };
+typedef struct PassingPicture {
+    /* 0000 */ u8 pad0[0xE8];
+    /* 00E8 */ void *unkE8;
+    /* 00EC */ s32 unkEC;
+    /* 00F0 */ f32 unkF0;
+    /* 00F4 */ f32 unkF4;
+    /* 00F8 */ f32 unkF8;
+    /* 00FC */ f32 unkFC;
+    /* 0100 */ f32 unk100;
+} PassingPicture;
 void *PassingPicture_Create(u8 *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = lbl_1_data_14FAE8;
     *(Words3_5BF *)(arg0 + 0xDC) = *(Words3_5BF *)lbl_1_data_14FAB8;
-    *(s32 *)(arg0 + 0xE8) = 0;
-    *(s32 *)(arg0 + 0xEC) = 4;
-    *(f32 *)(arg0 + 0xF0) = 0.0f;
-    *(f32 *)(arg0 + 0xF4) = 0.0f;
-    *(f32 *)(arg0 + 0xF8) = 0.0f;
-    *(f32 *)(arg0 + 0xFC) = 0.0f;
-    *(f32 *)(arg0 + 0x100) = 0.0f;
+    *(s32 *)((u8 *)&((PassingPicture *)arg0)->unkE8) = 0;
+    ((PassingPicture *)arg0)->unkEC = 4;
+    ((PassingPicture *)arg0)->unkF0 = 0.0f;
+    ((PassingPicture *)arg0)->unkF4 = 0.0f;
+    ((PassingPicture *)arg0)->unkF8 = 0.0f;
+    ((PassingPicture *)arg0)->unkFC = 0.0f;
+    ((PassingPicture *)arg0)->unk100 = 0.0f;
     return arg0;
 }
 
@@ -330,15 +340,15 @@ extern void *lbl_1_data_14FAD0[3];
 #pragma cplusplus on
 extern "C" void PassingPicture_StepMove(u8 *arg0) {
     s32 next;
-    Pane_AddX(*(void **)(arg0 + 0xE8), lbl_1_rodata_3CAA0[*(s32 *)(arg0 + 0xEC)]);
-    next = *(s32 *)(arg0 + 0xEC) + 1;
-    f32 cur = Pane_GetX(*(void **)(arg0 + 0xE8));
-    if (cur <= ((f32 *)(arg0 + 0xF0))[next]) {
-        *(s32 *)(arg0 + 0xEC) = next;
-        Pane_SetX(*(void **)(arg0 + 0xE8), ((f32 *)(arg0 + 0xF0))[next]);
+    Pane_AddX(((PassingPicture *)arg0)->unkE8, lbl_1_rodata_3CAA0[((PassingPicture *)arg0)->unkEC]);
+    next = ((PassingPicture *)arg0)->unkEC + 1;
+    f32 cur = Pane_GetX(((PassingPicture *)arg0)->unkE8);
+    if (cur <= ((f32 *)((u8 *)&((PassingPicture *)arg0)->unkF0))[next]) {
+        ((PassingPicture *)arg0)->unkEC = next;
+        Pane_SetX(((PassingPicture *)arg0)->unkE8, ((f32 *)((u8 *)&((PassingPicture *)arg0)->unkF0))[next]);
     }
-    if (*(s32 *)(arg0 + 0xEC) == 4) {
-        (*(Obj5BFB3C_Inner **)(arg0 + 0xE8))->vf10(0);
+    if (((PassingPicture *)arg0)->unkEC == 4) {
+        (((Obj5BFB3C_Inner *)((PassingPicture *)arg0)->unkE8))->vf10(0);
         *(Words3_5BF *)(arg0 + 0xDC) = *(Words3_5BF *)lbl_1_data_14FAD0;
     }
 }
@@ -351,13 +361,13 @@ extern "C" void PassingPicture_SetPicture(u8 *arg0, f32 arg1, Obj5BFB3C_Inner *a
     f32 v;
     x = (f32)Layout_GetWidth();
     y = -arg1 + arg1 * lbl_1_rodata_3CAB4[0];
-    *(f32 *)(arg0 + 0xF4) = arg1;
-    *(f32 *)(arg0 + 0xF8) = y;
-    *(f32 *)(arg0 + 0xF0) = x;
+    ((PassingPicture *)arg0)->unkF4 = arg1;
+    ((PassingPicture *)arg0)->unkF8 = y;
+    ((PassingPicture *)arg0)->unkF0 = x;
     v = (f32)-Layout_GetWidth();
-    *(Obj5BFB3C_Inner **)(arg0 + 0xE8) = arg2;
-    *(f32 *)(arg0 + 0xFC) = v;
-    *(f32 *)(arg0 + 0x100) = v;
+    *(Obj5BFB3C_Inner **)((u8 *)&((PassingPicture *)arg0)->unkE8) = arg2;
+    ((PassingPicture *)arg0)->unkFC = v;
+    ((PassingPicture *)arg0)->unk100 = v;
     arg2->vf10(0);
 }
 #pragma fp_contract on
@@ -382,7 +392,7 @@ extern "C" void PassingPicture_Start(u8 *arg0) {
 }
 
 extern "C" int PassingPicture_IsMoving(u8 *arg0) {
-    return *(s32 *)(arg0 + 0xEC) != 4;
+    return ((PassingPicture *)arg0)->unkEC != 4;
 }
 
 extern "C" void *TradeReportList_New(void *arg0, void *arg1) {

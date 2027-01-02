@@ -625,15 +625,24 @@ extern "C" void AllStarPicker_CalcFanVotes(u8 *self, s32 team, s32 level) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
+typedef struct AllStarPicker {
+    /* 0000 */ u8 pad0[0x124];
+    /* 0124 */ u8 obj124[0x60];
+    /* 0184 */ u8 obj184[0x20];
+    /* 01A4 */ u8 obj1A4[0x10];
+    /* 01B4 */ u8 obj1B4[0x240];
+    /* 03F4 */ u8 obj3F4[0x240];
+    /* 0634 */ u8 obj634[0x4];
+} AllStarPicker;
 Unk8003E330 *AllStarPicker_Init(Unk8003E330 *arg0) {
     fn_1_5D0CE4(arg0);
     arg0->unk0 = ((u8 *)lbl_1_data_1506E8);
-    LeagueBests_Init((u8 *)arg0 + 0x124);
-    __construct_array((u8 *)arg0 + 0x184, NumberMap_Create, NumberMap_Destroy, 0x10, 2);
-    TeamMap_Create((u8 *)arg0 + 0x1A4);
-    __construct_array((u8 *)arg0 + 0x1B4, AllStarPositionList_Create, AllStarPositionList_Destroy, 0x120, 2);
-    __construct_array((u8 *)arg0 + 0x3F4, AllStarPositionList_Create, AllStarPositionList_Destroy, 0x120, 2);
-    PlayerRanking_Create((s32)((u8 *)arg0 + 0x634));
+    LeagueBests_Init(((AllStarPicker *)arg0)->obj124);
+    __construct_array(((AllStarPicker *)arg0)->obj184, NumberMap_Create, NumberMap_Destroy, 0x10, 2);
+    TeamMap_Create(((AllStarPicker *)arg0)->obj1A4);
+    __construct_array(((AllStarPicker *)arg0)->obj1B4, AllStarPositionList_Create, AllStarPositionList_Destroy, 0x120, 2);
+    __construct_array(((AllStarPicker *)arg0)->obj3F4, AllStarPositionList_Create, AllStarPositionList_Destroy, 0x120, 2);
+    PlayerRanking_Create((s32)(((AllStarPicker *)arg0)->obj634));
     return arg0;
 }
 
@@ -657,11 +666,11 @@ void *AllStarPositionList_Destroy(register void *arg0, register int arg1) {
 
 void *AllStarPicker_Release(void *arg0, int arg1) {
     if (arg0 != 0) {
-        PlayerRanking_Destroy((u8 *)arg0 + 0x634, -1);
-        __destroy_arr((u8 *)arg0 + 0x3F4, AllStarPositionList_Destroy, 0x120, 2);
-        __destroy_arr((u8 *)arg0 + 0x1B4, AllStarPositionList_Destroy, 0x120, 2);
-        TeamMap_Destroy((u8 *)arg0 + 0x1A4, -1);
-        __destroy_arr((u8 *)arg0 + 0x184, NumberMap_Destroy, 0x10, 2);
+        PlayerRanking_Destroy(((AllStarPicker *)arg0)->obj634, -1);
+        __destroy_arr(((AllStarPicker *)arg0)->obj3F4, AllStarPositionList_Destroy, 0x120, 2);
+        __destroy_arr(((AllStarPicker *)arg0)->obj1B4, AllStarPositionList_Destroy, 0x120, 2);
+        TeamMap_Destroy(((AllStarPicker *)arg0)->obj1A4, -1);
+        __destroy_arr(((AllStarPicker *)arg0)->obj184, NumberMap_Destroy, 0x10, 2);
         fn_1_5D0D20((s32)arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -724,7 +733,7 @@ void AllStarPicker_FillPool(void *p, s32 arg1, s32 arg2) {
     int end;
     s32 i;
     s32 n;
-    PlayerList_FillFromTeam(arg0 + 0x634, arg1, arg2, 0, 1, 1);
+    PlayerList_FillFromTeam(((AllStarPicker *)arg0)->obj634, arg1, arg2, 0, 1, 1);
     n = AllStar_CountLeaguePlayers(arg1);
     for (i = 0; i < n; i++) {
         s32 v = AllStar_GetPlayerId(arg1, i);
@@ -811,10 +820,10 @@ extern s32 fn_1_591B18(u16);
 void AllStarPicker_AddPlayer(char *arg0, s32 arg1, u16 arg2, s32 arg3) {
     u16 v = arg2;
     u8 out[4];
-    struct E { u8 b[16]; } *arr = (struct E *)(arg0 + 0x184);
+    struct E { u8 b[16]; } *arr = (struct E *)(((AllStarPicker *)arg0)->obj184);
     NumberMap_Insert(out, &arr[arg1], &v, &v);
     AllStar_AddPlayerEntry(arg1, v, arg3);
-    PlayerSearch_RemoveCandidate(arg0 + 0x634, v);
+    PlayerSearch_RemoveCandidate(((AllStarPicker *)arg0)->obj634, v);
 }
 
 #pragma cplusplus on
@@ -1207,7 +1216,7 @@ extern "C" u32 AllStarPicker_PickPitchers(void *arg0, s32 arg1, s32 arg2, u32 ar
     }
     self = (char *)arg0;
     left = 0;
-    ((List5CE224 *)(self + 0x634))->vf0C();
+    ((List5CE224 *)(((AllStarPicker *)self)->obj634))->vf0C();
     if (arg2 == 5) {
         PlayerSearch_SetPositionFilter(self + 0x634, 0);
     } else {
@@ -1255,7 +1264,7 @@ s32 AllStarPicker_PickStartingPitcher(u8 *arg0, s32 arg1) {
     s32 j;
     s32 score;
     u8 kind;
-    LeagueBests_Clear(arg0 + 0x124);
+    LeagueBests_Clear(((AllStarPicker *)arg0)->obj124);
     LeagueBests_Fill(arg0 + 0x124, arg1);
     PlayerScoreList_Create(players);
     for (i = 0; i < 32; i++) {
@@ -1264,7 +1273,7 @@ s32 AllStarPicker_PickStartingPitcher(u8 *arg0, s32 arg1) {
             PlayerScoreList_Add(players, PlayerScoreEntry_Init(info, id, 0));
         }
     }
-    PlayerRanking_SetPlayers(arg0 + 0x634, players);
+    PlayerRanking_SetPlayers(((AllStarPicker *)arg0)->obj634, players);
     n = PlayerScoreList_GetCount((s32 *)players);
     for (j = 0; j < n; j++) {
         score = ((s32 (*)(void *, u16, s32))LeagueBests_CalcPitcherScore)(arg0 + 0x124, PlayerScoreEntry_GetPlayerId(PlayerScoreList_GetEntry(players, j)), 1);
@@ -1287,13 +1296,22 @@ s32 AllStarPicker_PickStartingPitcher(u8 *arg0, s32 arg1) {
 extern void *lbl_1_data_150704[];
 void *AllStarPositionStore_Create(void *);
 void *AllStarPositionChunk_Create(void *);
+typedef struct AllStarPositionStore {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ u8 obj10[0x4];
+    /* 0014 */ void *unk14;
+    /* 0018 */ void *unk18;
+} AllStarPositionStore;
 void *AllStarPositionStore_Create(void *arg0) {
     u32 *fields = (u32 *)arg0;
     fields[0] = (u32)((u8 *)lbl_1_data_150704);
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    AllStarPositionChunk_Create((char *)arg0 + 0x10);
+    AllStarPositionChunk_Create(((AllStarPositionStore *)arg0)->obj10);
     return arg0;
 }
 
@@ -1303,9 +1321,9 @@ void *AllStarPositionStore_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_150704);
         AllStarPositionStore_Clear(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        AllStarPositionChunk_Destroy((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((AllStarPositionStore *)arg0)->unk18) + 4) = 0;
+        *(int *)((u8 *)&((AllStarPositionStore *)arg0)->unk18) = 0;
+        AllStarPositionChunk_Destroy(((AllStarPositionStore *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -1345,17 +1363,17 @@ int AllStarPositionStore_GetCount(int* arg0) { return arg0[1]; }
 #pragma cplusplus on
 extern "C" int AllStarPositionStore_Clear(void *arg0) {
     Cls5C9A74 *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(Cls5C9A74 **)((char *)arg0 + 0x14);
+    *(s32 *)(((char *)((AllStarPositionStore *)arg0)->unk18) + 4) = 0;
+    *(s32 *)((u8 *)&((AllStarPositionStore *)arg0)->unk18) = 0;
+    p = ((Cls5C9A74 *)((AllStarPositionStore *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((AllStarPositionStore *)arg0)->unk18 = ((AllStarPositionStore *)arg0)->obj10;
+    ((AllStarPositionStore *)arg0)->unk14 = ((AllStarPositionStore *)arg0)->obj10;
+    ((AllStarPositionStore *)arg0)->unk4 = 0;
+    ((AllStarPositionStore *)arg0)->unk8 = 1;
+    ((AllStarPositionStore *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -1369,12 +1387,12 @@ int AllStarPositionStore_AddChunk(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)node + 8) = ((AllStarPositionStore *)arg0)->unk18;
+    *(void **)((char *)node + 4) = ((AllStarPositionStore *)arg0)->obj10;
+    *(void **)((char *)((AllStarPositionStore *)arg0)->unk18 + 4) = node;
+    ((AllStarPositionStore *)arg0)->unk18 = node;
+    ((AllStarPositionStore *)arg0)->unk8 += 1;
+    ((AllStarPositionStore *)arg0)->unkC = 0;
     return 1;
 }
 

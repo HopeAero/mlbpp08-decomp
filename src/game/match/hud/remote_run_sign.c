@@ -480,16 +480,27 @@ extern "C" void *RemoteRunSign_New(void *parent, s32 arg1) {
     return p;
 }
 
+typedef struct RemoteRunSign {
+    /* 0000 */ u8 pad0[0x40];
+    /* 0040 */ u8 obj40[0x1C0];
+    /* 0200 */ u8 obj200[0x1C0];
+    /* 03C0 */ u8 obj3C0[0x200];
+    /* 05C0 */ u8 obj5C0[0x200];
+    /* 07C0 */ u8 obj7C0[0x200];
+    /* 09C0 */ u8 obj9C0[0x200];
+    /* 0BC0 */ u8 objBC0[0x204];
+    /* 0DC4 */ u8 objDC4[0x4];
+} RemoteRunSign;
 /* Frees the sign to shake the Remote. */
 extern "C" void *RemoteRunSign_Destroy(u8 *self, s32 deleting) {
     if (self != 0) {
-        __destroy_arr(self + 0xBC0, (void *)Picture_Destroy, 0x100, 2);
-        __destroy_arr(self + 0x9C0, (void *)Picture_Destroy, 0x100, 2);
-        __destroy_arr(self + 0x7C0, (void *)Picture_Destroy, 0x100, 2);
-        __destroy_arr(self + 0x5C0, (void *)Picture_Destroy, 0x100, 2);
-        __destroy_arr(self + 0x3C0, (void *)Picture_Destroy, 0x100, 2);
-        __destroy_arr(self + 0x200, (void *)Pane_Destroy, 0xE0, 2);
-        __destroy_arr(self + 0x40, (void *)Pane_Destroy, 0xE0, 2);
+        __destroy_arr(((RemoteRunSign *)self)->objBC0, (void *)Picture_Destroy, 0x100, 2);
+        __destroy_arr(((RemoteRunSign *)self)->obj9C0, (void *)Picture_Destroy, 0x100, 2);
+        __destroy_arr(((RemoteRunSign *)self)->obj7C0, (void *)Picture_Destroy, 0x100, 2);
+        __destroy_arr(((RemoteRunSign *)self)->obj5C0, (void *)Picture_Destroy, 0x100, 2);
+        __destroy_arr(((RemoteRunSign *)self)->obj3C0, (void *)Picture_Destroy, 0x100, 2);
+        __destroy_arr(((RemoteRunSign *)self)->obj200, (void *)Pane_Destroy, 0xE0, 2);
+        __destroy_arr(((RemoteRunSign *)self)->obj40, (void *)Pane_Destroy, 0xE0, 2);
         UpdateTask_Destroy(self, 0);
         if (deleting > 0) {
             Memory_Delete(self);
@@ -527,7 +538,7 @@ extern "C" void RemoteRunSign_Update(u8 *self)
                 q = 0.33f * (f32)(Rand_Range(6) - 3);
                 x += r;
                 y += q;
-                Picture_SetPalettes(&((SB4204 *)self)->c[i], self + 0xDC4);
+                Picture_SetPalettes(&((SB4204 *)self)->c[i], ((RemoteRunSign *)self)->objDC4);
             } else if (*(f32 *)(self + i * 4 + 0x38) > 0.0f) {
                 if ((*(f32 *)(self + i * 4 + 0x38) -= 1.0f) < 0.0f) {
                     *(f32 *)(self + i * 4 + 0x38) = 0.0f;

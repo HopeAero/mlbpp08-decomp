@@ -21,9 +21,14 @@
 
 /* Success Mate List: 0x160 bytes. */
 typedef struct SuccessMateList {
-    u8 pad0[0x3C];
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ s32 unk38;
     /* 03C */ void *unk3C;
-    u8 pad40[0xF0];
+    /* 0040 */ u8 pad40[0x14];
+    /* 0054 */ void *unk54;
+    /* 0058 */ u8 pad58[0x3C];
+    /* 0094 */ u8 obj94[0x1C];
+    /* 00B0 */ u8 objB0[0x80];
     /* 130 */ void *unk130;
     /* 134 */ void *unk134;
     /* 138 */ void *unk138;
@@ -87,9 +92,9 @@ void* SuccessMateList_Get(void) { return gSuccessMateList[0]; }
 void *SuccessMateList_Create(void *arg0, s32 arg1) {
     UpdateTask_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_53010);
-    SlideGroup_Create((u8 *)arg0 + 0x94, ((u8 *)lbl_1_data_53010));
-    Slide_Create((u8 *)arg0 + 0xB0);
-    *(s32 *)((u8 *)arg0 + 0x38) = arg1;
+    SlideGroup_Create(((SuccessMateList *)arg0)->obj94, ((u8 *)lbl_1_data_53010));
+    Slide_Create(((SuccessMateList *)arg0)->objB0);
+    ((SuccessMateList *)arg0)->unk38 = arg1;
     SuccessMateList_Init(arg0);
     SuccessMateList_SetState(arg0, 1);
     return arg0;
@@ -129,8 +134,8 @@ void SuccessMateList_Init(void *arg0) {
 void *SuccessMateList_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         gSuccessMateList[0] = 0;
-        Slide_Destroy((u8 *)arg0 + 0xB0, -1);
-        SlideGroup_Destroy((u8 *)arg0 + 0x94, -1);
+        Slide_Destroy(((SuccessMateList *)arg0)->objB0, -1);
+        SlideGroup_Destroy(((SuccessMateList *)arg0)->obj94, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -351,11 +356,11 @@ void SuccessMateList_UpdateScrollBar(void *arg0) {
     f32 buf[4];
     f32 scale;
     f32 y;
-    if (*(void **)(p + 0x54) != 0) {
-        scale = 300.0f / (f32)*(s32 *)(p + 0x144);
-        y = 108.0f + (f32)*(s32 *)(p + 0x148) * scale;
-        Pane_SetRect(*(void **)(p + 0x54), Math_SetRect(buf, 0.0f, y, 511.0f, y + 4.0f * scale));
-        Pane_SetClipping(*(void **)(p + 0x54), 1);
+    if (((SuccessMateList *)p)->unk54 != 0) {
+        scale = 300.0f / (f32)((SuccessMateList *)p)->unk144;
+        y = 108.0f + (f32)((SuccessMateList *)p)->unk148 * scale;
+        Pane_SetRect(((SuccessMateList *)p)->unk54, Math_SetRect(buf, 0.0f, y, 511.0f, y + 4.0f * scale));
+        Pane_SetClipping(((SuccessMateList *)p)->unk54, 1);
     }
 }
 #pragma fp_contract reset
@@ -547,7 +552,7 @@ extern "C" void SuccessMateList_StartScroll(void *arg0, s32 dir) {
             t->last = 0;
         }
     }
-    ((M *)(q + 0xB0))->v28();
+    ((M *)(((SuccessMateList *)q)->objB0))->v28();
     ((M *)(q + 0xB0))->v10(0.0f, y, 1);
     for (i = 0; i < 5; i++) {
         ((M *)(q + 0xB0))->v18(p->row[i]);
@@ -715,7 +720,7 @@ void SuccessMateList_ReadButtons(u8 *arg0) {
 #pragma cplusplus on
 /* Tells whether the rows have stopped sliding. */
 extern "C" int SuccessMateList_IsScrollDone(void *arg0) {
-    return ((V1FAE0C *)((u8 *)arg0 + 0xB0))->vf1C();
+    return ((V1FAE0C *)(((SuccessMateList *)arg0)->objB0))->vf1C();
 }
 
 class V1F5838 {

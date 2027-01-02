@@ -265,31 +265,56 @@ extern void PickHold_Create(void *);
 extern void *PickSide_Create(void *);
 extern void *PickSide_Destroy(void *, s32);
 
+typedef struct PlayerPickMenu {
+    /* 0000 */ u8 pad0[0x2B34];
+    /* 2B34 */ s32 unk2B34;
+    /* 2B38 */ s32 unk2B38;
+    /* 2B3C */ s32 unk2B3C;
+    /* 2B40 */ s32 unk2B40;
+    /* 2B44 */ s32 unk2B44;
+    /* 2B48 */ s32 unk2B48;
+    /* 2B4C */ u8 obj2B4C[0x74];
+    /* 2BC0 */ u8 obj2BC0[0xE0];
+    /* 2CA0 */ u8 obj2CA0[0x80];
+    /* 2D20 */ void *unk2D20;
+    /* 2D24 */ u8 obj2D24[0x1C];
+    /* 2D40 */ void *unk2D40;
+    /* 2D44 */ void *unk2D44;
+    /* 2D48 */ void *unk2D48;
+    /* 2D4C */ void *unk2D4C;
+    /* 2D50 */ void *unk2D50;
+    /* 2D54 */ void *unk2D54;
+    /* 2D58 */ void *unk2D58;
+    /* 2D5C */ u8 obj2D5C[0xC];
+    /* 2D68 */ u8 obj2D68[0x8];
+    /* 2D70 */ u8 obj2D70[0x3E30];
+    /* 6BA0 */ u8 obj6BA0[0x4];
+} PlayerPickMenu;
 /* Prepares the base of the screens where players are taken for an Arrange team: my team above, another list below. */
 void *PlayerPickMenu_Create(void *arg0) {
     LineupMenu_Create(arg0);
     *(void **)arg0 = lbl_1_data_4B68;
-    ListCursor_Create((u8 *)arg0 + 0x2B4C);
-    Pane_Create((u8 *)arg0 + 0x2BC0);
-    Slide_Create((u8 *)arg0 + 0x2CA0);
-    PictureList_Create((u8 *)arg0 + 0x2D24);
-    PickHold_Create((u8 *)arg0 + 0x2D5C);
-    __construct_array((u8 *)arg0 + 0x2D70, PickSide_Create, PickSide_Destroy, 0x3E30, 2);
-    *(s32 *)((u8 *)arg0 + 0x2D20) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2D40) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2D44) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2D48) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2D4C) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2D50) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2D54) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2D58) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2B40) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2B3C) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2B38) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2B34) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2B44) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2B48) = 0;
-    *((u8 *)arg0 + 0x2D68) = 0;
+    ListCursor_Create(((PlayerPickMenu *)arg0)->obj2B4C);
+    Pane_Create(((PlayerPickMenu *)arg0)->obj2BC0);
+    Slide_Create(((PlayerPickMenu *)arg0)->obj2CA0);
+    PictureList_Create(((PlayerPickMenu *)arg0)->obj2D24);
+    PickHold_Create(((PlayerPickMenu *)arg0)->obj2D5C);
+    __construct_array(((PlayerPickMenu *)arg0)->obj2D70, PickSide_Create, PickSide_Destroy, 0x3E30, 2);
+    *(s32 *)((u8 *)&((PlayerPickMenu *)arg0)->unk2D20) = 0;
+    *(s32 *)((u8 *)&((PlayerPickMenu *)arg0)->unk2D40) = 0;
+    *(s32 *)((u8 *)&((PlayerPickMenu *)arg0)->unk2D44) = 0;
+    *(s32 *)((u8 *)&((PlayerPickMenu *)arg0)->unk2D48) = 0;
+    *(s32 *)((u8 *)&((PlayerPickMenu *)arg0)->unk2D4C) = 0;
+    *(s32 *)((u8 *)&((PlayerPickMenu *)arg0)->unk2D50) = 0;
+    *(s32 *)((u8 *)&((PlayerPickMenu *)arg0)->unk2D54) = 0;
+    *(s32 *)((u8 *)&((PlayerPickMenu *)arg0)->unk2D58) = 0;
+    ((PlayerPickMenu *)arg0)->unk2B40 = 0;
+    ((PlayerPickMenu *)arg0)->unk2B3C = 0;
+    ((PlayerPickMenu *)arg0)->unk2B38 = 0;
+    ((PlayerPickMenu *)arg0)->unk2B34 = 0;
+    ((PlayerPickMenu *)arg0)->unk2B44 = 0;
+    ((PlayerPickMenu *)arg0)->unk2B48 = 0;
+    *(((PlayerPickMenu *)arg0)->obj2D68) = 0;
     return arg0;
 }
 #pragma scheduling off
@@ -300,12 +325,26 @@ void PickHold_Create(void *arg0) {
     M2C_FIELD(arg0, u8 *, 4) = 0;
 }
 
+typedef struct PickSide {
+    /* 0000 */ u8 pad0[0xE0];
+    /* 00E0 */ void *unkE0;
+    /* 00E4 */ void *unkE4;
+    /* 00E8 */ void *unkE8;
+    /* 00EC */ void *unkEC;
+    /* 00F0 */ s32 unkF0;
+    /* 00F4 */ s32 unkF4;
+    /* 00F8 */ u8 padF8[0x8];
+    /* 0100 */ u8 obj100[0x400];
+    /* 0500 */ s32 unk500;
+    /* 0504 */ u8 obj504[0x3920];
+    /* 3E24 */ void *unk3E24;
+} PickSide;
 #pragma scheduling reset
 /* Frees one of the two sides of the player picking screens. */
 void *PickSide_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        PlayerList_Destroy((u8 *)arg0 + 0x504, -1);
-        __destroy_arr((u8 *)arg0 + 0x100, PickPage_Destroy, 0x200, 2);
+        PlayerList_Destroy(((PickSide *)arg0)->obj504, -1);
+        __destroy_arr(((PickSide *)arg0)->obj100, PickPage_Destroy, 0x200, 2);
         Pane_Destroy(arg0, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -313,11 +352,23 @@ void *PickSide_Destroy(void *arg0, s32 arg1) {
     }
     return arg0;
 }
+typedef struct PickPage {
+    /* 0000 */ u8 pad0[0xE0];
+    /* 00E0 */ u8 objE0[0xE0];
+    /* 01C0 */ u8 obj1C0[0x1C];
+    /* 01DC */ void *unk1DC;
+    /* 01E0 */ s32 unk1E0;
+    /* 01E4 */ s32 unk1E4;
+    /* 01E8 */ s32 unk1E8;
+    /* 01EC */ s32 unk1EC;
+    /* 01F0 */ f32 unk1F0;
+    /* 01F4 */ f32 unk1F4;
+} PickPage;
 /* Frees a table of names of the player picking screens. */
 void *PickPage_Destroy(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        NodeGroup_Destroy((u8 *)arg0 + 0x1C0, -1);
-        Pane_Destroy((u8 *)arg0 + 0xE0, -1);
+        NodeGroup_Destroy(((PickPage *)arg0)->obj1C0, -1);
+        Pane_Destroy(((PickPage *)arg0)->objE0, -1);
         Pane_Destroy(arg0, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -330,11 +381,11 @@ void *PickPage_Destroy(void *arg0, s32 arg1) {
 /* Frees the base of the player picking screens. */
 void *PlayerPickMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0) {
-        __destroy_arr((u8 *)arg0 + 0x2D70, PickSide_Destroy, 0x3E30, 2);
-        PictureList_Destroy((u8 *)arg0 + 0x2D24, -1);
-        Slide_Destroy((u8 *)arg0 + 0x2CA0, -1);
-        Pane_Destroy((u8 *)arg0 + 0x2BC0, -1);
-        ListCursor_Destroy((u8 *)arg0 + 0x2B4C, -1);
+        __destroy_arr(((PlayerPickMenu *)arg0)->obj2D70, PickSide_Destroy, 0x3E30, 2);
+        PictureList_Destroy(((PlayerPickMenu *)arg0)->obj2D24, -1);
+        Slide_Destroy(((PlayerPickMenu *)arg0)->obj2CA0, -1);
+        Pane_Destroy(((PlayerPickMenu *)arg0)->obj2BC0, -1);
+        ListCursor_Destroy(((PlayerPickMenu *)arg0)->obj2B4C, -1);
         LineupMenu_Destroy(arg0, 0);
         if (0 < arg1) {
             Memory_Delete(arg0);
@@ -360,21 +411,21 @@ extern "C" void PlayerPickMenu_Release(u8 *arg0) {
     u8 *cursor;
     s32 index;
     VDel50588 *object;
-    object = *(VDel50588 **)(arg0 + 0x2D20);
-    if (object != 0) { delete object; *(VDel50588 **)(arg0 + 0x2D20) = 0; }
-    object = *(VDel50588 **)(arg0 + 0x2D40);
-    if (object != 0) { delete object; *(VDel50588 **)(arg0 + 0x2D40) = 0; }
-    object = *(VDel50588 **)(arg0 + 0x2D44);
-    if (object != 0) { delete object; *(VDel50588 **)(arg0 + 0x2D44) = 0; }
-    object = *(VDel50588 **)(arg0 + 0x2D48);
-    if (object != 0) { delete object; *(VDel50588 **)(arg0 + 0x2D48) = 0; }
-    object = *(VDel50588 **)(arg0 + 0x2D50);
-    if (object != 0) { delete object; *(VDel50588 **)(arg0 + 0x2D50) = 0; }
-    object = *(VDel50588 **)(arg0 + 0x2D54);
-    if (object != 0) { delete object; *(VDel50588 **)(arg0 + 0x2D54) = 0; }
-    object = *(VDel50588 **)(arg0 + 0x2D58);
-    if (object != 0) { delete object; *(VDel50588 **)(arg0 + 0x2D58) = 0; }
-    cursor = arg0 + 0x2D70;
+    object = ((VDel50588 *)((PlayerPickMenu *)arg0)->unk2D20);
+    if (object != 0) { delete object; *(VDel50588 **)((u8 *)&((PlayerPickMenu *)arg0)->unk2D20) = 0; }
+    object = ((VDel50588 *)((PlayerPickMenu *)arg0)->unk2D40);
+    if (object != 0) { delete object; *(VDel50588 **)((u8 *)&((PlayerPickMenu *)arg0)->unk2D40) = 0; }
+    object = ((VDel50588 *)((PlayerPickMenu *)arg0)->unk2D44);
+    if (object != 0) { delete object; *(VDel50588 **)((u8 *)&((PlayerPickMenu *)arg0)->unk2D44) = 0; }
+    object = ((VDel50588 *)((PlayerPickMenu *)arg0)->unk2D48);
+    if (object != 0) { delete object; *(VDel50588 **)((u8 *)&((PlayerPickMenu *)arg0)->unk2D48) = 0; }
+    object = ((VDel50588 *)((PlayerPickMenu *)arg0)->unk2D50);
+    if (object != 0) { delete object; *(VDel50588 **)((u8 *)&((PlayerPickMenu *)arg0)->unk2D50) = 0; }
+    object = ((VDel50588 *)((PlayerPickMenu *)arg0)->unk2D54);
+    if (object != 0) { delete object; *(VDel50588 **)((u8 *)&((PlayerPickMenu *)arg0)->unk2D54) = 0; }
+    object = ((VDel50588 *)((PlayerPickMenu *)arg0)->unk2D58);
+    if (object != 0) { delete object; *(VDel50588 **)((u8 *)&((PlayerPickMenu *)arg0)->unk2D58) = 0; }
+    cursor = ((PlayerPickMenu *)arg0)->obj2D70;
     for (index = 0; index < 2; index++, cursor += 0x3E30) {
         PickSide_Release(cursor);
     }
@@ -439,7 +490,7 @@ extern "C" void PlayerPickMenu_WaitPageSlide(void *);
    notice. */
 extern "C" void PlayerPickMenu_Update(VObj48DB4 *arg0) {
     LineupMenu_Update(arg0);
-    switch (*(s32 *)((u8 *)arg0 + 0x2B3C)) {
+    switch (((PlayerPickMenu *)arg0)->unk2B3C) {
     case 0:
         arg0->vFC();
         break;
@@ -464,7 +515,7 @@ extern "C" void PlayerPickMenu_Update(VObj48DB4 *arg0) {
 #pragma cplusplus on
 /* Reads the buttons while the cursor is on the options at the left. */
 extern "C" void PlayerPickMenu_UpdateOptions(VObj4DA64 *arg0) {
-    if (TeamPicker_IsMoving(*(void **)((u8 *)arg0 + 0x2D4C)) == 0) {
+    if (TeamPicker_IsMoving(((PlayerPickMenu *)arg0)->unk2D4C) == 0) {
         if (Input_IsAcceptPressed(0) != 0) {
             arg0->v114();
         } else if (Input_IsCancelPressed(0) != 0) {
@@ -474,11 +525,11 @@ extern "C" void PlayerPickMenu_UpdateOptions(VObj4DA64 *arg0) {
         } else if (Input_IsRightPressed(0) != 0) {
             arg0->v110();
         } else if (Input_IsUpPressed(0) != 0) {
-            ListCursor_MoveUp((u8 *)arg0 + 0x2B4C);
+            ListCursor_MoveUp(((PlayerPickMenu *)arg0)->obj2B4C);
             arg0->vF4();
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         } else if (Input_IsDownPressed(0) != 0) {
-            ListCursor_MoveDown((u8 *)arg0 + 0x2B4C);
+            ListCursor_MoveDown(((PlayerPickMenu *)arg0)->obj2B4C);
             arg0->vF4();
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         } else {
@@ -526,13 +577,13 @@ public:
 /* Goes to the first option, or leaves the screen if it is already there. */
 extern "C" void PlayerPickMenu_CancelOptions(VObj4DBD0 *arg0) {
     Sound_PlayEffect(Engine_GetSound(), 0x1002);
-    if (ListCursor_GetIndex((u8 *)arg0 + 0x2B4C) == 0) {
+    if (ListCursor_GetIndex(((PlayerPickMenu *)arg0)->obj2B4C) == 0) {
         if (arg0->vBC() != 0) {
             arg0->v150();
             Screen_SetState(arg0, 7);
         }
     } else {
-        ListCursor_SetIndex((u8 *)arg0 + 0x2B4C, 0);
+        ListCursor_SetIndex(((PlayerPickMenu *)arg0)->obj2B4C, 0);
         arg0->vF4();
     }
 }
@@ -545,19 +596,19 @@ extern s32 PickPage_HasColumnsRight(void *);
 /* Passes from the options to the last column of the table. */
 extern "C" void PlayerPickMenu_EnterFromRight(VObj48DB4 *arg0) {
     u8 *p;
-    M2C_FIELD(arg0, s32 *, 0x2B3C) = 1;
-    if (ListCursor_GetIndex((u8 *)arg0 + 0x2B4C) < 3) {
-        M2C_FIELD(arg0, s32 *, 0x2B34) = 0;
-        M2C_FIELD(arg0, s32 *, 0x2B48) = ListCursor_GetIndex((u8 *)arg0 + 0x2B4C) * 2;
+    ((PlayerPickMenu *)arg0)->unk2B3C = 1;
+    if (ListCursor_GetIndex(((PlayerPickMenu *)arg0)->obj2B4C) < 3) {
+        ((PlayerPickMenu *)arg0)->unk2B34 = 0;
+        ((PlayerPickMenu *)arg0)->unk2B48 = ListCursor_GetIndex(((PlayerPickMenu *)arg0)->obj2B4C) * 2;
     } else {
-        M2C_FIELD(arg0, s32 *, 0x2B34) = 1;
-        M2C_FIELD(arg0, s32 *, 0x2B48) = (ListCursor_GetIndex((u8 *)arg0 + 0x2B4C) - 3) * 2;
+        ((PlayerPickMenu *)arg0)->unk2B34 = 1;
+        ((PlayerPickMenu *)arg0)->unk2B48 = (ListCursor_GetIndex(((PlayerPickMenu *)arg0)->obj2B4C) - 3) * 2;
     }
-    p = (u8 *)PlayerPickMenu_GetSidePage((u8 *)arg0, M2C_FIELD(arg0, s32 *, 0x2B34));
+    p = (u8 *)PlayerPickMenu_GetSidePage((u8 *)arg0, ((PlayerPickMenu *)arg0)->unk2B34);
     if (PickPage_HasColumnsRight(p) != 0) {
-        M2C_FIELD(arg0, s32 *, 0x2B44) = 2;
+        ((PlayerPickMenu *)arg0)->unk2B44 = 2;
     } else {
-        M2C_FIELD(arg0, s32 *, 0x2B44) = (M2C_FIELD(p, s32 *, 0x1EC) - M2C_FIELD(p, s32 *, 0x1E0)) - 1;
+        ((PlayerPickMenu *)arg0)->unk2B44 = (M2C_FIELD(p, s32 *, 0x1EC) - M2C_FIELD(p, s32 *, 0x1E0)) - 1;
     }
     arg0->vF4();
     Sound_PlayEffect(Engine_GetSound(), 0x1000);
@@ -567,15 +618,15 @@ extern "C" void PlayerPickMenu_EnterFromRight(VObj48DB4 *arg0) {
 #pragma cplusplus on
 /* Passes from the options to the first column of the table. */
 extern "C" void PlayerPickMenu_EnterFromLeft(VObj48DB4 *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x2B3C) = 1;
-    if (ListCursor_GetIndex((u8 *)arg0 + 0x2B4C) < 3) {
-        M2C_FIELD(arg0, s32 *, 0x2B34) = 0;
-        M2C_FIELD(arg0, s32 *, 0x2B48) = ListCursor_GetIndex((u8 *)arg0 + 0x2B4C) * 2;
+    ((PlayerPickMenu *)arg0)->unk2B3C = 1;
+    if (ListCursor_GetIndex(((PlayerPickMenu *)arg0)->obj2B4C) < 3) {
+        ((PlayerPickMenu *)arg0)->unk2B34 = 0;
+        ((PlayerPickMenu *)arg0)->unk2B48 = ListCursor_GetIndex(((PlayerPickMenu *)arg0)->obj2B4C) * 2;
     } else {
-        M2C_FIELD(arg0, s32 *, 0x2B34) = 1;
-        M2C_FIELD(arg0, s32 *, 0x2B48) = (ListCursor_GetIndex((u8 *)arg0 + 0x2B4C) - 3) * 2;
+        ((PlayerPickMenu *)arg0)->unk2B34 = 1;
+        ((PlayerPickMenu *)arg0)->unk2B48 = (ListCursor_GetIndex(((PlayerPickMenu *)arg0)->obj2B4C) - 3) * 2;
     }
-    M2C_FIELD(arg0, s32 *, 0x2B44) = 0;
+    ((PlayerPickMenu *)arg0)->unk2B44 = 0;
     arg0->vF4();
     Sound_PlayEffect(Engine_GetSound(), 0x1000);
 }
@@ -585,7 +636,7 @@ extern "C" void PlayerPickMenu_EnterFromLeft(VObj48DB4 *arg0) {
 extern "C" s32 Input_IsDataPressed(void *);
 /* Reads the buttons while the cursor is on the names. */
 extern "C" void PlayerPickMenu_UpdateTable(VObj48DB4 *arg0) {
-    if (TeamPicker_IsMoving(*(void **)((u8 *)arg0 + 0x2D4C)) == 0) {
+    if (TeamPicker_IsMoving(((PlayerPickMenu *)arg0)->unk2D4C) == 0) {
         if (Input_IsAcceptPressed(0) != 0) {
             arg0->v12C();
         } else if (Input_IsCancelPressed(0) != 0) {
@@ -599,7 +650,7 @@ extern "C" void PlayerPickMenu_UpdateTable(VObj48DB4 *arg0) {
         } else if (Input_IsDownPressed(0) != 0) {
             arg0->v120();
         } else if (Input_IsDataPressed(0) != 0) {
-            if (*((u8 *)arg0 + 0x2D68) != 0) {
+            if (*(((PlayerPickMenu *)arg0)->obj2D68) != 0) {
                 arg0->v64();
             }
         } else {
@@ -619,24 +670,24 @@ extern s32 PickHold_IsActive(void *);
 /* Moves the cursor up in the names, passing to the other table at the edge. */
 extern "C" void PlayerPickMenu_MoveUp(VObj48DB4 *arg0)
 {
-    if (--M2C_FIELD(arg0, s32 *, 0x2B48) < 0) {
-        if (M2C_FIELD(arg0, s32 *, 0x2B34) == 0) {
-            s32 mode = M2C_FIELD(arg0, s32 *, 0x2B38);
-            M2C_FIELD(arg0, s32 *, 0x2B48) = 5;
+    if (--((PlayerPickMenu *)arg0)->unk2B48 < 0) {
+        if (((PlayerPickMenu *)arg0)->unk2B34 == 0) {
+            s32 mode = ((PlayerPickMenu *)arg0)->unk2B38;
+            ((PlayerPickMenu *)arg0)->unk2B48 = 5;
             if (mode == 1) {
-                M2C_FIELD(arg0, s32 *, 0x2B34) = 0;
+                ((PlayerPickMenu *)arg0)->unk2B34 = 0;
             } else if (mode == 0) {
-                if (PickHold_IsActive((u8 *)arg0 + 0x2D5C)) {
-                    if (PickHold_GetSide((u8 *)arg0 + 0x2D5C) == 0) {
-                        M2C_FIELD(arg0, s32 *, 0x2B34) = 1;
+                if (PickHold_IsActive(((PlayerPickMenu *)arg0)->obj2D5C)) {
+                    if (PickHold_GetSide(((PlayerPickMenu *)arg0)->obj2D5C) == 0) {
+                        ((PlayerPickMenu *)arg0)->unk2B34 = 1;
                     }
                 } else {
-                    M2C_FIELD(arg0, s32 *, 0x2B34) = 1;
+                    ((PlayerPickMenu *)arg0)->unk2B34 = 1;
                 }
             }
-        } else if (M2C_FIELD(arg0, s32 *, 0x2B34) == 1) {
-            M2C_FIELD(arg0, s32 *, 0x2B34) = 0;
-            M2C_FIELD(arg0, s32 *, 0x2B48) = 5;
+        } else if (((PlayerPickMenu *)arg0)->unk2B34 == 1) {
+            ((PlayerPickMenu *)arg0)->unk2B34 = 0;
+            ((PlayerPickMenu *)arg0)->unk2B48 = 5;
         }
     }
     arg0->vF4();
@@ -661,24 +712,24 @@ extern "C" void PlayerPickMenu_MoveDown(VObj48DB4 *arg0) {
     u8 *p = (u8 *)PlayerPickMenu_GetPage((u8 *)arg0);
     s32 idx = PlayerPickMenu_GetCursorIndex((u8 *)arg0);
     s32 last = (M2C_FIELD(p, s32 *, 0x1E8) - 1 - idx) == 0;
-    if (++M2C_FIELD(arg0, s32 *, 0x2B48) > 5 || last) {
-        if (M2C_FIELD(arg0, s32 *, 0x2B34) == 0) {
-            s32 mode = M2C_FIELD(arg0, s32 *, 0x2B38);
-            M2C_FIELD(arg0, s32 *, 0x2B48) = 0;
+    if (++((PlayerPickMenu *)arg0)->unk2B48 > 5 || last) {
+        if (((PlayerPickMenu *)arg0)->unk2B34 == 0) {
+            s32 mode = ((PlayerPickMenu *)arg0)->unk2B38;
+            ((PlayerPickMenu *)arg0)->unk2B48 = 0;
             if (mode == 1) {
-                M2C_FIELD(arg0, s32 *, 0x2B34) = 0;
+                ((PlayerPickMenu *)arg0)->unk2B34 = 0;
             } else if (mode == 0) {
-                if (PickHold_IsActive((u8 *)arg0 + 0x2D5C)) {
-                    if (PickHold_GetSide((u8 *)arg0 + 0x2D5C) == 0) {
-                        M2C_FIELD(arg0, s32 *, 0x2B34) = 1;
+                if (PickHold_IsActive(((PlayerPickMenu *)arg0)->obj2D5C)) {
+                    if (PickHold_GetSide(((PlayerPickMenu *)arg0)->obj2D5C) == 0) {
+                        ((PlayerPickMenu *)arg0)->unk2B34 = 1;
                     }
                 } else {
-                    M2C_FIELD(arg0, s32 *, 0x2B34) = 1;
+                    ((PlayerPickMenu *)arg0)->unk2B34 = 1;
                 }
             }
-        } else if (M2C_FIELD(arg0, s32 *, 0x2B34) == 1) {
-            M2C_FIELD(arg0, s32 *, 0x2B34) = 0;
-            M2C_FIELD(arg0, s32 *, 0x2B48) = 0;
+        } else if (((PlayerPickMenu *)arg0)->unk2B34 == 1) {
+            ((PlayerPickMenu *)arg0)->unk2B34 = 0;
+            ((PlayerPickMenu *)arg0)->unk2B48 = 0;
         }
     }
     arg0->vF4();
@@ -692,37 +743,37 @@ s32 PlayerPickMenu_GetCell(u8 *arg0);
 void PlayerPickMenu_ScrollRight(u8 *arg0, s32 arg1);
 void PlayerPickMenu_LeaveTable(u8 *arg0);
 /* Gives the table of names where the cursor is. */
-void* PlayerPickMenu_GetPage(u8* arg0) { return PlayerPickMenu_GetSidePage(arg0, *(s32*)(arg0 + 0x2B34)); }
+void* PlayerPickMenu_GetPage(u8* arg0) { return PlayerPickMenu_GetSidePage(arg0, ((PlayerPickMenu *)arg0)->unk2B34); }
 
 #pragma cplusplus on
 #pragma dont_inline on
 #pragma opt_common_subs off
 /* Moves the cursor one column to the right, turning the page or going to the options at the edge. */
 extern "C" void PlayerPickMenu_MoveRight(VObj48DB4 *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x2B44) == 2
+    if (((PlayerPickMenu *)arg0)->unk2B44 == 2
         || (M2C_FIELD(PlayerPickMenu_GetPage((u8 *)arg0), s32 *, 0x1EC) < 3
-            && M2C_FIELD(arg0, s32 *, 0x2B44) == M2C_FIELD(PlayerPickMenu_GetPage((u8 *)arg0), s32 *, 0x1EC) - 1)) {
+            && ((PlayerPickMenu *)arg0)->unk2B44 == M2C_FIELD(PlayerPickMenu_GetPage((u8 *)arg0), s32 *, 0x1EC) - 1)) {
         if (PickPage_HasColumnsRight(PlayerPickMenu_GetPage((u8 *)arg0)) != 0) {
             u8 *p;
             s32 n;
-            PlayerPickMenu_ScrollRight((u8 *)arg0, M2C_FIELD(arg0, s32 *, 0x2B34));
+            PlayerPickMenu_ScrollRight((u8 *)arg0, ((PlayerPickMenu *)arg0)->unk2B34);
             p = (u8 *)PlayerPickMenu_GetPage((u8 *)arg0);
             n = M2C_FIELD(p, s32 *, 0x1E0) * 6 + PlayerPickMenu_GetCell((u8 *)arg0);
             if (n > M2C_FIELD(p, s32 *, 0x1E8) - 1) {
-                M2C_FIELD(arg0, VObj4B584 **, 0x2D44)->v10(0);
+                ((VObj4B584 *)((PlayerPickMenu *)arg0)->unk2D44)->v10(0);
             }
         } else {
             s32 rows;
-            M2C_FIELD(arg0, s32 *, 0x2B44)++;
+            ((PlayerPickMenu *)arg0)->unk2B44++;
             rows = M2C_FIELD(PlayerPickMenu_GetPage((u8 *)arg0), s32 *, 0x1EC) - M2C_FIELD(PlayerPickMenu_GetPage((u8 *)arg0), s32 *, 0x1E0);
-            if (M2C_FIELD(arg0, s32 *, 0x2B44) > rows - 1) {
-                s32 mode = M2C_FIELD(arg0, s32 *, 0x2B38);
+            if (((PlayerPickMenu *)arg0)->unk2B44 > rows - 1) {
+                s32 mode = ((PlayerPickMenu *)arg0)->unk2B38;
                 if (mode == 1) {
-                    M2C_FIELD(arg0, s32 *, 0x2B44) = 0;
+                    ((PlayerPickMenu *)arg0)->unk2B44 = 0;
                     arg0->vF4();
                 } else if (mode == 0) {
-                    if (PickHold_IsActive((u8 *)arg0 + 0x2D5C) != 0) {
-                        M2C_FIELD(arg0, s32 *, 0x2B44) = 0;
+                    if (PickHold_IsActive(((PlayerPickMenu *)arg0)->obj2D5C) != 0) {
+                        ((PlayerPickMenu *)arg0)->unk2B44 = 0;
                         arg0->vF4();
                     } else {
                         PlayerPickMenu_LeaveTable((u8 *)arg0);
@@ -733,7 +784,7 @@ extern "C" void PlayerPickMenu_MoveRight(VObj48DB4 *arg0) {
             }
         }
     } else {
-        M2C_FIELD(arg0, s32 *, 0x2B44)++;
+        ((PlayerPickMenu *)arg0)->unk2B44++;
         arg0->vF4();
     }
     Sound_PlayEffect(Engine_GetSound(), 0x1000);
@@ -750,27 +801,27 @@ extern "C" void PlayerPickMenu_ScrollLeft(u8 *, s32);
 extern "C" void PlayerPickMenu_LeaveTable(u8 *);
 /* Moves the cursor one column to the left, turning the page or going to the options at the edge. */
 extern "C" void PlayerPickMenu_MoveLeft(VObj48DB4 *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x2B44) == 0) {
+    if (((PlayerPickMenu *)arg0)->unk2B44 == 0) {
         if (PickPage_HasColumnsLeft(PlayerPickMenu_GetPage((u8 *)arg0)) != 0) {
-            PlayerPickMenu_ScrollLeft((u8 *)arg0, M2C_FIELD(arg0, s32 *, 0x2B34));
+            PlayerPickMenu_ScrollLeft((u8 *)arg0, ((PlayerPickMenu *)arg0)->unk2B34);
         } else {
-            s32 mode = M2C_FIELD(arg0, s32 *, 0x2B38);
-            M2C_FIELD(arg0, s32 *, 0x2B44)--;
+            s32 mode = ((PlayerPickMenu *)arg0)->unk2B38;
+            ((PlayerPickMenu *)arg0)->unk2B44--;
             if (mode == 1) {
                 s32 rows;
-                M2C_FIELD(arg0, s32 *, 0x2B44) = 2;
+                ((PlayerPickMenu *)arg0)->unk2B44 = 2;
                 rows = M2C_FIELD(PlayerPickMenu_GetPage((u8 *)arg0), s32 *, 0x1EC) - M2C_FIELD(PlayerPickMenu_GetPage((u8 *)arg0), s32 *, 0x1E0);
-                if (M2C_FIELD(arg0, s32 *, 0x2B44) > rows - 1) {
-                    M2C_FIELD(arg0, s32 *, 0x2B44) = rows - 1;
+                if (((PlayerPickMenu *)arg0)->unk2B44 > rows - 1) {
+                    ((PlayerPickMenu *)arg0)->unk2B44 = rows - 1;
                 }
                 arg0->vF4();
             } else if (mode == 0) {
-                if (PickHold_IsActive((u8 *)arg0 + 0x2D5C) != 0) {
+                if (PickHold_IsActive(((PlayerPickMenu *)arg0)->obj2D5C) != 0) {
                     s32 rows;
-                    M2C_FIELD(arg0, s32 *, 0x2B44) = 2;
+                    ((PlayerPickMenu *)arg0)->unk2B44 = 2;
                     rows = M2C_FIELD(PlayerPickMenu_GetPage((u8 *)arg0), s32 *, 0x1EC) - M2C_FIELD(PlayerPickMenu_GetPage((u8 *)arg0), s32 *, 0x1E0);
-                    if (M2C_FIELD(arg0, s32 *, 0x2B44) > rows - 1) {
-                        M2C_FIELD(arg0, s32 *, 0x2B44) = rows - 1;
+                    if (((PlayerPickMenu *)arg0)->unk2B44 > rows - 1) {
+                        ((PlayerPickMenu *)arg0)->unk2B44 = rows - 1;
                     }
                     arg0->vF4();
                 } else {
@@ -779,7 +830,7 @@ extern "C" void PlayerPickMenu_MoveLeft(VObj48DB4 *arg0) {
             }
         }
     } else {
-        M2C_FIELD(arg0, s32 *, 0x2B44)--;
+        ((PlayerPickMenu *)arg0)->unk2B44--;
         arg0->vF4();
     }
     Sound_PlayEffect(Engine_GetSound(), 0x1000);
@@ -917,11 +968,11 @@ void PlayerPickMenu_Accept(u8 *self) {
             g10_4E460(P(0x2D54), 0);
             g160_4E460(self);
             Sound_PlayEffect(Engine_GetSound(), 0x1003);
-            PickHold_Clear(self + 0x2D5C);
+            PickHold_Clear(((PlayerPickMenu *)self)->obj2D5C);
             I(0x2B40) = I(0x2B3C);
             I(0x2B3C) = 5;
         } else {
-            PickHold_Set(self + 0x2D5C, id, 0);
+            PickHold_Set(((PlayerPickMenu *)self)->obj2D5C, id, 0);
             g10_4E460(P(0x2D58), 1);
             YesNoWindow_Open(P(0x2D58), 1, 0);
             g10_4E460(P(0x2D54), 0);
@@ -931,7 +982,7 @@ void PlayerPickMenu_Accept(u8 *self) {
     } else if (I(0x2B38) == 0) {
         if (PlayerPickMenu_IsPlaceFree(self, h) != 0 && I(0x2B34) == 1) {
             Sound_PlayEffect(Engine_GetSound(), 0x1003);
-        } else if (((s32 (*)(void *))PickHold_IsActive)(self + 0x2D5C) != 0) {
+        } else if (((s32 (*)(void *))PickHold_IsActive)(((PlayerPickMenu *)self)->obj2D5C) != 0) {
             if (g154_4E460(self) != 0) {
                 PickHold_Clear(self + 0x2D5C);
                 gF4_4E460(self);
@@ -998,19 +1049,19 @@ extern "C" void PlayerPickMenu_Cancel(VObj48DB4 *arg0) {
     s32 state;
 
     Sound_PlayEffect(Engine_GetSound(), 0x1002);
-    state = *(s32 *)(p + 0x2B38);
+    state = ((PlayerPickMenu *)p)->unk2B38;
     if (state == 1) {
-        PickHold_Clear(p + 0x2D5C);
-        (*(V4E9B4Obj **)(p + 0x2D54))->v10(0);
-        *(s32 *)(p + 0x2B38) = 0;
+        PickHold_Clear(((PlayerPickMenu *)p)->obj2D5C);
+        (((V4E9B4Obj *)((PlayerPickMenu *)p)->unk2D54))->v10(0);
+        ((PlayerPickMenu *)p)->unk2B38 = 0;
         arg0->vF4();
     } else if (state == 0) {
-        if (PickHold_IsActive(p + 0x2D5C) != 0) {
-            PickHold_Clear(p + 0x2D5C);
+        if (PickHold_IsActive(((PlayerPickMenu *)p)->obj2D5C) != 0) {
+            PickHold_Clear(((PlayerPickMenu *)p)->obj2D5C);
             arg0->vF4();
         } else {
-            *(s32 *)(p + 0x2B3C) = 0;
-            ListCursor_SetIndex(p + 0x2B4C, 0);
+            ((PlayerPickMenu *)p)->unk2B3C = 0;
+            ListCursor_SetIndex(((PlayerPickMenu *)p)->obj2B4C, 0);
             arg0->vF4();
         }
     }
@@ -1027,23 +1078,23 @@ extern "C" void TeamPicker_StartPreviousGroup(void *);
 extern "C" void PlayerPickMenu_UpdateTeamButtons(void *arg0) {
     u8 *p = (u8 *)arg0;
     VObj4DA64 *obj = (VObj4DA64 *)arg0;
-    if ((PickHold_IsActive(p + 0x2D5C) != 0 && PickHold_GetSide(p + 0x2D5C) == 1) || *(s32 *)(p + 0x2B38) == 1) {
+    if ((PickHold_IsActive(((PlayerPickMenu *)p)->obj2D5C) != 0 && PickHold_GetSide(((PlayerPickMenu *)p)->obj2D5C) == 1) || ((PlayerPickMenu *)p)->unk2B38 == 1) {
         return;
     }
     if (Input_IsTeamRightPressed(0) != 0) {
-        TeamPicker_StartForward((void *)(*(s32 *)(p + 0x2D4C)));
+        TeamPicker_StartForward((void *)(*(s32 *)((u8 *)&((PlayerPickMenu *)p)->unk2D4C)));
         obj->v138();
         Sound_PlayEffect(Engine_GetSound(), 0x100E);
     } else if (Input_IsTeamLeftPressed(0) != 0) {
-        TeamPicker_StartBack((void *)(*(s32 *)(p + 0x2D4C)));
+        TeamPicker_StartBack((void *)(*(s32 *)((u8 *)&((PlayerPickMenu *)p)->unk2D4C)));
         obj->v134();
         Sound_PlayEffect(Engine_GetSound(), 0x100E);
     } else if (Input_IsGroupRightPressed(0) != 0) {
-        TeamPicker_StartNextGroup((void *)(*(s32 *)(p + 0x2D4C)));
+        TeamPicker_StartNextGroup((void *)(*(s32 *)((u8 *)&((PlayerPickMenu *)p)->unk2D4C)));
         obj->v140();
         Sound_PlayEffect(Engine_GetSound(), 0x100E);
     } else if (Input_IsGroupLeftPressed(0) != 0) {
-        TeamPicker_StartPreviousGroup((void *)(*(s32 *)(p + 0x2D4C)));
+        TeamPicker_StartPreviousGroup((void *)(*(s32 *)((u8 *)&((PlayerPickMenu *)p)->unk2D4C)));
         obj->v13C();
         Sound_PlayEffect(Engine_GetSound(), 0x100E);
     }
@@ -1058,8 +1109,8 @@ extern "C" void PlayerPickMenu_UpdateTeamButtons(void *arg0) {
 /* Waits until the table of the new team has slid in. */
 extern "C" void PlayerPickMenu_WaitTeamSlide(void *arg0) {
     u8 *p = (u8 *)arg0;
-    if (((V4E9B4Sub *)(p + 0x2CA0))->v1C() != 0) {
-        *(s32 *)(p + 0x2B3C) = *(s32 *)(p + 0x2B40);
+    if (((V4E9B4Sub *)(((PlayerPickMenu *)p)->obj2CA0))->v1C() != 0) {
+        ((PlayerPickMenu *)p)->unk2B3C = ((PlayerPickMenu *)p)->unk2B40;
         ((VObj48DB4 *)p)->v144();
     }
 }
@@ -1070,38 +1121,38 @@ extern "C" void PlayerPickMenu_WaitTeamSlide(void *arg0) {
 /* Slides the table of the new team in from the left. */
 extern "C" void PlayerPickMenu_SlideTeamRight(void *arg) {
     u8 *arg0 = (u8 *)arg;
-    u8 *p = arg0 + 0x6BA0;
-    ((V4E9B4Sub *)(arg0 + 0x2CA0))->v28();
+    u8 *p = ((PlayerPickMenu *)arg0)->obj6BA0;
+    ((V4E9B4Sub *)(((PlayerPickMenu *)arg0)->obj2CA0))->v28();
     ((V4E9B4Sub *)(arg0 + 0x2CA0))->v10(8, 400.0f, 0.0f);
     ((V4E9B4Sub *)(arg0 + 0x2CA0))->v18(PickSide_GetPage(p));
     ((V4E9B4Sub *)(arg0 + 0x2CA0))->v18(PickSide_GetOtherPage(p));
-    if (*(s32 *)(arg0 + 0x2B3C) == 1 && *(s32 *)(arg0 + 0x2B34) == 1) {
-        (*(V4E9B4Obj **)(arg0 + 0x2D44))->v10(0);
+    if (((PlayerPickMenu *)arg0)->unk2B3C == 1 && ((PlayerPickMenu *)arg0)->unk2B34 == 1) {
+        (((V4E9B4Obj *)((PlayerPickMenu *)arg0)->unk2D44))->v10(0);
     }
-    *(s32 *)(arg0 + 0x2B40) = *(s32 *)(arg0 + 0x2B3C);
-    *(s32 *)(arg0 + 0x2B3C) = 2;
+    ((PlayerPickMenu *)arg0)->unk2B40 = ((PlayerPickMenu *)arg0)->unk2B3C;
+    ((PlayerPickMenu *)arg0)->unk2B3C = 2;
     ((V4E9B4Obj *)PickSide_GetOtherPage(p))->v10(1);
 }
 
 /* Slides the table of the new team in from the right. */
 extern "C" void PlayerPickMenu_SlideTeamLeft(void *arg) {
     u8 *arg0 = (u8 *)arg;
-    u8 *p = arg0 + 0x6BA0;
-    ((V4E9B4Sub *)(arg0 + 0x2CA0))->v28();
+    u8 *p = ((PlayerPickMenu *)arg0)->obj6BA0;
+    ((V4E9B4Sub *)(((PlayerPickMenu *)arg0)->obj2CA0))->v28();
     ((V4E9B4Sub *)(arg0 + 0x2CA0))->v10(8, -400.0f, 0.0f);
     ((V4E9B4Sub *)(arg0 + 0x2CA0))->v18(PickSide_GetPage(p));
     ((V4E9B4Sub *)(arg0 + 0x2CA0))->v18(PickSide_GetOtherPage(p));
-    if (*(s32 *)(arg0 + 0x2B3C) == 1 && *(s32 *)(arg0 + 0x2B34) == 1) {
-        (*(V4E9B4Obj **)(arg0 + 0x2D44))->v10(0);
+    if (((PlayerPickMenu *)arg0)->unk2B3C == 1 && ((PlayerPickMenu *)arg0)->unk2B34 == 1) {
+        (((V4E9B4Obj *)((PlayerPickMenu *)arg0)->unk2D44))->v10(0);
     }
-    *(s32 *)(arg0 + 0x2B40) = *(s32 *)(arg0 + 0x2B3C);
-    *(s32 *)(arg0 + 0x2B3C) = 2;
+    ((PlayerPickMenu *)arg0)->unk2B40 = ((PlayerPickMenu *)arg0)->unk2B3C;
+    ((PlayerPickMenu *)arg0)->unk2B3C = 2;
     ((V4E9B4Obj *)PickSide_GetOtherPage(p))->v10(1);
 }
 
 /* Keeps the new table as the one in use and hides the old one. */
 extern "C" void PlayerPickMenu_EndTeamSlide(u8 *arg0) {
-    PickSide_SwapPages(arg0 + 0x6BA0);
+    PickSide_SwapPages(((PlayerPickMenu *)arg0)->obj6BA0);
     ((V4E9B4Obj *)PickSide_GetOtherPage(arg0 + 0x6BA0))->v10(0);
     ((VObj48DB4 *)arg0)->vF4();
 }
@@ -1110,14 +1161,14 @@ extern "C" void PlayerPickMenu_EndTeamSlide(u8 *arg0) {
 extern "C" void PlayerPickMenu_WaitPageSlide(void *arg) {
     f32 v[2] __attribute__((aligned(16)));
     u8 *arg0 = (u8 *)arg;
-    if (((V4E9B4Sub *)(arg0 + 0x2CA0))->v1C() != 0) {
-        *(s32 *)(arg0 + 0x2B3C) = *(s32 *)(arg0 + 0x2B40);
+    if (((V4E9B4Sub *)(((PlayerPickMenu *)arg0)->obj2CA0))->v1C() != 0) {
+        ((PlayerPickMenu *)arg0)->unk2B3C = ((PlayerPickMenu *)arg0)->unk2B40;
         ((VObj48DB4 *)arg0)->v148();
     }
-    if (((V4E9B4Sub *)(arg0 + 0x2CA0))->v2C() != 0 && PickHold_IsActive(arg0 + 0x2D5C) != 0) {
-        u8 *obj = PickSide_GetPage(arg0 + PickHold_GetSide(arg0 + 0x2D5C) * 0x3E30 + 0x2D70);
-        Pane_GetWorldPos(v, ((VObj4B584 *)(obj + 0x1C0))->v14(PickHold_GetIndex((s32 *)(arg0 + 0x2D5C))));
-        Pane_SetPosXY(*(void **)(arg0 + 0x2D48), v[0], v[1]);
+    if (((V4E9B4Sub *)(((PlayerPickMenu *)arg0)->obj2CA0))->v2C() != 0 && PickHold_IsActive(((PlayerPickMenu *)arg0)->obj2D5C) != 0) {
+        u8 *obj = PickSide_GetPage(arg0 + PickHold_GetSide(((PlayerPickMenu *)arg0)->obj2D5C) * 0x3E30 + 0x2D70);
+        Pane_GetWorldPos(v, ((VObj4B584 *)(obj + 0x1C0))->v14(PickHold_GetIndex((s32 *)(((PlayerPickMenu *)arg0)->obj2D5C))));
+        Pane_SetPosXY(((PlayerPickMenu *)arg0)->unk2D48, v[0], v[1]);
     }
 }
 
@@ -1128,22 +1179,22 @@ extern "C" void PlayerPickMenu_EndPageSlide(VObj48DB4 *arg0) {
 
 /* Slides the names one column to show the ones on the left. */
 extern "C" void PlayerPickMenu_ScrollLeft(u8 *arg0, s32 arg1) {
-    ((V4E9B4Sub *)(arg0 + 0x2CA0))->v28();
+    ((V4E9B4Sub *)(((PlayerPickMenu *)arg0)->obj2CA0))->v28();
     ((V4E9B4Sub *)(arg0 + 0x2CA0))->v10(8, 100.0f, 0.0f);
     ((V4E9B4Sub *)(arg0 + 0x2CA0))->v18((u8 *)PlayerPickMenu_GetPage(arg0) + 0xE0);
     M2C_FIELD(PlayerPickMenu_GetPage(arg0), s32 *, 0x1E0)--;
-    *(s32 *)(arg0 + 0x2B40) = *(s32 *)(arg0 + 0x2B3C);
-    *(s32 *)(arg0 + 0x2B3C) = 3;
+    ((PlayerPickMenu *)arg0)->unk2B40 = ((PlayerPickMenu *)arg0)->unk2B3C;
+    ((PlayerPickMenu *)arg0)->unk2B3C = 3;
 }
 
 /* Slides the names one column to show the ones on the right. */
 extern "C" void PlayerPickMenu_ScrollRight(u8 *arg0, s32 arg1) {
-    ((V4E9B4Sub *)(arg0 + 0x2CA0))->v28();
+    ((V4E9B4Sub *)(((PlayerPickMenu *)arg0)->obj2CA0))->v28();
     ((V4E9B4Sub *)(arg0 + 0x2CA0))->v10(8, -100.0f, 0.0f);
     ((V4E9B4Sub *)(arg0 + 0x2CA0))->v18((u8 *)PlayerPickMenu_GetPage(arg0) + 0xE0);
     M2C_FIELD(PlayerPickMenu_GetPage(arg0), s32 *, 0x1E0)++;
-    *(s32 *)(arg0 + 0x2B40) = *(s32 *)(arg0 + 0x2B3C);
-    *(s32 *)(arg0 + 0x2B3C) = 3;
+    ((PlayerPickMenu *)arg0)->unk2B40 = ((PlayerPickMenu *)arg0)->unk2B3C;
+    ((PlayerPickMenu *)arg0)->unk2B3C = 3;
 }
 
 #pragma dont_inline reset
@@ -1153,18 +1204,18 @@ extern "C" void PlayerPickMenu_ScrollRight(u8 *arg0, s32 arg1) {
 #pragma dont_inline on
 /* Waits for the answer to the question of removing a player, and removes him if it is yes. */
 extern "C" void PlayerPickMenu_WaitAnswer(VObj48DB4 *arg0) {
-    if (YesNoWindow_IsWaiting(M2C_FIELD(arg0, void **, 0x2D58)) == 0) {
-        if (YesNoWindow_ReadAnswer(M2C_FIELD(arg0, void **, 0x2D58)) != 0) {
+    if (YesNoWindow_IsWaiting(((PlayerPickMenu *)arg0)->unk2D58) == 0) {
+        if (YesNoWindow_ReadAnswer(((PlayerPickMenu *)arg0)->unk2D58) != 0) {
             if (arg0->v158() != 0) {
-                PickHold_Clear((u8 *)arg0 + 0x2D5C);
+                PickHold_Clear(((PlayerPickMenu *)arg0)->obj2D5C);
             }
         } else {
-            PickHold_Clear((u8 *)arg0 + 0x2D5C);
+            PickHold_Clear(((PlayerPickMenu *)arg0)->obj2D5C);
         }
-        MessageWindow_Open(M2C_FIELD(arg0, void **, 0x2D54), 0, 0);
-        Window_SetFixed(M2C_FIELD(arg0, void **, 0x2D54), 0);
-        M2C_FIELD(arg0, V4E9B4Obj **, 0x2D54)->v10(1);
-        M2C_FIELD(arg0, s32 *, 0x2B3C) = 1;
+        MessageWindow_Open(((PlayerPickMenu *)arg0)->unk2D54, 0, 0);
+        Window_SetFixed(((PlayerPickMenu *)arg0)->unk2D54, 0);
+        ((V4E9B4Obj *)((PlayerPickMenu *)arg0)->unk2D54)->v10(1);
+        ((PlayerPickMenu *)arg0)->unk2B3C = 1;
         arg0->vF4();
     }
 }
@@ -1176,25 +1227,25 @@ s32 fn_1_4EF58(void) { return 0; }
 /* Waits until the notice is closed with a button. */
 extern "C" void PlayerPickMenu_WaitNotice(u8 *arg0) {
     if (Input_IsAcceptPressed(0) || Input_IsCancelPressed(0)) {
-        if (M2C_FIELD(arg0, s32 *, 0x2B38) == 1) {
-            MessageWindow_Open(M2C_FIELD(arg0, void **, 0x2D54), 0, 0);
-            Window_SetFixed(M2C_FIELD(arg0, void **, 0x2D54), 0);
-            M2C_FIELD(arg0, V4E9B4Obj **, 0x2D54)->v10(1);
+        if (((PlayerPickMenu *)arg0)->unk2B38 == 1) {
+            MessageWindow_Open(((PlayerPickMenu *)arg0)->unk2D54, 0, 0);
+            Window_SetFixed(((PlayerPickMenu *)arg0)->unk2D54, 0);
+            ((V4E9B4Obj *)((PlayerPickMenu *)arg0)->unk2D54)->v10(1);
         }
-        M2C_FIELD(arg0, s32 *, 0x2B3C) = M2C_FIELD(arg0, s32 *, 0x2B40);
+        ((PlayerPickMenu *)arg0)->unk2B3C = ((PlayerPickMenu *)arg0)->unk2B40;
     }
 }
 
 /* Starts the mode where players are removed from the team, with its notice. */
 extern "C" void PlayerPickMenu_StartRemoving(VObj48DB4 *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x2B3C) = 1;
-    M2C_FIELD(arg0, s32 *, 0x2B38) = 1;
-    MessageWindow_Open(M2C_FIELD(arg0, void **, 0x2D54), 0, 0);
-    Window_SetFixed(M2C_FIELD(arg0, void **, 0x2D54), 0);
-    M2C_FIELD(arg0, V4E9B4Obj **, 0x2D54)->v10(1);
-    M2C_FIELD(arg0, s32 *, 0x2B44) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2B48) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2B34) = 0;
+    ((PlayerPickMenu *)arg0)->unk2B3C = 1;
+    ((PlayerPickMenu *)arg0)->unk2B38 = 1;
+    MessageWindow_Open(((PlayerPickMenu *)arg0)->unk2D54, 0, 0);
+    Window_SetFixed(((PlayerPickMenu *)arg0)->unk2D54, 0);
+    ((V4E9B4Obj *)((PlayerPickMenu *)arg0)->unk2D54)->v10(1);
+    ((PlayerPickMenu *)arg0)->unk2B44 = 0;
+    ((PlayerPickMenu *)arg0)->unk2B48 = 0;
+    ((PlayerPickMenu *)arg0)->unk2B34 = 0;
     arg0->vF4();
 }
 #pragma cplusplus reset
@@ -1304,7 +1355,7 @@ void PlayerPickMenu_DrawCursor(u8 *self) {
     switch (I(0x2B3C)) {
     case 0:
         g10_4F07C(P(0x2D40), 1);
-        Pane_GetWorldPos(v30, g14_4F07C(self + 0x2D24, ListCursor_GetIndex(self + 0x2B4C)));
+        Pane_GetWorldPos(v30, g14_4F07C(((PlayerPickMenu *)self)->obj2D24, ListCursor_GetIndex(((PlayerPickMenu *)self)->obj2B4C)));
         Math_CopyVec4_F118(v40, v30);
         Pane_SetPosXY(P(0x2D40), v40[0], v40[1]);
         break;
@@ -1321,9 +1372,9 @@ void PlayerPickMenu_DrawCursor(u8 *self) {
         Math_CopyVec4_F118(v40, v20);
         Pane_SetPosXY(P(0x2D44), v40[0], v40[1]);
         g10_4F07C(P(0x2D44), 1);
-        if (((s32 (*)(void *))PickHold_IsActive)(self + 0x2D5C) != 0) {
-            p = ((u8 *(*)(u8 *))PickSide_GetPage)(self + PickHold_GetSide(self + 0x2D5C) * 0x3E30 + 0x2D70);
-            Pane_GetWorldPos(v10, g14_4F07C(p + 0x1C0, PickHold_GetIndex((s32 *)(self + 0x2D5C))));
+        if (((s32 (*)(void *))PickHold_IsActive)(((PlayerPickMenu *)self)->obj2D5C) != 0) {
+            p = ((u8 *(*)(u8 *))PickSide_GetPage)(self + PickHold_GetSide(((PlayerPickMenu *)self)->obj2D5C) * 0x3E30 + 0x2D70);
+            Pane_GetWorldPos(v10, g14_4F07C(p + 0x1C0, PickHold_GetIndex((s32 *)(((PlayerPickMenu *)self)->obj2D5C))));
             Math_CopyVec4_F118(v40, v10);
             Pane_SetPosXY(P(0x2D48), v40[0], v40[1]);
             g10_4F07C(P(0x2D48), 1);
@@ -1360,8 +1411,8 @@ void PlayerPickMenu_DrawCards(void *self_) {
     LineupMenu_SetCardVisible(self, 0, 0);
     LineupMenu_SetCardVisible(self, 1, 0);
     self[0x2D68] = 0;
-    if (*(s32 *)(self + 0x2B3C) == 1) {
-        if (PickHold_IsActive(self + 0x2D5C) != 0) {
+    if (((PlayerPickMenu *)self)->unk2B3C == 1) {
+        if (PickHold_IsActive(((PlayerPickMenu *)self)->obj2D5C) != 0) {
             team = (u8 *)&((Page4F368 *)self)->side[PickHold_GetSide(self + 0x2D5C)];
             side = PickHold_GetSide(self + 0x2D5C) != 0;
             player = PickSide_GetPlayer(team, PickHold_GetIndex((s32 *)(self + 0x2D5C)));
@@ -1376,7 +1427,7 @@ void PlayerPickMenu_DrawCards(void *self_) {
             if (PickHold_IsActive(self + 0x2D5C) != 0) {
                 place = PickHold_GetSide(self + 0x2D5C); other = place == 0;
             } else {
-                other = *(s32 *)(self + 0x2B34) != 0;
+                other = ((PlayerPickMenu *)self)->unk2B34 != 0;
             }
             LineupMenu_SetCardVisible(self, other, 1);
             PlayerCard_SetPlayer(LineupMenu_GetCard(self, other), next);
@@ -1430,52 +1481,52 @@ extern "C" void PlayerPickMenu_BuildParts(void *arg0) {
     f32 x;
     f32 y;
     ((VObj48DB4 *)self)->vE8();
-    Screen_AttachNode(self + 0x2BC0, (void *)Screen_GetLayer(self, 10));
-    Pane_SetRoot(self + 0x2BC0, 0);
+    Screen_AttachNode(((PlayerPickMenu *)self)->obj2BC0, (void *)Screen_GetLayer(self, 10));
+    Pane_SetRoot(((PlayerPickMenu *)self)->obj2BC0, 0);
     Math_ClearVec4(v50);
     Layout_LoadPoint(v50, FILE_env_arrange_player, 0x40000000 + 0x50);
-    *(void **)(self + 0x2D20) = Screen_CreatePanel(self + 0x2BC0, 0);
-    Pane_SetRoot(*(void **)(self + 0x2D20), 0);
-    (*(V4F528 **)(self + 0x2D20))->v3C(99.0f, 227.0f);
-    Pane_SetPosXY(*(void **)(self + 0x2D20), v50[0], v50[1]);
+    ((PlayerPickMenu *)self)->unk2D20 = Screen_CreatePanel(((PlayerPickMenu *)self)->obj2BC0, 0);
+    Pane_SetRoot(((PlayerPickMenu *)self)->unk2D20, 0);
+    (((V4F528 *)((PlayerPickMenu *)self)->unk2D20))->v3C(99.0f, 227.0f);
+    Pane_SetPosXY(((PlayerPickMenu *)self)->unk2D20, v50[0], v50[1]);
     ((VObj48DB4 *)self)->vEC();
     PlayerPickMenu_BuildTables(self);
     Math_ClearVec4(v40);
     Layout_LoadPoint(v40, FILE_env_arrange_player, 0x40000000 + 0x8C);
-    *(void **)(self + 0x2D4C) = TeamPicker_CreateIn(self, (void *)Screen_GetLayer(self, 9), 7);
-    TeamPicker_SetPos(*(void **)(self + 0x2D4C), ((f32 *(*)(f32 *, f32, f32))Math_SetPoint)(v10, v40[0], v40[1]));
-    *(void **)(self + 0x2D40) = CursorFrame_New((void *)Screen_GetLayer(self, 10), 6);
-    Pane_SetRoot(*(void **)(self + 0x2D40), 0);
-    (*(V4F528 **)(self + 0x2D40))->v10(0);
-    *(void **)(self + 0x2D48) = CursorFrame_New((void *)Screen_GetLayer(self, 9), 1);
-    Pane_SetRoot(*(void **)(self + 0x2D48), 0);
-    CursorFrame_SetStill(*(void **)(self + 0x2D48), 1);
-    (*(V4F528 **)(self + 0x2D48))->v10(0);
-    Pane_SetClipping(*(void **)(self + 0x2D48), 1);
-    Pane_SetRect(*(void **)(self + 0x2D48), boardFrame4D7F0);
-    *(void **)(self + 0x2D44) = CursorFrame_New((void *)Screen_GetLayer(self, 9), 1);
-    Pane_SetRoot(*(void **)(self + 0x2D44), 0);
-    (*(V4F528 **)(self + 0x2D44))->v10(0);
+    ((PlayerPickMenu *)self)->unk2D4C = TeamPicker_CreateIn(self, (void *)Screen_GetLayer(self, 9), 7);
+    TeamPicker_SetPos(((PlayerPickMenu *)self)->unk2D4C, ((f32 *(*)(f32 *, f32, f32))Math_SetPoint)(v10, v40[0], v40[1]));
+    ((PlayerPickMenu *)self)->unk2D40 = CursorFrame_New((void *)Screen_GetLayer(self, 10), 6);
+    Pane_SetRoot(((PlayerPickMenu *)self)->unk2D40, 0);
+    (((V4F528 *)((PlayerPickMenu *)self)->unk2D40))->v10(0);
+    ((PlayerPickMenu *)self)->unk2D48 = CursorFrame_New((void *)Screen_GetLayer(self, 9), 1);
+    Pane_SetRoot(((PlayerPickMenu *)self)->unk2D48, 0);
+    CursorFrame_SetStill(((PlayerPickMenu *)self)->unk2D48, 1);
+    (((V4F528 *)((PlayerPickMenu *)self)->unk2D48))->v10(0);
+    Pane_SetClipping(((PlayerPickMenu *)self)->unk2D48, 1);
+    Pane_SetRect(((PlayerPickMenu *)self)->unk2D48, boardFrame4D7F0);
+    ((PlayerPickMenu *)self)->unk2D44 = CursorFrame_New((void *)Screen_GetLayer(self, 9), 1);
+    Pane_SetRoot(((PlayerPickMenu *)self)->unk2D44, 0);
+    (((V4F528 *)((PlayerPickMenu *)self)->unk2D44))->v10(0);
     x = Layout_GetWidth() / 2;
     y = 318.0f;
-    *(void **)(self + 0x2D50) = MessageWindow_New((void *)Screen_GetLayer(self, 13), 1, 5);
-    Pane_SetRoot(*(void **)(self + 0x2D50), 0);
-    Pane_SetPosXY(*(void **)(self + 0x2D50), x, y);
-    MessageWindow_SetText(*(void **)(self + 0x2D50), (void *)Arrange_GetHelpText(8), 1);
-    MessageWindow_Open(*(void **)(self + 0x2D50), 0, 0);
-    Window_SetFixed(*(void **)(self + 0x2D50), 0);
-    (*(V4F528 **)(self + 0x2D50))->v10(0);
-    *(void **)(self + 0x2D54) = MessageWindow_New((void *)Screen_GetLayer(self, 13), 1, 5);
-    Pane_SetRoot(*(void **)(self + 0x2D54), 0);
-    Pane_SetPosXY(*(void **)(self + 0x2D54), x, y);
-    MessageWindow_SetText(*(void **)(self + 0x2D54), (void *)Arrange_GetHelpText(5), 1);
-    MessageWindow_Open(*(void **)(self + 0x2D54), 0, 0);
-    Window_SetFixed(*(void **)(self + 0x2D54), 0);
-    (*(V4F528 **)(self + 0x2D54))->v10(0);
-    *(void **)(self + 0x2D58) = YesNoWindow_Add((void *)Screen_GetLayer(self, 13), 1, 5, 0, 0);
-    YesNoWindow_SetText(*(void **)(self + 0x2D58), (const f32 *)Arrange_GetHelpText(6), 1, 1, 0x19);
-    ((void (*)(void *, f32, f32))Screen_SetNodePos)(*(void **)(self + 0x2D58), x, y);
-    (*(V4F528 **)(self + 0x2D58))->v10(0);
+    ((PlayerPickMenu *)self)->unk2D50 = MessageWindow_New((void *)Screen_GetLayer(self, 13), 1, 5);
+    Pane_SetRoot(((PlayerPickMenu *)self)->unk2D50, 0);
+    Pane_SetPosXY(((PlayerPickMenu *)self)->unk2D50, x, y);
+    MessageWindow_SetText(((PlayerPickMenu *)self)->unk2D50, (void *)Arrange_GetHelpText(8), 1);
+    MessageWindow_Open(((PlayerPickMenu *)self)->unk2D50, 0, 0);
+    Window_SetFixed(((PlayerPickMenu *)self)->unk2D50, 0);
+    (((V4F528 *)((PlayerPickMenu *)self)->unk2D50))->v10(0);
+    ((PlayerPickMenu *)self)->unk2D54 = MessageWindow_New((void *)Screen_GetLayer(self, 13), 1, 5);
+    Pane_SetRoot(((PlayerPickMenu *)self)->unk2D54, 0);
+    Pane_SetPosXY(((PlayerPickMenu *)self)->unk2D54, x, y);
+    MessageWindow_SetText(((PlayerPickMenu *)self)->unk2D54, (void *)Arrange_GetHelpText(5), 1);
+    MessageWindow_Open(((PlayerPickMenu *)self)->unk2D54, 0, 0);
+    Window_SetFixed(((PlayerPickMenu *)self)->unk2D54, 0);
+    (((V4F528 *)((PlayerPickMenu *)self)->unk2D54))->v10(0);
+    ((PlayerPickMenu *)self)->unk2D58 = YesNoWindow_Add((void *)Screen_GetLayer(self, 13), 1, 5, 0, 0);
+    YesNoWindow_SetText(((PlayerPickMenu *)self)->unk2D58, (const f32 *)Arrange_GetHelpText(6), 1, 1, 0x19);
+    ((void (*)(void *, f32, f32))Screen_SetNodePos)(((PlayerPickMenu *)self)->unk2D58, x, y);
+    (((V4F528 *)((PlayerPickMenu *)self)->unk2D58))->v10(0);
     Math_ClearVec4(v30);
     Math_ClearVec4(v20);
     Layout_LoadPoint(v30, FILE_env_arrange_player, 0x40000000 + 0x98);
@@ -1523,12 +1574,12 @@ extern "C" void PlayerPickMenu_BuildOptions(void *arg0) {
         if (p != 0) {
             p = Picture_Create(p);
         }
-        Screen_AttachNode(p, (u8 *)arg0 + 0x2BC0);
+        Screen_AttachNode(p, ((PlayerPickMenu *)arg0)->obj2BC0);
         Pane_SetRoot(p, 0);
         Picture_Load(p, FILE_env_arrange_player, *q);
-        ((VObj4FA00 *)((u8 *)arg0 + 0x2D24))->vf10(p);
+        ((VObj4FA00 *)(((PlayerPickMenu *)arg0)->obj2D24))->vf10(p);
     }
-    ListCursor_InitLine((u8 *)arg0 + 0x2B4C, 4, 0, 0);
+    ListCursor_InitLine(((PlayerPickMenu *)arg0)->obj2B4C, 4, 0, 0);
 }
 #pragma cplusplus reset
 #pragma opt_common_subs reset
@@ -1639,19 +1690,19 @@ extern "C" void PlayerPickMenu_BuildTables(void *arg0) {
             Pane_SetPosXY(*(void **)(obj + 0xF4), v10[0], v10[1]);
         }
     }
-    Pane_AddX(PickSide_GetOtherPage(self + 0x2D70), 400.0f);
-    ((V4FAEC *)PickSide_GetOtherPage(self + 0x2D70))->v10(0);
-    Pane_AddX(PickSide_GetOtherPage(self + 0x6BA0), 400.0f);
-    ((V4FAEC *)PickSide_GetOtherPage(self + 0x6BA0))->v10(0);
+    Pane_AddX(PickSide_GetOtherPage(((PlayerPickMenu *)self)->obj2D70), 400.0f);
+    ((V4FAEC *)PickSide_GetOtherPage(((PlayerPickMenu *)self)->obj2D70))->v10(0);
+    Pane_AddX(PickSide_GetOtherPage(((PlayerPickMenu *)self)->obj6BA0), 400.0f);
+    ((V4FAEC *)PickSide_GetOtherPage(((PlayerPickMenu *)self)->obj6BA0))->v10(0);
 }
 #pragma cplusplus reset
 
 /* Shows the next team in the lower list. */
 extern "C" void PlayerPickMenu_ShowNextTeam(VBig *self) {
-    void *r = PickSide_GetOtherPage((u8 *)self + 0x6BA0);
+    void *r = PickSide_GetOtherPage(((PlayerPickMenu *)self)->obj6BA0);
     PickPage_PlaceRight();
-    PlayerPickMenu_ShowTeam((u8 *)self, 1, TeamPicker_GetNextTeam(*(void **)((u8 *)self + 0x2D4C)));
-    self->v164(1, r, TeamPicker_GetNextTeam(*(void **)((u8 *)self + 0x2D4C)));
+    PlayerPickMenu_ShowTeam((u8 *)self, 1, TeamPicker_GetNextTeam(((PlayerPickMenu *)self)->unk2D4C));
+    self->v164(1, r, TeamPicker_GetNextTeam(((PlayerPickMenu *)self)->unk2D4C));
     PlayerPickMenu_SlideTeamLeft((u8 *)self);
 }
 #pragma cplusplus reset
@@ -1663,26 +1714,26 @@ extern void PickPage_PlaceLeft();
 #pragma cplusplus on
 /* Shows the team before in the lower list. */
 extern "C" void PlayerPickMenu_ShowPrevTeam(VBig *self) {
-    void *r = PickSide_GetOtherPage((u8 *)self + 0x6BA0);
+    void *r = PickSide_GetOtherPage(((PlayerPickMenu *)self)->obj6BA0);
     PickPage_PlaceLeft();
-    PlayerPickMenu_ShowTeam((u8 *)self, 1, TeamPicker_GetPreviousTeam(*(void **)((u8 *)self + 0x2D4C)));
-    self->v164(1, r, TeamPicker_GetPreviousTeam(*(void **)((u8 *)self + 0x2D4C)));
+    PlayerPickMenu_ShowTeam((u8 *)self, 1, TeamPicker_GetPreviousTeam(((PlayerPickMenu *)self)->unk2D4C));
+    self->v164(1, r, TeamPicker_GetPreviousTeam(((PlayerPickMenu *)self)->unk2D4C));
     PlayerPickMenu_SlideTeamRight((u8 *)self);
 }
 /* Jumps forward several teams in the lower list, to the next group. */
 extern "C" void PlayerPickMenu_ShowNextGroup(VBig *self) {
-    void *r = PickSide_GetOtherPage((u8 *)self + 0x6BA0);
+    void *r = PickSide_GetOtherPage(((PlayerPickMenu *)self)->obj6BA0);
     PickPage_PlaceRight();
-    PlayerPickMenu_ShowTeam((u8 *)self, 1, TeamPicker_GetNextGroupTeam(*(void **)((u8 *)self + 0x2D4C)));
-    self->v164(1, r, TeamPicker_GetNextGroupTeam(*(void **)((u8 *)self + 0x2D4C)));
+    PlayerPickMenu_ShowTeam((u8 *)self, 1, TeamPicker_GetNextGroupTeam(((PlayerPickMenu *)self)->unk2D4C));
+    self->v164(1, r, TeamPicker_GetNextGroupTeam(((PlayerPickMenu *)self)->unk2D4C));
     PlayerPickMenu_SlideTeamLeft((u8 *)self);
 }
 /* Jumps back several teams in the lower list, to the group before. */
 extern "C" void PlayerPickMenu_ShowPrevGroup(VBig *self) {
-    void *r = PickSide_GetOtherPage((u8 *)self + 0x6BA0);
+    void *r = PickSide_GetOtherPage(((PlayerPickMenu *)self)->obj6BA0);
     PickPage_PlaceLeft();
-    PlayerPickMenu_ShowTeam((u8 *)self, 1, TeamPicker_GetPreviousGroupTeam(*(void **)((u8 *)self + 0x2D4C)));
-    self->v164(1, r, TeamPicker_GetPreviousGroupTeam(*(void **)((u8 *)self + 0x2D4C)));
+    PlayerPickMenu_ShowTeam((u8 *)self, 1, TeamPicker_GetPreviousGroupTeam(((PlayerPickMenu *)self)->unk2D4C));
+    self->v164(1, r, TeamPicker_GetPreviousGroupTeam(((PlayerPickMenu *)self)->unk2D4C));
     PlayerPickMenu_SlideTeamRight((u8 *)self);
 }
 #pragma cplusplus reset
@@ -1791,7 +1842,7 @@ int PlayerPickMenu_IsPlaceFree(void *arg0, void *arg1) {
 
 /* Tells which cell of the part that is seen the cursor is on. */
 s32 PlayerPickMenu_GetCell(u8 *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x2B48) + M2C_FIELD(arg0, s32 *, 0x2B44) * 6;
+    return ((PlayerPickMenu *)arg0)->unk2B48 + ((PlayerPickMenu *)arg0)->unk2B44 * 6;
 }
 
 #pragma dont_inline on
@@ -1810,12 +1861,12 @@ s32 PlayerPickMenu_GetCursorIndex(u8 *arg0) {
 #pragma cplusplus on
 /* Passes from the names to the options at the left. */
 extern "C" void PlayerPickMenu_LeaveTable(u8 *arg0) {
-    s32 mode = M2C_FIELD(arg0, s32 *, 0x2B34);
-    M2C_FIELD(arg0, s32 *, 0x2B3C) = 0;
+    s32 mode = ((PlayerPickMenu *)arg0)->unk2B34;
+    ((PlayerPickMenu *)arg0)->unk2B3C = 0;
     if (mode == 0) {
-        ListCursor_SetIndex(arg0 + 0x2B4C, M2C_FIELD(arg0, s32 *, 0x2B48) / 2);
+        ListCursor_SetIndex(((PlayerPickMenu *)arg0)->obj2B4C, ((PlayerPickMenu *)arg0)->unk2B48 / 2);
     } else if (mode == 1) {
-        ListCursor_SetIndex(arg0 + 0x2B4C, ListCursor_GetCount(arg0 + 0x2B4C) - 1);
+        ListCursor_SetIndex(((PlayerPickMenu *)arg0)->obj2B4C, ListCursor_GetCount(arg0 + 0x2B4C) - 1);
     }
     ((VObj48DB4 *)arg0)->vF4();
 }
@@ -1823,24 +1874,24 @@ extern "C" void PlayerPickMenu_LeaveTable(u8 *arg0) {
 /* Prepares an empty table of names. */
 extern "C" void *PickPage_Create(u8 *arg0) {
     Pane_Create(arg0);
-    Pane_Create(arg0 + 0xE0);
-    NodeGroup_Create(arg0 + 0x1C0);
-    Math_ClearVec4((f32 *)(arg0 + 0x1F0));
-    *(s32 *)(arg0 + 0x1E0) = 0;
-    *(s32 *)(arg0 + 0x1E4) = 0;
-    *(s32 *)(arg0 + 0x1E8) = 0;
-    *(s32 *)(arg0 + 0x1EC) = 0;
-    *(s32 *)(arg0 + 0x1DC) = 0;
+    Pane_Create(((PickPage *)arg0)->objE0);
+    NodeGroup_Create(((PickPage *)arg0)->obj1C0);
+    Math_ClearVec4((f32 *)((u8 *)&((PickPage *)arg0)->unk1F0));
+    ((PickPage *)arg0)->unk1E0 = 0;
+    ((PickPage *)arg0)->unk1E4 = 0;
+    ((PickPage *)arg0)->unk1E8 = 0;
+    ((PickPage *)arg0)->unk1EC = 0;
+    *(s32 *)((u8 *)&((PickPage *)arg0)->unk1DC) = 0;
     return arg0;
 }
 
 #pragma cplusplus on
 /* Frees the shade of a table of names. */
 extern "C" void PickPage_Release(void *arg0) {
-    VDel50588 *p = *(VDel50588 **)((char *)arg0 + 0x1DC);
+    VDel50588 *p = ((VDel50588 *)((PickPage *)arg0)->unk1DC);
     if (p != 0) {
         delete p;
-        *(VDel50588 **)((char *)arg0 + 0x1DC) = 0;
+        *(VDel50588 **)((u8 *)&((PickPage *)arg0)->unk1DC) = 0;
     }
 }
 #pragma cplusplus reset
@@ -1892,8 +1943,8 @@ void PickPage_Build(u8 *self, void *parent, s32 mode) {
     }
     Pane_SetClipping(self, 1);
     Pane_SetRectTransformed(self, 1);
-    Screen_AttachNode(self + 0xE0, self);
-    Pane_SetRoot(self + 0xE0, 0);
+    Screen_AttachNode(((PickPage *)self)->objE0, self);
+    Pane_SetRoot(((PickPage *)self)->objE0, 0);
     Math_ClearVec4(v30);
     Math_ClearVec4(v20);
     Math_ClearVec4(v10);
@@ -1911,18 +1962,18 @@ void PickPage_Build(u8 *self, void *parent, s32 mode) {
     for (i = 0; i < 0x28; i++) {
         x = v30[0] + dx * (f32)(i / 6);
         y = v30[1] + dy * (f32)(i % 6);
-        h = (void *)PlayerPlate_New(self + 0xE0, 1);
+        h = (void *)PlayerPlate_New(((PickPage *)self)->objE0, 1);
         Pane_SetRoot(h, 0);
         Pane_SetPosXY(h, x, y);
-        g505E0(self + 0x1C0, h);
+        g505E0(((PickPage *)self)->obj1C0, h);
     }
-    Math_CopyVec4_F118(self + 0x1F0, v30);
-    *(s32 *)(self + 0x1E8) = 0x28;
-    *(s32 *)(self + 0x1EC) = (*(s32 *)(self + 0x1E8) + 0x27) / 0x28;
-    *(void **)(self + 0x1DC) = (void *)DividerLine_New(self + 0xE0);
-    Pane_SetRoot(*(void **)(self + 0x1DC), 0);
-    DividerLine_DrawVertical(*(void **)(self + 0x1DC), (s16)PlayerPlate_GetHeight() * 6);
-    Pane_SetPosXY(*(void **)(self + 0x1DC), *(f32 *)(self + 0x1F0), *(f32 *)(self + 0x1F4));
+    Math_CopyVec4_F118((u8 *)&((PickPage *)self)->unk1F0, v30);
+    ((PickPage *)self)->unk1E8 = 0x28;
+    ((PickPage *)self)->unk1EC = (((PickPage *)self)->unk1E8 + 0x27) / 0x28;
+    ((PickPage *)self)->unk1DC = (void *)DividerLine_New(((PickPage *)self)->objE0);
+    Pane_SetRoot(((PickPage *)self)->unk1DC, 0);
+    DividerLine_DrawVertical(((PickPage *)self)->unk1DC, (s16)PlayerPlate_GetHeight() * 6);
+    Pane_SetPosXY(((PickPage *)self)->unk1DC, ((PickPage *)self)->unk1F0, ((PickPage *)self)->unk1F4);
 }
 #pragma fp_contract reset
 #pragma dont_inline reset
@@ -1930,26 +1981,26 @@ void PickPage_Build(u8 *self, void *parent, s32 mode) {
 
 /* Tells whether a table has names hidden at the left. */
 s32 PickPage_HasColumnsLeft(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x1E0) > 0;
+    return ((PickPage *)arg0)->unk1E0 > 0;
 }
 
 /* Tells whether a table has names hidden at the right. */
 s32 PickPage_HasColumnsRight(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x1E0) + 3 < M2C_FIELD(arg0, s32 *, 0x1EC);
+    return ((PickPage *)arg0)->unk1E0 + 3 < ((PickPage *)arg0)->unk1EC;
 }
 
 /* Leaves a table out of sight at the left, ready to come in. */
 void PickPage_PlaceLeft(u8 *arg0) {
     Pane_SetX(arg0, -400.0f);
-    Pane_SetX(arg0 + 0xE0, 0.0f);
-    *(s32 *)(arg0 + 0x1E0) = 0;
+    Pane_SetX(((PickPage *)arg0)->objE0, 0.0f);
+    ((PickPage *)arg0)->unk1E0 = 0;
 }
 
 /* Leaves a table out of sight at the right, ready to come in. */
 void PickPage_PlaceRight(u8 *arg0) {
     Pane_SetX(arg0, 400.0f);
-    Pane_SetX(arg0 + 0xE0, 0.0f);
-    *(s32 *)(arg0 + 0x1E0) = 0;
+    Pane_SetX(((PickPage *)arg0)->objE0, 0.0f);
+    ((PickPage *)arg0)->unk1E0 = 0;
 }
 
 #pragma cplusplus on
@@ -1959,14 +2010,14 @@ extern "C" void PickPage_Clear(u8 *arg0) {
     s32 n;
     VItem5098C *item;
 
-    n = ((VList5098C *)(arg0 + 0x1C0))->v0C();
+    n = ((VList5098C *)(((PickPage *)arg0)->obj1C0))->v0C();
     for (i = 0; i < n; i++) {
         item = ((VList5098C *)(arg0 + 0x1C0))->v14(i);
         item->v10(0);
         PlayerPlate_SetMarkVisible(item, 0);
     }
-    *(s32 *)(arg0 + 0x1E8) = 0;
-    *(s32 *)(arg0 + 0x1EC) = 0;
+    ((PickPage *)arg0)->unk1E8 = 0;
+    ((PickPage *)arg0)->unk1EC = 0;
 }
 
 #pragma cplusplus reset
@@ -1977,21 +2028,21 @@ class O50A40 { public: virtual void a(); virtual void b(); virtual void Show(s32
 /* Shades the first names of a table: those of the major league squad. */
 extern "C" void PickPage_SetShade(void *self, s32 n) {
     u8 *s = (u8 *)self;
-    (*(O50A40 **)(s + 0x1DC))->Show(0);
+    (((O50A40 *)((PickPage *)s)->unk1DC))->Show(0);
     if (n > 0) {
-        (*(O50A40 **)(s + 0x1DC))->Show(1);
+        (((O50A40 *)((PickPage *)s)->unk1DC))->Show(1);
         s32 r;
         s32 q = n / 6;
         r = n - q * 6;
         if (r == 0) {
-            DividerLine_DrawVertical(*(void **)(s + 0x1DC), 0xB4);
-            Pane_SetPosXY(*(void **)(s + 0x1DC), *(f32 *)(s + 0x1F0) + (f32)(q * 100) - 2.0f, -1.0f + *(f32 *)(s + 0x1F4));
+            DividerLine_DrawVertical(((PickPage *)s)->unk1DC, 0xB4);
+            Pane_SetPosXY(((PickPage *)s)->unk1DC, ((PickPage *)s)->unk1F0 + (f32)(q * 100) - 2.0f, -1.0f + ((PickPage *)s)->unk1F4);
         } else {
             n = r * 0x1E;
             q++;
             s32 v = PlayerPlate_GetWidth();
-            DividerLine_DrawVerticalStep(*(void **)(s + 0x1DC), n, (s32)-(v + 4), (6 - r) * 0x1E);
-            Pane_SetPosXY(*(void **)(s + 0x1DC), *(f32 *)(s + 0x1F0) + (f32)(q * 100) - 2.0f, -1.0f + *(f32 *)(s + 0x1F4));
+            DividerLine_DrawVerticalStep(((PickPage *)s)->unk1DC, n, (s32)-(v + 4), (6 - r) * 0x1E);
+            Pane_SetPosXY(((PickPage *)s)->unk1DC, ((PickPage *)s)->unk1F0 + (f32)(q * 100) - 2.0f, -1.0f + ((PickPage *)s)->unk1F4);
         }
     }
 }
@@ -2001,16 +2052,16 @@ extern "C" void PickPage_SetShade(void *self, s32 n) {
 /* Prepares one side of the player picking screens: two tables, a list of players and its logo. */
 void *PickSide_Create(void *arg0) {
     Pane_Create(arg0);
-    __construct_array((u8 *)arg0 + 0x100, PickPage_Create, PickPage_Destroy, 0x200, 2);
-    PlayerList_Create((u8 *)arg0 + 0x504);
-    M2C_FIELD(arg0, s32 *, 0x500) = 0;
+    __construct_array(((PickSide *)arg0)->obj100, PickPage_Create, PickPage_Destroy, 0x200, 2);
+    PlayerList_Create(((PickSide *)arg0)->obj504);
+    ((PickSide *)arg0)->unk500 = 0;
     M2C_FIELD(arg0, s32 *, 0xE0) = 0;
     M2C_FIELD(arg0, s32 *, 0xE4) = 0;
     M2C_FIELD(arg0, s32 *, 0xE8) = 0;
     M2C_FIELD(arg0, s32 *, 0xEC) = 0;
     M2C_FIELD(arg0, s32 *, 0x3E24) = 0;
-    M2C_FIELD(arg0, s32 *, 0xF0) = 0;
-    M2C_FIELD(arg0, s32 *, 0xF4) = 0;
+    ((PickSide *)arg0)->unkF0 = 0;
+    ((PickSide *)arg0)->unkF4 = 0;
     PlayerList_Empty((void *)((s32)arg0 + 0x504));
     return arg0;
 }
@@ -2021,30 +2072,30 @@ void *PickSide_Create(void *arg0) {
 extern "C" void PickSide_Release(u8 *arg0) {
     VDel50588 *p;
     s32 i;
-    p = *(VDel50588 **)(arg0 + 0xE0);
+    p = ((VDel50588 *)((PickSide *)arg0)->unkE0);
     if (p != 0) {
         delete p;
-        *(VDel50588 **)(arg0 + 0xE0) = 0;
+        *(VDel50588 **)((u8 *)&((PickSide *)arg0)->unkE0) = 0;
     }
-    p = *(VDel50588 **)(arg0 + 0xE4);
+    p = ((VDel50588 *)((PickSide *)arg0)->unkE4);
     if (p != 0) {
         delete p;
-        *(VDel50588 **)(arg0 + 0xE4) = 0;
+        *(VDel50588 **)((u8 *)&((PickSide *)arg0)->unkE4) = 0;
     }
-    p = *(VDel50588 **)(arg0 + 0xE8);
+    p = ((VDel50588 *)((PickSide *)arg0)->unkE8);
     if (p != 0) {
         delete p;
-        *(VDel50588 **)(arg0 + 0xE8) = 0;
+        *(VDel50588 **)((u8 *)&((PickSide *)arg0)->unkE8) = 0;
     }
-    p = *(VDel50588 **)(arg0 + 0xEC);
+    p = ((VDel50588 *)((PickSide *)arg0)->unkEC);
     if (p != 0) {
         delete p;
-        *(VDel50588 **)(arg0 + 0xEC) = 0;
+        *(VDel50588 **)((u8 *)&((PickSide *)arg0)->unkEC) = 0;
     }
-    p = *(VDel50588 **)(arg0 + 0x3E24);
+    p = ((VDel50588 *)((PickSide *)arg0)->unk3E24);
     if (p != 0) {
         delete p;
-        *(VDel50588 **)(arg0 + 0x3E24) = 0;
+        *(VDel50588 **)((u8 *)&((PickSide *)arg0)->unk3E24) = 0;
     }
     for (i = 0; i < 2; i++) {
         p = *(VDel50588 **)(arg0 + i * 4 + 0xF0);
@@ -2062,12 +2113,12 @@ extern "C" void PickSide_Release(u8 *arg0) {
 
 /* Gives the table in use of one side. */
 u8 *PickSide_GetPage(u8 *arg0) {
-    return arg0 + M2C_FIELD(arg0, s32 *, 0x500) * 0x200 + 0x100;
+    return arg0 + ((PickSide *)arg0)->unk500 * 0x200 + 0x100;
 }
 
 /* Gives the hidden table of one side, where the next team is prepared. */
 void *PickSide_GetOtherPage(void *arg0) {
-    return (u8 *)arg0 + ((M2C_FIELD(arg0, s32 *, 0x500) + 1) % 2) * 0x200 + 0x100;
+    return (u8 *)arg0 + ((((PickSide *)arg0)->unk500 + 1) % 2) * 0x200 + 0x100;
 }
 
 void *PlayerList_GetAt(void *arg0, u32 arg1);
@@ -2077,12 +2128,12 @@ void Player_SetId(Player *, void *arg1);
 void fn_1_16EAC(void *arg0, void *arg1);
 /* Changes which of the two tables of a side is in use. */
 void PickSide_SwapPages(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x500) = (M2C_FIELD(arg0, s32 *, 0x500) + 1) % 2;
+    ((PickSide *)arg0)->unk500 = (((PickSide *)arg0)->unk500 + 1) % 2;
 }
 
 /* Gives one of the players of a side. */
 void *PickSide_GetPlayer(void *arg0, s32 arg1) {
-    return PlayerList_GetAt((u8 *)arg0 + 0x504, arg1);
+    return PlayerList_GetAt(((PickSide *)arg0)->obj504, arg1);
 }
 
 /* Gives one player of a list. */
@@ -2094,7 +2145,7 @@ void *PlayerList_GetAt(void *arg0, u32 arg1) {
 void PickSide_AddPlayer(void *arg0, void *arg1, s32 arg2_) {
     void *arg2 = (void *)arg2_;
     Player_SetId(arg1, arg2);
-    fn_1_16EAC((u8 *)arg0 + 0x504, arg1);
+    fn_1_16EAC(((PickSide *)arg0)->obj504, arg1);
 }
 
 /* Sets a player's identity number. */
@@ -2105,7 +2156,7 @@ void Player_SetId(Player *self, void *arg1) {
 #pragma dont_inline on
 /* Tells the number in the team of a player of a side. */
 u16 PickSide_GetPlayerNumber(void *arg0, u32 arg1) {
-    return Player_GetId(PlayerList_GetAt((u8 *)arg0 + 0x504, arg1));
+    return Player_GetId(PlayerList_GetAt(((PickSide *)arg0)->obj504, arg1));
 }
 #pragma dont_inline reset
 

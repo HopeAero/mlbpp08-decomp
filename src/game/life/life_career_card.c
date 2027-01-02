@@ -24,9 +24,42 @@
 
 /* Life Career Card: 0x8B0 bytes. */
 typedef struct LifeCareerCard {
-    u8 pad0[0x148];
+    /* 0000 */ u8 pad0[0xE0];
+    /* 00E0 */ s32 unkE0;
+    /* 00E4 */ s32 unkE4;
+    /* 00E8 */ s32 unkE8;
+    /* 00EC */ u8 objEC[0x14];
+    /* 0100 */ u16 unk100;
+    /* 0102 */ u16 unk102;
+    /* 0104 */ u16 unk104;
+    /* 0106 */ u16 unk106;
+    /* 0108 */ u16 unk108;
+    /* 010A */ u16 unk10A;
+    /* 010C */ u16 unk10C;
+    /* 010E */ u16 unk10E;
+    /* 0110 */ u8 pad110[0x4];
+    /* 0114 */ u8 obj114[0x30];
+    /* 0144 */ u16 unk144;
+    /* 0146 */ u8 pad146[0x2];
     /* 148 */ void *unk148;
-    u8 pad14C[0x764];
+    /* 014C */ void *unk14C;
+    /* 0150 */ void *unk150;
+    /* 0154 */ void *unk154;
+    /* 0158 */ u32 unk158;
+    /* 015C */ u32 unk15C;
+    /* 0160 */ u32 unk160;
+    /* 0164 */ u32 unk164;
+    /* 0168 */ void *unk168;
+    /* 016C */ u8 pad16C[0x4];
+    /* 0170 */ u8 obj170[0x100];
+    /* 0270 */ u8 obj270[0x100];
+    /* 0370 */ u8 obj370[0x100];
+    /* 0470 */ u8 obj470[0x100];
+    /* 0570 */ u8 obj570[0x100];
+    /* 0670 */ u8 obj670[0x100];
+    /* 0770 */ u8 obj770[0x100];
+    /* 0870 */ u8 obj870[0x4];
+    /* 0874 */ u8 pad874[0x3C];
 } LifeCareerCard;
 #pragma cplusplus on
 struct D890C_Holder {
@@ -134,23 +167,23 @@ typedef struct { s32 a; s32 b; u8 c; u8 d[2]; u8 e; u8 f; u8 pad[0x33]; } __attr
 void *LifeCareerCard_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_1336B0);
-    *(u32 *)((char *)arg0 + 0x148) = 0;
-    *(u32 *)((char *)arg0 + 0x14C) = 0;
-    *(u32 *)((char *)arg0 + 0x150) = 0;
-    *(u32 *)((char *)arg0 + 0x154) = 0;
-    *(u32 *)((char *)arg0 + 0x158) = 0;
-    *(u32 *)((char *)arg0 + 0x15C) = 0;
-    *(u32 *)((char *)arg0 + 0x160) = 0;
-    *(u32 *)((char *)arg0 + 0x164) = 0;
-    *(u32 *)((char *)arg0 + 0x168) = 0;
-    Picture_Create((char *)arg0 + 0x170);
-    Picture_Create((char *)arg0 + 0x270);
-    Picture_Create((char *)arg0 + 0x370);
-    Picture_Create((char *)arg0 + 0x470);
-    Picture_Create((char *)arg0 + 0x570);
-    Picture_Create((char *)arg0 + 0x670);
-    Picture_Create((char *)arg0 + 0x770);
-    __construct_array((char *)arg0 + 0x870, TeamCellHolder_InitNull, TeamCellHolder_Destroy, 4, 13);
+    *(u32 *)((u8 *)&((LifeCareerCard *)arg0)->unk148) = 0;
+    *(u32 *)((u8 *)&((LifeCareerCard *)arg0)->unk14C) = 0;
+    *(u32 *)((u8 *)&((LifeCareerCard *)arg0)->unk150) = 0;
+    *(u32 *)((u8 *)&((LifeCareerCard *)arg0)->unk154) = 0;
+    ((LifeCareerCard *)arg0)->unk158 = 0;
+    ((LifeCareerCard *)arg0)->unk15C = 0;
+    ((LifeCareerCard *)arg0)->unk160 = 0;
+    ((LifeCareerCard *)arg0)->unk164 = 0;
+    *(u32 *)((u8 *)&((LifeCareerCard *)arg0)->unk168) = 0;
+    Picture_Create(((LifeCareerCard *)arg0)->obj170);
+    Picture_Create(((LifeCareerCard *)arg0)->obj270);
+    Picture_Create(((LifeCareerCard *)arg0)->obj370);
+    Picture_Create(((LifeCareerCard *)arg0)->obj470);
+    Picture_Create(((LifeCareerCard *)arg0)->obj570);
+    Picture_Create(((LifeCareerCard *)arg0)->obj670);
+    Picture_Create(((LifeCareerCard *)arg0)->obj770);
+    __construct_array(((LifeCareerCard *)arg0)->obj870, TeamCellHolder_InitNull, TeamCellHolder_Destroy, 4, 13);
     return arg0;
 }
 
@@ -183,14 +216,14 @@ extern "C" void *LifeCareerCard_Destroy(void *self, int flag) {
         DEL40BA74(0x160)
         DEL40BA74(0x164)
         DEL40BA74(0x168)
-        __destroy_arr((u8 *)self + 0x870, (void *)TeamCellHolder_Destroy, 4, 0xD);
-        Picture_Destroy((u8 *)self + 0x770, -1);
-        Picture_Destroy((u8 *)self + 0x670, -1);
-        Picture_Destroy((u8 *)self + 0x570, -1);
-        Picture_Destroy((u8 *)self + 0x470, -1);
-        Picture_Destroy((u8 *)self + 0x370, -1);
-        Picture_Destroy((u8 *)self + 0x270, -1);
-        Picture_Destroy((u8 *)self + 0x170, -1);
+        __destroy_arr(((LifeCareerCard *)self)->obj870, (void *)TeamCellHolder_Destroy, 4, 0xD);
+        Picture_Destroy(((LifeCareerCard *)self)->obj770, -1);
+        Picture_Destroy(((LifeCareerCard *)self)->obj670, -1);
+        Picture_Destroy(((LifeCareerCard *)self)->obj570, -1);
+        Picture_Destroy(((LifeCareerCard *)self)->obj470, -1);
+        Picture_Destroy(((LifeCareerCard *)self)->obj370, -1);
+        Picture_Destroy(((LifeCareerCard *)self)->obj270, -1);
+        Picture_Destroy(((LifeCareerCard *)self)->obj170, -1);
         Pane_Destroy(self, 0);
         if (flag > 0) {
             Memory_Delete(self);
@@ -209,23 +242,23 @@ void LifeCareerCard_InitValues(void * self_, void * owner) {
     u8 * self = (u8 *)self_;
     s32 i;
     Names40BCD8 names = lbl_1_rodata_297C8;
-    memcpy(self + 0xEC, &names, sizeof(names));
-    *(void **)(self + 0xE0) = owner;
+    memcpy(((LifeCareerCard *)self)->objEC, &names, sizeof(names));
+    *(void **)((u8 *)&((LifeCareerCard *)self)->unkE0) = owner;
     self[0xDC] = 0;
     self[0xDD] = 1;
-    *(u16 *)(self + 0x100) = 1;
-    *(u16 *)(self + 0x102) = 1976;
-    *(u16 *)(self + 0x104) = 11;
-    *(u16 *)(self + 0x106) = 26;
-    *(u16 *)(self + 0x108) = 30;
-    *(u16 *)(self + 0x10A) = 2;
-    *(u16 *)(self + 0x10C) = 2;
-    *(u16 *)(self + 0x10E) = 2;
-    *(s32 *)(self + 0xE4) = 2;
-    *(s32 *)(self + 0xE8) = 2;
-    *(u16 *)(self + 0x144) = 13;
+    ((LifeCareerCard *)self)->unk100 = 1;
+    ((LifeCareerCard *)self)->unk102 = 1976;
+    ((LifeCareerCard *)self)->unk104 = 11;
+    ((LifeCareerCard *)self)->unk106 = 26;
+    ((LifeCareerCard *)self)->unk108 = 30;
+    ((LifeCareerCard *)self)->unk10A = 2;
+    ((LifeCareerCard *)self)->unk10C = 2;
+    ((LifeCareerCard *)self)->unk10E = 2;
+    ((LifeCareerCard *)self)->unkE4 = 2;
+    ((LifeCareerCard *)self)->unkE8 = 2;
+    ((LifeCareerCard *)self)->unk144 = 13;
     for (i = 0; i < 12; i++) {
-        ((s32 *)(self + 0x114))[i] = 1;
+        ((s32 *)(((LifeCareerCard *)self)->obj114))[i] = 1;
     }
 }
 #pragma use_lmw_stmw reset
@@ -261,36 +294,36 @@ void LifeCareerCard_ShowCareer(void *self_, s32 arg1, u8 *p, s32 flag) {
         Data40BDF0 tmp;
         self[0xDD] = 0;
         self[0xDC] = 0;
-        *(s32 *)(self + 0xE0) = arg1;
-        *(s32 *)(self + 0xE8) = p[0x9E35];
+        ((LifeCareerCard *)self)->unkE0 = arg1;
+        ((LifeCareerCard *)self)->unkE8 = p[0x9E35];
         switch (*(s32 *)(p + 0x9E30)) {
         case 0:
-            *(s32 *)(self + 0xE4) = 0;
+            ((LifeCareerCard *)self)->unkE4 = 0;
             break;
         case 1:
-            *(s32 *)(self + 0xE4) = 1;
+            ((LifeCareerCard *)self)->unkE4 = 1;
             break;
         case 2:
-            *(s32 *)(self + 0xE4) = 2;
+            ((LifeCareerCard *)self)->unkE4 = 2;
             break;
         }
-        *(u16 *)(self + 0x144) = (u8)Life_GetCareerClubCount();
-        for (i = 0; i < *(u16 *)(self + 0x144); i++) {
+        ((LifeCareerCard *)self)->unk144 = (u8)Life_GetCareerClubCount();
+        for (i = 0; i < ((LifeCareerCard *)self)->unk144; i++) {
             if (((s32 (*)(s32))Season_FindTeamOfClub)(Life_GetCareerClub(i))) {
                 *(s32 *)(self + 0x110 + i * 4) = ((s32 (*)(s32))Season_FindTeamOfClub)(Life_GetCareerClub(i));
             }
         }
         tmp = ((Data40BDF0 (*)(void *))LifeCareer_GetLastPlayer)(p);
         data = tmp;
-        *(u16 *)(self + 0x102) = PackedPlayer_GetBirthYear(&data);
-        *(u16 *)(self + 0x104) = PackedPlayer_GetBirthMonth(&data);
-        *(u16 *)(self + 0x106) = PackedPlayer_GetBirthDay(&data);
-        *(u16 *)(self + 0x108) = (u8)PackedPlayer_GetProYears(&data);
-        *(u16 *)(self + 0x10A) = (u8)PackedPlayer_GetMainPosition(&data);
-        *(u16 *)(self + 0x10C) = (u8)PackedPlayer_GetBattingSide(&data);
-        *(u16 *)(self + 0x10E) = (u8)PackedPlayer_GetThrowingHand(&data);
-        *(u16 *)(self + 0x100) = PackedPlayer_GetPlateBack(&data);
-        memcpy(self + 0xEC, PackedPlayer_GetSavedName(&data), 0x14);
+        ((LifeCareerCard *)self)->unk102 = PackedPlayer_GetBirthYear(&data);
+        ((LifeCareerCard *)self)->unk104 = PackedPlayer_GetBirthMonth(&data);
+        ((LifeCareerCard *)self)->unk106 = PackedPlayer_GetBirthDay(&data);
+        ((LifeCareerCard *)self)->unk108 = (u8)PackedPlayer_GetProYears(&data);
+        ((LifeCareerCard *)self)->unk10A = (u8)PackedPlayer_GetMainPosition(&data);
+        ((LifeCareerCard *)self)->unk10C = (u8)PackedPlayer_GetBattingSide(&data);
+        ((LifeCareerCard *)self)->unk10E = (u8)PackedPlayer_GetThrowingHand(&data);
+        ((LifeCareerCard *)self)->unk100 = PackedPlayer_GetPlateBack(&data);
+        memcpy(((LifeCareerCard *)self)->objEC, PackedPlayer_GetSavedName(&data), 0x14);
         LifeData_UseCurrentPlayer((u8 *)((s32)LifeData_Get()));
         LifeCareerCard_Refresh(self);
     }
@@ -349,22 +382,22 @@ extern "C" void LifeCareerCard_BuildName(void *arg0) {
     obj = (VObj40C098 *)PlayerPlate_New(arg0, 1);
     M2C_FIELD(arg0, VObj40C098 **, 0x168) = obj;
     Pane_SetRoot(obj, 0);
-    Pane_SetPos(M2C_FIELD(arg0, VObj40C098 **, 0x168), buf);
-    M2C_FIELD(arg0, VObj40C098 **, 0x168)->v10(0);
+    Pane_SetPos(((VObj40C098 *)((LifeCareerCard *)arg0)->unk168), buf);
+    ((VObj40C098 *)((LifeCareerCard *)arg0)->unk168)->v10(0);
 }
 
 /* Builds the fixed labels of the card of a career. */
 extern "C" void LifeCareerCard_BuildLabels(void *arg0) {
     u8 *p = (u8 *)arg0;
     u8 i;
-    *(void **)(p + 0x154) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(p + 0x154), (s32)cardFile40B, 0x40002538);
+    ((LifeCareerCard *)p)->unk154 = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup(((LifeCareerCard *)p)->unk154, (s32)cardFile40B, 0x40002538);
     for (i = 0; i < 7; i++) {
-        SurfBuilder_AddFromFile(*(void **)(p + 0x154), (s32)cardFile40B, labelTexts40B[i]);
+        SurfBuilder_AddFromFile(((LifeCareerCard *)p)->unk154, (s32)cardFile40B, labelTexts40B[i]);
     }
-    Pane_SetRoot(p + 0x170, 0);
+    Pane_SetRoot(((LifeCareerCard *)p)->obj170, 0);
     Screen_AttachNode(p + 0x170, (void *)arg0);
-    Picture_SetData(p + 0x170, SurfBuilder_Build(*(void **)(p + 0x154), 1));
+    Picture_SetData(p + 0x170, SurfBuilder_Build(((LifeCareerCard *)p)->unk154, 1));
     ((VObj40C098 *)(p + 0x170))->v10(0);
 }
 #pragma cplusplus on
@@ -400,42 +433,42 @@ extern "C" void LifeCareerCard_BuildProfile(void *arg0) {
     f32 buf[4] __attribute__((aligned(16)));
     Math_ClearVec4(buf);
     Layout_LoadPoint(buf, (s32)cardFile40B, (s32)kindPos40B);
-    Pane_SetRoot(p + 0x470, 0);
-    Screen_AttachNode(p + 0x470, (void *)arg0);
-    ((void (*)(void *, f32, f32))Pane_SetPosXY)(p + 0x470, buf[0] - 5.0f, buf[1]);
+    Pane_SetRoot(((LifeCareerCard *)p)->obj470, 0);
+    Screen_AttachNode(((LifeCareerCard *)p)->obj470, (void *)arg0);
+    ((void (*)(void *, f32, f32))Pane_SetPosXY)(((LifeCareerCard *)p)->obj470, buf[0] - 5.0f, buf[1]);
     {
         u32 *names = kindTexts40B;
-        Picture_Load(p + 0x470, textFile40B, (s32)names[*(u16 *)(p + 0x10A)]);
+        Picture_Load(((LifeCareerCard *)p)->obj470, textFile40B, (s32)names[((LifeCareerCard *)p)->unk10A]);
     }
-    ((VObj40C098 *)(p + 0x470))->v10(0);
+    ((VObj40C098 *)(((LifeCareerCard *)p)->obj470))->v10(0);
     Layout_LoadPoint(buf, (s32)cardFile40B, (s32)formPos40B);
-    Pane_SetRoot(p + 0x570, 0);
-    Screen_AttachNode(p + 0x570, (void *)arg0);
-    Pane_SetPos(p + 0x570, buf);
+    Pane_SetRoot(((LifeCareerCard *)p)->obj570, 0);
+    Screen_AttachNode(((LifeCareerCard *)p)->obj570, (void *)arg0);
+    Pane_SetPos(((LifeCareerCard *)p)->obj570, buf);
     {
         u8 *names = (u8 *)formTexts40B;
-        s32 row = *(u16 *)(p + 0x10E) * 0xC;
-        Picture_Load(p + 0x570, textFile40B, (s32)((void *)((s32 *)(names + row))[*(u16 *)(p + 0x10C)]));
+        s32 row = ((LifeCareerCard *)p)->unk10E * 0xC;
+        Picture_Load(((LifeCareerCard *)p)->obj570, textFile40B, (s32)((void *)((s32 *)(names + row))[((LifeCareerCard *)p)->unk10C]));
     }
-    ((VObj40C098 *)(p + 0x570))->v10(0);
+    ((VObj40C098 *)(((LifeCareerCard *)p)->obj570))->v10(0);
     Layout_LoadPoint(buf, (s32)cardFile40B, (s32)handPos40B);
-    Pane_SetRoot(p + 0x670, 0);
-    Screen_AttachNode(p + 0x670, (void *)arg0);
-    Pane_SetPos(p + 0x670, buf);
+    Pane_SetRoot(((LifeCareerCard *)p)->obj670, 0);
+    Screen_AttachNode(((LifeCareerCard *)p)->obj670, (void *)arg0);
+    Pane_SetPos(((LifeCareerCard *)p)->obj670, buf);
     {
         u32 *names = handTexts40B;
-        Picture_Load(p + 0x670, cardFile40B, (s32)names[*(s32 *)(p + 0xE4)]);
+        Picture_Load(((LifeCareerCard *)p)->obj670, cardFile40B, (s32)names[((LifeCareerCard *)p)->unkE4]);
     }
-    ((VObj40C098 *)(p + 0x670))->v10(0);
+    ((VObj40C098 *)(((LifeCareerCard *)p)->obj670))->v10(0);
     Layout_LoadPoint(buf, (s32)cardFile40B, (s32)typePos40B);
-    Pane_SetRoot(p + 0x770, 0);
-    Screen_AttachNode(p + 0x770, (void *)arg0);
-    Pane_SetPos(p + 0x770, buf);
+    Pane_SetRoot(((LifeCareerCard *)p)->obj770, 0);
+    Screen_AttachNode(((LifeCareerCard *)p)->obj770, (void *)arg0);
+    Pane_SetPos(((LifeCareerCard *)p)->obj770, buf);
     {
         u32 *names = typeTexts40B;
-        Picture_Load(p + 0x770, cardFile40B, (s32)names[*(s32 *)(p + 0xE8)]);
+        Picture_Load(((LifeCareerCard *)p)->obj770, cardFile40B, (s32)names[((LifeCareerCard *)p)->unkE8]);
     }
-    ((VObj40C098 *)(p + 0x770))->v10(0);
+    ((VObj40C098 *)(((LifeCareerCard *)p)->obj770))->v10(0);
 }
 
 #pragma cplusplus on
@@ -470,17 +503,17 @@ extern "C" void LifeCareerCard_BuildBusySign(void *arg0) {
     u8 buf[16] __attribute__((aligned(16)));
     Math_ClearVec4(buf);
     Layout_LoadPoint(buf, (s32)cardFile40B, (s32)boxPos40B[0]);
-    *(void **)(p + 0x150) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(p + 0x150), (s32)cardFile40B, 0x4000263C);
+    ((LifeCareerCard *)p)->unk150 = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup(((LifeCareerCard *)p)->unk150, (s32)cardFile40B, 0x4000263C);
     {
         u32 *names = waitTexts40B;
-        SurfBuilder_AddFromFile(*(void **)(p + 0x150), (s32)cardFile40B, names[*(s32 *)(p + 0xE0)]);
+        SurfBuilder_AddFromFile(((LifeCareerCard *)p)->unk150, (s32)cardFile40B, names[((LifeCareerCard *)p)->unkE0]);
     }
-    Pane_SetRoot(p + 0x370, 0);
-    Screen_AttachNode(p + 0x370, (void *)arg0);
-    Picture_SetData(p + 0x370, SurfBuilder_Build(*(void **)(p + 0x150), 1));
-    Pane_SetPos(p + 0x370, buf);
-    ((VObj40C098 *)(p + 0x370))->v10(0);
+    Pane_SetRoot(((LifeCareerCard *)p)->obj370, 0);
+    Screen_AttachNode(((LifeCareerCard *)p)->obj370, (void *)arg0);
+    Picture_SetData(((LifeCareerCard *)p)->obj370, SurfBuilder_Build(((LifeCareerCard *)p)->unk150, 1));
+    Pane_SetPos(((LifeCareerCard *)p)->obj370, buf);
+    ((VObj40C098 *)(((LifeCareerCard *)p)->obj370))->v10(0);
 }
 
 /* Builds the sign the card shows when its place is empty. */
@@ -489,17 +522,17 @@ extern "C" void LifeCareerCard_BuildEmptySign(void *arg0) {
     u8 buf[16] __attribute__((aligned(16)));
     Math_ClearVec4(buf);
     Layout_LoadPoint(buf, (s32)cardFile40B, (s32)boxPos40B[0]);
-    *(void **)(p + 0x14C) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(p + 0x14C), (s32)cardFile40B, 0x4000263C);
+    ((LifeCareerCard *)p)->unk14C = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup(((LifeCareerCard *)p)->unk14C, (s32)cardFile40B, 0x4000263C);
     {
         u32 *names = emptyTexts40B;
-        SurfBuilder_AddFromFile(*(void **)(p + 0x14C), (s32)cardFile40B, names[*(s32 *)(p + 0xE0)]);
+        SurfBuilder_AddFromFile(((LifeCareerCard *)p)->unk14C, (s32)cardFile40B, names[((LifeCareerCard *)p)->unkE0]);
     }
-    Pane_SetRoot(p + 0x270, 0);
-    Screen_AttachNode(p + 0x270, (void *)arg0);
-    Picture_SetData(p + 0x270, SurfBuilder_Build(*(void **)(p + 0x14C), 1));
-    Pane_SetPos(p + 0x270, buf);
-    ((VObj40C098 *)(p + 0x270))->v10(0);
+    Pane_SetRoot(((LifeCareerCard *)p)->obj270, 0);
+    Screen_AttachNode(((LifeCareerCard *)p)->obj270, (void *)arg0);
+    Picture_SetData(((LifeCareerCard *)p)->obj270, SurfBuilder_Build(((LifeCareerCard *)p)->unk14C, 1));
+    Pane_SetPos(((LifeCareerCard *)p)->obj270, buf);
+    ((VObj40C098 *)(((LifeCareerCard *)p)->obj270))->v10(0);
 }
 
 /* Builds the frame of the card of a career. */
@@ -515,7 +548,7 @@ extern "C" void LifeCareerCard_BuildFrame(LifeCareerCard *self) {
     obj = Screen_CreatePanel(self, 0);
     self->unk148 = obj;
     Pane_SetRoot(obj, 0);
-    (*(VObj40C93C **)((u8 *)self + 0x148))->vf3C(b[0] - a[0], b[1] - a[1]);
+    (((VObj40C93C *)((LifeCareerCard *)self)->unk148))->vf3C(b[0] - a[0], b[1] - a[1]);
     Pane_SetPos(self->unk148, a);
 }
 #pragma cplusplus on
@@ -588,7 +621,7 @@ extern "C" void LifeCareerCard_Refresh(void *arg0) {
         self->o148->vf10(1);
         self->s370.vf10(0);
         self->s270.vf10(0);
-        ((void (*)(void *, void *))(PlayerPlate_SetName))(self->o168, (u8 *)self + 0xEC);
+        ((void (*)(void *, void *))(PlayerPlate_SetName))(self->o168, ((LifeCareerCard *)self)->objEC);
         ((void (*)(void *, s32))(PlayerPlate_SetBack))(self->o168, self->h100);
         self->o168->vf10(1);
         self->s170.vf10(1);

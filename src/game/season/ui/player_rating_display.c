@@ -1294,26 +1294,49 @@ static inline int c24_67FE68(C67FE68 *self) { return self->v24(); }
 extern void fn_1_246018(void *, s32);
 extern void *lbl_1_data_15DFB8[];
 
+typedef struct PlayerRatingDisplay {
+    /* 0000 */ u8 pad0[0xF4];
+    /* 00F4 */ u8 objF4[0x4];
+    /* 00F8 */ u8 objF8[0x4];
+    /* 00FC */ u8 objFC[0x4];
+    /* 0100 */ u8 obj100[0x4];
+    /* 0104 */ u8 obj104[0x4];
+    /* 0108 */ u8 obj108[0x4];
+    /* 010C */ u8 obj10C[0x4];
+    /* 0110 */ u8 obj110[0x4];
+    /* 0114 */ u8 obj114[0x4];
+    /* 0118 */ u8 obj118[0x4];
+    /* 011C */ u8 obj11C[0x4];
+    /* 0120 */ u8 obj120[0x4];
+    /* 0124 */ s32 unk124;
+    /* 0128 */ s32 unk128;
+    /* 012C */ s32 unk12C;
+    /* 0130 */ s32 unk130;
+    /* 0134 */ u16 unk134;
+    /* 0136 */ u8 pad136[0x2];
+    /* 0138 */ s32 unk138;
+    /* 013C */ s32 unk13C;
+} PlayerRatingDisplay;
 /* Prepares the rating display and its picture holders. */
 void *PlayerRatingDisplay_Create(void *arg0) {
     RatingDisplayBase_Create(arg0);
     *(void **)arg0 = ((s32 *)lbl_1_data_15DFB8);
-    NodeHolder_Init((int *)((u8 *)arg0 + 0xf4), 0);
-    PictureHolder_Init((u8 *)arg0 + 0xf8, 0);
-    PictureHolder_Init((u8 *)arg0 + 0xfc, 0);
-    fn_1_246018((u8 *)arg0 + 0x100, 0);
-    PictureHolder_Init((u8 *)arg0 + 0x104, 0);
-    GradeIconHolder_Init((s32 *)((u8 *)arg0 + 0x108), 0);
-    NumberTextHolder_Init((u8 *)arg0 + 0x10c, 0);
-    PictureHolder_Init((u8 *)arg0 + 0x110, 0);
-    PictureHolder_Init((u8 *)arg0 + 0x114, 0);
-    __construct_array((u8 *)arg0 + 0x118, NumberTextHolder_InitNull, NumberTextHolder_Destroy, 4, 3);
-    *(s32 *)((u8 *)arg0 + 0x128) = -1;
-    *(s32 *)((u8 *)arg0 + 0x12c) = 0;
-    *(s32 *)((u8 *)arg0 + 0x130) = 1;
-    *(s16 *)((u8 *)arg0 + 0x134) = 0;
-    *(s32 *)((u8 *)arg0 + 0x138) = 0;
-    *(s32 *)((u8 *)arg0 + 0x13c) = 0;
+    NodeHolder_Init((int *)(((PlayerRatingDisplay *)arg0)->objF4), 0);
+    PictureHolder_Init(((PlayerRatingDisplay *)arg0)->objF8, 0);
+    PictureHolder_Init(((PlayerRatingDisplay *)arg0)->objFC, 0);
+    fn_1_246018(((PlayerRatingDisplay *)arg0)->obj100, 0);
+    PictureHolder_Init(((PlayerRatingDisplay *)arg0)->obj104, 0);
+    GradeIconHolder_Init((s32 *)(((PlayerRatingDisplay *)arg0)->obj108), 0);
+    NumberTextHolder_Init(((PlayerRatingDisplay *)arg0)->obj10C, 0);
+    PictureHolder_Init(((PlayerRatingDisplay *)arg0)->obj110, 0);
+    PictureHolder_Init(((PlayerRatingDisplay *)arg0)->obj114, 0);
+    __construct_array(((PlayerRatingDisplay *)arg0)->obj118, NumberTextHolder_InitNull, NumberTextHolder_Destroy, 4, 3);
+    ((PlayerRatingDisplay *)arg0)->unk128 = -1;
+    ((PlayerRatingDisplay *)arg0)->unk12C = 0;
+    ((PlayerRatingDisplay *)arg0)->unk130 = 1;
+    *(s16 *)((u8 *)&((PlayerRatingDisplay *)arg0)->unk134) = 0;
+    ((PlayerRatingDisplay *)arg0)->unk138 = 0;
+    ((PlayerRatingDisplay *)arg0)->unk13C = 0;
     return arg0;
 }
 
@@ -1321,16 +1344,16 @@ extern void *fn_1_246020(void *, s32);
 /* Cleans up the rating display and its graphic holders. */
 void *PlayerRatingDisplay_Destroy(u8 *arg0, int arg1) {
     if (arg0 != 0) {
-        __destroy_arr(arg0 + 0x118, NumberTextHolder_Destroy, 4, 3);
-        PictureHolder_Destroy(arg0 + 0x114, -1);
-        PictureHolder_Destroy(arg0 + 0x110, -1);
-        NumberTextHolder_Destroy(arg0 + 0x10C, -1);
-        GradeIconHolder_Destroy(arg0 + 0x108, -1);
-        PictureHolder_Destroy(arg0 + 0x104, -1);
-        fn_1_246020(arg0 + 0x100, -1);
-        PictureHolder_Destroy(arg0 + 0xFC, -1);
-        PictureHolder_Destroy(arg0 + 0xF8, -1);
-        Memory_DestroyHolder(arg0 + 0xF4, -1);
+        __destroy_arr(((PlayerRatingDisplay *)arg0)->obj118, NumberTextHolder_Destroy, 4, 3);
+        PictureHolder_Destroy(((PlayerRatingDisplay *)arg0)->obj114, -1);
+        PictureHolder_Destroy(((PlayerRatingDisplay *)arg0)->obj110, -1);
+        NumberTextHolder_Destroy(((PlayerRatingDisplay *)arg0)->obj10C, -1);
+        GradeIconHolder_Destroy(((PlayerRatingDisplay *)arg0)->obj108, -1);
+        PictureHolder_Destroy(((PlayerRatingDisplay *)arg0)->obj104, -1);
+        fn_1_246020(((PlayerRatingDisplay *)arg0)->obj100, -1);
+        PictureHolder_Destroy(((PlayerRatingDisplay *)arg0)->objFC, -1);
+        PictureHolder_Destroy(((PlayerRatingDisplay *)arg0)->objF8, -1);
+        Memory_DestroyHolder(((PlayerRatingDisplay *)arg0)->objF4, -1);
         RatingDisplayBase_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -1370,35 +1393,35 @@ extern "C" void PlayerRatingDisplay_Build(u8 *self, void *arg1) {
     Pane_SetRoot(self, 0);
     s32 a[2] = { 0x40041BF8, 0x40041BFC };
     s32 b[2] = { 0x4004460C, 0x40044654 };
-    NodeHolder_Set(self + 0xF4, Node_AddChild(self));
-    ((void (*)(void *, void *))(fn_1_2460A0))(self + 0x100, SeasonChangeGauge_New(NodeHolder_Get(self + 0xF4), 1));
+    NodeHolder_Set(((PlayerRatingDisplay *)self)->objF4, Node_AddChild(self));
+    ((void (*)(void *, void *))(fn_1_2460A0))(((PlayerRatingDisplay *)self)->obj100, SeasonChangeGauge_New(NodeHolder_Get(self + 0xF4), 1));
     SeasonLayout_GetPicturePosition(&v1, FILE_season_grow, a[0]);
     Pane_SetPos(fn_1_246094(self + 0x100), &v1);
     ((void (*)(void *, s32, s32 *))(SeasonGauge_SetWidthByPictures))(fn_1_246094(self + 0x100), FILE_season_grow, a);
     ((void (*)(void *, f32))(SeasonGauge_SetValue))(fn_1_246094(self + 0x100), 0.5f);
-    PictureHolder_Set(self + 0x104, Picture_AddEmpty(NodeHolder_Get(self + 0xF4)));
+    PictureHolder_Set(((PlayerRatingDisplay *)self)->obj104, Picture_AddEmpty(NodeHolder_Get(self + 0xF4)));
     Picture_SetAutoPos(PictureHolder_Access(self + 0x104), 0);
     SeasonLayout_GetPicturePosition(&v2, FILE_season_grow, 0x40041C00);
     Pane_SetPos(PictureHolder_Access(self + 0x104), &v2);
-    PictureHolder_Set(self + 0x110, Picture_AddEmpty(NodeHolder_Get(self + 0xF4)));
+    PictureHolder_Set(((PlayerRatingDisplay *)self)->obj110, Picture_AddEmpty(NodeHolder_Get(self + 0xF4)));
     Picture_Load(PictureHolder_Access(self + 0x110), FILE_season_grow, b[((s32 (*)(void))(fn_1_605760))()]);
     SeasonLayout_GetPicturePosition(&v3, FILE_season_grow, 0x40041BEC);
     Pane_SetPos(PictureHolder_Access(self + 0x110), &v3);
     VF0(PictureHolder_Access(self + 0x110));
-    PictureHolder_Set(self + 0x114, Picture_AddEmpty(NodeHolder_Get(self + 0xF4)));
+    PictureHolder_Set(((PlayerRatingDisplay *)self)->obj114, Picture_AddEmpty(NodeHolder_Get(self + 0xF4)));
     SeasonLayout_GetPicturePosition(&v4, FILE_season_grow, 0x40041BF4);
     Pane_SetPos(PictureHolder_Access(self + 0x114), &v4);
     Picture_SetAutoPos(PictureHolder_Access(self + 0x114), 0);
-    ((void (*)(void *, void *))(GradeIconHolder_Set))(self + 0x108, W(SeasonGradeIcon_New)(NodeHolder_Get(self + 0xF4)));
+    ((void (*)(void *, void *))(GradeIconHolder_Set))(((PlayerRatingDisplay *)self)->obj108, W(SeasonGradeIcon_New)(NodeHolder_Get(self + 0xF4)));
     Pane_SetRoot(GradeIconHolder_Get(self + 0x108), 0);
     SeasonLayout_GetPicturePosition(&v5, FILE_season_grow, 0x40041BE8);
     Pane_SetPos(GradeIconHolder_Get(self + 0x108), &v5);
     VF0(GradeIconHolder_Get(self + 0x108));
-    NumberTextHolder_Set(self + 0x10C, NumberText_Create(NodeHolder_Get(self + 0xF4), 2, 0x10));
+    NumberTextHolder_Set(((PlayerRatingDisplay *)self)->obj10C, NumberText_Create(NodeHolder_Get(self + 0xF4), 2, 0x10));
     Pane_SetRoot(NumberTextHolder_Access(self + 0x10C), 0);
     NumberText_SetAlign(NumberTextHolder_Access(self + 0x10C), 1);
     VF0(NumberTextHolder_Access(self + 0x10C));
-    PictureHolder_Set(self + 0xF8, Picture_AddEmpty(NodeHolder_Get(self + 0xF4)));
+    PictureHolder_Set(((PlayerRatingDisplay *)self)->objF8, Picture_AddEmpty(NodeHolder_Get(self + 0xF4)));
     Picture_SetAutoPos(PictureHolder_Access(self + 0xF8), 0);
     SeasonLayout_GetPicturePosition(&v6, FILE_season_grow, 0x40041C50);
     Pane_SetPos(PictureHolder_Access(self + 0xF8), &v6);
@@ -1437,16 +1460,16 @@ void PlayerRatingDisplay_RefreshGrade(void * p_) {
     u8 * p = (u8 *)p_;
     s32 v;
     s32 f;
-    if (SeasonChangeGauge_HasWrapped(fn_1_246094(p + 0x100)) != 0) {
-        v = (s32)((s32 (*)())Player_GetValueByKey)(*(void **)(p + 0x138), *(u16 *)(p + 0x134));
-        if (*(s32 *)(p + 0x124) == 7) v = (u8)Pitch_KmhToMph(v);
+    if (SeasonChangeGauge_HasWrapped(fn_1_246094(((PlayerRatingDisplay *)p)->obj100)) != 0) {
+        v = (s32)((s32 (*)())Player_GetValueByKey)(*(void **)((u8 *)&((PlayerRatingDisplay *)p)->unk138), ((PlayerRatingDisplay *)p)->unk134);
+        if (((PlayerRatingDisplay *)p)->unk124 == 7) v = (u8)Pitch_KmhToMph(v);
         if (SeasonChangeGauge_HasWrappedUp(fn_1_246094(p + 0x100)) != 0) {
             f = 0;
-            if (*(s32 *)(p + 0x12C) <= v) {
-                NumberText_SetColor(NumberTextHolder_Access(p + 0x10C), 3);
+            if (((PlayerRatingDisplay *)p)->unk12C <= v) {
+                NumberText_SetColor(NumberTextHolder_Access(((PlayerRatingDisplay *)p)->obj10C), 3);
                 f = 1;
-                *(s32 *)(p + 0x12C) += *(s32 *)(p + 0x130);
-            } else if ((u32)(*(s32 *)(p + 0x124) - 0x16) <= 4) {
+                ((PlayerRatingDisplay *)p)->unk12C += ((PlayerRatingDisplay *)p)->unk130;
+            } else if ((u32)(((PlayerRatingDisplay *)p)->unk124 - 0x16) <= 4) {
                 f = 1;
             }
             if (f != 0) {
@@ -1454,15 +1477,15 @@ void PlayerRatingDisplay_RefreshGrade(void * p_) {
                 Sound_PlayEffect(Engine_GetSound(), 0x21C1);
             }
         } else if (SeasonChangeGauge_HasWrappedDown(fn_1_246094(p + 0x100)) != 0) {
-            if (v <= *(s32 *)(p + 0x12C)) {
-                NumberText_SetColor(NumberTextHolder_Access(p + 0x10C), 1);
-                *(s32 *)(p + 0x12C) -= *(s32 *)(p + 0x130);
+            if (v <= ((PlayerRatingDisplay *)p)->unk12C) {
+                NumberText_SetColor(NumberTextHolder_Access(((PlayerRatingDisplay *)p)->obj10C), 1);
+                ((PlayerRatingDisplay *)p)->unk12C -= ((PlayerRatingDisplay *)p)->unk130;
                 Sound_PlayEffect(Engine_GetSound(), 0x21C0);
             }
         }
-        NumberText_SetValue(NumberTextHolder_Access(p + 0x10C), *(s32 *)(p + 0x12C), 1, 0);
+        NumberText_SetValue(NumberTextHolder_Access(((PlayerRatingDisplay *)p)->obj10C), ((PlayerRatingDisplay *)p)->unk12C, 1, 0);
         if (((S682D70 *)p)->x128 != -1) {
-            GradeIcon_ShowValue(GradeIconHolder_Get(p + 0x108), *(s32 *)(p + 0x12C), *(s32 *)(p + 0x128));
+            GradeIcon_ShowValue(GradeIconHolder_Get(((PlayerRatingDisplay *)p)->obj108), ((PlayerRatingDisplay *)p)->unk12C, *(s32 *)(p + 0x128));
         }
     }
 }
@@ -1502,7 +1525,7 @@ extern "C" void PlayerRatingDisplay_SetRatingMode(u8 *self, s32 mode, void *p5, 
     C682EF0 place = placeInit;
     
     S(0x124) = kind;
-    NumberText_SetColor(NumberTextHolder_Access(self + 0x10C), 0);
+    NumberText_SetColor(NumberTextHolder_Access(((PlayerRatingDisplay *)self)->obj10C), 0);
     if ((u32)mode <= 6) {
         RatingDisplayBase_SetBackground(self, 0);
     } else if ((u32)(kind - 7) <= 0xE) {
@@ -1511,21 +1534,21 @@ extern "C" void PlayerRatingDisplay_SetRatingMode(u8 *self, s32 mode, void *p5, 
         RatingDisplayBase_SetBackground(self, 2);
     }
     if (titleText.v[kind] != 0) {
-        Picture_Load(PictureHolder_Access(self + 0x104), FILE_season_grow, titleText.v[kind]);
+        Picture_Load(PictureHolder_Access(((PlayerRatingDisplay *)self)->obj104), FILE_season_grow, titleText.v[kind]);
     }
     if (kind == 0x16) {
-        Picture_Load(PictureHolder_Access(self + 0x104), FILE_season_grow, numberText.v[n7]);
+        Picture_Load(PictureHolder_Access(((PlayerRatingDisplay *)self)->obj104), FILE_season_grow, numberText.v[n7]);
     }
-    VF(GradeIconHolder_Get(self + 0x108), parts.v[kind].v[0]);
+    VF(GradeIconHolder_Get(((PlayerRatingDisplay *)self)->obj108), parts.v[kind].v[0]);
     x = parts.v[kind].v[1];
 
     VF(NumberTextHolder_Access(self + 0x10C), x);
     y = parts.v[kind].v[2];
 
-    VF(PictureHolder_Access(self + 0x110), y);
+    VF(PictureHolder_Access(((PlayerRatingDisplay *)self)->obj110), y);
     z = parts.v[kind].v[3];
 
-    VF(PictureHolder_Access(self + 0x114), z);
+    VF(PictureHolder_Access(((PlayerRatingDisplay *)self)->obj114), z);
     if (parts.v[kind].n != -1) {
         S(0x128) = parts.v[kind].n;
         S(0x12C) = ((s32 (*)(void *, s32, void *, s32, void *))(SeasonGradeIcon_ShowPlayerValue))(GradeIconHolder_Get(self + 0x108), 0, p5, S(0x128), ((void *(*)(void *))(NumberTextHolder_Get))(self + 0x10C));
@@ -1543,7 +1566,7 @@ extern "C" void PlayerRatingDisplay_SetRatingMode(u8 *self, s32 mode, void *p5, 
             p5); Picture_Load(PictureHolder_Access(self + 0x114), FILE_season_grow, rankText.v[(u8)pos]);
         S(0x12C) = (u8)((s32 (*)(void *, void *))(Player_GetPitchLevel))(p5, p6);
         NumberText_SetValue(NumberTextHolder_Access(self + 0x10C), S(0x12C), 1, 0);
-        Picture_Load(PictureHolder_Access(self + 0x104), FILE_season_grow, groupText.v[(u8)((s32 (*)(void *,
+        Picture_Load(PictureHolder_Access(((PlayerRatingDisplay *)self)->obj104), FILE_season_grow, groupText.v[(u8)((s32 (*)(void *,
             void *))(Player_GetPitchType))(p5, p6)]);
     }
     if (x != 0) {
@@ -1570,18 +1593,18 @@ __declspec(section ".rodata") static MarkerPictures lbl_1_rodata_41450 = { 0x400
 /* Selects the artwork for the direction of the rating comparison. */
 void PlayerRatingDisplay_SetComparisonMarkerArtwork(u8 *arg0, s32 arg1) {
     MarkerPictures s = lbl_1_rodata_41450;
-    Picture_Load(PictureHolder_Access(arg0 + 0xF8), FILE_season_grow, ((s32 *)&s)[arg1]);
+    Picture_Load(PictureHolder_Access(((PlayerRatingDisplay *)arg0)->objF8), FILE_season_grow, ((s32 *)&s)[arg1]);
 }
 
 /* Shows one normalized player rating and updates its displayed component numbers. */
 void PlayerRatingDisplay_ShowRatingFraction(u8 *arg0, void *arg1, void *arg2, void *arg3_) {
     s32 arg3 = (s32)arg3_;
     f32 f;
-    *(u16 *)(arg0 + 0x134) = arg3;
-    Growth_MirrorPitchForLefty(arg3, *(s32 *)(arg0 + 0x124));
-    *(s32 *)(arg0 + 0x138) = Growth_GetValueKey();
+    ((PlayerRatingDisplay *)arg0)->unk134 = arg3;
+    Growth_MirrorPitchForLefty(arg3, ((PlayerRatingDisplay *)arg0)->unk124);
+    ((PlayerRatingDisplay *)arg0)->unk138 = Growth_GetValueKey();
     f = PlayerRatingDisplay_CalcRatingFraction(arg0, arg2, 1);
-    fn_1_246094(arg0 + 0x100);
+    fn_1_246094(((PlayerRatingDisplay *)arg0)->obj100);
     SeasonGauge_SetValue(f);
 }
 #pragma cplusplus on
@@ -1591,14 +1614,14 @@ extern "C" void SeasonChangeGauge_SetChange(void *, s32, f32, f32);
 extern "C" void PlayerRatingDisplay_ShowRatingComparison(u8 *p, s32 unused, void *a, void *b, s32 n, s32 id) {
     f32 x;
     f32 y;
-    *(u16 *)(p + 0x134) = id;
-    Growth_MirrorPitchForLefty((u16)id, *(s32 *)(p + 0x124));
-    *(s32 *)(p + 0x138) = Growth_GetValueKey();
-    *(s32 *)(p + 0x13C) = n;
+    ((PlayerRatingDisplay *)p)->unk134 = id;
+    Growth_MirrorPitchForLefty((u16)id, ((PlayerRatingDisplay *)p)->unk124);
+    ((PlayerRatingDisplay *)p)->unk138 = Growth_GetValueKey();
+    ((PlayerRatingDisplay *)p)->unk13C = n;
     x = PlayerRatingDisplay_CalcRatingFraction(p, a, 0);
     y = (f32)n + PlayerRatingDisplay_CalcRatingFraction(p, b, 1);
-    SeasonChangeGauge_SetChange(fn_1_246094(p + 0x100), 1, x, y);
-    ((V683430 *)PictureHolder_Access(p + 0xF8))->vf10(1);
+    SeasonChangeGauge_SetChange(fn_1_246094(((PlayerRatingDisplay *)p)->obj100), 1, x, y);
+    ((V683430 *)PictureHolder_Access(((PlayerRatingDisplay *)p)->objF8))->vf10(1);
     if (n > 0) {
         PlayerRatingDisplay_SetComparisonMarkerArtwork(p, 0);
     } else if (n < 0) {
@@ -1617,37 +1640,37 @@ extern s32 Player_GetValueByKey(s32, s32);
 /* Works out how far the selected rating should fill its display. */
 f32 PlayerRatingDisplay_CalcRatingFraction(void *arg0, void *arg1, s32 arg2) {
     u8 *p = arg0;
-    s32 b = Growth_GetLevelCost(*(void **)(p + 0x138), (s32)((void *)Player_GetValueByKey((s32)(*(void **)(p + 0x138)), *(u16 *)(p + 0x134))));
+    s32 b = Growth_GetLevelCost(*(void **)((u8 *)&((PlayerRatingDisplay *)p)->unk138), (s32)((void *)Player_GetValueByKey((s32)(*(void **)((u8 *)&((PlayerRatingDisplay *)p)->unk138)), ((PlayerRatingDisplay *)p)->unk134)));
     if (arg2 != 0) {
-        NumberText_SetValue(NumberTextHolder_Access(p + 0x118), (s32)arg1, 1, 0);
-        NumberText_SetValue(NumberTextHolder_Access(p + 0x120), b, 1, 0);
+        NumberText_SetValue(NumberTextHolder_Access(((PlayerRatingDisplay *)p)->obj118), (s32)arg1, 1, 0);
+        NumberText_SetValue(NumberTextHolder_Access(((PlayerRatingDisplay *)p)->obj120), b, 1, 0);
     }
     return (f32)(s32)arg1 / (f32)b;
 }
 
 /* Shows or hides the comparison marker. */
 void PlayerRatingDisplay_SetComparisonMarkerVisible(u8 *arg0, s32 arg1) {
-    ((struct VObj64B *)PictureHolder_Access(arg0 + 0xFC))->vf10(arg1);
+    ((struct VObj64B *)PictureHolder_Access(((PlayerRatingDisplay *)arg0)->objFC))->vf10(arg1);
 }
 
 void PlayerRatingDisplay_StartChange(char *arg0) {
-    fn_1_246094(arg0 + 0x100);
+    fn_1_246094(((PlayerRatingDisplay *)arg0)->obj100);
     SeasonChangeGauge_StartChange();
 }
 
 /* Takes the rating to its last value at once and keeps the size of the change. */
 void PlayerRatingDisplay_FinishChange(char *arg0) {
-    int v = *(int *)(arg0 + 0x13c);
-    fn_1_246094(arg0 + 0x100);
+    int v = ((int)((PlayerRatingDisplay *)arg0)->unk13C);
+    fn_1_246094(((PlayerRatingDisplay *)arg0)->obj100);
     SeasonChangeGauge_FinishChange();
-    *(int *)(arg0 + 0x130) = v < 0 ? -v : v;
+    *(int *)((u8 *)&((PlayerRatingDisplay *)arg0)->unk130) = v < 0 ? -v : v;
 }
 
 void SeasonChangeGauge_Pause(void);
 /* Pauses the change of the rating. */
 void PlayerRatingDisplay_Pause(char *arg0) {
     RatingDisplayBase_PauseGlow(arg0);
-    fn_1_246094(arg0 + 0x100);
+    fn_1_246094(((PlayerRatingDisplay *)arg0)->obj100);
     SeasonChangeGauge_Pause();
 }
 
@@ -1655,7 +1678,7 @@ void SeasonChangeGauge_Resume(void);
 /* Goes on with the change of the rating. */
 void PlayerRatingDisplay_Resume(char *arg0) {
     RatingDisplayBase_ResumeGlow(arg0);
-    fn_1_246094(arg0 + 0x100);
+    fn_1_246094(((PlayerRatingDisplay *)arg0)->obj100);
     SeasonChangeGauge_Resume();
 }
 

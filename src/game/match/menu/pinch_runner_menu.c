@@ -152,37 +152,68 @@ extern void __construct_array(void *, void *, void *, s32, s32);
 void *PinchRunnerBaseSlot_Create(void *);
 void PinchRunnerPick_Init(void *);
 void *PinchRunnerBaseSlot_Destroy(void *, int);
+typedef struct PinchRunnerMenu {
+    /* 0000 */ u8 pad0[0x3140];
+    /* 3140 */ u8 obj3140[0x100];
+    /* 3240 */ u8 obj3240[0x1C];
+    /* 325C */ u8 obj325C[0x6C];
+    /* 32C8 */ s32 unk32C8;
+    /* 32CC */ s32 unk32CC;
+    /* 32D0 */ s32 unk32D0;
+    /* 32D4 */ s32 unk32D4;
+    /* 32D8 */ u8 pad32D8[0x168];
+    /* 3440 */ u8 obj3440[0xE8];
+    /* 3528 */ s32 unk3528;
+    /* 352C */ u8 obj352C[0x24];
+    /* 3550 */ void *unk3550;
+    /* 3554 */ u8 pad3554[0x68C];
+    /* 3BE0 */ s32 unk3BE0;
+    /* 3BE4 */ u8 obj3BE4[0x4];
+} PinchRunnerMenu;
 /* Initializes the in-match pinch runner selection screen object. */
 void *PinchRunnerMenu_Create(void *arg0) {
     OffenseSubMenu_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_64BF8);
-    __construct_array((u8 *)arg0 + 0x3550, PinchRunnerBaseSlot_Create, PinchRunnerBaseSlot_Destroy, 0x230, 3);
-    PinchRunnerPick_Init((u8 *)arg0 + 0x3BE4);
-    M2C_FIELD(arg0, s32 *, 0x3BE0) = 0;
+    __construct_array((u8 *)&((PinchRunnerMenu *)arg0)->unk3550, PinchRunnerBaseSlot_Create, PinchRunnerBaseSlot_Destroy, 0x230, 3);
+    PinchRunnerPick_Init(((PinchRunnerMenu *)arg0)->obj3BE4);
+    ((PinchRunnerMenu *)arg0)->unk3BE0 = 0;
     return arg0;
 }
 
+typedef struct PinchRunnerBaseSlot {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ u8 pad4[0xC];
+    /* 0010 */ u8 obj10[0x100];
+    /* 0110 */ u8 obj110[0x100];
+    /* 0210 */ u8 obj210[0x10];
+    /* 0220 */ u8 unk220;
+} PinchRunnerBaseSlot;
 /* Initializes one base runner display slot (1st, 2nd, or 3rd base) on the pinch runner screen. */
 void *PinchRunnerBaseSlot_Create(void *arg0) {
-    Picture_Create((u8 *)arg0 + 0x10);
-    Picture_Create((u8 *)arg0 + 0x110);
-    Math_ClearVec4((u8 *)arg0 + 0x210);
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, u8 *, 0x220) = 0;
+    Picture_Create(((PinchRunnerBaseSlot *)arg0)->obj10);
+    Picture_Create(((PinchRunnerBaseSlot *)arg0)->obj110);
+    Math_ClearVec4(((PinchRunnerBaseSlot *)arg0)->obj210);
+    ((PinchRunnerBaseSlot *)arg0)->unk0 = 0;
+    ((PinchRunnerBaseSlot *)arg0)->unk220 = 0;
     return arg0;
 }
 
+typedef struct PinchRunnerPick {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ u8 pad4[0x4];
+    /* 0008 */ u8 unk8;
+} PinchRunnerPick;
 /* Initializes the picked base-runner selection state on the pinch runner screen. */
 void PinchRunnerPick_Init(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, u8 *, 8) = 0;
+    ((PinchRunnerPick *)arg0)->unk0 = 0;
+    ((PinchRunnerPick *)arg0)->unk8 = 0;
 }
 
 /* Destroys a base runner display slot on the pinch runner screen. */
 void *PinchRunnerBaseSlot_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        Picture_Destroy((u8 *)arg0 + 0x110, -1);
-        Picture_Destroy((u8 *)arg0 + 0x10, -1);
+        Picture_Destroy(((PinchRunnerBaseSlot *)arg0)->obj110, -1);
+        Picture_Destroy(((PinchRunnerBaseSlot *)arg0)->obj10, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -194,7 +225,7 @@ extern void __destroy_arr(void *, void *, s32, s32);
 /* Destroys the in-match pinch runner selection screen. */
 void *PinchRunnerMenu_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        __destroy_arr((u8 *)arg0 + 0x3550, PinchRunnerBaseSlot_Destroy, 0x230, 3);
+        __destroy_arr((u8 *)&((PinchRunnerMenu *)arg0)->unk3550, PinchRunnerBaseSlot_Destroy, 0x230, 3);
         OffenseSubMenu_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -212,7 +243,7 @@ extern "C" void PinchRunnerMenu_Release(void *arg0) {
     u8 *p = (u8 *)arg0;
     s32 i;
     for (i = 0; i < 3; i++) {
-        VObj251F60 *o = M2C_FIELD(p, VObj251F60 **, 0x3550);
+        VObj251F60 *o = ((VObj251F60 *)((PinchRunnerMenu *)p)->unk3550);
         if (o != 0) {
             if (o != 0) {
                 o->v08(1);
@@ -234,13 +265,13 @@ s32 PinchRunnerBaseSlot_IsOccupied(void *);
 extern "C" void PinchRunnerMenu_EnterFromTop(VObj251F60 *arg0) {
     u8 *p;
     s32 i;
-    if (M2C_FIELD(arg0, s32 *, 0x32D4) != 0) {
-        p = (u8 *)arg0 + 0x3550;
+    if (((PinchRunnerMenu *)arg0)->unk32D4 != 0) {
+        p = (u8 *)&((PinchRunnerMenu *)arg0)->unk3550;
         for (i = 0; i < 3; i++) {
             if (PinchRunnerBaseSlot_IsOccupied(p) != 0) {
-                M2C_FIELD(arg0, s32 *, 0x32CC) = i;
-                M2C_FIELD(arg0, s32 *, 0x32C8) = 1;
-                M2C_FIELD(arg0, s32 *, 0x3BE0) = 0;
+                ((PinchRunnerMenu *)arg0)->unk32CC = i;
+                ((PinchRunnerMenu *)arg0)->unk32C8 = 1;
+                ((PinchRunnerMenu *)arg0)->unk3BE0 = 0;
                 arg0->vF0();
                 Sound_PlayEffect(Engine_GetSound(), 0x1000);
                 return;
@@ -256,7 +287,7 @@ extern "C" void PinchRunnerBaseSlot_SetPlayer(void *, void *);
 extern "C" void *Match_MakeRowDisplayPlayer(void *, void *);
 /* Checks whether a base runner slot currently holds a runner on base. */
 extern "C" s32 PinchRunnerBaseSlot_IsOccupied(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x220);
+    return ((PinchRunnerBaseSlot *)arg0)->unk220;
 }
 
 /* Routes a top tab choice on the pinch runner screen, sending tab 1 to pinch hitters. */
@@ -368,19 +399,19 @@ extern "C" void PinchRunnerMenu_BuildTopButtons(void *arg0) {
             ((VObj2543C8 *)(self + 0x2B40 + i * 0x100))->v10(0);
         }
     }
-    Screen_AttachNode(self + 0x3140, (void *)Screen_GetLayer(arg0, 0xC));
-    Pane_SetRoot(self + 0x3140, 0);
-    Picture_SetData(self + 0x3140, (void *)PauseLineup_GetButtonPicture(0xA));
-    Pane_SetPosXY(self + 0x3140, pos[5][0], pos[5][1]);
+    Screen_AttachNode(((PinchRunnerMenu *)self)->obj3140, (void *)Screen_GetLayer(arg0, 0xC));
+    Pane_SetRoot(((PinchRunnerMenu *)self)->obj3140, 0);
+    Picture_SetData(((PinchRunnerMenu *)self)->obj3140, (void *)PauseLineup_GetButtonPicture(0xA));
+    Pane_SetPosXY(((PinchRunnerMenu *)self)->obj3140, pos[5][0], pos[5][1]);
     if (MatchSub_HasPinchRunners() != 0) {
         OffenseSubMenu_SetResetEnabled(arg0, 1);
     } else {
         OffenseSubMenu_SetResetEnabled(arg0, 0);
     }
-    ListCursor_InitLine(self + 0x325C, 6, 1, 0);
+    ListCursor_InitLine(((PinchRunnerMenu *)self)->obj325C, 6, 1, 0);
     if (((*(u32 *)Match_GetRules() >> 6) & 1) == 0) {
-        fn_1_82174(self + 0x325C, 0);
-        ListCursor_DisableEntry(self + 0x325C, 4);
+        fn_1_82174(((PinchRunnerMenu *)self)->obj325C, 0);
+        ListCursor_DisableEntry(((PinchRunnerMenu *)self)->obj325C, 4);
     }
 }
 
@@ -397,7 +428,7 @@ extern "C" void PinchRunnerMenu_FillLists(Fn2537CCS *self) {
     s32 v;
     s32 i;
     Match_GetBattingTeam(self);
-    p = (u8 *)self + 0x3550;
+    p = (u8 *)&((PinchRunnerMenu *)self)->unk3550;
     for (j = 0; j < 3; j++, p += 0x230) {
         PinchRunnerBaseSlot_SetVisible(p, 0);
         v = PinchRunnerMenu_SlotToBase(j);
@@ -427,9 +458,9 @@ extern "C" void MatchSub_UndoPinchRunners(void *);
 /* Undoes all pending pinch-runner substitutions and resets the bench scroll position. */
 extern "C" void PinchRunnerMenu_ResetChanges(VObj251F60 *arg0) {
     MatchSub_UndoPinchRunners(arg0);
-    if (M2C_FIELD(arg0, s32 *, 0x3528) > 0) {
-        M2C_FIELD(arg0, s32 *, 0x3528) = 0;
-        Pane_SetY((u8 *)arg0 + 0x3440, 0.0f);
+    if (((PinchRunnerMenu *)arg0)->unk3528 > 0) {
+        ((PinchRunnerMenu *)arg0)->unk3528 = 0;
+        Pane_SetY(((PinchRunnerMenu *)arg0)->obj3440, 0.0f);
     }
     OffenseSubMenu_SetResetEnabled(arg0, 0);
     arg0->vEC();
@@ -455,38 +486,38 @@ void PinchRunnerMenu_DrawCursor(u8 *self) {
     s32 state;
     void *o;
     Math_ClearVec4(&a);
-    A5_2539B8(self + 0x3240, 0);
-    for (i = 0; i < *(s32 *)(self + 0x32D4); i++) {
-        Oe_2539B8(A3_2539B8(self + 0x352C, i), 0);
+    A5_2539B8(((PinchRunnerMenu *)self)->obj3240, 0);
+    for (i = 0; i < ((PinchRunnerMenu *)self)->unk32D4; i++) {
+        Oe_2539B8(A3_2539B8(((PinchRunnerMenu *)self)->obj352C, i), 0);
     }
-    state = *(s32 *)(self + 0x32C8);
+    state = ((PinchRunnerMenu *)self)->unk32C8;
     if (state == 0) {
-        o = A3_2539B8(self + 0x3240, 0);
+        o = A3_2539B8(((PinchRunnerMenu *)self)->obj3240, 0);
         O2_2539B8(o, 1);
         CursorFrame_SetSize(o, 62.0f, 45.0f);
-        Pane_GetWorldPos((f32 *)&b, self + ListCursor_GetIndex(self + 0x325C) * 0x100 + 0x2B40);
+        Pane_GetWorldPos((f32 *)&b, self + ListCursor_GetIndex(((PinchRunnerMenu *)self)->obj325C) * 0x100 + 0x2B40);
         Math_CopyVec4_F118(&a, &b);
         Pane_SetPosXY(o, a.x, a.y);
     } else if (state == 1) {
-        if (*(s32 *)(self + 0x3BE0) == 0) {
-            Math_CopyVec4_F118(&a, self + *(s32 *)(self + 0x32CC) * 0x230 + 0x3760);
-            O2_2539B8(A3_2539B8(self + 0x3240, 2), 1);
-            CursorFrame_SetSize(A3_2539B8(self + 0x3240, 2), 135.0f, 64.0f);
-            Pane_SetPosXY(A3_2539B8(self + 0x3240, 2), a.x, a.y);
-        } else if (*(s32 *)(self + 0x3BE0) == 1) {
-            if (((s32 (*)(u8 *))PinchRunnerPick_IsActive)(self + 0x3BE4)) {
-                Math_CopyVec4_F118(&a, self + PinchRunnerPick_GetSlot((int *)(self + 0x3BE4)) * 0x230 + 0x3760);
-                O2_2539B8(A3_2539B8(self + 0x3240, 1), 1);
-                CursorFrame_SetSize(A3_2539B8(self + 0x3240, 1), 135.0f, 64.0f);
-                Pane_SetPosXY(A3_2539B8(self + 0x3240, 1), a.x, a.y);
+        if (((PinchRunnerMenu *)self)->unk3BE0 == 0) {
+            Math_CopyVec4_F118(&a, self + ((PinchRunnerMenu *)self)->unk32CC * 0x230 + 0x3760);
+            O2_2539B8(A3_2539B8(((PinchRunnerMenu *)self)->obj3240, 2), 1);
+            CursorFrame_SetSize(A3_2539B8(((PinchRunnerMenu *)self)->obj3240, 2), 135.0f, 64.0f);
+            Pane_SetPosXY(A3_2539B8(((PinchRunnerMenu *)self)->obj3240, 2), a.x, a.y);
+        } else if (((PinchRunnerMenu *)self)->unk3BE0 == 1) {
+            if (((s32 (*)(u8 *))PinchRunnerPick_IsActive)(((PinchRunnerMenu *)self)->obj3BE4)) {
+                Math_CopyVec4_F118(&a, self + PinchRunnerPick_GetSlot((int *)(((PinchRunnerMenu *)self)->obj3BE4)) * 0x230 + 0x3760);
+                O2_2539B8(A3_2539B8(((PinchRunnerMenu *)self)->obj3240, 1), 1);
+                CursorFrame_SetSize(A3_2539B8(((PinchRunnerMenu *)self)->obj3240, 1), 135.0f, 64.0f);
+                Pane_SetPosXY(A3_2539B8(((PinchRunnerMenu *)self)->obj3240, 1), a.x, a.y);
             }
-            o = A3_2539B8(self + 0x352C, *(s32 *)(self + 0x3528) + *(s32 *)(self + 0x32D0));
+            o = A3_2539B8(((PinchRunnerMenu *)self)->obj352C, ((PinchRunnerMenu *)self)->unk3528 + ((PinchRunnerMenu *)self)->unk32D0);
             Oe_2539B8(o, 1);
             Pane_GetWorldPos((f32 *)&c, o);
             Math_CopyVec4_F118(&a, &c);
-            O2_2539B8(A3_2539B8(self + 0x3240, 2), 1);
-            CursorFrame_SetSizeKind(A3_2539B8(self + 0x3240, 2), 4);
-            Pane_SetPosXY(A3_2539B8(self + 0x3240, 2), a.x, a.y);
+            O2_2539B8(A3_2539B8(((PinchRunnerMenu *)self)->obj3240, 2), 1);
+            CursorFrame_SetSizeKind(A3_2539B8(((PinchRunnerMenu *)self)->obj3240, 2), 4);
+            Pane_SetPosXY(A3_2539B8(((PinchRunnerMenu *)self)->obj3240, 2), a.x, a.y);
         }
     }
 }
@@ -504,26 +535,26 @@ int PinchRunnerPick_GetSlot(int* arg0) { return *arg0; }
 #pragma cplusplus on
 /* Moves the cursor up in the pinch-runner bench list or from base selection back to top tabs. */
 extern "C" void PinchRunnerMenu_MoveUp(VObj251F60 *arg0) {
-    s32 old = M2C_FIELD(arg0, s32 *, 0x32D0);
-    if (M2C_FIELD(arg0, s32 *, 0x3BE0) == 0) {
-        M2C_FIELD(arg0, s32 *, 0x32C8) = 0;
-        ListCursor_SetIndex((u8 *)arg0 + 0x325C, 0);
-    } else if (M2C_FIELD(arg0, s32 *, 0x3BE0) == 1) {
-        if (OffenseSubMenu_CanScrollUp(arg0) != 0 && M2C_FIELD(arg0, s32 *, 0x32D0) == 1) {
+    s32 old = ((PinchRunnerMenu *)arg0)->unk32D0;
+    if (((PinchRunnerMenu *)arg0)->unk3BE0 == 0) {
+        ((PinchRunnerMenu *)arg0)->unk32C8 = 0;
+        ListCursor_SetIndex(((PinchRunnerMenu *)arg0)->obj325C, 0);
+    } else if (((PinchRunnerMenu *)arg0)->unk3BE0 == 1) {
+        if (OffenseSubMenu_CanScrollUp(arg0) != 0 && ((PinchRunnerMenu *)arg0)->unk32D0 == 1) {
             OffenseSubMenu_ScrollUp(arg0);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
             return;
         }
-        if (M2C_FIELD(arg0, s32 *, 0x32D0) > 0) {
-            M2C_FIELD(arg0, s32 *, 0x32D0) = M2C_FIELD(arg0, s32 *, 0x32D0) - 1;
+        if (((PinchRunnerMenu *)arg0)->unk32D0 > 0) {
+            ((PinchRunnerMenu *)arg0)->unk32D0 = ((PinchRunnerMenu *)arg0)->unk32D0 - 1;
         } else {
-            M2C_FIELD(arg0, s32 *, 0x32D0) = M2C_FIELD(arg0, s32 *, 0x32D4) - 1;
-            if (OffenseSubMenu_CanScrollDown(arg0) != 0 && M2C_FIELD(arg0, s32 *, 0x32D0) >= 8) {
-                M2C_FIELD(arg0, s32 *, 0x32D0) = 6;
+            ((PinchRunnerMenu *)arg0)->unk32D0 = ((PinchRunnerMenu *)arg0)->unk32D4 - 1;
+            if (OffenseSubMenu_CanScrollDown(arg0) != 0 && ((PinchRunnerMenu *)arg0)->unk32D0 >= 8) {
+                ((PinchRunnerMenu *)arg0)->unk32D0 = 6;
             }
         }
     }
-    if (old != M2C_FIELD(arg0, s32 *, 0x32D0) || M2C_FIELD(arg0, s32 *, 0x32C8) == 0) {
+    if (old != ((PinchRunnerMenu *)arg0)->unk32D0 || ((PinchRunnerMenu *)arg0)->unk32C8 == 0) {
         arg0->vF0();
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     }
@@ -533,22 +564,22 @@ extern "C" void PinchRunnerMenu_MoveUp(VObj251F60 *arg0) {
 #pragma cplusplus on
 /* Moves the cursor down through the pinch-runner bench list, scrolling when needed. */
 extern "C" void PinchRunnerMenu_MoveDown(VObj251F60 *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x3BE0) == 1) {
-        s32 old = M2C_FIELD(arg0, s32 *, 0x32D0);
-        if (OffenseSubMenu_CanScrollDown(arg0) != 0 && M2C_FIELD(arg0, s32 *, 0x32D0) == 6) {
+    if (((PinchRunnerMenu *)arg0)->unk3BE0 == 1) {
+        s32 old = ((PinchRunnerMenu *)arg0)->unk32D0;
+        if (OffenseSubMenu_CanScrollDown(arg0) != 0 && ((PinchRunnerMenu *)arg0)->unk32D0 == 6) {
             OffenseSubMenu_ScrollDown(arg0);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
             return;
         }
-        if (M2C_FIELD(arg0, s32 *, 0x32D0) + M2C_FIELD(arg0, s32 *, 0x3528) < M2C_FIELD(arg0, s32 *, 0x32D4) - 1) {
-            M2C_FIELD(arg0, s32 *, 0x32D0) = M2C_FIELD(arg0, s32 *, 0x32D0) + 1;
+        if (((PinchRunnerMenu *)arg0)->unk32D0 + ((PinchRunnerMenu *)arg0)->unk3528 < ((PinchRunnerMenu *)arg0)->unk32D4 - 1) {
+            ((PinchRunnerMenu *)arg0)->unk32D0 = ((PinchRunnerMenu *)arg0)->unk32D0 + 1;
         } else {
-            M2C_FIELD(arg0, s32 *, 0x32D0) = 0;
+            ((PinchRunnerMenu *)arg0)->unk32D0 = 0;
             if (OffenseSubMenu_CanScrollUp(arg0) != 0) {
-                M2C_FIELD(arg0, s32 *, 0x32D0) = 1;
+                ((PinchRunnerMenu *)arg0)->unk32D0 = 1;
             }
         }
-        if (old != M2C_FIELD(arg0, s32 *, 0x32D0) || M2C_FIELD(arg0, s32 *, 0x32C8) == 0) {
+        if (old != ((PinchRunnerMenu *)arg0)->unk32D0 || ((PinchRunnerMenu *)arg0)->unk32C8 == 0) {
             arg0->vF0();
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
@@ -562,11 +593,11 @@ extern "C" void PinchRunnerMenu_MoveDown(VObj251F60 *arg0) {
 extern "C" void PinchRunnerMenu_MoveLeft(VObj251F60 *arg0) {
     u8 *p;
     s32 i;
-    if (M2C_FIELD(arg0, s32 *, 0x3BE0) == 0) {
-        i = M2C_FIELD(arg0, s32 *, 0x32CC);
+    if (((PinchRunnerMenu *)arg0)->unk3BE0 == 0) {
+        i = ((PinchRunnerMenu *)arg0)->unk32CC;
         for (i--, p = (u8 *)arg0 + 0x3550 + i * 0x230; i >= 0; i--) {
             if (PinchRunnerBaseSlot_IsOccupied(p) != 0) {
-                M2C_FIELD(arg0, s32 *, 0x32CC) = i;
+                ((PinchRunnerMenu *)arg0)->unk32CC = i;
                 arg0->vF0();
                 Sound_PlayEffect(Engine_GetSound(), 0x1000);
                 return;
@@ -580,11 +611,11 @@ extern "C" void PinchRunnerMenu_MoveLeft(VObj251F60 *arg0) {
 extern "C" void PinchRunnerMenu_MoveRight(VObj251F60 *arg0) {
     u8 *p;
     s32 i;
-    if (M2C_FIELD(arg0, s32 *, 0x3BE0) == 0) {
-        i = M2C_FIELD(arg0, s32 *, 0x32CC);
+    if (((PinchRunnerMenu *)arg0)->unk3BE0 == 0) {
+        i = ((PinchRunnerMenu *)arg0)->unk32CC;
         for (i++, p = (u8 *)arg0 + 0x3550 + i * 0x230; i < 3; i++) {
             if (PinchRunnerBaseSlot_IsOccupied(p) != 0) {
-                M2C_FIELD(arg0, s32 *, 0x32CC) = i;
+                ((PinchRunnerMenu *)arg0)->unk32CC = i;
                 arg0->vF0();
                 Sound_PlayEffect(Engine_GetSound(), 0x1000);
                 return;
@@ -598,27 +629,27 @@ extern "C" void PinchRunnerMenu_MoveRight(VObj251F60 *arg0) {
 /* Picks the highlighted base runner or substitutes the chosen bench player onto that base. */
 extern "C" void PinchRunnerMenu_PressAccept(VObj251F60 *arg0) {
     Match_GetBattingTeam(arg0);
-    if (M2C_FIELD(arg0, s32 *, 0x3BE0) == 0) {
-        if (arg0->v128(M2C_FIELD(arg0, s32 *, 0x32CC)) != 0) {
+    if (((PinchRunnerMenu *)arg0)->unk3BE0 == 0) {
+        if (arg0->v128(((PinchRunnerMenu *)arg0)->unk32CC) != 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x100A);
-            PinchRunnerPick_Set((u8 *)arg0 + 0x3BE4, M2C_FIELD(arg0, s32 *, 0x32CC));
-            M2C_FIELD(arg0, s32 *, 0x3BE0) = 1;
-            M2C_FIELD(arg0, s32 *, 0x32D0) = 0;
+            PinchRunnerPick_Set(((PinchRunnerMenu *)arg0)->obj3BE4, ((PinchRunnerMenu *)arg0)->unk32CC);
+            ((PinchRunnerMenu *)arg0)->unk3BE0 = 1;
+            ((PinchRunnerMenu *)arg0)->unk32D0 = 0;
             if (OffenseSubMenu_CanScrollUp(arg0) != 0) {
-                M2C_FIELD(arg0, s32 *, 0x32D0) = 1;
+                ((PinchRunnerMenu *)arg0)->unk32D0 = 1;
             }
         } else {
             Sound_PlayEffect(Engine_GetSound(), 0x1003);
             return;
         }
-    } else if (M2C_FIELD(arg0, s32 *, 0x3BE0) == 1) {
+    } else if (((PinchRunnerMenu *)arg0)->unk3BE0 == 1) {
         if (arg0->v11C() != 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             arg0->vEC();
             OffenseSubMenu_SetResetEnabled(arg0, 1);
-            PinchRunnerPick_Clear((u8 *)arg0 + 0x3BE4);
-            M2C_FIELD(arg0, s32 *, 0x32C8) = 0;
-            ListCursor_SetIndex((u8 *)arg0 + 0x325C, 0);
+            PinchRunnerPick_Clear(((PinchRunnerMenu *)arg0)->obj3BE4);
+            ((PinchRunnerMenu *)arg0)->unk32C8 = 0;
+            ListCursor_SetIndex(((PinchRunnerMenu *)arg0)->obj325C, 0);
         } else {
             Sound_PlayEffect(Engine_GetSound(), 0x1003);
             return;
@@ -633,14 +664,14 @@ extern "C" void PinchRunnerMenu_PressAccept(VObj251F60 *arg0) {
 
 /* Records the picked base slot index and marks the pinch-runner pick as active. */
 void PinchRunnerPick_Set(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, u8 *, 8) = 1;
+    ((PinchRunnerPick *)arg0)->unk0 = arg1;
+    ((PinchRunnerPick *)arg0)->unk8 = 1;
 }
 
 #pragma dont_inline on
 /* Clears the active picked base-runner selection. */
 void PinchRunnerPick_Clear(void *arg0) {
-    M2C_FIELD(arg0, u8 *, 8) = 0;
+    ((PinchRunnerPick *)arg0)->unk8 = 0;
 }
 #pragma dont_inline reset
 
@@ -648,12 +679,12 @@ void PinchRunnerPick_Clear(void *arg0) {
 /* Drops the picked base runner or returns focus from base selection to the top tabs. */
 extern "C" void PinchRunnerMenu_PressCancel(VObj251F60 *arg0) {
     Sound_PlayEffect(Engine_GetSound(), 0x1002);
-    if (M2C_FIELD(arg0, s32 *, 0x3BE0) == 0) {
-        M2C_FIELD(arg0, s32 *, 0x32C8) = 0;
-        ListCursor_SetIndex((u8 *)arg0 + 0x325C, 0);
-    } else if (M2C_FIELD(arg0, s32 *, 0x3BE0) == 1) {
-        M2C_FIELD(arg0, s32 *, 0x3BE0) = 0;
-        PinchRunnerPick_Clear((u8 *)arg0 + 0x3BE4);
+    if (((PinchRunnerMenu *)arg0)->unk3BE0 == 0) {
+        ((PinchRunnerMenu *)arg0)->unk32C8 = 0;
+        ListCursor_SetIndex(((PinchRunnerMenu *)arg0)->obj325C, 0);
+    } else if (((PinchRunnerMenu *)arg0)->unk3BE0 == 1) {
+        ((PinchRunnerMenu *)arg0)->unk3BE0 = 0;
+        PinchRunnerPick_Clear(((PinchRunnerMenu *)arg0)->obj3BE4);
     }
     arg0->vF0();
 }
@@ -663,8 +694,8 @@ extern "C" void MatchSub_ApplyPinchRunner(s32, u8);
 #pragma dont_inline on
 /* Checks eligibility and substitutes the highlighted bench player as pinch runner for the picked base. */
 extern "C" s32 PinchRunnerMenu_TrySub(VObj251F60 *arg0) {
-    s32 a = PinchRunnerMenu_SlotToBase(PinchRunnerPick_GetSlot((int *)((u8 *)arg0 + 0x3BE4)));
-    u8 b = MatchSub_GetBenchRow(M2C_FIELD(arg0, s32 *, 0x32D0) + M2C_FIELD(arg0, s32 *, 0x3528));
+    s32 a = PinchRunnerMenu_SlotToBase(PinchRunnerPick_GetSlot((int *)(((PinchRunnerMenu *)arg0)->obj3BE4)));
+    u8 b = MatchSub_GetBenchRow(((PinchRunnerMenu *)arg0)->unk32D0 + ((PinchRunnerMenu *)arg0)->unk3528);
     if (arg0->v120(MatchSub_GetRunnerRow(a), b) != 0) {
         MatchSub_ApplyPinchRunner(a, b);
         return 1;
@@ -679,7 +710,7 @@ s32 MatchSub_CanPinchRun(s32);
 #pragma dont_inline on
 /* Checks whether the picked base runner can legally be replaced. */
 void PinchRunnerMenu_CanSub(void *arg0) {
-    MatchSub_CanRunnerBeReplaced(PinchRunnerMenu_SlotToBase(PinchRunnerPick_GetSlot((int *)((u8 *)arg0 + 0x3BE4))));
+    MatchSub_CanRunnerBeReplaced(PinchRunnerMenu_SlotToBase(PinchRunnerPick_GetSlot((int *)(((PinchRunnerMenu *)arg0)->obj3BE4))));
 }
 #pragma dont_inline reset
 /* Checks whether the runner on the highlighted base slot is eligible to be pinch-run for. */
@@ -724,10 +755,10 @@ extern "C" void PinchRunnerBaseSlot_SetPlayer(void *arg0, void *arg1) {
 
 /* Shows or hides a base runner slot and sets its occupied status. */
 extern "C" void PinchRunnerBaseSlot_SetVisible(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, u8 *, 0x220) = arg1;
+    ((PinchRunnerBaseSlot *)arg0)->unk220 = arg1;
     M2C_FIELD(arg0, VObj251F60 **, 0)->v10();
-    ((VObj2543C8 *)((u8 *)arg0 + 0x110))->v10(arg1);
-    ((VObj2543C8 *)((u8 *)arg0 + 0x10))->v10(arg1);
+    ((VObj2543C8 *)(((PinchRunnerBaseSlot *)arg0)->obj110))->v10(arg1);
+    ((VObj2543C8 *)(((PinchRunnerBaseSlot *)arg0)->obj10))->v10(arg1);
 }
 #pragma cplusplus reset
 
@@ -739,10 +770,10 @@ void PinchRunnerMenu_PrepareSheet(void *arg0) {
     u8 c;
     p = Match_GetBattingTeam(arg0);
     v = 0;
-    if (M2C_FIELD(arg0, s32 *, 0x3BE0) == 0) {
-        v = MatchSub_GetRunnerRow(PinchRunnerMenu_SlotToBase(M2C_FIELD(arg0, s32 *, 0x32CC)));
-    } else if (M2C_FIELD(arg0, s32 *, 0x3BE0) == 1) {
-        v = MatchSub_GetBenchRow(M2C_FIELD(arg0, s32 *, 0x32D0) + M2C_FIELD(arg0, s32 *, 0x3528));
+    if (((PinchRunnerMenu *)arg0)->unk3BE0 == 0) {
+        v = MatchSub_GetRunnerRow(PinchRunnerMenu_SlotToBase(((PinchRunnerMenu *)arg0)->unk32CC));
+    } else if (((PinchRunnerMenu *)arg0)->unk3BE0 == 1) {
+        v = MatchSub_GetBenchRow(((PinchRunnerMenu *)arg0)->unk32D0 + ((PinchRunnerMenu *)arg0)->unk3528);
     }
     p = Match_GetRowPlayer(p, v);
     c = 0;
@@ -792,14 +823,22 @@ void *PitchingSubGroupHeader_Create(void *arg0) {
     return arg0;
 }
 
+typedef struct PitchingSubWarmupSlot {
+    /* 0000 */ u8 pad0[0xE0];
+    /* 00E0 */ void *unkE0;
+    /* 00E4 */ void *unkE4;
+    /* 00E8 */ void *unkE8;
+    /* 00EC */ u8 unkEC;
+    /* 00ED */ u8 unkED;
+} PitchingSubWarmupSlot;
 /* Initializes one of the two warm-up bullpen pitcher rows shown on the pitching change screen. */
 void *PitchingSubWarmupSlot_Create(void *arg0) {
     Pane_Create(arg0);
     M2C_FIELD(arg0, s32 *, 0xE0) = 0;
     M2C_FIELD(arg0, s32 *, 0xE4) = 0;
     M2C_FIELD(arg0, s32 *, 0xE8) = 0;
-    M2C_FIELD(arg0, u8 *, 0xEC) = 0;
-    M2C_FIELD(arg0, u8 *, 0xED) = 0;
+    ((PitchingSubWarmupSlot *)arg0)->unkEC = 0;
+    ((PitchingSubWarmupSlot *)arg0)->unkED = 0;
     return arg0;
 }
 
@@ -820,21 +859,21 @@ void *PitchingSubWarmupSlot_Destroy(void *arg0, int arg1) {
 /* Deletes the player plate, condition icon, and warm-up gauge of a pitching change warm-up slot. */
 extern "C" void PitchingSubWarmupSlot_Release(void *arg0) {
     VObj251F60 *p;
-    p = M2C_FIELD(arg0, VObj251F60 **, 0xE0);
+    p = ((VObj251F60 *)((PitchingSubWarmupSlot *)arg0)->unkE0);
     if (p != 0) {
         if (p != 0) {
             p->v08(1);
         }
         M2C_FIELD(arg0, VObj251F60 **, 0xE0) = 0;
     }
-    p = M2C_FIELD(arg0, VObj251F60 **, 0xE4);
+    p = ((VObj251F60 *)((PitchingSubWarmupSlot *)arg0)->unkE4);
     if (p != 0) {
         if (p != 0) {
             p->v08(1);
         }
         M2C_FIELD(arg0, VObj251F60 **, 0xE4) = 0;
     }
-    p = M2C_FIELD(arg0, VObj251F60 **, 0xE8);
+    p = ((VObj251F60 *)((PitchingSubWarmupSlot *)arg0)->unkE8);
     if (p != 0) {
         if (p != 0) {
             p->v08(1);

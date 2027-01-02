@@ -418,18 +418,30 @@ extern "C" void *TeamPlayerInfoList_New(void *arg0, void *arg1) {
 
 #pragma cplusplus reset
 
+typedef struct TeamPlayerInfoList {
+    /* 0000 */ u8 pad0[0xF58];
+    /* 0F58 */ s32 unkF58;
+    /* 0F5C */ u8 objF5C[0xB0];
+    /* 100C */ u8 obj100C[0x8];
+    /* 1014 */ u8 obj1014[0x2C];
+    /* 1040 */ u8 obj1040[0x2C];
+    /* 106C */ u8 obj106C[0x2C];
+    /* 1098 */ u8 obj1098[0xDC];
+    /* 1174 */ u8 obj1174[0x58];
+    /* 11CC */ u8 obj11CC[0x4];
+} TeamPlayerInfoList;
 void *TeamPlayerInfoList_Create(void *arg0) {
     char *p = (char *)arg0;
     StatsRowList_Create(arg0);
     *(void **)p = ((u8 *)lbl_1_data_14C3B8);
-    *(s32 *)(p + 0xF58) = 0;
-    memset(p + 0x1014, 0, 0x2C);
-    memset(p + 0x1040, 0, 0x2C);
-    memset(p + 0x100C, 0, 8);
-    memset(p + 0x106C, 0, 0x2C);
-    memset(p + 0x1098, 0, 0xDC);
-    memset(p + 0x1174, 0, 0x58);
-    memset(p + 0x11CC, 0, 0x2C);
+    ((TeamPlayerInfoList *)p)->unkF58 = 0;
+    memset(((TeamPlayerInfoList *)p)->obj1014, 0, 0x2C);
+    memset(((TeamPlayerInfoList *)p)->obj1040, 0, 0x2C);
+    memset(((TeamPlayerInfoList *)p)->obj100C, 0, 8);
+    memset(((TeamPlayerInfoList *)p)->obj106C, 0, 0x2C);
+    memset(((TeamPlayerInfoList *)p)->obj1098, 0, 0xDC);
+    memset(((TeamPlayerInfoList *)p)->obj1174, 0, 0x58);
+    memset(((TeamPlayerInfoList *)p)->obj11CC, 0, 0x2C);
     return arg0;
 }
 #pragma cplusplus on
@@ -552,6 +564,13 @@ void Window_AddTextArray(void *, s32, void *, s32, s32, s32);
 void NumberText_SetAlign(void *, s32);
 void ScrollListBase_ShowPageCounter(void *, s32, void *);
 }
+typedef struct PlayerNameCard {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ s32 unkDC;
+    /* 00E0 */ void *unkE0;
+    /* 00E4 */ void *unkE4;
+    /* 00E8 */ VC586B94 *unkE8;
+} PlayerNameCard;
 extern "C" void ScrollListBase_ClearCustomSteps(void *);
 extern "C" void ScrollListBase_Init(u8 *, void *, s32);
 extern "C" void ScrollListBase_InitClip(u8 *, s32);
@@ -722,8 +741,8 @@ extern "C" void TeamPlayerInfoList_DrawVisibleRows(Obj58631C *arg0) {
 #pragma cplusplus reset
 
 void TeamPlayerInfoList_AppendPlayerRow(u8 *arg0, void *arg1) {
-    ((void **)(arg0 + 0xF5C))[*(s32 *)(arg0 + 0xF58)] = arg1;
-    (*(s32 *)(arg0 + 0xF58))++;
+    ((void **)(((TeamPlayerInfoList *)arg0)->objF5C))[((TeamPlayerInfoList *)arg0)->unkF58] = arg1;
+    (((TeamPlayerInfoList *)arg0)->unkF58)++;
 }
 
 s32 TeamPlayerInfoList_GetSelectedPlayer(u8 *arg0) {
@@ -732,7 +751,7 @@ s32 TeamPlayerInfoList_GetSelectedPlayer(u8 *arg0) {
 }
 
 void TeamPlayerInfoList_ClearPlayerRows(u8 *arg0) {
-    *(s32 *)(arg0 + 0xF58) = 0;
+    ((TeamPlayerInfoList *)arg0)->unkF58 = 0;
 }
 
 void *PlayerPool_Create(u32 *arg0) {
@@ -891,33 +910,33 @@ extern "C" void *PlayerNameCard_Destroy(void *arg0, s32 arg1) {
     VC586B94 *o;
     if (arg0 != 0) {
         *(void **)arg0 = ((u32 *)lbl_1_data_14C520);
-        o = *(VC586B94 **)(p + 0xE8);
+        o = ((PlayerNameCard *)p)->unkE8;
         if (o != 0) {
             if (o != 0) {
                 o->v08(1);
             }
-            *(s32 *)(p + 0xE8) = 0;
+            *(s32 *)((u8 *)&((PlayerNameCard *)p)->unkE8) = 0;
         }
-        o = *(VC586B94 **)(p + 0xE4);
+        o = ((VC586B94 *)((PlayerNameCard *)p)->unkE4);
         if (o != 0) {
             if (o != 0) {
                 o->v08(1);
             }
-            *(s32 *)(p + 0xE4) = 0;
+            *(s32 *)((u8 *)&((PlayerNameCard *)p)->unkE4) = 0;
         }
-        o = *(VC586B94 **)(p + 0xE0);
+        o = ((VC586B94 *)((PlayerNameCard *)p)->unkE0);
         if (o != 0) {
             if (o != 0) {
                 o->v08(1);
             }
-            *(s32 *)(p + 0xE0) = 0;
+            *(s32 *)((u8 *)&((PlayerNameCard *)p)->unkE0) = 0;
         }
-        o = *(VC586B94 **)(p + 0xDC);
+        o = *(VC586B94 **)((u8 *)&((PlayerNameCard *)p)->unkDC);
         if (o != 0) {
             if (o != 0) {
                 o->v08(1);
             }
-            *(s32 *)(p + 0xDC) = 0;
+            ((PlayerNameCard *)p)->unkDC = 0;
         }
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) {
@@ -948,24 +967,24 @@ extern "C" void PlayerNameCard_Build(void *arg0) {
     VC586B94 *o;
     Pane_SetRoot(arg0, 0);
     o = (VC586B94 *)Window_New(arg0);
-    *(VC586B94 **)(p + 0xE8) = o;
+    ((PlayerNameCard *)p)->unkE8 = o;
     Pane_SetRoot(o, 0);
-    o = *(VC586B94 **)(p + 0xE8);
+    o = ((PlayerNameCard *)p)->unkE8;
     o->v10(0);
     o = (VC586B94 *)SeasonRosterNameRow_New(arg0, 1);
-    *(VC586B94 **)(p + 0xDC) = o;
+    *(VC586B94 **)((u8 *)&((PlayerNameCard *)p)->unkDC) = o;
     Pane_SetRoot(o, 0);
-    o = *(VC586B94 **)(p + 0xDC);
+    o = *(VC586B94 **)((u8 *)&((PlayerNameCard *)p)->unkDC);
     o->v10(0);
     o = (VC586B94 *)SeasonTeamCell_New(arg0, 0, 0);
-    *(VC586B94 **)(p + 0xE0) = o;
+    *(VC586B94 **)((u8 *)&((PlayerNameCard *)p)->unkE0) = o;
     Pane_SetRoot(o, 0);
-    o = *(VC586B94 **)(p + 0xE0);
+    o = ((VC586B94 *)((PlayerNameCard *)p)->unkE0);
     o->v10(0);
     o = (VC586B94 *)PositionBadge_New(arg0);
-    *(VC586B94 **)(p + 0xE4) = o;
+    *(VC586B94 **)((u8 *)&((PlayerNameCard *)p)->unkE4) = o;
     Pane_SetRoot(o, 0);
-    o = *(VC586B94 **)(p + 0xE4);
+    o = ((VC586B94 *)((PlayerNameCard *)p)->unkE4);
     o->v10(0);
 }
 
@@ -987,21 +1006,21 @@ static inline void SetSlotPicture(VObj586D98 **slot, s32 pack, const s32 *pictur
 extern "C" void PlayerNameCard_PlaceParts(u8 *self, s32 pack, s32 *pictures) {
     if (pictures[0] != 0) {
         f32 pos[4] __attribute__((aligned(16)));
-        (*(VObj586D98 **)((u8 *)self + 0xDC))->vf10(1);
+        (*(VObj586D98 **)((u8 *)&((PlayerNameCard *)self)->unkDC))->vf10(1);
         SeasonLayout_GetPicturePosition(pos, pack, pictures[0]);
-        Pane_SetPos(*(void **)((u8 *)self + 0xDC), pos);
+        Pane_SetPos(*(void **)((u8 *)&((PlayerNameCard *)self)->unkDC), pos);
     }
     if (pictures[1] != 0) {
         f32 pos[4] __attribute__((aligned(16)));
-        (*(VObj586D98 **)((u8 *)self + 0xE0))->vf10(1);
+        (((VObj586D98 *)((PlayerNameCard *)self)->unkE0))->vf10(1);
         SeasonLayout_GetPicturePosition(pos, pack, pictures[1]);
-        Pane_SetPos(*(void **)((u8 *)self + 0xE0), pos);
+        Pane_SetPos(((PlayerNameCard *)self)->unkE0, pos);
     }
     if (pictures[2] != 0) {
         f32 pos[4] __attribute__((aligned(16)));
-        (*(VObj586D98 **)((u8 *)self + 0xE4))->vf10(1);
+        (((VObj586D98 *)((PlayerNameCard *)self)->unkE4))->vf10(1);
         SeasonLayout_GetPicturePosition(pos, pack, pictures[2]);
-        Pane_SetPos(*(void **)((u8 *)self + 0xE4), pos);
+        Pane_SetPos(((PlayerNameCard *)self)->unkE4, pos);
     }
 }
 #pragma optimization_level reset
@@ -1011,16 +1030,16 @@ extern "C" void PlayerNameCard_PlaceParts(u8 *self, s32 pack, s32 *pictures) {
 extern "C" void PlayerNameCard_PlacePartsAt(void *arg0, u8 *arg1, u8 *arg2) {
     u8 *self = (u8 *)arg0;
     if (arg1[0] != 0) {
-        (*(VObj586D98 **)(self + 0xDC))->vf10(1);
-        Pane_SetPos(*(void **)(self + 0xDC), arg2);
+        (*(VObj586D98 **)((u8 *)&((PlayerNameCard *)self)->unkDC))->vf10(1);
+        Pane_SetPos(*(void **)((u8 *)&((PlayerNameCard *)self)->unkDC), arg2);
     }
     if (arg1[1] != 0) {
-        (*(VObj586D98 **)(self + 0xE0))->vf10(1);
-        Pane_SetPos(*(void **)(self + 0xE0), arg2 + 0x10);
+        (((VObj586D98 *)((PlayerNameCard *)self)->unkE0))->vf10(1);
+        Pane_SetPos(((PlayerNameCard *)self)->unkE0, arg2 + 0x10);
     }
     if (arg1[2] != 0) {
-        (*(VObj586D98 **)(self + 0xE4))->vf10(1);
-        Pane_SetPos(*(void **)(self + 0xE4), arg2 + 0x20);
+        (((VObj586D98 *)((PlayerNameCard *)self)->unkE4))->vf10(1);
+        Pane_SetPos(((PlayerNameCard *)self)->unkE4, arg2 + 0x20);
     }
 }
 #pragma cplusplus reset
@@ -1030,45 +1049,45 @@ extern void RecordPlayerFace_ShowPlayer(void *);
 void PlayerNameCard_ShowRecord(u8 *arg0, void *arg1);
 void PlayerNameCard_ShowRecordWithPosition(u8 *arg0, u8 *arg1) {
     PlayerNameCard_ShowRecord(arg0, arg1);
-    PositionBadge_SetPosition(*(void **)(arg0 + 0xe4), arg1[0x26]);
+    PositionBadge_SetPosition(((PlayerNameCard *)arg0)->unkE4, arg1[0x26]);
 }
 
 void PlayerNameCard_ShowRecord(u8 *arg0, void *arg1) {
-    RecordPlayerFace_ShowPlayer(*(void **)(arg0 + 0xdc));
-    SeasonTeamCell_ShowRecordTeam(*(void **)(arg0 + 0xe0), arg1);
+    RecordPlayerFace_ShowPlayer(*(void **)((u8 *)&((PlayerNameCard *)arg0)->unkDC));
+    SeasonTeamCell_ShowRecordTeam(((PlayerNameCard *)arg0)->unkE0, arg1);
 }
 
 #pragma cplusplus on
 extern "C" void PlayerNameCard_ShowPlayer(u8 *arg0, void *arg1) {
     void *p = PlayerTable_GetById(arg1);
     void *v = ((VCls24_585A28 *)Season_GetMode())->vf24(arg1);
-    (*(VObj_58393C **)(arg0 + 0xdc))->vf48(p);
-    SeasonTeamCell_SetTeam(*(void **)(arg0 + 0xe0), (s32)v, 2, 0);
-    PositionBadge_SetPosition(*(void **)(arg0 + 0xe4), PackedPlayer_GetMainPosition(p));
+    (*(VObj_58393C **)((u8 *)&((PlayerNameCard *)arg0)->unkDC))->vf48(p);
+    SeasonTeamCell_SetTeam(((PlayerNameCard *)arg0)->unkE0, (s32)v, 2, 0);
+    PositionBadge_SetPosition(((PlayerNameCard *)arg0)->unkE4, PackedPlayer_GetMainPosition(p));
 }
 
 extern "C" void PlayerNameCard_ShowTeam(u8 *arg0, s32 arg1) {
     if (arg1 == 0x2c) {
-        (*(Obj586F9C **)(arg0 + 0xe0))->vf2(0);
+        (((Obj586F9C *)((PlayerNameCard *)arg0)->unkE0))->vf2(0);
     } else {
-        SeasonTeamCell_SetTeam(*(void **)(arg0 + 0xe0), arg1, 2, 0);
-        (*(Obj586F9C **)(arg0 + 0xe0))->vf2(1);
+        SeasonTeamCell_SetTeam(((PlayerNameCard *)arg0)->unkE0, arg1, 2, 0);
+        (((Obj586F9C *)((PlayerNameCard *)arg0)->unkE0))->vf2(1);
     }
 }
 #pragma cplusplus reset
 
 void PlayerNameCard_ShowEmpty(u8 *arg0) {
-    SeasonRosterNameRow_ShowEmptyRow((void *)(*(s32 *)(arg0 + 0xdc)));
+    SeasonRosterNameRow_ShowEmptyRow((void *)(((PlayerNameCard *)arg0)->unkDC));
 }
 
 extern void PlayerPlate_SetMarkVisible(s32);
 void PlayerNameCard_SetMarkVisible(u8 *arg0, u8 arg1) {
-    PlayerPlate_SetMarkVisible(*(s32 *)(arg0 + 0xdc));
+    PlayerPlate_SetMarkVisible(((PlayerNameCard *)arg0)->unkDC);
 }
 
 extern void PlayerPlate_IsMarkVisible(s32);
 void PlayerNameCard_IsMarkVisible(u8 *arg0) {
-    PlayerPlate_IsMarkVisible(*(s32 *)(arg0 + 0xdc));
+    PlayerPlate_IsMarkVisible(((PlayerNameCard *)arg0)->unkDC);
 }
 
 void RankingColumn_SetBestAndWorst(s32 i, s32 j, s32 a, s32 b) {

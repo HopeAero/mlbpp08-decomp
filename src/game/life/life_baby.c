@@ -18,9 +18,13 @@
 
 /* Life Face Picker: 0x850 bytes. */
 typedef struct LifeFacePicker {
-    u8 pad0[0x140];
+    /* 0000 */ u8 pad0[0xE0];
+    /* 00E0 */ u8 objE0[0x60];
     /* 140 */ void *unk140;
-    u8 pad144[0x70C];
+    /* 0144 */ u8 pad144[0xC];
+    /* 0150 */ u8 obj150[0x100];
+    /* 0250 */ u8 obj250[0x4];
+    /* 0254 */ u8 pad254[0x5FC];
 } LifeFacePicker;
 
 void LifeFacePicker_BuildFaces(void *);
@@ -238,14 +242,14 @@ void *LifeFacePicker_Create(void *arg0) {
     u8 *p;
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_13B2F0);
-    p = (u8 *)arg0 + 0xE0;
+    p = ((LifeFacePicker *)arg0)->objE0;
     do {
         Math_ClearVec4(p);
         p += 0x10;
-    } while (p < (u8 *)arg0 + 0x140);
+    } while (p < (u8 *)&((LifeFacePicker *)arg0)->unk140);
     *(s32 *)((s32)arg0 + 0x140) = 0;
-    Picture_Create((u8 *)arg0 + 0x150);
-    __construct_array((u8 *)arg0 + 0x250, Picture_Create, Picture_Destroy, 0x100, 6);
+    Picture_Create(((LifeFacePicker *)arg0)->obj150);
+    __construct_array(((LifeFacePicker *)arg0)->obj250, Picture_Create, Picture_Destroy, 0x100, 6);
     return arg0;
 }
 
@@ -253,17 +257,17 @@ void *LifeFacePicker_Create(void *arg0) {
 extern "C" void *LifeFacePicker_Destroy(u8 *arg0, s32 arg1) {
     u8 i;
     if (arg0 != 0) {
-        VObj47EFB0 *obj = *(VObj47EFB0 **)(arg0 + 0x140);
+        VObj47EFB0 *obj = ((VObj47EFB0 *)((LifeFacePicker *)arg0)->unk140);
         *(void **)arg0 = ((u8 *)lbl_1_data_13B2F0);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(VObj47EFB0 **)(arg0 + 0x140) = 0;
+            *(VObj47EFB0 **)((u8 *)&((LifeFacePicker *)arg0)->unk140) = 0;
         }
-        Screen_DetachNode(arg0 + 0x150);
+        Screen_DetachNode(((LifeFacePicker *)arg0)->obj150);
         for (i = 0; i < 6; i++) {
             Screen_DetachNode(arg0 + 0x250 + i * 0x100);
         }
-        __destroy_arr(arg0 + 0x250, Picture_Destroy, 0x100, 6);
+        __destroy_arr(((LifeFacePicker *)arg0)->obj250, Picture_Destroy, 0x100, 6);
         Picture_Destroy(arg0 + 0x150, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -333,9 +337,9 @@ void LifeFacePicker_BuildPanel(void *arg0) {
     obj = Screen_CreatePanel(arg0, 0);
     ((LifeFacePicker *)arg0)->unk140 = obj;
     Pane_SetRoot(obj, 0);
-    M2C_FIELD(arg0, VObj47F2C4 **, 0x140)->vf3C(b[0] - a[0], b[1] - a[1]);
+    ((VObj47F2C4 *)((LifeFacePicker *)arg0)->unk140)->vf3C(b[0] - a[0], b[1] - a[1]);
     Pane_SetPos(((LifeFacePicker *)arg0)->unk140, a);
-    M2C_FIELD(arg0, VObj47F2C4 **, 0x140)->vf10(1);
+    ((VObj47F2C4 *)((LifeFacePicker *)arg0)->unk140)->vf10(1);
 }
 
 #pragma cplusplus reset

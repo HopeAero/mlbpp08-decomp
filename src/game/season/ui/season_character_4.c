@@ -380,6 +380,10 @@ public:
 
 #pragma cplusplus reset
 
+typedef struct SeasonPulseEffect {
+    /* 0000 */ u8 pad0[0x108];
+    /* 0108 */ s32 unk108;
+} SeasonPulseEffect;
 extern void *lbl_1_data_145B64[23];
 void *SeasonPulseEffect_Create(void *arg0) {
     typedef struct { s32 a, b, c; } Words3;
@@ -388,7 +392,7 @@ void *SeasonPulseEffect_Create(void *arg0) {
     SeasonAnimatedPicture_Init(arg0);
     *(void **)arg0 = lbl_1_data_145B64;
     *(Words3 *)((u8 *)arg0 + 0xFC) = (*(Words3 *)lbl_1_data_145B10);
-    *(s32 *)((u8 *)arg0 + 0x108) = 0;
+    ((SeasonPulseEffect *)arg0)->unk108 = 0;
     return arg0;
 }
 
@@ -478,8 +482,8 @@ extern "C" void SeasonPulseEffect_StepShrink(void *arg0) {
     const f32 *c = lbl_1_rodata_36DE8;
     if (((Cls53CBF4 *)SeasonAnimatedPicture_GetTimer(arg0))->vf10() == 0) {
         ((Cls53CD88 *)SeasonAnimatedPicture_GetFader(arg0))->vf0C(8, c[3]);
-        s32 n = *(s32 *)((u8 *)arg0 + 0x108) + 1;
-        *(s32 *)((u8 *)arg0 + 0x108) = n;
+        s32 n = ((SeasonPulseEffect *)arg0)->unk108 + 1;
+        ((SeasonPulseEffect *)arg0)->unk108 = n;
         if (n >= 3) {
             ((Obj53CB54 *)arg0)->v = (*(Tri32A *)lbl_1_data_145B34);
         } else {
@@ -521,7 +525,7 @@ extern "C" void SeasonPulseEffect_StartAnimation(void *arg0) {
     ((Cls53CE10 *)SeasonAnimatedPicture_GetFader(arg0))->vf18(SeasonAnimatedPicture_GetPicture(arg0));
     ((Cls53CE10 *)SeasonAnimatedPicture_GetFader(arg0))->vf14(*(f32 *)c);
     SeasonPulseEffect_ApplyAnimatedScale(arg0);
-    *(s32 *)((u8 *)arg0 + 0x108) = 0;
+    ((SeasonPulseEffect *)arg0)->unk108 = 0;
     ((Obj53CB54 *)arg0)->v = (*(Tri32A *)lbl_1_data_145B58);
 }
 #pragma cplusplus reset
@@ -560,9 +564,16 @@ Obj53CFB4 *TeamRoles_Create(Obj53CFB4 *arg0, s32 arg1, s32 arg2) {
 }
 #pragma dont_inline reset
 
+typedef struct TeamRoles {
+    /* 0000 */ u8 pad0[0x8];
+    /* 0008 */ u8 obj8[0x1ADC];
+    /* 1AE4 */ void *unk1AE4;
+    /* 1AE8 */ s32 unk1AE8;
+    /* 1AEC */ s32 unk1AEC;
+} TeamRoles;
 void *TeamRoles_Destroy(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        PlayerRanking_Destroy((char *)arg0 + 8, -1);
+        PlayerRanking_Destroy(((TeamRoles *)arg0)->obj8, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -665,9 +676,9 @@ void TeamRoles_CountStartersAndClosers(u8 *arg0) {
     for (i = 0; i < count; i++) {
         u8 r = Roster_GetSlotPitcherRole(Roster_GetSlot(*(void **)((u8 *)TeamRoles_Get() + 0x1AE4), i));
         if (r == 0) {
-            *(s32 *)(arg0 + 0x1AEC) += 1;
+            ((TeamRoles *)arg0)->unk1AEC += 1;
         } else if (r == 7) {
-            *(s32 *)(arg0 + 0x1AE8) += 1;
+            ((TeamRoles *)arg0)->unk1AE8 += 1;
         }
     }
 }
@@ -718,7 +729,7 @@ extern "C" void TeamRoles_AssignStarters(void *arg0) {
             PlayerScoreList_Add(players, PlayerScoreEntry_Init(info, id, 0));
         }
     }
-    count = *(s32 *)(self + 0x1AEC);
+    count = ((TeamRoles *)self)->unk1AEC;
     {
         s32 total = count + PlayerScoreList_GetCount((int *)players);
         s32 limit = total > 5 ? 5 : total;
@@ -735,7 +746,7 @@ extern "C" void TeamRoles_AssignStarters(void *arg0) {
             TeamRoles_SetStarterRole((s32)self, (u16)player);
             PlayerSearch_RemoveCandidate(&obj->sub, player);
         }
-        *(s32 *)(self + 0x1AEC) = limit;
+        ((TeamRoles *)self)->unk1AEC = limit;
     }
     PlayerScoreList_Destroy(players, -1);
 }
@@ -770,24 +781,24 @@ extern "C" void TeamRoles_OrderRotation(void *arg0) {
     s32 result;
 
     PlayerScoreList_Create(players);
-    n = Roster_CountPlayers(*(void **)(self + 0x1AE4));
+    n = Roster_CountPlayers(((TeamRoles *)self)->unk1AE4);
     for (i = 0; i < n; i++) {
-        if (Roster_GetSlotPitcherRole(Roster_GetSlot(*(void **)(self + 0x1AE4), i)) == 0) {
-            PlayerScoreList_Add(players, makeEntry53D4F0(info, fn_1_107A00(*(void **)(self + 0x1AE4), i, 0x2C)));
+        if (Roster_GetSlotPitcherRole(Roster_GetSlot(((TeamRoles *)self)->unk1AE4, i)) == 0) {
+            PlayerScoreList_Add(players, makeEntry53D4F0(info, fn_1_107A00(((TeamRoles *)self)->unk1AE4, i, 0x2C)));
         }
     }
     obj->sub.vf0C();
     PlayerRanking_SetPlayers(&obj->sub, players);
     PlayerList_SortByKey(&obj->sub, 0x1A, 0);
-    fn_1_58015C(*(void **)(self + 0x1AE4));
+    fn_1_58015C(((TeamRoles *)self)->unk1AE4);
     for (i = 0; i < PlayerRanking_GetRankedCount(&obj->sub); i++) {
         id = PlayerRanking_GetPlayer(&obj->sub, i);
-        Rotation_SetPitcher(*(void **)(self + 0x1AE4), id, i);
+        Rotation_SetPitcher(((TeamRoles *)self)->unk1AE4, id, i);
         TeamRoles_SetStarterRole((s32)self, (u16)id);
     }
     result = PlayerScoreList_GetCount((int *)players);
-    *(s32 *)(self + 0x1AEC) = result;
-    Rotation_SetCount(*(void **)(self + 0x1AE4), result);
+    ((TeamRoles *)self)->unk1AEC = result;
+    Rotation_SetCount(((TeamRoles *)self)->unk1AE4, result);
     PlayerScoreList_Destroy(players, -1);
 }
 #pragma cplusplus reset
@@ -1160,9 +1171,9 @@ extern "C" void PlayerSearch_FillFromTeam(void *, s32, s32, s32, s32, s32);
 extern "C" void PlayerSearch_FillFromLeagueModeTeam(void *, s32, s32, s32);
 extern "C" void TeamRoles_FillSearch(char *arg0, s32 arg1) {
     if (((Cls53E3C8 *)PlayerFilter_Get())->vf0C()) {
-        PlayerSearch_FillFromTeam(arg0 + 8, *(s32 *)(arg0 + 0x1AE4), arg1, 0, 1, 1);
+        PlayerSearch_FillFromTeam(((TeamRoles *)arg0)->obj8, *(s32 *)((u8 *)&((TeamRoles *)arg0)->unk1AE4), arg1, 0, 1, 1);
     } else {
-        PlayerSearch_FillFromLeagueModeTeam(arg0 + 8, *(s32 *)(arg0 + 0x1AE4), arg1, 0);
+        PlayerSearch_FillFromLeagueModeTeam(((TeamRoles *)arg0)->obj8, *(s32 *)((u8 *)&((TeamRoles *)arg0)->unk1AE4), arg1, 0);
     }
 }
 #pragma cplusplus reset
@@ -1246,7 +1257,7 @@ extern "C" s32 TeamRoles_CheckEntry(void *arg0, Ent53E60C *arg1) {
             return 2;
         }
         s32 v = (s32)Player_GetTeam((void *)arg1->id);
-        if (v != *(s32 *)((u8 *)arg0 + 0x1AE4)) {
+        if (v != *(s32 *)((u8 *)&((TeamRoles *)arg0)->unk1AE4)) {
             return 3;
         }
         if (PlayerTable_IsPitcher(arg1->id) != 0) {
@@ -1266,7 +1277,7 @@ u16 *TeamRoles_FindDhEntry(void *arg0, void *arg1) {
     if (arg1 == 0) {
         return 0;
     }
-    ent = TeamRoles_GetSavedLineup(*(void **)((u8 *)arg0 + 0x1AE4), (s32)arg1);
+    ent = TeamRoles_GetSavedLineup(((TeamRoles *)arg0)->unk1AE4, (s32)arg1);
     for (i = 0; i < 9; i++, ent++) {
         if (ent->kind == 10) {
             return (u16 *)ent;
@@ -1373,12 +1384,18 @@ void *PlayerScoreList_GetAt(u8 *arg0, u32 arg1) {
     return p + idx * 0x14 + 0xC;
 }
 
+typedef struct PageArrows {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ u8 objDC[0x8];
+    /* 00E4 */ u8 objE4[0x6C];
+    /* 0150 */ u8 obj150[0x4];
+} PageArrows;
 void *PageArrows_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = lbl_1_data_145C08;
-    __construct_array((u8 *)arg0 + 0xDC, ButtonIconHolder_Clear, ButtonIconHolder_Destroy, 4, 2);
-    ListCursor_Create((u8 *)arg0 + 0xE4);
-    *((u8 *)arg0 + 0x150) = 1;
+    __construct_array(((PageArrows *)arg0)->objDC, ButtonIconHolder_Clear, ButtonIconHolder_Destroy, 4, 2);
+    ListCursor_Create(((PageArrows *)arg0)->objE4);
+    *(((PageArrows *)arg0)->obj150) = 1;
     return arg0;
 }
 
@@ -1388,8 +1405,8 @@ void ButtonIconHolder_Clear(void *arg0) {
 
 void *PageArrows_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        ListCursor_Destroy((u8 *)arg0 + 0xE4, -1);
-        __destroy_arr((u8 *)arg0 + 0xDC, ButtonIconHolder_Destroy, 4, 2);
+        ListCursor_Destroy(((PageArrows *)arg0)->objE4, -1);
+        __destroy_arr(((PageArrows *)arg0)->objDC, ButtonIconHolder_Destroy, 4, 2);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -1404,7 +1421,7 @@ void PageArrows_Build(void *arg0) {
     u8 *p;
     s32 i;
     Pane_SetRoot(arg0, 0);
-    p = (u8 *)arg0 + 0xDC;
+    p = ((PageArrows *)arg0)->objDC;
     q = (s32 *)((u8 *)lbl_1_rodata_36DF8);
     for (i = 0; (short)i < 2; i++) {
         ButtonIconHolder_Set(p, Screen_CreateButtonIcon(arg0, *q));
@@ -1422,7 +1439,7 @@ void PageArrows_SetIconX(void *arg0, s32 arg1, s32 arg2) {
 void PageArrows_MoveIconsToLayout(void *arg0, s32 file, s32 *arg2) {
     u8 buf[16] __attribute__((aligned(16)));
     s32 *q = arg2;
-    u8 *p = (u8 *)arg0 + 0xDC;
+    u8 *p = ((PageArrows *)arg0)->objDC;
     s32 i;
     for (i = 0; i < 2; i++) {
         SeasonLayout_GetPicturePosition(buf, file, *q);
@@ -1544,15 +1561,15 @@ extern "C" void PageArrows_SetIconsVisible(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 void PageArrows_SetIndex(void *arg0, s32 arg1) {
-    ListCursor_SetIndex((u8 *)arg0 + 0xE4, arg1);
+    ListCursor_SetIndex(((PageArrows *)arg0)->objE4, arg1);
 }
 
 s32 PageArrows_GetIndex(void *arg0) {
-    return ListCursor_GetIndex((u8 *)arg0 + 0xE4);
+    return ListCursor_GetIndex(((PageArrows *)arg0)->objE4);
 }
 
 void PageArrows_GetPreviousIndex(void *arg0, s32 arg1) {
-    ((void (*)(void *, s32))ListCursor_GetPreviousIndex)((u8 *)arg0 + 0xE4, arg1);
+    ((void (*)(void *, s32))ListCursor_GetPreviousIndex)(((PageArrows *)arg0)->objE4, arg1);
 }
 
 extern void SeasonLayout_GetPicturePosition(void *, s32, s32);
@@ -1645,19 +1662,24 @@ extern "C" void *SeasonButton_New(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
+typedef struct SeasonButton {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ void *unkDC;
+    /* 00E0 */ void *unkE0;
+} SeasonButton;
 #pragma cplusplus on
 extern "C" void *SeasonButton_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Dtor53F298 *obj = *(Dtor53F298 **)((char *)arg0 + 0xDC);
+        Dtor53F298 *obj = ((Dtor53F298 *)((SeasonButton *)arg0)->unkDC);
         *(void **)arg0 = ((u8 *)lbl_1_data_145C68);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((char *)arg0 + 0xDC) = 0;
+            ((SeasonButton *)arg0)->unkDC = 0;
         }
-        obj = *(Dtor53F298 **)((char *)arg0 + 0xE0);
+        obj = ((Dtor53F298 *)((SeasonButton *)arg0)->unkE0);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((char *)arg0 + 0xE0) = 0;
+            ((SeasonButton *)arg0)->unkE0 = 0;
         }
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -1677,6 +1699,13 @@ extern "C" void Menu_SetButtonDisabled(void *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
+typedef struct CharacterEffects {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ void *unkDC;
+    /* 00E0 */ u8 padE0[0x24];
+    /* 0104 */ s32 unk104;
+    /* 0108 */ u8 unk108;
+} CharacterEffects;
 #pragma cplusplus on
 #pragma use_lmw_stmw on
 extern "C" void *CharacterEffects_Destroy(void *arg0, s32 arg1) {
@@ -1684,13 +1713,13 @@ extern "C" void *CharacterEffects_Destroy(void *arg0, s32 arg1) {
     int i;
     register u8 *self = (u8 *)arg0;
     if (arg0) {
-        Dtor53F298 *p = *(Dtor53F298 **)(self + 0xDC);
+        Dtor53F298 *p = ((Dtor53F298 *)((CharacterEffects *)self)->unkDC);
         *(void **)self = ((s32 *)lbl_1_data_145CF0);
         if (p) {
             if (p) {
                 p->vf08(1);
             }
-            *(void **)(self + 0xDC) = 0;
+            ((CharacterEffects *)self)->unkDC = 0;
         }
         for (i = 0, off = 0; i < 9; i++, off += 4) {
             Dtor53F298 *q = *(Dtor53F298 **)(self + off + 0xE0);
@@ -1739,11 +1768,11 @@ void CharacterEffects_Build(void *arg0) {
     Unk53F518Ent *e;
     void **q;
     s32 i;
-    M2C_FIELD(arg0, void **, 0xDC) = Node_AddChild();
+    ((CharacterEffects *)arg0)->unkDC = Node_AddChild();
     q = (void **)arg0;
     e = gCharacterEffects;
     for (i = 0; i < 9; i++) {
-        void *r = e->fn(M2C_FIELD(arg0, void **, 0xDC));
+        void *r = e->fn(((CharacterEffects *)arg0)->unkDC);
         q[0xE0 / 4] = r;
         Pane_SetRoot(r, 0);
         e++;
@@ -1755,26 +1784,26 @@ void CharacterEffects_Build(void *arg0) {
 #pragma cplusplus on
 extern "C" s32 CharacterEffects_Play(void *arg0, s32 arg1) {
     u8 *p = (u8 *)arg0;
-    SeasonAnimatedPicture_Stop(*(void **)(p + *(s32 *)(p + 0x104) * 4 + 0xE0));
-    (*(Cls53F5A0 **)(p + *(s32 *)(p + 0x104) * 4 + 0xE0))->vf10(0);
-    *(s32 *)(p + 0x104) = arg1;
+    SeasonAnimatedPicture_Stop(*(void **)(p + ((CharacterEffects *)p)->unk104 * 4 + 0xE0));
+    (*(Cls53F5A0 **)(p + ((CharacterEffects *)p)->unk104 * 4 + 0xE0))->vf10(0);
+    ((CharacterEffects *)p)->unk104 = arg1;
     (*(Cls53F5A0 **)(p + arg1 * 4 + 0xE0))->vf10(1);
-    (*(Cls53F5A0 **)(p + *(s32 *)(p + 0x104) * 4 + 0xE0))->vf44();
-    (*(Cls53F5A0 **)(p + *(s32 *)(p + 0x104) * 4 + 0xE0))->unkF8 = *(u8 *)(p + 0x108);
+    (*(Cls53F5A0 **)(p + ((CharacterEffects *)p)->unk104 * 4 + 0xE0))->vf44();
+    (*(Cls53F5A0 **)(p + ((CharacterEffects *)p)->unk104 * 4 + 0xE0))->unkF8 = ((CharacterEffects *)p)->unk108;
     Sound_PlayEffect(Engine_GetSound(), *(u16 *)((u8 *)gCharacterEffects + arg1 * 8 + 4));
 }
 #pragma cplusplus reset
 
 #pragma cplusplus on
 extern "C" s32 CharacterEffects_IsPlaying(void *arg0) {
-    Unk53EDObj *obj = *(Unk53EDObj **)((u8 *)arg0 + M2C_FIELD(arg0, s32 *, 0x104) * 4 + 0xE0);
+    Unk53EDObj *obj = *(Unk53EDObj **)((u8 *)arg0 + ((CharacterEffects *)arg0)->unk104 * 4 + 0xE0);
     return obj->vf48();
 }
 
 #pragma dont_inline on
 extern "C" s32 CharacterEffects_Stop(void *arg0) {
     u8 *p = (u8 *)arg0;
-    SeasonAnimatedPicture_Finish(*(void **)(p + *(s32 *)(p + 0x104) * 4 + 0xE0));
+    SeasonAnimatedPicture_Finish(*(void **)(p + ((CharacterEffects *)p)->unk104 * 4 + 0xE0));
 }
 #pragma dont_inline reset
 

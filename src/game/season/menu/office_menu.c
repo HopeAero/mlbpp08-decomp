@@ -242,10 +242,44 @@ void *OfficeMenu_New(void *arg0) {
 extern MenuCallback lbl_1_data_158AE0[];
 extern s32 lbl_1_data_158AD8[];
 
+typedef struct OfficeMenu {
+    /* 0000 */ void *unk0;
+    /* 0004 */ u8 pad4[0x2B94];
+    /* 2B98 */ s32 unk2B98;
+    /* 2B9C */ u8 obj2B9C[0xC];
+    /* 2BA8 */ u32 unk2BA8;
+    /* 2BAC */ u32 unk2BAC;
+    /* 2BB0 */ s32 unk2BB0;
+    /* 2BB4 */ void *unk2BB4;
+    /* 2BB8 */ void *unk2BB8;
+    /* 2BBC */ void *unk2BBC;
+    /* 2BC0 */ void *unk2BC0;
+    /* 2BC4 */ void *unk2BC4;
+    /* 2BC8 */ void *unk2BC8;
+    /* 2BCC */ void *unk2BCC;
+    /* 2BD0 */ void *unk2BD0;
+    /* 2BD4 */ void *unk2BD4;
+    /* 2BD8 */ void *unk2BD8;
+    /* 2BDC */ s32 unk2BDC;
+    /* 2BE0 */ s32 unk2BE0;
+    /* 2BE4 */ s32 unk2BE4;
+    /* 2BE8 */ s32 unk2BE8;
+    /* 2BEC */ s32 unk2BEC;
+    /* 2BF0 */ u8 unk2BF0;
+    /* 2BF1 */ u8 pad2BF1[0x3];
+    /* 2BF4 */ s32 unk2BF4;
+    /* 2BF8 */ s32 unk2BF8;
+    /* 2BFC */ s32 unk2BFC;
+    /* 2C00 */ s32 unk2C00;
+    /* 2C04 */ s32 unk2C04;
+    /* 2C08 */ s32 unk2C08;
+    /* 2C0C */ s32 unk2C0C;
+    /* 2C10 */ s32 unk2C10;
+} OfficeMenu;
 /* Prepares the Season office. */
 void *OfficeMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
-    M2C_FIELD(arg0, void **, 0x0) = ((u8 *)lbl_1_data_158AE0);
+    ((OfficeMenu *)arg0)->unk0 = ((u8 *)lbl_1_data_158AE0);
     M2C_FIELD(arg0, s32 *, 0x2BA8) = 0;
     M2C_FIELD(arg0, s32 *, 0x2BAC) = 0;
     M2C_FIELD(arg0, s32 *, 0x2BB4) = 0;
@@ -258,18 +292,18 @@ void *OfficeMenu_Create(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x2BD0) = 0;
     M2C_FIELD(arg0, s32 *, 0x2BD4) = 0;
     M2C_FIELD(arg0, s32 *, 0x2BD8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BDC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BE0) = 2;
-    M2C_FIELD(arg0, s32 *, 0x2BE4) = 3;
-    M2C_FIELD(arg0, s32 *, 0x2BE8) = 0x2C;
-    M2C_FIELD(arg0, s32 *, 0x2BEC) = 2;
-    M2C_FIELD(arg0, u8 *, 0x2BF0) = 1;
-    M2C_FIELD(arg0, s32 *, 0x2BF4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BF8) = 1;
-    M2C_FIELD(arg0, s32 *, 0x2BFC) = 1;
-    M2C_FIELD(arg0, s32 *, 0x2C08) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C00) = -1;
-    M2C_FIELD(arg0, s32 *, 0x2C10) = -1;
+    ((OfficeMenu *)arg0)->unk2BDC = 0;
+    ((OfficeMenu *)arg0)->unk2BE0 = 2;
+    ((OfficeMenu *)arg0)->unk2BE4 = 3;
+    ((OfficeMenu *)arg0)->unk2BE8 = 0x2C;
+    ((OfficeMenu *)arg0)->unk2BEC = 2;
+    ((OfficeMenu *)arg0)->unk2BF0 = 1;
+    ((OfficeMenu *)arg0)->unk2BF4 = 0;
+    ((OfficeMenu *)arg0)->unk2BF8 = 1;
+    ((OfficeMenu *)arg0)->unk2BFC = 1;
+    ((OfficeMenu *)arg0)->unk2C08 = 0;
+    ((OfficeMenu *)arg0)->unk2C00 = -1;
+    ((OfficeMenu *)arg0)->unk2C10 = -1;
     (*(s32 *)lbl_1_data_158AD8) = -1;
     return arg0;
 }
@@ -295,41 +329,41 @@ extern "C" void OfficeMenu_OpenQueuedOfficeDestination(VObj652B *arg0) {
 /* Clears the controls from the Season office. */
 extern "C" void OfficeMenu_Release(u8 *arg0) {
     fn_1_E4D1C(arg0);
-    if (*(Obj657618 **)(arg0 + 0x2BCC) != 0) {
-        delete *(Obj657618 **)(arg0 + 0x2BCC);
-        *(Obj657618 **)(arg0 + 0x2BCC) = 0;
+    if (((Obj657618 *)((OfficeMenu *)arg0)->unk2BCC) != 0) {
+        delete ((Obj657618 *)((OfficeMenu *)arg0)->unk2BCC);
+        *(Obj657618 **)((u8 *)&((OfficeMenu *)arg0)->unk2BCC) = 0;
     }
-    if (*(Obj657618 **)(arg0 + 0x2BB4) != 0) {
-        delete *(Obj657618 **)(arg0 + 0x2BB4);
-        *(Obj657618 **)(arg0 + 0x2BB4) = 0;
+    if (((Obj657618 *)((OfficeMenu *)arg0)->unk2BB4) != 0) {
+        delete ((Obj657618 *)((OfficeMenu *)arg0)->unk2BB4);
+        *(Obj657618 **)((u8 *)&((OfficeMenu *)arg0)->unk2BB4) = 0;
     }
-    if (*(Obj657618 **)(arg0 + 0x2BB8) != 0) {
-        delete *(Obj657618 **)(arg0 + 0x2BB8);
-        *(Obj657618 **)(arg0 + 0x2BB8) = 0;
+    if (((Obj657618 *)((OfficeMenu *)arg0)->unk2BB8) != 0) {
+        delete ((Obj657618 *)((OfficeMenu *)arg0)->unk2BB8);
+        *(Obj657618 **)((u8 *)&((OfficeMenu *)arg0)->unk2BB8) = 0;
     }
-    if (*(Obj657618 **)(arg0 + 0x2BBC) != 0) {
-        delete *(Obj657618 **)(arg0 + 0x2BBC);
-        *(Obj657618 **)(arg0 + 0x2BBC) = 0;
+    if (((Obj657618 *)((OfficeMenu *)arg0)->unk2BBC) != 0) {
+        delete ((Obj657618 *)((OfficeMenu *)arg0)->unk2BBC);
+        *(Obj657618 **)((u8 *)&((OfficeMenu *)arg0)->unk2BBC) = 0;
     }
-    if (*(Obj657618 **)(arg0 + 0x2BD0) != 0) {
-        delete *(Obj657618 **)(arg0 + 0x2BD0);
-        *(Obj657618 **)(arg0 + 0x2BD0) = 0;
+    if (((Obj657618 *)((OfficeMenu *)arg0)->unk2BD0) != 0) {
+        delete ((Obj657618 *)((OfficeMenu *)arg0)->unk2BD0);
+        *(Obj657618 **)((u8 *)&((OfficeMenu *)arg0)->unk2BD0) = 0;
     }
-    if (*(Obj657618 **)(arg0 + 0x2BD4) != 0) {
-        delete *(Obj657618 **)(arg0 + 0x2BD4);
-        *(Obj657618 **)(arg0 + 0x2BD4) = 0;
+    if (((Obj657618 *)((OfficeMenu *)arg0)->unk2BD4) != 0) {
+        delete ((Obj657618 *)((OfficeMenu *)arg0)->unk2BD4);
+        *(Obj657618 **)((u8 *)&((OfficeMenu *)arg0)->unk2BD4) = 0;
     }
-    if (*(Obj657618 **)(arg0 + 0x2BC4) != 0) {
-        delete *(Obj657618 **)(arg0 + 0x2BC4);
-        *(Obj657618 **)(arg0 + 0x2BC4) = 0;
+    if (((Obj657618 *)((OfficeMenu *)arg0)->unk2BC4) != 0) {
+        delete ((Obj657618 *)((OfficeMenu *)arg0)->unk2BC4);
+        *(Obj657618 **)((u8 *)&((OfficeMenu *)arg0)->unk2BC4) = 0;
     }
-    if (*(Obj657618 **)(arg0 + 0x2BD8) != 0) {
-        delete *(Obj657618 **)(arg0 + 0x2BD8);
-        *(Obj657618 **)(arg0 + 0x2BD8) = 0;
+    if (((Obj657618 *)((OfficeMenu *)arg0)->unk2BD8) != 0) {
+        delete ((Obj657618 *)((OfficeMenu *)arg0)->unk2BD8);
+        *(Obj657618 **)((u8 *)&((OfficeMenu *)arg0)->unk2BD8) = 0;
     }
-    if (*(Obj657618 **)(arg0 + 0x2BDC) != 0) {
-        delete *(Obj657618 **)(arg0 + 0x2BDC);
-        *(Obj657618 **)(arg0 + 0x2BDC) = 0;
+    if (*(Obj657618 **)((u8 *)&((OfficeMenu *)arg0)->unk2BDC) != 0) {
+        delete *(Obj657618 **)((u8 *)&((OfficeMenu *)arg0)->unk2BDC);
+        *(Obj657618 **)((u8 *)&((OfficeMenu *)arg0)->unk2BDC) = 0;
     }
 }
 #pragma cplusplus reset
@@ -337,13 +371,13 @@ extern "C" void OfficeMenu_Release(u8 *arg0) {
 /* Starts the entrance to the Season office. */
 void OfficeMenu_StartEnter(void *arg0) {
     fn_1_14348(arg0);
-    TextWindow_SetVisible(M2C_FIELD(arg0, void **, 0x2BC0), 0);
+    TextWindow_SetVisible(((OfficeMenu *)arg0)->unk2BC0, 0);
 }
 
 /* Refreshes the Season office. */
 void OfficeMenu_Refresh(void *arg0) {
     SeasonScreen_Refresh(arg0);
-    TextWindow_SetVisible(M2C_FIELD(arg0, void **, 0x2BC0), 1);
+    TextWindow_SetVisible(((OfficeMenu *)arg0)->unk2BC0, 1);
     if (TalkLog_Get() != 0) {
         TalkLog_SetActive(TalkLog_Get(), 1);
         TalkLog_SetEnabled(TalkLog_Get(), 1);
@@ -353,7 +387,7 @@ void OfficeMenu_Refresh(void *arg0) {
 /* Starts leaving the Season office. */
 void OfficeMenu_StartLeave(void *arg0) {
     fn_1_17308(arg0);
-    TextWindow_SetVisible(M2C_FIELD(arg0, void **, 0x2BC0), 0);
+    TextWindow_SetVisible(((OfficeMenu *)arg0)->unk2BC0, 0);
 }
 
 void OfficeMenu_OnHelpOverlayClosed(void) {
@@ -428,14 +462,14 @@ extern void OfficeStadiumPicture_Draw(void *, void *);
 void OfficeMenu_SetStep(void *arg0, s32 arg1) {
     Unk65683C_Table tbl;
     Unk556F1C_Entry sel;
-    *(s32 *)((u8 *)arg0 + 0x2B98) = arg1;
+    ((OfficeMenu *)arg0)->unk2B98 = arg1;
     tbl = (*(Unk65683C_Table *)lbl_1_rodata_40090);
-    sel = tbl.e[*(s32 *)((u8 *)arg0 + 0x2B98)];
+    sel = tbl.e[((OfficeMenu *)arg0)->unk2B98];
     OfficeMenu_InstallStepMethod(arg0, &sel);
 }
 
 void OfficeMenu_InstallStepMethod(void *__restrict arg0, Unk556F1C_Entry *__restrict arg1) {
-    Unk556F1C_Entry *dst = (Unk556F1C_Entry *)((u8 *)arg0 + 0x2B9C);
+    Unk556F1C_Entry *dst = (Unk556F1C_Entry *)(((OfficeMenu *)arg0)->obj2B9C);
     dst->unk0 = arg1->unk0;
     dst->unk4 = arg1->unk4;
     dst->unk8 = arg1->unk8;
@@ -453,8 +487,8 @@ void OfficeMenu_BuildOfficeControls(void *self) {
     OfficeMenu_RequestPanels(arg0, 0x80);
     OfficeMenu_RequestPanels(arg0, 0x40);
     OfficeMenu_ApplyPanelRequests(arg0);
-    *(s32 *)(arg0 + 0x2BDC) = YesNoWindow_Add((void *)Screen_GetLayer(arg0, 0xD), 1, 5, 0, 0);
-    fn_1_4C488((void *)(*(s32 *)(arg0 + 0x2BDC)), 0);
+    ((OfficeMenu *)arg0)->unk2BDC = YesNoWindow_Add((void *)Screen_GetLayer(arg0, 0xD), 1, 5, 0, 0);
+    fn_1_4C488((void *)(((OfficeMenu *)arg0)->unk2BDC), 0);
 }
 extern s32 Input_IsRightPressed(s32);
 extern s32 Input_IsLeftPressed(s32);
@@ -469,7 +503,7 @@ extern void OfficeMenu_UpdateHelp(u8 *);
 extern void *OfficeActions_GetRootNode(u8 *);
 extern u8 OfficeActions_IsSubmenuMoving(u8 *);
 
-void OfficeMenu_RequestPanels(u8 *arg0, u32 arg1) { *(u32 *)(arg0 + 0x2BA8) |= arg1; }
+void OfficeMenu_RequestPanels(u8 *arg0, u32 arg1) { ((OfficeMenu *)arg0)->unk2BA8 |= arg1; }
 
 #pragma dont_inline off
 void OfficeMenu_HandleOfficeInput(u8 *p) {
@@ -482,35 +516,35 @@ void OfficeMenu_HandleOfficeInput(u8 *p) {
     extern int OfficeActions_SaveAdvanceChoices(void *);
     if (Input_IsMinusPressed(0) != 0) {
         OfficeMenu_ChangePanel(p);
-    } else if (Node_IsVisible(OfficeActions_GetRootNode(*(u8 **)(p + 0x2BC8))) != 0 && ((s32 (*)(u8 *))OfficeActions_IsSubmenuMoving)(*(u8 **)(p + 0x2BC8)) == 0) {
+    } else if (Node_IsVisible(OfficeActions_GetRootNode(((u8 *)((OfficeMenu *)p)->unk2BC8))) != 0 && ((s32 (*)(u8 *))OfficeActions_IsSubmenuMoving)(((u8 *)((OfficeMenu *)p)->unk2BC8)) == 0) {
         if (Input_IsUpPressed(0) != 0) {
-            OfficeActions_MoveActionUp(*(void **)(p + 0x2BC8));
+            OfficeActions_MoveActionUp(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsDownPressed(0) != 0) {
-            OfficeActions_MoveActionDown(*(void **)(p + 0x2BC8));
+            OfficeActions_MoveActionDown(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsRightPressed(0) != 0) {
-            OfficeActions_OpenActionSubmenu(*(void **)(p + 0x2BC8));
+            OfficeActions_OpenActionSubmenu(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsLeftPressed(0) != 0) {
-            OfficeActions_MoveActionLeft(*(void **)(p + 0x2BC8));
+            OfficeActions_MoveActionLeft(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsCancelPressed(0) != 0) {
-            OfficeActions_CloseActionSubmenu(*(void **)(p + 0x2BC8));
+            OfficeActions_CloseActionSubmenu(((OfficeMenu *)p)->unk2BC8);
         } else if (Input_IsDeletePressed(0) != 0) {
-            if (OfficeActions_SaveAdvanceChoices(*(void **)(p + 0x2BC8)) != 0) {
+            if (OfficeActions_SaveAdvanceChoices(((OfficeMenu *)p)->unk2BC8) != 0) {
                 if (TalkLog_Get() != 0) {
                     TalkLog_SetEnabled(TalkLog_Get(), 0);
                 }
-                *(s32 *)(p + 0x2BB0) = 0xEF;
+                ((OfficeMenu *)p)->unk2BB0 = 0xEF;
                 Screen_SetState(p, 7);
             }
         } else if (Input_IsAcceptPressed(0) != 0) {
-            s32 r = OfficeActions_ChooseAction(*(void **)(p + 0x2BC8));
+            s32 r = OfficeActions_ChooseAction(((OfficeMenu *)p)->unk2BC8);
             if (r != 0) {
                 if (TalkLog_Get() != 0) {
                     TalkLog_SetEnabled(TalkLog_Get(), 0);
                 }
-                *(s32 *)(p + 0x2BB0) = r;
+                ((OfficeMenu *)p)->unk2BB0 = r;
                 if (r == 5) {
-                    YesNoWindow_SetText(*(void **)(p + 0x2BDC), Text_GetSeasonText(0x13, 0), 1, 1, 0x19);
-                    YesNoWindow_Open(*(void **)(p + 0x2BDC), 1, 1);
+                    YesNoWindow_SetText(*(void **)((u8 *)&((OfficeMenu *)p)->unk2BDC), Text_GetSeasonText(0x13, 0), 1, 1, 0x19);
+                    YesNoWindow_Open(*(void **)((u8 *)&((OfficeMenu *)p)->unk2BDC), 1, 1);
                     OfficeMenu_SetStep(p, 6);
                 } else {
                     Screen_SetState(p, 7);
@@ -543,12 +577,12 @@ extern void OfficeMenu_RefreshStadiumPanel(void *);
 void OfficeMenu_WaitForStadiumArt(u8 *arg0) {
     s32 v;
     if (Scene_AreFilesLoaded(Scene_GetManager()) != 0) {
-        if (*(s32 *)(arg0 + 0x2C08) != 0) {
-            v = OfficeStadiumPicture_GetStadiumFile(*(s32 *)(arg0 + 0x2C08));
+        if (((OfficeMenu *)arg0)->unk2C08 != 0) {
+            v = OfficeStadiumPicture_GetStadiumFile(((OfficeMenu *)arg0)->unk2C08);
             fn_1_DA87C(Scene_GetManager(), v);
         }
-        if (*(s32 *)(arg0 + 0x2C10) != -1) {
-            v = (s32)OfficeStadiumPicture_GetTierFile(*(s32 *)(arg0 + 0x2C10));
+        if (((OfficeMenu *)arg0)->unk2C10 != -1) {
+            v = (s32)OfficeStadiumPicture_GetTierFile(((OfficeMenu *)arg0)->unk2C10);
             fn_1_DA87C(Scene_GetManager(), v);
         }
         OfficeMenu_RefreshStadiumPanel(arg0);
@@ -567,22 +601,22 @@ void OfficeMenu_RefreshStadiumPanel(void *arg0) {
         u8 unkA;
         u8 unkB;
     } info;
-    info.unk0 = *(s32 *)((u8 *)arg0 + 0x2C0C);
-    info.unk4 = *(s32 *)((u8 *)arg0 + 0x2C04);
+    info.unk0 = ((OfficeMenu *)arg0)->unk2C0C;
+    info.unk4 = ((OfficeMenu *)arg0)->unk2C04;
     info.unk8 = SeasonTrophies_GetDivisionTitles() != 0;
     info.unk9 = SeasonTrophies_GetDivisionSeries() != 0;
     info.unkA = SeasonTrophies_GetPennants() != 0;
     info.unkB = SeasonTrophies_GetWorldSeries() != 0;
-    OfficeStadiumPicture_Draw(*(void **)((u8 *)arg0 + 0x2BC4), &info);
+    OfficeStadiumPicture_Draw(((OfficeMenu *)arg0)->unk2BC4, &info);
 }
 
 /* Changes the lower panel of the office menu. */
 void OfficeMenu_ChangePanel(void *arg0) {
-    s32 *p = (s32 *)((u8 *)arg0 + 0x2BF8);
-    if (*(s32 *)((u8 *)arg0 + 0x2BCC) == 0) {
+    s32 *p = (s32 *)((u8 *)&((OfficeMenu *)arg0)->unk2BF8);
+    if (*(s32 *)((u8 *)&((OfficeMenu *)arg0)->unk2BCC) == 0) {
         return;
     }
-    if (*(s32 *)((u8 *)arg0 + 0x2BE8) == 0x2C) {
+    if (((OfficeMenu *)arg0)->unk2BE8 == 0x2C) {
         if (*p == 0) {
             *p = 1;
         } else if (*p == 1) {
@@ -604,16 +638,16 @@ extern s32 OfficeDivisionStandings_GetPanel(void *);
 
 void OfficeMenu_ShowSelectedPanel(void *self) {
     u8 *arg0 = self;
-    s32 mode = *(s32 *)(arg0 + 0x2BF8);
+    s32 mode = ((OfficeMenu *)arg0)->unk2BF8;
     if (mode == 0) {
-        (*(struct VObj64C **)(arg0 + 0x2BD8))->vf10(0);
-        ((struct VObj64C *)OfficeDivisionStandings_GetPanel(*(void **)(arg0 + 0x2BCC)))->vf10(0);
+        (((struct VObj64C *)((OfficeMenu *)arg0)->unk2BD8))->vf10(0);
+        ((struct VObj64C *)OfficeDivisionStandings_GetPanel(((OfficeMenu *)arg0)->unk2BCC))->vf10(0);
     } else if (mode == 1) {
-        (*(struct VObj64C **)(arg0 + 0x2BD8))->vf10(0);
-        ((struct VObj64C *)OfficeDivisionStandings_GetPanel(*(void **)(arg0 + 0x2BCC)))->vf10(1);
+        (((struct VObj64C *)((OfficeMenu *)arg0)->unk2BD8))->vf10(0);
+        ((struct VObj64C *)OfficeDivisionStandings_GetPanel(((OfficeMenu *)arg0)->unk2BCC))->vf10(1);
     } else if (mode == 2) {
-        (*(struct VObj64C **)(arg0 + 0x2BD8))->vf10(1);
-        ((struct VObj64C *)OfficeDivisionStandings_GetPanel(*(void **)(arg0 + 0x2BCC)))->vf10(0);
+        (((struct VObj64C *)((OfficeMenu *)arg0)->unk2BD8))->vf10(1);
+        ((struct VObj64C *)OfficeDivisionStandings_GetPanel(((OfficeMenu *)arg0)->unk2BCC))->vf10(0);
     }
 }
 
@@ -627,13 +661,13 @@ s32 OfficeCalendarActionIcons_GetPanel(void *arg0) {
 
 /* Handles the first office confirmation and opens the follow-up prompt if needed. */
 void OfficeMenu_UpdateFirstExitPrompt(void *arg0) {
-    if (YesNoWindow_IsWaiting((void *)(*(s32 *)((u8 *)arg0 + 0x2BDC))) == 0) {
-        if (YesNoWindow_ReadAnswer((void *)(*(s32 *)((u8 *)arg0 + 0x2BDC))) != 0) {
-            *(s32 *)((u8 *)arg0 + 0x2BB0) = 0x124;
+    if (YesNoWindow_IsWaiting((void *)(((OfficeMenu *)arg0)->unk2BDC)) == 0) {
+        if (YesNoWindow_ReadAnswer((void *)(((OfficeMenu *)arg0)->unk2BDC)) != 0) {
+            ((OfficeMenu *)arg0)->unk2BB0 = 0x124;
             Screen_SetState(arg0, 7);
         } else {
-            YesNoWindow_SetText(*(void **)((u8 *)arg0 + 0x2BDC), Text_GetSeasonText(0x14, 0), 1, 0, 0x19);
-            YesNoWindow_Open(*(void **)((u8 *)arg0 + 0x2BDC), 1, 1);
+            YesNoWindow_SetText(*(void **)((u8 *)&((OfficeMenu *)arg0)->unk2BDC), Text_GetSeasonText(0x14, 0), 1, 0, 0x19);
+            YesNoWindow_Open(*(void **)((u8 *)&((OfficeMenu *)arg0)->unk2BDC), 1, 1);
             OfficeMenu_SetStep(arg0, 7);
         }
     }
@@ -641,9 +675,9 @@ void OfficeMenu_UpdateFirstExitPrompt(void *arg0) {
 
 /* Applies the answer to the office confirmation dialog. */
 void OfficeMenu_FinishOfficePrompt(u8 *arg0) {
-    if (YesNoWindow_IsWaiting((void *)(*(s32 *)(arg0 + 0x2BDC))) == 0) {
-        if (YesNoWindow_ReadAnswer((void *)(*(s32 *)(arg0 + 0x2BDC))) != 0) {
-            *(s32 *)(arg0 + 0x2BB0) = 5;
+    if (YesNoWindow_IsWaiting((void *)(((OfficeMenu *)arg0)->unk2BDC)) == 0) {
+        if (YesNoWindow_ReadAnswer((void *)(((OfficeMenu *)arg0)->unk2BDC)) != 0) {
+            ((OfficeMenu *)arg0)->unk2BB0 = 5;
             Screen_SetState(arg0, 7);
         } else {
             OfficeMenu_SetStep(arg0, 1);
@@ -682,24 +716,24 @@ void OfficeMenu_StartOfficePanelSlide(u8 *p) {
     if (p[0x2BF0] != 0) n = 2;
     Screen_GetTransitions(p);
     SlideGroup_Reset();
-    if (*(void **)(p + 0x2BC8) != 0) {
-        SlideGroup_Add(Screen_GetTransitions(p), OfficeActions_GetRootNode(*(u8 **)(p + 0x2BC8)));
-        ((s32 (*)())SlideGroup_Start)(Screen_GetTransitions(p), OfficeActions_GetRootNode(*(u8 **)(p + 0x2BC8)), n, 2, 1, 5);
+    if (((OfficeMenu *)p)->unk2BC8 != 0) {
+        SlideGroup_Add(Screen_GetTransitions(p), OfficeActions_GetRootNode(((u8 *)((OfficeMenu *)p)->unk2BC8)));
+        ((s32 (*)())SlideGroup_Start)(Screen_GetTransitions(p), OfficeActions_GetRootNode(((u8 *)((OfficeMenu *)p)->unk2BC8)), n, 2, 1, 5);
     }
-    if (*(void **)(p + 0x2BD4) != 0) {
-        SlideGroup_Add(Screen_GetTransitions(p), (void *)OfficeCalendarActionIcons_GetPanel(*(void **)(p + 0x2BD4)));
-        ((s32 (*)())SlideGroup_Start)(Screen_GetTransitions(p), (void *)OfficeCalendarActionIcons_GetPanel(*(void **)(p + 0x2BD4)), n, 2, 1, 5);
+    if (((OfficeMenu *)p)->unk2BD4 != 0) {
+        SlideGroup_Add(Screen_GetTransitions(p), (void *)OfficeCalendarActionIcons_GetPanel(((OfficeMenu *)p)->unk2BD4));
+        ((s32 (*)())SlideGroup_Start)(Screen_GetTransitions(p), (void *)OfficeCalendarActionIcons_GetPanel(((OfficeMenu *)p)->unk2BD4), n, 2, 1, 5);
     }
-    if (*(void **)(p + 0x2BCC) != 0) {
-        SlideGroup_Add(Screen_GetTransitions(p), (void *)OfficeDivisionStandings_GetPanel(*(void **)(p + 0x2BCC)));
-        ((s32 (*)())SlideGroup_Start)(Screen_GetTransitions(p), (void *)OfficeDivisionStandings_GetPanel(*(void **)(p + 0x2BCC)), n, 3, 1, 5);
+    if (((OfficeMenu *)p)->unk2BCC != 0) {
+        SlideGroup_Add(Screen_GetTransitions(p), (void *)OfficeDivisionStandings_GetPanel(((OfficeMenu *)p)->unk2BCC));
+        ((s32 (*)())SlideGroup_Start)(Screen_GetTransitions(p), (void *)OfficeDivisionStandings_GetPanel(((OfficeMenu *)p)->unk2BCC), n, 3, 1, 5);
     }
-    if (*(void **)(p + 0x2BD8) != 0) {
-        SlideGroup_Add(Screen_GetTransitions(p), *(void **)(p + 0x2BD8));
-        ((s32 (*)())SlideGroup_Start)(Screen_GetTransitions(p), *(void **)(p + 0x2BD8), n, 3, 1, 5);
+    if (((OfficeMenu *)p)->unk2BD8 != 0) {
+        SlideGroup_Add(Screen_GetTransitions(p), ((OfficeMenu *)p)->unk2BD8);
+        ((s32 (*)())SlideGroup_Start)(Screen_GetTransitions(p), ((OfficeMenu *)p)->unk2BD8, n, 3, 1, 5);
     }
-    OfficeBalloon_SetPictureSet(*(void **)(p + 0x2BBC), p[0x2BF0] != 0 ? 3 : 1);
-    TextWindow_SetVisible(*(void **)(p + 0x2BC0), p[0x2BF0] == 0);
+    OfficeBalloon_SetPictureSet(((OfficeMenu *)p)->unk2BBC, p[0x2BF0] != 0 ? 3 : 1);
+    TextWindow_SetVisible(((OfficeMenu *)p)->unk2BC0, p[0x2BF0] == 0);
     OfficeMenu_SetStep(p, 3);
 }
 
@@ -714,7 +748,7 @@ void OfficeMenu_FinishOfficePanelSlide(u8 *arg0) {
         } else {
             OfficeMenu_SetStep(arg0, 1);
             arg0[0x2BF0] = 1;
-            *(u32 *)(arg0 + 0x2BF4) = 0;
+            *(u32 *)((u8 *)&((OfficeMenu *)arg0)->unk2BF4) = 0;
         }
     }
 }
@@ -756,12 +790,12 @@ extern "C" void OfficeMenu_WaitToShowPanels(void *arg0) {
 #pragma cplusplus reset
 
 void OfficeMenu_ApplyPanelRequests(u8 *arg0) {
-    u32 a = *(u32 *)(arg0 + 0x2BA8);
-    u32 b = *(u32 *)(arg0 + 0x2BAC);
+    u32 a = ((OfficeMenu *)arg0)->unk2BA8;
+    u32 b = ((OfficeMenu *)arg0)->unk2BAC;
     OfficeMenu_ClearOfficePanels(arg0, b & ~a);
     OfficeMenu_RefreshOfficePanels(arg0, a & ~b);
-    *(u32 *)(arg0 + 0x2BAC) = *(u32 *)(arg0 + 0x2BA8);
-    *(u32 *)(arg0 + 0x2BA8) = 0;
+    ((OfficeMenu *)arg0)->unk2BAC = ((OfficeMenu *)arg0)->unk2BA8;
+    ((OfficeMenu *)arg0)->unk2BA8 = 0;
 }
 
 /* Clears the office information panels before changing them. */
@@ -779,23 +813,23 @@ void OfficeMenu_ClearOfficePanels(u8 *arg0, u32 arg1) {
 /* Fills office panels with standings, calendar and team information. */
 void OfficeMenu_RefreshOfficePanels(u8 *arg0, u32 arg1) {
     if (arg1 & 1) OfficeMenu_BuildDateDisplay(arg0);
-    if (arg1 & 2) OfficeMenu_RefreshDivisionStandings(arg0, *(s32 *)(arg0 + 0x2BE0), *(s32 *)(arg0 + 0x2BE4));
+    if (arg1 & 2) OfficeMenu_RefreshDivisionStandings(arg0, ((OfficeMenu *)arg0)->unk2BE0, ((OfficeMenu *)arg0)->unk2BE4);
     if (arg1 & 4) OfficeMenu_BuildCalendarPanel(arg0);
     if (arg1 & 8) OfficeMenu_BuildSecretary(arg0);
     if (arg1 & 0x10) OfficeMenu_BuildOfficeMessagePanel(arg0);
     if (arg1 & 0x80) OfficeMenu_UpdateCalendarActions(arg0);
-    if (arg1 & 0x20) OfficeMenu_BuildOfficeHeader(arg0, *(s32 *)(arg0 + 0x2BE0), *(s32 *)(arg0 + 0x2BE4));
+    if (arg1 & 0x20) OfficeMenu_BuildOfficeHeader(arg0, ((OfficeMenu *)arg0)->unk2BE0, ((OfficeMenu *)arg0)->unk2BE4);
     if (arg1 & 0x40) OfficeMenu_RefreshGameWeather(arg0);
 }
 
 /* Creates and positions the office date display. */
 void OfficeMenu_BuildDateDisplay(u8 *arg0) {
     char pos[16] __attribute__((aligned(16)));
-    if (*(void **)(arg0 + 0x2BC8) == 0) {
+    if (((OfficeMenu *)arg0)->unk2BC8 == 0) {
         Math_ClearVec4(pos);
         Layout_LoadPoint(pos, FILE_season_main, 0x4000010C);
-        *(s32 *)(arg0 + 0x2BC8) = OfficeActions_New(arg0, (int)Screen_GetLayer(arg0, 3));
-        Pane_SetPos(OfficeActions_GetRootNode((u8 *)*(s32 *)(arg0 + 0x2BC8)), pos);
+        *(s32 *)((u8 *)&((OfficeMenu *)arg0)->unk2BC8) = OfficeActions_New(arg0, (int)Screen_GetLayer(arg0, 3));
+        Pane_SetPos(OfficeActions_GetRootNode((u8 *)*(s32 *)((u8 *)&((OfficeMenu *)arg0)->unk2BC8)), pos);
     }
 }
 
@@ -808,9 +842,9 @@ extern void TextWindow_SetWaitMarkEnabled(void *, s32);
 
 /* Removes the office date display. */
 void OfficeMenu_RemoveDateDisplay(u8 *arg0) {
-    if (*(void **)(arg0 + 0x2BC8) != 0) {
-        Task_Kill(*(void **)(arg0 + 0x2BC8));
-        *(void **)(arg0 + 0x2BC8) = 0;
+    if (((OfficeMenu *)arg0)->unk2BC8 != 0) {
+        Task_Kill(((OfficeMenu *)arg0)->unk2BC8);
+        ((OfficeMenu *)arg0)->unk2BC8 = 0;
     }
 }
 
@@ -818,62 +852,62 @@ void OfficeMenu_RemoveDateDisplay(u8 *arg0) {
 void OfficeMenu_BuildCalendarPanel(u8 *arg0) {
     char pos[16] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
-    if (*(void **)(arg0 + 0x2BC4) == 0) {
+    if (((OfficeMenu *)arg0)->unk2BC4 == 0) {
         Screen_GetLayer(arg0, 1);
-        *(void **)(arg0 + 0x2BC4) = OfficeStadiumPicture_New();
+        ((OfficeMenu *)arg0)->unk2BC4 = OfficeStadiumPicture_New();
     }
     {
         Layout_LoadPoint(pos, FILE_season_main, 0x40000000 + 0x118);
-        Pane_SetRoot(*(void **)(arg0 + 0x2BC4), 0);
-        OfficeStadiumPicture_ShowCurrent(*(void **)(arg0 + 0x2BC4));
-        Pane_SetPos(*(void **)(arg0 + 0x2BC4), pos);
+        Pane_SetRoot(((OfficeMenu *)arg0)->unk2BC4, 0);
+        OfficeStadiumPicture_ShowCurrent(((OfficeMenu *)arg0)->unk2BC4);
+        Pane_SetPos(((OfficeMenu *)arg0)->unk2BC4, pos);
     }
 }
 
 #pragma cplusplus on
 /* Removes the supplemental office calendar panel. */
 extern "C" void OfficeMenu_RemoveCalendarPanel(u8 *arg0) {
-    if (*(Obj657618 **)(arg0 + 0x2BC4) != 0) {
-        delete *(Obj657618 **)(arg0 + 0x2BC4);
-        *(Obj657618 **)(arg0 + 0x2BC4) = 0;
+    if (((Obj657618 *)((OfficeMenu *)arg0)->unk2BC4) != 0) {
+        delete ((Obj657618 *)((OfficeMenu *)arg0)->unk2BC4);
+        *(Obj657618 **)((u8 *)&((OfficeMenu *)arg0)->unk2BC4) = 0;
     }
 }
 
 /* Puts the secretary in the office. */
 void OfficeMenu_BuildSecretary(u8 *arg0) {
-    if (*(void **)(arg0 + 0x2BB8) == 0) {
+    if (((OfficeMenu *)arg0)->unk2BB8 == 0) {
         Screen_GetLayer(arg0, 1);
-        *(void **)(arg0 + 0x2BB8) = SeasonCharacter_New();
+        ((OfficeMenu *)arg0)->unk2BB8 = SeasonCharacter_New();
     }
     {
-        Pane_SetRoot(*(void **)(arg0 + 0x2BB8), 0);
-        SeasonCharacter_SetKindAndFace(*(void **)(arg0 + 0x2BB8), 3, 0);
-        SeasonCharacter_SetPlace(*(void **)(arg0 + 0x2BB8), 1);
+        Pane_SetRoot(((OfficeMenu *)arg0)->unk2BB8, 0);
+        SeasonCharacter_SetKindAndFace(((OfficeMenu *)arg0)->unk2BB8, 3, 0);
+        SeasonCharacter_SetPlace(((OfficeMenu *)arg0)->unk2BB8, 1);
     }
 }
 
 /* Removes the office button guide. */
 extern "C" void OfficeMenu_RemoveSecretary(u8 *arg0) {
-    if (*(Obj657618 **)(arg0 + 0x2BB8) != 0) {
-        delete *(Obj657618 **)(arg0 + 0x2BB8);
-        *(Obj657618 **)(arg0 + 0x2BB8) = 0;
+    if (((Obj657618 *)((OfficeMenu *)arg0)->unk2BB8) != 0) {
+        delete ((Obj657618 *)((OfficeMenu *)arg0)->unk2BB8);
+        *(Obj657618 **)((u8 *)&((OfficeMenu *)arg0)->unk2BB8) = 0;
     }
 }
 
 /* Creates the office display for Season messages. */
 void OfficeMenu_BuildOfficeMessagePanel(u8 *arg0) {
-    if (*(void **)(arg0 + 0x2BBC) == 0) {
+    if (((OfficeMenu *)arg0)->unk2BBC == 0) {
         Screen_GetLayer(arg0, 1);
-        *(void **)(arg0 + 0x2BBC) = OfficeBalloon_New();
+        ((OfficeMenu *)arg0)->unk2BBC = OfficeBalloon_New();
     }
-    Pane_SetRoot(*(void **)(arg0 + 0x2BBC), 0);
-    if (*(void **)(arg0 + 0x2BC0) == 0) {
-        *(void **)(arg0 + 0x2BC0) = SeasonMessage_Add(arg0, (void *)Screen_GetLayer(arg0, 1), (void *)3, (void *)1, (void *)0);
+    Pane_SetRoot(((OfficeMenu *)arg0)->unk2BBC, 0);
+    if (((OfficeMenu *)arg0)->unk2BC0 == 0) {
+        ((OfficeMenu *)arg0)->unk2BC0 = SeasonMessage_Add(arg0, (void *)Screen_GetLayer(arg0, 1), (void *)3, (void *)1, (void *)0);
     }
     {
-        TextWindow_SetSpeed(*(void **)(arg0 + 0x2BC0), 0);
-        TextWindow_SetWaitMarkEnabled(*(void **)(arg0 + 0x2BC0), 0);
-        SpeechBalloon_SetMessage(*(void **)(arg0 + 0x2BBC), *(void **)(arg0 + 0x2BC0));
+        TextWindow_SetSpeed(((OfficeMenu *)arg0)->unk2BC0, 0);
+        TextWindow_SetWaitMarkEnabled(((OfficeMenu *)arg0)->unk2BC0, 0);
+        SpeechBalloon_SetMessage(((OfficeMenu *)arg0)->unk2BBC, ((OfficeMenu *)arg0)->unk2BC0);
     }
 }
 #pragma cplusplus reset
@@ -882,18 +916,18 @@ extern void *OfficeBalloon_New(void);
 
 /* Removes the schedule display from the office. */
 void OfficeMenu_RemoveScheduleDisplay(u8 *arg0) {
-    if (*(void **)(arg0 + 0x2BC0) != 0) {
-        Task_Kill(*(void **)(arg0 + 0x2BC0));
-        *(void **)(arg0 + 0x2BC0) = 0;
+    if (((OfficeMenu *)arg0)->unk2BC0 != 0) {
+        Task_Kill(((OfficeMenu *)arg0)->unk2BC0);
+        ((OfficeMenu *)arg0)->unk2BC0 = 0;
     }
 }
 
 /* Shows the explanation of the option under the cursor of the office menu. */
 void OfficeMenu_UpdateHelp(u8 *arg0) {
-    s32 v = (s32)OfficeActions_GetSelectedDestination(*(void **)(arg0 + 0x2BC8));
-    if (*(s32 *)(arg0 + 0x2C00) != v) {
-        TextWindow_SetText(*(void **)(arg0 + 0x2BC0), Text_GetSeasonText(0x15, v), 0x21, 1, 1);
-        *(s32 *)(arg0 + 0x2C00) = v;
+    s32 v = (s32)OfficeActions_GetSelectedDestination(((OfficeMenu *)arg0)->unk2BC8);
+    if (((OfficeMenu *)arg0)->unk2C00 != v) {
+        TextWindow_SetText(((OfficeMenu *)arg0)->unk2BC0, Text_GetSeasonText(0x15, v), 0x21, 1, 1);
+        ((OfficeMenu *)arg0)->unk2C00 = v;
     }
 }
 #pragma cplusplus on
@@ -935,15 +969,15 @@ extern "C" void OfficeMenu_RefreshDivisionStandings(u8 *arg0, s32 a, s32 b) {
     if (Season_IsPlayingTime(Season_GetCalendar())) {
         s32 *it;
         s32 n = Season_CountDivisionTeams((void *)a, b);
-        if (*(void **)(arg0 + 0x2BCC) == 0) {
+        if (((OfficeMenu *)arg0)->unk2BCC == 0) {
 
-            *(void **)(arg0 + 0x2BCC) = OfficeDivisionStandings_Create((void *)Screen_GetLayer(arg0, 2), (void *)a, (void *)n);
+            ((OfficeMenu *)arg0)->unk2BCC = OfficeDivisionStandings_Create((void *)Screen_GetLayer(arg0, 2), (void *)a, (void *)n);
         }
         V657890 v;
             Math_ClearVec4(&v);
             Layout_LoadPoint(&v, FILE_season_main, 0x40000110);
-            OfficeDivisionStandings_SetPanelPosition(*(void **)(arg0 + 0x2BCC), &v);
-            Pane_SetRoot(*(void **)(arg0 + 0x2BCC), 0);
+            OfficeDivisionStandings_SetPanelPosition(((OfficeMenu *)arg0)->unk2BCC, &v);
+            Pane_SetRoot(((OfficeMenu *)arg0)->unk2BCC, 0);
         s32 *list = (s32 *)Standings_GetDivisionRow((void *)((u8)Season_GetLastSeasonIndex(Season_GetCalendar())), a, b);
         it = list;
         for (u32 i = 0; i < (u32)n; it++, i++) {
@@ -968,9 +1002,9 @@ extern "C" void OfficeMenu_RefreshDivisionStandings(u8 *arg0, s32 a, s32 b) {
                 st.type = 0;
                 st.val = -1.0f;
             }
-            OfficeDivisionStandings_AddValue(*(void **)(arg0 + 0x2BCC), &st);
+            OfficeDivisionStandings_AddValue(((OfficeMenu *)arg0)->unk2BCC, &st);
         }
-        OfficeDivisionStandings_RefreshRows(*(void **)(arg0 + 0x2BCC));
+        OfficeDivisionStandings_RefreshRows(((OfficeMenu *)arg0)->unk2BCC);
     }
 }
 #pragma cplusplus reset
@@ -985,9 +1019,9 @@ s32 OfficeMenu_InitDivisionStandingRow(s32 arg0) {
 #pragma cplusplus on
 /* Removes the division standings from the office. */
 extern "C" void OfficeMenu_RemoveDivisionStandings(u8 *arg0) {
-    if (*(Obj657618 **)(arg0 + 0x2BCC) != 0) {
-        delete *(Obj657618 **)(arg0 + 0x2BCC);
-        *(Obj657618 **)(arg0 + 0x2BCC) = 0;
+    if (((Obj657618 *)((OfficeMenu *)arg0)->unk2BCC) != 0) {
+        delete ((Obj657618 *)((OfficeMenu *)arg0)->unk2BCC);
+        *(Obj657618 **)((u8 *)&((OfficeMenu *)arg0)->unk2BCC) = 0;
     }
 }
 #pragma cplusplus reset
@@ -996,22 +1030,22 @@ extern void *OfficeHeader_Create(void);
 
 /* Creates and refreshes the club information at the top of the office. */
 void OfficeMenu_BuildOfficeHeader(u8 *arg0) {
-    if (*(void **)(arg0 + 0x2BD0) == 0) {
+    if (((OfficeMenu *)arg0)->unk2BD0 == 0) {
         Screen_GetLayer(arg0, 0xC);
-        *(void **)(arg0 + 0x2BD0) = OfficeHeader_Create();
+        ((OfficeMenu *)arg0)->unk2BD0 = OfficeHeader_Create();
     }
     {
-        Pane_SetRoot(*(void **)(arg0 + 0x2BD0), 0);
-        OfficeHeader_Refresh(*(void **)(arg0 + 0x2BD0));
+        Pane_SetRoot(((OfficeMenu *)arg0)->unk2BD0, 0);
+        OfficeHeader_Refresh(((OfficeMenu *)arg0)->unk2BD0);
     }
 }
 
 #pragma cplusplus on
 /* Removes the office header. */
 extern "C" void OfficeMenu_RemoveHeader(u8 *arg0) {
-    if (*(Obj657618 **)(arg0 + 0x2BD0) != 0) {
-        delete *(Obj657618 **)(arg0 + 0x2BD0);
-        *(Obj657618 **)(arg0 + 0x2BD0) = 0;
+    if (((Obj657618 *)((OfficeMenu *)arg0)->unk2BD0) != 0) {
+        delete ((Obj657618 *)((OfficeMenu *)arg0)->unk2BD0);
+        *(Obj657618 **)((u8 *)&((OfficeMenu *)arg0)->unk2BD0) = 0;
     }
 }
 extern "C" s32 Season_IsPeriodStart(void *, s32, s32);
@@ -1030,69 +1064,69 @@ extern "C" s32 Season_GetNextDay(void *, s32);
 extern "C" void OfficeMenu_UpdateCalendarActions(u8 *arg0) {
     Vec657C18 pos;
     s32 id;
-    if (*(void **)(arg0 + 0x2BD4) != 0) {
+    if (((OfficeMenu *)arg0)->unk2BD4 != 0) {
     } else {
-        *(void **)(arg0 + 0x2BD4) = OfficeCalendarActionIcons_Create((void *)Screen_GetLayer(arg0, 1), 4);
+        ((OfficeMenu *)arg0)->unk2BD4 = OfficeCalendarActionIcons_Create((void *)Screen_GetLayer(arg0, 1), 4);
     }
-    Pane_SetRoot(*(void **)(arg0 + 0x2BD4), 0);
+    Pane_SetRoot(((OfficeMenu *)arg0)->unk2BD4, 0);
     Math_ClearVec4(&pos);
     Layout_LoadPoint(&pos, FILE_season_main, 0x40000000 + 0xE8);
-    OfficeCalendarActionIcons_SetPanelPosition(*(void **)(arg0 + 0x2BD4), &pos);
+    OfficeCalendarActionIcons_SetPanelPosition(((OfficeMenu *)arg0)->unk2BD4, &pos);
     id = Season_GetToday();
     switch (Season_GetPhaseAt(Season_GetCalendar(), id)) {
     case 0:
-        OfficeCalendarActionIcons_AddAction(*(void **)(arg0 + 0x2BD4), 1);
+        OfficeCalendarActionIcons_AddAction(((OfficeMenu *)arg0)->unk2BD4, 1);
         break;
     case 2:
     case 3:
     case 4:
-        OfficeCalendarActionIcons_AddAction(*(void **)(arg0 + 0x2BD4), 2);
+        OfficeCalendarActionIcons_AddAction(((OfficeMenu *)arg0)->unk2BD4, 2);
         break;
     case 6:
         if (SeasonOptions_IsImprovementOn() != 0) {
-            OfficeCalendarActionIcons_AddAction(*(void **)(arg0 + 0x2BD4), 3);
+            OfficeCalendarActionIcons_AddAction(((OfficeMenu *)arg0)->unk2BD4, 3);
         }
         break;
     case 7:
-        OfficeCalendarActionIcons_AddAction(*(void **)(arg0 + 0x2BD4), 0);
+        OfficeCalendarActionIcons_AddAction(((OfficeMenu *)arg0)->unk2BD4, 0);
         break;
     }
     if (Season_IsInPeriod(Season_GetCalendar(), 0xC, id) != 0) {
-        OfficeCalendarActionIcons_AddAction(*(void **)(arg0 + 0x2BD4), 5);
+        OfficeCalendarActionIcons_AddAction(((OfficeMenu *)arg0)->unk2BD4, 5);
     }
     if (Season_IsInPeriod(Season_GetCalendar(), 0xD, id) != 0 && SeasonOptions_AreFreeAgentsOn() != 0) {
-        OfficeCalendarActionIcons_AddAction(*(void **)(arg0 + 0x2BD4), 4);
+        OfficeCalendarActionIcons_AddAction(((OfficeMenu *)arg0)->unk2BD4, 4);
     }
     if (((s32 (*)(s32, s32, s32))Season_IsRuleDay)((s32)(Season_GetCalendar()), (s32)(0), (s32)(id)) != 0 && Draft_WasHeld() == 0 && SeasonOptions_IsDraftOn() != 0) {
-        OfficeCalendarActionIcons_AddAction(*(void **)(arg0 + 0x2BD4), 6);
+        OfficeCalendarActionIcons_AddAction(((OfficeMenu *)arg0)->unk2BD4, 6);
     }
     if (((s32 (*)(s32, s32, s32))Season_IsRuleDay)((s32)(Season_GetCalendar()), (s32)(1), (s32)(id)) != 0) {
-        OfficeCalendarActionIcons_AddAction(*(void **)(arg0 + 0x2BD4), 7);
+        OfficeCalendarActionIcons_AddAction(((OfficeMenu *)arg0)->unk2BD4, 7);
     }
     if (TradeOffer_IsUserPending() != 0) {
-        OfficeCalendarActionIcons_AddAction(*(void **)(arg0 + 0x2BD4), 8);
+        OfficeCalendarActionIcons_AddAction(((OfficeMenu *)arg0)->unk2BD4, 8);
     }
     if (TradeOffer_HasAnyToUser() != 0) {
-        OfficeCalendarActionIcons_AddAction(*(void **)(arg0 + 0x2BD4), 9);
+        OfficeCalendarActionIcons_AddAction(((OfficeMenu *)arg0)->unk2BD4, 9);
     }
     if (Season_IsLastDayOfAugust(Season_GetCalendar()) != 0) {
-        OfficeCalendarActionIcons_AddAction(*(void **)(arg0 + 0x2BD4), 0xB);
+        OfficeCalendarActionIcons_AddAction(((OfficeMenu *)arg0)->unk2BD4, 0xB);
     }
     if (Season_IsSeptember(Season_GetCalendar()) != 0) {
-        OfficeCalendarActionIcons_AddAction(*(void **)(arg0 + 0x2BD4), 0xA);
+        OfficeCalendarActionIcons_AddAction(((OfficeMenu *)arg0)->unk2BD4, 0xA);
     }
     id = Season_GetToday();
     id = Season_GetNextDay(Season_GetCalendar(), id);
     if (Season_IsPeriodStart((void *)Season_GetCalendar(), 0, id) != 0) {
-        OfficeCalendarActionIcons_AddAction(*(void **)(arg0 + 0x2BD4), 0xC);
+        OfficeCalendarActionIcons_AddAction(((OfficeMenu *)arg0)->unk2BD4, 0xC);
     }
 }
 
 /* Removes the office calendar action icons. */
 extern "C" void OfficeMenu_RemoveCalendarActions(u8 *arg0) {
-    if (*(Obj657618 **)(arg0 + 0x2BD4) != 0) {
-        delete *(Obj657618 **)(arg0 + 0x2BD4);
-        *(Obj657618 **)(arg0 + 0x2BD4) = 0;
+    if (((Obj657618 *)((OfficeMenu *)arg0)->unk2BD4) != 0) {
+        delete ((Obj657618 *)((OfficeMenu *)arg0)->unk2BD4);
+        *(Obj657618 **)((u8 *)&((OfficeMenu *)arg0)->unk2BD4) = 0;
     }
 }
 
@@ -1101,19 +1135,19 @@ void OfficeMenu_RefreshGameWeather(u8 *arg0) {
     s32 info[3] __attribute__((aligned(16)));
     f32 pos[2] __attribute__((aligned(16)));
     OfficeMenu_InitGameWeatherInfo(info);
-    info[0] = *(s32 *)(arg0 + 0x2BE8);
+    info[0] = ((OfficeMenu *)arg0)->unk2BE8;
     if (info[0] != 0x2C) {
         s32 q = Season_GetToday();
-        info[1] = (s32)Schedule_GetWeather((void *)q, *(s32 *)(arg0 + 0x2BE8));
-        info[2] = (s32)Schedule_GetTeamStartTime(q, *(s32 *)(arg0 + 0x2BE8));
+        info[1] = (s32)Schedule_GetWeather((void *)q, ((OfficeMenu *)arg0)->unk2BE8);
+        info[2] = (s32)Schedule_GetTeamStartTime(q, ((OfficeMenu *)arg0)->unk2BE8);
     }
-    if (*(s32 *)(arg0 + 0x2BD8) == 0) {
-        *(void **)(arg0 + 0x2BD8) = OfficeGameWeather_New((void *)Screen_GetLayer(arg0, 2), info);
+    if (*(s32 *)((u8 *)&((OfficeMenu *)arg0)->unk2BD8) == 0) {
+        ((OfficeMenu *)arg0)->unk2BD8 = OfficeGameWeather_New((void *)Screen_GetLayer(arg0, 2), info);
     }
-    Pane_SetRoot(*(void **)(arg0 + 0x2BD8), 0);
+    Pane_SetRoot(((OfficeMenu *)arg0)->unk2BD8, 0);
     Math_ClearVec4(pos);
     Layout_LoadPoint(pos, FILE_season_main, 0x40000114);
-    Pane_SetPos(*(void **)(arg0 + 0x2BD8), pos);
+    Pane_SetPos(((OfficeMenu *)arg0)->unk2BD8, pos);
 }
 #pragma cplusplus reset
 
@@ -1127,9 +1161,9 @@ void OfficeMenu_InitGameWeatherInfo(s32 *arg0) {
 #pragma cplusplus on
 /* Removes the game weather and start time display. */
 extern "C" void OfficeMenu_RemoveGameWeather(u8 *arg0) {
-    if (*(Obj657618 **)(arg0 + 0x2BD8) != 0) {
-        delete *(Obj657618 **)(arg0 + 0x2BD8);
-        *(Obj657618 **)(arg0 + 0x2BD8) = 0;
+    if (((Obj657618 *)((OfficeMenu *)arg0)->unk2BD8) != 0) {
+        delete ((Obj657618 *)((OfficeMenu *)arg0)->unk2BD8);
+        *(Obj657618 **)((u8 *)&((OfficeMenu *)arg0)->unk2BD8) = 0;
     }
 }
 

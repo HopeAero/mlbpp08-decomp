@@ -56,12 +56,19 @@ extern "C" void *ControllerPrompt_New(void *arg0) {
 }
 #pragma cplusplus reset
 
+typedef struct ControllerPrompt {
+    /* 0000 */ u8 pad0[0xE0];
+    /* 00E0 */ u8 objE0[0xE0];
+    /* 01C0 */ u8 obj1C0[0x100];
+    /* 02C0 */ u8 obj2C0[0x100];
+    /* 03C0 */ u8 obj3C0[0x4];
+} ControllerPrompt;
 void *ControllerPrompt_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Picture_Destroy(arg0 + 0x3c0, -1);
-        Picture_Destroy(arg0 + 0x2c0, -1);
-        Picture_Destroy(arg0 + 0x1c0, -1);
-        Pane_Destroy(arg0 + 0xe0, -1);
+        Picture_Destroy(((ControllerPrompt *)arg0)->obj3C0, -1);
+        Picture_Destroy(((ControllerPrompt *)arg0)->obj2C0, -1);
+        Picture_Destroy(((ControllerPrompt *)arg0)->obj1C0, -1);
+        Pane_Destroy(((ControllerPrompt *)arg0)->objE0, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -71,9 +78,9 @@ void *ControllerPrompt_Destroy(u8 *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" void ControllerPrompt_Show(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s16 *pos;
-    ((VObj1A1D54 *)(arg0 + 0x1c0))->vf10(0);
-    ((VObj1A1D54 *)(arg0 + 0x2c0))->vf10(0);
-    ((VObj1A1D54 *)(arg0 + 0x3c0))->vf10(0);
+    ((VObj1A1D54 *)(((ControllerPrompt *)arg0)->obj1C0))->vf10(0);
+    ((VObj1A1D54 *)(((ControllerPrompt *)arg0)->obj2C0))->vf10(0);
+    ((VObj1A1D54 *)(((ControllerPrompt *)arg0)->obj3C0))->vf10(0);
     if (arg2 == 6) {
         arg2 = 0;
     }
@@ -91,7 +98,7 @@ extern "C" void ControllerPrompt_Show(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s3
         Picture_Load(arg0 + 0x2c0, FILE_env_remocon, lbl_1_data_3F6C8[arg3][arg2]);
     }
     pos = Layout_GetPlace(FILE_env_remocon, lbl_1_data_3F738[arg4]);
-    Pane_SetPosXY(arg0 + 0xe0, (f32)pos[0], (f32)pos[1]);
+    Pane_SetPosXY(((ControllerPrompt *)arg0)->objE0, (f32)pos[0], (f32)pos[1]);
 }
 #pragma cplusplus reset
 

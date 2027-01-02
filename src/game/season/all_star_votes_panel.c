@@ -705,6 +705,23 @@ typedef void (Obj5E2E7C::*Obj5E2E7CFn)();
 
 #pragma scheduling reset
 
+typedef struct AllStarVotesPanel {
+    /* 0000 */ u8 pad0[0x19C];
+    /* 019C */ u8 obj19C[0x38];
+    /* 01D4 */ u8 obj1D4[0x38];
+    /* 020C */ u8 obj20C[0x4];
+    /* 0210 */ u8 obj210[0x10];
+    /* 0220 */ u8 obj220[0x50];
+    /* 0270 */ u8 obj270[0x414];
+    /* 0684 */ s32 unk684;
+    /* 0688 */ s16 unk688;
+    /* 068A */ s16 unk68A;
+    /* 068C */ s32 unk68C;
+    /* 0690 */ s32 unk690;
+    /* 0694 */ s32 unk694;
+    /* 0698 */ s32 unk698;
+    /* 069C */ s32 unk69C;
+} AllStarVotesPanel;
 extern void EventPanel_Create(void *);
 extern void PanelHolder_Init(void *, s32);
 extern void NumberTextHolder_InitNull(s32 *);
@@ -715,12 +732,12 @@ extern void *lbl_1_data_1520D8[];
 void *AllStarVotesPanel_Create(void *arg0, void *arg1, void *arg2) {
     EventPanel_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_1520D8);
-    __construct_array((u8 *)arg0 + 0x19C, PlayerRowHolder_InitNull, PlayerRowHolder_Destroy, 4, 0xE);
-    __construct_array((u8 *)arg0 + 0x1D4, NumberTextHolder_InitNull, NumberTextHolder_Destroy, 4, 0xE);
-    PanelHolder_Init((u8 *)arg0 + 0x20C, 0);
-    __construct_array((u8 *)arg0 + 0x210, PanelHolder_InitNull, PanelHolder_Destroy, 4, 4);
-    __construct_array((u8 *)arg0 + 0x220, ComposedPictureHolder_InitNull, ComposedPictureHolder_Destroy, 4, 4);
-    __construct_array((u8 *)arg0 + 0x270, Picture_Create, Picture_Destroy, 0x100, 4);
+    __construct_array(((AllStarVotesPanel *)arg0)->obj19C, PlayerRowHolder_InitNull, PlayerRowHolder_Destroy, 4, 0xE);
+    __construct_array(((AllStarVotesPanel *)arg0)->obj1D4, NumberTextHolder_InitNull, NumberTextHolder_Destroy, 4, 0xE);
+    PanelHolder_Init(((AllStarVotesPanel *)arg0)->obj20C, 0);
+    __construct_array(((AllStarVotesPanel *)arg0)->obj210, PanelHolder_InitNull, PanelHolder_Destroy, 4, 4);
+    __construct_array(((AllStarVotesPanel *)arg0)->obj220, ComposedPictureHolder_InitNull, ComposedPictureHolder_Destroy, 4, 4);
+    __construct_array(((AllStarVotesPanel *)arg0)->obj270, Picture_Create, Picture_Destroy, 0x100, 4);
     return arg0;
 }
 
@@ -730,12 +747,12 @@ extern void *NumberTextHolder_Destroy(void *, s32);
 extern void EventPanel_Destroy();
 void *AllStarVotesPanel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        __destroy_arr((u8 *)arg0 + 0x270, Picture_Destroy, 0x100, 4);
-        __destroy_arr((u8 *)arg0 + 0x220, ComposedPictureHolder_Destroy, 4, 4);
-        __destroy_arr((u8 *)arg0 + 0x210, PanelHolder_Destroy, 4, 4);
-        PanelHolder_Destroy((u8 *)arg0 + 0x20C, -1);
-        __destroy_arr((u8 *)arg0 + 0x1D4, NumberTextHolder_Destroy, 4, 0xE);
-        __destroy_arr((u8 *)arg0 + 0x19C, PlayerRowHolder_Destroy, 4, 0xE);
+        __destroy_arr(((AllStarVotesPanel *)arg0)->obj270, Picture_Destroy, 0x100, 4);
+        __destroy_arr(((AllStarVotesPanel *)arg0)->obj220, ComposedPictureHolder_Destroy, 4, 4);
+        __destroy_arr(((AllStarVotesPanel *)arg0)->obj210, PanelHolder_Destroy, 4, 4);
+        PanelHolder_Destroy(((AllStarVotesPanel *)arg0)->obj20C, -1);
+        __destroy_arr(((AllStarVotesPanel *)arg0)->obj1D4, NumberTextHolder_Destroy, 4, 0xE);
+        __destroy_arr(((AllStarVotesPanel *)arg0)->obj19C, PlayerRowHolder_Destroy, 4, 0xE);
         EventPanel_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -895,13 +912,13 @@ void AllStarVotesPanel_ShowPage(u8 *self)
     i = 0;
     for (j = 0; j < 4; j++) {
         n = j + TalkPanel_GetPage(self) * 4;
-        if (*(s32 *)(self + 0x68C) > n) {
+        if (((AllStarVotesPanel *)self)->unk68C > n) {
             if (n == 5) {
-                { void *o = (void *)PanelHolder_Access(self + 0x210 + j * 4); p5E3D94(o, *(s32 *)(self + 0x698), *(s32 *)(self + 0x69C)); }
+                { void *o = (void *)PanelHolder_Access(self + 0x210 + j * 4); p5E3D94(o, ((AllStarVotesPanel *)self)->unk698, ((AllStarVotesPanel *)self)->unk69C); }
                 SurfBuilder_AddGroup(ComposedPictureHolder_Get(self + 0x220 + j * 4), FILE_season_event_allstar_fun, 0x400015C4);
                 SurfBuilder_AddGroup(ComposedPictureHolder_Get(self + 0x220 + j * 4), FILE_season_event_allstar_fun, 0x40001760);
             } else {
-                { void *o = (void *)PanelHolder_Access(self + 0x210 + j * 4); p5E3D94(o, *(s32 *)(self + 0x690), *(s32 *)(self + 0x694)); }
+                { void *o = (void *)PanelHolder_Access(self + 0x210 + j * 4); p5E3D94(o, ((AllStarVotesPanel *)self)->unk690, ((AllStarVotesPanel *)self)->unk694); }
                 SurfBuilder_AddGroup(ComposedPictureHolder_Get(self + 0x220 + j * 4), FILE_season_event_allstar_fun, 0x40000CF4);
                 SurfBuilder_AddGroup(ComposedPictureHolder_Get(self + 0x220 + j * 4), FILE_season_event_allstar_fun, 0x4000102C);
             }
@@ -918,12 +935,12 @@ void AllStarVotesPanel_ShowPage(u8 *self)
                 u8 *p = (u8 *)AllStar_GetCandidate(x, n, s + 1);
                 Screen_AttachNode((void *)PlayerRowHolder_Get(self + 0x19C + i * 4), (void *)PanelHolder_Get(self + 0x210 + j * 4));
                 Pane_SetRoot((void *)PlayerRowHolder_Get(self + 0x19C + i * 4), 0);
-                ((void (*)(s32, f32, f32))Pane_SetPosXY)(PlayerRowHolder_Get(self + 0x19C + i * 4), (*(f32 *)lbl_1_rodata_3D828), s * *(s32 *)(self + 0x684));
+                ((void (*)(s32, f32, f32))Pane_SetPosXY)(PlayerRowHolder_Get(self + 0x19C + i * 4), (*(f32 *)lbl_1_rodata_3D828), s * ((AllStarVotesPanel *)self)->unk684);
                 PlayerNameCard_ShowRecord(PlayerRowHolder_Get(self + 0x19C + i * 4), p);
                 s5E3D94((void *)PlayerRowHolder_Get(self + 0x19C + i * 4), 1);
                 Screen_AttachNode((void *)NumberTextHolder_Access(self + 0x1D4 + i * 4), (void *)PanelHolder_Get(self + 0x210 + j * 4));
                 Pane_SetRoot((void *)NumberTextHolder_Access(self + 0x1D4 + i * 4), 0);
-                ((void (*)(s32, f32, f32))Pane_SetPosXY)(NumberTextHolder_Access(self + 0x1D4 + i * 4), *(s16 *)(self + 0x688), *(s16 *)(self + 0x68A) + s * *(s32 *)(self + 0x684));
+                ((void (*)(s32, f32, f32))Pane_SetPosXY)(NumberTextHolder_Access(self + 0x1D4 + i * 4), ((AllStarVotesPanel *)self)->unk688, ((AllStarVotesPanel *)self)->unk68A + s * ((AllStarVotesPanel *)self)->unk684);
                 NumberText_SetValue(NumberTextHolder_Access(self + 0x1D4 + i * 4), *(s32 *)(p + 0x28), 1, 0);
                 s5E3D94((void *)NumberTextHolder_Access(self + 0x1D4 + i * 4), 1);
             }

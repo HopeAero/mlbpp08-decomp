@@ -935,10 +935,15 @@ extern "C" void *LifeTalkFace_New(void *arg0) {
     return p;
 }
 
+typedef struct LifeTalkFace {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ void *unkDC;
+    /* 00E0 */ u8 objE0[0x4];
+} LifeTalkFace;
 extern "C" void *LifeTalkFace_Destroy(S4D89B0 *arg0, s32 arg1) {
     if (arg0 != 0) {
         Unk4D8918 *o;
-        Picture_Destroy((u8 *)arg0 + 0xE0, -1);
+        Picture_Destroy(((LifeTalkFace *)arg0)->objE0, -1);
         if (&arg0->obj != 0 && (o = arg0->obj) != 0 && o != 0) {
             o->vf08(1);
         }
@@ -952,16 +957,16 @@ extern "C" void LifeTalkFace_Build(u8 *arg0) {
     Unk4D8918 *obj;
     Unk4D8918 *old;
     ((void (*)(void *, s32))Pane_SetRoot)(arg0, 0);
-    Screen_AttachNode(arg0 + 0xE0, (void *)arg0);
+    Screen_AttachNode(((LifeTalkFace *)arg0)->objE0, (void *)arg0);
     ((void (*)(void *, s32))Pane_SetRoot)(arg0 + 0xE0, 0);
     obj = (Unk4D8918 *)SurfBuilder_Create(0x40);
-    old = *(Unk4D8918 **)(arg0 + 0xDC);
+    old = ((Unk4D8918 *)((LifeTalkFace *)arg0)->unkDC);
     if (old != 0 && old != obj) {
         if (old != 0) {
             old->vf08(1);
         }
     }
-    *(Unk4D8918 **)(arg0 + 0xDC) = obj;
+    *(Unk4D8918 **)((u8 *)&((LifeTalkFace *)arg0)->unkDC) = obj;
 }
 
 #pragma cplusplus on
@@ -977,36 +982,41 @@ extern "C" void LifeTalkFace_SetPicture(u8 *arg0, s32 arg1, s32 arg2) {
     if (arg1 == 30) {
         row = lbl_1_data_140BE0[Life_GetFamilyMember(Life_GetSpouse() - 100)[0x1C]];
         if (row[arg2] != 0) {
-            SurfBuilder_AddGroup(*(void **)(arg0 + 0xDC), FILE_mylife_talk_chara, row[arg2]);
+            SurfBuilder_AddGroup(((LifeTalkFace *)arg0)->unkDC, FILE_mylife_talk_chara, row[arg2]);
         } else if (row[0] != 0) {
-            SurfBuilder_AddGroup(*(void **)(arg0 + 0xDC), FILE_mylife_talk_chara, row[0]);
+            SurfBuilder_AddGroup(((LifeTalkFace *)arg0)->unkDC, FILE_mylife_talk_chara, row[0]);
         } else {
             return;
         }
     } else {
         row = ((s32 (*)[5])lbl_1_data_140948)[arg1];
         if (row[arg2] != 0) {
-            SurfBuilder_AddGroup(*(void **)(arg0 + 0xDC), FILE_mylife_talk_chara, row[arg2]);
+            SurfBuilder_AddGroup(((LifeTalkFace *)arg0)->unkDC, FILE_mylife_talk_chara, row[arg2]);
         } else if (row[0] != 0) {
-            SurfBuilder_AddGroup(*(void **)(arg0 + 0xDC), FILE_mylife_talk_chara, row[0]);
+            SurfBuilder_AddGroup(((LifeTalkFace *)arg0)->unkDC, FILE_mylife_talk_chara, row[0]);
         } else {
             return;
         }
     }
-    Picture_SetData(arg0 + 0xE0, SurfBuilder_Build(*(void **)(arg0 + 0xDC), 1));
+    Picture_SetData(((LifeTalkFace *)arg0)->objE0, SurfBuilder_Build(*(void **)(arg0 + 0xDC), 1));
 }
 #pragma cplusplus reset
 
+typedef struct LifeGoalLine {
+    /* 0000 */ u8 pad0[0x100];
+    /* 0100 */ u8 obj100[0xE8];
+    /* 01E8 */ Unk4D8918 *unk1E8;
+} LifeGoalLine;
 extern "C" void *LifeGoalLine_Destroy(void *arg0, s32 arg1) {
     extern void *lbl_1_data_140D54[];
     if (arg0 != 0) {
-        Unk4D8918 *obj = *(Unk4D8918 **)((u8 *)arg0 + 0x1E8);
+        Unk4D8918 *obj = ((LifeGoalLine *)arg0)->unk1E8;
         *(void **)arg0 = ((u8 *)lbl_1_data_140D54);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((u8 *)arg0 + 0x1E8) = 0;
+            *(void **)((u8 *)&((LifeGoalLine *)arg0)->unk1E8) = 0;
         }
-        Pane_Destroy((u8 *)arg0 + 0x100, -1);
+        Pane_Destroy(((LifeGoalLine *)arg0)->obj100, -1);
         Picture_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1274,7 +1284,7 @@ s32 LifeGoal_Has(s32, u32);
 void LifeGoalEntry_SetToday(Unk4D9E20 *);
 
 void LifeGoalLine_SetPos(u8 *arg0, void *arg1) {
-    Pane_SetPos(arg0 + 0x100);
+    Pane_SetPos(((LifeGoalLine *)arg0)->obj100);
 }
 
 /* Tells if a team has already won the World Series. */

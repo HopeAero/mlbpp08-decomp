@@ -559,13 +559,26 @@ void LeagueMode_WaitLoad(LeagueMode *self) {
     self->isBusy = 0;
 }
 
+typedef struct LeagueMatchCard {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ s32 unkDC;
+    /* 00E0 */ void *unkE0;
+    /* 00E4 */ s32 unkE4;
+    /* 00E8 */ s32 unkE8;
+    /* 00EC */ void *unkEC;
+    /* 00F0 */ u8 padF0[0x4];
+    /* 00F4 */ void *unkF4;
+    /* 00F8 */ void *unkF8;
+    /* 00FC */ u8 objFC[0x8];
+    /* 0104 */ u8 obj104[0x4];
+} LeagueMatchCard;
 void *LeagueMatchCard_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = lbl_1_data_12A270;
-    *(s32 *)((u8 *)arg0 + 0xDC) = -1;
-    *(s32 *)((u8 *)arg0 + 0xE0) = 0;
-    *(s32 *)((u8 *)arg0 + 0xE4) = 0;
-    *(s32 *)((u8 *)arg0 + 0xE8) = 0;
+    ((LeagueMatchCard *)arg0)->unkDC = -1;
+    *(s32 *)((u8 *)&((LeagueMatchCard *)arg0)->unkE0) = 0;
+    ((LeagueMatchCard *)arg0)->unkE4 = 0;
+    ((LeagueMatchCard *)arg0)->unkE8 = 0;
     return arg0;
 }
 
@@ -579,12 +592,12 @@ extern "C" void *LeagueMatchCard_Destroy(void *arg0, s32 arg1) {
     u8 *self = (u8 *)arg0;
     if (arg0 != 0) {
         *(void **)self = lbl_1_data_12A270;
-        Obj3979C4 *p = *(Obj3979C4 **)(self + 0xE0);
+        Obj3979C4 *p = ((Obj3979C4 *)((LeagueMatchCard *)self)->unkE0);
         if (p != 0) {
             if (p != 0) {
                 p->v08(1);
             }
-            *(void **)(self + 0xE0) = 0;
+            ((LeagueMatchCard *)self)->unkE0 = 0;
         }
         for (i = 0, off = 0; i < 2; i++, off += 4) {
             Obj3979C4 *q = *(Obj3979C4 **)(self + off + 0xE4);
@@ -608,9 +621,9 @@ class Obj397B14 { public: virtual void vf08(); virtual void vf0C(); virtual void
 extern "C" void LeagueMatchCard_BuildLayers(void *arg0) {
     void **p;
     int i;
-    *(void **)((u8 *)arg0 + 0xE0) = Node_AddChild(arg0);
-    Pane_SetRoot(*(void **)((u8 *)arg0 + 0xE0), 0);
-    p = (void **)((u8 *)arg0 + 0xE4);
+    ((LeagueMatchCard *)arg0)->unkE0 = Node_AddChild(arg0);
+    Pane_SetRoot(((LeagueMatchCard *)arg0)->unkE0, 0);
+    p = (void **)((u8 *)&((LeagueMatchCard *)arg0)->unkE4);
     for (i = 0; i < 2; i++) {
         *p = Node_AddChild(arg0);
         Pane_SetRoot(*p, 0);
@@ -621,9 +634,9 @@ extern "C" void LeagueMatchCard_BuildLayers(void *arg0) {
 extern "C" void LeagueMatchCard_SetState(void *arg0, s32 arg1) {
     u8 *p = (u8 *)arg0;
     s32 i;
-    *(s32 *)((u8 *)arg0 + 0xDC) = arg1;
+    ((LeagueMatchCard *)arg0)->unkDC = arg1;
     for (i = 0; i < 2; i++) {
-        Obj397B14 *o = *(Obj397B14 **)(p + 0xE4);
+        Obj397B14 *o = *(Obj397B14 **)((u8 *)&((LeagueMatchCard *)p)->unkE4);
         if (i == LeagueMatchCard_GetState(arg0)) {
             o->vf10(1);
         } else {
@@ -631,31 +644,31 @@ extern "C" void LeagueMatchCard_SetState(void *arg0, s32 arg1) {
         }
         p += 4;
     }
-    StretchBar_SetPalette(*(void **)((u8 *)arg0 + 0xEC), FILE_league_com, lbl_1_data_12A170[LeagueMatchCard_GetState(arg0)]);
+    StretchBar_SetPalette(((LeagueMatchCard *)arg0)->unkEC, FILE_league_com, lbl_1_data_12A170[LeagueMatchCard_GetState(arg0)]);
 }
 
 #pragma opt_common_subs reset
 #pragma cplusplus reset
 
 s32 LeagueMatchCard_GetState(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xDC);
+    return ((LeagueMatchCard *)arg0)->unkDC;
 }
 
 extern void StandingsNumber_StyleEqualValue(void *);
 extern void Node_SetColor(void *, void *);
 void LeagueMatchCard_SetScore(u8 *arg0, s32 arg1, s32 arg2) {
-    NumberText_SetValue((void *)(((s32 *)(arg0 + 0xF4))[arg1]), arg2, 1, 0);
+    NumberText_SetValue((void *)(((s32 *)((u8 *)&((LeagueMatchCard *)arg0)->unkF4))[arg1]), arg2, 1, 0);
 }
 
 void LeagueMatchCard_SetWinner(u8 *arg0, s32 arg1) {
     void *a;
     void *b;
     if (arg1 == 0) {
-        a = *(void **)(arg0 + 0xF4);
-        b = *(void **)(arg0 + 0xF8);
+        a = ((LeagueMatchCard *)arg0)->unkF4;
+        b = ((LeagueMatchCard *)arg0)->unkF8;
     } else {
-        a = *(void **)(arg0 + 0xF8);
-        b = *(void **)(arg0 + 0xF4);
+        a = ((LeagueMatchCard *)arg0)->unkF8;
+        b = ((LeagueMatchCard *)arg0)->unkF4;
     }
     NumberText_SetColor(a, 3);
     NumberText_SetColor(b, 1);
@@ -677,9 +690,9 @@ void StandingsNumber_StyleEqualValue(void *arg0) {
 
 extern u8 lbl_1_data_12A22C[];
 void LeagueMatchCard_SetTeam(void *arg0, s32 arg1, s32 arg2) {
-    LeagueTeamNamePlate_SetBackByIndex(((void **)((u8 *)arg0 + 0xFC))[arg1], arg2);
-    LeagueTeamNamePlate_SetTeam(((void **)((u8 *)arg0 + 0xFC))[arg1], arg2);
-    SeasonTeamCell_SetTeam(((void **)((u8 *)arg0 + 0x104))[arg1], arg2, 2, 0);
+    LeagueTeamNamePlate_SetBackByIndex(((void **)(((LeagueMatchCard *)arg0)->objFC))[arg1], arg2);
+    LeagueTeamNamePlate_SetTeam(((void **)(((LeagueMatchCard *)arg0)->objFC))[arg1], arg2);
+    SeasonTeamCell_SetTeam(((void **)(((LeagueMatchCard *)arg0)->obj104))[arg1], arg2, 2, 0);
 }
 
 #pragma cplusplus on

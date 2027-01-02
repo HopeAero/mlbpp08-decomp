@@ -408,6 +408,12 @@ extern "C" void *SeasonEnergyBar_New(void *arg0) {
     return obj;
 }
 
+typedef struct SeasonEnergyBar {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ V571C28 *unkDC;
+    /* 00E0 */ V571C28 *unkE0;
+    /* 00E4 */ f32 unkE4;
+} SeasonEnergyBar;
 #pragma dont_inline on
 extern "C" void SeasonEnergyBar_Build(u8 *arg0) {
     extern void *Picture_AddFromFile(void *, s32, u32, s32);
@@ -423,28 +429,28 @@ extern "C" void SeasonEnergyBar_Build(u8 *arg0) {
     vec[0] = 0.0f;
     vec[3] = 1.0f;
     n = (V571C28 *)Picture_AddFromFile(arg0, FILE_season_common, lbl_1_data_14A608, 0);
-    old = *(V571C28 **)(arg0 + 0xDC);
+    old = ((SeasonEnergyBar *)arg0)->unkDC;
     if (old != 0 && old != n && old != 0) {
         old->vf08(1);
     }
-    *(V571C28 **)(arg0 + 0xDC) = n;
+    ((SeasonEnergyBar *)arg0)->unkDC = n;
     Pane_SetRoot(n, 0);
     n = (V571C28 *)Picture_AddFromFile(arg0, FILE_season_common, s_571C28_1[1], 0);
-    old = *(V571C28 **)(arg0 + 0xE0);
+    old = ((SeasonEnergyBar *)arg0)->unkE0;
     if (old != 0 && old != n && old != 0) {
         old->vf08(1);
     }
-    *(V571C28 **)(arg0 + 0xE0) = n;
+    ((SeasonEnergyBar *)arg0)->unkE0 = n;
     Pane_SetRoot(n, 0);
-    p = *(void **)(arg0 + 0xE0);
+    p = ((void *)((SeasonEnergyBar *)arg0)->unkE0);
     SeasonLayout_GetPicturePosition(buf, (void *)FILE_season_common, s_571C28_2);
     Pane_SetPos(p, buf);
-    *(f32 *)(arg0 + 0xE4) = (f32)SeasonTuning_GetValue(0, 0);
+    ((SeasonEnergyBar *)arg0)->unkE4 = (f32)SeasonTuning_GetValue(0, 0);
 }
 #pragma dont_inline reset
 
 extern "C" void SeasonEnergyBar_SetEnergy(void *arg0, s32 arg1) {
-    Pane_SetScaleX(M2C_FIELD(arg0, void **, 0xE0), (M2C_FIELD(arg0, f32 *, 0xE4) - (f32)arg1) / M2C_FIELD(arg0, f32 *, 0xE4));
+    Pane_SetScaleX(((void *)((SeasonEnergyBar *)arg0)->unkE0), (((SeasonEnergyBar *)arg0)->unkE4 - (f32)arg1) / ((SeasonEnergyBar *)arg0)->unkE4);
 }
 
 #pragma cplusplus on

@@ -298,6 +298,21 @@ extern "C" void *LifeAbilityPlate_New(void *arg0) {
     return p;
 }
 
+typedef struct LifeAbilityPlate {
+    /* 0000 */ u8 pad0[0x6D2];
+    /* 06D2 */ u8 obj6D2[0x1];
+    /* 06D3 */ u8 obj6D3[0x2];
+    /* 06D5 */ u8 obj6D5[0x1];
+    /* 06D6 */ u8 obj6D6[0xA];
+    /* 06E0 */ u8 obj6E0[0x1C0];
+    /* 08A0 */ u8 obj8A0[0x100];
+    /* 09A0 */ u8 obj9A0[0x100];
+    /* 0AA0 */ u8 objAA0[0x100];
+    /* 0BA0 */ u8 objBA0[0x10C];
+    /* 0CAC */ void *unkCAC;
+    /* 0CB0 */ u8 padCB0[0x2];
+    /* 0CB2 */ u8 unkCB2;
+} LifeAbilityPlate;
 extern "C" void __construct_array(void *, void *, void *, s32, s32);
 extern "C" void *lbl_1_data_13EFCC[];
 extern "C" void *LifeAbilityPlate_Create(void *arg0) {
@@ -307,12 +322,12 @@ extern "C" void *LifeAbilityPlate_Create(void *arg0) {
     s32 i;
     AbilityPlate_Create(self);
     *(void **)self = ((u8 *)lbl_1_data_13EFCC);
-    __construct_array(self + 0x6E0, (void *)Pane_Create, (void *)Pane_Destroy, 0xE0, 2);
-    Picture_Create(self + 0x8A0);
-    Picture_Create(self + 0x9A0);
-    Picture_Create(self + 0xAA0);
-    Picture_Create(self + 0xBA0);
-    *(s32 *)(self + 0xCAC) = 0;
+    __construct_array(((LifeAbilityPlate *)self)->obj6E0, (void *)Pane_Create, (void *)Pane_Destroy, 0xE0, 2);
+    Picture_Create(((LifeAbilityPlate *)self)->obj8A0);
+    Picture_Create(((LifeAbilityPlate *)self)->obj9A0);
+    Picture_Create(((LifeAbilityPlate *)self)->objAA0);
+    Picture_Create(((LifeAbilityPlate *)self)->objBA0);
+    *(s32 *)((u8 *)&((LifeAbilityPlate *)self)->unkCAC) = 0;
     self[0xCB0] = 0;
     self[0xCB1] = 0;
     self[0xCB2] = 0;
@@ -330,17 +345,17 @@ extern "C" void *LifeAbilityPlate_Create(void *arg0) {
 extern "C" void AbilityPlate_Destroy(void *, s32);
 extern "C" void *LifeAbilityPlate_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VObj4D7978 *obj = *(VObj4D7978 **)((char *)arg0 + 0xCAC);
+        VObj4D7978 *obj = ((VObj4D7978 *)((LifeAbilityPlate *)arg0)->unkCAC);
         *(void **)arg0 = ((u8 *)lbl_1_data_13EFCC);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(VObj4D7978 **)((char *)arg0 + 0xCAC) = 0;
+            *(VObj4D7978 **)((u8 *)&((LifeAbilityPlate *)arg0)->unkCAC) = 0;
         }
-        Picture_Destroy((char *)arg0 + 0xBA0, -1);
-        Picture_Destroy((char *)arg0 + 0xAA0, -1);
-        Picture_Destroy((char *)arg0 + 0x9A0, -1);
-        Picture_Destroy((char *)arg0 + 0x8A0, -1);
-        __destroy_arr((char *)arg0 + 0x6E0, (void *)Pane_Destroy, 0xE0, 2);
+        Picture_Destroy(((LifeAbilityPlate *)arg0)->objBA0, -1);
+        Picture_Destroy(((LifeAbilityPlate *)arg0)->objAA0, -1);
+        Picture_Destroy(((LifeAbilityPlate *)arg0)->obj9A0, -1);
+        Picture_Destroy(((LifeAbilityPlate *)arg0)->obj8A0, -1);
+        __destroy_arr(((LifeAbilityPlate *)arg0)->obj6E0, (void *)Pane_Destroy, 0xE0, 2);
         AbilityPlate_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -444,13 +459,13 @@ void LifeAbilityPlate_ShowSpecial(u8 *self, u32 kind, u32 team, u8 b, s32 c) {
     }
     AbilityPlate_Show(self, type, team, b, 0);
     if (c != 0 && self[0xcb2] == 0) {
-        *(void **)(self + 0xcac) = SeasonChangeGauge_New(self, 2);
-        ((void (*)(void *, s32))Pane_SetRoot)(*(void **)(self + 0xcac), 0);
-        ((void (*)(void *, f32, f32))Pane_SetPosXY)(*(void **)(self + 0xcac),
+        ((LifeAbilityPlate *)self)->unkCAC = SeasonChangeGauge_New(self, 2);
+        ((void (*)(void *, s32))Pane_SetRoot)(((LifeAbilityPlate *)self)->unkCAC, 0);
+        ((void (*)(void *, f32, f32))Pane_SetPosXY)(((LifeAbilityPlate *)self)->unkCAC,
             (f32)SeasonLayout_GetMarkerWidthByPair(FILE_mylife_ability_ability, markPlace),
                 (f32)SeasonLayout_GetMarkerHeightByPair(FILE_mylife_ability_ability, markPlace));
-        SeasonGauge_SetWidthByPictures(*(void **)(self + 0xcac), FILE_mylife_ability_ability, markPicture);
-        ((void (*)(void *, f32))SeasonGauge_SetValue)(*(void **)(self + 0xcac), 0.0f);
+        SeasonGauge_SetWidthByPictures(((LifeAbilityPlate *)self)->unkCAC, FILE_mylife_ability_ability, markPicture);
+        ((void (*)(void *, f32))SeasonGauge_SetValue)(((LifeAbilityPlate *)self)->unkCAC, 0.0f);
         self[0xcb2] = 1;
     }
     self[0x6d3] = kind;
@@ -460,7 +475,7 @@ void LifeAbilityPlate_ShowSpecial(u8 *self, u32 kind, u32 team, u8 b, s32 c) {
 }
 
 void LifeAbilityPlate_SetSpecialLevel(void *arg0, s32 arg1) {
-    LifeAbilityPlate_ShowSpecial(arg0, *((u8 *)arg0 + 0x6D3), arg1, *((u8 *)arg0 + 0x6D5), *((u8 *)arg0 + 0x6D6));
+    LifeAbilityPlate_ShowSpecial(arg0, *(((LifeAbilityPlate *)arg0)->obj6D3), arg1, *(((LifeAbilityPlate *)arg0)->obj6D5), *(((LifeAbilityPlate *)arg0)->obj6D6));
 }
 #pragma cplusplus on
 extern "C" void Picture_SetPalettes(void *, void *);
@@ -542,51 +557,51 @@ extern "C" void LifeAbilityPlate_ShowPitch(Skill4CE938 *self, u8 kind, u8 a, s32
 #pragma cplusplus reset
 
 void LifeAbilityPlate_SetPitchLevel(void *arg0, s32 arg1) {
-    LifeAbilityPlate_ShowPitch(arg0, *((u8 *)arg0 + 0x6D3), *((u8 *)arg0 + 0x6D2), arg1, *((u8 *)arg0 + 0x6D6));
+    LifeAbilityPlate_ShowPitch(arg0, *(((LifeAbilityPlate *)arg0)->obj6D3), *(((LifeAbilityPlate *)arg0)->obj6D2), arg1, *(((LifeAbilityPlate *)arg0)->obj6D6));
 }
 
 #pragma cplusplus on
 extern "C" void LifeAbilityPlate_ShowGauge(void *arg0, u8 arg1) {
-    if (*((u8 *)arg0 + 0xCB2) != 0) {
-        (*(Obj4CCFCC **)((u8 *)arg0 + 0xCAC))->vf10();
+    if (*((u8 *)&((LifeAbilityPlate *)arg0)->unkCB2) != 0) {
+        (((Obj4CCFCC *)((LifeAbilityPlate *)arg0)->unkCAC))->vf10();
     }
 }
 #pragma cplusplus reset
 void LifeAbilityPlate_SetGauge(void* arg0) {
-    if (*((u8*)arg0 + 0xCB2) == 0) {
+    if (*((u8 *)&((LifeAbilityPlate *)arg0)->unkCB2) == 0) {
         return;
     }
-    SeasonGauge_SetValue(*(void**)((u8*)arg0 + 0xCAC));
+    SeasonGauge_SetValue(((LifeAbilityPlate *)arg0)->unkCAC);
 }
 
 void LifeAbilityPlate_SetGaugeChange(void *arg0, s32 arg1, f32 arg2, f32 arg3) {
     void SeasonChangeGauge_SetChange(void *);
-    if (M2C_FIELD(arg0, u8 *, 0xCB2) != 0) {
-        SeasonChangeGauge_SetChange(M2C_FIELD(arg0, void **, 0xCAC));
+    if (((LifeAbilityPlate *)arg0)->unkCB2 != 0) {
+        SeasonChangeGauge_SetChange(((LifeAbilityPlate *)arg0)->unkCAC);
     }
 }
 void LifeAbilityPlate_StartGauge(void* arg0) {
-    if (*((u8*)arg0 + 0xCB2) != 0) {
-        SeasonChangeGauge_StartChange(*(void**)((u8*)arg0 + 0xCAC));
+    if (*((u8 *)&((LifeAbilityPlate *)arg0)->unkCB2) != 0) {
+        SeasonChangeGauge_StartChange(((LifeAbilityPlate *)arg0)->unkCAC);
     }
 }
 
 void LifeAbilityPlate_PauseGauge(void* arg0) {
-    if (*((u8*)arg0 + 0xCB2) != 0) {
-        SeasonChangeGauge_Pause(*(void**)((u8*)arg0 + 0xCAC));
+    if (*((u8 *)&((LifeAbilityPlate *)arg0)->unkCB2) != 0) {
+        SeasonChangeGauge_Pause(((LifeAbilityPlate *)arg0)->unkCAC);
     }
 }
 
 void LifeAbilityPlate_ResumeGauge(void *arg0) {
-    if (*((u8 *)arg0 + 0xCB2) == 0) {
+    if (*((u8 *)&((LifeAbilityPlate *)arg0)->unkCB2) == 0) {
         return;
     }
-    SeasonChangeGauge_Resume(*(void **)((u8 *)arg0 + 0xCAC));
+    SeasonChangeGauge_Resume(((LifeAbilityPlate *)arg0)->unkCAC);
 }
 
 s32 LifeAbilityPlate_IsGaugeDone(void* arg0) {
-    if (*((u8*)arg0 + 0xCB2) != 0) {
-        return SeasonChangeGauge_IsIdle(*(void**)((u8*)arg0 + 0xCAC));
+    if (*((u8 *)&((LifeAbilityPlate *)arg0)->unkCB2) != 0) {
+        return SeasonChangeGauge_IsIdle(((LifeAbilityPlate *)arg0)->unkCAC);
     }
     return 0;
 }

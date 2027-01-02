@@ -78,6 +78,34 @@ extern void* gSuccessResume[];
 /* Gives the screen of the story in progress if it is open. */
 void* SuccessResume_Get(void) { return gSuccessResume[0]; }
 
+typedef struct SuccessResume {
+    /* 0000 */ u8 pad0[0x35];
+    /* 0035 */ s8 unk35;
+    /* 0036 */ u8 pad36[0x2];
+    /* 0038 */ void *unk38;
+    /* 003C */ s8 unk3C;
+    /* 003D */ u8 pad3D[0x1];
+    /* 003E */ s8 unk3E;
+    /* 003F */ u8 pad3F[0xAD];
+    /* 00EC */ void *unkEC;
+    /* 00F0 */ s32 unkF0;
+    /* 00F4 */ s32 unkF4;
+    /* 00F8 */ void *unkF8;
+    /* 00FC */ void *unkFC;
+    /* 0100 */ void *unk100;
+    /* 0104 */ s32 unk104;
+    /* 0108 */ void *unk108;
+    /* 010C */ u8 pad10C[0x10];
+    /* 011C */ u8 obj11C[0x1];
+    /* 011D */ u8 obj11D[0x1];
+    /* 011E */ u8 obj11E[0x2];
+    /* 0120 */ s32 unk120;
+    /* 0124 */ s32 unk124;
+    /* 0128 */ void *unk128;
+    /* 012C */ u8 pad12C[0x2];
+    /* 012E */ s16 unk12E;
+    /* 0130 */ s16 unk130;
+} SuccessResume;
 #pragma cplusplus on
 /* Prepares the screen of the story in progress. */
 extern "C" void *SuccessResume_Create(Obj1EA *arg0, void *arg1) {
@@ -88,12 +116,12 @@ extern "C" void *SuccessResume_Create(Obj1EA *arg0, void *arg1) {
     extern void SuccessResume_Init(void *);
     SuccessBlinkWindow_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_4B130);
-    *(void **)((u8 *)arg0 + 0xEC) = arg1;
-    *(s32 *)((u8 *)arg0 + 0xF0) = 0;
-    *((u8 *)arg0 + 0x11D) = 0;
-    *(s32 *)((u8 *)arg0 + 0x120) = 2;
+    ((SuccessResume *)arg0)->unkEC = arg1;
+    ((SuccessResume *)arg0)->unkF0 = 0;
+    *(((SuccessResume *)arg0)->obj11D) = 0;
+    ((SuccessResume *)arg0)->unk120 = 2;
     *(s32 *)lbl_1_bss_94DC = 3;
-    *((u8 *)arg0 + 0x11E) = 0;
+    *(((SuccessResume *)arg0)->obj11E) = 0;
     ((F138 *)(lbl_1_bss_BA58 + 0x138))->b6 = 0;
     SuccessResume_Init(arg0);
     arg0->vf1C(0);
@@ -117,8 +145,8 @@ void *SuccessResume_Destroy(void *arg0, int arg1) {
 extern "C" void SuccessResume_ForgetChild(void *arg0, void *arg1) {
     extern void Task_GetCaller(void);
     if (fn_1_B84E0(arg1) == 4) {
-        if (((void *(*)(void))Task_GetCaller)() == *(void **)((u8 *)arg0 + 0xF0)) {
-            *(void **)((u8 *)arg0 + 0xF0) = 0;
+        if (((void *(*)(void))Task_GetCaller)() == *(void **)((u8 *)&((SuccessResume *)arg0)->unkF0)) {
+            *(void **)((u8 *)&((SuccessResume *)arg0)->unkF0) = 0;
         }
     }
     UpdateTask_OnMessage(arg0, arg1);
@@ -132,7 +160,7 @@ extern "C" void SuccessResume_Update(void *arg0) {
     extern int SuccessResume_UpdateUse(Obj1EA *);
     extern int SuccessResume_WaitExit(void *);
     extern int SuccessResume_Finish(void *);
-    switch (*(s8 *)((u8 *)arg0 + 0x35)) {
+    switch (((SuccessResume *)arg0)->unk35) {
     case 0:
         if ((u32)SuccessResume_LoadFiles(arg0) == 1) ((V1DF354 *)arg0)->vf1C(1);
         break;
@@ -280,10 +308,10 @@ s32 SuccessResume_Accept(u8 *arg0) {
     s32 next;
 
     Sound_Post(0x1001);
-    if (*(s8 *)(arg0 + 0x3C)) {
-        if (*(s32 *)(arg0 + 0x120) == 2) {
+    if (((SuccessResume *)arg0)->unk3C) {
+        if (((SuccessResume *)arg0)->unk120 == 2) {
             next = 3;
-        } else if (*(s32 *)(arg0 + 0x120) == 3) {
+        } else if (((SuccessResume *)arg0)->unk120 == 3) {
             next = 2;
         } else {
             *(s32 *)lbl_1_bss_94DC = 3;
@@ -293,7 +321,7 @@ s32 SuccessResume_Accept(u8 *arg0) {
         return 0;
     }
 
-    switch (*(s32 *)(arg0 + 0x120)) {
+    switch (((SuccessResume *)arg0)->unk120) {
     case 2:
         *(s32 *)lbl_1_bss_94DC = 0;
         break;
@@ -316,10 +344,10 @@ extern "C" void SuccessResume_DrawQuestion(u8 *);
 /* Changes the question of the screen. */
 #pragma function_align reset
 s32 SuccessResume_SetQuestion(void *arg0, s32 arg1) {
-    if (*(s32 *)((u8 *)arg0 + 0x120) == arg1) {
+    if (((SuccessResume *)arg0)->unk120 == arg1) {
         return 0;
     }
-    *(s32 *)((u8 *)arg0 + 0x120) = arg1;
+    ((SuccessResume *)arg0)->unk120 = arg1;
     SuccessResume_DrawQuestion((u8 *)arg0);
     return 1;
 }
@@ -490,28 +518,28 @@ extern "C" void SuccessResume_DrawQuestion(u8 *);
 /* Builds the screen: status panel, gauge, question and buttons. */
 extern "C" void SuccessResume_Build(void *arg0) {
     u8 *self = (u8 *)arg0;
-    *(void **)(self + 0xF4) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroupAt((void *)(*(s32 *)(self + 0xF4)), FILE_ScsFLoad, 0x400006C8, 1, 1);
-    *(void **)(self + 0xFC) = Picture_AddFromImage(*(void **)(self + 0xEC), (void *)SurfBuilder_Build((void *)(*(s32 *)(self + 0xF4)), 1), 0);
-    Pane_SetRoot(*(void **)(self + 0xFC), 1);
-    *(self + 0x11C) = 0;
-    *(s32 *)(self + 0xF0) = (s32)SuccessStatusPanel_Get();
-    if (*(s32 *)(self + 0xF0) == 0) {
-        *(s32 *)(self + 0xF0) = (s32)SuccessStatusPanel_Open(self);
-        *(self + 0x11C) = 1;
+    *(void **)((u8 *)&((SuccessResume *)self)->unkF4) = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroupAt((void *)(((SuccessResume *)self)->unkF4), FILE_ScsFLoad, 0x400006C8, 1, 1);
+    ((SuccessResume *)self)->unkFC = Picture_AddFromImage(((SuccessResume *)self)->unkEC, (void *)SurfBuilder_Build((void *)(((SuccessResume *)self)->unkF4), 1), 0);
+    Pane_SetRoot(((SuccessResume *)self)->unkFC, 1);
+    *(((SuccessResume *)self)->obj11C) = 0;
+    ((SuccessResume *)self)->unkF0 = (s32)SuccessStatusPanel_Get();
+    if (((SuccessResume *)self)->unkF0 == 0) {
+        ((SuccessResume *)self)->unkF0 = (s32)SuccessStatusPanel_Open(self);
+        *(((SuccessResume *)self)->obj11C) = 1;
     }
-    if (*(s32 *)(self + 0xF0) != 0) {
-        SuccessStatusPanel_ShowAtOnce((u8 *)(*(s32 *)(self + 0xF0)));
-        SuccessStatusPanel_SetHeight((u8 *)(*(s32 *)(self + 0xF0)), 0x100);
+    if (((SuccessResume *)self)->unkF0 != 0) {
+        SuccessStatusPanel_ShowAtOnce((u8 *)(((SuccessResume *)self)->unkF0));
+        SuccessStatusPanel_SetHeight((u8 *)(((SuccessResume *)self)->unkF0), 0x100);
     }
     SuccessResume_BuildGauge(self);
-    *(void **)(self + 0x100) = Picture_AddEmpty(*(void **)(self + 0xEC));
-    Pane_SetRoot(*(void **)(self + 0x100), 1);
-    *(void **)(self + 0xF8) = SurfBuilder_Create(0x40);
-    SuccessWindow_DrawPictureList(*(void **)(self + 0x100), *(s32 *)(self + 0xF8), FILE_ScsFLoad, ((u8 *)lbl_1_data_4B188));
-    *(void **)(self + 0x108) = Picture_AddEmpty(*(void **)(self + 0x100));
+    ((SuccessResume *)self)->unk100 = Picture_AddEmpty(((SuccessResume *)self)->unkEC);
+    Pane_SetRoot(((SuccessResume *)self)->unk100, 1);
+    ((SuccessResume *)self)->unkF8 = SurfBuilder_Create(0x40);
+    SuccessWindow_DrawPictureList(((SuccessResume *)self)->unk100, *(s32 *)((u8 *)&((SuccessResume *)self)->unkF8), FILE_ScsFLoad, ((u8 *)lbl_1_data_4B188));
+    ((SuccessResume *)self)->unk108 = Picture_AddEmpty(((SuccessResume *)self)->unk100);
     SuccessResume_DrawQuestion(self);
-    ((VObj1E4734 *)self)->vf20(*(void **)(self + 0x100), 1);
+    ((VObj1E4734 *)self)->vf20(((SuccessResume *)self)->unk100, 1);
 }
 
 /* Draws the question and its two answers. */
@@ -519,29 +547,29 @@ extern "C" void SuccessResume_DrawQuestion(u8 *arg0) {
     extern s32 lbl_1_data_4B200[];
     s32 i;
     s32 idx;
-    if (*(s32 *)(arg0 + 0xFC) != 0) {
-        Obj1F01B0 *obj = *(Obj1F01B0 **)(arg0 + 0x104);
+    if (*(s32 *)((u8 *)&((SuccessResume *)arg0)->unkFC) != 0) {
+        Obj1F01B0 *obj = *(Obj1F01B0 **)((u8 *)&((SuccessResume *)arg0)->unk104);
         if (obj != 0) {
             delete obj;
-            *(Obj1F01B0 **)(arg0 + 0x104) = 0;
+            *(Obj1F01B0 **)((u8 *)&((SuccessResume *)arg0)->unk104) = 0;
         }
-        *(void **)(arg0 + 0x104) = SurfBuilder_Create(0x40);
+        *(void **)((u8 *)&((SuccessResume *)arg0)->unk104) = SurfBuilder_Create(0x40);
         idx = -1;
-        if (*(s32 *)(arg0 + 0x120) == 2) {
+        if (((SuccessResume *)arg0)->unk120 == 2) {
             idx = 0;
-        } else if (*(s32 *)(arg0 + 0x120) == 3) {
+        } else if (((SuccessResume *)arg0)->unk120 == 3) {
             idx = 1;
-        } else if (*(s32 *)(arg0 + 0x120) == 4) {
+        } else if (((SuccessResume *)arg0)->unk120 == 4) {
             idx = 2;
         }
         if (idx >= 0) {
-            SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + 0x104)), FILE_ScsFLoad, lbl_1_data_4B200[idx], 1, 1);
+            SurfBuilder_AddFromFileAt((void *)(((SuccessResume *)arg0)->unk104), FILE_ScsFLoad, lbl_1_data_4B200[idx], 1, 1);
         }
         for (i = 0; i < 2; i++) {
             s16 *p = Layout_GetPlace(FILE_ScsFLoad, i != 0 ? 0x40000098 : 0x40000090);
-            SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + 0x104)), FILE_ScsFLoad, lbl_1_data_4B200[i + 5], p[0], p[1]);
+            SurfBuilder_AddFromFileAt((void *)(((SuccessResume *)arg0)->unk104), FILE_ScsFLoad, lbl_1_data_4B200[i + 5], p[0], p[1]);
         }
-        Picture_SetData(*(void **)(arg0 + 0x108), (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)(arg0 + 0x104)), 1)));
+        Picture_SetData(((SuccessResume *)arg0)->unk108, (void *)((s32)SurfBuilder_Build((void *)(((SuccessResume *)arg0)->unk104), 1)));
     }
 }
 extern u32 lbl_1_data_4B220[];
@@ -609,30 +637,30 @@ void SuccessResume_DrawCursor(u8 *arg0) {
     extern s32 lbl_1_data_4B200[];
     s16 *p;
     s32 x;
-    Picture_Load(*(void **)(arg0 + 0x38), FILE_ScsFLoad, lbl_1_data_4B200[*(s8 *)(arg0 + 0x3E) + 3]);
-    p = Layout_GetPlace(FILE_ScsFLoad, *(s8 *)(arg0 + 0x3C) != 0 ? 0x40000094 : 0x4000008C);
+    Picture_Load(((SuccessResume *)arg0)->unk38, FILE_ScsFLoad, lbl_1_data_4B200[((SuccessResume *)arg0)->unk3E + 3]);
+    p = Layout_GetPlace(FILE_ScsFLoad, ((SuccessResume *)arg0)->unk3C != 0 ? 0x40000094 : 0x4000008C);
     x = p[0];
     x += 0x10;
-    if (*(s8 *)(arg0 + 0x3C) != 0) {
+    if (((SuccessResume *)arg0)->unk3C != 0) {
         x += 4;
     }
-    Pane_SetPosXY(*(void **)(arg0 + 0x38), (f32)x, (f32)p[1]);
+    Pane_SetPosXY(((SuccessResume *)arg0)->unk38, (f32)x, (f32)p[1]);
 }
 
 /* Builds the date of the story in progress. */
 void SuccessResume_BuildDate(u8 *arg0) {
     arg0[0x12C] = 1;
-    *(s16 *)(arg0 + 0x130) = 0x94;
-    *(s16 *)(arg0 + 0x12E) = 0x94;
-    *(void **)(arg0 + 0x128) = Picture_AddEmpty(*(void **)(arg0 + 0xEC));
-    Pane_SetRoot(*(void **)(arg0 + 0x128), 1);
+    ((SuccessResume *)arg0)->unk130 = 0x94;
+    ((SuccessResume *)arg0)->unk12E = 0x94;
+    ((SuccessResume *)arg0)->unk128 = Picture_AddEmpty(((SuccessResume *)arg0)->unkEC);
+    Pane_SetRoot(((SuccessResume *)arg0)->unk128, 1);
     SuccessResume_DrawDate(arg0);
 }
 
 #pragma cplusplus on
 /* Starts taking the date away. */
 extern "C" void SuccessResume_StartDateExit(u8 *arg0) {
-    Obj1EBD04 *p = *(Obj1EBD04 **)(arg0 + 0x128);
+    Obj1EBD04 *p = ((Obj1EBD04 *)((SuccessResume *)arg0)->unk128);
     if (p == 0) {
         return;
     }
@@ -680,7 +708,7 @@ extern "C" void SuccessResume_DrawDate(void *arg0) {
 /* Draws one picture of the date at its place. */
 void SuccessResume_DrawDatePicture(u8 *arg0, s32 arg1, s32 arg2) {
     s16 *p = Layout_GetPlace(FILE_ScsFLoad, ((s32 *)((u8 *)lbl_1_data_4B2E8))[arg2]);
-    SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + 0x124)), FILE_ScsFLoad, ((s32 *)((u8 *)lbl_1_data_4B270))[arg1], p[0], p[1]);
+    SurfBuilder_AddFromFileAt((void *)(((SuccessResume *)arg0)->unk124), FILE_ScsFLoad, ((s32 *)((u8 *)lbl_1_data_4B270))[arg1], p[0], p[1]);
 }
 
 #pragma cplusplus on
@@ -729,7 +757,7 @@ extern "C" s32 SuccessResume_UpdateDate(u8 *p) {
 
 /* Sets where the date is or where it must go. */
 void SuccessResume_SetDateHeight(u8 *arg0, s32 arg1, s32 arg2) {
-    void *obj = *(void **)(arg0 + 0x128);
+    void *obj = ((SuccessResume *)arg0)->unk128;
     s16 value;
 
     if (obj != 0) {
@@ -740,15 +768,15 @@ void SuccessResume_SetDateHeight(u8 *arg0, s32 arg1, s32 arg2) {
                 arg2 = 108;
             }
             value = arg2 + 148;
-            *(s16 *)(arg0 + 0x130) = value;
-            *(s16 *)(arg0 + 0x12E) = value;
-            Pane_SetY(*(void **)(arg0 + 0x128), (f32)value);
+            ((SuccessResume *)arg0)->unk130 = value;
+            ((SuccessResume *)arg0)->unk12E = value;
+            Pane_SetY(((SuccessResume *)arg0)->unk128, (f32)value);
         } else if (arg1 == 1) {
             value = arg2 + 148;
-            *(s16 *)(arg0 + 0x12E) = value;
+            ((SuccessResume *)arg0)->unk12E = value;
             Pane_SetY(obj, (f32)value);
         } else {
-            *(s16 *)(arg0 + 0x130) = arg2 + 148;
+            ((SuccessResume *)arg0)->unk130 = arg2 + 148;
         }
     }
 }

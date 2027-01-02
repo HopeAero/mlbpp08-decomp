@@ -32,12 +32,24 @@ extern void *lbl_1_data_144690[];
 
 #pragma use_lmw_stmw reset
 
+typedef struct ProfilePitchingMenu {
+    /* 0000 */ u8 pad0[0x2938];
+    /* 2938 */ void *unk2938;
+    /* 293C */ void *unk293C;
+    /* 2940 */ void *unk2940;
+    /* 2944 */ void *unk2944;
+    /* 2948 */ u8 pad2948[0xB8];
+    /* 2A00 */ u8 obj2A00[0xE00];
+    /* 3800 */ u8 obj3800[0x3500];
+    /* 6D00 */ s32 unk6D00;
+    /* 6D04 */ s32 unk6D04;
+} ProfilePitchingMenu;
 void *ProfilePitchingMenu_Create(void *arg0) {
     u8 *p = arg0;
     MenuScreen_Create(arg0);
     *(void **)p = ((u8 *)lbl_1_data_1447FC);
-    __construct_array(p + 0x2A00, Picture_Create, Picture_Destroy, 0x100, 0xE);
-    __construct_array(p + 0x3800, Picture_Create, Picture_Destroy, 0x100, 0x35);
+    __construct_array(((ProfilePitchingMenu *)p)->obj2A00, Picture_Create, Picture_Destroy, 0x100, 0xE);
+    __construct_array(((ProfilePitchingMenu *)p)->obj3800, Picture_Create, Picture_Destroy, 0x100, 0x35);
     return arg0;
 }
 
@@ -48,21 +60,21 @@ extern "C" void *ProfilePitchingMenu_Destroy(void *arg0, s32 arg1) {
         u32 off;
         s32 i;
         *(void **)arg0 = ((u8 *)lbl_1_data_1447FC);
-        if (*(Fn51F124Del **)((u8 *)arg0 + 0x2938) != 0) {
-            delete *(Fn51F124Del **)((u8 *)arg0 + 0x2938);
-            *(Fn51F124Del **)((u8 *)arg0 + 0x2938) = 0;
+        if (((Fn51F124Del *)((ProfilePitchingMenu *)arg0)->unk2938) != 0) {
+            delete ((Fn51F124Del *)((ProfilePitchingMenu *)arg0)->unk2938);
+            *(Fn51F124Del **)((u8 *)&((ProfilePitchingMenu *)arg0)->unk2938) = 0;
         }
-        if (*(Fn51F124Del **)((u8 *)arg0 + 0x293C) != 0) {
-            delete *(Fn51F124Del **)((u8 *)arg0 + 0x293C);
-            *(Fn51F124Del **)((u8 *)arg0 + 0x293C) = 0;
+        if (((Fn51F124Del *)((ProfilePitchingMenu *)arg0)->unk293C) != 0) {
+            delete ((Fn51F124Del *)((ProfilePitchingMenu *)arg0)->unk293C);
+            *(Fn51F124Del **)((u8 *)&((ProfilePitchingMenu *)arg0)->unk293C) = 0;
         }
-        if (*(Fn51F124Del **)((u8 *)arg0 + 0x2940) != 0) {
-            delete *(Fn51F124Del **)((u8 *)arg0 + 0x2940);
-            *(Fn51F124Del **)((u8 *)arg0 + 0x2940) = 0;
+        if (((Fn51F124Del *)((ProfilePitchingMenu *)arg0)->unk2940) != 0) {
+            delete ((Fn51F124Del *)((ProfilePitchingMenu *)arg0)->unk2940);
+            *(Fn51F124Del **)((u8 *)&((ProfilePitchingMenu *)arg0)->unk2940) = 0;
         }
-        if (*(Fn51F124Del **)((u8 *)arg0 + 0x2944) != 0) {
-            delete *(Fn51F124Del **)((u8 *)arg0 + 0x2944);
-            *(Fn51F124Del **)((u8 *)arg0 + 0x2944) = 0;
+        if (((Fn51F124Del *)((ProfilePitchingMenu *)arg0)->unk2944) != 0) {
+            delete ((Fn51F124Del *)((ProfilePitchingMenu *)arg0)->unk2944);
+            *(Fn51F124Del **)((u8 *)&((ProfilePitchingMenu *)arg0)->unk2944) = 0;
         }
         for (i = 0, off = 0; i < 0x2D; i++, off += 4) {
             if (*(Fn51F124Del **)((u8 *)arg0 + (s32)off + 0x2948) != 0) {
@@ -70,8 +82,8 @@ extern "C" void *ProfilePitchingMenu_Destroy(void *arg0, s32 arg1) {
                 *(Fn51F124Del **)((u8 *)((u32)arg0 + (s32)off) + 0x2948) = 0;
             }
         }
-        __destroy_arr((u8 *)arg0 + 0x3800, (void *)Picture_Destroy, 0x100, 0x35);
-        __destroy_arr((u8 *)arg0 + 0x2A00, (void *)Picture_Destroy, 0x100, 0xE);
+        __destroy_arr(((ProfilePitchingMenu *)arg0)->obj3800, (void *)Picture_Destroy, 0x100, 0x35);
+        __destroy_arr(((ProfilePitchingMenu *)arg0)->obj2A00, (void *)Picture_Destroy, 0x100, 0xE);
         MenuScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -320,34 +332,34 @@ void ProfilePitchingMenu_Update(void *p) {
     s32 b;
 
     Screen_Update();
-    a = *(s32 *)(self + 0x6D00);
-    b = *(s32 *)(self + 0x6D04);
+    a = ((ProfilePitchingMenu *)self)->unk6D00;
+    b = ((ProfilePitchingMenu *)self)->unk6D04;
     if (Input_IsLeftPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        if (--*(s32 *)(self + 0x6D00) < 0) {
-            *(s32 *)(self + 0x6D00) = 6;
+        if (--((ProfilePitchingMenu *)self)->unk6D00 < 0) {
+            ((ProfilePitchingMenu *)self)->unk6D00 = 6;
         }
     } else if (Input_IsRightPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        if (++*(s32 *)(self + 0x6D00) > 6) {
-            *(s32 *)(self + 0x6D00) = 0;
+        if (++((ProfilePitchingMenu *)self)->unk6D00 > 6) {
+            ((ProfilePitchingMenu *)self)->unk6D00 = 0;
         }
     } else if (Input_IsUpPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        if (--*(s32 *)(self + 0x6D04) < 0xF) {
-            *(s32 *)(self + 0x6D04) = 0x11;
+        if (--((ProfilePitchingMenu *)self)->unk6D04 < 0xF) {
+            ((ProfilePitchingMenu *)self)->unk6D04 = 0x11;
         }
     } else if (Input_IsDownPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        if (++*(s32 *)(self + 0x6D04) > 0x11) {
-            *(s32 *)(self + 0x6D04) = 0xF;
+        if (++((ProfilePitchingMenu *)self)->unk6D04 > 0x11) {
+            ((ProfilePitchingMenu *)self)->unk6D04 = 0xF;
         }
     }
-    if (a != *(s32 *)(self + 0x6D00) || b != *(s32 *)(self + 0x6D04)) {
-        Pane_SetPosXY(*(void **)(self + 0x2938), Pane_GetX(self + (*(s32 *)(self + 0x6D00) << 8) + 0x2A00),
-                    Pane_GetY(self + (*(s32 *)(self + 0x6D00) << 8) + 0x2A00));
-        Pane_SetPosXY(*(void **)(self + 0x293C), Pane_GetX(self + (*(s32 *)(self + 0x6D04) << 8) + 0x3800),
-                    Pane_GetY(self + (*(s32 *)(self + 0x6D04) << 8) + 0x3800));
+    if (a != ((ProfilePitchingMenu *)self)->unk6D00 || b != ((ProfilePitchingMenu *)self)->unk6D04) {
+        Pane_SetPosXY(((ProfilePitchingMenu *)self)->unk2938, Pane_GetX(self + (((ProfilePitchingMenu *)self)->unk6D00 << 8) + 0x2A00),
+                    Pane_GetY(self + (((ProfilePitchingMenu *)self)->unk6D00 << 8) + 0x2A00));
+        Pane_SetPosXY(((ProfilePitchingMenu *)self)->unk293C, Pane_GetX(self + (((ProfilePitchingMenu *)self)->unk6D04 << 8) + 0x3800),
+                    Pane_GetY(self + (((ProfilePitchingMenu *)self)->unk6D04 << 8) + 0x3800));
         ProfilePitchingMenu_ShowStats(self);
     }
     if (Input_IsCancelPressed(0) != 0) {

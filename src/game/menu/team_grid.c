@@ -1091,11 +1091,11 @@ extern "C" void *TeamGrid_Destroy(u8 *arg0, s32 arg1) {
         s32 i;
 
         *(void ***)arg0 = lbl_1_data_64308;
-        if (*(s32 *)(arg0 + 0x48) == 0) {
-            p = *(Fn24036CDel **)(arg0 + 0x300);
+        if (((TeamGrid *)arg0)->noBack == 0) {
+            p = ((Fn24036CDel *)((TeamGrid *)arg0)->back);
             if (p != 0) {
                 delete p;
-                *(Fn24036CDel **)(arg0 + 0x300) = 0;
+                *(Fn24036CDel **)((u8 *)&((TeamGrid *)arg0)->back) = 0;
             }
         }
         for (i = 0, off = 0; i < 68; i++, off += 4) {
@@ -1112,17 +1112,17 @@ extern "C" void *TeamGrid_Destroy(u8 *arg0, s32 arg1) {
                 *(Fn24036CDel **)(arg0 + joff + 0x970) = 0;
             }
         }
-        __destroy_arr(arg0 + 0xC00, (void *)Slide_Destroy, 0x80, 2);
-        Slide_Destroy(arg0 + 0xB80, -1);
-        __destroy_arr(arg0 + 0x980, (void *)Picture_Destroy, 0x100, 2);
-        __destroy_arr(arg0 + 0x7B0, (void *)Pane_Destroy, 0xE0, 2);
-        Pane_Destroy(arg0 + 0x6D0, -1);
-        Pane_Destroy(arg0 + 0x5F0, -1);
-        Pane_Destroy(arg0 + 0x3F0, -1);
-        Pane_Destroy(arg0 + 0x310, -1);
-        Pane_Destroy(arg0 + 0x220, -1);
-        Pane_Destroy(arg0 + 0x140, -1);
-        __destroy_arr(arg0 + 0x64, (void *)ListCursor_Destroy, 0x6C, 2);
+        __destroy_arr((u8 *)((TeamGrid *)arg0)->layerMove, (void *)Slide_Destroy, 0x80, 2);
+        Slide_Destroy((u8 *)&((TeamGrid *)arg0)->listMove, -1);
+        __destroy_arr((u8 *)((TeamGrid *)arg0)->tag, (void *)Picture_Destroy, 0x100, 2);
+        __destroy_arr((u8 *)((TeamGrid *)arg0)->layer, (void *)Pane_Destroy, 0xE0, 2);
+        Pane_Destroy((u8 *)&((TeamGrid *)arg0)->front, -1);
+        Pane_Destroy((u8 *)&((TeamGrid *)arg0)->frontClip, -1);
+        Pane_Destroy((u8 *)&((TeamGrid *)arg0)->list, -1);
+        Pane_Destroy((u8 *)&((TeamGrid *)arg0)->clip, -1);
+        Pane_Destroy((u8 *)&((TeamGrid *)arg0)->panel, -1);
+        Pane_Destroy((u8 *)&((TeamGrid *)arg0)->root, -1);
+        __destroy_arr((u8 *)((TeamGrid *)arg0)->cursor, (void *)ListCursor_Destroy, 0x6C, 2);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -1138,8 +1138,8 @@ extern "C" void *TeamGrid_Destroy(u8 *arg0, s32 arg1) {
 #pragma cplusplus on
 /* One frame of a grid of teams: moves its rows and hides the ones out of the window. */
 extern "C" void TeamGrid_Update(u8 *arg0) {
-    ((V24D870 *)(arg0 + 0xB80))->vf1C();
-    ((V24D870 *)(arg0 + 0xC00))->vf1C();
+    ((V24D870 *)((u8 *)&((TeamGrid *)arg0)->listMove))->vf1C();
+    ((V24D870 *)((u8 *)((TeamGrid *)arg0)->layerMove))->vf1C();
     ((V24D870 *)(arg0 + 0xC80))->vf1C();
     TeamGrid_HideUnseenRows(arg0);
 }
@@ -1282,11 +1282,11 @@ extern "C" void TeamGrid_SetCursorTag(char *arg0, s32 arg1, s32 arg2) {
         ((V2443C0 *)(arg0 + arg2 * 0x100 + 0x980))->vf10(0);
     } else {
         Picture_Load(arg0 + arg2 * 0x100 + 0x980, FILE_env_menu_common, lbl_1_data_64288[arg1]);
-        ((f32 *)(arg0 + 0xD00))[arg2] = lbl_1_data_64298[arg2][arg1][0];
-        ((f32 *)(arg0 + 0xD08))[arg2] = lbl_1_data_64298[arg2][arg1][1];
+        ((f32 *)((u8 *)((TeamGrid *)arg0)->tagX))[arg2] = lbl_1_data_64298[arg2][arg1][0];
+        ((f32 *)((u8 *)((TeamGrid *)arg0)->tagY))[arg2] = lbl_1_data_64298[arg2][arg1][1];
         TeamGrid_PlaceCursor(arg0, arg2);
     }
-    TeamGrid_SetCursorInUse(arg0, *(s32 *)(arg0 + 0x5C));
+    TeamGrid_SetCursorInUse(arg0, ((TeamGrid *)arg0)->side);
 }
 
 #pragma cplusplus reset
@@ -1352,14 +1352,14 @@ s32 ListCursor_MoveUp(void *);
 /* Moves the cursor of a grid of teams up. */
 void *TeamGrid_MoveUp(void *arg0) {
     void *p;
-    if (*(s32 *)((char *)arg0 + 0x5C) == 2) {
+    if (((TeamGrid *)arg0)->side == 2) {
         return 0;
     }
-    p = (void *)ListCursor_MoveUp((char *)arg0 + *(s32 *)((char *)arg0 + 0x5C) * 0x6C + 0x64);
+    p = (void *)ListCursor_MoveUp((char *)arg0 + ((TeamGrid *)arg0)->side * 0x6C + 0x64);
     if (p != 0) {
-        TeamGrid_PlaceCursor(arg0, *(s32 *)((char *)arg0 + 0x5C));
-        TeamGrid_UpdateScrollBar(arg0, *(s32 *)((char *)arg0 + 0x5C), 0);
-        TeamGrid_ScrollToCursor(arg0, *(s32 *)((char *)arg0 + 0x5C), 0);
+        TeamGrid_PlaceCursor(arg0, ((TeamGrid *)arg0)->side);
+        TeamGrid_UpdateScrollBar(arg0, ((TeamGrid *)arg0)->side, 0);
+        TeamGrid_ScrollToCursor(arg0, ((TeamGrid *)arg0)->side, 0);
     }
     return p;
 }
@@ -1368,14 +1368,14 @@ s32 ListCursor_MoveDown(void *);
 /* Moves the cursor of a grid of teams down. */
 void *TeamGrid_MoveDown(void *arg0) {
     void *p;
-    if (*(s32 *)((char *)arg0 + 0x5C) == 2) {
+    if (((TeamGrid *)arg0)->side == 2) {
         return 0;
     }
-    p = (void *)ListCursor_MoveDown((char *)arg0 + *(s32 *)((char *)arg0 + 0x5C) * 0x6C + 0x64);
+    p = (void *)ListCursor_MoveDown((char *)arg0 + ((TeamGrid *)arg0)->side * 0x6C + 0x64);
     if (p != 0) {
-        TeamGrid_PlaceCursor(arg0, *(s32 *)((char *)arg0 + 0x5C));
-        TeamGrid_UpdateScrollBar(arg0, *(s32 *)((char *)arg0 + 0x5C), 0);
-        TeamGrid_ScrollToCursor(arg0, *(s32 *)((char *)arg0 + 0x5C), 0);
+        TeamGrid_PlaceCursor(arg0, ((TeamGrid *)arg0)->side);
+        TeamGrid_UpdateScrollBar(arg0, ((TeamGrid *)arg0)->side, 0);
+        TeamGrid_ScrollToCursor(arg0, ((TeamGrid *)arg0)->side, 0);
     }
     return p;
 }
@@ -1384,14 +1384,14 @@ s32 ListCursor_MoveLeft(void *);
 /* Moves the cursor of a grid of teams to the left. */
 void *TeamGrid_MoveLeft(void *arg0) {
     void *p;
-    if (*(s32 *)((char *)arg0 + 0x5C) == 2) {
+    if (((TeamGrid *)arg0)->side == 2) {
         return 0;
     }
-    p = (void *)ListCursor_MoveLeft((char *)arg0 + *(s32 *)((char *)arg0 + 0x5C) * 0x6C + 0x64);
+    p = (void *)ListCursor_MoveLeft((char *)arg0 + ((TeamGrid *)arg0)->side * 0x6C + 0x64);
     if (p != 0) {
-        TeamGrid_PlaceCursor(arg0, *(s32 *)((char *)arg0 + 0x5C));
-        TeamGrid_UpdateScrollBar(arg0, *(s32 *)((char *)arg0 + 0x5C), 0);
-        TeamGrid_ScrollToCursor(arg0, *(s32 *)((char *)arg0 + 0x5C), 0);
+        TeamGrid_PlaceCursor(arg0, ((TeamGrid *)arg0)->side);
+        TeamGrid_UpdateScrollBar(arg0, ((TeamGrid *)arg0)->side, 0);
+        TeamGrid_ScrollToCursor(arg0, ((TeamGrid *)arg0)->side, 0);
     }
     return p;
 }
@@ -1400,50 +1400,50 @@ s32 ListCursor_MoveRight(void *);
 /* Moves the cursor of a grid of teams to the right. */
 void *TeamGrid_MoveRight(void *arg0) {
     void *p;
-    if (*(s32 *)((char *)arg0 + 0x5C) == 2) {
+    if (((TeamGrid *)arg0)->side == 2) {
         return 0;
     }
-    p = (void *)ListCursor_MoveRight((char *)arg0 + *(s32 *)((char *)arg0 + 0x5C) * 0x6C + 0x64);
+    p = (void *)ListCursor_MoveRight((char *)arg0 + ((TeamGrid *)arg0)->side * 0x6C + 0x64);
     if (p != 0) {
-        TeamGrid_PlaceCursor(arg0, *(s32 *)((char *)arg0 + 0x5C));
-        TeamGrid_UpdateScrollBar(arg0, *(s32 *)((char *)arg0 + 0x5C), 0);
-        TeamGrid_ScrollToCursor(arg0, *(s32 *)((char *)arg0 + 0x5C), 0);
+        TeamGrid_PlaceCursor(arg0, ((TeamGrid *)arg0)->side);
+        TeamGrid_UpdateScrollBar(arg0, ((TeamGrid *)arg0)->side, 0);
+        TeamGrid_ScrollToCursor(arg0, ((TeamGrid *)arg0)->side, 0);
     }
     return p;
 }
 
 /* Tells whether the cursor of a grid of teams is on the first row. */
 void TeamGrid_IsAtTop(void *arg0) {
-    ListCursor_IsAtTop((char *)arg0 + *(s32 *)((char *)arg0 + 0x5C) * 0x6C + 0x64);
+    ListCursor_IsAtTop((char *)arg0 + ((TeamGrid *)arg0)->side * 0x6C + 0x64);
 }
 
 s32 ListCursor_IsAtBottom(void *);
 /* Tells whether the cursor of a grid of teams is on the last row. */
 void TeamGrid_IsAtBottom(void *arg0) {
-    ListCursor_IsAtBottom((char *)arg0 + *(s32 *)((char *)arg0 + 0x5C) * 0x6C + 0x64);
+    ListCursor_IsAtBottom((char *)arg0 + ((TeamGrid *)arg0)->side * 0x6C + 0x64);
 }
 
 /* Tells whether the cursor of a grid of teams is on the first column. */
 void TeamGrid_IsAtLeft(void *arg0) {
-    ListCursor_IsAtLeft((char *)arg0 + *(s32 *)((char *)arg0 + 0x5C) * 0x6C + 0x64);
+    ListCursor_IsAtLeft((char *)arg0 + ((TeamGrid *)arg0)->side * 0x6C + 0x64);
 }
 
 /* Tells whether the cursor of a grid of teams is on the last column. */
 void TeamGrid_IsAtRight(void *arg0) {
-    ListCursor_IsAtRight((char *)arg0 + *(s32 *)((char *)arg0 + 0x5C) * 0x6C + 0x64);
+    ListCursor_IsAtRight((char *)arg0 + ((TeamGrid *)arg0)->side * 0x6C + 0x64);
 }
 
 /* Tells which team is under a cursor of the grid. */
 s32 TeamGrid_GetTeam(void *arg0, s32 arg1) {
-    return TeamList_GetTeam(*(s32 *)((char *)arg0 + 0x38), ListCursor_GetIndex((char *)arg0 + arg1 * 0x6C + 0x64));
+    return TeamList_GetTeam(((TeamGrid *)arg0)->kind, ListCursor_GetIndex((char *)arg0 + arg1 * 0x6C + 0x64));
 }
 
 /* Puts the cursor of a grid of teams on a place. */
 void TeamGrid_SetIndex(void *arg0, s32 arg1, s32 arg2) {
-    ListCursor_SetIndex((char *)arg0 + *(s32 *)((char *)arg0 + 0x5C) * 0x6C + 0x64, arg1);
-    TeamGrid_PlaceCursor(arg0, *(s32 *)((char *)arg0 + 0x5C));
-    TeamGrid_UpdateScrollBar(arg0, *(s32 *)((char *)arg0 + 0x5C), arg2);
-    TeamGrid_ScrollToCursor(arg0, *(s32 *)((char *)arg0 + 0x5C), arg2);
+    ListCursor_SetIndex((char *)arg0 + ((TeamGrid *)arg0)->side * 0x6C + 0x64, arg1);
+    TeamGrid_PlaceCursor(arg0, ((TeamGrid *)arg0)->side);
+    TeamGrid_UpdateScrollBar(arg0, ((TeamGrid *)arg0)->side, arg2);
+    TeamGrid_ScrollToCursor(arg0, ((TeamGrid *)arg0)->side, arg2);
 }
 
 #pragma push
@@ -1453,8 +1453,8 @@ void TeamGrid_SetTeam(void *arg0, void *arg1_, s32 arg2) {
     s32 arg1 = (s32)arg1_;
     s32 i;
     s32 found = 0;
-    for (i = 0; i < *(s32 *)((char *)arg0 + 0x60); i++) {
-        if (arg1 == TeamList_GetTeam(*(s32 *)((char *)arg0 + 0x38), i)) {
+    for (i = 0; i < ((TeamGrid *)arg0)->total; i++) {
+        if (arg1 == TeamList_GetTeam(((TeamGrid *)arg0)->kind, i)) {
             found = i;
             break;
         }
@@ -1490,7 +1490,7 @@ extern "C" {
 void Math_SetPoint(void *, f32, f32);
 /* Shows or hides the mark over a team of a grid. */
 extern "C" void TeamGrid_ShowCellMark(u8 *arg0, s32 arg1, s32 arg2) {
-    ((V244AC4 *)((void **)(arg0 + 0x4D0))[arg1])->vf50(arg2);
+    ((V244AC4 *)((void **)((u8 *)((TeamGrid *)arg0)->logo))[arg1])->vf50(arg2);
 }
 
 extern "C" void fn_1_244AE8(u8 *arg0, s32 arg1) {
@@ -1517,9 +1517,9 @@ extern "C" void TeamGrid_GetTeamPos(void *arg0, u8 *arg1, s32 arg2) {
 extern "C" void TeamGrid_RefreshArrangeTeams(u8 *arg0) {
     u8 *p = arg0;
     s32 i = 0;
-    while (i < *(s32 *)(arg0 + 0x60)) {
-        V244B94 *obj = *(V244B94 **)(p + 0x4D0);
-        s32 r = TeamList_GetTeam(*(s32 *)(arg0 + 0x38), i);
+    while (i < ((TeamGrid *)arg0)->total) {
+        V244B94 *obj = *(V244B94 **)((u8 *)((TeamGrid *)p)->logo);
+        s32 r = TeamList_GetTeam(((TeamGrid *)arg0)->kind, i);
         if ((u32)(r - 0x21) <= 0x1F) {
             obj->vf40(Arrange_GetTeam(r));
         }
@@ -1763,9 +1763,9 @@ void TeamGrid_UpdateScrollBar(void *arg0, s32 arg1, s32 arg2) {
     typedef struct { u8 data[0x6C]; } Entry;
     typedef struct { u8 pad[0x64]; Entry entries[1]; } Owner;
     u8 *self = (u8 *)arg0;
-    if (*(void **)(self + 0x5E0) != 0) {
+    if (((TeamGrid *)self)->scroll != 0) {
         u8 *p = ((Owner *)arg0)->entries[arg1].data;
-        ScrollBar_SetPosition(*(void **)(self + 0x5E0), ListCursor_GetFirstRow(p) + ListCursor_GetVisibleRows(p) - 1, arg2);
+        ScrollBar_SetPosition(((TeamGrid *)self)->scroll, ListCursor_GetFirstRow(p) + ListCursor_GetVisibleRows(p) - 1, arg2);
     }
 }
 
@@ -1774,20 +1774,20 @@ void TeamGrid_UpdateScrollBar(void *arg0, s32 arg1, s32 arg2) {
 extern "C" void TeamGrid_ScrollToCursor(void *arg0, s32 arg1, s32 arg2) {
     u8 *self = (u8 *)arg0;
     if (arg1 != 2) {
-        f32 v = Pane_GetY(self + 0x3F0);
+        f32 v = Pane_GetY((u8 *)&((TeamGrid *)self)->list);
         v = -(45.0f * (f32)ListCursor_GetFirstRow(self + arg1 * 0x6C + 0x64)) - v;
         if (Math_GetAbsoluteFloat(v) > 0.0f) {
-            ((V24A0B4 *)(self + 0xB80))->vf10(8, 0.0f, v);
+            ((V24A0B4 *)((u8 *)&((TeamGrid *)self)->listMove))->vf10(8, 0.0f, v);
             if (arg2 != 0) {
                 ((V24A0B4 *)(self + 0xB80))->vf24();
             }
-            if (*(s32 *)(self + 0x5C) == 0) {
+            if (((TeamGrid *)self)->side == 0) {
                 ((V24A0B4 *)(self + 0xC80))->vf10(8, 0.0f, v);
                 if (arg2 != 0) {
                     ((V24A0B4 *)(self + 0xC80))->vf24();
                 }
-            } else if (*(s32 *)(self + 0x5C) == 1) {
-                ((V24A0B4 *)(self + 0xC00))->vf10(8, 0.0f, v);
+            } else if (((TeamGrid *)self)->side == 1) {
+                ((V24A0B4 *)((u8 *)((TeamGrid *)self)->layerMove))->vf10(8, 0.0f, v);
                 if (arg2 != 0) {
                     ((V24A0B4 *)(self + 0xC00))->vf24();
                 }
@@ -1809,20 +1809,20 @@ void TeamGrid_HideUnseenRows(void * obj_) {
     u8 * obj = (u8 *)obj_;
     s32 i;
     for (i = 0; i < ((s32 (*)(s32, s32))ListCursor_CountRows)((s32)(obj + 0x64), (s32)(0)); i++) {
-        f32 a = Pane_GetY(*(void **)(obj + i * *(s32 *)(obj + 0x3C) * 4 + 0x4D0));
+        f32 a = Pane_GetY(*(void **)(obj + i * ((TeamGrid *)obj)->columns * 4 + 0x4D0));
         f32 b = Pane_GetY(obj + 0x3F0);
         s32 n = b + a;
         s32 k = n + 42.0;
         if ((f32)k < ((f32 *)((s32 (*)(s32))Pane_GetRect)((s32)(obj + 0x310)))[1] || (f32)n > ((f32 *)((s32 (*)(s32))Pane_GetRect)((s32)(obj + 0x310)))[3]) {
-            for (n = 0; n < *(s32 *)(obj + 0x3C); n++) {
-                s32 idx = n + i * *(s32 *)(obj + 0x3C);
-                if (idx >= *(s32 *)(obj + 0x60)) break;
+            for (n = 0; n < ((TeamGrid *)obj)->columns; n++) {
+                s32 idx = n + i * ((TeamGrid *)obj)->columns;
+                if (idx >= ((TeamGrid *)obj)->total) break;
                 ((O245E40 **)(obj + 0x4D0))[idx]->v10(0);
             }
         } else {
-            for (n = 0; n < *(s32 *)(obj + 0x3C); n++) {
-                s32 idx = n + i * *(s32 *)(obj + 0x3C);
-                if (idx >= *(s32 *)(obj + 0x60)) break;
+            for (n = 0; n < ((TeamGrid *)obj)->columns; n++) {
+                s32 idx = n + i * ((TeamGrid *)obj)->columns;
+                if (idx >= ((TeamGrid *)obj)->total) break;
                 ((O245E40 **)(obj + 0x4D0))[idx]->v10(1);
             }
         }

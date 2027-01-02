@@ -466,9 +466,20 @@ extern "C" void *LifeStatsGrid_Create(void *arg0) {
 
 #pragma cplusplus reset
 
+typedef struct LifeStatsIconList {
+    /* 0000 */ void *unk0;
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ u8 obj10[0x4];
+    /* 0014 */ void *unk14;
+    /* 0018 */ void *unk18;
+    /* 001C */ u8 pad1C[0x100];
+    /* 011C */ u32 unk11C;
+} LifeStatsIconList;
 /* Prepares the list of pictures of the rivals, still empty. */
 void *LifeStatsIconList_Create(void *arg0) {
-    *(u32 *)((char *)arg0 + 0x11C) = (u32)((u8 *)lbl_1_data_13F1C4);
+    ((LifeStatsIconList *)arg0)->unk11C = (u32)((u8 *)lbl_1_data_13F1C4);
     LifeStatsIconList_Init(arg0);
     return arg0;
 }
@@ -485,9 +496,20 @@ void *LifeStatsIconList_Destroy(register void *arg0, register int arg1) {
     return arg0;
 }
 
+typedef struct LifeStatsClubList {
+    /* 0000 */ void *unk0;
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ u8 obj10[0x4];
+    /* 0014 */ void *unk14;
+    /* 0018 */ void *unk18;
+    /* 001C */ u8 pad1C[0x100];
+    /* 011C */ u32 unk11C;
+} LifeStatsClubList;
 /* Prepares the list of clubs of a table, still empty. */
 void *LifeStatsClubList_Create(void *arg0) {
-    *(u32 *)((char *)arg0 + 0x11C) = (u32)((u8 *)lbl_1_data_13F1B8);
+    ((LifeStatsClubList *)arg0)->unk11C = (u32)((u8 *)lbl_1_data_13F1B8);
     LifeStatsClubList_Init(arg0);
     return arg0;
 }
@@ -623,9 +645,13 @@ int LifeStatsIconListIter_NotEqual(void) {
     return !LifeStatsIconListIter_IsEqual();
 }
 
+typedef struct LifeStatsIconListIter {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ s32 unk4;
+} LifeStatsIconListIter;
 /* Tells if two places of the list of pictures are the same. */
 int LifeStatsIconListIter_IsEqual(void *arg0, void *arg1) {
-    u32 first = *(u32 *)((u8 *)arg0 + 4);
+    u32 first = ((u32)((LifeStatsIconListIter *)arg0)->unk4);
     int result = 0;
     if (first == *(u32 *)((u8 *)arg1 + 4) &&
         *(u32 *)arg0 == *(u32 *)arg1) {
@@ -636,8 +662,8 @@ int LifeStatsIconListIter_IsEqual(void *arg0, void *arg1) {
 
 /* Leaves a place of the list of pictures pointing at nothing. */
 void LifeStatsIconListIter_InitNull(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((LifeStatsIconListIter *)arg0)->unk0 = 0;
+    ((LifeStatsIconListIter *)arg0)->unk4 = 0;
 }
 
 #pragma dont_inline on
@@ -648,8 +674,8 @@ void LifeStatsIconList_GetBegin(void *arg0, u32 arg1) {
 
 /* Points at one place of the list of pictures. */
 void LifeStatsIconListIter_Set(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
+    ((LifeStatsIconListIter *)arg0)->unk0 = arg1;
+    ((LifeStatsIconListIter *)arg0)->unk4 = arg2;
 }
 
 /* Copies one place of the list of pictures. */
@@ -660,7 +686,7 @@ void LifeStatsIconListIter_Copy(s32 *arg0, const s32 *arg1) {
 
 /* Gives the picture kept at one place of the list. */
 s32 *LifeStatsIconListIter_GetValue(void *arg0) {
-    return LifeStatsIconList_FindEntry(*(void **)((u8 *)arg0 + 4), *(u32 *)arg0);
+    return LifeStatsIconList_FindEntry(*(void **)((u8 *)&((LifeStatsIconListIter *)arg0)->unk4), *(u32 *)arg0);
 }
 
 /* Moves on to the next picture of the list. */
@@ -1242,30 +1268,59 @@ extern "C" void LifeStatsGrid_Build(Table4D0774 *self, s32 arg1) {
 
 #pragma cplusplus reset
 
+typedef struct ScrollStepList {
+    /* 0000 */ void *unk0;
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ u8 obj10[0x8];
+    /* 0018 */ void *unk18;
+    /* 001C */ u8 pad1C[0x3F4];
+    /* 0410 */ u8 obj410[0x10];
+    /* 0420 */ u32 unk420;
+} ScrollStepList;
 /* Prepares a list of points, still empty. */
 void *ScrollStepList_Create(void *arg0) {
-    M2C_FIELD(arg0, u32 *, 0x420) = (u32)((u8 *)lbl_1_data_13F16C);
+    ((ScrollStepList *)arg0)->unk420 = (u32)((u8 *)lbl_1_data_13F16C);
     ScrollStepList_Init(arg0);
     return arg0;
 }
 
+typedef struct TableLayout {
+    /* 0000 */ u8 pad0[0x8];
+    /* 0008 */ f32 unk8;
+    /* 000C */ u8 objC[0x120];
+    /* 012C */ u8 obj12C[0x124];
+    /* 0250 */ u8 obj250[0x4];
+} TableLayout;
 /* Gives the description of a grid its starting values. */
 void *TableLayout_Create(u8 *arg0) {
     arg0[0] = 0;
     arg0[1] = 0;
     {
         f32 v = lbl_1_rodata_2F840[0];
-        *(f32 *)(arg0 + 8) = v;
+        ((TableLayout *)arg0)->unk8 = v;
     }
-    ColumnWidthList_Create(arg0 + 0xC);
-    ColumnStyleList_Create(arg0 + 0x12C);
-    Math_ClearVec4(arg0 + 0x250);
+    ColumnWidthList_Create(((TableLayout *)arg0)->objC);
+    ColumnStyleList_Create(((TableLayout *)arg0)->obj12C);
+    Math_ClearVec4(((TableLayout *)arg0)->obj250);
     return arg0;
 }
 
+typedef struct ColumnWidthList {
+    /* 0000 */ void *unk0;
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ u8 obj10[0x4];
+    /* 0014 */ void *unk14;
+    /* 0018 */ void *unk18;
+    /* 001C */ u8 pad1C[0x100];
+    /* 011C */ u32 unk11C;
+} ColumnWidthList;
 /* Prepares the list with the widths of the columns, still empty. */
 void *ColumnWidthList_Create(void *arg0) {
-    M2C_FIELD(arg0, u32 *, 0x11C) = (u32)((u8 *)lbl_1_data_13F1F4);
+    ((ColumnWidthList *)arg0)->unk11C = (u32)((u8 *)lbl_1_data_13F1F4);
     ColumnWidthList_Init(arg0);
     return arg0;
 }
@@ -1282,9 +1337,20 @@ void *ColumnWidthList_Destroy(register void *arg0, s32 arg1) {
     return arg0;
 }
 
+typedef struct ColumnStyleList {
+    /* 0000 */ void *unk0;
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ u8 obj10[0x4];
+    /* 0014 */ void *unk14;
+    /* 0018 */ void *unk18;
+    /* 001C */ u8 pad1C[0x100];
+    /* 011C */ u32 unk11C;
+} ColumnStyleList;
 /* Prepares the list with the look of the columns, still empty. */
 void *ColumnStyleList_Create(void *arg0) {
-    M2C_FIELD(arg0, u32 *, 0x11C) = (u32)((u8 *)lbl_1_data_13F1E8);
+    ((ColumnStyleList *)arg0)->unk11C = (u32)((u8 *)lbl_1_data_13F1E8);
     ColumnStyleList_Init(arg0);
     return arg0;
 }
@@ -1317,8 +1383,8 @@ void *ScrollStepList_GetPoint(void *arg0, void *arg1) {
 /* Deletes the description of a grid and what it holds. */
 void *TableLayout_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        ColumnStyleList_Destroy((u8 *)arg0 + 0x12c, -1);
-        ColumnWidthList_Destroy((u8 *)arg0 + 0xc, -1);
+        ColumnStyleList_Destroy(((TableLayout *)arg0)->obj12C, -1);
+        ColumnWidthList_Destroy(((TableLayout *)arg0)->objC, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -1738,15 +1804,15 @@ void *ScrollStepList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    ScrollStepList_InitBlock((char *)arg0 + 0x10);
+    ScrollStepList_InitBlock(((ScrollStepList *)arg0)->obj10);
     return arg0;
 }
 
 /* Writes one entry at the end of a list of points. */
 void *ScrollStepList_Append(void *arg0, void *arg1) {
-    Math_CopyVec4_F118(*(char **)((char *)arg0 + 0x18) + *(s32 *)((char *)arg0 + 0xc) * 16 + 0x10);
-    *(s32 *)((char *)arg0 + 4) += 1;
-    if (++*(s32 *)((char *)arg0 + 0xc) >= 0x40) {
+    Math_CopyVec4_F118(((char *)((ScrollStepList *)arg0)->unk18) + ((ScrollStepList *)arg0)->unkC * 16 + 0x10);
+    ((ScrollStepList *)arg0)->unk4 += 1;
+    if (++((ScrollStepList *)arg0)->unkC >= 0x40) {
         ScrollStepList_AddBlock(arg0);
     }
     return (void *)1;
@@ -1773,12 +1839,12 @@ int ScrollStepList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)node + 8) = ((ScrollStepList *)arg0)->unk18;
+    *(void **)((char *)node + 4) = ((ScrollStepList *)arg0)->obj10;
+    *(void **)((char *)((ScrollStepList *)arg0)->unk18 + 4) = node;
+    ((ScrollStepList *)arg0)->unk18 = node;
+    ((ScrollStepList *)arg0)->unk8 += 1;
+    ((ScrollStepList *)arg0)->unkC = 0;
     return 1;
 }
 
@@ -1792,7 +1858,7 @@ void *LifeStatsClubList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    LifeStatsClubList_InitBlock((char *)arg0 + 0x10);
+    LifeStatsClubList_InitBlock(((LifeStatsClubList *)arg0)->obj10);
     return arg0;
 }
 
@@ -1803,9 +1869,9 @@ void *LifeStatsClubList_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_13F278);
         LifeStatsClubList_Clear(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        LifeStatsClubList_DestroyBlock((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((LifeStatsClubList *)arg0)->unk18) + 4) = 0;
+        *(int *)((u8 *)&((LifeStatsClubList *)arg0)->unk18) = 0;
+        LifeStatsClubList_DestroyBlock(((LifeStatsClubList *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -1848,17 +1914,17 @@ int LifeStatsClubList_ReadCount(int* arg0) {
 /* Empties the list of clubs of a table. */
 extern "C" int LifeStatsClubList_Clear(void *arg0) {
     Unk4C0398 *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(Unk4C0398 **)((char *)arg0 + 0x14);
+    *(s32 *)(((char *)((LifeStatsClubList *)arg0)->unk18) + 4) = 0;
+    *(s32 *)((u8 *)&((LifeStatsClubList *)arg0)->unk18) = 0;
+    p = ((Unk4C0398 *)((LifeStatsClubList *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((LifeStatsClubList *)arg0)->unk18 = ((LifeStatsClubList *)arg0)->obj10;
+    ((LifeStatsClubList *)arg0)->unk14 = ((LifeStatsClubList *)arg0)->obj10;
+    ((LifeStatsClubList *)arg0)->unk4 = 0;
+    ((LifeStatsClubList *)arg0)->unk8 = 1;
+    ((LifeStatsClubList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -1872,12 +1938,12 @@ int LifeStatsClubList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)node + 8) = ((LifeStatsClubList *)arg0)->unk18;
+    *(void **)((char *)node + 4) = ((LifeStatsClubList *)arg0)->obj10;
+    *(void **)((char *)((LifeStatsClubList *)arg0)->unk18 + 4) = node;
+    ((LifeStatsClubList *)arg0)->unk18 = node;
+    ((LifeStatsClubList *)arg0)->unk8 += 1;
+    ((LifeStatsClubList *)arg0)->unkC = 0;
     return 1;
 }
 
@@ -1891,7 +1957,7 @@ void *LifeStatsIconList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    LifeStatsIconList_InitBlock((char *)arg0 + 0x10);
+    LifeStatsIconList_InitBlock(((LifeStatsIconList *)arg0)->obj10);
     return arg0;
 }
 
@@ -1902,9 +1968,9 @@ void *LifeStatsIconList_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_13F290);
         LifeStatsIconList_Clear(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        LifeStatsIconList_DestroyBlock((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((LifeStatsIconList *)arg0)->unk18) + 4) = 0;
+        *(int *)((u8 *)&((LifeStatsIconList *)arg0)->unk18) = 0;
+        LifeStatsIconList_DestroyBlock(((LifeStatsIconList *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -1947,17 +2013,17 @@ int LifeStatsIconList_ReadCount(int* arg0) {
 /* Empties the list of pictures of the rivals. */
 extern "C" int LifeStatsIconList_Clear(void *arg0) {
     Unk4C0398 *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(Unk4C0398 **)((char *)arg0 + 0x14);
+    *(s32 *)(((char *)((LifeStatsIconList *)arg0)->unk18) + 4) = 0;
+    *(s32 *)((u8 *)&((LifeStatsIconList *)arg0)->unk18) = 0;
+    p = ((Unk4C0398 *)((LifeStatsIconList *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((LifeStatsIconList *)arg0)->unk18 = ((LifeStatsIconList *)arg0)->obj10;
+    ((LifeStatsIconList *)arg0)->unk14 = ((LifeStatsIconList *)arg0)->obj10;
+    ((LifeStatsIconList *)arg0)->unk4 = 0;
+    ((LifeStatsIconList *)arg0)->unk8 = 1;
+    ((LifeStatsIconList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -1971,12 +2037,12 @@ int LifeStatsIconList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)node + 8) = ((LifeStatsIconList *)arg0)->unk18;
+    *(void **)((char *)node + 4) = ((LifeStatsIconList *)arg0)->obj10;
+    *(void **)((char *)((LifeStatsIconList *)arg0)->unk18 + 4) = node;
+    ((LifeStatsIconList *)arg0)->unk18 = node;
+    ((LifeStatsIconList *)arg0)->unk8 += 1;
+    ((LifeStatsIconList *)arg0)->unkC = 0;
     return 1;
 }
 
@@ -2025,7 +2091,7 @@ void *ColumnStyleList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    ColumnStyleList_InitBlock((char *)arg0 + 0x10);
+    ColumnStyleList_InitBlock(((ColumnStyleList *)arg0)->obj10);
     return arg0;
 }
 
@@ -2036,9 +2102,9 @@ void *ColumnStyleList_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_13F2D8);
         ColumnStyleList_Clear(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        ColumnStyleList_DestroyBlock((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((ColumnStyleList *)arg0)->unk18) + 4) = 0;
+        *(int *)((u8 *)&((ColumnStyleList *)arg0)->unk18) = 0;
+        ColumnStyleList_DestroyBlock(((ColumnStyleList *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -2063,17 +2129,17 @@ int ColumnStyleList_Append(s32 *__restrict arg0, s32 *__restrict arg1) {
 /* Empties the list with the look of the columns. */
 extern "C" int ColumnStyleList_Clear(void *arg0) {
     Unk4C0398 *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(Unk4C0398 **)((char *)arg0 + 0x14);
+    *(s32 *)(((char *)((ColumnStyleList *)arg0)->unk18) + 4) = 0;
+    *(s32 *)((u8 *)&((ColumnStyleList *)arg0)->unk18) = 0;
+    p = ((Unk4C0398 *)((ColumnStyleList *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((ColumnStyleList *)arg0)->unk18 = ((ColumnStyleList *)arg0)->obj10;
+    ((ColumnStyleList *)arg0)->unk14 = ((ColumnStyleList *)arg0)->obj10;
+    ((ColumnStyleList *)arg0)->unk4 = 0;
+    ((ColumnStyleList *)arg0)->unk8 = 1;
+    ((ColumnStyleList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -2087,12 +2153,12 @@ int ColumnStyleList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)node + 8) = ((ColumnStyleList *)arg0)->unk18;
+    *(void **)((char *)node + 4) = ((ColumnStyleList *)arg0)->obj10;
+    *(void **)((char *)((ColumnStyleList *)arg0)->unk18 + 4) = node;
+    ((ColumnStyleList *)arg0)->unk18 = node;
+    ((ColumnStyleList *)arg0)->unk8 += 1;
+    ((ColumnStyleList *)arg0)->unkC = 0;
     return 1;
 }
 
@@ -2106,7 +2172,7 @@ void *ColumnWidthList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    ColumnWidthList_InitBlock((char *)arg0 + 0x10);
+    ColumnWidthList_InitBlock(((ColumnWidthList *)arg0)->obj10);
     return arg0;
 }
 
@@ -2117,9 +2183,9 @@ void *ColumnWidthList_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_13F2F0);
         ColumnWidthList_Clear(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        ColumnWidthList_DestroyBlock((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((ColumnWidthList *)arg0)->unk18) + 4) = 0;
+        *(int *)((u8 *)&((ColumnWidthList *)arg0)->unk18) = 0;
+        ColumnWidthList_DestroyBlock(((ColumnWidthList *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -2160,17 +2226,17 @@ s32 *ColumnWidthList_FindEntry(void *arg0, u32 arg1) {
 /* Empties the list with the widths of the columns. */
 extern "C" int ColumnWidthList_Clear(void *arg0) {
     Unk4C0398 *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(Unk4C0398 **)((char *)arg0 + 0x14);
+    *(s32 *)(((char *)((ColumnWidthList *)arg0)->unk18) + 4) = 0;
+    *(s32 *)((u8 *)&((ColumnWidthList *)arg0)->unk18) = 0;
+    p = ((Unk4C0398 *)((ColumnWidthList *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((ColumnWidthList *)arg0)->unk18 = ((ColumnWidthList *)arg0)->obj10;
+    ((ColumnWidthList *)arg0)->unk14 = ((ColumnWidthList *)arg0)->obj10;
+    ((ColumnWidthList *)arg0)->unk4 = 0;
+    ((ColumnWidthList *)arg0)->unk8 = 1;
+    ((ColumnWidthList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -2184,21 +2250,21 @@ int ColumnWidthList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)node + 8) = ((ColumnWidthList *)arg0)->unk18;
+    *(void **)((char *)node + 4) = ((ColumnWidthList *)arg0)->obj10;
+    *(void **)((char *)((ColumnWidthList *)arg0)->unk18 + 4) = node;
+    ((ColumnWidthList *)arg0)->unk18 = node;
+    ((ColumnWidthList *)arg0)->unk8 += 1;
+    ((ColumnWidthList *)arg0)->unkC = 0;
     return 1;
 }
 
 extern void *lbl_1_data_13F2FC[];
 /* Prepares a new part of the list with the widths of the columns. */
 void *ColumnWidthList_InitBlock(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_13F2FC);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((ColumnWidthList *)arg0)->unk0 = ((u32 *)lbl_1_data_13F2FC);
+    ((ColumnWidthList *)arg0)->unk8 = (s32)arg0;
+    ((ColumnWidthList *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 
@@ -2206,13 +2272,13 @@ void *ColumnWidthList_InitBlock(void *arg0) {
 /* Deletes one part of the list with the widths of the columns and the parts after it. */
 extern "C" void *ColumnWidthList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Unk4C0398 *obj = *(Unk4C0398 **)((char *)arg0 + 4);
+        Unk4C0398 *obj = *(Unk4C0398 **)((u8 *)&((ColumnWidthList *)arg0)->unk4);
         *(void **)arg0 = ((u32 *)lbl_1_data_13F2FC);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(Unk4C0398 **)((char *)arg0 + 4) = 0;
+            *(Unk4C0398 **)((u8 *)&((ColumnWidthList *)arg0)->unk4) = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -2223,9 +2289,9 @@ extern "C" void *ColumnWidthList_DestroyBlock(void *arg0, s32 arg1) {
 extern void *lbl_1_data_13F2E4[];
 /* Prepares a new part of the list with the look of the columns. */
 void *ColumnStyleList_InitBlock(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_13F2E4);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((ColumnStyleList *)arg0)->unk0 = ((u32 *)lbl_1_data_13F2E4);
+    ((ColumnStyleList *)arg0)->unk8 = (s32)arg0;
+    ((ColumnStyleList *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 
@@ -2233,13 +2299,13 @@ void *ColumnStyleList_InitBlock(void *arg0) {
 /* Deletes one part of the list with the look of the columns and the parts after it. */
 extern "C" void *ColumnStyleList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Unk4C0398 *obj = *(Unk4C0398 **)((char *)arg0 + 4);
+        Unk4C0398 *obj = *(Unk4C0398 **)((u8 *)&((ColumnStyleList *)arg0)->unk4);
         *(void **)arg0 = ((u32 *)lbl_1_data_13F2E4);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(Unk4C0398 **)((char *)arg0 + 4) = 0;
+            *(Unk4C0398 **)((u8 *)&((ColumnStyleList *)arg0)->unk4) = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -2250,9 +2316,9 @@ extern "C" void *ColumnStyleList_DestroyBlock(void *arg0, s32 arg1) {
 extern void *lbl_1_data_13F29C[];
 /* Prepares a new part of the list of pictures of the rivals. */
 void *LifeStatsIconList_InitBlock(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_13F29C);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((LifeStatsIconList *)arg0)->unk0 = ((u32 *)lbl_1_data_13F29C);
+    ((LifeStatsIconList *)arg0)->unk8 = (s32)arg0;
+    ((LifeStatsIconList *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 
@@ -2260,13 +2326,13 @@ void *LifeStatsIconList_InitBlock(void *arg0) {
 /* Deletes one part of the list of pictures of the rivals and the parts after it. */
 extern "C" void *LifeStatsIconList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Unk4C0398 *obj = *(Unk4C0398 **)((char *)arg0 + 4);
+        Unk4C0398 *obj = *(Unk4C0398 **)((u8 *)&((LifeStatsIconList *)arg0)->unk4);
         *(void **)arg0 = ((u32 *)lbl_1_data_13F29C);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(Unk4C0398 **)((char *)arg0 + 4) = 0;
+            *(Unk4C0398 **)((u8 *)&((LifeStatsIconList *)arg0)->unk4) = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -2277,9 +2343,9 @@ extern "C" void *LifeStatsIconList_DestroyBlock(void *arg0, s32 arg1) {
 extern void *lbl_1_data_13F284[];
 /* Prepares a new part of the list of clubs of a table. */
 void *LifeStatsClubList_InitBlock(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_13F284);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((LifeStatsClubList *)arg0)->unk0 = ((u32 *)lbl_1_data_13F284);
+    ((LifeStatsClubList *)arg0)->unk8 = (s32)arg0;
+    ((LifeStatsClubList *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 
@@ -2287,13 +2353,13 @@ void *LifeStatsClubList_InitBlock(void *arg0) {
 /* Deletes one part of the list of clubs of a table and the parts after it. */
 extern "C" void *LifeStatsClubList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Unk4C0398 *obj = *(Unk4C0398 **)((char *)arg0 + 4);
+        Unk4C0398 *obj = *(Unk4C0398 **)((u8 *)&((LifeStatsClubList *)arg0)->unk4);
         *(void **)arg0 = ((u32 *)lbl_1_data_13F284);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(Unk4C0398 **)((char *)arg0 + 4) = 0;
+            *(Unk4C0398 **)((u8 *)&((LifeStatsClubList *)arg0)->unk4) = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -2305,13 +2371,13 @@ extern "C" void *LifeStatsClubList_DestroyBlock(void *arg0, s32 arg1) {
 void *ScrollStepList_InitBlock(void *arg0) {
     char *end = (char *)arg0 + 0x410;
     char *p = (char *)arg0 + 0x10;
-    M2C_FIELD(arg0, void **, 0) = lbl_1_data_15AE4;
+    ((ScrollStepList *)arg0)->unk0 = lbl_1_data_15AE4;
     do {
         Math_ClearVec4(p);
         p += 0x10;
     } while (p < end);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((ScrollStepList *)arg0)->unk8 = (s32)arg0;
+    ((ScrollStepList *)arg0)->unk4 = (s32)arg0;
     return arg0;
 }
 

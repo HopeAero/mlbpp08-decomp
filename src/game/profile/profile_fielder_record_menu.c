@@ -35,12 +35,23 @@ typedef struct ProfileFielderRecordMenu {
     /* 3308 */ s16 unk3308;
     /* 330A */ s16 unk330A;
     /* 330C */ s16 unk330C;
-    u8 pad330E[0xCD6];
+    /* 330E */ u8 pad330E[0x2];
+    /* 3310 */ u8 obj3310[0xC0];
+    /* 33D0 */ u8 obj33D0[0xE0];
+    /* 34B0 */ u8 obj34B0[0x540];
+    /* 39F0 */ u8 obj39F0[0x540];
+    /* 3F30 */ u8 obj3F30[0x58];
+    /* 3F88 */ u8 obj3F88[0x5C];
     /* 3FE4 */ s16 unk3FE4;
     /* 3FE6 */ s16 unk3FE6;
     /* 3FE8 */ f32 unk3FE8;
     /* 3FEC */ f32 unk3FEC;
-    u8 pad3FF0[0x4240];
+    /* 3FF0 */ u8 pad3FF0[0x10];
+    /* 4000 */ u8 obj4000[0x1D10];
+    /* 5D10 */ u8 obj5D10[0x110];
+    /* 5E20 */ u8 obj5E20[0x100];
+    /* 5F20 */ u8 obj5F20[0x21C0];
+    /* 80E0 */ u8 obj80E0[0x150];
     /* 8230 */ void *unk8230;
     /* 8234 */ void *unk8234;
     u8 pad8238[0x8];
@@ -271,16 +282,16 @@ extern "C" void *ProfileFielderRecordMenu_Destroy(S51CD34 *self, s32 flag) {
                 }
             }
         }
-        Picture_Destroy((u8 *)self + 0x80E0, -1);
-        __destroy_arr((u8 *)self + 0x5F20, (void *)Picture_Destroy, 0x100, 0x20);
-        Picture_Destroy((u8 *)self + 0x5E20, -1);
-        Picture_Destroy((u8 *)self + 0x5D10, -1);
-        __destroy_arr((u8 *)self + 0x4000, (void *)Pane_Destroy, 0xE0, 0x20);
-        __destroy_arr((u8 *)self + 0x3F30, (void *)Fader_Destroy, 0x58, 2);
-        __destroy_arr((u8 *)self + 0x39F0, (void *)Pane_Destroy, 0xE0, 6);
-        __destroy_arr((u8 *)self + 0x34B0, (void *)Pane_Destroy, 0xE0, 6);
-        Pane_Destroy((u8 *)self + 0x33D0, -1);
-        TableSlide_Destroy((u8 *)self + 0x3310, -1);
+        Picture_Destroy(((ProfileFielderRecordMenu *)self)->obj80E0, -1);
+        __destroy_arr(((ProfileFielderRecordMenu *)self)->obj5F20, (void *)Picture_Destroy, 0x100, 0x20);
+        Picture_Destroy(((ProfileFielderRecordMenu *)self)->obj5E20, -1);
+        Picture_Destroy(((ProfileFielderRecordMenu *)self)->obj5D10, -1);
+        __destroy_arr(((ProfileFielderRecordMenu *)self)->obj4000, (void *)Pane_Destroy, 0xE0, 0x20);
+        __destroy_arr(((ProfileFielderRecordMenu *)self)->obj3F30, (void *)Fader_Destroy, 0x58, 2);
+        __destroy_arr(((ProfileFielderRecordMenu *)self)->obj39F0, (void *)Pane_Destroy, 0xE0, 6);
+        __destroy_arr(((ProfileFielderRecordMenu *)self)->obj34B0, (void *)Pane_Destroy, 0xE0, 6);
+        Pane_Destroy(((ProfileFielderRecordMenu *)self)->obj33D0, -1);
+        TableSlide_Destroy(((ProfileFielderRecordMenu *)self)->obj3310, -1);
         MenuScreen_Destroy(self, 0);
         if (flag > 0) {
             Memory_Delete(self);
@@ -547,9 +558,9 @@ class V51D628 { public:
 extern "C" void ProfileFielderRecordMenu_Update(u8 *self) {
     ((void (*)(void))Screen_Update)();
     if (((ProfileFielderRecordMenu *)self)->unk3304 != 0) {
-        s32 a = !((s32 (*)(void *))TableSlide_Update)(self + 0x3310);
-        s32 b = ((O51D628 *)(self + 0x3f30))->v1C();
-        s32 c = ((O51D628 *)(self + 0x3f88))->v1C();
+        s32 a = !((s32 (*)(void *))TableSlide_Update)(((ProfileFielderRecordMenu *)self)->obj3310);
+        s32 b = ((O51D628 *)(((ProfileFielderRecordMenu *)self)->obj3F30))->v1C();
+        s32 c = ((O51D628 *)(((ProfileFielderRecordMenu *)self)->obj3F88))->v1C();
         if (a != 0 && b != 0 && c != 0) {
             ((ProfileFielderRecordMenu *)self)->unk3304 = 0;
             if (((ProfileFielderRecordMenu *)self)->unk330A != 0) {
@@ -852,8 +863,8 @@ void ProfileFielderRecordMenu_SetBar(void *arg0, void *arg1, s32 arg2, f32 arg3)
 #pragma cplusplus on
 extern "C" void ProfileFielderRecordMenu_ShowVisibleRows(u8 *arg0) {
     ProfileFielderRecordMenu *self = (ProfileFielderRecordMenu *)arg0;
-    V522EF0 *a = (V522EF0 *)((u8 *)self + 0x5F20);
-    V522EF0 *b = (V522EF0 *)((u8 *)self + 0x4000);
+    V522EF0 *a = (V522EF0 *)(((ProfileFielderRecordMenu *)self)->obj5F20);
+    V522EF0 *b = (V522EF0 *)(((ProfileFielderRecordMenu *)self)->obj4000);
     s32 i;
     for (i = 0; i < 0x20; i++) {
         if (i >= self->unk3308 && i <= self->unk3308 + 10) {

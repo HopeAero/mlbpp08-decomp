@@ -50,16 +50,23 @@ extern "C" void ModelNode_SetShaderMode(void *, int);
 extern "C" const f32 lbl_1_rodata_12E18[];
 #pragma cplusplus reset
 
+typedef struct MenuBall {
+    /* 0000 */ u8 pad0[0x24];
+    /* 0024 */ u8 unk24;
+    /* 0025 */ u8 pad25[0xEB];
+    /* 0110 */ u8 obj110[0x1D0];
+    /* 02E0 */ u8 unk2E0;
+} MenuBall;
 extern int Node3D_GetRotation(void *);
 extern int Node3D_GetPosition(void *);
 #pragma cplusplus on
 /* Shows or hides the ball of the menus, with its shadow if it has one. */
 extern "C" void MenuBall_SetVisible(VObj16683C *arg0, int arg1) {
     arg0->vf10(arg1);
-    if (M2C_FIELD(arg0, u8 *, 0x2E0) != 0) {
-        ((VObj16683C *)((u8 *)arg0 + 0x110))->vf10(arg1);
+    if (((MenuBall *)arg0)->unk2E0 != 0) {
+        ((VObj16683C *)(((MenuBall *)arg0)->obj110))->vf10(arg1);
     } else {
-        ((VObj16683C *)((u8 *)arg0 + 0x110))->vf10(0);
+        ((VObj16683C *)(((MenuBall *)arg0)->obj110))->vf10(0);
     }
 }
 #pragma cplusplus reset
@@ -68,31 +75,31 @@ void MenuBall_SetTransform(void *arg0, void *arg1_) {
     int arg1 = (int)arg1_;
     Node3D_SetLocalMatrix(arg0, (void *)arg1);
     Node3D_SetChanged(arg0, 0);
-    Node3D_SetLocalMatrix((u8 *)arg0 + 0x110, (void *)arg1);
+    Node3D_SetLocalMatrix(((MenuBall *)arg0)->obj110, (void *)arg1);
 }
 
 /* Tells at which height the shadow of the ball of the menus is put. */
 void MenuBall_SetShadowHeight(void *arg0, f32 height) {
-    Shadow_SetGroundHeight((u8 *)arg0 + 0x110, height);
+    Shadow_SetGroundHeight(((MenuBall *)arg0)->obj110, height);
 }
 
 extern void Shadow_SetLightDir(void *);
 /* Tells which way the light comes from for the shadow of the ball of the menus. */
 void MenuBall_SetShadowDirection(void *arg0, void *arg1) {
-    Shadow_SetLightDir((u8 *)arg0 + 0x110);
+    Shadow_SetLightDir(((MenuBall *)arg0)->obj110);
 }
 
 #pragma cplusplus on
 /* Turns on or off the shadow of the ball of the menus. */
 extern "C" void MenuBall_SetShadowOn(VObj16683C *arg0, s32 arg1) {
     int flag;
-    M2C_FIELD(arg0, u8 *, 0x2E0) = arg1;
-    flag = (M2C_FIELD(arg0, u8 *, 0x24) >> 6) & 1;
+    ((MenuBall *)arg0)->unk2E0 = arg1;
+    flag = (((MenuBall *)arg0)->unk24 >> 6) & 1;
     arg0->vf10(flag);
-    if (M2C_FIELD(arg0, u8 *, 0x2E0) != 0) {
-        ((VObj16683C *)((u8 *)arg0 + 0x110))->vf10(flag);
+    if (((MenuBall *)arg0)->unk2E0 != 0) {
+        ((VObj16683C *)(((MenuBall *)arg0)->obj110))->vf10(flag);
     } else {
-        ((VObj16683C *)((u8 *)arg0 + 0x110))->vf10(0);
+        ((VObj16683C *)(((MenuBall *)arg0)->obj110))->vf10(0);
     }
 }
 #pragma cplusplus reset
@@ -130,7 +137,7 @@ void MenuBall_SetPosition(Obj16693C *arg0, void *arg1) {
     Mtx_SetIdentity(mtx);
     Mtx_RotateZYXVec(mtx, &arg0->v300);
     Mtx_SetTranslation(mtx, &arg0->v2f0);
-    Node3D_SetLocalMatrix((u8 *)arg0 + 0x110, (void *)((int)mtx));
+    Node3D_SetLocalMatrix(((MenuBall *)arg0)->obj110, (void *)((int)mtx));
 }
 
 /* Moves the ball of the menus and its shadow a little from where it is. */
@@ -151,7 +158,7 @@ void MenuBall_Move(Obj16693C *arg0, s32 arg1) {
     Mtx_SetIdentity(mtx);
     Mtx_RotateZYXVec(mtx, &arg0->v300);
     Mtx_SetTranslation(mtx, &arg0->v2f0);
-    Node3D_SetLocalMatrix((u8 *)arg0 + 0x110, (void *)((int)mtx));
+    Node3D_SetLocalMatrix(((MenuBall *)arg0)->obj110, (void *)((int)mtx));
 }
 
 /* Turns the ball of the menus and its shadow. */
@@ -172,7 +179,7 @@ void MenuBall_SetRotation(Obj16693C *arg0, s32 arg1) {
     Mtx_SetIdentity(mtx);
     Mtx_RotateZYXVec(mtx, &arg0->v300);
     Mtx_SetTranslation(mtx, &arg0->v2f0);
-    Node3D_SetLocalMatrix((u8 *)arg0 + 0x110, (void *)((int)mtx));
+    Node3D_SetLocalMatrix(((MenuBall *)arg0)->obj110, (void *)((int)mtx));
 }
 
 /* Turns the ball of the menus a little more from how it is. */
@@ -193,7 +200,7 @@ void MenuBall_Rotate(Obj16693C *arg0, s32 arg1) {
     Mtx_SetIdentity(mtx);
     Mtx_RotateZYXVec(mtx, &arg0->v300);
     Mtx_SetTranslation(mtx, &arg0->v2f0);
-    Node3D_SetLocalMatrix((u8 *)arg0 + 0x110, (void *)((int)mtx));
+    Node3D_SetLocalMatrix(((MenuBall *)arg0)->obj110, (void *)((int)mtx));
 }
 
 #pragma dont_inline reset
@@ -202,7 +209,7 @@ extern void **Shadow_Destroy(void *, s32);
 /* Destroys the ball of the menus and its shadow. */
 void *MenuBall_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Shadow_Destroy((u8 *)arg0 + 0x110, -1);
+        Shadow_Destroy(((MenuBall *)arg0)->obj110, -1);
         ModelNode_Destroy(arg0, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);

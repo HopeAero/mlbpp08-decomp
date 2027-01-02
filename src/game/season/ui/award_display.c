@@ -21,9 +21,16 @@
 
 /* Monthly Award Display: 0x100 bytes. */
 typedef struct MonthlyAwardDisplay {
-    u8 pad0[0xE4];
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ void *unkDC;
+    /* 00E0 */ void *unkE0;
     /* 0E4 */ void *unkE4;
-    u8 padE8[0x18];
+    /* 00E8 */ void *unkE8;
+    /* 00EC */ void *unkEC;
+    /* 00F0 */ void *unkF0;
+    /* 00F4 */ void *unkF4;
+    /* 00F8 */ s32 unkF8;
+    /* 00FC */ u8 padFC[0x4];
 } MonthlyAwardDisplay;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
@@ -388,10 +395,10 @@ void *MonthlyAwardDisplay_Create(void *p) {
     arg0->f_e0 = 0;
     arg0->f_e4 = 0;
     arg0->f_e8 = 0;
-    *(s32 *)((u8 *)arg0 + 0xEC) = 0;
-    *(s32 *)((u8 *)arg0 + 0xF0) = 0;
-    *(s32 *)((u8 *)arg0 + 0xF4) = 0;
-    *(s32 *)((u8 *)arg0 + 0xF8) = 0;
+    *(s32 *)((u8 *)&((MonthlyAwardDisplay *)arg0)->unkEC) = 0;
+    *(s32 *)((u8 *)&((MonthlyAwardDisplay *)arg0)->unkF0) = 0;
+    *(s32 *)((u8 *)&((MonthlyAwardDisplay *)arg0)->unkF4) = 0;
+    ((MonthlyAwardDisplay *)arg0)->unkF8 = 0;
     return arg0;
 }
 
@@ -410,21 +417,21 @@ extern "C" void *MonthlyAwardDisplay_Destroy(u8 *arg0, s32 arg1) {
                 *(VObjDel44E4D4 **)(arg0 + off + 0xEC) = 0;
             }
         }
-        if (*(VObjDel44E4D4 **)(arg0 + 0xE8)) {
-            delete *(VObjDel44E4D4 **)(arg0 + 0xE8);
-            *(VObjDel44E4D4 **)(arg0 + 0xE8) = 0;
+        if (((VObjDel44E4D4 *)((MonthlyAwardDisplay *)arg0)->unkE8)) {
+            delete ((VObjDel44E4D4 *)((MonthlyAwardDisplay *)arg0)->unkE8);
+            *(VObjDel44E4D4 **)((u8 *)&((MonthlyAwardDisplay *)arg0)->unkE8) = 0;
         }
-        if (*(VObjDel44E4D4 **)(arg0 + 0xE4)) {
-            delete *(VObjDel44E4D4 **)(arg0 + 0xE4);
-            *(VObjDel44E4D4 **)(arg0 + 0xE4) = 0;
+        if (((VObjDel44E4D4 *)((MonthlyAwardDisplay *)arg0)->unkE4)) {
+            delete ((VObjDel44E4D4 *)((MonthlyAwardDisplay *)arg0)->unkE4);
+            *(VObjDel44E4D4 **)((u8 *)&((MonthlyAwardDisplay *)arg0)->unkE4) = 0;
         }
-        if (*(VObjDel44E4D4 **)(arg0 + 0xE0)) {
-            delete *(VObjDel44E4D4 **)(arg0 + 0xE0);
-            *(VObjDel44E4D4 **)(arg0 + 0xE0) = 0;
+        if (((VObjDel44E4D4 *)((MonthlyAwardDisplay *)arg0)->unkE0)) {
+            delete ((VObjDel44E4D4 *)((MonthlyAwardDisplay *)arg0)->unkE0);
+            *(VObjDel44E4D4 **)((u8 *)&((MonthlyAwardDisplay *)arg0)->unkE0) = 0;
         }
-        if (*(VObjDel44E4D4 **)(arg0 + 0xDC)) {
-            delete *(VObjDel44E4D4 **)(arg0 + 0xDC);
-            *(VObjDel44E4D4 **)(arg0 + 0xDC) = 0;
+        if (((VObjDel44E4D4 *)((MonthlyAwardDisplay *)arg0)->unkDC)) {
+            delete ((VObjDel44E4D4 *)((MonthlyAwardDisplay *)arg0)->unkDC);
+            *(VObjDel44E4D4 **)((u8 *)&((MonthlyAwardDisplay *)arg0)->unkDC) = 0;
         }
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -517,7 +524,7 @@ extern void MonthlyAwardDisplay_HideUnavailableMonth(u8 *, void *);
 extern "C" void MonthlyAwardDisplay_HideUnavailableMonth(u8 *arg0, s32 arg1) {
     s32 n = Season_GetMonth(Season_GetCalendar());
     if (n >= 4 && arg1 >= n - 4) {
-        (*(V57A1A4 **)(arg0 + 0xE0))->vf10(0);
+        (((V57A1A4 *)((MonthlyAwardDisplay *)arg0)->unkE0))->vf10(0);
     }
 }
 
@@ -537,8 +544,8 @@ extern "C" s32 WeeklyAwardDisplay_ShowWinner(u8 *arg0, s32 arg1, s32 arg2, s32 a
 #pragma cplusplus reset
 /* Shows or hides the award’s winner details. */
 extern "C" void MonthlyAwardDisplay_SetWinnerVisible(u8 *arg0, int arg1) {
-    (*(V57A264A **)(arg0 + 0xDC))->vf10();
-    (*(V57A264 **)(arg0 + 0xE0))->vf10(arg1 == 0);
+    (((V57A264A *)((MonthlyAwardDisplay *)arg0)->unkDC))->vf10();
+    (((V57A264 *)((MonthlyAwardDisplay *)arg0)->unkE0))->vf10(arg1 == 0);
 }
 
 /* Shows the winner’s details and figures for the chosen category. */
@@ -595,14 +602,14 @@ void MonthlyAwardDisplay_DrawPitchingFigures(void *__restrict arg0, void *__rest
     u8 *q;
     p = (u8 *)arg0;
     q = (u8 *)arg1;
-    NumberText_SetEra(*(void **)(p + 0xEC), *(u16 *)(q + 0x1E), 0);
-    NumberText_SetValue(*(void **)(p + 0xF0), *(u16 *)(q + 0x20), 1, 0);
-    NumberText_SetValue(*(void **)(p + 0xF4), *(u16 *)(q + 0x22), 1, 0);
-    NumberText_SetValue(*(void **)(p + 0xF8), *(u16 *)(q + 0x24), 1, 0);
+    NumberText_SetEra(((MonthlyAwardDisplay *)p)->unkEC, *(u16 *)(q + 0x1E), 0);
+    NumberText_SetValue(((MonthlyAwardDisplay *)p)->unkF0, *(u16 *)(q + 0x20), 1, 0);
+    NumberText_SetValue(((MonthlyAwardDisplay *)p)->unkF4, *(u16 *)(q + 0x22), 1, 0);
+    NumberText_SetValue(*(void **)((u8 *)&((MonthlyAwardDisplay *)p)->unkF8), *(u16 *)(q + 0x24), 1, 0);
     t = lbl_1_data_14B320;
     for (i = 0; i < 4; i++) {
         SeasonLayout_GetPicturePosition(tmp, FILE_season_player_stats, *t);
-        Pane_SetPos(*(void **)(p + 0xEC), tmp);
+        Pane_SetPos(((MonthlyAwardDisplay *)p)->unkEC, tmp);
         t++;
         p += 4;
     }
@@ -617,14 +624,14 @@ extern "C" void MonthlyAwardDisplay_DrawBattingFigures(void *__restrict arg0, vo
     u8 *q;
     p = (u8 *)arg0;
     q = (u8 *)arg1;
-    NumberText_SetAverage(*(void **)(p + 0xEC), *(u16 *)(q + 0x1E), 0);
-    NumberText_SetValue(*(void **)(p + 0xF0), *(u16 *)(q + 0x20), 1, 0);
-    NumberText_SetValue(*(void **)(p + 0xF4), *(u16 *)(q + 0x22), 1, 0);
-    (*(V57A1A4 **)(p + 0xF8))->vf10(0);
+    NumberText_SetAverage(((MonthlyAwardDisplay *)p)->unkEC, *(u16 *)(q + 0x1E), 0);
+    NumberText_SetValue(((MonthlyAwardDisplay *)p)->unkF0, *(u16 *)(q + 0x20), 1, 0);
+    NumberText_SetValue(((MonthlyAwardDisplay *)p)->unkF4, *(u16 *)(q + 0x22), 1, 0);
+    (*(V57A1A4 **)((u8 *)&((MonthlyAwardDisplay *)p)->unkF8))->vf10(0);
     t = lbl_1_data_14B320 + 4;
     for (i = 0; (short)i < 3; i++) {
         SeasonLayout_GetPicturePosition(tmp, FILE_season_player_stats, *t);
-        Pane_SetPos(*(void **)(p + 0xEC), tmp);
+        Pane_SetPos(((MonthlyAwardDisplay *)p)->unkEC, tmp);
         p += 4;
         t++;
     }
@@ -633,7 +640,7 @@ extern "C" void MonthlyAwardDisplay_DrawBattingFigures(void *__restrict arg0, vo
 
 void PlayerNameCard_ShowRecordWithPosition(void *);
 void MonthlyAwardDisplay_ShowWinnerPlate(void* arg0) {
-    PlayerNameCard_ShowRecordWithPosition(*(void**)((u8*)arg0 + 0xE8));
+    PlayerNameCard_ShowRecordWithPosition(((MonthlyAwardDisplay *)arg0)->unkE8);
 }
 
 s32 lbl_1_data_14B2F0[2] = { 0x40000EB8, 0x40000E70 };
@@ -648,12 +655,16 @@ void MonthlyAwardDisplay_SetAwardHeading(u8 *arg0, s32 arg1, s32 arg2) {
     Window_AddText(((MonthlyAwardDisplay *)arg0)->unkE4, FILE_season_player_stats, closeIds_14B2F8_14B2F8[arg1], 0, 0);
 }
 
+typedef struct SeasonRosterNameRow {
+    /* 0000 */ u8 pad0[0x3E8];
+    /* 03E8 */ s32 unk3E8;
+} SeasonRosterNameRow;
 #pragma dont_inline on
 /* Prepares a roster row for displaying a player’s name. */
 void *SeasonRosterNameRow_Create(void *arg0) {
     PlayerPlate_Create(arg0);
     *(void **)arg0 = ((u32 *)lbl_1_data_14B490);
-    *(s32 *)((u8 *)arg0 + 0x3E8) = 0;
+    ((SeasonRosterNameRow *)arg0)->unk3E8 = 0;
     return arg0;
 }
 #pragma dont_inline reset
@@ -662,13 +673,13 @@ void *SeasonRosterNameRow_Create(void *arg0) {
 /* Disposes of the roster row and its extra display. */
 extern "C" void *SeasonRosterNameRow_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        V57A6FC *obj = *(V57A6FC **)((u8 *)arg0 + 0x3E8);
+        V57A6FC *obj = *(V57A6FC **)((u8 *)&((SeasonRosterNameRow *)arg0)->unk3E8);
         *(void **)arg0 = ((u32 *)lbl_1_data_14B490);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(void **)((u8 *)arg0 + 0x3E8) = 0;
+            *(void **)((u8 *)&((SeasonRosterNameRow *)arg0)->unk3E8) = 0;
         }
         PlayerPlate_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -705,13 +716,17 @@ extern "C" V57A85C *Picture_AddEmpty(void);
 /* Creates the initially hidden picture beside the player name. */
 extern "C" void SeasonRosterNameRow_BuildExtraPicture(void *arg0) {
     V57A85C *p = Picture_AddEmpty();
-    *(V57A85C **)((u8 *)arg0 + 0x3E8) = p;
+    *(V57A85C **)((u8 *)&((SeasonRosterNameRow *)arg0)->unk3E8) = p;
     p->vf10(0);
 }
+typedef struct RecordPlayerFace {
+    /* 0000 */ u8 pad0[0x3E8];
+    /* 03E8 */ void *unk3E8;
+} RecordPlayerFace;
 /* Shows the record holder's face when player or fallback artwork is available. */
 extern "C" void RecordPlayerFace_ShowPlayer(void *arg0, u16 *arg1) {
     V57A85C *p = (V57A85C *)arg0;
-    if (arg1[0] == 0xFFFF && Node_IsVisible(*(void **)((u8 *)arg0 + 0x3E8)) == 0) {
+    if (arg1[0] == 0xFFFF && Node_IsVisible(((RecordPlayerFace *)arg0)->unk3E8) == 0) {
         p->vf10(0);
     } else {
         p->vf10(1);
@@ -729,12 +744,12 @@ extern "C" s32 lbl_1_data_14B3D0[];
 extern "C" void RecordPlayerFace_ShowRecordHolder(void *arg0, u8 *arg1) {
     if (fn_1_61B3A8(arg1) != 0) {
         ((V57A948 *)arg0)->vf4C(0, arg1[0x28], arg1[0x29]);
-        Picture_Load(*(void **)((u8 *)arg0 + 0x3E8), FILE_season_name_plate,
+        Picture_Load(((RecordPlayerFace *)arg0)->unk3E8, FILE_season_name_plate,
             lbl_1_data_14B3D0[((s32)((*(s32 *)(arg1 + 0x28) << 20) & 0xFF800000)) >> 24]);
-        (*(V57A948B **)((u8 *)arg0 + 0x3E8))->vf10(1);
+        (((V57A948B *)((RecordPlayerFace *)arg0)->unk3E8))->vf10(1);
     } else {
         ((V57A948 *)arg0)->vf4C(arg1 + 4, arg1[0x28], arg1[0x29]);
-        (*(V57A948B **)((u8 *)arg0 + 0x3E8))->vf10(0);
+        (((V57A948B *)((RecordPlayerFace *)arg0)->unk3E8))->vf10(0);
     }
 }
 #pragma cplusplus reset

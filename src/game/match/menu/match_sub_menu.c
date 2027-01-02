@@ -1693,9 +1693,13 @@ s32 MatchSub_GetRelieverGroupARow(u8 arg0) {
     return (p + arg0)[0x84];
 }
 
+typedef struct MatchSub {
+    /* 0000 */ u8 pad0[0x885];
+    /* 0885 */ u8 unk885;
+} MatchSub;
 /* Checks whether the current pitcher is locked from being replaced right now. */
 BOOL MatchSub_IsPitcherLocked(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x885) != 0;
+    return ((MatchSub *)arg0)->unk885 != 0;
 }
 
 static inline u8 findSavedPitcher(void *team) {
@@ -2477,21 +2481,27 @@ void MatchSub_PlayConfirmChime(void) {
     Sound_PlayEffect(Engine_GetSound(), 0x202f);
 }
 
+typedef struct DefenseSubMenu {
+    /* 0000 */ u8 pad0[0x2E78];
+    /* 2E78 */ u8 obj2E78[0x3E8];
+    /* 3260 */ u8 obj3260[0x600];
+    /* 3860 */ u8 obj3860[0x4];
+} DefenseSubMenu;
 extern void __construct_array(void *, void *, void *, s32, s32);
 /* Initializes the base class shared by the in-match fielding and pitching substitution screens. */
 void *DefenseSubMenu_Create(void *arg0) {
     FielderMenu_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_64488);
-    __construct_array((u8 *)arg0 + 0x3260, Picture_Create, Picture_Destroy, 0x100, 6);
-    Picture_Create((u8 *)arg0 + 0x3860);
+    __construct_array(((DefenseSubMenu *)arg0)->obj3260, Picture_Create, Picture_Destroy, 0x100, 6);
+    Picture_Create(((DefenseSubMenu *)arg0)->obj3860);
     return arg0;
 }
 
 /* Destroys the base in-match defensive substitution menu. */
 void *DefenseSubMenu_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        Picture_Destroy((u8 *)arg0 + 0x3860, -1);
-        __destroy_arr((u8 *)arg0 + 0x3260, Picture_Destroy, 0x100, 6);
+        Picture_Destroy(((DefenseSubMenu *)arg0)->obj3860, -1);
+        __destroy_arr(((DefenseSubMenu *)arg0)->obj3260, Picture_Destroy, 0x100, 6);
         FielderMenu_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -2591,7 +2601,7 @@ extern "C" void DefenseSubMenu_UpdateTopButtons(C24DA14 *self) {
     s32 sel;
     self->vfDC();
     pad = ((void *(*)(void))Input_GetSidePort)();
-    sel = ListCursor_GetIndex((u8 *)self + 0x2E78);
+    sel = ListCursor_GetIndex(((DefenseSubMenu *)self)->obj2E78);
     if (((s32 (*)(void *))Input_IsAcceptPressed)(pad)) {
         if (sel == 5) {
             if (((s32 (*)(void *))DefenseSubMenu_HasChanges)(self)) {
@@ -2609,7 +2619,7 @@ extern "C" void DefenseSubMenu_UpdateTopButtons(C24DA14 *self) {
     } else if (((s32 (*)(void *))Input_IsCancelPressed)(pad)) {
         if (sel == 0) {
             if (((s32 (*)(void *))DefenseSubMenu_HasChanges)(self)) {
-                ListCursor_SetIndex((u8 *)self + 0x2E78, 5);
+                ListCursor_SetIndex(((DefenseSubMenu *)self)->obj2E78, 5);
             } else if (self->vfBC()) {
                 done = 1;
             }
@@ -2620,21 +2630,21 @@ extern "C" void DefenseSubMenu_UpdateTopButtons(C24DA14 *self) {
                 if (sel == 5) {
                     self->vf148();
                 } else {
-                    ListCursor_SetIndex((u8 *)self + 0x2E78, 5);
+                    ListCursor_SetIndex(((DefenseSubMenu *)self)->obj2E78, 5);
                 }
             } else {
-                ListCursor_SetIndex((u8 *)self + 0x2E78, 0);
+                ListCursor_SetIndex(((DefenseSubMenu *)self)->obj2E78, 0);
             }
             self->vfF0();
             Sound_PlayEffect(Engine_GetSound(), 0x1002);
         }
     } else if (((s32 (*)(void *))Input_IsLeftPressed)(pad)) {
-        if (((s32 (*)(void *))ListCursor_MoveLeft)((u8 *)self + 0x2E78)) {
+        if (((s32 (*)(void *))ListCursor_MoveLeft)(((DefenseSubMenu *)self)->obj2E78)) {
             self->vfF0();
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (((s32 (*)(void *))Input_IsRightPressed)(pad)) {
-        if (((s32 (*)(void *))ListCursor_MoveRight)((u8 *)self + 0x2E78)) {
+        if (((s32 (*)(void *))ListCursor_MoveRight)(((DefenseSubMenu *)self)->obj2E78)) {
             self->vfF0();
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }

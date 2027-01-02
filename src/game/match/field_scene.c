@@ -1006,24 +1006,45 @@ extern void *lbl_1_data_1254D0[];
 
 #pragma cplusplus reset
 
+typedef struct FieldScene {
+    /* 0000 */ const void *unk0;
+    /* 0004 */ u8 pad4[0x34];
+    /* 0038 */ s32 unk38;
+    /* 003C */ s32 unk3C;
+    /* 0040 */ s32 unk40;
+    /* 0044 */ s32 unk44;
+    /* 0048 */ s32 unk48;
+    /* 004C */ s32 unk4C;
+    /* 0050 */ void *unk50;
+    /* 0054 */ void *unk54;
+    /* 0058 */ void *unk58;
+    /* 005C */ void *unk5C;
+    /* 0060 */ void *unk60;
+    /* 0064 */ void *unk64;
+    /* 0068 */ u8 pad68[0x8];
+    /* 0070 */ u8 obj70[0x1994];
+    /* 1A04 */ void *unk1A04;
+    /* 1A08 */ u8 unk1A08;
+    /* 1A09 */ u8 unk1A09;
+} FieldScene;
 void *FieldScene_Create(void *arg0, s32 arg1) {
     UpdateTask_Create(arg0);
-    M2C_FIELD(arg0, const void **, 0) = ((const u8 *)lbl_1_data_1254D0);
-    M2C_FIELD(arg0, s32 *, 0x38) = 0;
-    M2C_FIELD(arg0, s32 *, 0x3C) = arg1;
+    ((FieldScene *)arg0)->unk0 = ((const u8 *)lbl_1_data_1254D0);
+    ((FieldScene *)arg0)->unk38 = 0;
+    ((FieldScene *)arg0)->unk3C = arg1;
     M2C_FIELD(arg0, s32 *, 0x54) = 0;
     M2C_FIELD(arg0, s32 *, 0x58) = 0;
     M2C_FIELD(arg0, s32 *, 0x5C) = 0;
     M2C_FIELD(arg0, s32 *, 0x60) = 0;
     M2C_FIELD(arg0, s32 *, 0x64) = 0;
-    ModelSet_Create((u8 *)arg0 + 0x70);
+    ModelSet_Create(((FieldScene *)arg0)->obj70);
     M2C_FIELD(arg0, s32 *, 0x1A04) = 0;
-    M2C_FIELD(arg0, u8 *, 0x1A08) = 0;
-    M2C_FIELD(arg0, u8 *, 0x1A09) = 1;
-    M2C_FIELD(arg0, s32 *, 0x40) = 0;
-    M2C_FIELD(arg0, s32 *, 0x44) = 0;
-    M2C_FIELD(arg0, s32 *, 0x48) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4C) = 0;
+    ((FieldScene *)arg0)->unk1A08 = 0;
+    ((FieldScene *)arg0)->unk1A09 = 1;
+    ((FieldScene *)arg0)->unk40 = 0;
+    ((FieldScene *)arg0)->unk44 = 0;
+    ((FieldScene *)arg0)->unk48 = 0;
+    ((FieldScene *)arg0)->unk4C = 0;
     M2C_FIELD(arg0, s32 *, 0x50) = 0;
     return arg0;
 }
@@ -1031,7 +1052,7 @@ void *FieldScene_Create(void *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" void FieldScene_RunState(void *arg0) {
     Vt317E60 *self = (Vt317E60 *)arg0;
-    switch (*(s32 *)((u8 *)self + 0x38)) {
+    switch (((FieldScene *)self)->unk38) {
     case 1:
         self->v2C();
         break;
@@ -1043,7 +1064,7 @@ extern "C" void FieldScene_RunState(void *arg0) {
         break;
     case 4:
         if (Fade_IsRunning() == 0) {
-            *(s32 *)((u8 *)self + 0x38) = 5;
+            ((FieldScene *)self)->unk38 = 5;
         }
         break;
     case 6:
@@ -1076,25 +1097,25 @@ extern "C" void FieldScene_Release(void *arg0) {
             *(VDel316608 **)((u8 *)arg0 + i * 4 + 0x40) = 0;
         }
     }
-    if (*(VDel316608 **)((u8 *)arg0 + 0x58) != 0) {
-        delete *(VDel316608 **)((u8 *)arg0 + 0x58);
-        *(VDel316608 **)((u8 *)arg0 + 0x58) = 0;
+    if (((VDel316608 *)((FieldScene *)arg0)->unk58) != 0) {
+        delete ((VDel316608 *)((FieldScene *)arg0)->unk58);
+        *(VDel316608 **)((u8 *)&((FieldScene *)arg0)->unk58) = 0;
     }
-    if (*(VDel316608 **)((u8 *)arg0 + 0x5C) != 0) {
-        delete *(VDel316608 **)((u8 *)arg0 + 0x5C);
-        *(VDel316608 **)((u8 *)arg0 + 0x5C) = 0;
+    if (((VDel316608 *)((FieldScene *)arg0)->unk5C) != 0) {
+        delete ((VDel316608 *)((FieldScene *)arg0)->unk5C);
+        *(VDel316608 **)((u8 *)&((FieldScene *)arg0)->unk5C) = 0;
     }
-    if (*(VDel316608 **)((u8 *)arg0 + 0x60) != 0) {
-        delete *(VDel316608 **)((u8 *)arg0 + 0x60);
-        *(VDel316608 **)((u8 *)arg0 + 0x60) = 0;
+    if (((VDel316608 *)((FieldScene *)arg0)->unk60) != 0) {
+        delete ((VDel316608 *)((FieldScene *)arg0)->unk60);
+        *(VDel316608 **)((u8 *)&((FieldScene *)arg0)->unk60) = 0;
     }
-    if (*(VDel316608 **)((u8 *)arg0 + 0x64) != 0) {
-        delete *(VDel316608 **)((u8 *)arg0 + 0x64);
-        *(VDel316608 **)((u8 *)arg0 + 0x64) = 0;
+    if (((VDel316608 *)((FieldScene *)arg0)->unk64) != 0) {
+        delete ((VDel316608 *)((FieldScene *)arg0)->unk64);
+        *(VDel316608 **)((u8 *)&((FieldScene *)arg0)->unk64) = 0;
     }
-    if (*(VDel316608 **)((u8 *)arg0 + 0x54) != 0) {
-        delete *(VDel316608 **)((u8 *)arg0 + 0x54);
-        *(VDel316608 **)((u8 *)arg0 + 0x54) = 0;
+    if (((VDel316608 *)((FieldScene *)arg0)->unk54) != 0) {
+        delete ((VDel316608 *)((FieldScene *)arg0)->unk54);
+        *(VDel316608 **)((u8 *)&((FieldScene *)arg0)->unk54) = 0;
     }
 }
 
@@ -1103,23 +1124,23 @@ extern "C" s32 MatchLoad_GetLayer(s32, s32);
 extern "C" s32 FieldScene_CreateNodes(V316768 *self, s32 arg1) {
     void *p;
     s32 i;
-    if (*(s32 *)((u8 *)self + 0x3C) == 0) {
+    if (((FieldScene *)self)->unk3C == 0) {
         if (arg1 != 0) {
-            *(s32 *)((u8 *)self + 0x3C) = MatchLoad_GetLayer(MatchLoad_Get(), 3);
+            ((FieldScene *)self)->unk3C = MatchLoad_GetLayer(MatchLoad_Get(), 3);
         } else {
-            *(s32 *)((u8 *)self + 0x3C) = MatchLoad_GetLayer(MatchLoad_Get(), 2);
+            ((FieldScene *)self)->unk3C = MatchLoad_GetLayer(MatchLoad_Get(), 2);
         }
     }
     p = Memory_New(0x100);
     if (p != 0) {
         p = Scene_Init(p);
     }
-    *(void **)((u8 *)self + 0x54) = p;
-    ((void (*)(void *, s32))Screen_AttachNode)(p, *(s32 *)((u8 *)self + 0x3C));
-    if (self->vf20(*(void **)((u8 *)self + 0x54)) == 0) {
+    ((FieldScene *)self)->unk54 = p;
+    ((void (*)(void *, s32))Screen_AttachNode)(p, ((FieldScene *)self)->unk3C);
+    if (self->vf20(((FieldScene *)self)->unk54) == 0) {
         return 0;
     }
-    if (self->vf24(*(void **)((u8 *)self + 0x54)) == 0) {
+    if (self->vf24(((FieldScene *)self)->unk54) == 0) {
         return 0;
     }
     for (i = 0; i < 4; i++) {
@@ -1130,18 +1151,18 @@ extern "C" s32 FieldScene_CreateNodes(V316768 *self, s32 arg1) {
         if ((*(void **)((u8 *)self + i * 4 + 0x40) = p) == 0) {
             return 0;
         }
-        ((void (*)(void *, void *))Screen_AttachNode)(p, *(void **)((u8 *)self + 0x54));
+        ((void (*)(void *, void *))Screen_AttachNode)(p, ((FieldScene *)self)->unk54);
     }
     p = Memory_New(0x40);
     if (p != 0) {
         p = Node_Init(p);
     }
-    if ((*(void **)((u8 *)self + 0x50) = p) == 0) {
+    if ((((FieldScene *)self)->unk50 = p) == 0) {
         return 0;
     }
     {
         void *q = GameRoot_GetScreenLayer();
-        ((void (*)(void *, void *))Screen_AttachNode)(*(void **)((u8 *)self + 0x50), q);
+        ((void (*)(void *, void *))Screen_AttachNode)(((FieldScene *)self)->unk50, q);
     }
     return 1;
 }
@@ -1175,20 +1196,20 @@ extern "C" s32 FieldScene_CreateCamera(void *arg0, void *arg1) {
     if (cam != 0) {
         cam = Camera_Create(cam);
     }
-    if ((*(void **)(self + 0x58) = cam) == 0) {
+    if ((((FieldScene *)self)->unk58 = cam) == 0) {
         return 0;
     }
     ((void (*)(void *, void *))Screen_AttachNode)(cam, arg1);
-    Camera_SetLookAt(*(void **)(self + 0x58), Set3168CC(&eye, -200.0f, 100.0f, -600.0f, 1.0f),
+    Camera_SetLookAt(((FieldScene *)self)->unk58, Set3168CC(&eye, -200.0f, 100.0f, -600.0f, 1.0f),
                 Set3168CC(&up, 0.0f, 1.0f, 0.0f, 1.0f), Set3168CC(&target, 0.0f, 1.0f, 0.0f, 1.0f));
-    cam = *(void **)(self + 0x58);
+    cam = ((FieldScene *)self)->unk58;
     *(f32 *)((u8 *)cam + 0x1D0) = 1.0f;
     Camera_SetChanged(cam, 1);
-    cam = *(void **)(self + 0x58);
+    cam = ((FieldScene *)self)->unk58;
     *(f32 *)((u8 *)cam + 0x1D4) = 11000.0f;
     Camera_SetChanged(cam, 1);
-    Camera_SetClearsDepth(*(void **)(self + 0x58), 0);
-    Camera_SetWideAspect(*(void **)(self + 0x58));
+    Camera_SetClearsDepth(((FieldScene *)self)->unk58, 0);
+    Camera_SetWideAspect(((FieldScene *)self)->unk58);
     return 1;
 }
 #pragma dont_inline on
@@ -1206,7 +1227,7 @@ extern "C" s32 FieldScene_CreateLights(u8 *arg0, void *arg1) {
     if (p != 0) {
         p = AmbientLight_Init(p);
     }
-    *(void **)(arg0 + 0x5C) = p;
+    ((FieldScene *)arg0)->unk5C = p;
     if (p == 0) {
         return 0;
     }
@@ -1216,12 +1237,12 @@ extern "C" s32 FieldScene_CreateLights(u8 *arg0, void *arg1) {
         z = e[3]; y = e[2]; x = e[1]; w = 1.0f;
         a[0] = x; a[1] = y; a[2] = z; a[3] = w;
     }
-    Node_SetColor(*(void **)(arg0 + 0x5C), a);
+    Node_SetColor(((FieldScene *)arg0)->unk5C, a);
     p = Memory_New(0x60);
     if (p != 0) {
         p = DirectionalLight_Init(p);
     }
-    *(void **)(arg0 + 0x60) = p;
+    ((FieldScene *)arg0)->unk60 = p;
     if (p == 0) {
         return 0;
     }
@@ -1231,14 +1252,14 @@ extern "C" s32 FieldScene_CreateLights(u8 *arg0, void *arg1) {
         z = e[6]; y = e[5]; x = e[4]; w = 1.0f;
         b[0] = x; b[1] = y; b[2] = z; b[3] = w;
     }
-    Node_SetColor(*(void **)(arg0 + 0x60), b);
-    Vec4_Set(*(u8 **)(arg0 + 0x60) + 0x40, e[7], e[8], e[9], 1.0f);
-    Vec_NormalizeSelf(*(u8 **)(arg0 + 0x60) + 0x40);
+    Node_SetColor(((FieldScene *)arg0)->unk60, b);
+    Vec4_Set(((u8 *)((FieldScene *)arg0)->unk60) + 0x40, e[7], e[8], e[9], 1.0f);
+    Vec_NormalizeSelf(((u8 *)((FieldScene *)arg0)->unk60) + 0x40);
     p = Memory_New(0x60);
     if (p != 0) {
         p = DirectionalLight_Init(p);
     }
-    *(void **)(arg0 + 0x64) = p;
+    ((FieldScene *)arg0)->unk64 = p;
     if (p == 0) {
         return 0;
     }
@@ -1248,9 +1269,9 @@ extern "C" s32 FieldScene_CreateLights(u8 *arg0, void *arg1) {
         z = e[12]; y = e[11]; x = e[10]; w = 1.0f;
         c[0] = x; c[1] = y; c[2] = z; c[3] = w;
     }
-    Node_SetColor(*(void **)(arg0 + 0x64), c);
-    Vec4_Set(*(u8 **)(arg0 + 0x64) + 0x40, e[13], e[14], e[15], 1.0f);
-    Vec_NormalizeSelf(*(u8 **)(arg0 + 0x64) + 0x40);
+    Node_SetColor(((FieldScene *)arg0)->unk64, c);
+    Vec4_Set(((u8 *)((FieldScene *)arg0)->unk64) + 0x40, e[13], e[14], e[15], 1.0f);
+    Vec_NormalizeSelf(((u8 *)((FieldScene *)arg0)->unk64) + 0x40);
     return 1;
 }
 
@@ -1258,18 +1279,18 @@ extern "C" s32 FieldScene_CreateLights(u8 *arg0, void *arg1) {
 
 void FieldScene_RequestFiles(void *p) {
     u8 *arg0 = p;
-    *(void **)(arg0 + 0x1A04) = FileList_New();
+    ((FieldScene *)arg0)->unk1A04 = FileList_New();
     if (arg0[0x1A09] != 0) {
         MatchLooks_Get();
         MatchLooks_StartAll();
     }
-    *(s32 *)(arg0 + 0x38) = 2;
+    ((FieldScene *)arg0)->unk38 = 2;
 }
 
 void FieldScene_WaitFiles(u8 *arg0) {
     MatchLooks_Get();
-    if (MatchLooks_IsAllDone() != 0 && FileList_IsLoading(*(void **)(arg0 + 0x1A04)) == 0) {
-        *(s32 *)(arg0 + 0x38) = 3;
+    if (MatchLooks_IsAllDone() != 0 && FileList_IsLoading(((FieldScene *)arg0)->unk1A04) == 0) {
+        ((FieldScene *)arg0)->unk38 = 3;
     }
 }
 
@@ -1278,14 +1299,14 @@ void FieldScene_Build(u8 *arg0) {
     if (Fade_GetOpacity() != 0.0f) {
         Fade_UncoverFrom(0xF, 0, 0, 0);
     }
-    *(s32 *)(arg0 + 0x38) = 5;
+    ((FieldScene *)arg0)->unk38 = 5;
 }
 
 void FieldScene_Update(u8 *arg0) {
     extern s8 *gGameState;
-    if (*(s32 *)(arg0 + 0x38) == 5) {
+    if (((FieldScene *)arg0)->unk38 == 5) {
         if (arg0[0x1A08] != 0) {
-            *(s32 *)(arg0 + 0x38) = 6;
+            ((FieldScene *)arg0)->unk38 = 6;
             Fade_CoverWith(10, 0, 0, 0);
         }
         if ((*(u32 *)((u8 *)Input_GetPad(0) + 0x14) & 0x3C1) != 0 || (*(u32 *)((u8 *)Input_GetPad(1) + 0x14) & 0x3C1) != 0) {

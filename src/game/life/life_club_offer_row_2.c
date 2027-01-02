@@ -67,18 +67,38 @@ extern "C" void *LifeClubOfferRow_New(void *arg0) {
     return p;
 }
 
+typedef struct LifeClubOfferRow {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ fn_1_4072EC_cls *unkDC;
+    /* 00E0 */ u8 objE0[0x100];
+    /* 01E0 */ fn_1_4072EC_cls *unk1E0;
+    /* 01E4 */ void *unk1E4;
+    /* 01E8 */ void *unk1E8;
+    /* 01EC */ void *unk1EC;
+    /* 01F0 */ u8 obj1F0[0x14];
+    /* 0204 */ s32 unk204;
+    /* 0208 */ u8 pad208[0x34];
+    /* 023C */ u8 obj23C[0xC];
+    /* 0248 */ void *unk248;
+    /* 024C */ u8 pad24C[0x4];
+    /* 0250 */ u8 obj250[0x100];
+    /* 0350 */ f32 unk350;
+    /* 0354 */ f32 unk354;
+    /* 0358 */ u8 pad358[0x8];
+    /* 0360 */ s32 unk360;
+} LifeClubOfferRow;
 /* Gives the row with the offer of one club its starting values. */
 void *LifeClubOfferRow_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_13B098);
-    Picture_Create((u8 *)arg0 + 0xE0);
-    *(s32 *)((u8 *)arg0 + 0x1E4) = 0;
-    RosterRow_Create((u8 *)arg0 + 0x1F0);
-    fn_1_45E880((s32 *)((u8 *)arg0 + 0x23C));
-    *(s32 *)((u8 *)arg0 + 0x248) = 0;
-    Picture_Create((u8 *)arg0 + 0x250);
-    Math_ClearVec4((u8 *)arg0 + 0x350);
-    *(s32 *)((u8 *)arg0 + 0x360) = 0;
+    Picture_Create(((LifeClubOfferRow *)arg0)->objE0);
+    *(s32 *)((u8 *)&((LifeClubOfferRow *)arg0)->unk1E4) = 0;
+    RosterRow_Create(((LifeClubOfferRow *)arg0)->obj1F0);
+    fn_1_45E880((s32 *)(((LifeClubOfferRow *)arg0)->obj23C));
+    *(s32 *)((u8 *)&((LifeClubOfferRow *)arg0)->unk248) = 0;
+    Picture_Create(((LifeClubOfferRow *)arg0)->obj250);
+    Math_ClearVec4((u8 *)&((LifeClubOfferRow *)arg0)->unk350);
+    ((LifeClubOfferRow *)arg0)->unk360 = 0;
     return arg0;
 }
 
@@ -98,24 +118,24 @@ extern "C" void *LifeClubOfferRow_Destroy(u8 *arg0, s32 arg1) {
                 *(fn_1_4072EC_cls **)(arg0 + off + 0x1E8) = 0;
             }
         }
-        if (*(fn_1_4072EC_cls **)(arg0 + 0x248)) {
-            delete *(fn_1_4072EC_cls **)(arg0 + 0x248);
-            *(fn_1_4072EC_cls **)(arg0 + 0x248) = 0;
+        if (((fn_1_4072EC_cls *)((LifeClubOfferRow *)arg0)->unk248)) {
+            delete ((fn_1_4072EC_cls *)((LifeClubOfferRow *)arg0)->unk248);
+            *(fn_1_4072EC_cls **)((u8 *)&((LifeClubOfferRow *)arg0)->unk248) = 0;
         }
-        if (*(fn_1_4072EC_cls **)(arg0 + 0x1E4)) {
-            delete *(fn_1_4072EC_cls **)(arg0 + 0x1E4);
-            *(fn_1_4072EC_cls **)(arg0 + 0x1E4) = 0;
+        if (((fn_1_4072EC_cls *)((LifeClubOfferRow *)arg0)->unk1E4)) {
+            delete ((fn_1_4072EC_cls *)((LifeClubOfferRow *)arg0)->unk1E4);
+            *(fn_1_4072EC_cls **)((u8 *)&((LifeClubOfferRow *)arg0)->unk1E4) = 0;
         }
-        if (*(fn_1_4072EC_cls **)(arg0 + 0x1E0)) {
-            delete *(fn_1_4072EC_cls **)(arg0 + 0x1E0);
-            *(fn_1_4072EC_cls **)(arg0 + 0x1E0) = 0;
+        if (((LifeClubOfferRow *)arg0)->unk1E0) {
+            delete ((LifeClubOfferRow *)arg0)->unk1E0;
+            ((LifeClubOfferRow *)arg0)->unk1E0 = 0;
         }
-        if (*(fn_1_4072EC_cls **)(arg0 + 0xDC)) {
-            delete *(fn_1_4072EC_cls **)(arg0 + 0xDC);
-            *(fn_1_4072EC_cls **)(arg0 + 0xDC) = 0;
+        if (((LifeClubOfferRow *)arg0)->unkDC) {
+            delete ((LifeClubOfferRow *)arg0)->unkDC;
+            ((LifeClubOfferRow *)arg0)->unkDC = 0;
         }
-        Picture_Destroy(arg0 + 0x250, -1);
-        Picture_Destroy(arg0 + 0xE0, -1);
+        Picture_Destroy(((LifeClubOfferRow *)arg0)->obj250, -1);
+        Picture_Destroy(((LifeClubOfferRow *)arg0)->objE0, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -167,48 +187,48 @@ extern "C" void LifeClubOfferRow_Build(void *arg0) {
     V47CC1C v20;
     V47CC1C v10;
 
-    *(void **)(self + 0xDC) = Screen_CreatePanel(self, 0);
-    Pane_SetRoot(*(void **)(self + 0xDC), 0);
+    *(void **)((u8 *)&((LifeClubOfferRow *)self)->unkDC) = Screen_CreatePanel(self, 0);
+    Pane_SetRoot(((void *)((LifeClubOfferRow *)self)->unkDC), 0);
     ((s32 (*)(s32, s32, s32))SeasonLayout_GetPicturePosition)((s32)(&v80), (s32)(FILE_mylife_event_fa), (s32)(0x40008710));
     ((s32 (*)(s32, s32, s32))SeasonLayout_GetPicturePosition)((s32)(&v70), (s32)(FILE_mylife_event_fa), (s32)(0x40008714));
-    c3C_47CC1C(*(void **)(self + 0xDC), v70.v, v80.v);
-    *(void **)(self + 0x1E0) = (void *)SurfBuilder_Create(0x40);
+    c3C_47CC1C(((void *)((LifeClubOfferRow *)self)->unkDC), v70.v, v80.v);
+    *(void **)((u8 *)&((LifeClubOfferRow *)self)->unk1E0) = (void *)SurfBuilder_Create(0x40);
     for (i = 0; i < 4; i++) {
-        ((void (*)(void *, s32, s32))SurfBuilder_AddGroup)(*(void **)(self + 0x1E0), FILE_mylife_event_fa, lbl_1_data_13B078[(u8)i]);
+        ((void (*)(void *, s32, s32))SurfBuilder_AddGroup)(((void *)((LifeClubOfferRow *)self)->unk1E0), FILE_mylife_event_fa, lbl_1_data_13B078[(u8)i]);
     }
-    Screen_AttachNode(self + 0xE0, self);
-    Pane_SetRoot(self + 0xE0, 0);
-    Picture_SetData(self + 0xE0, (void *)SurfBuilder_Build(*(void **)(self + 0x1E0), 1));
+    Screen_AttachNode(((LifeClubOfferRow *)self)->objE0, self);
+    Pane_SetRoot(((LifeClubOfferRow *)self)->objE0, 0);
+    Picture_SetData(((LifeClubOfferRow *)self)->objE0, (void *)SurfBuilder_Build(((void *)((LifeClubOfferRow *)self)->unk1E0), 1));
     for (i = 0; i < 2; i++) {
-        ((void **)(self + 0x1E8))[(u8)i] = NumberText_Create(self, 2, 0x10);
-        Pane_SetRoot(((void **)(self + 0x1E8))[(u8)i], 0);
+        ((void **)((u8 *)&((LifeClubOfferRow *)self)->unk1E8))[(u8)i] = NumberText_Create(self, 2, 0x10);
+        Pane_SetRoot(((void **)((u8 *)&((LifeClubOfferRow *)self)->unk1E8))[(u8)i], 0);
         if ((u8)i == 0) {
             k = 4;
         } else {
             k = 3;
         }
-        NumberText_SetColor(((void **)(self + 0x1E8))[(u8)i], k);
-        NumberText_SetAlign(((void **)(self + 0x1E8))[(u8)i], 1);
+        NumberText_SetColor(((void **)((u8 *)&((LifeClubOfferRow *)self)->unk1E8))[(u8)i], k);
+        NumberText_SetAlign(((void **)((u8 *)&((LifeClubOfferRow *)self)->unk1E8))[(u8)i], 1);
         ((s32 (*)(s32, s32, s32))SeasonLayout_GetPicturePosition)((s32)(&v60), (s32)(FILE_mylife_event_fa), (s32)(t1_47CC1C[(u8)i]));
-        Pane_SetPosXY(((void **)(self + 0x1E8))[(u8)i], v60.v[0], v60.v[1]);
+        Pane_SetPosXY(((void **)((u8 *)&((LifeClubOfferRow *)self)->unk1E8))[(u8)i], v60.v[0], v60.v[1]);
     }
-    *(void **)(self + 0x1E4) = SeasonTeamCell_New(self, 2, 1);
-    Pane_SetRoot(*(void **)(self + 0x1E4), 0);
+    ((LifeClubOfferRow *)self)->unk1E4 = SeasonTeamCell_New(self, 2, 1);
+    Pane_SetRoot(((LifeClubOfferRow *)self)->unk1E4, 0);
     ((s32 (*)(s32, s32, s32))SeasonLayout_GetPicturePosition)((s32)(&v50), (s32)(FILE_mylife_event_fa), (s32)(t2_47CC1C));
-    SeasonTeamCell_PlaceAt(*(void **)(self + 0x1E4), Math_SetPoint(&v40, v50.v[0], v50.v[1]));
-    *(void **)(self + 0x248) = Label_Add(self, 0x32, lbl_1_rodata_14CE8);
-    Pane_SetRoot(*(void **)(self + 0x248), 0);
+    SeasonTeamCell_PlaceAt(((LifeClubOfferRow *)self)->unk1E4, Math_SetPoint(&v40, v50.v[0], v50.v[1]));
+    ((LifeClubOfferRow *)self)->unk248 = Label_Add(self, 0x32, lbl_1_rodata_14CE8);
+    Pane_SetRoot(((LifeClubOfferRow *)self)->unk248, 0);
     ((s32 (*)(s32, s32, s32))SeasonLayout_GetPicturePosition)((s32)(&v30), (s32)(FILE_mylife_event_fa), (s32)(0x40008728));
     Math_CopyVec4_F118(&v50, &v30);
-    Pane_SetPosXY(*(void **)(self + 0x248), v50.v[0], v50.v[1]);
-    Screen_AttachNode(self + 0x250, self);
-    Pane_SetRoot(self + 0x250, 0);
-    ((void (*)(void *, s32, s32))Picture_Load)(self + 0x250, FILE_mylife_event_fa, 0x40008F88);
-    c10_47CC1C(self + 0x250, 0);
+    Pane_SetPosXY(((LifeClubOfferRow *)self)->unk248, v50.v[0], v50.v[1]);
+    Screen_AttachNode(((LifeClubOfferRow *)self)->obj250, self);
+    Pane_SetRoot(((LifeClubOfferRow *)self)->obj250, 0);
+    ((void (*)(void *, s32, s32))Picture_Load)(((LifeClubOfferRow *)self)->obj250, FILE_mylife_event_fa, 0x40008F88);
+    c10_47CC1C(((LifeClubOfferRow *)self)->obj250, 0);
     ((s32 (*)(s32, s32, s32))SeasonLayout_GetPicturePosition)((s32)(&v20), (s32)(FILE_mylife_event_fa), (s32)(0x40008730));
-    Math_CopyVec4_F118(self + 0x350, &v20);
+    Math_CopyVec4_F118((u8 *)&((LifeClubOfferRow *)self)->unk350, &v20);
     ((s32 (*)(s32, s32, s32))SeasonLayout_GetPicturePosition)((s32)(&v10), (s32)(FILE_mylife_event_fa), (s32)(0x40008734));
-    *(s32 *)(self + 0x360) = sub_47CC1C((f32 *)(self + 0x350), v10.v);
+    ((LifeClubOfferRow *)self)->unk360 = sub_47CC1C((f32 *)((u8 *)&((LifeClubOfferRow *)self)->unk350), v10.v);
 }
 #pragma opt_common_subs reset
 #pragma opt_strength_reduction reset
@@ -256,30 +276,30 @@ void LifeClubOfferRow_SetOffer(u8 *self, s32 *a, s32 *b) {
     u8 commas;
     s32 gap;
 
-    NumberText_SetWithCommas(*(void **)(self + 0x1E8), b[1] * 100, 0);
+    NumberText_SetWithCommas(((LifeClubOfferRow *)self)->unk1E8, b[1] * 100, 0);
     digits = 0;
     for (x = b[1] * 100; x != 0; x /= 10) {
         digits++;
     }
     commas = digits / 3;
-    w = (digits - 1) * *(s32 *)(self + 0x360);
+    w = (digits - 1) * ((LifeClubOfferRow *)self)->unk360;
     if (digits == 6 || digits == 9) {
         commas--;
     }
     gap = commas * 9;
-    Pane_SetPosXY(self + 0x250, *(f32 *)(self + 0x350) - (f32)w - (f32)(s32)gap, *(f32 *)(self + 0x354));
+    Pane_SetPosXY(((LifeClubOfferRow *)self)->obj250, ((LifeClubOfferRow *)self)->unk350 - (f32)w - (f32)(s32)gap, ((LifeClubOfferRow *)self)->unk354);
     vA47CEFC(self + 0x250, 1);
-    ((s32 (*)(s32, s32, s32, s32))NumberText_SetValue)((s32)(*(void **)(self + 0x1EC)), (s32)(b[2]), (s32)(1), (s32)(0));
-    SeasonTeamCell_SetTeam(*(void **)(self + 0x1E4), a[0], 2, 0);
+    ((s32 (*)(s32, s32, s32, s32))NumberText_SetValue)((s32)(((LifeClubOfferRow *)self)->unk1EC), (s32)(b[2]), (s32)(1), (s32)(0));
+    SeasonTeamCell_SetTeam(((LifeClubOfferRow *)self)->unk1E4, a[0], 2, 0);
     if (a[1] != 0) {
-        vA47CEFC(*(void **)(self + 0x248), 1);
+        vA47CEFC(((LifeClubOfferRow *)self)->unk248, 1);
         w = (s32)LifeText_GetName(0x15, a[1]);
-        vB47CEFC(*(void **)(self + 0x248), w);
+        vB47CEFC(((LifeClubOfferRow *)self)->unk248, w);
     } else {
-        vA47CEFC(*(void **)(self + 0x248), 0);
+        vA47CEFC(((LifeClubOfferRow *)self)->unk248, 0);
     }
-    RosterRow_Copy(self + 0x1F0, b);
-    LifeClubOffer_CopyExtra((s32 *)(self + 0x23C), a);
+    RosterRow_Copy(((LifeClubOfferRow *)self)->obj1F0, b);
+    LifeClubOffer_CopyExtra((s32 *)(((LifeClubOfferRow *)self)->obj23C), a);
 }
 
 #pragma opt_propagation reset
@@ -296,7 +316,7 @@ extern void *lbl_1_data_13B0E8[];
 void *LifeFamilyPanel_Create(void *arg0);
 /* Tells which club made the offer of a row. */
 s32 LifeClubOfferRow_GetTeam(void *arg0) {
-    return TeamLogo_GetTeam(*(void **)((u8 *)arg0 + 0x1E4));
+    return TeamLogo_GetTeam(((LifeClubOfferRow *)arg0)->unk1E4);
 }
 
 /* Tells which club a logo shows. */
@@ -317,7 +337,7 @@ u8 *LifeClubOfferRow_GetExtra(u8 *arg0) {
 
 /* Notes in the offer which club the player signs with. */
 void LifeClubOfferRow_SetSigningTeam(void *arg0, s32 arg1) {
-    *(s32 *)((u8 *)arg0 + 0x204) = arg1;
+    ((LifeClubOfferRow *)arg0)->unk204 = arg1;
 }
 
 void LifeFamilyPanel_Build(void *arg0);
@@ -339,13 +359,19 @@ void *LifeFamilyPanel_New(void *arg0) {
     return p;
 }
 
+typedef struct LifeFamilyPanel {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ void *unkDC;
+    /* 00E0 */ u8 objE0[0x100];
+    /* 01E0 */ u8 obj1E0[0x4];
+} LifeFamilyPanel;
 /* Gives the empty frame of the family page its starting values. */
 void *LifeFamilyPanel_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_13B0E8);
-    *(s32 *)((u8 *)arg0 + 0xDC) = 0;
-    Picture_Create((u8 *)arg0 + 0xE0);
-    Picture_Create((u8 *)arg0 + 0x1E0);
+    *(s32 *)((u8 *)&((LifeFamilyPanel *)arg0)->unkDC) = 0;
+    Picture_Create(((LifeFamilyPanel *)arg0)->objE0);
+    Picture_Create(((LifeFamilyPanel *)arg0)->obj1E0);
     return arg0;
 }
 
@@ -353,15 +379,15 @@ void *LifeFamilyPanel_Create(void *arg0) {
 /* Deletes the empty frame of the family page. */
 extern "C" void *LifeFamilyPanel_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Child47D1E8 *obj = *(Child47D1E8 **)((char *)arg0 + 0xDC);
+        Child47D1E8 *obj = ((Child47D1E8 *)((LifeFamilyPanel *)arg0)->unkDC);
         *(void **)arg0 = ((u8 *)lbl_1_data_13B0E8);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((char *)arg0 + 0xDC) = 0;
+            ((LifeFamilyPanel *)arg0)->unkDC = 0;
         }
-        Screen_DetachNode((char *)arg0 + 0x1E0);
+        Screen_DetachNode(((LifeFamilyPanel *)arg0)->obj1E0);
         Picture_Destroy((void *)((s32)arg0 + 0x1E0), -1);
-        Picture_Destroy((char *)arg0 + 0xE0, -1);
+        Picture_Destroy(((LifeFamilyPanel *)arg0)->objE0, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -393,11 +419,11 @@ extern "C" void LifeFamilyPanel_BuildFrame(void *arg0) {
     Layout_LoadPoint(a, lbl_1_data_13B0D8, lbl_1_data_13B0E0[0]);
     Layout_LoadPoint(b, lbl_1_data_13B0D8, lbl_1_data_13B0E0[1]);
     obj = Screen_CreatePanel(arg0, 0);
-    M2C_FIELD(arg0, void **, 0xDC) = obj;
+    ((LifeFamilyPanel *)arg0)->unkDC = obj;
     Pane_SetRoot(obj, 0);
-    M2C_FIELD(arg0, VObj47D2D4 **, 0xDC)->vf3C(b[0] - a[0], b[1] - a[1]);
-    Pane_SetPos(M2C_FIELD(arg0, void **, 0xDC), a);
-    M2C_FIELD(arg0, VObj47D2D4 **, 0xDC)->vf10(1);
+    ((VObj47D2D4 *)((LifeFamilyPanel *)arg0)->unkDC)->vf3C(b[0] - a[0], b[1] - a[1]);
+    Pane_SetPos(((LifeFamilyPanel *)arg0)->unkDC, a);
+    ((VObj47D2D4 *)((LifeFamilyPanel *)arg0)->unkDC)->vf10(1);
 }
 
 /* Puts the picture of that page over the frame. */

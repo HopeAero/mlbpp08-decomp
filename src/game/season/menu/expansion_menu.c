@@ -238,30 +238,48 @@ void ExpansionMenu_New(void *arg0) {
     }
 }
 
+typedef struct ExpansionMenu {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ u8 obj4[0x2B94];
+    /* 2B98 */ u8 obj2B98[0xC];
+    /* 2BA4 */ s32 unk2BA4;
+    /* 2BA8 */ u8 obj2BA8[0x6C];
+    /* 2C14 */ void *unk2C14;
+    /* 2C18 */ void *unk2C18;
+    /* 2C1C */ u8 pad2C1C[0xC];
+    /* 2C28 */ void *unk2C28;
+    /* 2C2C */ void *unk2C2C;
+    /* 2C30 */ void *unk2C30;
+    /* 2C34 */ void *unk2C34;
+    /* 2C38 */ u8 pad2C38[0x4];
+    /* 2C3C */ void *unk2C3C;
+    /* 2C40 */ void *unk2C40;
+    /* 2C44 */ u8 obj2C44[0x4];
+} ExpansionMenu;
 /* Prepares the screen of the two expansion teams, with a uniform painter and room for two figures. */
 void *ExpansionMenu_Create(void *arg0) {
     char *p = arg0;
     SeasonScreen_Create(arg0);
     *(void **)p = ((u8 *)lbl_1_data_157BC0);
-    *(s32 *)(p + 0x2BA4) = -1;
-    ListCursor_Create(p + 0x2BA8);
-    *(s32 *)(p + 0x2C14) = 0;
-    *(s32 *)(p + 0x2C28) = 0;
-    *(s32 *)(p + 0x2C2C) = 0;
-    *(s32 *)(p + 0x2C30) = 0;
-    UniformPainter_Create(p + 0x2C44);
-    memset(p + 0x2C18, 0, 0x10);
-    memset(p + 0x2C34, 0, 8);
+    ((ExpansionMenu *)p)->unk2BA4 = -1;
+    ListCursor_Create(((ExpansionMenu *)p)->obj2BA8);
+    *(s32 *)((u8 *)&((ExpansionMenu *)p)->unk2C14) = 0;
+    *(s32 *)((u8 *)&((ExpansionMenu *)p)->unk2C28) = 0;
+    *(s32 *)((u8 *)&((ExpansionMenu *)p)->unk2C2C) = 0;
+    *(s32 *)((u8 *)&((ExpansionMenu *)p)->unk2C30) = 0;
+    UniformPainter_Create(((ExpansionMenu *)p)->obj2C44);
+    memset((u8 *)&((ExpansionMenu *)p)->unk2C18, 0, 0x10);
+    memset((u8 *)&((ExpansionMenu *)p)->unk2C34, 0, 8);
     ModelFiles_CreateMemory(ModelFiles_Get(), 2, 4);
-    memset(p + 0x2C3C, 0, 8);
+    memset((u8 *)&((ExpansionMenu *)p)->unk2C3C, 0, 8);
     return arg0;
 }
 
 /* Destroys the screen of the two expansion teams. */
 void *ExpansionMenu_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        UniformPainter_Destroy((u8 *)arg0 + 0x2C44, -1);
-        ListCursor_Destroy((u8 *)arg0 + 0x2BA8, -1);
+        UniformPainter_Destroy(((ExpansionMenu *)arg0)->obj2C44, -1);
+        ListCursor_Destroy(((ExpansionMenu *)arg0)->obj2BA8, -1);
         SeasonScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -282,37 +300,37 @@ extern "C" void ExpansionMenu_Release(u8 *arg0) {
     s32 k;
     fn_1_E4D1C(arg0);
     for (i = 0, p = arg0; i < 4; i++, p += 4) {
-        if (*(VObjDel44E4D4 **)(p + 0x2C18) != 0) {
-            delete *(VObjDel44E4D4 **)(p + 0x2C18);
-            *(void **)(p + 0x2C18) = 0;
+        if (((VObjDel44E4D4 *)((ExpansionMenu *)p)->unk2C18) != 0) {
+            delete ((VObjDel44E4D4 *)((ExpansionMenu *)p)->unk2C18);
+            ((ExpansionMenu *)p)->unk2C18 = 0;
         }
     }
-    if (*(VObjDel44E4D4 **)(arg0 + 0x2C14) != 0) {
-        delete *(VObjDel44E4D4 **)(arg0 + 0x2C14);
-        *(void **)(arg0 + 0x2C14) = 0;
+    if (((VObjDel44E4D4 *)((ExpansionMenu *)arg0)->unk2C14) != 0) {
+        delete ((VObjDel44E4D4 *)((ExpansionMenu *)arg0)->unk2C14);
+        ((ExpansionMenu *)arg0)->unk2C14 = 0;
     }
-    if (*(VObjDel44E4D4 **)(arg0 + 0x2C2C) != 0) {
-        delete *(VObjDel44E4D4 **)(arg0 + 0x2C2C);
-        *(void **)(arg0 + 0x2C2C) = 0;
+    if (((VObjDel44E4D4 *)((ExpansionMenu *)arg0)->unk2C2C) != 0) {
+        delete ((VObjDel44E4D4 *)((ExpansionMenu *)arg0)->unk2C2C);
+        ((ExpansionMenu *)arg0)->unk2C2C = 0;
     }
-    if (*(VObjDel44E4D4 **)(arg0 + 0x2C28) != 0) {
-        delete *(VObjDel44E4D4 **)(arg0 + 0x2C28);
-        *(void **)(arg0 + 0x2C28) = 0;
+    if (((VObjDel44E4D4 *)((ExpansionMenu *)arg0)->unk2C28) != 0) {
+        delete ((VObjDel44E4D4 *)((ExpansionMenu *)arg0)->unk2C28);
+        ((ExpansionMenu *)arg0)->unk2C28 = 0;
     }
-    if (*(VObjDel44E4D4 **)(arg0 + 0x2C30) != 0) {
-        delete *(VObjDel44E4D4 **)(arg0 + 0x2C30);
-        *(void **)(arg0 + 0x2C30) = 0;
+    if (((VObjDel44E4D4 *)((ExpansionMenu *)arg0)->unk2C30) != 0) {
+        delete ((VObjDel44E4D4 *)((ExpansionMenu *)arg0)->unk2C30);
+        ((ExpansionMenu *)arg0)->unk2C30 = 0;
     }
     for (j = 0, p = arg0; j < 2; j++, p += 4) {
-        if (*(VObjDel44E4D4 **)(p + 0x2C34) != 0) {
-            delete *(VObjDel44E4D4 **)(p + 0x2C34);
-            *(void **)(p + 0x2C34) = 0;
+        if (((VObjDel44E4D4 *)((ExpansionMenu *)p)->unk2C34) != 0) {
+            delete ((VObjDel44E4D4 *)((ExpansionMenu *)p)->unk2C34);
+            ((ExpansionMenu *)p)->unk2C34 = 0;
         }
     }
     for (k = 0; k < 2; k++, arg0 += 4) {
-        if (*(void **)(arg0 + 0x2C3C) != 0) {
-            Task_Kill(*(void **)(arg0 + 0x2C3C));
-            *(void **)(arg0 + 0x2C3C) = 0;
+        if (((ExpansionMenu *)arg0)->unk2C3C != 0) {
+            Task_Kill(((ExpansionMenu *)arg0)->unk2C3C);
+            ((ExpansionMenu *)arg0)->unk2C3C = 0;
         }
     }
     ModelFiles_Get();
@@ -330,24 +348,24 @@ const u32 packs64B39C[3] = { FILE_season_opening_expansionsetting, FILE_season_t
 /* Hides the cursor while the screen of the expansion teams comes in. */
 extern "C" void ExpansionMenu_HideForEntry(u8 *arg0) {
     fn_1_14348(arg0);
-    (*(VObj64B **)(arg0 + 0x2C14))->vf10(0);
+    (((VObj64B *)((ExpansionMenu *)arg0)->unk2C14))->vf10(0);
 }
 
 #pragma cplusplus on
 /* Shows the cursor and the two figures once the screen of the expansion teams is in place. */
 extern "C" void ExpansionMenu_Refresh(u8 *arg0) {
     SeasonScreen_Refresh(arg0);
-    (*(VObj64B **)(arg0 + 0x2C14))->vf10(1);
-    UniformView_Show(*(void **)(arg0 + 0x2C3C), 1);
-    UniformView_Show(*(void **)(arg0 + 0x2C40), 1);
+    (((VObj64B *)((ExpansionMenu *)arg0)->unk2C14))->vf10(1);
+    UniformView_Show(((ExpansionMenu *)arg0)->unk2C3C, 1);
+    UniformView_Show(((ExpansionMenu *)arg0)->unk2C40, 1);
 }
 
 /* Hides the cursor and the two figures when the screen of the expansion teams starts to leave. */
 extern "C" void ExpansionMenu_HideForExit(u8 *arg0) {
     fn_1_17308(arg0);
-    (*(VObj64B **)(arg0 + 0x2C14))->vf10(0);
-    UniformView_Show(*(void **)(arg0 + 0x2C3C), 0);
-    UniformView_Show(*(void **)(arg0 + 0x2C40), 0);
+    (((VObj64B *)((ExpansionMenu *)arg0)->unk2C14))->vf10(0);
+    UniformView_Show(((ExpansionMenu *)arg0)->unk2C3C, 0);
+    UniformView_Show(((ExpansionMenu *)arg0)->unk2C40, 0);
 }
 #pragma cplusplus reset
 #pragma cplusplus reset
@@ -381,7 +399,7 @@ s32 ExpansionMenu_AreFilesReady(void) {
 void ExpansionMenu_Build(void *arg0) {
     SeasonScreen_Build(arg0);
     Screen_AddTitle(arg0, FILE_season_opening_expansionsetting, 0x400003B0);
-    ListCursor_InitLine((u8 *)arg0 + 0x2BA8, 3, 0, 0);
+    ListCursor_InitLine(((ExpansionMenu *)arg0)->obj2BA8, 3, 0, 0);
     ExpansionMenu_BuildParts(arg0);
     ExpansionMenu_DrawCursor(arg0, 1);
 }
@@ -402,7 +420,7 @@ void ExpansionMenu_CopyStep(void *arg0, Unk435214 arg1);
 /* Changes the step the screen of the expansion teams is in: on the first row or on a team. */
 void ExpansionMenu_SetStep(void *arg0, s32 arg1) {
     Unk435214Tbl tbl;
-    M2C_FIELD(arg0, s32 *, 0x2BA4) = arg1;
+    ((ExpansionMenu *)arg0)->unk2BA4 = arg1;
     tbl = pageModes64B4C8;
     ExpansionMenu_CopyStep(arg0, tbl.e[arg1]);
 }
@@ -410,7 +428,7 @@ void ExpansionMenu_SetStep(void *arg0, s32 arg1) {
 /* Keeps the function of the step of the screen of the expansion teams. */
 void ExpansionMenu_CopyStep(void *__restrict arg0, Unk435214 arg1) {
     Unk435214 *__restrict src = &arg1;
-    Unk435214 *__restrict dst = (Unk435214 *)((u8 *)arg0 + 0x2B98);
+    Unk435214 *__restrict dst = (Unk435214 *)(((ExpansionMenu *)arg0)->obj2B98);
     dst->unk0 = src->unk0;
     dst->unk4 = src->unk4;
     dst->unk8 = src->unk8;
@@ -422,12 +440,12 @@ s32 Input_IsDeletePressed(s32);
 /* Handles the buttons on the first row: accept goes on with the preparation of the season. */
 void ExpansionMenu_UpdateFirstRow(u8 *arg0) {
     if (Input_IsUpPressed(0) != 0) {
-        ListCursor_MoveUp(arg0 + 0x2BA8);
+        ListCursor_MoveUp(((ExpansionMenu *)arg0)->obj2BA8);
         ExpansionMenu_DrawCursor(arg0, 0);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
         ((void (*)(void *, int))ExpansionMenu_SetStep)(arg0, 1);
     } else if (Input_IsDownPressed(0) != 0) {
-        ListCursor_MoveDown(arg0 + 0x2BA8);
+        ListCursor_MoveDown(((ExpansionMenu *)arg0)->obj2BA8);
         ExpansionMenu_DrawCursor(arg0, 0);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
         ((void (*)(void *, int))ExpansionMenu_SetStep)(arg0, 1);
@@ -439,8 +457,8 @@ void ExpansionMenu_UpdateFirstRow(u8 *arg0) {
         SeasonScreen_FinishWithSound(arg0, 0, 1);
     } else if (Input_IsDeletePressed(0) == 0 && Input_IsHelpPressed() != 0) {
         SeasonScreen_OpenHelpOverlay(arg0);
-        UniformView_Show(*(void **)(arg0 + 0x2C3C), 0);
-        UniformView_Show(*(void **)(arg0 + 0x2C40), 0);
+        UniformView_Show(((ExpansionMenu *)arg0)->unk2C3C, 0);
+        UniformView_Show(((ExpansionMenu *)arg0)->unk2C40, 0);
     }
 }
 
@@ -448,27 +466,27 @@ extern void SeasonSetup_SetExpansionChoice(void *self, void *value);
 /* Handles the buttons on the two expansion teams: accept opens the settings of that team. */
 void ExpansionMenu_UpdateTeams(u8 *arg0) {
     if (Input_IsUpPressed(0) != 0) {
-        ListCursor_MoveUp(arg0 + 0x2BA8);
+        ListCursor_MoveUp(((ExpansionMenu *)arg0)->obj2BA8);
         ExpansionMenu_DrawCursor(arg0, ListCursor_GetIndex(arg0 + 0x2BA8) == 0);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsDownPressed(0) != 0) {
-        ListCursor_MoveDown(arg0 + 0x2BA8);
+        ListCursor_MoveDown(((ExpansionMenu *)arg0)->obj2BA8);
         ExpansionMenu_DrawCursor(arg0, ListCursor_DidWrap(arg0 + 0x2BA8));
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsAcceptPressed(0) != 0) {
-        s32 index = ListCursor_GetIndex(arg0 + 0x2BA8);
+        s32 index = ListCursor_GetIndex(((ExpansionMenu *)arg0)->obj2BA8);
         SeasonSetup_SetExpansionChoice(SeasonSetup_Get(), (void *)(index - 1));
         ((struct VObjC0 *)arg0)->vfC0((void *)0xC2, 0);
         Screen_SetState(arg0, 7);
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
     } else if (Input_IsCancelPressed(0) != 0) {
-        ListCursor_SetIndex(arg0 + 0x2BA8, 0);
+        ListCursor_SetIndex(((ExpansionMenu *)arg0)->obj2BA8, 0);
         ExpansionMenu_DrawCursor(arg0, 1);
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
     } else if (Input_IsDeletePressed(0) == 0 && Input_IsHelpPressed() != 0) {
         SeasonScreen_OpenHelpOverlay(arg0);
-        UniformView_Show(*(void **)(arg0 + 0x2C3C), 0);
-        UniformView_Show(*(void **)(arg0 + 0x2C40), 0);
+        UniformView_Show(((ExpansionMenu *)arg0)->unk2C3C, 0);
+        UniformView_Show(((ExpansionMenu *)arg0)->unk2C40, 0);
     }
 }
 
@@ -479,8 +497,8 @@ void SeasonSetup_SetExpansionChoice(void *arg0, void *arg1) {
 
 /* Shows the two figures again after the menu of the season closes over them. */
 void ExpansionMenu_ShowFigures(void *arg0) {
-    UniformView_Show(*(void **)((u8 *)arg0 + 0x2C3C), 1);
-    UniformView_Show(*(void **)((u8 *)arg0 + 0x2C40), 1);
+    UniformView_Show(((ExpansionMenu *)arg0)->unk2C3C, 1);
+    UniformView_Show(((ExpansionMenu *)arg0)->unk2C40, 1);
 }
 
 #pragma cplusplus on
@@ -489,17 +507,17 @@ extern "C" void ExpansionMenu_DrawCursor(void *self, int arg1) {
     u8 *p;
     s32 idx;
     u8 *arg0 = (u8 *)self;
-    idx = ListCursor_GetIndex(arg0 + 0x2BA8);
+    idx = ListCursor_GetIndex(((ExpansionMenu *)arg0)->obj2BA8);
     if (arg1 != 0) {
-        CursorFrame_SetSize(*(void **)(arg0 + 0x2C14), Math_GetRectWidth(Pane_CalcTreeLocalRect(*(void **)(arg0 + 0x2C28))), Math_GetRectHeight(Pane_CalcTreeLocalRect(*(void **)(arg0 + 0x2C28))));
-        Pane_SetPos(*(void **)(arg0 + 0x2C14), ((void *(*)(void *))Pane_GetPos)(*(void **)(arg0 + 0x2C28)));
+        CursorFrame_SetSize(((ExpansionMenu *)arg0)->unk2C14, Math_GetRectWidth(Pane_CalcTreeLocalRect(((ExpansionMenu *)arg0)->unk2C28)), Math_GetRectHeight(Pane_CalcTreeLocalRect(((ExpansionMenu *)arg0)->unk2C28)));
+        Pane_SetPos(((ExpansionMenu *)arg0)->unk2C14, ((void *(*)(void *))Pane_GetPos)(((ExpansionMenu *)arg0)->unk2C28));
         ((void (*)(void *, int))ExpansionMenu_SetStep)(arg0, 0);
     } else {
         p = arg0 + (idx - 1) * 4;
-        CursorFrame_SetSize(*(void **)(arg0 + 0x2C14), Math_GetRectWidth(Pane_CalcTreeLocalRect(*(void **)(p + 0x2C18))), Math_GetRectHeight(Pane_CalcTreeLocalRect(*(void **)(p + 0x2C18))));
-        Pane_SetPos(*(void **)(arg0 + 0x2C14), ((void *(*)(void *))Pane_GetPos)(*(void **)(p + 0x2C18)));
+        CursorFrame_SetSize(((ExpansionMenu *)arg0)->unk2C14, Math_GetRectWidth(Pane_CalcTreeLocalRect(*(void **)(p + 0x2C18))), Math_GetRectHeight(Pane_CalcTreeLocalRect(*(void **)(p + 0x2C18))));
+        Pane_SetPos(((ExpansionMenu *)arg0)->unk2C14, ((void *(*)(void *))Pane_GetPos)(*(void **)(p + 0x2C18)));
     }
-    HelpBox_SetText(*(void **)(arg0 + 0x2C30), Text_GetSeasonText(0xC, idx));
+    HelpBox_SetText(((ExpansionMenu *)arg0)->unk2C30, Text_GetSeasonText(0xC, idx));
 }
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -625,12 +643,12 @@ extern "C" void ExpansionMenu_BuildFigures(u8 *self) {
     pos[1] = 144.0f * sy;
     Math_SetRect(&r[0], 357.0f, 94.0f, 477.0f, 188.0f);
     Math_SetRect(&r[1], 357.0f, 221.0f, 477.0f, 315.0f);
-    UniformPainter_Load(self + 0x2C44, 1);
+    UniformPainter_Load(((ExpansionMenu *)self)->obj2C44, 1);
     obj = GameRoot_GetScreenLayer();
     s = (S64BCF8 *)self;
     pp = pos;
     rp = r;
-    for (i = 0; i < 2; i++, s = (S64BCF8 *)((u8 *)s + 4), pp++, rp++) {
+    for (i = 0; i < 2; i++, s = (S64BCF8 *)(((ExpansionMenu *)s)->obj4), pp++, rp++) {
         V64BCF8 v30;
         V64BCF8 v20;
         void *p = UniformView_Create(obj);

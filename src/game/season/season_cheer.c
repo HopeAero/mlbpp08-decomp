@@ -96,23 +96,35 @@ extern void fn_1_63D8C0(void);
 
 extern void *lbl_1_data_156960[];
 
+typedef struct SeasonCheer {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ u8 obj10[0x18];
+    /* 0028 */ u8 obj28[0x10];
+    /* 0038 */ u32 unk38;
+    /* 003C */ u32 unk3C;
+    /* 0040 */ u8 *unk40;
+    /* 0044 */ u32 unk44;
+} SeasonCheer;
 #pragma inline_depth(8)
 #pragma use_lmw_stmw on
 #pragma dont_inline on
 void *SeasonCheer_Create(u8 *p) {
     *(u8 **)p = ((u8 *)lbl_1_data_156960);
-    *(s32 *)(p + 4) = -1;
-    *(s32 *)(p + 8) = 0x8D;
-    *(s32 *)(p + 0xC) = 0x8D;
-    *(u32 *)(p + 0x38) = 0;
-    *(u32 *)(p + 0x3C) = 0;
-    *(u32 *)(p + 0x40) = 0;
-    *(u32 *)(p + 0x44) = 0;
+    ((SeasonCheer *)p)->unk4 = -1;
+    ((SeasonCheer *)p)->unk8 = 0x8D;
+    ((SeasonCheer *)p)->unkC = 0x8D;
+    ((SeasonCheer *)p)->unk38 = 0;
+    ((SeasonCheer *)p)->unk3C = 0;
+    *(u32 *)((u8 *)&((SeasonCheer *)p)->unk40) = 0;
+    ((SeasonCheer *)p)->unk44 = 0;
     p[0x48] = 0;
     p[0x49] = 0;
     p[0x4A] = 0;
-    memset(p + 0x28, 0, 0xD);
-    memset(p + 0x10, 0, 0x18);
+    memset(((SeasonCheer *)p)->obj28, 0, 0xD);
+    memset(((SeasonCheer *)p)->obj10, 0, 0x18);
     return p;
 }
 
@@ -161,19 +173,19 @@ extern "C" void SeasonCheer_Free(void) {
 
 void SeasonCheer_SetUserBatting(u8 *p, u32 a, u32 b) {
     p[0x49] = p[0x48];
-    *(u32 *)(p + 0x40) = *(u32 *)(gMatch + 0x19EF0);
-    *(u32 *)(p + 0x44) = *(u32 *)(gMatch + 0x19EF4);
-    *(u32 *)(p + 0x38) = a;
-    *(u32 *)(p + 0x3C) = b;
+    *(u32 *)((u8 *)&((SeasonCheer *)p)->unk40) = *(u32 *)(gMatch + 0x19EF0);
+    ((SeasonCheer *)p)->unk44 = *(u32 *)(gMatch + 0x19EF4);
+    ((SeasonCheer *)p)->unk38 = a;
+    ((SeasonCheer *)p)->unk3C = b;
     p[0x48] = 1;
 }
 
 void SeasonCheer_SetUserPitching(u8 *p, u32 a, u32 b) {
     p[0x49] = p[0x48];
-    *(u32 *)(p + 0x40) = *(u32 *)(gMatch + 0x19EF4);
-    *(u32 *)(p + 0x44) = *(u32 *)(gMatch + 0x19EF0);
-    *(u32 *)(p + 0x38) = b;
-    *(u32 *)(p + 0x3C) = a;
+    *(u32 *)((u8 *)&((SeasonCheer *)p)->unk40) = *(u32 *)(gMatch + 0x19EF4);
+    ((SeasonCheer *)p)->unk44 = *(u32 *)(gMatch + 0x19EF0);
+    ((SeasonCheer *)p)->unk38 = b;
+    ((SeasonCheer *)p)->unk3C = a;
     p[0x48] = 0;
 }
 
@@ -235,10 +247,10 @@ s32 SeasonCheer_Pick(u8 *self, u32 a, u32 b) {
     if (fn_1_697B94() == 0) {
         return result;
     }
-    if (*(s32 *)(self + 4) == ((MatchState *)gMatch)->unk1E) {
+    if (((SeasonCheer *)self)->unk4 == ((MatchState *)gMatch)->unk1E) {
         return result;
     }
-    *(s32 *)(self + 4) = ((MatchState *)gMatch)->unk1E;
+    ((SeasonCheer *)self)->unk4 = ((MatchState *)gMatch)->unk1E;
     self[0x4A] = 0;
     if (((MatchState *)gMatch)->unk3 == 0) {
         if (((MatchState *)gMatch)->bottom == 0) {
@@ -255,8 +267,8 @@ s32 SeasonCheer_Pick(u8 *self, u32 a, u32 b) {
     }
     if (((MatchState *)gMatch)->bottom == 0 && ((MatchState *)gMatch)->inning == 1) {
         n = self[0x48];
-        if ((n == 1 && *(u16 *)(*(u8 **)(*(u8 **)(self + 0x3C) + 0x14) + 4) == 0) ||
-            (n == 0 && *(u16 *)(*(u8 **)(*(u8 **)(self + 0x38) + 0x14) + 4) == 0)) {
+        if ((n == 1 && *(u16 *)(*(u8 **)(*(u8 **)((u8 *)&((SeasonCheer *)self)->unk3C) + 0x14) + 4) == 0) ||
+            (n == 0 && *(u16 *)(*(u8 **)(*(u8 **)((u8 *)&((SeasonCheer *)self)->unk38) + 0x14) + 4) == 0)) {
             r = Finance_GetBalanceTier();
             if (r == 1) {
                 SeasonCheer_Try(self, 1, &result);
@@ -266,7 +278,7 @@ s32 SeasonCheer_Pick(u8 *self, u32 a, u32 b) {
             return result;
         }
     }
-    if (*(s32 *)(self + 4) > 0) {
+    if (((SeasonCheer *)self)->unk4 > 0) {
         if (self[0x48] != 0) {
             if (SeasonCheer_IsRunMultipleOf((s32 *)self, 1, 1)) {
                 SeasonCheer_Try(self, 9, &result);
@@ -292,16 +304,16 @@ s32 SeasonCheer_Pick(u8 *self, u32 a, u32 b) {
             }
         }
     }
-    if (((MatchState *)gMatch)->inning == 6 && self[0x48] == 0 && *(u16 *)(*(u8 **)(*(u8 **)(self + 0x38) + 0x14) + 4) == 0 &&
-        (*(u8 **)(self + 0x40))[0x803] == 0) {
+    if (((MatchState *)gMatch)->inning == 6 && self[0x48] == 0 && *(u16 *)(*(u8 **)(*(u8 **)((u8 *)&((SeasonCheer *)self)->unk38) + 0x14) + 4) == 0 &&
+        (((SeasonCheer *)self)->unk40)[0x803] == 0) {
         SeasonCheer_Try(self, 0xA, &result);
     }
     if (((MatchState *)gMatch)->inning == 9) {
-        if (self[0x48] != 0 && (u32)(*(u8 **)(self + 0x40))[0x803] < (u32)(*(u8 **)(self + 0x44))[0x803]) {
-            if ((*(u8 **)(self + 0x44))[0x803] - (*(u8 **)(self + 0x40))[0x803] <= 3) {
+        if (self[0x48] != 0 && (u32)(((SeasonCheer *)self)->unk40)[0x803] < (u32)(*(u8 **)((u8 *)&((SeasonCheer *)self)->unk44))[0x803]) {
+            if ((*(u8 **)((u8 *)&((SeasonCheer *)self)->unk44))[0x803] - (((SeasonCheer *)self)->unk40)[0x803] <= 3) {
                 SeasonCheer_Try(self, 0xB, &result);
             }
-        } else if (self[0x48] == 0 && (u32)(*(u8 **)(self + 0x40))[0x803] > (u32)(*(u8 **)(self + 0x44))[0x803] && ((MatchState *)gMatch)->outs == 2) {
+        } else if (self[0x48] == 0 && (u32)(((SeasonCheer *)self)->unk40)[0x803] > (u32)(*(u8 **)((u8 *)&((SeasonCheer *)self)->unk44))[0x803] && ((MatchState *)gMatch)->outs == 2) {
             SeasonCheer_Try(self, 0xC, &result);
         }
     }

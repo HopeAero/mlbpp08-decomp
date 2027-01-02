@@ -3022,29 +3022,46 @@ void MiniMatch_PlaceOutfieldDeep(void) {
     }
 }
 
+typedef struct MiniMatch {
+    /* 0000 */ u8 pad0[0x8];
+    /* 0008 */ f32 unk8;
+    /* 000C */ f32 unkC;
+    /* 0010 */ u16 unk10;
+    /* 0012 */ s16 unk12;
+    /* 0014 */ f32 unk14;
+    /* 0018 */ f32 unk18;
+    /* 001C */ f32 unk1C;
+    /* 0020 */ f32 unk20;
+    /* 0024 */ f32 unk24;
+    /* 0028 */ f32 unk28;
+    /* 002C */ f32 unk2C;
+    /* 0030 */ f32 unk30;
+    /* 0034 */ u8 pad34[0x2];
+    /* 0036 */ u16 unk36;
+} MiniMatch;
 /* Small field: pushes a fielder towards the place he has to go and brakes him near it. */
 void MiniMatch_SteerFielder(void *arg0) {
     extern u8 Math_ArePointsClose(f32, f32, f32, f32);
     extern void MiniMatch_PushMan(u8 *);
     u8 *p = (u8 *)arg0;
-    *(f32 *)(p + 8) = 0.0f;
-    *(f32 *)(p + 0xC) = 0.0f;
-    *(s16 *)(p + 0x12) = 0;
+    ((MiniMatch *)p)->unk8 = 0.0f;
+    ((MiniMatch *)p)->unkC = 0.0f;
+    ((MiniMatch *)p)->unk12 = 0;
     if (p[0] <= 2 && p[0x47] != 0) {
-        if (Math_ArePointsClose(*(f32 *)(p + 0x14), *(f32 *)(p + 0x18), *(f32 *)(p + 0x2C), *(f32 *)(p + 0x30))) {
-            *(f32 *)(p + 8) = 0.0f;
-            *(f32 *)(p + 0xC) = 0.0f;
+        if (Math_ArePointsClose(((MiniMatch *)p)->unk14, ((MiniMatch *)p)->unk18, ((MiniMatch *)p)->unk2C, ((MiniMatch *)p)->unk30)) {
+            ((MiniMatch *)p)->unk8 = 0.0f;
+            ((MiniMatch *)p)->unkC = 0.0f;
             p[0x47] = 0;
         } else {
-            *(s16 *)(p + 0x36) = Math_GetDirTo(*(f32 *)(p + 0x14), *(f32 *)(p + 0x18), *(f32 *)(p + 0x2C), *(f32 *)(p + 0x30));
+            *(s16 *)((u8 *)&((MiniMatch *)p)->unk36) = Math_GetDirTo(((MiniMatch *)p)->unk14, ((MiniMatch *)p)->unk18, ((MiniMatch *)p)->unk2C, ((MiniMatch *)p)->unk30);
             MiniMatch_PushMan(p);
-            if (Math_GetDistance(*(f32 *)(p + 0x14), *(f32 *)(p + 0x18), *(f32 *)(p + 0x2C), *(f32 *)(p + 0x30)) < 2.0f) {
-                *(f32 *)(p + 8) *= 0.6f;
-                *(f32 *)(p + 0xC) *= 0.6f;
+            if (Math_GetDistance(((MiniMatch *)p)->unk14, ((MiniMatch *)p)->unk18, ((MiniMatch *)p)->unk2C, ((MiniMatch *)p)->unk30) < 2.0f) {
+                ((MiniMatch *)p)->unk8 *= 0.6f;
+                ((MiniMatch *)p)->unkC *= 0.6f;
             }
         }
     }
-    *(s16 *)(p + 0x10) = Math_GetDistance(*(f32 *)(p + 8), *(f32 *)(p + 0xC), 0.0f, 0.0f);
+    *(s16 *)((u8 *)&((MiniMatch *)p)->unk10) = Math_GetDistance(((MiniMatch *)p)->unk8, ((MiniMatch *)p)->unkC, 0.0f, 0.0f);
 }
 
 extern s32 CpuRun_DecideSteal();
@@ -4610,14 +4627,14 @@ void MiniMatch_PlayMovement(s32 side, s32 i, s32 what) {
 
 /* Small field: moves a small man one frame. */
 void MiniMatch_MoveMan(u8 *arg0) {
-    if (M2C_FIELD(arg0, f32 *, 0x1C) > 0.08f) {
-        M2C_FIELD(arg0, f32 *, 0x28) += -0.16333334f;
+    if (((MiniMatch *)arg0)->unk1C > 0.08f) {
+        ((MiniMatch *)arg0)->unk28 += -0.16333334f;
     }
-    M2C_FIELD(arg0, f32 *, 0x14) += M2C_FIELD(arg0, f32 *, 0x20) / 60.0f;
-    M2C_FIELD(arg0, f32 *, 0x18) += M2C_FIELD(arg0, f32 *, 0x24) / 60.0f;
-    M2C_FIELD(arg0, f32 *, 0x1C) += M2C_FIELD(arg0, f32 *, 0x28) / 60.0f;
-    if (M2C_FIELD(arg0, f32 *, 0x1C) < 0.08f) {
-        M2C_FIELD(arg0, f32 *, 0x1C) = 0.0f;
+    ((MiniMatch *)arg0)->unk14 += ((MiniMatch *)arg0)->unk20 / 60.0f;
+    ((MiniMatch *)arg0)->unk18 += ((MiniMatch *)arg0)->unk24 / 60.0f;
+    ((MiniMatch *)arg0)->unk1C += ((MiniMatch *)arg0)->unk28 / 60.0f;
+    if (((MiniMatch *)arg0)->unk1C < 0.08f) {
+        ((MiniMatch *)arg0)->unk1C = 0.0f;
     }
 }
 #pragma dont_inline reset
@@ -4625,9 +4642,9 @@ void MiniMatch_MoveMan(u8 *arg0) {
 /* Small field: sets the speed of a runner in his direction. */
 void MiniMatch_SetManRunSpeed(u8 *p) {
     f32 a, b;
-    Math_GetDirVector(*(u16 *)(p + 0x36), &a, &b);
-    *(f32 *)(p + 0x20) = 3.0f * a;
-    *(f32 *)(p + 0x24) = 3.0f * b;
+    Math_GetDirVector(((MiniMatch *)p)->unk36, &a, &b);
+    ((MiniMatch *)p)->unk20 = 3.0f * a;
+    ((MiniMatch *)p)->unk24 = 3.0f * b;
 }
 
 extern u8 MiniMatch_GetFacingPicture(u16, u8);
@@ -4636,35 +4653,35 @@ extern s32 MiniMatch_StepMovement(void *, void *, void *, void *, void *, void *
 void MiniMatch_SetManPushedSpeed(u8 *p) {
     f32 a, b;
     s32 i;
-    Math_GetDirVector(*(u16 *)(p + 0x36), &a, &b);
-    if (*(u16 *)(p + 0x10) >= 0x70) i = 0;
-    else if (*(u16 *)(p + 0x10) >= 0x60) i = 1;
-    else i = (*(u16 *)(p + 0x10) >= 0x50) ? 2 : 3;
-    *(f32 *)(p + 0x20) = 10.0f * (a * lbl_1_data_6E438[(u8)i]);
-    *(f32 *)(p + 0x24) = 10.0f * (b * lbl_1_data_6E438[(u8)i]);
+    Math_GetDirVector(((MiniMatch *)p)->unk36, &a, &b);
+    if (((MiniMatch *)p)->unk10 >= 0x70) i = 0;
+    else if (((MiniMatch *)p)->unk10 >= 0x60) i = 1;
+    else i = (((MiniMatch *)p)->unk10 >= 0x50) ? 2 : 3;
+    ((MiniMatch *)p)->unk20 = 10.0f * (a * lbl_1_data_6E438[(u8)i]);
+    ((MiniMatch *)p)->unk24 = 10.0f * (b * lbl_1_data_6E438[(u8)i]);
 }
 
 /* Small field: sets the slow speed for the last steps on to the base. */
 void MiniMatch_SetManSlowSpeed(u8 *p) {
     f32 a, b;
-    Math_GetDirVector(*(u16 *)(p + 0x36), &a, &b);
-    *(f32 *)(p + 0x20) = a;
-    *(f32 *)(p + 0x24) = b;
+    Math_GetDirVector(((MiniMatch *)p)->unk36, &a, &b);
+    ((MiniMatch *)p)->unk20 = a;
+    ((MiniMatch *)p)->unk24 = b;
 }
 
 /* Small field: sets the speed of a runner taking his lead. */
 void MiniMatch_SetManLeadSpeed(u8 *p) {
     f32 a, b;
-    Math_GetDirVector(*(u16 *)(p + 0x36), &a, &b);
-    *(f32 *)(p + 0x20) = 3.0f * a;
-    *(f32 *)(p + 0x24) = 3.0f * b;
+    Math_GetDirVector(((MiniMatch *)p)->unk36, &a, &b);
+    ((MiniMatch *)p)->unk20 = 3.0f * a;
+    ((MiniMatch *)p)->unk24 = 3.0f * b;
 }
 
 /* Small field: pushes a small man at full in his direction, as a stick would. */
 void MiniMatch_PushMan(u8 *arg0) {
-    f32 ang = 3.1415927f * (f32)*(u16 *)(arg0 + 0x36) / 180.0f;
-    *(f32 *)(arg0 + 8) = (s16)(112.0f * ((f32 (*)(f32))Math_SinFloat)(ang));
-    *(f32 *)(arg0 + 0xC) = (s16)(112.0f * -Math_CosFloat(ang));
+    f32 ang = 3.1415927f * (f32)((MiniMatch *)arg0)->unk36 / 180.0f;
+    ((MiniMatch *)arg0)->unk8 = (s16)(112.0f * ((f32 (*)(f32))Math_SinFloat)(ang));
+    ((MiniMatch *)arg0)->unkC = (s16)(112.0f * -Math_CosFloat(ang));
 }
 
 /* Small field: notes which base each fielder is standing on. */

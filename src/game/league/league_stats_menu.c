@@ -36,7 +36,19 @@ typedef struct LeagueStatsMenu {
     u8 pad0[0x2BA4];
     /* 2BA4 */ u32 unk2BA4;
     /* 2BA8 */ void *cursorFrame;
-    u8 pad2BAC[0x9C];
+    /* 2BAC */ u8 obj2BAC[0x6C];
+    /* 2C18 */ s32 unk2C18;
+    /* 2C1C */ s32 unk2C1C;
+    /* 2C20 */ s32 unk2C20;
+    /* 2C24 */ s32 unk2C24;
+    /* 2C28 */ s32 unk2C28;
+    /* 2C2C */ s32 unk2C2C;
+    /* 2C30 */ void *unk2C30;
+    /* 2C34 */ s32 unk2C34;
+    /* 2C38 */ s32 unk2C38;
+    /* 2C3C */ s32 unk2C3C;
+    /* 2C40 */ s32 unk2C40;
+    /* 2C44 */ s32 unk2C44;
     /* 2C48 */ void *helpBox;
     u8 pad2C4C[0x4];
 } LeagueStatsMenu;
@@ -837,8 +849,12 @@ int TeamIdListIter_AreDifferent(void) {
     return !TeamIdListIter_IsSame();
 }
 
+typedef struct TeamIdListIter {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ s32 unk4;
+} TeamIdListIter;
 int TeamIdListIter_IsSame(void *arg0, void *arg1) {
-    u32 first = *(u32 *)((u8 *)arg0 + 4);
+    u32 first = ((u32)((TeamIdListIter *)arg0)->unk4);
     int result = 0;
     if (first == *(u32 *)((u8 *)arg1 + 4) &&
         *(u32 *)arg0 == *(u32 *)arg1) {
@@ -865,8 +881,8 @@ void *TeamIdList_Destroy(register void *arg0, register int arg1) {
 }
 
 void TeamIdListIter_Init(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((TeamIdListIter *)arg0)->unk0 = 0;
+    ((TeamIdListIter *)arg0)->unk4 = 0;
 }
 
 int TeamIdStore_Push(void *, s32 *);
@@ -880,8 +896,8 @@ void TeamIdList_Begin(void *arg0, void *arg1) {
 }
 
 void TeamIdListIter_Set(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
+    ((TeamIdListIter *)arg0)->unk0 = arg1;
+    ((TeamIdListIter *)arg0)->unk4 = arg2;
 }
 
 void TeamIdListIter_Assign(s32 *arg0, const s32 *arg1)
@@ -894,7 +910,7 @@ extern void *TeamIdStore_GetAt(void *, void *);
 void *TeamIdListIter_GetItem();
 void *TeamIdListIter_GetItem(void *arg0) {
     register void *base = arg0;
-    register void *field = *(void **)((u8 *)arg0 + 4);
+    register void *field = *(void **)((u8 *)&((TeamIdListIter *)arg0)->unk4);
     register void *value = *(void **)base;
     return TeamIdStore_GetAt(field, value);
 }
@@ -936,13 +952,22 @@ s32 LeagueStandingsCalc_Destroy(register s32 arg0, register int arg1) {
 extern void *lbl_1_data_12B460[];
 void *TeamIdStore_Create(void *);
 void *TeamIdChunk_Create(void *);
+typedef struct TeamIdStore {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ u8 obj10[0x4];
+    /* 0014 */ void *unk14;
+    /* 0018 */ void *unk18;
+} TeamIdStore;
 void *TeamIdStore_Create(void *arg0) {
     u32 *fields = (u32 *)arg0;
     fields[0] = (u32)((u8 *)lbl_1_data_12B460);
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    TeamIdChunk_Create((char *)arg0 + 0x10);
+    TeamIdChunk_Create(((TeamIdStore *)arg0)->obj10);
     return arg0;
 }
 
@@ -952,9 +977,9 @@ void *TeamIdStore_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_12B460);
         TeamIdStore_Clear(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        TeamIdChunk_Destroy((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((TeamIdStore *)arg0)->unk18) + 4) = 0;
+        *(int *)((u8 *)&((TeamIdStore *)arg0)->unk18) = 0;
+        TeamIdChunk_Destroy(((TeamIdStore *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -992,16 +1017,16 @@ int TeamIdStore_GetCount(int* arg0) { return arg0[1]; }
 #pragma cplusplus on
 extern "C" int TeamIdStore_Clear(void *p) {
     char *arg0 = (char *)p;
-    *(s32 *)(*(char **)(arg0 + 0x18) + 4) = 0;
-    *(s32 *)(arg0 + 0x18) = 0;
-    if (*(Obj3A1D74 **)(arg0 + 0x14) != 0) {
-        (*(Obj3A1D74 **)(arg0 + 0x14))->vf08(1);
+    *(s32 *)(((char *)((TeamIdStore *)arg0)->unk18) + 4) = 0;
+    *(s32 *)((u8 *)&((TeamIdStore *)arg0)->unk18) = 0;
+    if (((Obj3A1D74 *)((TeamIdStore *)arg0)->unk14) != 0) {
+        (((Obj3A1D74 *)((TeamIdStore *)arg0)->unk14))->vf08(1);
     }
-    *(void **)(arg0 + 0x18) = arg0 + 0x10;
-    *(void **)(arg0 + 0x14) = arg0 + 0x10;
-    *(s32 *)(arg0 + 4) = 0;
-    *(s32 *)(arg0 + 8) = 1;
-    *(s32 *)(arg0 + 0xc) = 0;
+    ((TeamIdStore *)arg0)->unk18 = ((TeamIdStore *)arg0)->obj10;
+    ((TeamIdStore *)arg0)->unk14 = ((TeamIdStore *)arg0)->obj10;
+    ((TeamIdStore *)arg0)->unk4 = 0;
+    ((TeamIdStore *)arg0)->unk8 = 1;
+    ((TeamIdStore *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -1014,12 +1039,12 @@ int TeamIdStore_AddChunk(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)node + 8) = ((TeamIdStore *)arg0)->unk18;
+    *(void **)((char *)node + 4) = ((TeamIdStore *)arg0)->obj10;
+    *(void **)((char *)((TeamIdStore *)arg0)->unk18 + 4) = node;
+    ((TeamIdStore *)arg0)->unk18 = node;
+    ((TeamIdStore *)arg0)->unk8 += 1;
+    ((TeamIdStore *)arg0)->unkC = 0;
     return 1;
 }
 
@@ -1183,27 +1208,27 @@ extern "C" void League_UpdateTeamBests(void *a, void *b) {
 Unk8003E330* LeagueStatsMenu_Create(Unk8003E330* arg0) {
     fn_1_CD830(arg0, 1);
     *(void **)arg0 = ((u8 *)lbl_1_data_12B518);
-    *(s32 *)((char *)arg0 + 0x2ba8) = 0;
-    ListCursor_Create((char *)arg0 + 0x2bac);
-    *(s32 *)((char *)arg0 + 0x2c48) = 0;
-    *(s32 *)((char *)arg0 + 0x2c18) = 0;
-    *(s32 *)((char *)arg0 + 0x2c1c) = 0;
-    *(s32 *)((char *)arg0 + 0x2c20) = 0;
-    *(s32 *)((char *)arg0 + 0x2c24) = 0;
-    *(s32 *)((char *)arg0 + 0x2c28) = 0;
-    *(s32 *)((char *)arg0 + 0x2c2c) = 0;
-    *(s32 *)((char *)arg0 + 0x2c30) = 0;
-    *(s32 *)((char *)arg0 + 0x2c34) = 0;
-    *(s32 *)((char *)arg0 + 0x2c38) = 0;
-    *(s32 *)((char *)arg0 + 0x2c3c) = 0;
-    *(s32 *)((char *)arg0 + 0x2c40) = 0;
-    *(s32 *)((char *)arg0 + 0x2c44) = 0;
+    *(s32 *)((u8 *)&((LeagueStatsMenu *)arg0)->cursorFrame) = 0;
+    ListCursor_Create(((LeagueStatsMenu *)arg0)->obj2BAC);
+    *(s32 *)((u8 *)&((LeagueStatsMenu *)arg0)->helpBox) = 0;
+    ((LeagueStatsMenu *)arg0)->unk2C18 = 0;
+    ((LeagueStatsMenu *)arg0)->unk2C1C = 0;
+    ((LeagueStatsMenu *)arg0)->unk2C20 = 0;
+    ((LeagueStatsMenu *)arg0)->unk2C24 = 0;
+    ((LeagueStatsMenu *)arg0)->unk2C28 = 0;
+    ((LeagueStatsMenu *)arg0)->unk2C2C = 0;
+    *(s32 *)((u8 *)&((LeagueStatsMenu *)arg0)->unk2C30) = 0;
+    ((LeagueStatsMenu *)arg0)->unk2C34 = 0;
+    ((LeagueStatsMenu *)arg0)->unk2C38 = 0;
+    ((LeagueStatsMenu *)arg0)->unk2C3C = 0;
+    ((LeagueStatsMenu *)arg0)->unk2C40 = 0;
+    ((LeagueStatsMenu *)arg0)->unk2C44 = 0;
     return arg0;
 }
 
 void *LeagueStatsMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        ListCursor_Destroy((u8 *)arg0 + 0x2BAC, -1);
+        ListCursor_Destroy(((LeagueStatsMenu *)arg0)->obj2BAC, -1);
         fn_1_CD87C(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -1230,19 +1255,19 @@ extern "C" void LeagueStatsMenu_Release(void *arg0) {
     s32 j;
     s32 i;
     fn_1_E4D1C(arg0);
-    p = *(VObjDel3A2450 **)(self + 0x2BA8);
+    p = ((VObjDel3A2450 *)((LeagueStatsMenu *)self)->cursorFrame);
     if (p != 0) {
         if (p != 0) {
             p->v08(1);
         }
-        *(VObjDel3A2450 **)(self + 0x2BA8) = 0;
+        *(VObjDel3A2450 **)((u8 *)&((LeagueStatsMenu *)self)->cursorFrame) = 0;
     }
-    p = *(VObjDel3A2450 **)(self + 0x2C48);
+    p = ((VObjDel3A2450 *)((LeagueStatsMenu *)self)->helpBox);
     if (p != 0) {
         if (p != 0) {
             p->v08(1);
         }
-        *(VObjDel3A2450 **)(self + 0x2C48) = 0;
+        *(VObjDel3A2450 **)((u8 *)&((LeagueStatsMenu *)self)->helpBox) = 0;
     }
     q = self;
     for (i = 0; i < 6; i++) {
@@ -1256,12 +1281,12 @@ extern "C" void LeagueStatsMenu_Release(void *arg0) {
         q += 4;
     }
     for (j = 0; j < 6; j++) {
-        p = *(VObjDel3A2450 **)(self + 0x2C30);
+        p = ((VObjDel3A2450 *)((LeagueStatsMenu *)self)->unk2C30);
         if (p != 0) {
             if (p != 0) {
                 p->v08(1);
             }
-            *(VObjDel3A2450 **)(self + 0x2C30) = 0;
+            *(VObjDel3A2450 **)((u8 *)&((LeagueStatsMenu *)self)->unk2C30) = 0;
         }
         self += 4;
     }
@@ -1382,7 +1407,7 @@ extern void LeagueStatsMenu_BuildCursor(LeagueStatsMenu *);
 extern void LeagueStatsMenu_InitCursor(void *);
 void LeagueStatsMenu_Build(void *arg0) {
     fn_1_CD8D4(arg0);
-    *(s32 *)((u8 *)arg0 + 0x2BA4) = ((s32 (*)(void))League_GetTeamCount)();
+    *(s32 *)((u8 *)&((LeagueStatsMenu *)arg0)->unk2BA4) = ((s32 (*)(void))League_GetTeamCount)();
     LeagueStatsMenu_BuildButtons(arg0);
     LeagueStatsMenu_BuildHelp(arg0);
     LeagueStatsMenu_BuildCursor(arg0);
@@ -1398,19 +1423,19 @@ void LeagueStatsMenu_Update(void *arg0) {
 #pragma cplusplus on
 extern "C" void LeagueStatsMenu_StartEnter(void *arg0) {
     fn_1_14348(arg0);
-    (*(Obj3A2758 **)((u8 *)arg0 + 0x2BA8))->vf10(0);
+    (((Obj3A2758 *)((LeagueStatsMenu *)arg0)->cursorFrame))->vf10(0);
 }
 
 #pragma cplusplus on
 extern "C" void LeagueStatsMenu_Refresh(void *arg0) {
     SeasonScreen_Refresh(arg0);
-    (*(Obj3A2758 **)((u8 *)arg0 + 0x2BA8))->vf10(1);
+    (((Obj3A2758 *)((LeagueStatsMenu *)arg0)->cursorFrame))->vf10(1);
     LeagueStatsMenu_PlaceCursor(arg0);
 }
 
 extern "C" void LeagueStatsMenu_StartLeave(void *arg0) {
     fn_1_17308(arg0);
-    (*(Obj3A2758 **)((u8 *)arg0 + 0x2BA8))->vf10(0);
+    (((Obj3A2758 *)((LeagueStatsMenu *)arg0)->cursorFrame))->vf10(0);
 }
 
 #pragma cplusplus reset
@@ -1422,11 +1447,11 @@ void LeagueStatsMenu_InitCursor(void *arg0) {
     s32 v;
     s32 id;
     u8 *p = arg0;
-    ListCursor_SetOrientation(p + 0x2BAC, 1);
+    ListCursor_SetOrientation(((LeagueStatsMenu *)p)->obj2BAC, 1);
     fn_1_8216C(p + 0x2BAC, 0);
-    ListCursor_SetCount(p + 0x2BAC, *(u32 *)(p + 0x2BA4) + 6);
+    ListCursor_SetCount(p + 0x2BAC, ((LeagueStatsMenu *)p)->unk2BA4 + 6);
     ListCursor_SetColumns(p + 0x2BAC, 3);
-    ListCursor_SetLinesPerPage(p + 0x2BAC, (*(u32 *)(p + 0x2BA4) + 6) / 3);
+    ListCursor_SetLinesPerPage(p + 0x2BAC, (((LeagueStatsMenu *)p)->unk2BA4 + 6) / 3);
     v = 0;
     id = Scene_GetCurrent(Scene_GetManager());
     if (Scene_HasCursor(Scene_GetManager(), id) != 0) {
@@ -1465,31 +1490,31 @@ void LeagueStatsMenu_UpdateInput(void *arg0) {
 }
 
 void LeagueStatsMenu_MoveUp(void *arg0) {
-    ListCursor_MoveUp((u8 *)arg0 + 0x2BAC);
+    ListCursor_MoveUp(((LeagueStatsMenu *)arg0)->obj2BAC);
     LeagueStatsMenu_AfterMove(arg0);
 }
 
 s32 ListCursor_MoveDown(void *);
 void LeagueStatsMenu_MoveDown(void *arg0) {
-    ListCursor_MoveDown((u8 *)arg0 + 0x2BAC);
+    ListCursor_MoveDown(((LeagueStatsMenu *)arg0)->obj2BAC);
     LeagueStatsMenu_AfterMove(arg0);
 }
 
 s32 ListCursor_MoveLeft(void *);
 void LeagueStatsMenu_MoveLeft(void *arg0) {
-    ListCursor_MoveLeft((u8 *)arg0 + 0x2BAC);
+    ListCursor_MoveLeft(((LeagueStatsMenu *)arg0)->obj2BAC);
     LeagueStatsMenu_AfterMove(arg0);
 }
 
 s32 ListCursor_MoveRight(void *);
 void LeagueStatsMenu_MoveRight(void *arg0) {
-    ListCursor_MoveRight((u8 *)arg0 + 0x2BAC);
+    ListCursor_MoveRight(((LeagueStatsMenu *)arg0)->obj2BAC);
     LeagueStatsMenu_AfterMove(arg0);
 }
 
 #pragma cplusplus on
 extern "C" void LeagueStatsMenu_PressAccept(Unk3A2AB0 *arg0) {
-    arg0->vfB8(ListCursor_GetIndex((u8 *)arg0 + 0x2BAC));
+    arg0->vfB8(ListCursor_GetIndex(((LeagueStatsMenu *)arg0)->obj2BAC));
     Sound_PlayEffect(Engine_GetSound(), 0x1001);
     Screen_SetState(arg0, 7);
 }
@@ -1515,7 +1540,7 @@ void LeagueStatsMenu_PlaceCursor(void *arg0) {
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
     const f32 *k = (const f32 *)((u8 *)lbl_1_rodata_28368);
-    s32 idx = ListCursor_GetIndex((u8 *)arg0 + 0x2BAC);
+    s32 idx = ListCursor_GetIndex(((LeagueStatsMenu *)arg0)->obj2BAC);
     Math_ClearVec4(size);
     Math_ClearVec4(pos);
     if (LeagueStatsMenu_IsListItem((s32)arg0, idx) != 0) {
@@ -1558,7 +1583,7 @@ void LeagueStatsMenu_BuildButtons(void *arg0) {
     b = a + 2;
     for (j = 0; j < 6; j++) {
         void *o = Picture_AddFromFile(h, FILE_league_record, *b, 0);
-        *(void **)(q + 0x2C18) = o;
+        *(void **)((u8 *)&((LeagueStatsMenu *)q)->unk2C18) = o;
         Pane_SetRoot(o, 0);
         b++;
         q += 4;
@@ -1567,11 +1592,11 @@ void LeagueStatsMenu_BuildButtons(void *arg0) {
     c = a + 8;
     for (i = 0; i < ((LeagueStatsMenu *)arg0)->unk2BA4; i++) {
         void *r = LeagueStatsTeamButton_New(h);
-        *(void **)(p + 0x2C30) = r;
+        ((LeagueStatsMenu *)p)->unk2C30 = r;
         Pane_SetRoot(r, 0);
-        LeagueStatsTeamButton_SetTeam(*(void **)(p + 0x2C30), i);
+        LeagueStatsTeamButton_SetTeam(((LeagueStatsMenu *)p)->unk2C30, i);
         SeasonLayout_GetPicturePosition(buf, FILE_league_record, *c);
-        Pane_SetPos(*(void **)(p + 0x2C30), buf);
+        Pane_SetPos(((LeagueStatsMenu *)p)->unk2C30, buf);
         p += 4;
         c++;
     }
@@ -1593,7 +1618,7 @@ void LeagueStatsMenu_BuildHelp(LeagueStatsMenu *self) {
 }
 
 void LeagueStatsMenu_RefreshHelp(void *arg0) {
-    HelpBox_SetText(((LeagueStatsMenu *)arg0)->helpBox, Text_GetSeasonText(0x29, lbl_1_data_12B4D0[ListCursor_GetIndex((u8 *)arg0 + 0x2BAC)]));
+    HelpBox_SetText(((LeagueStatsMenu *)arg0)->helpBox, Text_GetSeasonText(0x29, lbl_1_data_12B4D0[ListCursor_GetIndex(((LeagueStatsMenu *)arg0)->obj2BAC)]));
 }
 
 s32 LeagueStatsMenu_IsListItem(s32 arg0, u32 arg1) {

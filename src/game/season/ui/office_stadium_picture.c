@@ -189,23 +189,27 @@ void *OfficeStadiumPicture_GetTierFile(s32 arg0) {
 
 void OfficeStadiumPicture_GetCurrentTierFile(void) { OfficeStadiumPicture_GetTierFile(Finance_GetBalanceTier()); }
 
+typedef struct OfficeStadiumPicture {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ void *unkDC;
+} OfficeStadiumPicture;
 void *OfficeStadiumPicture_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_15F0C0);
-    *(s32 *)((u8 *)arg0 + 0xDC) = 0;
+    *(s32 *)((u8 *)&((OfficeStadiumPicture *)arg0)->unkDC) = 0;
     return arg0;
 }
 
 #pragma cplusplus on
 extern "C" void *OfficeStadiumPicture_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        VObj6905E4 *obj = *(VObj6905E4 **)((u8 *)arg0 + 0xDC);
+        VObj6905E4 *obj = ((VObj6905E4 *)((OfficeStadiumPicture *)arg0)->unkDC);
         *(void **)arg0 = ((u8 *)lbl_1_data_15F0C0);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(void **)((u8 *)arg0 + 0xDC) = 0;
+            ((OfficeStadiumPicture *)arg0)->unkDC = 0;
         }
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -243,24 +247,24 @@ void OfficeStadiumPicture_Draw(void *arg0, void *arg1) {
     Info691160 *info = (Info691160 *)arg1;
     u8 *self = (u8 *)arg0;
     s32 idx = info->unk4 - 1;
-    Window_Clear(*(void **)(self + 0xDC));
-    Window_SetImmediateDraw(*(void **)(self + 0xDC), 0);
-    Pane_SetRoot(*(void **)(self + 0xDC), 0);
-    Window_AddPicture(*(void **)(self + 0xDC), gOfficeStadiumFiles[idx], data_691160_tbl1[idx], FILE_season_main_bg, data_691160_unkB0);
-    Window_AddPicture(*(void **)(self + 0xDC), (s32)gOfficeTierFiles[info->unk0], data_691160_tbl0[info->unk0], 0, 0);
+    Window_Clear(((OfficeStadiumPicture *)self)->unkDC);
+    Window_SetImmediateDraw(((OfficeStadiumPicture *)self)->unkDC, 0);
+    Pane_SetRoot(((OfficeStadiumPicture *)self)->unkDC, 0);
+    Window_AddPicture(((OfficeStadiumPicture *)self)->unkDC, gOfficeStadiumFiles[idx], data_691160_tbl1[idx], FILE_season_main_bg, data_691160_unkB0);
+    Window_AddPicture(((OfficeStadiumPicture *)self)->unkDC, (s32)gOfficeTierFiles[info->unk0], data_691160_tbl0[info->unk0], 0, 0);
     if (info->unk8 != 0) {
-        Window_AddPicture(*(void **)(self + 0xDC), FILE_season_main_bg, data_691160_tbl2[0], FILE_season_main_bg, data_691160_unkB4);
+        Window_AddPicture(((OfficeStadiumPicture *)self)->unkDC, FILE_season_main_bg, data_691160_tbl2[0], FILE_season_main_bg, data_691160_unkB4);
     }
     if (info->unk9 != 0) {
-        Window_AddPicture(*(void **)(self + 0xDC), FILE_season_main_bg, data_691160_tbl2[1], FILE_season_main_bg, data_691160_unkB4);
+        Window_AddPicture(((OfficeStadiumPicture *)self)->unkDC, FILE_season_main_bg, data_691160_tbl2[1], FILE_season_main_bg, data_691160_unkB4);
     }
     if (info->unkA != 0) {
-        Window_AddPicture(*(void **)(self + 0xDC), FILE_season_main_bg, data_691160_tbl2[2], FILE_season_main_bg, data_691160_unkB4);
+        Window_AddPicture(((OfficeStadiumPicture *)self)->unkDC, FILE_season_main_bg, data_691160_tbl2[2], FILE_season_main_bg, data_691160_unkB4);
     }
     if (info->unkB != 0) {
-        Window_AddPicture(*(void **)(self + 0xDC), FILE_season_main_bg, data_691160_tbl2[3], FILE_season_main_bg, data_691160_unkB4);
+        Window_AddPicture(((OfficeStadiumPicture *)self)->unkDC, FILE_season_main_bg, data_691160_tbl2[3], FILE_season_main_bg, data_691160_unkB4);
     }
-    Window_FlushBatch(*(void **)(self + 0xDC));
+    Window_FlushBatch(((OfficeStadiumPicture *)self)->unkDC);
 }
 extern void Pane_Update(void *);
 extern void Pane_Draw(void *);

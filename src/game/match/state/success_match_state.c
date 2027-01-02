@@ -29,7 +29,10 @@
 
 /* Success Match State: 0x3AFC bytes. */
 typedef struct SuccessMatchState {
-    u8 pad0[0x65];
+    /* 0000 */ u8 pad0[0x5C];
+    /* 005C */ u8 obj5C[0x4];
+    /* 0060 */ s32 unk60;
+    /* 0064 */ u8 pad64[0x1];
     /* 0065 */ u8 unk65;
     /* 0066 */ u8 unk66;
     u8 pad67[0x3A41];
@@ -41,7 +44,8 @@ typedef struct SuccessMatchState {
     /* 3ABC */ u8 unk3ABC;
     u8 pad3ABD[0x3];
     /* 3AC0 */ s32 unk3AC0;
-    u8 pad3AC4[0x38];
+    /* 3AC4 */ u8 obj3AC4[0x4];
+    /* 3AC8 */ u8 pad3AC8[0x34];
 } SuccessMatchState;
 void MatchState_RequestBallpark(void);
 s32 MatchState_GetPhase(void *arg0);
@@ -746,14 +750,14 @@ void *SuccessMatchState_Create(void *arg0) {
     s32 p = (s32)arg0;
     MatchState_Create(p);
     *(void **)p = ((u8 *)lbl_1_data_124C58);
-    *(s32 *)(p + 0x3AA8) = 0;
-    *(s32 *)(p + 0x3AAC) = 0;
-    *(s32 *)(p + 0x3AB0) = 0;
-    *(s32 *)(p + 0x3AB4) = 0;
-    *(s32 *)(p + 0x3AB8) = 0;
-    *(u8 *)(p + 0x3ABC) = 0;
-    *(s32 *)(p + 0x3AC0) = 0;
-    SuccessMatchState_CreateSteps((s32 *)(p + 0x3AC4));
+    *(s32 *)((s32)&((SuccessMatchState *)p)->unk3AA8) = 0;
+    *(s32 *)((s32)&((SuccessMatchState *)p)->unk3AAC) = 0;
+    *(s32 *)((s32)&((SuccessMatchState *)p)->unk3AB0) = 0;
+    *(s32 *)((s32)&((SuccessMatchState *)p)->unk3AB4) = 0;
+    *(s32 *)((s32)&((SuccessMatchState *)p)->unk3AB8) = 0;
+    ((SuccessMatchState *)p)->unk3ABC = 0;
+    ((SuccessMatchState *)p)->unk3AC0 = 0;
+    SuccessMatchState_CreateSteps((s32 *)((s32)((SuccessMatchState *)p)->obj3AC4));
     fn_1_30BA50((int *)(p + 0x3AC4), p);
     return (void *)p;
 }
@@ -761,7 +765,7 @@ void *SuccessMatchState_Create(void *arg0) {
 /* Takes apart a Success match. */
 void *SuccessMatchState_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
-        SuccessMatchState_DestroySteps((int)(arg0 + 0x3AC4), -1);
+        SuccessMatchState_DestroySteps((int)(((SuccessMatchState *)arg0)->obj3AC4), -1);
         MatchState_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete((void *)arg0);
     }
@@ -784,17 +788,17 @@ class Obj309568 { public: virtual ~Obj309568(); };
 extern "C" void SuccessMatchState_Release(u8 *arg0) {
     MatchState_ReleaseCommentary(arg0);
     MatchState_ReleaseStadium(arg0);
-    if (*(Obj309568 **)(arg0 + 0x3AB0) != 0) {
-        delete *(Obj309568 **)(arg0 + 0x3AB0);
-        *(Obj309568 **)(arg0 + 0x3AB0) = 0;
+    if (((Obj309568 *)((SuccessMatchState *)arg0)->unk3AB0) != 0) {
+        delete ((Obj309568 *)((SuccessMatchState *)arg0)->unk3AB0);
+        *(Obj309568 **)((u8 *)&((SuccessMatchState *)arg0)->unk3AB0) = 0;
     }
-    if (*(Obj309568 **)(arg0 + 0x3AB4) != 0) {
-        delete *(Obj309568 **)(arg0 + 0x3AB4);
-        *(Obj309568 **)(arg0 + 0x3AB4) = 0;
+    if (((Obj309568 *)((SuccessMatchState *)arg0)->unk3AB4) != 0) {
+        delete ((Obj309568 *)((SuccessMatchState *)arg0)->unk3AB4);
+        *(Obj309568 **)((u8 *)&((SuccessMatchState *)arg0)->unk3AB4) = 0;
     }
-    if (*(Obj309568 **)(arg0 + 0x3AB8) != 0) {
-        delete *(Obj309568 **)(arg0 + 0x3AB8);
-        *(Obj309568 **)(arg0 + 0x3AB8) = 0;
+    if (((Obj309568 *)((SuccessMatchState *)arg0)->unk3AB8) != 0) {
+        delete ((Obj309568 *)((SuccessMatchState *)arg0)->unk3AB8);
+        *(Obj309568 **)((u8 *)&((SuccessMatchState *)arg0)->unk3AB8) = 0;
     }
     FileLoader_ReleaseList(Engine_GetFiles(), (s32)s_fileList);
     MatchState_Release(arg0);
@@ -869,7 +873,7 @@ void SuccessMatchState_RunStates(void *arg0) {
     }
     ((SuccessMatchState *)arg0)->unk65 = 0;
     ((SuccessMatchState *)arg0)->unk66 = 0;
-    SuccessMatchState_RunLevel((u8 *)arg0 + 0x3AC4, lbl_1_data_1242B0, 4);
+    SuccessMatchState_RunLevel(((SuccessMatchState *)arg0)->obj3AC4, lbl_1_data_1242B0, 4);
 }
 #pragma pop
 
@@ -910,7 +914,7 @@ void SuccessMatchState_RunSetup(u8 *arg0) {
         lbl_1_data_124338[4].v = lbl_1_data_1243B8;
         lbl_1_bss_11FB9 = 1;
     }
-    SuccessMatchState_RunLevel(arg0 + 0x3AC4, lbl_1_data_124338, 5);
+    SuccessMatchState_RunLevel(((SuccessMatchState *)arg0)->obj3AC4, lbl_1_data_124338, 5);
 }
 #pragma pop
 #pragma pool_data reset
@@ -920,7 +924,7 @@ void SuccessMatchState_RunSetup(u8 *arg0) {
 void SuccessMatchState_CreateBallpark(u8 *arg0) {
     MatchState_CreateBallpark(arg0);
     ((void (*)(void *))MatchState_RequestBallpark)(arg0);
-    SuccessMatchState_NextStep(arg0 + 0x3AC4);
+    SuccessMatchState_NextStep(((SuccessMatchState *)arg0)->obj3AC4);
 }
 
 /* Waits until the ballpark is ready (Success). */
@@ -929,7 +933,7 @@ void SuccessMatchState_WaitBallpark(u8 *arg0)
     extern s32 Ballpark_Show(void *, s32);
     if (MatchState_IsBallparkLoaded() != 0) {
         Ballpark_Show(Stadium_Get(), 0);
-        SuccessMatchState_NextStep(arg0 + 0x3AC4);
+        SuccessMatchState_NextStep(((SuccessMatchState *)arg0)->obj3AC4);
     }
 }
 
@@ -949,13 +953,13 @@ void SuccessMatchState_RequestEmblems(u8 *arg0)
     }
     s_fileList[5] = (s32)Stadium_GetRunnerDiagramFile();
     FileLoader_RequestList(Engine_GetFiles(), (s32)s_fileList);
-    SuccessMatchState_NextStep(arg0 + 0x3AC4);
+    SuccessMatchState_NextStep(((SuccessMatchState *)arg0)->obj3AC4);
 }
 
 /* Waits until those files are loaded in Success. */
 void SuccessMatchState_WaitEmblems(u8 *arg0) {
     if (FileLoader_AreLoaded(Engine_GetFiles(), (void *)s_fileList) != 0) {
-        SuccessMatchState_NextStep(arg0 + 0x3AC4);
+        SuccessMatchState_NextStep(((SuccessMatchState *)arg0)->obj3AC4);
     }
 }
 
@@ -964,7 +968,7 @@ extern s32 fn_1_1CBA58(void);
 void SuccessMatchState_ChooseStart(u8 *arg0) {
     s32 i;
     Match_CopyTeamsToLineups();
-    MatchCrew_Generate(*(s32 *)(arg0 + 0x60));
+    MatchCrew_Generate(((SuccessMatchState *)arg0)->unk60);
     for (i = 0; i < 40; i++) {
         if ((u16)Player_GetId(gMatch + i * 0xE4 + 0x77C8) == 0xFA1) {
             *(s16 *)(gMatch + 0x20000 - 0x5F38) = i;
@@ -973,9 +977,9 @@ void SuccessMatchState_ChooseStart(u8 *arg0) {
     }
     SuccessMatch_ClearProgress(gMatch + 0x20000 - 0x5F20);
     if (fn_1_1CBA58() != 0) {
-        SuccessMatchState_SetLevelStep((s32 *)(arg0 + 0x3AC4), 0, 1);
+        SuccessMatchState_SetLevelStep((s32 *)(((SuccessMatchState *)arg0)->obj3AC4), 0, 1);
     } else {
-        SuccessMatchState_SetLevelStep((s32 *)(arg0 + 0x3AC4), 0, 2);
+        SuccessMatchState_SetLevelStep((s32 *)(((SuccessMatchState *)arg0)->obj3AC4), 0, 2);
     }
 }
 
@@ -1021,7 +1025,7 @@ void SuccessMatchState_RunField(u8 *arg0) {
         lbl_1_bss_11FBA = 1;
     }
     ((SuccessMatchState *)arg0)->unk65 = 1;
-    SuccessMatchState_RunLevel(arg0 + 0x3AC4, lbl_1_data_1243E0, 6);
+    SuccessMatchState_RunLevel(((SuccessMatchState *)arg0)->obj3AC4, lbl_1_data_1243E0, 6);
 }
 #pragma pop
 #pragma use_lmw_stmw reset
@@ -1038,7 +1042,7 @@ void SuccessMatchState_CreateField(void *arg0) {
     MatchState_CreateCommentary(arg0);
     MatchState_ResetForStart(arg0);
     Defense_PrepareFormations();
-    SuccessMatchState_NextStep((u8 *)arg0 + 0x3AC4);
+    SuccessMatchState_NextStep(((SuccessMatchState *)arg0)->obj3AC4);
 }
 extern s8 lbl_1_bss_11FBB;
 extern s32 SuccessMatchState_IsInnerOver(void *, s32);
@@ -1092,7 +1096,7 @@ void SuccessMatchState_RunLoad(u8 *arg0) {
         lbl_1_data_1244B0[8].v = lbl_1_data_1245A0;
         lbl_1_bss_11FBB = 1;
     }
-    SuccessMatchState_RunLevel(arg0 + 0x3AC4, lbl_1_data_1244B0, 9);
+    SuccessMatchState_RunLevel(((SuccessMatchState *)arg0)->obj3AC4, lbl_1_data_1244B0, 9);
     if (SuccessMatchState_IsInnerOver(arg0 + 0x3AC4, 9) != 0) {
         SuccessMatchState_NextStep(arg0 + 0x3AC4);
     }
@@ -1104,7 +1108,7 @@ void SuccessMatchState_RequestMotionFiles(u8 *arg0) {
     extern void SuccessMatchState_NextStep(void *);
     MotionFiles_Get();
     MotionFiles_RequestShared();
-    SuccessMatchState_NextStep(arg0 + 0x3AC4);
+    SuccessMatchState_NextStep(((SuccessMatchState *)arg0)->obj3AC4);
 }
 
 /* Waits until the motions of the players are loaded (Success). */
@@ -1112,7 +1116,7 @@ void SuccessMatchState_WaitMotionFiles(u8 *arg0) {
     extern void SuccessMatchState_NextStep(void *);
     MotionFiles_Get();
     if (MotionFiles_WaitShared() != 0) {
-        SuccessMatchState_NextStep(arg0 + 0x3AC4);
+        SuccessMatchState_NextStep(((SuccessMatchState *)arg0)->obj3AC4);
     }
 }
 
@@ -1120,7 +1124,7 @@ void SuccessMatchState_WaitMotionFiles(u8 *arg0) {
 void SuccessMatchState_RequestPanels(u8 *arg0) {
     extern void SuccessMatchState_NextStep(void *);
     Match_RequestHudFiles();
-    SuccessMatchState_NextStep(arg0 + 0x3AC4);
+    SuccessMatchState_NextStep(((SuccessMatchState *)arg0)->obj3AC4);
 }
 
 /* Waits until the files of the panels are loaded (Success). */
@@ -1128,7 +1132,7 @@ void SuccessMatchState_WaitPanels(u8 *arg0) {
     extern void SuccessMatchState_NextStep(void *);
     Scene_GetManager();
     if (Scene_AreFilesLoaded() != 0) {
-        SuccessMatchState_NextStep(arg0 + 0x3AC4);
+        SuccessMatchState_NextStep(((SuccessMatchState *)arg0)->obj3AC4);
     }
 }
 
@@ -1141,7 +1145,7 @@ void SuccessMatchState_CreateCutIns(u8 *arg0) {
     } else {
         CutIn_New(arg0, 1);
     }
-    SuccessMatchState_NextStep(arg0 + 0x3AC4);
+    SuccessMatchState_NextStep(((SuccessMatchState *)arg0)->obj3AC4);
 }
 
 /* Waits until the cut-in pictures are ready (Success). */
@@ -1150,7 +1154,7 @@ void SuccessMatchState_WaitCutIns(u8 *arg0)
     extern s32 CutIn_IsLoaded(void *);
     extern void SuccessMatchState_NextStep(void *);
     if (MatchState_GetCutIns() != 0 && CutIn_IsLoaded(MatchState_GetCutIns()) != 0) {
-        SuccessMatchState_NextStep(arg0 + 0x3AC4);
+        SuccessMatchState_NextStep(((SuccessMatchState *)arg0)->obj3AC4);
     }
 }
 
@@ -1161,7 +1165,7 @@ void SuccessMatchState_RequestLastFiles(u8 *arg0) {
     extern void SuccessMatchState_NextStep(void *);
     MatchState_SetFileLists(arg0, ((u8 *)lbl_1_rodata_25F98), ((u8 *)lbl_1_rodata_25FA0));
     MatchState_EnterLoad(arg0);
-    SuccessMatchState_NextStep(arg0 + 0x3AC4);
+    SuccessMatchState_NextStep(((SuccessMatchState *)arg0)->obj3AC4);
 }
 
 /* Waits until the last files of a Success match are loaded. */
@@ -1170,7 +1174,7 @@ void SuccessMatchState_WaitLastFiles(u8 *arg0) {
     extern void SuccessMatchState_NextStep(void *);
     if (MatchState_IsLoadOver() != 0) {
         Ballpark_Show(Stadium_Get(), 1);
-        SuccessMatchState_NextStep(arg0 + 0x3AC4);
+        SuccessMatchState_NextStep(((SuccessMatchState *)arg0)->obj3AC4);
     }
 }
 
@@ -1184,7 +1188,7 @@ void SuccessMatchState_PrepareMatch(u8 *arg0) {
     MatchState_SetBallparkTime();
     MatchState_ResetView(arg0);
     Uniform_BuildForMatch();
-    SuccessMatchState_NextStep(arg0 + 0x3AC4);
+    SuccessMatchState_NextStep(((SuccessMatchState *)arg0)->obj3AC4);
 }
 extern s8 lbl_1_bss_11FBC;
 extern s32 SuccessMatchState_IsInnerOver(void *, s32);
@@ -1213,7 +1217,7 @@ void SuccessMatchState_RunFaces(u8 *arg0) {
         lbl_1_data_1245B8[2].v = lbl_1_data_124600;
         lbl_1_bss_11FBC = 1;
     }
-    SuccessMatchState_RunLevel(arg0 + 0x3AC4, lbl_1_data_1245B8, 3);
+    SuccessMatchState_RunLevel(((SuccessMatchState *)arg0)->obj3AC4, lbl_1_data_1245B8, 3);
     if (SuccessMatchState_IsInnerOver(arg0 + 0x3AC4, 3) != 0) {
         MatchState_SetPhase(arg0, 2);
         switch (SuccessMatch_GetOccasion()) {
@@ -1240,7 +1244,7 @@ void SuccessMatchState_StartFaces(u8 *arg0) {
     extern void SuccessMatchState_NextStep(void *);
     MatchLooks_Get();
     MatchLooks_StartAll();
-    SuccessMatchState_NextStep(arg0 + 0x3AC4);
+    SuccessMatchState_NextStep(((SuccessMatchState *)arg0)->obj3AC4);
 }
 
 /* Waits until the heads are loaded (Success). */
@@ -1248,7 +1252,7 @@ void SuccessMatchState_WaitFaces(u8 *arg0) {
     extern void SuccessMatchState_NextStep(void *);
     MatchLooks_Get();
     if (MatchLooks_IsAllDone() != 0) {
-        SuccessMatchState_NextStep(arg0 + 0x3AC4);
+        SuccessMatchState_NextStep(((SuccessMatchState *)arg0)->obj3AC4);
     }
 }
 
@@ -1284,7 +1288,7 @@ void SuccessMatchState_RunIntro(u8 *arg0) {
         lbl_1_data_124618[2].v = lbl_1_data_124660;
         lbl_1_bss_11FBD = 1;
     }
-    SuccessMatchState_RunLevel(arg0 + 0x3AC4, lbl_1_data_124618, 3);
+    SuccessMatchState_RunLevel(((SuccessMatchState *)arg0)->obj3AC4, lbl_1_data_124618, 3);
     if (SuccessMatchState_IsInnerOver(arg0 + 0x3AC4, 3) != 0) {
         SuccessMatchState_NextStep(arg0 + 0x3AC4);
     }
@@ -1296,7 +1300,7 @@ void SuccessMatchState_RunIntro(u8 *arg0) {
 void SuccessMatchState_StartIntro(u8 *arg0) {
     extern void SuccessMatchState_NextStep(void *);
     MatchState_EnterIntro();
-    SuccessMatchState_NextStep(arg0 + 0x3AC4);
+    SuccessMatchState_NextStep(((SuccessMatchState *)arg0)->obj3AC4);
 }
 
 /* Waits until the opening scene ends (Success). */
@@ -1304,7 +1308,7 @@ void SuccessMatchState_WaitIntro(u8 *arg0)
 {
     extern void SuccessMatchState_NextStep(void *);
     if (MatchState_IsIntroOver() != 0) {
-        SuccessMatchState_NextStep(arg0 + 0x3AC4);
+        SuccessMatchState_NextStep(((SuccessMatchState *)arg0)->obj3AC4);
     }
 }
 
@@ -1399,7 +1403,7 @@ void SuccessMatchState_RunPlay(u8 *arg0) {
         lbl_1_data_1246B8[17].v = lbl_1_data_1248A4;
         lbl_1_bss_11FBE = 1;
     }
-    SuccessMatchState_RunLevel(arg0 + 0x3AC4, lbl_1_data_1246B8, 18);
+    SuccessMatchState_RunLevel(((SuccessMatchState *)arg0)->obj3AC4, lbl_1_data_1246B8, 18);
 }
 #pragma pop
 
@@ -1413,7 +1417,7 @@ void SuccessMatchState_StartNewFaces(u8 *arg0) {
     extern void SuccessMatchState_NextStep(void *);
     MatchLooks_Get();
     MatchLooks_StartAll();
-    SuccessMatchState_NextStep(arg0 + 0x3AC4);
+    SuccessMatchState_NextStep(((SuccessMatchState *)arg0)->obj3AC4);
 }
 
 /* Waits until those heads are loaded (Success). */
@@ -1438,7 +1442,7 @@ void SuccessMatchState_WaitNewFaces(u8 *arg0) {
             Sound_PlayMusic(Engine_GetSound(), 0x3C3C, 0);
             break;
         }
-        SuccessMatchState_NextStep(arg0 + 0x3AC4);
+        SuccessMatchState_NextStep(((SuccessMatchState *)arg0)->obj3AC4);
     }
 }
 
@@ -1446,7 +1450,7 @@ void SuccessMatchState_WaitNewFaces(u8 *arg0) {
 void SuccessMatchState_StartPreparation(u8 *arg0) {
     extern void SuccessMatchState_NextStep(void *);
     MatchState_EnterPreparation();
-    SuccessMatchState_NextStep(arg0 + 0x3AC4);
+    SuccessMatchState_NextStep(((SuccessMatchState *)arg0)->obj3AC4);
 }
 
 /* With the at-bat ready starts the game, or goes where it is needed (Success). */
@@ -1455,14 +1459,14 @@ void SuccessMatchState_WaitPreparation(u8 *arg0) {
     if (MatchState_IsPreparationOver(arg0) != 0) {
         switch (MatchState_GetResult(arg0)) {
         case 2:
-            SuccessMatchState_SetStep(arg0 + 0x3AC4, 5);
+            SuccessMatchState_SetStep(((SuccessMatchState *)arg0)->obj3AC4, 5);
             break;
         case 3:
-            SuccessMatchState_SetStep(arg0 + 0x3AC4, 0xB);
+            SuccessMatchState_SetStep(((SuccessMatchState *)arg0)->obj3AC4, 0xB);
             break;
         case 11:
         case 12:
-            SuccessMatchState_SetStep(arg0 + 0x3AC4, 0xF);
+            SuccessMatchState_SetStep(((SuccessMatchState *)arg0)->obj3AC4, 0xF);
             break;
         }
     }
@@ -1472,7 +1476,7 @@ void SuccessMatchState_WaitPreparation(u8 *arg0) {
 void SuccessMatchState_StartPlay(u8 *arg0) {
     extern void SuccessMatchState_NextStep(void *);
     MatchState_EnterPlay();
-    SuccessMatchState_NextStep(arg0 + 0x3AC4);
+    SuccessMatchState_NextStep(((SuccessMatchState *)arg0)->obj3AC4);
 }
 
 /* When the game stops, goes to what made it stop: change of sides, end, injury, pause or replay (Success). */
@@ -1481,20 +1485,20 @@ void SuccessMatchState_WaitPlay(u8 *arg0) {
     if (MatchState_IsPlayOver(arg0) != 0) {
         switch (MatchState_GetResult(arg0)) {
         case 4:
-            SuccessMatchState_SetStep(arg0 + 0x3AC4, 7);
+            SuccessMatchState_SetStep(((SuccessMatchState *)arg0)->obj3AC4, 7);
             break;
         case 5:
-            SuccessMatchState_SetStep(arg0 + 0x3AC4, 9);
+            SuccessMatchState_SetStep(((SuccessMatchState *)arg0)->obj3AC4, 9);
             break;
         case 3:
-            SuccessMatchState_SetStep(arg0 + 0x3AC4, 0xB);
+            SuccessMatchState_SetStep(((SuccessMatchState *)arg0)->obj3AC4, 0xB);
             break;
         case 6:
-            SuccessMatchState_SetStep(arg0 + 0x3AC4, 0xD);
+            SuccessMatchState_SetStep(((SuccessMatchState *)arg0)->obj3AC4, 0xD);
             break;
         case 11:
         case 12:
-            SuccessMatchState_SetStep(arg0 + 0x3AC4, 0xF);
+            SuccessMatchState_SetStep(((SuccessMatchState *)arg0)->obj3AC4, 0xF);
             break;
         }
     }
@@ -1504,7 +1508,7 @@ void SuccessMatchState_WaitPlay(u8 *arg0) {
 void SuccessMatchState_StartSideChange(u8 *arg0) {
     extern void SuccessMatchState_NextStep(void *);
     MatchState_EnterSideChange();
-    SuccessMatchState_NextStep(arg0 + 0x3AC4);
+    SuccessMatchState_NextStep(((SuccessMatchState *)arg0)->obj3AC4);
 }
 
 /* After the change of sides goes to the at-bat or to a substitution (Success). */
@@ -1513,13 +1517,13 @@ void SuccessMatchState_WaitSideChange(u8 *arg0) {
     if (MatchState_IsSideChangeOver(arg0) != 0) {
         switch (MatchState_GetResult(arg0)) {
         case 1:
-            SuccessMatchState_SetStep(arg0 + 0x3AC4, 0);
+            SuccessMatchState_SetStep(((SuccessMatchState *)arg0)->obj3AC4, 0);
             break;
         case 7:
-            SuccessMatchState_SetStep(arg0 + 0x3AC4, 0xD);
+            SuccessMatchState_SetStep(((SuccessMatchState *)arg0)->obj3AC4, 0xD);
             break;
         case 6:
-            SuccessMatchState_SetStep(arg0 + 0x3AC4, 0xD);
+            SuccessMatchState_SetStep(((SuccessMatchState *)arg0)->obj3AC4, 0xD);
             break;
         }
     }
@@ -1529,14 +1533,14 @@ void SuccessMatchState_WaitSideChange(u8 *arg0) {
 void SuccessMatchState_StartMatchEnd(u8 *arg0) {
     extern void SuccessMatchState_NextStep(void *);
     MatchState_EnterMatchEnd();
-    SuccessMatchState_NextStep(arg0 + 0x3AC4);
+    SuccessMatchState_NextStep(((SuccessMatchState *)arg0)->obj3AC4);
 }
 
 /* Waits until the end of a Success match is over. */
 void SuccessMatchState_WaitMatchEnd(u8 *arg0) {
     extern void SuccessMatchState_SetLevelStep(s32 *, s32, s32);
     if (MatchState_IsMatchEndOver(arg0) != 0) {
-        SuccessMatchState_SetLevelStep((s32 *)(arg0 + 0x3AC4), 0, 3);
+        SuccessMatchState_SetLevelStep((s32 *)(((SuccessMatchState *)arg0)->obj3AC4), 0, 3);
     }
 }
 
@@ -1544,7 +1548,7 @@ void SuccessMatchState_WaitMatchEnd(u8 *arg0) {
 void SuccessMatchState_StartInjury(u8 *arg0) {
     extern void SuccessMatchState_NextStep(void *);
     MatchState_EnterInjury();
-    SuccessMatchState_NextStep(arg0 + 0x3AC4);
+    SuccessMatchState_NextStep(((SuccessMatchState *)arg0)->obj3AC4);
 }
 
 /* After the injury goes to the change of the player or to the at-bat (Success). */
@@ -1553,13 +1557,13 @@ void SuccessMatchState_WaitInjury(u8 *arg0) {
     if (MatchState_IsInjuryOver(arg0) != 0) {
         switch (MatchState_GetResult(arg0)) {
         case 1:
-            SuccessMatchState_SetStep(arg0 + 0x3AC4, 0);
+            SuccessMatchState_SetStep(((SuccessMatchState *)arg0)->obj3AC4, 0);
             break;
         case 7:
-            SuccessMatchState_SetStep(arg0 + 0x3AC4, 0xD);
+            SuccessMatchState_SetStep(((SuccessMatchState *)arg0)->obj3AC4, 0xD);
             break;
         case 6:
-            SuccessMatchState_SetStep(arg0 + 0x3AC4, 0xD);
+            SuccessMatchState_SetStep(((SuccessMatchState *)arg0)->obj3AC4, 0xD);
             break;
         }
     }
@@ -1576,7 +1580,7 @@ void SuccessMatchState_StartPause(u8 *arg0) {
         MatchState_EnterPause(arg0, 1);
         break;
     }
-    SuccessMatchState_NextStep(arg0 + 0x3AC4);
+    SuccessMatchState_NextStep(((SuccessMatchState *)arg0)->obj3AC4);
 }
 
 /* After the pause goes on, shows a replay or leaves (Success). */
@@ -1586,10 +1590,10 @@ void SuccessMatchState_WaitPause(u8 *arg0) {
         MatchState_GetPhase(arg0);
         switch (MatchState_GetResult(arg0)) {
         case 1:
-            SuccessMatchState_SetStep(arg0 + 0x3AC4, 0);
+            SuccessMatchState_SetStep(((SuccessMatchState *)arg0)->obj3AC4, 0);
             break;
         case 2:
-            SuccessMatchState_SetStep(arg0 + 0x3AC4, 5);
+            SuccessMatchState_SetStep(((SuccessMatchState *)arg0)->obj3AC4, 5);
             break;
         }
     }
@@ -1605,7 +1609,7 @@ void SuccessMatchState_StartHandOver(u8 *arg0) {
         MatchState_EnterHandOver(arg0, 1);
         break;
     }
-    SuccessMatchState_NextStep(arg0 + 0x3AC4);
+    SuccessMatchState_NextStep(((SuccessMatchState *)arg0)->obj3AC4);
 }
 
 /* Waits until the field is closed and goes to quick play (Success). */
@@ -1614,11 +1618,11 @@ void SuccessMatchState_WaitHandOver(u8 *arg0) {
     if (MatchState_IsHandOverOver(arg0) != 0) {
         switch (MatchState_GetResult(arg0)) {
         case 3:
-            SuccessMatchState_SetStep(arg0 + 0x3AC4, 0xB);
+            SuccessMatchState_SetStep(((SuccessMatchState *)arg0)->obj3AC4, 0xB);
             break;
         case 11:
         case 12:
-            SuccessMatchState_SetStep(arg0 + 0x3AC4, 0x11);
+            SuccessMatchState_SetStep(((SuccessMatchState *)arg0)->obj3AC4, 0x11);
             break;
         }
     }
@@ -1636,7 +1640,7 @@ void SuccessMatchState_GoToQuickPlay(u8 *arg0) {
     }
     MatchState_ReleaseFiles(arg0);
     Ballpark_Show(Stadium_Get(), 0);
-    SuccessMatchState_SetLevelStep((s32 *)(arg0 + 0x3AC4), 0, 2);
+    SuccessMatchState_SetLevelStep((s32 *)(((SuccessMatchState *)arg0)->obj3AC4), 0, 2);
     SuccessMatchState_SetLevelStep((s32 *)(arg0 + 0x3AC4), 1, 1);
 }
 extern s8 lbl_1_bss_11FBF;
@@ -1704,7 +1708,7 @@ void SuccessMatchState_RunQuickPlay(u8 *arg0) {
         lbl_1_bss_11FBF = 1;
     }
     ((SuccessMatchState *)arg0)->unk66 = 1;
-    SuccessMatchState_RunLevel(arg0 + 0x3AC4, lbl_1_data_1248E0, 12);
+    SuccessMatchState_RunLevel(((SuccessMatchState *)arg0)->obj3AC4, lbl_1_data_1248E0, 12);
 }
 #pragma pop
 
@@ -1713,7 +1717,7 @@ void SuccessMatchState_OpenQuickPlay(u8 *arg0) {
     extern void SuccessMatchState_SetStep(void *, s32);
     ((SuccessMatchState *)arg0)->unk3AA8 = fn_1_506554(2, arg0, ((SuccessMatchState *)arg0)->unk3AB4, -1);
     ((SuccessMatchState *)arg0)->unk3ABC = 0;
-    SuccessMatchState_SetStep(arg0 + 0x3AC4, 2);
+    SuccessMatchState_SetStep(((SuccessMatchState *)arg0)->obj3AC4, 2);
 }
 
 /* Opens quick play again, after playing in the field (Success). */
@@ -1723,7 +1727,7 @@ void SuccessMatchState_ReopenQuickPlay(u8 *arg0) {
     Fade_SetOpacity(0.0f);
     ((SuccessMatchState *)arg0)->unk3AA8 = fn_1_506554(3, arg0, ((SuccessMatchState *)arg0)->unk3AB4, -1);
     ((SuccessMatchState *)arg0)->unk3ABC = 1;
-    SuccessMatchState_SetStep(arg0 + 0x3AC4, 2);
+    SuccessMatchState_SetStep(((SuccessMatchState *)arg0)->obj3AC4, 2);
 }
 
 extern s32 SuccessMatchState_IsInnerOver(void *, s32);
@@ -1755,7 +1759,7 @@ void SuccessMatchState_RunQuickPlayLoad(u8 *arg0) {
         lbl_1_data_124A40[2].v = lbl_1_data_124A88;
         lbl_1_bss_11FC0 = 1;
     }
-    SuccessMatchState_RunLevel(arg0 + 0x3AC4, lbl_1_data_124A40, 3);
+    SuccessMatchState_RunLevel(((SuccessMatchState *)arg0)->obj3AC4, lbl_1_data_124A40, 3);
     if (SuccessMatchState_IsInnerOver(arg0 + 0x3AC4, 3) != 0) {
         MatchState_SetPhase(arg0, 2);
         SuccessMatchState_NextStep(arg0 + 0x3AC4);
@@ -1769,13 +1773,13 @@ void SuccessMatchState_StartQuickPlayLoad(u8 *arg0) {
     QuickPlayScreen_StartLoading(((SuccessMatchState *)arg0)->unk3AA8);
     Sound_FadeOutMusic(Engine_GetSound(), 0x408);
     LoadingSign_Show(1);
-    SuccessMatchState_NextStep(arg0 + 0x3AC4);
+    SuccessMatchState_NextStep(((SuccessMatchState *)arg0)->obj3AC4);
 }
 
 /* Waits until the quick play screen is loaded (Success). */
 void SuccessMatchState_WaitQuickPlayLoad(u8 *arg0) {
     if (fn_1_506668(((SuccessMatchState *)arg0)->unk3AA8)) {
-        SuccessMatchState_NextStep(arg0 + 0x3AC4);
+        SuccessMatchState_NextStep(((SuccessMatchState *)arg0)->obj3AC4);
     }
 }
 
@@ -1823,7 +1827,7 @@ void SuccessMatchState_RunVersus(u8 *arg0) {
         lbl_1_data_124AA8[4].v = lbl_1_data_124B28;
         lbl_1_bss_11FC1 = 1;
     }
-    SuccessMatchState_RunLevel(arg0 + 0x3AC4, lbl_1_data_124AA8, 5);
+    SuccessMatchState_RunLevel(((SuccessMatchState *)arg0)->obj3AC4, lbl_1_data_124AA8, 5);
     if (SuccessMatchState_IsInnerOver(arg0 + 0x3AC4, 5) != 0) {
         SuccessMatchState_NextStep(arg0 + 0x3AC4);
     }
@@ -1842,20 +1846,20 @@ void SuccessMatchState_OpenVersus(u8 *arg0) {
     b = SuccessMatch_GetOwnTeam();
     c = SuccessMatch_GetRival();
     d = SuccessMatch_GetOccasion();
-    ((SuccessMatchState *)arg0)->unk3AAC = SuccessVersus_Open(arg0, *(s32 *)(arg0 + 0x3AB8), *(s32 *)(arg0 + 0x3AB0), 1, d, c, b, a);
-    SuccessMatchState_NextStep(arg0 + 0x3AC4);
+    ((SuccessMatchState *)arg0)->unk3AAC = SuccessVersus_Open(arg0, *(s32 *)((u8 *)&((SuccessMatchState *)arg0)->unk3AB8), *(s32 *)((u8 *)&((SuccessMatchState *)arg0)->unk3AB0), 1, d, c, b, a);
+    SuccessMatchState_NextStep(((SuccessMatchState *)arg0)->obj3AC4);
 }
 
 /* Waits until that screen is still; after playing in the field it goes straight to quick play. */
 void SuccessMatchState_WaitVersus(u8 *arg0) {
     extern void SuccessMatchState_SetStep(void *, s32);
     extern void SuccessMatchState_NextStep(void *);
-    if (SuccessVersus_IsBusy(*(void **)(arg0 + 0x3AAC)) == 0) {
+    if (SuccessVersus_IsBusy(((SuccessMatchState *)arg0)->unk3AAC) == 0) {
         LoadingSign_Show(0);
         if (arg0[0x3ABC] != 0) {
-            SuccessMatchState_SetStep(arg0 + 0x3AC4, 4);
+            SuccessMatchState_SetStep(((SuccessMatchState *)arg0)->obj3AC4, 4);
         } else {
-            SuccessMatchState_NextStep(arg0 + 0x3AC4);
+            SuccessMatchState_NextStep(((SuccessMatchState *)arg0)->obj3AC4);
         }
     }
 }
@@ -1924,7 +1928,7 @@ void SuccessMatchState_RunQuickPlayGame(u8 *arg0) {
         lbl_1_data_124B58[8].v = lbl_1_data_124C48;
         lbl_1_bss_11FC2 = 1;
     }
-    SuccessMatchState_RunLevel(arg0 + 0x3AC4, lbl_1_data_124B58, 9);
+    SuccessMatchState_RunLevel(((SuccessMatchState *)arg0)->obj3AC4, lbl_1_data_124B58, 9);
 }
 #pragma pop
 
@@ -1933,7 +1937,7 @@ void SuccessMatchState_StartQuickPlayGame(u8 *arg0) {
     extern void SuccessMatchState_NextStep(void *);
     QuickPlayScreen_StartBuilding(((SuccessMatchState *)arg0)->unk3AA8);
     Sound_PlayMusic(Engine_GetSound(), 0x3C3B, 0);
-    SuccessMatchState_NextStep(arg0 + 0x3AC4);
+    SuccessMatchState_NextStep(((SuccessMatchState *)arg0)->obj3AC4);
 }
 
 /* Watches quick play: the match may end, go to the field or open another screen (Success). */
@@ -1941,11 +1945,11 @@ void SuccessMatchState_UpdateQuickPlay(u8 *arg0) {
     extern void SuccessMatchState_SetStep(void *, s32);
     extern void SuccessMatchState_NextStep(void *);
     if (QuickPlay_IsScreenOver(((SuccessMatchState *)arg0)->unk3AA8) != 0) {
-        SuccessMatchState_NextStep(arg0 + 0x3AC4);
+        SuccessMatchState_NextStep(((SuccessMatchState *)arg0)->obj3AC4);
     } else if (QuickPlay_WantsField(((SuccessMatchState *)arg0)->unk3AA8) != 0) {
-        SuccessMatchState_SetStep(arg0 + 0x3AC4, 6);
+        SuccessMatchState_SetStep(((SuccessMatchState *)arg0)->obj3AC4, 6);
     } else if (QuickPlay_WantsScreen(((SuccessMatchState *)arg0)->unk3AA8) != 0) {
-        SuccessMatchState_SetStep(arg0 + 0x3AC4, 9);
+        SuccessMatchState_SetStep(((SuccessMatchState *)arg0)->obj3AC4, 9);
     }
 }
 
@@ -1962,7 +1966,7 @@ void fn_1_30B5A0(u8 *arg0) {
 /* The match ended in quick play: covers the picture. */
 void SuccessMatchState_FadeOutQuickPlay(u8 *arg0) {
     Fade_CoverWith(0xC, 0, 0, 0);
-    SuccessMatchState_NextStep(arg0 + 0x3AC4);
+    SuccessMatchState_NextStep(((SuccessMatchState *)arg0)->obj3AC4);
 }
 
 /* Closes the versus screen and quick play and ends the match. */
@@ -1980,7 +1984,7 @@ void SuccessMatchState_FinishQuickPlay(u8 *arg0) {
             ((SuccessMatchState *)arg0)->unk3AA8 = 0;
         }
         MatchState_SetPhase(arg0, 3);
-        SuccessMatchState_SetLevelStep((s32 *)(arg0 + 0x3AC4), 0, 3);
+        SuccessMatchState_SetLevelStep((s32 *)(((SuccessMatchState *)arg0)->obj3AC4), 0, 3);
     } else {
         ((SuccessMatchState *)arg0)->unk3AC0 -= 1;
     }
@@ -1996,20 +2000,20 @@ void SuccessMatchState_ShowSituation(u8 *arg0) {
     for (i = 0; i < 3; i++) {
         flags = flags + ((p[0x19F50 + i * 0x18] != 0xFF) << i);
     }
-    SuccessVersus_SetSituation(*(void **)(arg0 + 0x3AAC), p[0], p[2], p[0x1C], flags, 0);
-    *(s32 *)(arg0 + 0x3AC0) = 0x3C;
-    SuccessMatchState_NextStep(arg0 + 0x3AC4);
+    SuccessVersus_SetSituation(((SuccessMatchState *)arg0)->unk3AAC, p[0], p[2], p[0x1C], flags, 0);
+    ((SuccessMatchState *)arg0)->unk3AC0 = 0x3C;
+    SuccessMatchState_NextStep(((SuccessMatchState *)arg0)->obj3AC4);
 }
 
 /* Leaves that situation on screen for a second and covers the picture. */
 void SuccessMatchState_WaitSituation(u8 *arg0) {
-    if (SuccessVersus_IsBusy(*(void **)(arg0 + 0x3AAC)) == 0) {
-        s32 n = *(s32 *)(arg0 + 0x3AC0);
+    if (SuccessVersus_IsBusy(((SuccessMatchState *)arg0)->unk3AAC) == 0) {
+        s32 n = ((SuccessMatchState *)arg0)->unk3AC0;
         if (n <= 0) {
             Fade_CoverWith(0xC, 0, 0, 0);
-            SuccessMatchState_NextStep(arg0 + 0x3AC4);
+            SuccessMatchState_NextStep(((SuccessMatchState *)arg0)->obj3AC4);
         } else {
-            *(s32 *)(arg0 + 0x3AC0) = n - 1;
+            ((SuccessMatchState *)arg0)->unk3AC0 = n - 1;
         }
     }
 }
@@ -2028,7 +2032,7 @@ void SuccessMatchState_CloseSituation(u8 *arg0) {
             Task_Kill(((SuccessMatchState *)arg0)->unk3AA8);
             ((SuccessMatchState *)arg0)->unk3AA8 = 0;
         }
-        SuccessMatchState_SetLevelStep((s32 *)(arg0 + 0x3AC4), 1, 5);
+        SuccessMatchState_SetLevelStep((s32 *)(((SuccessMatchState *)arg0)->obj3AC4), 1, 5);
     }
 }
 
@@ -2042,7 +2046,7 @@ void SuccessMatchState_RecreateField(u8 *arg0) {
     }
     MatchState_ResetForReturn(arg0);
     ((MatchState *)gMatch)->unk9B = 2;
-    SuccessMatchState_NextStep(arg0 + 0x3AC4);
+    SuccessMatchState_NextStep(((SuccessMatchState *)arg0)->obj3AC4);
     Sound_FadeOutMusic(Engine_GetSound(), 0x408);
     LoadingSign_Show(1);
 }
@@ -2053,7 +2057,7 @@ void SuccessMatchState_EnterField(u8 *arg0) {
     LoadingSign_Show(0);
     ((void (*)(void *))MatchState_SetBallparkTime)(arg0);
     Uniform_BuildForMatch();
-    SuccessMatchState_SetLevelStep((s32 *)(arg0 + 0x3AC4), 0, 1);
+    SuccessMatchState_SetLevelStep((s32 *)(((SuccessMatchState *)arg0)->obj3AC4), 0, 1);
     SuccessMatchState_SetLevelStep((s32 *)(arg0 + 0x3AC4), 1, 5);
     SuccessMatchState_SetLevelStep((s32 *)(arg0 + 0x3AC4), 2, 0);
 }
@@ -2064,7 +2068,7 @@ void SuccessMatchState_LeaveQuickPlay(u8 *arg0) {
     QuickPlayScreen_ReleaseFiles(((SuccessMatchState *)arg0)->unk3AA8);
     Task_Kill(((SuccessMatchState *)arg0)->unk3AA8);
     Scene_RequestChange(Scene_GetManager(), v);
-    SuccessMatchState_NextStep(arg0 + 0x3AC4);
+    SuccessMatchState_NextStep(((SuccessMatchState *)arg0)->obj3AC4);
 }
 
 /* Back from that screen applies the changes and opens quick play again (Success). */
@@ -2073,8 +2077,8 @@ void SuccessMatchState_WaitScreen(u8 *arg0) {
     Scene_GetManager();
     if (Scene_IsMatchBack() != 0) {
         Match_RefreshFielders();
-        LineupChange_Resolve((char *)arg0 + 0x5C);
-        SuccessMatchState_SetStep(arg0 + 0x3AC4, 1);
+        LineupChange_Resolve(((SuccessMatchState *)arg0)->obj5C);
+        SuccessMatchState_SetStep(((SuccessMatchState *)arg0)->obj3AC4, 1);
     }
 }
 

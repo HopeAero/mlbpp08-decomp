@@ -194,44 +194,56 @@ public:
     virtual ~Obj68D55C();
 };
 
+typedef struct GrowthRow {
+    /* 0000 */ Obj68D55C *unk0;
+    /* 0004 */ Obj68D55C *unk4;
+    /* 0008 */ Obj68D55C *unk8;
+    /* 000C */ Obj68D55C *unkC;
+    /* 0010 */ Obj68D55C *unk10;
+    /* 0014 */ Obj68D55C *unk14;
+    /* 0018 */ Obj68D55C *unk18;
+    /* 001C */ Obj68D55C *unk1C;
+    /* 0020 */ Obj68D55C *unk20;
+    /* 0024 */ u8 *unk24;
+} GrowthRow;
 extern "C" void *GrowthRow_Destroy(u8 *self, s32 flag) {
     if (self != 0) {
-        *(u8 **)(self + 0x24) = ((u8 *)lbl_1_data_15E9A8);
-        if (*(Obj68D55C **)(self + 0x1C) != 0) {
-            delete *(Obj68D55C **)(self + 0x1C);
-            *(Obj68D55C **)(self + 0x1C) = 0;
+        ((GrowthRow *)self)->unk24 = ((u8 *)lbl_1_data_15E9A8);
+        if (((GrowthRow *)self)->unk1C != 0) {
+            delete ((GrowthRow *)self)->unk1C;
+            ((GrowthRow *)self)->unk1C = 0;
         }
-        if (*(Obj68D55C **)(self + 0x18) != 0) {
-            delete *(Obj68D55C **)(self + 0x18);
-            *(Obj68D55C **)(self + 0x18) = 0;
+        if (((GrowthRow *)self)->unk18 != 0) {
+            delete ((GrowthRow *)self)->unk18;
+            ((GrowthRow *)self)->unk18 = 0;
         }
-        if (*(Obj68D55C **)(self + 0x14) != 0) {
-            delete *(Obj68D55C **)(self + 0x14);
-            *(Obj68D55C **)(self + 0x14) = 0;
+        if (((GrowthRow *)self)->unk14 != 0) {
+            delete ((GrowthRow *)self)->unk14;
+            ((GrowthRow *)self)->unk14 = 0;
         }
-        if (*(Obj68D55C **)(self + 0x10) != 0) {
-            delete *(Obj68D55C **)(self + 0x10);
-            *(Obj68D55C **)(self + 0x10) = 0;
+        if (((GrowthRow *)self)->unk10 != 0) {
+            delete ((GrowthRow *)self)->unk10;
+            ((GrowthRow *)self)->unk10 = 0;
         }
-        if (*(Obj68D55C **)(self + 0xC) != 0) {
-            delete *(Obj68D55C **)(self + 0xC);
-            *(Obj68D55C **)(self + 0xC) = 0;
+        if (((GrowthRow *)self)->unkC != 0) {
+            delete ((GrowthRow *)self)->unkC;
+            ((GrowthRow *)self)->unkC = 0;
         }
-        if (*(Obj68D55C **)(self + 8) != 0) {
-            delete *(Obj68D55C **)(self + 8);
-            *(Obj68D55C **)(self + 8) = 0;
+        if (((GrowthRow *)self)->unk8 != 0) {
+            delete ((GrowthRow *)self)->unk8;
+            ((GrowthRow *)self)->unk8 = 0;
         }
-        if (*(Obj68D55C **)(self + 4) != 0) {
-            delete *(Obj68D55C **)(self + 4);
-            *(Obj68D55C **)(self + 4) = 0;
+        if (((GrowthRow *)self)->unk4 != 0) {
+            delete ((GrowthRow *)self)->unk4;
+            ((GrowthRow *)self)->unk4 = 0;
         }
-        if (*(Obj68D55C **)(self + 0) != 0) {
-            delete *(Obj68D55C **)(self + 0);
-            *(Obj68D55C **)(self + 0) = 0;
+        if (((GrowthRow *)self)->unk0 != 0) {
+            delete ((GrowthRow *)self)->unk0;
+            ((GrowthRow *)self)->unk0 = 0;
         }
-        if (*(Obj68D55C **)(self + 0x20) != 0) {
-            delete *(Obj68D55C **)(self + 0x20);
-            *(Obj68D55C **)(self + 0x20) = 0;
+        if (((GrowthRow *)self)->unk20 != 0) {
+            delete ((GrowthRow *)self)->unk20;
+            ((GrowthRow *)self)->unk20 = 0;
         }
         if (flag > 0) {
             Memory_Delete(self);

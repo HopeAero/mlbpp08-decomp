@@ -532,40 +532,91 @@ static inline f32 *Vec4f_Set10612C(f32 *v, const f32 &x, const f32 &y, const f32
     return v;
 }
 
+typedef struct LookPreview {
+    /* 0000 */ u8 pad0[0xE0];
+    /* 00E0 */ u8 objE0[0x100];
+    /* 01E0 */ u8 obj1E0[0x2C0];
+    /* 04A0 */ u8 obj4A0[0x40];
+    /* 04E0 */ u8 obj4E0[0xC0];
+    /* 05A0 */ u8 obj5A0[0x660];
+    /* 0C00 */ s32 unkC00;
+    /* 0C04 */ u8 unkC04;
+    /* 0C05 */ u8 padC05[0xB];
+    /* 0C10 */ u8 objC10[0x1990];
+    /* 25A0 */ u8 obj25A0[0x2290];
+    /* 4830 */ u8 obj4830[0x2290];
+    /* 6AC0 */ void *unk6AC0;
+    /* 6AC4 */ u8 obj6AC4[0x68];
+    /* 6B2C */ u8 obj6B2C[0x6C];
+    /* 6B98 */ s32 unk6B98;
+    /* 6B9C */ s32 unk6B9C;
+    /* 6BA0 */ s32 unk6BA0;
+    /* 6BA4 */ u8 unk6BA4;
+    /* 6BA5 */ u8 pad6BA5[0x3];
+    /* 6BA8 */ s32 unk6BA8;
+    /* 6BAC */ s32 unk6BAC;
+    /* 6BB0 */ u8 *unk6BB0;
+    /* 6BB4 */ void *unk6BB4;
+    /* 6BB8 */ s16 unk6BB8;
+    /* 6BBA */ s16 unk6BBA;
+    /* 6BBC */ f32 unk6BBC;
+    /* 6BC0 */ f32 unk6BC0;
+    /* 6BC4 */ f32 unk6BC4;
+    /* 6BC8 */ f32 unk6BC8;
+    /* 6BCC */ u8 unk6BCC;
+    /* 6BCD */ u8 pad6BCD[0x3];
+    /* 6BD0 */ f32 unk6BD0;
+    /* 6BD4 */ f32 unk6BD4;
+    /* 6BD8 */ f32 unk6BD8;
+    /* 6BDC */ f32 unk6BDC;
+    /* 6BE0 */ f32 unk6BE0;
+    /* 6BE4 */ f32 unk6BE4;
+    /* 6BE8 */ f32 unk6BE8;
+    /* 6BEC */ f32 unk6BEC;
+    /* 6BF0 */ f32 unk6BF0;
+    /* 6BF4 */ f32 unk6BF4;
+    /* 6BF8 */ f32 unk6BF8;
+    /* 6BFC */ f32 unk6BFC;
+    /* 6C00 */ u8 unk6C00;
+    /* 6C01 */ u8 pad6C01[0x3];
+    /* 6C04 */ f32 unk6C04;
+    /* 6C08 */ f32 unk6C08;
+    /* 6C0C */ f32 unk6C0C;
+} LookPreview;
 /* Creates the window that shows the player while his look or his form is chosen. */
 extern "C" void *LookPreview_Create(u8 *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_19B20);
-    Scene_Init(arg0 + 0xE0);
-    Camera_Create(arg0 + 0x1E0);
-    AmbientLight_Init(arg0 + 0x4A0);
-    __construct_array(arg0 + 0x4E0, (void *)DirectionalLight_Init, (void *)DirectionalLight_Destroy, 0x60, 2);
-    BatModel_Create(arg0 + 0x5A0);
-    ModelSet_Create(arg0 + 0xC10);
-    MenuBatterModel_Create(arg0 + 0x25A0);
-    MenuBatterModel_Create(arg0 + 0x4830);
-    MenuBatterAnim_Create(arg0 + 0x6AC4);
-    MenuPitcherAnim_Create((s32 *)(arg0 + 0x6B2C));
-    *(f32 *)(arg0 + 0x6BBC) = 0.0f;
-    *(f32 *)(arg0 + 0x6BC0) = 0.0f;
-    *(f32 *)(arg0 + 0x6BC4) = 0.0f;
-    *(f32 *)(arg0 + 0x6BC8) = 0.0f;
-    *(f32 *)(arg0 + 0x6BD8) = 0.0f;
-    *(f32 *)(arg0 + 0x6BD4) = 0.0f;
-    *(f32 *)(arg0 + 0x6BD0) = 0.0f;
-    *(f32 *)(arg0 + 0x6BDC) = 1.0f;
-    *(f32 *)(arg0 + 0x6BE8) = 0.0f;
-    *(f32 *)(arg0 + 0x6BE4) = 0.0f;
-    *(f32 *)(arg0 + 0x6BE0) = 0.0f;
-    *(f32 *)(arg0 + 0x6BEC) = 1.0f;
-    *(u8 *)(arg0 + 0x6C00) = 0;
-    *(f32 *)(arg0 + 0x6C0C) = 0.0f;
-    *(u8 *)(arg0 + 0x6BA4) = 0;
-    *(u8 *)(arg0 + 0x6BCC) = 0;
-    *(s32 *)(arg0 + 0x6B98) = 0;
-    *(s32 *)(arg0 + 0x6B9C) = 0;
-    *(s32 *)(arg0 + 0x6AC0) = 0;
-    *(u8 *)(arg0 + 0xC04) = 0;
+    Scene_Init(((LookPreview *)arg0)->objE0);
+    Camera_Create(((LookPreview *)arg0)->obj1E0);
+    AmbientLight_Init(((LookPreview *)arg0)->obj4A0);
+    __construct_array(((LookPreview *)arg0)->obj4E0, (void *)DirectionalLight_Init, (void *)DirectionalLight_Destroy, 0x60, 2);
+    BatModel_Create(((LookPreview *)arg0)->obj5A0);
+    ModelSet_Create(((LookPreview *)arg0)->objC10);
+    MenuBatterModel_Create(((LookPreview *)arg0)->obj25A0);
+    MenuBatterModel_Create(((LookPreview *)arg0)->obj4830);
+    MenuBatterAnim_Create(((LookPreview *)arg0)->obj6AC4);
+    MenuPitcherAnim_Create((s32 *)(((LookPreview *)arg0)->obj6B2C));
+    ((LookPreview *)arg0)->unk6BBC = 0.0f;
+    ((LookPreview *)arg0)->unk6BC0 = 0.0f;
+    ((LookPreview *)arg0)->unk6BC4 = 0.0f;
+    ((LookPreview *)arg0)->unk6BC8 = 0.0f;
+    ((LookPreview *)arg0)->unk6BD8 = 0.0f;
+    ((LookPreview *)arg0)->unk6BD4 = 0.0f;
+    ((LookPreview *)arg0)->unk6BD0 = 0.0f;
+    ((LookPreview *)arg0)->unk6BDC = 1.0f;
+    ((LookPreview *)arg0)->unk6BE8 = 0.0f;
+    ((LookPreview *)arg0)->unk6BE4 = 0.0f;
+    ((LookPreview *)arg0)->unk6BE0 = 0.0f;
+    ((LookPreview *)arg0)->unk6BEC = 1.0f;
+    ((LookPreview *)arg0)->unk6C00 = 0;
+    ((LookPreview *)arg0)->unk6C0C = 0.0f;
+    ((LookPreview *)arg0)->unk6BA4 = 0;
+    ((LookPreview *)arg0)->unk6BCC = 0;
+    ((LookPreview *)arg0)->unk6B98 = 0;
+    ((LookPreview *)arg0)->unk6B9C = 0;
+    *(s32 *)((u8 *)&((LookPreview *)arg0)->unk6AC0) = 0;
+    ((LookPreview *)arg0)->unkC04 = 0;
     return arg0;
 }
 
@@ -589,16 +640,16 @@ extern "C" void *LookPreview_Destroy(void *arg0, s32 arg1) {
             MotionFiles_Get();
             MotionFiles_ReleaseMemory();
         }
-        MenuPitcherAnim_Destroy((u8 *)arg0 + 0x6B2C, -1);
-        MenuBatterAnim_Destroy((u8 *)arg0 + 0x6AC4, -1);
-        MenuBatterModel_Destroy((u8 *)arg0 + 0x4830, -1);
-        MenuBatterModel_Destroy((u8 *)arg0 + 0x25A0, -1);
-        ModelSet_Destroy((u8 *)arg0 + 0xC10, -1);
-        BatModel_Destroy((u8 *)arg0 + 0x5A0, -1);
-        __destroy_arr((u8 *)arg0 + 0x4E0, (void *)DirectionalLight_Destroy, 0x60, 2);
-        AmbientLight_Destroy((u8 *)arg0 + 0x4A0, -1);
-        Camera_Destroy((u8 *)arg0 + 0x1E0, -1);
-        Scene_Destroy((u8 *)arg0 + 0xE0, -1);
+        MenuPitcherAnim_Destroy(((LookPreview *)arg0)->obj6B2C, -1);
+        MenuBatterAnim_Destroy(((LookPreview *)arg0)->obj6AC4, -1);
+        MenuBatterModel_Destroy(((LookPreview *)arg0)->obj4830, -1);
+        MenuBatterModel_Destroy(((LookPreview *)arg0)->obj25A0, -1);
+        ModelSet_Destroy(((LookPreview *)arg0)->objC10, -1);
+        BatModel_Destroy(((LookPreview *)arg0)->obj5A0, -1);
+        __destroy_arr(((LookPreview *)arg0)->obj4E0, (void *)DirectionalLight_Destroy, 0x60, 2);
+        AmbientLight_Destroy(((LookPreview *)arg0)->obj4A0, -1);
+        Camera_Destroy(((LookPreview *)arg0)->obj1E0, -1);
+        Scene_Destroy(((LookPreview *)arg0)->objE0, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -628,25 +679,25 @@ extern "C" void LookPreview_Attach(u8 *arg0, void *arg1_, void *arg2_, s32 arg3)
     V4_1069A0 a __attribute__((aligned(16)));
     V4_1069A0 b __attribute__((aligned(16)));
     V4_1069A0 c __attribute__((aligned(16)));
-    *(s32 *)(arg0 + 0x6BB0) = arg2;
-    *(s32 *)(arg0 + 0x6BA0) = arg3;
-    *(s32 *)(arg0 + 0x6BB4) = arg1;
+    *(s32 *)((u8 *)&((LookPreview *)arg0)->unk6BB0) = arg2;
+    ((LookPreview *)arg0)->unk6BA0 = arg3;
+    *(s32 *)((u8 *)&((LookPreview *)arg0)->unk6BB4) = arg1;
     Screen_AttachNode(arg0, (void *)arg1);
     ((void (*)(void *, s32))Pane_SetRoot)(arg0, 0);
-    Screen_AttachNode(arg0 + 0xE0, (void *)arg0);
-    *(f32 *)(arg0 + 0x6BD0) = 0.0f;
-    *(f32 *)(arg0 + 0x6BD4) = 7.25f;
-    *(f32 *)(arg0 + 0x6BD8) = 0.0f;
-    *(f32 *)(arg0 + 0x6BE0) = -5.0f;
-    *(f32 *)(arg0 + 0x6BE4) = 30.0f;
-    *(f32 *)(arg0 + 0x6BE8) = 0.0f;
-    *(f32 *)(arg0 + 0x6BF0) = 75.0f;
-    Screen_AttachNode(arg0 + 0x1E0, (void *)((arg0 + 0xE0)));
-    Camera_SetMode(arg0 + 0x1E0, 1);
-    Camera_SetEye(arg0 + 0x1E0, (f32 *)Set1069A0(&a, 15.0f, 15.0f, 75.0f, 1.0f));
-    Camera_SetTarget(arg0 + 0x1E0, (f32 *)Set1069A0(&b, 0.0f, 7.25f, 0.0f, 1.0f));
-    Camera_SetUp(arg0 + 0x1E0, (f32 *)Set1069A0(&c, 0.0f, 1.0f, 0.0f, 1.0f));
-    Camera_SetFov(arg0 + 0x1E0, 0.38397247f);
+    Screen_AttachNode(((LookPreview *)arg0)->objE0, (void *)arg0);
+    ((LookPreview *)arg0)->unk6BD0 = 0.0f;
+    ((LookPreview *)arg0)->unk6BD4 = 7.25f;
+    ((LookPreview *)arg0)->unk6BD8 = 0.0f;
+    ((LookPreview *)arg0)->unk6BE0 = -5.0f;
+    ((LookPreview *)arg0)->unk6BE4 = 30.0f;
+    ((LookPreview *)arg0)->unk6BE8 = 0.0f;
+    ((LookPreview *)arg0)->unk6BF0 = 75.0f;
+    Screen_AttachNode(((LookPreview *)arg0)->obj1E0, (void *)((((LookPreview *)arg0)->objE0)));
+    Camera_SetMode(((LookPreview *)arg0)->obj1E0, 1);
+    Camera_SetEye(((LookPreview *)arg0)->obj1E0, (f32 *)Set1069A0(&a, 15.0f, 15.0f, 75.0f, 1.0f));
+    Camera_SetTarget(((LookPreview *)arg0)->obj1E0, (f32 *)Set1069A0(&b, 0.0f, 7.25f, 0.0f, 1.0f));
+    Camera_SetUp(((LookPreview *)arg0)->obj1E0, (f32 *)Set1069A0(&c, 0.0f, 1.0f, 0.0f, 1.0f));
+    Camera_SetFov(((LookPreview *)arg0)->obj1E0, 0.38397247f);
 }
 #pragma cplusplus reset
 #pragma opt_optimizecontrolflow off
@@ -712,21 +763,21 @@ extern "C" void LookPreview_BuildModel(u8 *self) {
     V4_1069A0 b __attribute__((aligned(16)));
     V4_1069A0 c __attribute__((aligned(16)));
     m = (u8 *)FileData_GetAddress(FILE_PWM_light_desc, 0x40000020);
-    Screen_AttachNode(self + 0x4a0, (void *)((self + 0xe0)));
-    Node_SetColor(self + 0x4a0, Set1069A0(&a, *(f32 *)(m + 0xc34), *(f32 *)(m + 0xc38), *(f32 *)(m + 0xc3c), 1.0f));
+    Screen_AttachNode(((LookPreview *)self)->obj4A0, (void *)((((LookPreview *)self)->objE0)));
+    Node_SetColor(((LookPreview *)self)->obj4A0, Set1069A0(&a, *(f32 *)(m + 0xc34), *(f32 *)(m + 0xc38), *(f32 *)(m + 0xc3c), 1.0f));
     for (i = 0; i < 2; i++) {
-        Screen_AttachNode(&((H106264 *)self)->it[i], (void *)((self + 0xe0)));
+        Screen_AttachNode(&((H106264 *)self)->it[i], (void *)((((LookPreview *)self)->objE0)));
         Node_SetColor(&((H106264 *)self)->it[i], Set1069A0(&b, *(f32 *)(m + 0xc40), *(f32 *)(m + 0xc44), *(f32 *)(m + 0xc48), 1.0f));
         Vec4_Set(((u8 *)&((H106264 *)self)->it[i]) + 0x40, *(f32 *)(m + 0xc4c), *(f32 *)(m + 0xc50), *(f32 *)(m + 0xc54), 1.0f);
         Vec_NormalizeSelf(((u8 *)&((H106264 *)self)->it[i]) + 0x40);
     }
-    ModelSet_Init(self + 0xc10, self + 0xe0, 0);
+    ModelSet_Init(((LookPreview *)self)->objC10, ((LookPreview *)self)->objE0, 0);
     if (S32(0x6ba0) == 0) {
-        OB = self + 0x25a0;
-        ((C106264 *)(self + 0x25a0))->f58(self + 0xc10);
-        Model_SetFieldRole(self + 0x25a0, 1);
-        if (D(0x70) == 1) MenuBatterModel_SetSide(self + 0x25a0, 1);
-        else MenuBatterModel_SetSide(self + 0x25a0, 0);
+        OB = ((LookPreview *)self)->obj25A0;
+        ((C106264 *)(((LookPreview *)self)->obj25A0))->f58(((LookPreview *)self)->objC10);
+        Model_SetFieldRole(((LookPreview *)self)->obj25A0, 1);
+        if (D(0x70) == 1) MenuBatterModel_SetSide(((LookPreview *)self)->obj25A0, 1);
+        else MenuBatterModel_SetSide(((LookPreview *)self)->obj25A0, 0);
         {
             s32 hand = D(0x57);
             S32(0xc00) = hand;
@@ -736,11 +787,11 @@ extern "C" void LookPreview_BuildModel(u8 *self) {
             U8(0x6bcc) = 1;
         }
     } else {
-        OB = self + 0x4830;
-        ((C106264 *)(self + 0x4830))->f58(self + 0xc10);
-        Model_SetFieldRole(self + 0x4830, 2);
-        if (D(0x6f) == 1) MenuBatterModel_SetSide(self + 0x4830, 1);
-        else MenuBatterModel_SetSide(self + 0x4830, 0);
+        OB = ((LookPreview *)self)->obj4830;
+        ((C106264 *)(((LookPreview *)self)->obj4830))->f58(((LookPreview *)self)->objC10);
+        Model_SetFieldRole(((LookPreview *)self)->obj4830, 2);
+        if (D(0x6f) == 1) MenuBatterModel_SetSide(((LookPreview *)self)->obj4830, 1);
+        else MenuBatterModel_SetSide(((LookPreview *)self)->obj4830, 0);
     }
     Model_SetLoadsOwnFiles(OB, 1);
     Model_SetPosition(OB, Set1069A0(&c, 0.0f, 0.0f, 0.0f, 1.0f));
@@ -802,17 +853,17 @@ extern "C" void LookPreview_BuildModel(u8 *self) {
             u8 *o = OB;
             m = (u8 *)S32(0x6ba8);
             if (o) {
-                MenuBatterAnim_SetModel(self + 0x6ac4, o);
+                MenuBatterAnim_SetModel(((LookPreview *)self)->obj6AC4, o);
                 if (D(0x70) == 1) {
-                    Anim_SetMoverMirrored((s32 *)(self + 0x6ac4), 1);
-                    MenuBatterModel_SetSide(self + 0x25a0, 1);
+                    Anim_SetMoverMirrored((s32 *)(((LookPreview *)self)->obj6AC4), 1);
+                    MenuBatterModel_SetSide(((LookPreview *)self)->obj25A0, 1);
                 } else {
-                    Anim_SetMoverMirrored((s32 *)(self + 0x6ac4), 0);
-                    MenuBatterModel_SetSide(self + 0x25a0, 0);
+                    Anim_SetMoverMirrored((s32 *)(((LookPreview *)self)->obj6AC4), 0);
+                    MenuBatterModel_SetSide(((LookPreview *)self)->obj25A0, 0);
                 }
-                ((C106264 *)(self + 0x5a0))->f10(0);
-                MenuBatterAnim_SetForm(self + 0x6ac4, (s32)m, 0);
-                MenuBatterAnim_StartDemo(self + 0x6ac4);
+                ((C106264 *)(((LookPreview *)self)->obj5A0))->f10(0);
+                MenuBatterAnim_SetForm(((LookPreview *)self)->obj6AC4, (s32)m, 0);
+                MenuBatterAnim_StartDemo(((LookPreview *)self)->obj6AC4);
                 MenuBatterModel_SetBatType(OB, S32(0xc00));
             }
             U8(0x6ba4) = 1;
@@ -821,16 +872,16 @@ extern "C" void LookPreview_BuildModel(u8 *self) {
             u8 *o = OB;
             m = (u8 *)S32(0x6bac);
             if (o) {
-                MenuPitcherAnim_SetModel(self + 0x6b2c, o);
+                MenuPitcherAnim_SetModel(((LookPreview *)self)->obj6B2C, o);
                 if (D(0x6f) == 1) {
-                    Anim_SetMoverMirrored((s32 *)(self + 0x6b2c), 1);
-                    MenuBatterModel_SetSide(self + 0x4830, 1);
+                    Anim_SetMoverMirrored((s32 *)(((LookPreview *)self)->obj6B2C), 1);
+                    MenuBatterModel_SetSide(((LookPreview *)self)->obj4830, 1);
                 } else {
-                    Anim_SetMoverMirrored((s32 *)(self + 0x6b2c), 0);
-                    MenuBatterModel_SetSide(self + 0x4830, 0);
+                    Anim_SetMoverMirrored((s32 *)(((LookPreview *)self)->obj6B2C), 0);
+                    MenuBatterModel_SetSide(((LookPreview *)self)->obj4830, 0);
                 }
-                MenuPitcherAnim_SetForm(self + 0x6b2c, (s32)m, 0);
-                MenuPitcherAnim_StartDemo(self + 0x6b2c);
+                MenuPitcherAnim_SetForm(((LookPreview *)self)->obj6B2C, (s32)m, 0);
+                MenuPitcherAnim_StartDemo(((LookPreview *)self)->obj6B2C);
             }
             U8(0x6ba4) = 1;
             S32(0x6bac) = (s32)m;
@@ -851,26 +902,26 @@ extern "C" s32 Model_IsUniformSet(void *);
 extern "C" void LookPreview_PlaceHeldBat(u8 *);
 /* Waits until the player's face, uniform and form are loaded and then shows him. */
 extern "C" void LookPreview_WaitReady(u8 *arg0) {
-    if (Model_IsFaceSet(*(void **)(arg0 + 0x6AC0)) != 0 && Model_IsUniformSet(*(void **)(arg0 + 0x6AC0)) != 0) {
+    if (Model_IsFaceSet(((LookPreview *)arg0)->unk6AC0) != 0 && Model_IsUniformSet(((LookPreview *)arg0)->unk6AC0) != 0) {
         if (arg0[0x6BA4] != 0) {
-            if (*(s32 *)(arg0 + 0x6BA0) == 0) {
-                MenuBatterAnim_Update((Unk11AA64 *)(arg0 + 0x6AC4));
+            if (((LookPreview *)arg0)->unk6BA0 == 0) {
+                MenuBatterAnim_Update((Unk11AA64 *)(((LookPreview *)arg0)->obj6AC4));
                 if (((s32 (*)(u8 *))MenuBatterAnim_IsLoaded)(arg0 + 0x6AC4) != 0) {
-                    *(s32 *)(arg0 + 0x6B98) = 4;
+                    ((LookPreview *)arg0)->unk6B98 = 4;
                 }
-            } else if (*(s32 *)(arg0 + 0x6BA0) == 1) {
-                MenuPitcherAnim_Update((Unk11E548 *)(arg0 + 0x6B2C));
+            } else if (((LookPreview *)arg0)->unk6BA0 == 1) {
+                MenuPitcherAnim_Update((Unk11E548 *)(((LookPreview *)arg0)->obj6B2C));
                 if (((s32 (*)(u8 *))MenuPitcherAnim_IsLoaded)(arg0 + 0x6B2C) != 0) {
-                    *(s32 *)(arg0 + 0x6B98) = 4;
+                    ((LookPreview *)arg0)->unk6B98 = 4;
                 }
             }
         } else {
-            *(s32 *)(arg0 + 0x6B98) = 4;
+            ((LookPreview *)arg0)->unk6B98 = 4;
         }
     }
-    if (*(s32 *)(arg0 + 0x6B98) == 4) {
+    if (((LookPreview *)arg0)->unk6B98 == 4) {
         arg0[0xC04] = 1;
-        (*(V1073A4 **)(arg0 + 0x6AC0))->vf10(1);
+        (((V1073A4 *)((LookPreview *)arg0)->unk6AC0))->vf10(1);
         if (arg0[0x6BA4] == 0) {
             LookPreview_PlaceHeldBat(arg0);
         }
@@ -891,45 +942,45 @@ extern "C" void LookPreview_UpdateView(u8 *self) {
     f32 sx = (f32)Layout_GetWidth() / (f32)w;
     w = Engine_GetGraphics()->height;
     f32 sy = (f32)Layout_GetHeight() / (f32)w;
-    f32 x = (f32)*(s16 *)(self + 0x6BB8) + Pane_GetWorldX(*(void **)(self + 0x6BB4));
-    f32 y = (f32)*(s16 *)(self + 0x6BBA) + Pane_GetWorldY(*(void **)(self + 0x6BB4));
+    f32 x = (f32)((LookPreview *)self)->unk6BB8 + Pane_GetWorldX(((LookPreview *)self)->unk6BB4);
+    f32 y = (f32)((LookPreview *)self)->unk6BBA + Pane_GetWorldY(((LookPreview *)self)->unk6BB4);
     x *= sx;
     y *= sy;
-    Camera_SetOffset(self + 0x1E0, x, y);
+    Camera_SetOffset(((LookPreview *)self)->obj1E0, x, y);
     V4_1069A0 pos __attribute__((aligned(16)));
     pos.x = 0.0f;
     pos.y = 0.0f;
     pos.z = 0.0f;
     pos.w = 0.0f;
-    pos.x = *(f32 *)(self + 0x6BBC) + Pane_GetWorldX(*(void **)(self + 0x6BB4));
-    pos.z = *(f32 *)(self + 0x6BC4) + Pane_GetWorldX(*(void **)(self + 0x6BB4));
-    pos.y = *(f32 *)(self + 0x6BC0) + Pane_GetWorldY(*(void **)(self + 0x6BB4));
-    pos.w = *(f32 *)(self + 0x6BC8) + Pane_GetWorldY(*(void **)(self + 0x6BB4));
+    pos.x = ((LookPreview *)self)->unk6BBC + Pane_GetWorldX(((LookPreview *)self)->unk6BB4);
+    pos.z = ((LookPreview *)self)->unk6BC4 + Pane_GetWorldX(((LookPreview *)self)->unk6BB4);
+    pos.y = ((LookPreview *)self)->unk6BC0 + Pane_GetWorldY(((LookPreview *)self)->unk6BB4);
+    pos.w = ((LookPreview *)self)->unk6BC8 + Pane_GetWorldY(((LookPreview *)self)->unk6BB4);
     Pane_SetRect(self, &pos);
     if (self[0x6C00] != 0) {
         V3_1069A0 d __attribute__((aligned(16)));
-        d.x = (*(f32 *)(self + 0x6BF4) - *(f32 *)(self + 0x6BD4)) / 16.0f;
-        d.y = (*(f32 *)(self + 0x6BF8) - *(f32 *)(self + 0x6BE4)) / 16.0f;
-        d.z = (*(f32 *)(self + 0x6BFC) - *(f32 *)(self + 0x6BF0)) / 16.0f;
-        *(f32 *)(self + 0x6BD4) += d.x;
-        *(f32 *)(self + 0x6BE4) += d.y;
-        *(f32 *)(self + 0x6BF0) += d.z;
+        d.x = (((LookPreview *)self)->unk6BF4 - ((LookPreview *)self)->unk6BD4) / 16.0f;
+        d.y = (((LookPreview *)self)->unk6BF8 - ((LookPreview *)self)->unk6BE4) / 16.0f;
+        d.z = (((LookPreview *)self)->unk6BFC - ((LookPreview *)self)->unk6BF0) / 16.0f;
+        ((LookPreview *)self)->unk6BD4 += d.x;
+        ((LookPreview *)self)->unk6BE4 += d.y;
+        ((LookPreview *)self)->unk6BF0 += d.z;
         if (d.x < 0.1f && d.x > -0.1f && d.y < 0.1f && d.y > -0.1f && d.z < 0.1f && d.z > -0.1f) {
             self[0x6C00] = 0;
         }
-    } else if (0.0f != *(f32 *)(self + 0x6C0C)) {
-        *(f32 *)(self + 0x6BE4) += *(f32 *)(self + 0x6C0C);
-        if (*(f32 *)(self + 0x6C0C) > 0.0f) {
-            if (*(f32 *)(self + 0x6BE4) > *(f32 *)(self + 0x6C08)) {
-                *(f32 *)(self + 0x6BE4) = *(f32 *)(self + 0x6C08);
-                *(f32 *)(self + 0x6C0C) = -*(f32 *)(self + 0x6C0C);
+    } else if (0.0f != ((LookPreview *)self)->unk6C0C) {
+        ((LookPreview *)self)->unk6BE4 += ((LookPreview *)self)->unk6C0C;
+        if (((LookPreview *)self)->unk6C0C > 0.0f) {
+            if (((LookPreview *)self)->unk6BE4 > ((LookPreview *)self)->unk6C08) {
+                ((LookPreview *)self)->unk6BE4 = ((LookPreview *)self)->unk6C08;
+                ((LookPreview *)self)->unk6C0C = -((LookPreview *)self)->unk6C0C;
             }
-        } else if (*(f32 *)(self + 0x6BE4) < *(f32 *)(self + 0x6C04)) {
-            *(f32 *)(self + 0x6BE4) = *(f32 *)(self + 0x6C04);
-            *(f32 *)(self + 0x6C0C) = -*(f32 *)(self + 0x6C0C);
+        } else if (((LookPreview *)self)->unk6BE4 < ((LookPreview *)self)->unk6C04) {
+            ((LookPreview *)self)->unk6BE4 = ((LookPreview *)self)->unk6C04;
+            ((LookPreview *)self)->unk6C0C = -((LookPreview *)self)->unk6C0C;
         }
     }
-    f32 a = *(f32 *)(self + 0x6BE4);
+    f32 a = ((LookPreview *)self)->unk6BE4;
     while (a < -180.0f) {
         a += 360.0f;
     }
@@ -940,34 +991,34 @@ extern "C" void LookPreview_UpdateView(u8 *self) {
     V4_1069A0 r __attribute__((aligned(16)));
     V4_1069A0 t __attribute__((aligned(16)));
     Mtx_SetIdentity(&m);
-    Mtx_SetTranslationXYZ(&m, 0.0f, 0.0f, *(f32 *)(self + 0x6BF0));
-    Mtx_RotateXYZVec(&m, Set1069A0(&r, 3.14159274f * *(f32 *)(self + 0x6BE0) / 180.0f, 3.14159274f * a / 180.0f, 3.14159274f * *(f32 *)(self + 0x6BE8) / 180.0f, 1.0f));
+    Mtx_SetTranslationXYZ(&m, 0.0f, 0.0f, ((LookPreview *)self)->unk6BF0);
+    Mtx_RotateXYZVec(&m, Set1069A0(&r, 3.14159274f * ((LookPreview *)self)->unk6BE0 / 180.0f, 3.14159274f * a / 180.0f, 3.14159274f * ((LookPreview *)self)->unk6BE8 / 180.0f, 1.0f));
     Mtx_GetTranslation(&t, &m);
-    Camera_SetEye(self + 0x1E0, (f32 *)&t);
-    Camera_SetTarget(self + 0x1E0, (f32 *)(self + 0x6BD0));
+    Camera_SetEye(((LookPreview *)self)->obj1E0, (f32 *)&t);
+    Camera_SetTarget(((LookPreview *)self)->obj1E0, (f32 *)((u8 *)&((LookPreview *)self)->unk6BD0));
     if (self[0x6BA4] != 0) {
-        switch (*(s32 *)(self + 0x6BA0)) {
+        switch (((LookPreview *)self)->unk6BA0) {
         case 0:
-            MenuBatterAnim_Update((Unk11AA64 *)(self + 0x6AC4));
-            if (MenuBatterAnim_IsDemoOver(self + 0x6AC4) != 0) {
-                if ((*(u8 **)(self + 0x6BB0))[0x70] == 2) {
-                    if (Anim_IsMoverMirrored(self + 0x6AC4) == 0) {
-                        Anim_SetMoverMirrored((s32 *)(self + 0x6AC4), 1);
-                        MenuBatterModel_SetSide(self + 0x25A0, 1);
+            MenuBatterAnim_Update((Unk11AA64 *)(((LookPreview *)self)->obj6AC4));
+            if (MenuBatterAnim_IsDemoOver(((LookPreview *)self)->obj6AC4) != 0) {
+                if ((((LookPreview *)self)->unk6BB0)[0x70] == 2) {
+                    if (Anim_IsMoverMirrored(((LookPreview *)self)->obj6AC4) == 0) {
+                        Anim_SetMoverMirrored((s32 *)(((LookPreview *)self)->obj6AC4), 1);
+                        MenuBatterModel_SetSide(((LookPreview *)self)->obj25A0, 1);
                     } else {
-                        Anim_SetMoverMirrored((s32 *)(self + 0x6AC4), 0);
-                        MenuBatterModel_SetSide(self + 0x25A0, 0);
+                        Anim_SetMoverMirrored((s32 *)(((LookPreview *)self)->obj6AC4), 0);
+                        MenuBatterModel_SetSide(((LookPreview *)self)->obj25A0, 0);
                     }
-                    MenuBatterAnim_RepeatOtherSide(self + 0x6AC4);
+                    MenuBatterAnim_RepeatOtherSide(((LookPreview *)self)->obj6AC4);
                 } else {
-                    MenuBatterAnim_RepeatFromStance(self + 0x6AC4);
+                    MenuBatterAnim_RepeatFromStance(((LookPreview *)self)->obj6AC4);
                 }
             }
             break;
         case 1:
-            MenuPitcherAnim_Update((Unk11E548 *)(self + 0x6B2C));
-            if (MenuPitcherAnim_IsDemoOver(self + 0x6B2C) != 0) {
-                MenuPitcherAnim_StartDemo(self + 0x6B2C);
+            MenuPitcherAnim_Update((Unk11E548 *)(((LookPreview *)self)->obj6B2C));
+            if (MenuPitcherAnim_IsDemoOver(((LookPreview *)self)->obj6B2C) != 0) {
+                MenuPitcherAnim_StartDemo(((LookPreview *)self)->obj6B2C);
             }
             break;
         }
@@ -984,25 +1035,25 @@ extern "C" void LookPreview_WaitReady(u8 *);
 extern "C" void LookPreview_UpdateView(u8 *);
 /* One frame of the window of the player: loads, builds, waits and shows. */
 extern "C" void LookPreview_Update(u8 *arg0) {
-    switch (*(s32 *)(arg0 + 0x6B98)) {
+    switch (((LookPreview *)arg0)->unk6B98) {
     case 0:
         ModelFiles_CreateMemory(ModelFiles_Get(), 2, 4);
         MotionFiles_CreateMemory(MotionFiles_Get(), 0, 1, 4);
-        *(s32 *)(arg0 + 0x6B98) = 1;
+        ((LookPreview *)arg0)->unk6B98 = 1;
         break;
     case 1:
-        switch (*(s32 *)(arg0 + 0x6B9C)) {
+        switch (((LookPreview *)arg0)->unk6B9C) {
         case 0:
             Model_LoadFiles(ModelFiles_Get(), 3);
-            *(s32 *)(arg0 + 0x6B9C) = 1;
+            ((LookPreview *)arg0)->unk6B9C = 1;
             break;
         case 1:
             if (ModelFiles_IsListReady(ModelFiles_Get(), 3) != 0) {
-                *(s32 *)(arg0 + 0x6B9C) = 2;
+                ((LookPreview *)arg0)->unk6B9C = 2;
             }
             break;
         case 2:
-            *(s32 *)(arg0 + 0x6B98) = 2;
+            ((LookPreview *)arg0)->unk6B98 = 2;
             break;
         }
         break;
@@ -1027,20 +1078,20 @@ extern "C" void LookPreview_SetCenter(u8 *self, s32 x, s32 y) {
     v.y = 0.0f;
     v.z = 0.0f;
     v.w = 0.0f;
-    v = *((V106EF4 *(*)(void *))Camera_GetScissor)(self + 0x1E0);
-    *(s16 *)(self + 0x6BB8) = (s32)((x - Pane_GetWorldX(*(void **)(self + 0x6BB4))) - (v.z - v.x) / 2.0f);
-    *(s16 *)(self + 0x6BBA) = (s32)((y - Pane_GetWorldY(*(void **)(self + 0x6BB4))) - (v.w - v.y) / 2.0f);
+    v = *((V106EF4 *(*)(void *))Camera_GetScissor)(((LookPreview *)self)->obj1E0);
+    ((LookPreview *)self)->unk6BB8 = (s32)((x - Pane_GetWorldX(((LookPreview *)self)->unk6BB4)) - (v.z - v.x) / 2.0f);
+    ((LookPreview *)self)->unk6BBA = (s32)((y - Pane_GetWorldY(((LookPreview *)self)->unk6BB4)) - (v.w - v.y) / 2.0f);
 }
 #pragma fp_contract reset
 
 /* Sets the rectangle outside which the player is not drawn. */
 extern "C" void LookPreview_SetClip(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    f32 *rect = (f32 *)(arg0 + 0x6BBC);
+    f32 *rect = (f32 *)((u8 *)&((LookPreview *)arg0)->unk6BBC);
 
-    rect[0] = (f32)arg1 - Pane_GetWorldX(*(void **)(arg0 + 0x6BB4));
-    rect[2] = (f32)arg3 - Pane_GetWorldX(*(void **)(arg0 + 0x6BB4));
-    rect[1] = (f32)arg2 - Pane_GetWorldY(*(void **)(arg0 + 0x6BB4));
-    rect[3] = (f32)arg4 - Pane_GetWorldY(*(void **)(arg0 + 0x6BB4));
+    rect[0] = (f32)arg1 - Pane_GetWorldX(((LookPreview *)arg0)->unk6BB4);
+    rect[2] = (f32)arg3 - Pane_GetWorldX(((LookPreview *)arg0)->unk6BB4);
+    rect[1] = (f32)arg2 - Pane_GetWorldY(((LookPreview *)arg0)->unk6BB4);
+    rect[3] = (f32)arg4 - Pane_GetWorldY(((LookPreview *)arg0)->unk6BB4);
     Pane_SetClipping(arg0, 1);
 }
 
@@ -1048,7 +1099,7 @@ extern "C" void LookPreview_SetClip(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 
 extern "C" void LookPreview_ShowPart(u8 *arg0, s32 arg1) {
     f32 y, radius, center, x;
 
-    if ((*(u8 **)(arg0 + 0x6BB0))[0x6F] != 0) {
+    if ((((LookPreview *)arg0)->unk6BB0)[0x6F] != 0) {
         if (arg1 == 7) {
             arg1 = 8;
         } else if (arg1 == 8) {
@@ -1059,13 +1110,13 @@ extern "C" void LookPreview_ShowPart(u8 *arg0, s32 arg1) {
     radius = views_EED0[arg1][3];
     center = views_EED0[arg1][2];
     x = views_EED0[arg1][0];
-    *(f32 *)(arg0 + 0x6BFC) = y;
-    *(f32 *)(arg0 + 0x6BF4) = x;
-    *(f32 *)(arg0 + 0x6BF8) = center;
+    ((LookPreview *)arg0)->unk6BFC = y;
+    ((LookPreview *)arg0)->unk6BF4 = x;
+    ((LookPreview *)arg0)->unk6BF8 = center;
     arg0[0x6C00] = 1;
-    *(f32 *)(arg0 + 0x6C0C) = radius / 90.0f;
-    *(f32 *)(arg0 + 0x6C04) = center - radius;
-    *(f32 *)(arg0 + 0x6C08) = center + radius;
+    ((LookPreview *)arg0)->unk6C0C = radius / 90.0f;
+    ((LookPreview *)arg0)->unk6C04 = center - radius;
+    ((LookPreview *)arg0)->unk6C08 = center + radius;
 }
 
 /* Chooses the bat the player shows in his hand. */
@@ -1089,18 +1140,18 @@ extern "C" void LookPreview_PlaceHeldBat(u8 *self) {
         Mtx1069A0 m __attribute__((aligned(16)));
         V4_1069A0 pos __attribute__((aligned(16)));
         V4_1069A0 v __attribute__((aligned(16)));
-        BatModel_Attach(self + 0x5A0, (s32)ModelSet_GetPreviewBatLayer(self + 0xC10), (s32)ModelSet_GetShadowLayer(self + 0xC10), 0);
-        BatModel_SetType(self + 0x5A0, self[0x6BCD]);
-        if ((*(u8 **)(self + 0x6BB0))[0x6F] == 1) {
-            BatModel_SetSide(self + 0x5A0, 1);
+        BatModel_Attach(((LookPreview *)self)->obj5A0, (s32)ModelSet_GetPreviewBatLayer(((LookPreview *)self)->objC10), (s32)ModelSet_GetShadowLayer(((LookPreview *)self)->objC10), 0);
+        BatModel_SetType(((LookPreview *)self)->obj5A0, self[0x6BCD]);
+        if ((((LookPreview *)self)->unk6BB0)[0x6F] == 1) {
+            BatModel_SetSide(((LookPreview *)self)->obj5A0, 1);
             bone = 0x10;
         } else {
-            BatModel_SetSide(self + 0x5A0, 0);
+            BatModel_SetSide(((LookPreview *)self)->obj5A0, 0);
             bone = 0xB;
         }
         pos.x = pos.y = pos.z = 0.0f;
         pos.w = 1.0f;
-        m = Model_GetBoneTransform(*(void **)(self + 0x6AC0), bone);
+        m = Model_GetBoneTransform(((LookPreview *)self)->unk6AC0, bone);
         Mtx_MakeRotationX(&rot, -1.3962635f);
         m = Mtx_Concat3(&rot, &m);
         Mtx_GetTranslation(&v, &m);
@@ -1108,7 +1159,7 @@ extern "C" void LookPreview_PlaceHeldBat(u8 *self) {
         pos.y += 3.0f;
         pos.z += 3.0f;
         Mtx_SetTranslation(&m, &pos);
-        BatModel_SetTransform(self + 0x5A0, &m);
+        BatModel_SetTransform(((LookPreview *)self)->obj5A0, &m);
         self[0x6BCC] = 0;
     }
 }
@@ -1116,49 +1167,49 @@ extern "C" void LookPreview_PlaceHeldBat(u8 *self) {
 
 /* Shows a batting form on the player of the window. */
 extern "C" void LookPreview_ShowBattingForm(u8 *arg0, u32 arg1) {
-    void *p = *(void **)(arg0 + 0x6AC0);
+    void *p = ((LookPreview *)arg0)->unk6AC0;
     if (p != 0) {
-        MenuBatterAnim_SetModel(arg0 + 0x6AC4, p);
-        if ((*(u8 **)(arg0 + 0x6BB0))[0x70] == 1) {
+        MenuBatterAnim_SetModel(((LookPreview *)arg0)->obj6AC4, p);
+        if ((((LookPreview *)arg0)->unk6BB0)[0x70] == 1) {
             Anim_SetMoverMirrored((s32 *)(arg0 + 0x6AC4), 1);
-            MenuBatterModel_SetSide(arg0 + 0x25A0, 1);
+            MenuBatterModel_SetSide(((LookPreview *)arg0)->obj25A0, 1);
         } else {
             Anim_SetMoverMirrored((s32 *)(arg0 + 0x6AC4), 0);
-            MenuBatterModel_SetSide(arg0 + 0x25A0, 0);
+            MenuBatterModel_SetSide(((LookPreview *)arg0)->obj25A0, 0);
         }
-        ((V1073A4 *)(arg0 + 0x5A0))->vf10(0);
+        ((V1073A4 *)(((LookPreview *)arg0)->obj5A0))->vf10(0);
         MenuBatterAnim_SetForm(arg0 + 0x6AC4, arg1, 0);
         MenuBatterAnim_StartDemo(arg0 + 0x6AC4);
-        MenuBatterModel_SetBatType(*(void **)(arg0 + 0x6AC0), *(s32 *)(arg0 + 0xC00));
+        MenuBatterModel_SetBatType(((LookPreview *)arg0)->unk6AC0, ((LookPreview *)arg0)->unkC00);
     }
     arg0[0x6BA4] = 1;
-    *(s32 *)(arg0 + 0x6BA8) = arg1;
+    ((LookPreview *)arg0)->unk6BA8 = arg1;
 }
 
 #pragma optimize_for_size on
 /* Shows a pitching form on the player of the window. */
 extern "C" void LookPreview_ShowPitchingForm(u8 *arg0, u32 arg1) {
-    void *p = *(void **)(arg0 + 0x6AC0);
+    void *p = ((LookPreview *)arg0)->unk6AC0;
     if (p != 0) {
-        MenuPitcherAnim_SetModel(arg0 + 0x6B2C, p);
-        if ((*(u8 **)(arg0 + 0x6BB0))[0x6F] == 1) {
+        MenuPitcherAnim_SetModel(((LookPreview *)arg0)->obj6B2C, p);
+        if ((((LookPreview *)arg0)->unk6BB0)[0x6F] == 1) {
             Anim_SetMoverMirrored((s32 *)(arg0 + 0x6B2C), 1);
-            MenuBatterModel_SetSide(arg0 + 0x4830, 1);
+            MenuBatterModel_SetSide(((LookPreview *)arg0)->obj4830, 1);
         } else {
             Anim_SetMoverMirrored((s32 *)(arg0 + 0x6B2C), 0);
-            MenuBatterModel_SetSide(arg0 + 0x4830, 0);
+            MenuBatterModel_SetSide(((LookPreview *)arg0)->obj4830, 0);
         }
         MenuPitcherAnim_SetForm(arg0 + 0x6B2C, arg1, 0);
         MenuPitcherAnim_StartDemo(arg0 + 0x6B2C);
     }
     arg0[0x6BA4] = 1;
-    *(s32 *)(arg0 + 0x6BAC) = arg1;
+    ((LookPreview *)arg0)->unk6BAC = arg1;
 }
 #pragma optimize_for_size reset
 
 /* Changes the face of the player of the window. */
 extern "C" void LookPreview_SetFace(u8 *arg0, s32 arg1) {
-    Model_SetFace(*(void **)(arg0 + 0x6AC0), arg1);
+    Model_SetFace(((LookPreview *)arg0)->unk6AC0, arg1);
 }
 
 /* Changes the number of the player of the window. */
@@ -1174,7 +1225,7 @@ extern "C" void LookPreview_SetNumber(u8 *arg0, u16 arg1) {
             tens = -1;
         }
     }
-    Model_SetNumber(*(void **)(arg0 + 0x6AC0), ones, tens, hund);
+    Model_SetNumber(((LookPreview *)arg0)->unk6AC0, ones, tens, hund);
 }
 
 #pragma cplusplus reset
@@ -1190,11 +1241,16 @@ void* ControlTag_Destroy(register void* arg0, register int arg1) {
     return arg0;
 }
 
+typedef struct ControlTag {
+    /* 0000 */ u8 pad0[0xF4];
+    /* 00F4 */ s32 unkF4;
+    /* 00F8 */ s32 unkF8;
+} ControlTag;
 /* Draws again the tag that tells who plays with a team. */
 void ControlTag_Refresh(u8 *arg0) {
     s32 sp = Picture_IsAutoPos(arg0);
     Picture_SetAutoPos(arg0, 0);
-    Picture_Load(arg0, FILE_env_menu_common, lbl_1_data_19B60[*(s32 *)(arg0 + 0xF8)][*(s32 *)(arg0 + 0xF4)]);
+    Picture_Load(arg0, FILE_env_menu_common, lbl_1_data_19B60[((ControlTag *)arg0)->unkF8][((ControlTag *)arg0)->unkF4]);
     Picture_SetAutoPos(arg0, sp);
 }
 

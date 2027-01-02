@@ -99,21 +99,62 @@ void *LifeFamilyNameMenu_New(void *arg0) {
     return p;
 }
 
+typedef struct LifeFamilyNameMenu {
+    /* 0000 */ u8 pad0[0x2B50];
+    /* 2B50 */ void *unk2B50;
+    /* 2B54 */ void *unk2B54;
+    /* 2B58 */ void *unk2B58;
+    /* 2B5C */ void *unk2B5C;
+    /* 2B60 */ u8 obj2B60[0x6C];
+    /* 2BCC */ s32 unk2BCC;
+    /* 2BD0 */ s32 unk2BD0;
+    /* 2BD4 */ u8 obj2BD4[0x1C];
+    /* 2BF0 */ u8 obj2BF0[0x1C];
+    /* 2C0C */ u8 obj2C0C[0x1C];
+    /* 2C28 */ s32 unk2C28;
+    /* 2C2C */ void *unk2C2C;
+    /* 2C30 */ void *unk2C30;
+    /* 2C34 */ void *unk2C34;
+    /* 2C38 */ void *unk2C38;
+    /* 2C3C */ u8 pad2C3C[0x4];
+    /* 2C40 */ u8 obj2C40[0xE0];
+    /* 2D20 */ void *unk2D20;
+    /* 2D24 */ void *unk2D24;
+    /* 2D28 */ void *unk2D28;
+    /* 2D2C */ u16 unk2D2C;
+    /* 2D2E */ u8 pad2D2E[0x12];
+    /* 2D40 */ u16 unk2D40;
+    /* 2D42 */ u16 unk2D42;
+    /* 2D44 */ u8 pad2D44[0x1C];
+    /* 2D60 */ u8 obj2D60[0xE0];
+    /* 2E40 */ void *unk2E40;
+    /* 2E44 */ void *unk2E44;
+    /* 2E48 */ void *unk2E48;
+    /* 2E4C */ u8 pad2E4C[0x4];
+    /* 2E50 */ u8 obj2E50[0x100];
+    /* 2F50 */ s32 unk2F50;
+    /* 2F54 */ s32 unk2F54;
+    /* 2F58 */ s16 unk2F58;
+    /* 2F5A */ s16 unk2F5A;
+    /* 2F5C */ s16 unk2F5C;
+    /* 2F5E */ u8 pad2F5E[0x2];
+    /* 2F60 */ u8 obj2F60[0x4];
+} LifeFamilyNameMenu;
 /* Starts the keyboard screen where a person of the family is named. */
 void *LifeFamilyNameMenu_Create(void *arg0) {
     KeyboardScreen_Create(arg0);
     *(void **)arg0 = lbl_1_data_13522C;
-    ListCursor_Create((u8 *)arg0 + 0x2B60);
-    PictureList_Create((u8 *)arg0 + 0x2BD4);
-    PictureList_Create((u8 *)arg0 + 0x2BF0);
-    PictureList_Create((u8 *)arg0 + 0x2C0C);
-    Pane_Create((u8 *)arg0 + 0x2C40);
-    LifeFamilyNameList_Create((u8 *)arg0 + 0x2D60);
+    ListCursor_Create(((LifeFamilyNameMenu *)arg0)->obj2B60);
+    PictureList_Create(((LifeFamilyNameMenu *)arg0)->obj2BD4);
+    PictureList_Create(((LifeFamilyNameMenu *)arg0)->obj2BF0);
+    PictureList_Create(((LifeFamilyNameMenu *)arg0)->obj2C0C);
+    Pane_Create(((LifeFamilyNameMenu *)arg0)->obj2C40);
+    LifeFamilyNameList_Create(((LifeFamilyNameMenu *)arg0)->obj2D60);
     M2C_FIELD(arg0, s32 *, 0x2B54) = 0;
     M2C_FIELD(arg0, s32 *, 0x2B58) = 0;
     M2C_FIELD(arg0, s32 *, 0x2B5C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BCC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BD0) = 0;
+    ((LifeFamilyNameMenu *)arg0)->unk2BCC = 0;
+    ((LifeFamilyNameMenu *)arg0)->unk2BD0 = 0;
     M2C_FIELD(arg0, s32 *, 0x2C2C) = 0;
     M2C_FIELD(arg0, s32 *, 0x2C30) = 0;
     M2C_FIELD(arg0, s32 *, 0x2C38) = 0;
@@ -122,8 +163,8 @@ void *LifeFamilyNameMenu_Create(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x2D24) = 0;
     M2C_FIELD(arg0, s32 *, 0x2D28) = 0;
     M2C_FIELD(arg0, s32 *, 0x2B50) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C28) = 0;
-    M2C_FIELD(arg0, u16 *, 0x2D42) = 0xFFFF;
+    ((LifeFamilyNameMenu *)arg0)->unk2C28 = 0;
+    ((LifeFamilyNameMenu *)arg0)->unk2D42 = 0xFFFF;
     LifeFamilyNameMenu_SetListName(arg0, 0);
     return arg0;
 }
@@ -131,12 +172,12 @@ void *LifeFamilyNameMenu_Create(void *arg0) {
 /* Deletes the keyboard screen where a person of the family is named. */
 void *LifeFamilyNameMenu_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        LifeFamilyNameList_Destroy((u8 *)arg0 + 0x2D60, -1);
-        Pane_Destroy((u8 *)arg0 + 0x2C40, -1);
-        PictureList_Destroy((u8 *)arg0 + 0x2C0C, -1);
-        PictureList_Destroy((u8 *)arg0 + 0x2BF0, -1);
-        PictureList_Destroy((u8 *)arg0 + 0x2BD4, -1);
-        ListCursor_Destroy((u8 *)arg0 + 0x2B60, -1);
+        LifeFamilyNameList_Destroy(((LifeFamilyNameMenu *)arg0)->obj2D60, -1);
+        Pane_Destroy(((LifeFamilyNameMenu *)arg0)->obj2C40, -1);
+        PictureList_Destroy(((LifeFamilyNameMenu *)arg0)->obj2C0C, -1);
+        PictureList_Destroy(((LifeFamilyNameMenu *)arg0)->obj2BF0, -1);
+        PictureList_Destroy(((LifeFamilyNameMenu *)arg0)->obj2BD4, -1);
+        ListCursor_Destroy(((LifeFamilyNameMenu *)arg0)->obj2B60, -1);
         KeyboardScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -166,9 +207,9 @@ void fn_1_425768(void *);
 extern "C" void LifeFamilyNameMenu_Init(u8 *arg0) {
     KeyboardScreen_Init(arg0);
     fn_1_16070(((Obj4231 *)arg0)->vfD0(), 1);
-    Text_CopyLimited((u16 *)(arg0 + 0x2D42), (u16 *)((u8 *)Life_GetFamilyMember(LifeFamilyMenu_GetChosenPerson()) + 4), 10);
-    if (*(void **)(arg0 + 0x2B50) == 0) {
-        *(void **)(arg0 + 0x2B50) = NamePool_New(arg0);
+    Text_CopyLimited((u16 *)((u8 *)&((LifeFamilyNameMenu *)arg0)->unk2D42), (u16 *)((u8 *)Life_GetFamilyMember(LifeFamilyMenu_GetChosenPerson()) + 4), 10);
+    if (((LifeFamilyNameMenu *)arg0)->unk2B50 == 0) {
+        ((LifeFamilyNameMenu *)arg0)->unk2B50 = NamePool_New(arg0);
     }
 }
 #pragma cplusplus reset
@@ -195,50 +236,50 @@ void Text_CopyLimited(u16 *dst, u16 *src, s32 n) {
 struct D42347C { virtual ~D42347C(); };
 /* Frees everything the keyboard screen where a person of the family is named built. */
 extern "C" void LifeFamilyNameMenu_Release(u8 *self) {
-    if (*(D42347C **)(self + 0x2B54)) {
-        delete *(D42347C **)(self + 0x2B54);
-        *(D42347C **)(self + 0x2B54) = 0;
+    if (((D42347C *)((LifeFamilyNameMenu *)self)->unk2B54)) {
+        delete ((D42347C *)((LifeFamilyNameMenu *)self)->unk2B54);
+        *(D42347C **)((u8 *)&((LifeFamilyNameMenu *)self)->unk2B54) = 0;
     }
-    if (*(D42347C **)(self + 0x2B58)) {
-        delete *(D42347C **)(self + 0x2B58);
-        *(D42347C **)(self + 0x2B58) = 0;
+    if (((D42347C *)((LifeFamilyNameMenu *)self)->unk2B58)) {
+        delete ((D42347C *)((LifeFamilyNameMenu *)self)->unk2B58);
+        *(D42347C **)((u8 *)&((LifeFamilyNameMenu *)self)->unk2B58) = 0;
     }
-    if (*(D42347C **)(self + 0x2B5C)) {
-        delete *(D42347C **)(self + 0x2B5C);
-        *(D42347C **)(self + 0x2B5C) = 0;
+    if (((D42347C *)((LifeFamilyNameMenu *)self)->unk2B5C)) {
+        delete ((D42347C *)((LifeFamilyNameMenu *)self)->unk2B5C);
+        *(D42347C **)((u8 *)&((LifeFamilyNameMenu *)self)->unk2B5C) = 0;
     }
-    if (*(D42347C **)(self + 0x2C2C)) {
-        delete *(D42347C **)(self + 0x2C2C);
-        *(D42347C **)(self + 0x2C2C) = 0;
+    if (((D42347C *)((LifeFamilyNameMenu *)self)->unk2C2C)) {
+        delete ((D42347C *)((LifeFamilyNameMenu *)self)->unk2C2C);
+        *(D42347C **)((u8 *)&((LifeFamilyNameMenu *)self)->unk2C2C) = 0;
     }
-    if (*(D42347C **)(self + 0x2C30)) {
-        delete *(D42347C **)(self + 0x2C30);
-        *(D42347C **)(self + 0x2C30) = 0;
+    if (((D42347C *)((LifeFamilyNameMenu *)self)->unk2C30)) {
+        delete ((D42347C *)((LifeFamilyNameMenu *)self)->unk2C30);
+        *(D42347C **)((u8 *)&((LifeFamilyNameMenu *)self)->unk2C30) = 0;
     }
-    if (*(D42347C **)(self + 0x2C38)) {
-        delete *(D42347C **)(self + 0x2C38);
-        *(D42347C **)(self + 0x2C38) = 0;
+    if (((D42347C *)((LifeFamilyNameMenu *)self)->unk2C38)) {
+        delete ((D42347C *)((LifeFamilyNameMenu *)self)->unk2C38);
+        *(D42347C **)((u8 *)&((LifeFamilyNameMenu *)self)->unk2C38) = 0;
     }
-    if (*(D42347C **)(self + 0x2C34)) {
-        delete *(D42347C **)(self + 0x2C34);
-        *(D42347C **)(self + 0x2C34) = 0;
+    if (((D42347C *)((LifeFamilyNameMenu *)self)->unk2C34)) {
+        delete ((D42347C *)((LifeFamilyNameMenu *)self)->unk2C34);
+        *(D42347C **)((u8 *)&((LifeFamilyNameMenu *)self)->unk2C34) = 0;
     }
-    if (*(D42347C **)(self + 0x2D20)) {
-        delete *(D42347C **)(self + 0x2D20);
-        *(D42347C **)(self + 0x2D20) = 0;
+    if (((D42347C *)((LifeFamilyNameMenu *)self)->unk2D20)) {
+        delete ((D42347C *)((LifeFamilyNameMenu *)self)->unk2D20);
+        *(D42347C **)((u8 *)&((LifeFamilyNameMenu *)self)->unk2D20) = 0;
     }
-    if (*(D42347C **)(self + 0x2D24)) {
-        delete *(D42347C **)(self + 0x2D24);
-        *(D42347C **)(self + 0x2D24) = 0;
+    if (((D42347C *)((LifeFamilyNameMenu *)self)->unk2D24)) {
+        delete ((D42347C *)((LifeFamilyNameMenu *)self)->unk2D24);
+        *(D42347C **)((u8 *)&((LifeFamilyNameMenu *)self)->unk2D24) = 0;
     }
-    if (*(D42347C **)(self + 0x2D28)) {
-        delete *(D42347C **)(self + 0x2D28);
-        *(D42347C **)(self + 0x2D28) = 0;
+    if (((D42347C *)((LifeFamilyNameMenu *)self)->unk2D28)) {
+        delete ((D42347C *)((LifeFamilyNameMenu *)self)->unk2D28);
+        *(D42347C **)((u8 *)&((LifeFamilyNameMenu *)self)->unk2D28) = 0;
     }
     s32 none = 0;
-    if (*(D42347C **)(self + 0x2C28)) {
-        delete *(D42347C **)(self + 0x2C28);
-        *(s32 *)(self + 0x2C28) = none;
+    if (*(D42347C **)((u8 *)&((LifeFamilyNameMenu *)self)->unk2C28)) {
+        delete *(D42347C **)((u8 *)&((LifeFamilyNameMenu *)self)->unk2C28);
+        ((LifeFamilyNameMenu *)self)->unk2C28 = none;
     }
     ((void (*)(void *))KeyboardScreen_Release)(self);
 }
@@ -292,7 +333,7 @@ extern "C" void LifeFamilyNameMenu_UpdateAcceptButton(u8 *);
 /* Handles the keyboard of the name: buttons at the side, letters or list of ready names. */
 extern "C" void LifeFamilyNameMenu_Update(u8 *arg0) {
     KeyboardScreen_Update(arg0);
-    switch (*(s32 *)(arg0 + 0x2BCC)) {
+    switch (((LifeFamilyNameMenu *)arg0)->unk2BCC) {
     case 0:
         LifeFamilyNameMenu_UpdateSideButtons(arg0);
         break;
@@ -303,12 +344,12 @@ extern "C" void LifeFamilyNameMenu_Update(u8 *arg0) {
         break;
     case 2:
         if (LifeFamilyNameMenu_UpdateNameList(arg0) != 0) {
-            LifeFamilyNameList_HideCursor((fn_1_425894_Holder *)(arg0 + 0x2D60));
+            LifeFamilyNameList_HideCursor((fn_1_425894_Holder *)(((LifeFamilyNameMenu *)arg0)->obj2D60));
             LifeFamilyNameMenu_SetFocus(arg0, 0);
         }
         break;
     }
-    if (*(s32 *)(arg0 + 0x2BCC) == 0 || *(s32 *)(arg0 + 0x2BCC) == 1) {
+    if (((LifeFamilyNameMenu *)arg0)->unk2BCC == 0 || ((LifeFamilyNameMenu *)arg0)->unk2BCC == 1) {
         if (Input_IsPreviousTabPressed(0) != 0) {
             TextField_CursorLeft(LifeFamilyNameMenu_GetTextField(arg0));
             Sound_PlayEffect(Engine_GetSound(), 0x1004);
@@ -459,7 +500,7 @@ class V42394C { public:
 /* Handles the three buttons at the side: letters, delete and accept. */
 void LifeFamilyNameMenu_UpdateSideButtons(void * self_) {
     u8 * self = (u8 *)self_;
-    s32 k = ListCursor_GetIndex(self + 0x2b60);
+    s32 k = ListCursor_GetIndex(((LifeFamilyNameMenu *)self)->obj2B60);
 
     if (PAD(Input_IsAcceptPressed)) {
         if (IN(k)) goto a;
@@ -494,14 +535,14 @@ void LifeFamilyNameMenu_UpdateSideButtons(void * self_) {
     } else if (PAD(Input_IsCancelPressed)) {
         if (k == 2) {
             if (((s32 (*)(void *))Scene_GetCurrent)(Scene_GetManager()) == 0x149) {
-                if (*(s32 *)(self + 0x2bd0) == 0) {
+                if (((LifeFamilyNameMenu *)self)->unk2BD0 == 0) {
                     LifeFamilyNameMenu_SetListName(self, 0);
                 }
-                if (Text_IsIconName(self + 0x2d42) != 0) {
+                if (Text_IsIconName((u8 *)&((LifeFamilyNameMenu *)self)->unk2D42) != 0) {
                     ((void (*)(void *))TextField_Clear)(LifeFamilyNameMenu_GetTextField(self));
                     ((void (*)(u8 *, void *))LifeFamilyNameMenu_SetListName)(self, self + 0x2d42);
-                } else if (*(s32 *)(self + 0x2bd0) == 0) {
-                    k = *(s32 *)(self + 0x2c28);
+                } else if (((LifeFamilyNameMenu *)self)->unk2BD0 == 0) {
+                    k = ((LifeFamilyNameMenu *)self)->unk2C28;
                     if (((s32 (*)(void *))Text_HasSmallSymbols)(self + 0x2d42) != 0 || ((s32 (*)(void *))Text_HasSpecialLetters)(self + 0x2d42) != 0) {
                         ((void (*)(void *, s32))TextField_SetLimit)((void *)k, 6);
                         ((void (*)(void *, s32, s32))TextField_MarkCells)((void *)k, 6, 4);
@@ -596,7 +637,7 @@ extern "C" s32 LifeFamilyNameMenu_UpdateNameList(void *arg) {
             LifeFamilyNameMenu_SetListName((u8 *)self, id);
             LifeFamilyNameMenu_GetTextField(self);
             ((s32 (*)(void))TextField_Clear)();
-            ListCursor_SetIndex((u8 *)self + 0x2B60, 2);
+            ListCursor_SetIndex(((LifeFamilyNameMenu *)self)->obj2B60, 2);
             LifeFamilyNameMenu_DrawCursor(self);
             LifeFamilyNameMenu_ShowSidePreview(self);
             LifeFamilyNameMenu_SetFocus(self, 0);
@@ -642,7 +683,7 @@ void LifeFamilyNameMenu_TypeLetter(u8 *arg0, s32 arg1) {
     fn_1_425768(arg0);
     cur = TextField_GetCursor(LifeFamilyNameMenu_GetTextField(arg0));
     if (cur == fn_1_E44F8(LifeFamilyNameMenu_GetTextField(arg0)) - 1 && cur == prev) {
-        ListCursor_SetIndex(arg0 + 0x2B60, 2);
+        ListCursor_SetIndex(((LifeFamilyNameMenu *)arg0)->obj2B60, 2);
         LifeFamilyNameMenu_DrawCursor(arg0);
         LifeFamilyNameMenu_ShowSidePreview(arg0);
         LifeFamilyNameMenu_SetFocus(arg0, 0);
@@ -678,7 +719,7 @@ void LifeFamilyNameMenu_DeleteLetter(void *arg0) {
 
 /* Tells whether the name can be accepted from here, or goes first to the side buttons. */
 s32 LifeFamilyNameMenu_CanFinish(u8 *arg0) {
-    if (*(s32 *)(arg0 + 0x2BCC) == 0) {
+    if (((LifeFamilyNameMenu *)arg0)->unk2BCC == 0) {
         return 1;
     }
     Sound_PlayEffect(Engine_GetSound(), 0x1001);
@@ -826,10 +867,10 @@ extern "C" void LifeFamilyNameMenu_BuildParts(u8 *arg0) {
     LifeFamilyNameMenu_BuildNameList(arg0);
     LifeFamilyNameMenu_BuildSideButtons(arg0);
     o = CursorFrame_New((void *)Screen_GetLayer(arg0, 0xB), 6);
-    *(void **)(arg0 + 0x2B54) = o;
+    ((LifeFamilyNameMenu *)arg0)->unk2B54 = o;
     Pane_SetRoot(o, 0);
-    CursorFrame_SetSize(*(void **)(arg0 + 0x2B54), 95.0f, 27.0f);
-    (*(Obj4231Sub **)(arg0 + 0x2B54))->vf10(0);
+    CursorFrame_SetSize(((LifeFamilyNameMenu *)arg0)->unk2B54, 95.0f, 27.0f);
+    (((Obj4231Sub *)((LifeFamilyNameMenu *)arg0)->unk2B54))->vf10(0);
 }
 #pragma cplusplus reset
 
@@ -845,9 +886,9 @@ extern "C" void LifeFamilyNameMenu_Start(void *arg0) {
 /* Adds the title of the keyboard of the name. */
 extern "C" void LifeFamilyNameMenu_AddTitle(void *arg0) {
     void *obj = Picture_AddEmpty((void *)Screen_GetLayer(arg0, 0xC));
-    *(void **)((u8 *)arg0 + 0x2D20) = obj;
+    ((LifeFamilyNameMenu *)arg0)->unk2D20 = obj;
     Picture_Load(obj, lbl_1_data_135138, lbl_1_data_135160);
-    (*(Obj4231Sub **)((u8 *)arg0 + 0x2D20))->vf10(1);
+    (((Obj4231Sub *)((LifeFamilyNameMenu *)arg0)->unk2D20))->vf10(1);
 }
 
 class Obj4231Sel {
@@ -955,39 +996,39 @@ extern "C" void LifeFamilyNameMenu_BuildNamePlate(void *self) {
     Layout_LoadPoint(a, lbl_1_data_135138, x17C);
     b[0] = 109.0f + a[0];
     b[1] = 26.0f + a[1];
-    *(void **)((u8 *)self + 0x2D28) = Picture_AddEmpty((void *)Screen_GetLayer(self, 0xC));
-    Picture_Load(*(void **)((u8 *)self + 0x2D28), d1, q1);
-    Pane_SetPos(*(void **)((u8 *)self + 0x2D28), b);
-    (*(Spr424350 **)((u8 *)self + 0x2D28))->v10(1);
+    ((LifeFamilyNameMenu *)self)->unk2D28 = Picture_AddEmpty((void *)Screen_GetLayer(self, 0xC));
+    Picture_Load(((LifeFamilyNameMenu *)self)->unk2D28, d1, q1);
+    Pane_SetPos(((LifeFamilyNameMenu *)self)->unk2D28, b);
+    (((Spr424350 *)((LifeFamilyNameMenu *)self)->unk2D28))->v10(1);
     Layout_LoadPoint(b, d1, p30[0]);
     Layout_LoadPoint(c, d1, p30[1]);
-    *(void **)((u8 *)self + 0x2B58) = Screen_CreatePanel((void *)Screen_GetLayer(self, 5), 0);
-    Pane_SetRoot(*(void **)((u8 *)self + 0x2B58), 0);
-    (*(Obj424350 **)((u8 *)self + 0x2B58))->v3C(c[0] - b[0], c[1] - b[1]);
+    ((LifeFamilyNameMenu *)self)->unk2B58 = Screen_CreatePanel((void *)Screen_GetLayer(self, 5), 0);
+    Pane_SetRoot(((LifeFamilyNameMenu *)self)->unk2B58, 0);
+    (((Obj424350 *)((LifeFamilyNameMenu *)self)->unk2B58))->v3C(c[0] - b[0], c[1] - b[1]);
     Vec_AddSelf(b, a);
-    Pane_SetPos(*(void **)((u8 *)self + 0x2B58), b);
-    Panel_SetPalette(*(void **)((u8 *)self + 0x2B58), 3);
+    Pane_SetPos(((LifeFamilyNameMenu *)self)->unk2B58, b);
+    Panel_SetPalette(((LifeFamilyNameMenu *)self)->unk2B58, 3);
     Layout_LoadPoint(b, d1, p38[0]);
     Layout_LoadPoint(c, d1, p38[1]);
-    *(void **)((u8 *)self + 0x2B5C) = Screen_CreatePanel((void *)Screen_GetLayer(self, 5), 1);
-    Pane_SetRoot(*(void **)((u8 *)self + 0x2B5C), 0);
-    (*(Obj424350 **)((u8 *)self + 0x2B5C))->v3C(c[0] - b[0], c[1] - b[1]);
+    ((LifeFamilyNameMenu *)self)->unk2B5C = Screen_CreatePanel((void *)Screen_GetLayer(self, 5), 1);
+    Pane_SetRoot(((LifeFamilyNameMenu *)self)->unk2B5C, 0);
+    (((Obj424350 *)((LifeFamilyNameMenu *)self)->unk2B5C))->v3C(c[0] - b[0], c[1] - b[1]);
     Vec_AddSelf(b, a);
-    Pane_SetPos(*(void **)((u8 *)self + 0x2B5C), b);
+    Pane_SetPos(((LifeFamilyNameMenu *)self)->unk2B5C, b);
     Layout_LoadPoint(b, d1, x178);
-    *(void **)((u8 *)self + 0x2C38) = PlayerPlate_New((void *)Screen_GetLayer(self, 0xC), 1);
-    Pane_SetRoot(*(void **)((u8 *)self + 0x2C38), 0);
+    ((LifeFamilyNameMenu *)self)->unk2C38 = PlayerPlate_New((void *)Screen_GetLayer(self, 0xC), 1);
+    Pane_SetRoot(((LifeFamilyNameMenu *)self)->unk2C38, 0);
     Vec_AddSelf(b, a);
-    Pane_SetPos(*(void **)((u8 *)self + 0x2C38), b);
+    Pane_SetPos(((LifeFamilyNameMenu *)self)->unk2C38, b);
     s32 type = *((Self424350 *)self)->vF8();
     if (type == 3) {
-        PlayerPlate_SetBack(*(void **)((u8 *)self + 0x2C38), 0x15);
+        PlayerPlate_SetBack(((LifeFamilyNameMenu *)self)->unk2C38, 0x15);
     } else if (type == 1) {
-        PlayerPlate_SetBack(*(void **)((u8 *)self + 0x2C38), 0x16);
+        PlayerPlate_SetBack(((LifeFamilyNameMenu *)self)->unk2C38, 0x16);
     } else {
-        PlayerPlate_SetBack(*(void **)((u8 *)self + 0x2C38), 0x15);
+        PlayerPlate_SetBack(((LifeFamilyNameMenu *)self)->unk2C38, 0x15);
     }
-    PlayerPlate_SetBackVisible(*(void **)((u8 *)self + 0x2C38), 1);
+    PlayerPlate_SetBackVisible(((LifeFamilyNameMenu *)self)->unk2C38, 1);
 }
 #pragma cplusplus reset
 
@@ -1035,20 +1076,20 @@ extern "C" void LifeFamilyNameMenu_BuildKeyboard(void *p) {
     u8 *arg0 = (u8 *)p;
     s32 i;
     f32 pos[2] __attribute__((aligned(16)));
-    Screen_AttachNode(arg0 + 0x2C40, (void *)Screen_GetLayer(arg0, 4));
-    Pane_SetRoot(arg0 + 0x2C40, 0);
-    ((Obj4231Sub *)(arg0 + 0x2C40))->vf10(1);
-    KeyboardScreen_CreatePanels(arg0, arg0 + 0x2C40, 0);
-    KeyboardScreen_CreateKeyboard(arg0, arg0 + 0x2C40, 0);
-    KeyboardScreen_CreateCursorIcons(arg0, arg0 + 0x2C40, 10);
-    KeyboardScreen_CreateButtonPictures(arg0, arg0 + 0x2C40, 10);
+    Screen_AttachNode(((LifeFamilyNameMenu *)arg0)->obj2C40, (void *)Screen_GetLayer(arg0, 4));
+    Pane_SetRoot(((LifeFamilyNameMenu *)arg0)->obj2C40, 0);
+    ((Obj4231Sub *)(((LifeFamilyNameMenu *)arg0)->obj2C40))->vf10(1);
+    KeyboardScreen_CreatePanels(arg0, ((LifeFamilyNameMenu *)arg0)->obj2C40, 0);
+    KeyboardScreen_CreateKeyboard(arg0, ((LifeFamilyNameMenu *)arg0)->obj2C40, 0);
+    KeyboardScreen_CreateCursorIcons(arg0, ((LifeFamilyNameMenu *)arg0)->obj2C40, 10);
+    KeyboardScreen_CreateButtonPictures(arg0, ((LifeFamilyNameMenu *)arg0)->obj2C40, 10);
     for (i = 0; i < 1; i++) {
-        ((Obj4231Sub **)(arg0 + 0x2C28))[i] = (Obj4231Sub *)KeyboardScreen_CreateTextField(arg0, arg0 + 0x2C40, lbl_1_rodata_2A1D8[i], frame424784);
-        ((Obj4231Sub **)(arg0 + 0x2C28))[i]->vf10(0);
+        ((Obj4231Sub **)((u8 *)&((LifeFamilyNameMenu *)arg0)->unk2C28))[i] = (Obj4231Sub *)KeyboardScreen_CreateTextField(arg0, ((LifeFamilyNameMenu *)arg0)->obj2C40, lbl_1_rodata_2A1D8[i], frame424784);
+        ((Obj4231Sub **)((u8 *)&((LifeFamilyNameMenu *)arg0)->unk2C28))[i]->vf10(0);
     }
     Math_ClearVec4(pos);
     Layout_LoadPoint(pos, lbl_1_data_135138, x17C);
-    Pane_SetPosXY(arg0 + 0x2C40, lbl_1_rodata_2A1EC[0], (-23.0f));
+    Pane_SetPosXY(((LifeFamilyNameMenu *)arg0)->obj2C40, lbl_1_rodata_2A1EC[0], (-23.0f));
 }
 #pragma merge_float_consts reset
 class VObj22FCAC_4248A4 {
@@ -1093,19 +1134,19 @@ extern "C" void LifeFamilyNameMenu_BuildNameList(void *self) {
     dx = right[0] - origin[0];
     dy = below[1] - origin[1];
 
-    Screen_AttachNode(arg0 + 0x2D60, (void *)Screen_GetLayer(arg0, 4));
-    Pane_SetRoot(arg0 + 0x2D60, 0);
-    ((VObj22FCAC_4248A4 *)(arg0 + 0x2D60))->vf10(0);
-    list = arg0 + 0x2D60;
+    Screen_AttachNode(((LifeFamilyNameMenu *)arg0)->obj2D60, (void *)Screen_GetLayer(arg0, 4));
+    Pane_SetRoot(((LifeFamilyNameMenu *)arg0)->obj2D60, 0);
+    ((VObj22FCAC_4248A4 *)(((LifeFamilyNameMenu *)arg0)->obj2D60))->vf10(0);
+    list = ((LifeFamilyNameMenu *)arg0)->obj2D60;
 
-    *(void **)(arg0 + 0x2E44) = SurfBuilder_Create(0x40);
+    ((LifeFamilyNameMenu *)arg0)->unk2E44 = SurfBuilder_Create(0x40);
     for (s32 i = 0; i < 15; i++) {
-        SurfBuilder_AddGroupAt(*(void **)(arg0 + 0x2E44), FILE_env_nameentry, 0x4000108C, (s16)(origin[0] + dx * (f32)(i % 3)),
+        SurfBuilder_AddGroupAt(((LifeFamilyNameMenu *)arg0)->unk2E44, FILE_env_nameentry, 0x4000108C, (s16)(origin[0] + dx * (f32)(i % 3)),
                     (s16)(origin[1] + dy * (f32)(i / 3)));
     }
-    Screen_AttachNode(arg0 + 0x2E50, list);
-    Pane_SetRoot(arg0 + 0x2E50, 0);
-    Picture_SetData(arg0 + 0x2E50, SurfBuilder_Build(*(void **)(arg0 + 0x2E44), 1));
+    Screen_AttachNode(((LifeFamilyNameMenu *)arg0)->obj2E50, list);
+    Pane_SetRoot(((LifeFamilyNameMenu *)arg0)->obj2E50, 0);
+    Picture_SetData(((LifeFamilyNameMenu *)arg0)->obj2E50, SurfBuilder_Build(((LifeFamilyNameMenu *)arg0)->unk2E44, 1));
 
     for (s32 i = 0; i < 15; i++) {
         VObj22FCAC_4248A4 *item = (VObj22FCAC_4248A4 *)PlayerPlate_New(list, 1);
@@ -1113,35 +1154,35 @@ extern "C" void LifeFamilyNameMenu_BuildNameList(void *self) {
         PlayerPlate_SetBackVisible(item, 0);
         Pane_SetPosXY(item, origin[0] + dx * (f32)(i % 3), 2.0f + (origin[1] + dy * (f32)(i / 3)));
         item->vf10(0);
-        ((VObj22FCAC_4248A4 *)(arg0 + 0x2F60))->vf10((s32)item);
+        ((VObj22FCAC_4248A4 *)(((LifeFamilyNameMenu *)arg0)->obj2F60))->vf10((s32)item);
     }
 
     void *cursor = CursorFrame_New(list, 1);
-    *(void **)(arg0 + 0x2E40) = cursor;
+    ((LifeFamilyNameMenu *)arg0)->unk2E40 = cursor;
     CursorFrame_SetKind(cursor, 2);
-    Pane_SetRoot(*(void **)(arg0 + 0x2E40), 0);
-    (*(VObj22FCAC_4248A4 **)(arg0 + 0x2E40))->vf10(0);
+    Pane_SetRoot(((LifeFamilyNameMenu *)arg0)->unk2E40, 0);
+    (((VObj22FCAC_4248A4 *)((LifeFamilyNameMenu *)arg0)->unk2E40))->vf10(0);
 
-    *(s16 *)(arg0 + 0x2F58) = 0x2A;
-    s32 count = *(s16 *)(arg0 + 0x2F58);
+    ((LifeFamilyNameMenu *)arg0)->unk2F58 = 0x2A;
+    s32 count = ((LifeFamilyNameMenu *)arg0)->unk2F58;
     if (count > 15) {
         count = 15;
     }
     for (s32 i = 0; i < count; i++) {
-        VObj22ECD0Item_4248A4 *item = ((VObj22ECD0List_4248A4 *)(arg0 + 0x2F60))->vf14(i);
+        VObj22ECD0Item_4248A4 *item = ((VObj22ECD0List_4248A4 *)(((LifeFamilyNameMenu *)arg0)->obj2F60))->vf14(i);
         item->vf10(1);
         item->vf4C((void *)lbl_1_data_135180[i], 0, 6);
     }
-    *(s16 *)(arg0 + 0x2F5C) = (*(s16 *)(arg0 + 0x2F58) + 14) / 15;
+    ((LifeFamilyNameMenu *)arg0)->unk2F5C = (((LifeFamilyNameMenu *)arg0)->unk2F58 + 14) / 15;
 
     Math_ClearVec4(barTop);
     Math_ClearVec4(barEnd);
     Layout_LoadPoint(barTop, FILE_env_keyboard, 0x400001B8);
     Layout_LoadPoint(barEnd, FILE_env_keyboard, 0x400001BC);
-    void *bar = ScrollBar_Add(arg0, list, *(s16 *)(arg0 + 0x2F5C) * 5, 5, 4, (s32)(barEnd[1] - barTop[1]), 0, 0, 0.125f);
+    void *bar = ScrollBar_Add(arg0, list, ((LifeFamilyNameMenu *)arg0)->unk2F5C * 5, 5, 4, (s32)(barEnd[1] - barTop[1]), 0, 0, 0.125f);
     Pane_SetRoot(fn_1_10D1C(bar), 0);
     ScrollBar_SetPos(bar, barTop[0], barTop[1]);
-    *(void **)(arg0 + 0x2E48) = bar;
+    ((LifeFamilyNameMenu *)arg0)->unk2E48 = bar;
 }
 #pragma fp_contract reset
 
@@ -1150,20 +1191,20 @@ extern "C" void LifeFamilyNameMenu_BuildNameList(void *self) {
 extern "C" void LifeFamilyNameMenu_FillNameList(void *arg0) {
     s32 base, i, idx;
     u8 *p = (u8 *)arg0;
-    ((Obj4231List *)(p + 0x2F60))->vf1C(0);
-    base = *(s16 *)(p + 0x2F5A) * 15;
+    ((Obj4231List *)(((LifeFamilyNameMenu *)p)->obj2F60))->vf1C(0);
+    base = ((LifeFamilyNameMenu *)p)->unk2F5A * 15;
     for (i = 0; ; ) {
         Obj4231Item *item;
         idx = base + i;
-        if (idx > *(s16 *)(p + 0x2F58) - 1) break;
+        if (idx > ((LifeFamilyNameMenu *)p)->unk2F58 - 1) break;
         item = ((Obj4231List *)(p + 0x2F60))->vf14(i);
         item->vf10(1);
         item->vf4C((void *)lbl_1_data_135180[idx], 0, 6);
         i++;
         if (i >= 15) break;
     }
-    if (*(s16 *)(p + 0x2F5C) > 1) {
-        ScrollBar_SetPosition(*(void **)(p + 0x2E48), *(s16 *)(p + 0x2F5A) * 5 + 4, 1);
+    if (((LifeFamilyNameMenu *)p)->unk2F5C > 1) {
+        ScrollBar_SetPosition(((LifeFamilyNameMenu *)p)->unk2E48, ((LifeFamilyNameMenu *)p)->unk2F5A * 5 + 4, 1);
     }
 }
 #pragma use_lmw_stmw reset
@@ -1193,34 +1234,34 @@ extern "C" void LifeFamilyNameMenu_DrawCursor(void *p) {
     f32 t1[2] __attribute__((aligned(16)));
     f32 t2[2] __attribute__((aligned(16)));
     s32 mode;
-    (*(Obj4231Sub **)(arg0 + 0x2B54))->vf10(0);
+    (((Obj4231Sub *)((LifeFamilyNameMenu *)arg0)->unk2B54))->vf10(0);
     Math_ClearVec4(pos);
-    mode = *(s32 *)(arg0 + 0x2BCC);
+    mode = ((LifeFamilyNameMenu *)arg0)->unk2BCC;
     if (mode == 0) {
-        (*(Obj4231Sub **)(arg0 + 0x2B54))->vf10(1);
-        CursorFrame_SetStill(*(void **)(arg0 + 0x2B54), 0);
-        Pane_GetWorldPos(t1, ((Obj4231Sel *)(arg0 + 0x2BD4))->vf14(ListCursor_GetIndex(arg0 + 0x2B60)));
+        (((Obj4231Sub *)((LifeFamilyNameMenu *)arg0)->unk2B54))->vf10(1);
+        CursorFrame_SetStill(((LifeFamilyNameMenu *)arg0)->unk2B54, 0);
+        Pane_GetWorldPos(t1, ((Obj4231Sel *)(((LifeFamilyNameMenu *)arg0)->obj2BD4))->vf14(ListCursor_GetIndex(((LifeFamilyNameMenu *)arg0)->obj2B60)));
         Math_CopyVec4_F118(pos, t1);
-        Pane_SetPosXY(*(void **)(arg0 + 0x2B54), pos[0], pos[1]);
+        Pane_SetPosXY(((LifeFamilyNameMenu *)arg0)->unk2B54, pos[0], pos[1]);
     } else if (mode == 1) {
-        (*(Obj4231Sub **)(arg0 + 0x2B54))->vf10(1);
-        CursorFrame_SetStill(*(void **)(arg0 + 0x2B54), 1);
+        (((Obj4231Sub *)((LifeFamilyNameMenu *)arg0)->unk2B54))->vf10(1);
+        CursorFrame_SetStill(((LifeFamilyNameMenu *)arg0)->unk2B54, 1);
     } else if (mode == 2) {
-        (*(Obj4231Sub **)(arg0 + 0x2E40))->vf10(1);
-        Pane_GetWorldPos(t2, ((Obj4231Sel *)(arg0 + 0x2F60))->vf14(*(s32 *)(arg0 + 0x2F50) + *(s32 *)(arg0 + 0x2F54) * 3));
+        (((Obj4231Sub *)((LifeFamilyNameMenu *)arg0)->unk2E40))->vf10(1);
+        Pane_GetWorldPos(t2, ((Obj4231Sel *)(((LifeFamilyNameMenu *)arg0)->obj2F60))->vf14(((LifeFamilyNameMenu *)arg0)->unk2F50 + ((LifeFamilyNameMenu *)arg0)->unk2F54 * 3));
         Math_CopyVec4_F118(pos, t2);
-        Pane_SetPosXY(*(void **)(arg0 + 0x2E40), pos[0], pos[1]);
+        Pane_SetPosXY(((LifeFamilyNameMenu *)arg0)->unk2E40, pos[0], pos[1]);
     }
 }
 
 /* Writes on the plate the name typed so far. */
 extern "C" void LifeFamilyNameMenu_ShowText(void *arg0) {
     u16 *p = TextField_GetChars(LifeFamilyNameMenu_GetTextField(arg0));
-    if (*(s32 *)((u8 *)arg0 + 0x2BD0) == 0) {
+    if (((LifeFamilyNameMenu *)arg0)->unk2BD0 == 0) {
         LifeFamilyNameMenu_SetListName((u8 *)arg0, 0);
     }
-    if (*(s32 *)((u8 *)arg0 + 0x2BD0) == 0) {
-        PlayerPlate_SetName(*(void **)((u8 *)arg0 + 0x2C38), p);
+    if (((LifeFamilyNameMenu *)arg0)->unk2BD0 == 0) {
+        PlayerPlate_SetName(((LifeFamilyNameMenu *)arg0)->unk2C38, p);
     }
 }
 
@@ -1233,7 +1274,7 @@ extern "C" void TextField_ShowCursor(void *, s32);
 /* Gives the buttons to the side buttons, the letters or the list of names. */
 extern "C" void LifeFamilyNameMenu_SetFocus(void *p, s32 arg1) {
     u8 *arg0 = (u8 *)p;
-    *(s32 *)(arg0 + 0x2BCC) = arg1;
+    ((LifeFamilyNameMenu *)arg0)->unk2BCC = arg1;
     if (arg1 == 1) {
         Keyboard_ShowFrame(fn_1_CA6F4(arg0), 1);
         fn_1_CC690(fn_1_CA6F4(arg0), 1);
@@ -1247,10 +1288,10 @@ extern "C" void LifeFamilyNameMenu_SetFocus(void *p, s32 arg1) {
         Keyboard_ShowFrame(fn_1_CA6F4(arg0), 0);
         fn_1_CC690(fn_1_CA6F4(arg0), 0);
         Keyboard_ShowCursors(fn_1_CA6F4(arg0), 0);
-        (*(Obj4231Sub **)(arg0 + 0x2B54))->vf10(1);
-        CursorFrame_SetStill(*(void **)(arg0 + 0x2B54), 1);
+        (((Obj4231Sub *)((LifeFamilyNameMenu *)arg0)->unk2B54))->vf10(1);
+        CursorFrame_SetStill(((LifeFamilyNameMenu *)arg0)->unk2B54, 1);
         TextField_ShowCursor(LifeFamilyNameMenu_GetTextField(arg0), 0);
-        LifeFamilyNameList_ShowCursor((fn_1_425894_Holder *)(arg0 + 0x2D60));
+        LifeFamilyNameList_ShowCursor((fn_1_425894_Holder *)(((LifeFamilyNameMenu *)arg0)->obj2D60));
     }
     LifeFamilyNameMenu_DrawCursor(arg0);
 }
@@ -1260,17 +1301,17 @@ extern "C" void LifeFamilyNameMenu_SetFocus(void *p, s32 arg1) {
 /* Chooses the line being written and puts its marks. */
 extern "C" void LifeFamilyNameMenu_SelectText(void *arg0, s32 arg1) {
     s32 v;
-    (*(Obj4231Sub **)((u8 *)arg0 + 0x2C28))->vf10(0);
+    (*(Obj4231Sub **)((u8 *)&((LifeFamilyNameMenu *)arg0)->unk2C28))->vf10(0);
     (*(Obj4231Sub **)((u8 *)arg0 + arg1 * 4 + 0x2C28))->vf10(1);
     v = lbl_1_rodata_2A1D8[arg1];
     KeyboardScreen_PlaceCursorIcons(arg0, v);
     KeyboardScreen_PlaceButtonPictures(arg0, v);
-    *(s32 *)((u8 *)arg0 + 0x2BD0) = arg1;
+    ((LifeFamilyNameMenu *)arg0)->unk2BD0 = arg1;
 }
 #pragma cplusplus reset
 /* Gives the line that is being written. */
 extern "C" void *LifeFamilyNameMenu_GetTextField(void *arg0) {
-    return ((void **)((u8 *)arg0 + 0x2C28))[*(s32 *)((u8 *)arg0 + 0x2BD0)];
+    return ((void **)((u8 *)&((LifeFamilyNameMenu *)arg0)->unk2C28))[((LifeFamilyNameMenu *)arg0)->unk2BD0];
 }
 
 extern "C" s32 LifeFamilyNameMenu_HasListName(u8 *arg0);
@@ -1280,7 +1321,7 @@ extern "C" void *memcpy(void *, const void *, unsigned long);
 /* Lights or darkens a button at the side. */
 extern "C" void LifeFamilyNameMenu_EnableSideButton(u8 *arg0, s32 arg1, s32 arg2) {
     if (arg1 <= 3) {
-        ((Obj4231Group *)(arg0 + 0x2BF0))->vf14()->vf10(arg2 == 0);
+        ((Obj4231Group *)(((LifeFamilyNameMenu *)arg0)->obj2BF0))->vf14()->vf10(arg2 == 0);
     }
 }
 
@@ -1289,7 +1330,7 @@ extern "C" s32 LifeFamilyNameMenu_IsSideButtonEnabled(u8 *arg0, s32 arg1) {
     if (arg1 > 3) {
         return 0;
     }
-    return Node_IsVisible(((Obj4231Group *)(arg0 + 0x2BF0))->vf14()) == 0;
+    return Node_IsVisible(((Obj4231Group *)(((LifeFamilyNameMenu *)arg0)->obj2BF0))->vf14()) == 0;
 }
 #pragma dont_inline on
 #pragma cplusplus on
@@ -1306,8 +1347,8 @@ void LifeFamilyNameMenu_ShowSidePreview(void * self_) {
     Keyboard_ShowLetters(fn_1_CA6F4(self), 1);
     ((V4252BC *)LifeFamilyNameMenu_GetTextField(self))->v10(1);
     KeyboardScreen_ShowIcons(self, 1);
-    ((V4252BC *)(self + 0x2D60))->v10(0);
-    switch (ListCursor_GetIndex(self + 0x2B60)) {
+    ((V4252BC *)(((LifeFamilyNameMenu *)self)->obj2D60))->v10(0);
+    switch (ListCursor_GetIndex(((LifeFamilyNameMenu *)self)->obj2B60)) {
     case 0xFF:
         if (LifeFamilyNameMenu_IsSideButtonEnabled(self, 0xFF)) {
             Keyboard_SetLetterSet(fn_1_CA6F4(self), 0);
@@ -1392,13 +1433,13 @@ extern "C" void LifeFamilyNameMenu_SetText(void *__restrict arg0_, s32 idx, void
 
 /* Gives the name written or the ready made one. */
 extern "C" void LifeFamilyNameMenu_GetText(void *arg0, s32 arg1, void *arg2) {
-    u16 *src = TextField_GetChars(((void **)((u8 *)arg0 + 0x2C28))[arg1]);
+    u16 *src = TextField_GetChars(((void **)((u8 *)&((LifeFamilyNameMenu *)arg0)->unk2C28))[arg1]);
     s32 len = Text_GetEndLength((u16 *)src);
     if (arg1 == 0) {
         memset(arg2, 0, 0x14);
         if (LifeFamilyNameMenu_HasListName((u8 *)arg0)) {
             s32 n = Text_GetEndLength((u16 *)((void *)lbl_1_data_135180[0]));
-            memcpy(arg2, (u8 *)arg0 + 0x2D2C, n * 2);
+            memcpy(arg2, (u8 *)&((LifeFamilyNameMenu *)arg0)->unk2D2C, n * 2);
         } else {
             memcpy(arg2, src, len * 2);
         }
@@ -1437,14 +1478,14 @@ extern "C" s32 LifeFamilyNameMenu_HasText(u8 *arg0, s32 arg1) {
         if (LifeFamilyNameMenu_HasListName(arg0)) {
             return 1;
         }
-        return (*(fn_1_425690_Obj **)(arg0 + 0x2C28))->vf3C();
+        return (*(fn_1_425690_Obj **)((u8 *)&((LifeFamilyNameMenu *)arg0)->unk2C28))->vf3C();
     }
-    return ((fn_1_425690_Obj **)(arg0 + 0x2C28))[arg1]->vf3C();
+    return ((fn_1_425690_Obj **)((u8 *)&((LifeFamilyNameMenu *)arg0)->unk2C28))[arg1]->vf3C();
 }
 
 /* Tells whether the name was taken from the list of ready made ones. */
 extern "C" s32 LifeFamilyNameMenu_HasListName(u8 *arg0) {
-    return Text_IsIconName(arg0 + 0x2D2C);
+    return Text_IsIconName((u8 *)&((LifeFamilyNameMenu *)arg0)->unk2D2C);
 }
 #pragma cplusplus reset
 
@@ -1455,27 +1496,41 @@ void LifeFamilyNameMenu_SetText(void *, s32, void *);
 /* Keeps the name taken from the list, or forgets it. */
 void LifeFamilyNameMenu_SetListName(u8 *arg0, s32 arg1) {
     if (arg1 == 0) {
-        memset(arg0 + 0x2D2C, 0, 0x14);
-        *(u16 *)(arg0 + 0x2D40) = 0xFFFF;
+        memset((u8 *)&((LifeFamilyNameMenu *)arg0)->unk2D2C, 0, 0x14);
+        ((LifeFamilyNameMenu *)arg0)->unk2D40 = 0xFFFF;
     } else {
-        Text_Copy(arg0 + 0x2D2C);
+        Text_Copy((u8 *)&((LifeFamilyNameMenu *)arg0)->unk2D2C);
     }
 }
 
 void fn_1_425768(void *arg0) {
 }
 
+typedef struct LifeFamilyNameList {
+    /* 0000 */ u8 pad0[0xE0];
+    /* 00E0 */ void *unkE0;
+    /* 00E4 */ void *unkE4;
+    /* 00E8 */ u8 padE8[0x8];
+    /* 00F0 */ u8 objF0[0x100];
+    /* 01F0 */ s32 unk1F0;
+    /* 01F4 */ s32 unk1F4;
+    /* 01F8 */ s16 unk1F8;
+    /* 01FA */ s16 unk1FA;
+    /* 01FC */ s16 unk1FC;
+    /* 01FE */ u8 pad1FE[0x2];
+    /* 0200 */ u8 obj200[0x4];
+} LifeFamilyNameList;
 /* Starts the list of ready made names of the keyboard. */
 u8 *LifeFamilyNameList_Create(u8 *arg0) {
     Pane_Create(arg0);
-    Picture_Create(arg0 + 0xF0);
-    NodeGroup_Create(arg0 + 0x200);
-    *(s32 *)(arg0 + 0xE0) = 0;
-    *(s32 *)(arg0 + 0x1F0) = 0;
-    *(s32 *)(arg0 + 0x1F4) = 0;
-    *(s16 *)(arg0 + 0x1F8) = 0;
-    *(s16 *)(arg0 + 0x1FA) = 0;
-    *(s16 *)(arg0 + 0x1FC) = 0;
+    Picture_Create(((LifeFamilyNameList *)arg0)->objF0);
+    NodeGroup_Create(((LifeFamilyNameList *)arg0)->obj200);
+    *(s32 *)((u8 *)&((LifeFamilyNameList *)arg0)->unkE0) = 0;
+    ((LifeFamilyNameList *)arg0)->unk1F0 = 0;
+    ((LifeFamilyNameList *)arg0)->unk1F4 = 0;
+    ((LifeFamilyNameList *)arg0)->unk1F8 = 0;
+    ((LifeFamilyNameList *)arg0)->unk1FA = 0;
+    ((LifeFamilyNameList *)arg0)->unk1FC = 0;
     return arg0;
 }
 
@@ -1483,22 +1538,22 @@ u8 *LifeFamilyNameList_Create(u8 *arg0) {
 /* Deletes the list of ready made names of the keyboard. */
 extern "C" void *LifeFamilyNameList_Destroy(u8 *arg0, int arg1) {
     if (arg0 != 0) {
-        V4257C8 *p = *(V4257C8 **)(arg0 + 0xE0);
+        V4257C8 *p = ((V4257C8 *)((LifeFamilyNameList *)arg0)->unkE0);
         if (p != 0) {
             if (p != 0) {
                 p->vf08(1);
             }
-            *(V4257C8 **)(arg0 + 0xE0) = 0;
+            *(V4257C8 **)((u8 *)&((LifeFamilyNameList *)arg0)->unkE0) = 0;
         }
-        p = *(V4257C8 **)(arg0 + 0xE4);
+        p = ((V4257C8 *)((LifeFamilyNameList *)arg0)->unkE4);
         if (p != 0) {
             if (p != 0) {
                 p->vf08(1);
             }
-            *(V4257C8 **)(arg0 + 0xE4) = 0;
+            *(V4257C8 **)((u8 *)&((LifeFamilyNameList *)arg0)->unkE4) = 0;
         }
-        NodeGroup_Destroy(arg0 + 0x200, -1);
-        Picture_Destroy(arg0 + 0xF0, -1);
+        NodeGroup_Destroy(((LifeFamilyNameList *)arg0)->obj200, -1);
+        Picture_Destroy(((LifeFamilyNameList *)arg0)->objF0, -1);
         Pane_Destroy(arg0, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1556,11 +1611,11 @@ extern "C" void LifeFamilyNameMenu_KeepName(void *arg0) {
     u8 *out = (u8 *)((Obj4231 *)arg0)->vfF8();
 
     if (LifeFamilyNameMenu_HasListName(self)) {
-        if (*(u16 *)(self + 0x2D2C) != 0xFFFF) {
+        if (((LifeFamilyNameMenu *)self)->unk2D2C != 0xFFFF) {
             LifeFamilyNameMenu_GetText(self, 0, self + 0x2D2C);
             memcpy(out + 4, self + 0x2D2C, 0x14);
         } else {
-            LifeFamilyNameMenu_GetText(self, 0, self + 0x2D42);
+            LifeFamilyNameMenu_GetText(self, 0, (u8 *)&((LifeFamilyNameMenu *)self)->unk2D42);
             memcpy(out + 4, self + 0x2D42, 0x14);
         }
     } else if (name[0] != 0xFFFF) {
@@ -1568,7 +1623,7 @@ extern "C" void LifeFamilyNameMenu_KeepName(void *arg0) {
         LifeFamilyNameMenu_GetText(self, 0, buf);
         memcpy(out + 4, buf, 0x14);
     } else {
-        LifeFamilyNameMenu_GetText(self, 0, self + 0x2D42);
+        LifeFamilyNameMenu_GetText(self, 0, (u8 *)&((LifeFamilyNameMenu *)self)->unk2D42);
         memcpy(out + 4, self + 0x2D42, 0x14);
     }
 }
@@ -1586,16 +1641,16 @@ extern "C" void LifeFamilyNameMenu_InventName(void *arg0) {
     buf[3] = 0;
     buf[4] = 0;
     p = ((Obj4231 *)arg0)->vfF8();
-    if (NamePool_IsReady(*(void **)((u8 *)arg0 + 0x2B50))) {
+    if (NamePool_IsReady(((LifeFamilyNameMenu *)arg0)->unk2B50)) {
         if (*p == 1) {
-            NamePool_PickPitchName(*(void **)((u8 *)arg0 + 0x2B50), 1, buf);
+            NamePool_PickPitchName(((LifeFamilyNameMenu *)arg0)->unk2B50, 1, buf);
         } else if (*p == 2 || *p == 3) {
-            NamePool_PickPitchName(*(void **)((u8 *)arg0 + 0x2B50), 0, buf);
+            NamePool_PickPitchName(((LifeFamilyNameMenu *)arg0)->unk2B50, 0, buf);
         } else {
             return;
         }
     }
-    PlayerPlate_SetName(*(void **)((u8 *)arg0 + 0x2C38), (u16 *)buf);
+    PlayerPlate_SetName(((LifeFamilyNameMenu *)arg0)->unk2C38, (u16 *)buf);
     LifeFamilyNameMenu_SetText(arg0, 0, buf);
 }
 #pragma cplusplus reset

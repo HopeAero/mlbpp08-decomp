@@ -76,27 +76,41 @@ static inline void on426898(O426898 *self, s32 v) { self->v10(v); }
 
 extern void *lbl_1_data_1357F8[];
 
+typedef struct LifeContactMenu {
+    /* 0000 */ u8 pad0[0x2BA0];
+    /* 2BA0 */ u8 obj2BA0[0xE0];
+    /* 2C80 */ void *unk2C80;
+    /* 2C84 */ u8 pad2C84[0xC];
+    /* 2C90 */ u8 obj2C90[0x100];
+    /* 2D90 */ s32 unk2D90;
+    /* 2D94 */ void *unk2D94;
+    /* 2D98 */ u8 obj2D98[0x78];
+    /* 2E10 */ f32 unk2E10;
+    /* 2E14 */ f32 unk2E14;
+    /* 2E18 */ u8 pad2E18[0x8];
+    /* 2E20 */ f32 unk2E20;
+} LifeContactMenu;
 /* Starts the screen of friends and acquaintances. */
 void *LifeContactMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_1357F8);
-    Pane_Create((u8 *)arg0 + 0x2BA0);
-    *(s32 *)((u8 *)arg0 + 0x2C80) = 0;
-    Picture_Create((u8 *)arg0 + 0x2C90);
-    *(s32 *)((u8 *)arg0 + 0x2D90) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2D94) = 0;
-    ListCursor_Create((u8 *)arg0 + 0x2D98);
-    Math_ClearVec4((u8 *)arg0 + 0x2E10);
-    Math_ClearVec4((u8 *)arg0 + 0x2E20);
+    Pane_Create(((LifeContactMenu *)arg0)->obj2BA0);
+    *(s32 *)((u8 *)&((LifeContactMenu *)arg0)->unk2C80) = 0;
+    Picture_Create(((LifeContactMenu *)arg0)->obj2C90);
+    ((LifeContactMenu *)arg0)->unk2D90 = 0;
+    *(s32 *)((u8 *)&((LifeContactMenu *)arg0)->unk2D94) = 0;
+    ListCursor_Create(((LifeContactMenu *)arg0)->obj2D98);
+    Math_ClearVec4((u8 *)&((LifeContactMenu *)arg0)->unk2E10);
+    Math_ClearVec4((u8 *)&((LifeContactMenu *)arg0)->unk2E20);
     return arg0;
 }
 
 /* Deletes the screen of friends and acquaintances. */
 void *LifeContactMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        ListCursor_Destroy((u8 *)arg0 + 0x2D98, -1);
-        Picture_Destroy((u8 *)arg0 + 0x2C90, -1);
-        Pane_Destroy((u8 *)arg0 + 0x2BA0, -1);
+        ListCursor_Destroy(((LifeContactMenu *)arg0)->obj2D98, -1);
+        Picture_Destroy(((LifeContactMenu *)arg0)->obj2C90, -1);
+        Pane_Destroy(((LifeContactMenu *)arg0)->obj2BA0, -1);
         SeasonScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -106,13 +120,13 @@ void *LifeContactMenu_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus on
 /* Frees everything the screen of friends and acquaintances built. */
 extern "C" void LifeContactMenu_Release(u8 *arg0) {
-    if (*(Obj425D24 **)(arg0 + 0x2D90) != 0) {
-        delete *(Obj425D24 **)(arg0 + 0x2D90);
-        *(Obj425D24 **)(arg0 + 0x2D90) = 0;
+    if (*(Obj425D24 **)((u8 *)&((LifeContactMenu *)arg0)->unk2D90) != 0) {
+        delete *(Obj425D24 **)((u8 *)&((LifeContactMenu *)arg0)->unk2D90);
+        *(Obj425D24 **)((u8 *)&((LifeContactMenu *)arg0)->unk2D90) = 0;
     }
-    if (*(Obj425D24 **)(arg0 + 0x2D94) != 0) {
-        delete *(Obj425D24 **)(arg0 + 0x2D94);
-        *(Obj425D24 **)(arg0 + 0x2D94) = 0;
+    if (((Obj425D24 *)((LifeContactMenu *)arg0)->unk2D94) != 0) {
+        delete ((Obj425D24 *)((LifeContactMenu *)arg0)->unk2D94);
+        *(Obj425D24 **)((u8 *)&((LifeContactMenu *)arg0)->unk2D94) = 0;
     }
     fn_1_E4D1C(arg0);
 }
@@ -121,14 +135,14 @@ extern "C" void LifeContactMenu_Release(u8 *arg0) {
 /* Shows the cursor when the screen of friends and acquaintances is in. */
 extern "C" void LifeContactMenu_EndEnter(u8 *arg0) {
     SeasonScreen_Refresh(arg0);
-    (*(Obj425D84 **)(arg0 + 0x2D94))->vf10(1);
+    (((Obj425D84 *)((LifeContactMenu *)arg0)->unk2D94))->vf10(1);
 }
 
 #pragma cplusplus on
 /* Hides the cursor when the screen of friends and acquaintances leaves. */
 extern "C" void LifeContactMenu_OnLeave(u8 *arg0) {
     fn_1_17308(arg0);
-    (*(Obj425D84 **)(arg0 + 0x2D94))->vf10(0);
+    (((Obj425D84 *)((LifeContactMenu *)arg0)->unk2D94))->vf10(0);
 }
 #pragma cplusplus reset
 
@@ -153,7 +167,7 @@ void LifeContactMenu_BuildStep(void *arg0) {
     Math_CopyVec4_F118(a, b);
     Screen_AddTitleAt(arg0, a[0], a[1], FILE_mylife_important_base, 0x40000348);
     LifeContactMenu_Build(arg0);
-    ListCursor_InitLine((u8 *)arg0 + 0x2D98, 3, 1, 2);
+    ListCursor_InitLine(((LifeContactMenu *)arg0)->obj2D98, 3, 1, 2);
     Screen_SetState(arg0, 5);
 }
 
@@ -167,16 +181,16 @@ extern "C" void LifeContactMenu_Update(Obj427380 *arg0) {
     u8 *p = (u8 *)arg0;
     Screen_Update(arg0);
     if (Input_IsLeftPressed(0)) {
-        if (ListCursor_MoveLeft(p + 0x2D98)) {
+        if (ListCursor_MoveLeft(((LifeContactMenu *)p)->obj2D98)) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsRightPressed(0)) {
-        if (ListCursor_MoveRight(p + 0x2D98)) {
+        if (ListCursor_MoveRight(((LifeContactMenu *)p)->obj2D98)) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsAcceptPressed(0)) {
         BOOL done = FALSE;
-        switch (ListCursor_GetIndex(p + 0x2D98)) {
+        switch (ListCursor_GetIndex(((LifeContactMenu *)p)->obj2D98)) {
         case 0:
             arg0->vfC0(0x15C, 0);
             Screen_SetState(arg0, 7);
@@ -193,18 +207,18 @@ extern "C" void LifeContactMenu_Update(Obj427380 *arg0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1003);
             break;
         }
-        if (LifeContactPanel_AreFacesReady(*(void **)(p + 0x2C80)) && done) {
+        if (LifeContactPanel_AreFacesReady(((LifeContactMenu *)p)->unk2C80) && done) {
             for (u32 i = 0; i < 4; i++) {
-                LifeContactPanel_SetFaceVisible(*(void **)(p + 0x2C80), 0, (u8)i);
+                LifeContactPanel_SetFaceVisible(((LifeContactMenu *)p)->unk2C80, 0, (u8)i);
             }
-            LifeContactPanel_SetFollowsCursor(*(void **)(p + 0x2C80), 0);
+            LifeContactPanel_SetFollowsCursor(((LifeContactMenu *)p)->unk2C80, 0);
         }
     } else if (Input_IsCancelPressed(0)) {
-        if (LifeContactPanel_AreFacesReady(*(void **)(p + 0x2C80))) {
+        if (LifeContactPanel_AreFacesReady(((LifeContactMenu *)p)->unk2C80)) {
             for (u32 i = 0; i < 4; i++) {
-                LifeContactPanel_SetFaceVisible(*(void **)(p + 0x2C80), 0, (u8)i);
+                LifeContactPanel_SetFaceVisible(((LifeContactMenu *)p)->unk2C80, 0, (u8)i);
             }
-            LifeContactPanel_SetFollowsCursor(*(void **)(p + 0x2C80), 0);
+            LifeContactPanel_SetFollowsCursor(((LifeContactMenu *)p)->unk2C80, 0);
         }
         arg0->vfC0(0x14F, 0);
         Screen_SetState(arg0, 7);
@@ -239,33 +253,33 @@ extern "C" void LifeContactMenu_Build(void *self_) {
     u8 i;
     u8 *self = (u8 *)self_;
     Math_ClearVec4(&a);
-    Screen_AttachNode(self + 0x2ba0, (void *)Screen_GetLayer(self, 0xb));
-    Pane_SetRoot(self + 0x2ba0, 0);
-    *(void **)(self + 0x2c80) = LifeContactPanel_New(self, self + 0x2ba0, 0);
-    (*(V427C2C **)(self + 0x2c80))->v1C(0);
+    Screen_AttachNode(((LifeContactMenu *)self)->obj2BA0, (void *)Screen_GetLayer(self, 0xb));
+    Pane_SetRoot(((LifeContactMenu *)self)->obj2BA0, 0);
+    ((LifeContactMenu *)self)->unk2C80 = LifeContactPanel_New(self, ((LifeContactMenu *)self)->obj2BA0, 0);
+    (((V427C2C *)((LifeContactMenu *)self)->unk2C80))->v1C(0);
     SeasonLayout_GetPicturePosition(&b, FILE_mylife_important_base, 0x4000009c);
     Math_CopyVec4_F118(&a, &b);
-    (*(V427C2C **)(self + 0x2c80))->v28(a.x, a.y);
-    *(s32 *)(self + 0x2d90) = (s32)SurfBuilder_Create(0x40);
+    (((V427C2C *)((LifeContactMenu *)self)->unk2C80))->v28(a.x, a.y);
+    ((LifeContactMenu *)self)->unk2D90 = (s32)SurfBuilder_Create(0x40);
     SeasonLayout_GetPicturePosition(&c, FILE_mylife_important_base, 0x4000008c);
     Math_CopyVec4_F118(&a, &c);
     for (i = 0; i < 4; i++) {
-        if (i < 3) SurfBuilder_AddFromFile((void *)(*(s32 *)(self + 0x2d90)), FILE_mylife_important_base, lbl_1_data_1357E8[i]);
-        else SurfBuilder_AddFromFileAt(*(void **)(self + 0x2d90), FILE_mylife_important_base, lbl_1_data_1357E8[i], a.x, a.y);
+        if (i < 3) SurfBuilder_AddFromFile((void *)(((LifeContactMenu *)self)->unk2D90), FILE_mylife_important_base, lbl_1_data_1357E8[i]);
+        else SurfBuilder_AddFromFileAt(*(void **)((u8 *)&((LifeContactMenu *)self)->unk2D90), FILE_mylife_important_base, lbl_1_data_1357E8[i], a.x, a.y);
     }
-    Screen_AttachNode(self + 0x2c90, (void *)Screen_GetLayer(self, 0xc));
-    Pane_SetRoot(self + 0x2c90, 0);
-    Picture_Load(self + 0x2c90, FILE_mylife_important_base, (s32)SurfBuilder_Build((void *)(*(s32 *)(self + 0x2d90)), 1));
-    *(void **)(self + 0x2d94) = CursorFrame_New((void *)((self + 0x2ba0)), 0);
-    Pane_SetRoot(*(void **)(self + 0x2d94), 0);
-    CursorFrame_FitPictureFromFile(*(void **)(self + 0x2d94), FILE_mylife_important_base, 0x40000494, 1);
-    (*(V427C2C **)(self + 0x2d94))->v10(0);
+    Screen_AttachNode(((LifeContactMenu *)self)->obj2C90, (void *)Screen_GetLayer(self, 0xc));
+    Pane_SetRoot(((LifeContactMenu *)self)->obj2C90, 0);
+    Picture_Load(((LifeContactMenu *)self)->obj2C90, FILE_mylife_important_base, (s32)SurfBuilder_Build((void *)(((LifeContactMenu *)self)->unk2D90), 1));
+    ((LifeContactMenu *)self)->unk2D94 = CursorFrame_New((void *)((((LifeContactMenu *)self)->obj2BA0)), 0);
+    Pane_SetRoot(((LifeContactMenu *)self)->unk2D94, 0);
+    CursorFrame_FitPictureFromFile(((LifeContactMenu *)self)->unk2D94, FILE_mylife_important_base, 0x40000494, 1);
+    (((V427C2C *)((LifeContactMenu *)self)->unk2D94))->v10(0);
     SeasonLayout_GetPicturePosition(&d, FILE_mylife_important_base, 0x40000084);
-    Math_CopyVec4_F118(self + 0x2e10, &d);
+    Math_CopyVec4_F118((u8 *)&((LifeContactMenu *)self)->unk2E10, &d);
     SeasonLayout_GetPicturePosition(&f, FILE_mylife_important_base, 0x40000088);
-    Vec_Subtract(&e, &f, self + 0x2e10);
-    Math_CopyVec4_F118(self + 0x2e20, &e);
-    Pane_SetPosXY(*(void **)(self + 0x2d94), *(f32 *)(self + 0x2e10) + 2.0f * *(f32 *)(self + 0x2e20), *(f32 *)(self + 0x2e14));
+    Vec_Subtract(&e, &f, (u8 *)&((LifeContactMenu *)self)->unk2E10);
+    Math_CopyVec4_F118((u8 *)&((LifeContactMenu *)self)->unk2E20, &e);
+    Pane_SetPosXY(((LifeContactMenu *)self)->unk2D94, ((LifeContactMenu *)self)->unk2E10 + 2.0f * ((LifeContactMenu *)self)->unk2E20, ((LifeContactMenu *)self)->unk2E14);
 }
 #pragma ppc_iro_level reset
 #pragma opt_common_subs reset
@@ -276,8 +290,8 @@ extern "C" void LifeContactMenu_Build(void *self_) {
 
 /* Puts the cursor of the screen of friends and acquaintances on the chosen option. */
 void LifeContactMenu_PlaceCursor(u8 *arg0) {
-    f32 ofs = *(f32 *)(arg0 + 0x2E20) * (f32)ListCursor_GetIndex(arg0 + 0x2D98);
-    Pane_SetPosXY(*(void **)(arg0 + 0x2D94), *(f32 *)(arg0 + 0x2E10) + ofs, *(f32 *)(arg0 + 0x2E14));
+    f32 ofs = ((LifeContactMenu *)arg0)->unk2E20 * (f32)ListCursor_GetIndex(((LifeContactMenu *)arg0)->obj2D98);
+    Pane_SetPosXY(((LifeContactMenu *)arg0)->unk2D94, ((LifeContactMenu *)arg0)->unk2E10 + ofs, ((LifeContactMenu *)arg0)->unk2E14);
 }
 
 u32 lbl_1_data_1357E8[4] = { 0x40000494, 0x40000428, 0x400003bc, 0x40000500 };

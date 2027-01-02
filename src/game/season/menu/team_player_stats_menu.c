@@ -30,18 +30,30 @@
 
 /* Team Player Stats Menu: 0x5B40 bytes. */
 typedef struct TeamPlayerStatsMenu {
-    u8 pad0[0x2BA4];
+    /* 0000 */ u8 pad0[0x2B98];
+    /* 2B98 */ u8 obj2B98[0xC];
     /* 2BA4 */ s32 unk2BA4;
-    u8 pad2BA8[0x70];
+    /* 2BA8 */ u8 obj2BA8[0x6C];
+    /* 2C14 */ s32 unk2C14;
     /* 2C18 */ s32 unk2C18;
     /* 2C1C */ u8 unk2C1C;
-    u8 pad2C1D[0x1ADF];
+    /* 2C1D */ u8 pad2C1D[0x3];
+    /* 2C20 */ u8 obj2C20[0x1ADC];
     /* 46FC */ u8 unk46FC;
     u8 pad46FD[0x3];
     /* 4700 */ s32 tabMode;
-    u8 pad4704[0x1408];
+    /* 4704 */ u8 pad4704[0x13F0];
+    /* 5AF4 */ void *unk5AF4;
+    /* 5AF8 */ u8 pad5AF8[0x8];
+    /* 5B00 */ void *unk5B00;
+    /* 5B04 */ u8 pad5B04[0x8];
     /* 5B0C */ void *teamPicker;
-    u8 pad5B10[0x30];
+    /* 5B10 */ s32 unk5B10;
+    /* 5B14 */ u8 pad5B14[0x8];
+    /* 5B1C */ void *unk5B1C;
+    /* 5B20 */ u8 pad5B20[0x8];
+    /* 5B28 */ void *unk5B28;
+    /* 5B2C */ u8 pad5B2C[0x14];
 } TeamPlayerStatsMenu;
 #pragma cplusplus on
 extern "C" void Screen_Update(void *);
@@ -251,26 +263,26 @@ void TeamPlayerStatsMenu_New(s32 arg0) {
 void *TeamPlayerStatsMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_147354);
-    *(s32 *)((u8 *)arg0 + 0x2BA4) = -1;
-    ListCursor_Create((u8 *)arg0 + 0x2BA8);
-    *(s32 *)((u8 *)arg0 + 0x2C14) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2C18) = 0;
-    *(u8 *)((u8 *)arg0 + 0x2C1C) = 1;
-    PlayerRanking_Create((u8 *)arg0 + 0x2C20);
-    *(u8 *)((u8 *)arg0 + 0x46FC) = 0;
-    *(s32 *)((u8 *)arg0 + 0x5B0C) = 0;
-    *(s32 *)((u8 *)arg0 + 0x5B10) = 0;
-    memset((u8 *)arg0 + 0x5B28, 0, 0xC);
-    memset((u8 *)arg0 + 0x5AF4, 0, 0xC);
-    memset((u8 *)arg0 + 0x5B00, 0, 0xC);
+    ((TeamPlayerStatsMenu *)arg0)->unk2BA4 = -1;
+    ListCursor_Create(((TeamPlayerStatsMenu *)arg0)->obj2BA8);
+    ((TeamPlayerStatsMenu *)arg0)->unk2C14 = 0;
+    ((TeamPlayerStatsMenu *)arg0)->unk2C18 = 0;
+    ((TeamPlayerStatsMenu *)arg0)->unk2C1C = 1;
+    PlayerRanking_Create(((TeamPlayerStatsMenu *)arg0)->obj2C20);
+    ((TeamPlayerStatsMenu *)arg0)->unk46FC = 0;
+    *(s32 *)((u8 *)&((TeamPlayerStatsMenu *)arg0)->teamPicker) = 0;
+    ((TeamPlayerStatsMenu *)arg0)->unk5B10 = 0;
+    memset((u8 *)&((TeamPlayerStatsMenu *)arg0)->unk5B28, 0, 0xC);
+    memset((u8 *)&((TeamPlayerStatsMenu *)arg0)->unk5AF4, 0, 0xC);
+    memset((u8 *)&((TeamPlayerStatsMenu *)arg0)->unk5B00, 0, 0xC);
     return arg0;
 }
 
 /* Cleans up the team player statistics display. */
 void *TeamPlayerStatsMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        PlayerRanking_Destroy((u8 *)arg0 + 0x2C20, -1);
-        ListCursor_Destroy((u8 *)arg0 + 0x2BA8, -1);
+        PlayerRanking_Destroy(((TeamPlayerStatsMenu *)arg0)->obj2C20, -1);
+        ListCursor_Destroy(((TeamPlayerStatsMenu *)arg0)->obj2BA8, -1);
         SeasonScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -286,20 +298,20 @@ extern "C" void TeamPlayerStatsMenu_Release(u8 *arg0) {
     VDel5557D4 *p;
     fn_1_E4D1C(arg0);
     for (i = 0; i < 3; i++) {
-        p = *(VDel5557D4 **)(arg0 + 0x5AF4);
+        p = ((VDel5557D4 *)((TeamPlayerStatsMenu *)arg0)->unk5AF4);
         if (p != 0) {
             if (p != 0) p->vf08(1);
-            *(void **)(arg0 + 0x5AF4) = 0;
+            ((TeamPlayerStatsMenu *)arg0)->unk5AF4 = 0;
         }
-        p = *(VDel5557D4 **)(arg0 + 0x5B00);
+        p = ((VDel5557D4 *)((TeamPlayerStatsMenu *)arg0)->unk5B00);
         if (p != 0) {
             if (p != 0) p->vf08(1);
-            *(void **)(arg0 + 0x5B00) = 0;
+            ((TeamPlayerStatsMenu *)arg0)->unk5B00 = 0;
         }
-        p = *(VDel5557D4 **)(arg0 + 0x5B28);
+        p = ((VDel5557D4 *)((TeamPlayerStatsMenu *)arg0)->unk5B28);
         if (p != 0) {
             if (p != 0) p->vf08(1);
-            *(void **)(arg0 + 0x5B28) = 0;
+            ((TeamPlayerStatsMenu *)arg0)->unk5B28 = 0;
         }
         arg0 += 4;
     }
@@ -365,9 +377,9 @@ void TeamPlayerStatsMenu_SetStep(void *arg0, s32 arg1) {
 
 /* Installs the behavior for the active step of the team player statistics display. */
 void TeamPlayerStatsMenu_InstallStepMethod(void *__restrict arg0, void *__restrict arg1) {
-    ((s32 *)((u8 *)arg0 + 0x2B98))[0] = ((s32 *)arg1)[0];
-    ((s32 *)((u8 *)arg0 + 0x2B98))[1] = ((s32 *)arg1)[1];
-    ((s32 *)((u8 *)arg0 + 0x2B98))[2] = ((s32 *)arg1)[2];
+    ((s32 *)(((TeamPlayerStatsMenu *)arg0)->obj2B98))[0] = ((s32 *)arg1)[0];
+    ((s32 *)(((TeamPlayerStatsMenu *)arg0)->obj2B98))[1] = ((s32 *)arg1)[1];
+    ((s32 *)(((TeamPlayerStatsMenu *)arg0)->obj2B98))[2] = ((s32 *)arg1)[2];
 }
 #pragma cplusplus on
 class V555B58 { public:
@@ -446,7 +458,7 @@ void TeamPlayerStatsMenu_StartCategorySlide(TeamPlayerStatsMenu *self) {
     SlideGroup_Reset(Screen_GetTransitions(self));
     p = (u8 *)self;
     for (i = 0; i < 3; i++) {
-        v = GridScrollList_GetNode(*(void **)(p + 0x5B1C));
+        v = GridScrollList_GetNode(((TeamPlayerStatsMenu *)p)->unk5B1C);
         SlideGroup_Add(Screen_GetTransitions(self), v);
         p += 4;
     }
@@ -490,8 +502,8 @@ extern "C" void TeamPlayerStatsMenu_SwitchActiveCategory(void *arg0) {
     u8 *p = (u8 *)arg0;
     s32 i;
     for (i = 0; i < 3; i++) {
-        (*(V555FC0 **)(p + 0x5B1C))->vf74(0);
-        (*(VObj55AE30 **)(p + 0x5B28))->vf10(0);
+        (((V555FC0 *)((TeamPlayerStatsMenu *)p)->unk5B1C))->vf74(0);
+        (((VObj55AE30 *)((TeamPlayerStatsMenu *)p)->unk5B28))->vf10(0);
         p += 4;
     }
     M2C_FIELD((u8 *)arg0 + ((TeamPlayerStatsMenu *)arg0)->unk2C18 * 4, V555FC0 **, 0x5B1C)->vf74(1);
@@ -505,9 +517,9 @@ void TeamPlayerStatsMenu_SetActiveListFocus(void *arg0, s32 arg1) {
     char *p = (char *)arg0;
     s32 i = 0;
     for (; i < 3; i++) {
-        CursorFrame_SetStill(StatsRowList_GetCursor(*(void **)(p + 0x5B1C), 1), arg1);
-        CursorFrame_SetStill(StatsRowList_GetCursor(*(void **)(p + 0x5B1C), 0), arg1);
-        CursorFrame_SetStill(*(void **)(p + 0x5B28), arg1);
+        CursorFrame_SetStill(StatsRowList_GetCursor(((TeamPlayerStatsMenu *)p)->unk5B1C, 1), arg1);
+        CursorFrame_SetStill(StatsRowList_GetCursor(((TeamPlayerStatsMenu *)p)->unk5B1C, 0), arg1);
+        CursorFrame_SetStill(((TeamPlayerStatsMenu *)p)->unk5B28, arg1);
         p += 4;
     }
     TeamPicker_SetInactive(((TeamPlayerStatsMenu *)arg0)->teamPicker, arg1);

@@ -25,13 +25,24 @@ extern void *FileSaveBlock_Destroy(void *, s32);
 extern void *lbl_1_data_6E50[];
 extern void *memset(void *, int, unsigned long);
 void *MainSaveBlock_Get(void *);
+typedef struct MainSaveBlock {
+    /* 0000 */ u8 pad0[0x8];
+    /* 0008 */ s32 unk8;
+    /* 000C */ u8 padC[0x4];
+    /* 0010 */ u8 obj10[0x28];
+    /* 0038 */ void *unk38;
+    /* 003C */ u8 pad3C[0xD4];
+    /* 0110 */ u8 obj110[0x208];
+    /* 0318 */ s32 unk318;
+    /* 031C */ s32 unk31C;
+} MainSaveBlock;
 extern void *lbl_1_data_6D90[];
 void *MainSaveBlock_Create(void *arg0) {
     FileSaveBlock_Create(arg0);
-    M2C_FIELD(arg0, void **, 0x38) = ((u8 *)lbl_1_data_6CA8);
-    MainSaveLayout_Create((u8 *)arg0 + 0x110);
-    M2C_FIELD(arg0, s32 *, 0x318) = 0;
-    M2C_FIELD(arg0, s32 *, 0x31C) = 0;
+    ((MainSaveBlock *)arg0)->unk38 = ((u8 *)lbl_1_data_6CA8);
+    MainSaveLayout_Create(((MainSaveBlock *)arg0)->obj110);
+    ((MainSaveBlock *)arg0)->unk318 = 0;
+    ((MainSaveBlock *)arg0)->unk31C = 0;
     lbl_1_bss_7338[0] = arg0;
     return arg0;
 }
@@ -39,7 +50,7 @@ void *MainSaveBlock_Create(void *arg0) {
 void *MainSaveBlock_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         lbl_1_bss_7338[0] = 0;
-        MainSaveLayout_Destroy((s32)((u8 *)arg0 + 0x110), -1);
+        MainSaveLayout_Destroy((s32)(((MainSaveBlock *)arg0)->obj110), -1);
         FileSaveBlock_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -109,10 +120,10 @@ extern "C" s32 MainSaveBlock_AreChecksumsGood(Obj63F14 *arg0) {
 #pragma cplusplus reset
 
 void MainSaveBlock_FindMissingKinds(char *arg0) {
-    if (*(s32 *)(arg0 + 0x31C) == 9) {
-        SaveStates_FindMissingKinds(arg0 + 0x10, 7);
+    if (((MainSaveBlock *)arg0)->unk31C == 9) {
+        SaveStates_FindMissingKinds(((MainSaveBlock *)arg0)->obj10, 7);
     } else {
-        SaveStates_FindMissingKinds(arg0 + 0x10, 1);
+        SaveStates_FindMissingKinds(((MainSaveBlock *)arg0)->obj10, 1);
     }
 }
 
@@ -122,10 +133,10 @@ int MainSaveBlock_SetRead(void *arg0, s32 arg1, void *arg2_, s32 arg3) {
     if (arg1 >= 0x10) {
         ok = 0;
     } else {
-        M2C_FIELD(arg0, s32 *, 0x31C) = 0;
+        ((MainSaveBlock *)arg0)->unk31C = 0;
         SaveBlock_BeginRequest(arg0);
-        M2C_FIELD(arg0, s32 *, 0x318) = arg1;
-        M2C_FIELD(arg0, s32 *, 8) = arg2;
+        ((MainSaveBlock *)arg0)->unk318 = arg1;
+        ((MainSaveBlock *)arg0)->unk8 = arg2;
         ok = 1;
     }
     if (ok) {
@@ -140,10 +151,10 @@ int MainSaveBlock_SetQuietRead(void *arg0, s32 arg1, void *arg2_, s32 arg3) {
     if (arg1 >= 0x10) {
         ok = 0;
     } else {
-        M2C_FIELD(arg0, s32 *, 0x31C) = 1;
+        ((MainSaveBlock *)arg0)->unk31C = 1;
         SaveBlock_BeginRequest(arg0);
-        M2C_FIELD(arg0, s32 *, 0x318) = arg1;
-        M2C_FIELD(arg0, s32 *, 8) = arg2;
+        ((MainSaveBlock *)arg0)->unk318 = arg1;
+        ((MainSaveBlock *)arg0)->unk8 = arg2;
         ok = 1;
     }
     if (ok) {
@@ -153,20 +164,20 @@ int MainSaveBlock_SetQuietRead(void *arg0, s32 arg1, void *arg2_, s32 arg3) {
 }
 
 int MainSaveBlock_SetPastRead(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0x31C) = 3;
+    ((MainSaveBlock *)arg0)->unk31C = 3;
     SaveBlock_BeginRequest(arg0);
-    M2C_FIELD(arg0, s32 *, 0x318) = 0xE;
-    M2C_FIELD(arg0, s32 *, 8) = arg1;
+    ((MainSaveBlock *)arg0)->unk318 = 0xE;
+    ((MainSaveBlock *)arg0)->unk8 = arg1;
     return 1;
 }
 
 int MainSaveBlock_SetWrite(void *arg0, s32 arg1, void *arg2_, s32 arg3) {
     s32 arg2 = (s32)arg2_;
     if (arg1 < 0x10) {
-        M2C_FIELD(arg0, s32 *, 0x31C) = 4;
+        ((MainSaveBlock *)arg0)->unk31C = 4;
         SaveBlock_BeginRequest(arg0);
-        M2C_FIELD(arg0, s32 *, 0x318) = arg1;
-        M2C_FIELD(arg0, s32 *, 8) = arg2;
+        ((MainSaveBlock *)arg0)->unk318 = arg1;
+        ((MainSaveBlock *)arg0)->unk8 = arg2;
     }
     return 1;
 }
@@ -174,25 +185,25 @@ int MainSaveBlock_SetWrite(void *arg0, s32 arg1, void *arg2_, s32 arg3) {
 int MainSaveBlock_SetDirectWrite(void *arg0, s32 arg1, void *arg2_, s32 arg3) {
     s32 arg2 = (s32)arg2_;
     if (arg1 < 0x10) {
-        M2C_FIELD(arg0, s32 *, 0x31C) = 5;
+        ((MainSaveBlock *)arg0)->unk31C = 5;
         SaveBlock_BeginRequest(arg0);
-        M2C_FIELD(arg0, s32 *, 0x318) = arg1;
-        M2C_FIELD(arg0, s32 *, 8) = arg2;
+        ((MainSaveBlock *)arg0)->unk318 = arg1;
+        ((MainSaveBlock *)arg0)->unk8 = arg2;
     }
     return 1;
 }
 
 int MainSaveBlock_SetCheck(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x31C) = 8;
+    ((MainSaveBlock *)arg0)->unk31C = 8;
     SaveBlock_BeginRequest(arg0);
     return 1;
 }
 
 int MainSaveBlock_SetReadAll(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0x31C) = 9;
+    ((MainSaveBlock *)arg0)->unk31C = 9;
     SaveBlock_BeginRequest(arg0);
-    M2C_FIELD(arg0, s32 *, 0x318) = 0xF;
-    M2C_FIELD(arg0, s32 *, 8) = arg1;
+    ((MainSaveBlock *)arg0)->unk318 = 0xF;
+    ((MainSaveBlock *)arg0)->unk8 = arg1;
     return 1;
 }
 
@@ -203,7 +214,7 @@ int fn_1_64350(void *arg0) { return 1; }
 
 extern void FileSaveBlock_StartKinds(void *, int);
 void MainSaveBlock_PickKinds(char *arg0) {
-    if (*(s32 *)(arg0 + 0x31C) == 9) {
+    if (((MainSaveBlock *)arg0)->unk31C == 9) {
         FileSaveBlock_StartKinds(arg0, 7);
     } else {
         FileSaveBlock_StartKinds(arg0, 0);
@@ -214,23 +225,41 @@ s32 MainSaveBlock_GetFile(void) { return 0; }
 
 char *MainSaveBlock_GetOwnLayout(char *arg0) { return arg0 + 0x110; }
 
-int MainSaveBlock_IsDirectWrite(char *arg0) { return *(s32 *)(arg0 + 0x31C) == 5; }
+int MainSaveBlock_IsDirectWrite(char *arg0) { return ((MainSaveBlock *)arg0)->unk31C == 5; }
 
-int MainSaveBlock_HasData(char *arg0) { return *(s32 *)(arg0 + *(s32 *)(arg0 + 0x318) * 4 + 0xC8) != 0; }
+int MainSaveBlock_HasData(char *arg0) { return *(s32 *)(arg0 + ((MainSaveBlock *)arg0)->unk318 * 4 + 0xC8) != 0; }
 
 s32 MainSaveBlock_GetSection(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x318);
+    return ((MainSaveBlock *)arg0)->unk318;
 }
 
+typedef struct SlotSaveBlock {
+    /* 0000 */ u8 pad0[0x10];
+    /* 0010 */ u8 obj10[0x28];
+    /* 0038 */ void *unk38;
+    /* 003C */ u8 pad3C[0x4];
+    /* 0040 */ s32 *unk40;
+    /* 0044 */ u8 pad44[0x84];
+    /* 00C8 */ s32 unkC8;
+    /* 00CC */ s32 unkCC;
+    /* 00D0 */ u8 padD0[0x40];
+    /* 0110 */ void *unk110;
+    /* 0114 */ s32 unk114;
+    /* 0118 */ s32 unk118;
+    /* 011C */ s32 unk11C;
+    /* 0120 */ s32 unk120;
+    /* 0124 */ s32 unk124;
+    /* 0128 */ s32 unk128;
+} SlotSaveBlock;
 void *SlotSaveBlock_Create(u8 *arg0, void *arg1_) {
     s32 arg1 = (s32)arg1_;
     void *p;
     FileSaveBlock_Create(arg0);
-    *(void **)(arg0 + 0x38) = ((u8 *)lbl_1_data_6D18);
-    *(s32 *)(arg0 + 0x110) = 0;
-    *(s32 *)(arg0 + 0x114) = 3;
-    *(s32 *)(arg0 + 0x118) = 5;
-    *(s32 *)(arg0 + 0x11C) = 0;
+    ((SlotSaveBlock *)arg0)->unk38 = ((u8 *)lbl_1_data_6D18);
+    *(s32 *)((u8 *)&((SlotSaveBlock *)arg0)->unk110) = 0;
+    ((SlotSaveBlock *)arg0)->unk114 = 3;
+    ((SlotSaveBlock *)arg0)->unk118 = 5;
+    ((SlotSaveBlock *)arg0)->unk11C = 0;
     lbl_1_bss_7340[0] = (s32)arg0;
     switch (arg1) {
     case 1:
@@ -238,26 +267,26 @@ void *SlotSaveBlock_Create(u8 *arg0, void *arg1_) {
         if (p != 0) {
             p = SeasonSaveLayout_Create(p);
         }
-        *(void **)(arg0 + 0x110) = p;
+        ((SlotSaveBlock *)arg0)->unk110 = p;
         break;
     case 2:
         p = Memory_NewInHeap(0x208, 1);
         if (p != 0) {
             p = LifeSaveLayout_Create(p);
         }
-        *(void **)(arg0 + 0x110) = p;
+        ((SlotSaveBlock *)arg0)->unk110 = p;
         break;
     default:
         p = Memory_NewInHeap(0x208, 1);
         if (p != 0) {
             p = SeasonSaveLayout_Create(p);
         }
-        *(void **)(arg0 + 0x110) = p;
+        ((SlotSaveBlock *)arg0)->unk110 = p;
         break;
     }
-    *(s32 *)(arg0 + 0x120) = 0;
-    *(s32 *)(arg0 + 0x124) = 0;
-    *(s32 *)(arg0 + 0x128) = 0;
+    ((SlotSaveBlock *)arg0)->unk120 = 0;
+    ((SlotSaveBlock *)arg0)->unk124 = 0;
+    ((SlotSaveBlock *)arg0)->unk128 = 0;
     return arg0;
 }
 
@@ -280,14 +309,14 @@ struct Obj64564 {
 extern "C" void *SlotSaveBlock_Destroy(u8 *arg0, int arg1) {
     if (arg0 != 0) {
         Obj644AC *obj;
-        *(void **)(arg0 + 0x38) = ((u8 *)lbl_1_data_6D18);
+        ((SlotSaveBlock *)arg0)->unk38 = ((u8 *)lbl_1_data_6D18);
         lbl_1_bss_7340[0] = 0;
-        obj = *(Obj644AC **)(arg0 + 0x110);
+        obj = ((Obj644AC *)((SlotSaveBlock *)arg0)->unk110);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(Obj644AC **)(arg0 + 0x110) = 0;
+            *(Obj644AC **)((u8 *)&((SlotSaveBlock *)arg0)->unk110) = 0;
         }
         FileSaveBlock_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -296,7 +325,7 @@ extern "C" void *SlotSaveBlock_Destroy(u8 *arg0, int arg1) {
 }
 
 extern "C" s32 SlotSaveBlock_GetData(u8 *arg0) {
-    return ((s32 *)(arg0 + 0x120))[**(s32 **)(arg0 + 0x40)];
+    return ((s32 *)((u8 *)&((SlotSaveBlock *)arg0)->unk120))[*((SlotSaveBlock *)arg0)->unk40];
 }
 
 extern "C" void SlotSaveBlock_CalcChecksums(Obj64564 *arg0) {
@@ -308,16 +337,16 @@ extern "C" void SlotSaveBlock_CalcChecksums(Obj64564 *arg0) {
 
 extern "C" void SlotSaveBlock_FindMissingKinds(u8 *arg0) {
     s32 mode;
-    switch (*(s32 *)(arg0 + 0x118)) {
+    switch (((SlotSaveBlock *)arg0)->unk118) {
     case 2:
-        if ((*(Obj644AC **)(arg0 + 0x110))->vf10() == 1) {
+        if ((((Obj644AC *)((SlotSaveBlock *)arg0)->unk110))->vf10() == 1) {
             mode = 2;
         } else {
             mode = 4;
         }
         break;
     case 3:
-        if ((*(Obj644AC **)(arg0 + 0x110))->vf10() == 1) {
+        if ((((Obj644AC *)((SlotSaveBlock *)arg0)->unk110))->vf10() == 1) {
             mode = 2;
         } else {
             mode = 4;
@@ -327,7 +356,7 @@ extern "C" void SlotSaveBlock_FindMissingKinds(u8 *arg0) {
         mode = 0;
         break;
     }
-    SaveStates_FindMissingKinds(arg0 + 0x10, mode);
+    SaveStates_FindMissingKinds(((SlotSaveBlock *)arg0)->obj10, mode);
 }
 #pragma cplusplus reset
 
@@ -335,11 +364,11 @@ int SlotSaveBlock_SetRead(void *arg0, u32 arg1, s32 arg2) {
     if (arg1 >= 3) {
         return 0;
     }
-    M2C_FIELD(arg0, s32 *, 0x118) = 0;
+    ((SlotSaveBlock *)arg0)->unk118 = 0;
     SaveBlock_BeginRequest(arg0);
     M2C_FIELD(arg0, u32 *, 0x11C) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x114) = 1;
-    ((s32 *)((u8 *)arg0 + 0x120))[arg1] = arg2;
+    ((SlotSaveBlock *)arg0)->unk114 = 1;
+    ((s32 *)((u8 *)&((SlotSaveBlock *)arg0)->unk120))[arg1] = arg2;
     return 1;
 }
 
@@ -347,42 +376,42 @@ int SlotSaveBlock_SetWrite(void *arg0, u32 arg1, s32 arg2) {
     if (arg1 >= 3) {
         return 0;
     }
-    M2C_FIELD(arg0, s32 *, 0x118) = 1;
+    ((SlotSaveBlock *)arg0)->unk118 = 1;
     SaveBlock_BeginRequest(arg0);
     M2C_FIELD(arg0, u32 *, 0x11C) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x114) = 1;
-    ((s32 *)((u8 *)arg0 + 0x120))[arg1] = arg2;
+    ((SlotSaveBlock *)arg0)->unk114 = 1;
+    ((s32 *)((u8 *)&((SlotSaveBlock *)arg0)->unk120))[arg1] = arg2;
     return 1;
 }
 
 int SlotSaveBlock_SetSummaryRead(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_FIELD(arg0, s32 *, 0x118) = 2;
+    ((SlotSaveBlock *)arg0)->unk118 = 2;
     SaveBlock_BeginRequest(arg0);
-    M2C_FIELD(arg0, s32 *, 0x11C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x114) = 0;
-    M2C_FIELD(arg0, s32 *, 0x120) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x124) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x128) = arg3;
+    ((SlotSaveBlock *)arg0)->unk11C = 0;
+    ((SlotSaveBlock *)arg0)->unk114 = 0;
+    ((SlotSaveBlock *)arg0)->unk120 = arg1;
+    ((SlotSaveBlock *)arg0)->unk124 = arg2;
+    ((SlotSaveBlock *)arg0)->unk128 = arg3;
     return 1;
 }
 
 int SlotSaveBlock_SetFilesCheck(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x118) = 3;
+    ((SlotSaveBlock *)arg0)->unk118 = 3;
     SaveBlock_BeginRequest(arg0);
     return 1;
 }
 
 int SlotSaveBlock_SetCheck(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x118) = 4;
+    ((SlotSaveBlock *)arg0)->unk118 = 4;
     SaveBlock_BeginRequest(arg0);
     return 1;
 }
 
 extern void FileSaveBlock_ClearRequest(void *);
 void SlotSaveBlock_ClearRequest(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x120) = 0;
-    M2C_FIELD(arg0, s32 *, 0x124) = 0;
-    M2C_FIELD(arg0, s32 *, 0x128) = 0;
+    ((SlotSaveBlock *)arg0)->unk120 = 0;
+    ((SlotSaveBlock *)arg0)->unk124 = 0;
+    ((SlotSaveBlock *)arg0)->unk128 = 0;
     FileSaveBlock_ClearRequest(arg0);
 }
 
@@ -393,16 +422,16 @@ struct Obj64870 {
 };
 extern "C" void SlotSaveBlock_PickKinds(char *arg0) {
     s32 mode;
-    switch (*(s32 *)(arg0 + 0x118)) {
+    switch (((SlotSaveBlock *)arg0)->unk118) {
     case 2:
-        if ((*(Obj64870 **)(arg0 + 0x110))->vf10() == 1) {
+        if ((((Obj64870 *)((SlotSaveBlock *)arg0)->unk110))->vf10() == 1) {
             mode = 2;
         } else {
             mode = 4;
         }
         break;
     case 3:
-        if ((*(Obj64870 **)(arg0 + 0x110))->vf10() == 1) {
+        if ((((Obj64870 *)((SlotSaveBlock *)arg0)->unk110))->vf10() == 1) {
             mode = 2;
         } else {
             mode = 4;
@@ -420,40 +449,57 @@ extern char *lbl_1_data_6D8C;
 extern s32 lbl_1_bss_7348[];
 extern unsigned long strlen(const char *);
 extern void *memcpy(void *, const void *, unsigned long);
-s32 SlotSaveBlock_GetFile(char *arg0) { return *(s32 *)(arg0 + 0x11C); }
+s32 SlotSaveBlock_GetFile(char *arg0) { return ((SlotSaveBlock *)arg0)->unk11C; }
 
-s32 SlotSaveBlock_GetOwnLayout(char *arg0) { return *(s32 *)(arg0 + 0x110); }
+s32 SlotSaveBlock_GetOwnLayout(char *arg0) { return *(s32 *)((u8 *)&((SlotSaveBlock *)arg0)->unk110); }
 
 #pragma cplusplus on
 extern "C" void SlotSaveBlock_IsChecksumGood(Obj64564 *arg0) {
-    s32 a = SaveBlock_GetSizeOfSection(arg0, *(s32 *)((u8 *)arg0 + 0x114));
+    s32 a = SaveBlock_GetSizeOfSection(arg0, ((SlotSaveBlock *)arg0)->unk114);
     s32 b = arg0->vf20();
-    SaveBlock_IsChecksumGood(arg0, (u8 *)b, a, arg0->unkC8[*(s32 *)((u8 *)arg0 + 0x114)].v);
+    SaveBlock_IsChecksumGood(arg0, (u8 *)b, a, arg0->unkC8[((SlotSaveBlock *)arg0)->unk114].v);
 }
 #pragma cplusplus reset
 
 s32 SlotSaveBlock_HasData(char *arg0) {
     s32 result = 1;
-    if (*(s32 *)(arg0 + 0xC8) == 0 && *(s32 *)(arg0 + 0xCC) == 0) {
+    if (((SlotSaveBlock *)arg0)->unkC8 == 0 && ((SlotSaveBlock *)arg0)->unkCC == 0) {
         result = 0;
     }
     return result;
 }
 
-s32 SlotSaveBlock_GetSection(char *arg0) { return *(s32 *)(arg0 + 0x114); }
+s32 SlotSaveBlock_GetSection(char *arg0) { return ((SlotSaveBlock *)arg0)->unk114; }
 
+typedef struct RemoteSaveBlock {
+    /* 0000 */ u8 pad0[0x8];
+    /* 0008 */ s32 unk8;
+    /* 000C */ u8 padC[0x2C];
+    /* 0038 */ void *unk38;
+    /* 003C */ u8 obj3C[0x30];
+    /* 006C */ u8 obj6C[0x40];
+    /* 00AC */ void *unkAC;
+    /* 00B0 */ u32 unkB0;
+    /* 00B4 */ s32 unkB4;
+    /* 00B8 */ s32 unkB8;
+    /* 00BC */ u8 objBC[0x108];
+    /* 01C4 */ u8 obj1C4[0x10];
+    /* 01D4 */ s32 unk1D4;
+    /* 01D8 */ s32 unk1D8;
+    /* 01DC */ s32 unk1DC;
+} RemoteSaveBlock;
 void *RemoteSaveBlock_Create(char *arg0, void *arg1) {
     u8 *p;
     u32 i;
     SaveBlock_Create(arg0);
-    *(void **)(arg0 + 0x38) = ((u8 *)lbl_1_data_6D90);
-    RemoteSaveLayout_Create(arg0 + 0xBC);
-    *(s32 *)(arg0 + 0x1D4) = 1;
-    *(s32 *)(arg0 + 0x1D8) = 0;
-    *(s32 *)(arg0 + 0x1DC) = 0;
+    ((RemoteSaveBlock *)arg0)->unk38 = ((u8 *)lbl_1_data_6D90);
+    RemoteSaveLayout_Create(((RemoteSaveBlock *)arg0)->objBC);
+    ((RemoteSaveBlock *)arg0)->unk1D4 = 1;
+    ((RemoteSaveBlock *)arg0)->unk1D8 = 0;
+    ((RemoteSaveBlock *)arg0)->unk1DC = 0;
     lbl_1_bss_7348[0] = (s32)arg0;
-    memset(arg0 + 0x1C4, 0, 0x10);
-    p = (u8 *)arg0 + 0x3C;
+    memset(((RemoteSaveBlock *)arg0)->obj1C4, 0, 0x10);
+    p = ((RemoteSaveBlock *)arg0)->obj3C;
     for (i = 0; i < 4; i++) {
         memset(p, 0, 6);
         memset(p + 6, 0, 6);
@@ -465,7 +511,7 @@ void *RemoteSaveBlock_Create(char *arg0, void *arg1) {
 void *RemoteSaveBlock_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         lbl_1_bss_7348[0] = 0;
-        RemoteSaveLayout_Destroy((u8 *)arg0 + 0xBC, -1);
+        RemoteSaveLayout_Destroy(((RemoteSaveBlock *)arg0)->objBC, -1);
         SaveBlock_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -516,10 +562,10 @@ int RemoteSaveBlock_IsHeaderGood(char *arg0) {
             return 0;
         }
     }
-    if (*(void **)(arg0 + 0xAC) != RemoteSaveLayout_GetVersion(arg0 + 0xBC, *(s32 *)(arg0 + 0xB4))) {
+    if (((RemoteSaveBlock *)arg0)->unkAC != RemoteSaveLayout_GetVersion(((RemoteSaveBlock *)arg0)->objBC, ((RemoteSaveBlock *)arg0)->unkB4)) {
         return 0;
     }
-    return *(u32 *)(arg0 + 0xB0) == RemoteSaveLayout_CalcFileSize(arg0 + 0xBC, *(u32 *)(arg0 + 0xB4));
+    return ((RemoteSaveBlock *)arg0)->unkB0 == RemoteSaveLayout_CalcFileSize(arg0 + 0xBC, ((u32)((RemoteSaveBlock *)arg0)->unkB4));
 }
 
 #pragma cplusplus on
@@ -530,11 +576,11 @@ struct Sub64C98 {
 };
 extern "C" void RemoteSaveBlock_FillHeader(u8 *arg0) {
     char *str = lbl_1_data_6D8C;
-    memcpy(arg0 + 0x6C, str, strlen(str));
-    *(s32 *)(arg0 + 0xB4) = *(s32 *)(arg0 + 0x1D4);
-    *(void **)(arg0 + 0xAC) = RemoteSaveLayout_GetVersion(arg0 + 0xBC, *(s32 *)(arg0 + 0xB4));
-    *(s32 *)(arg0 + 0xB0) = ((Sub64C98 *)(arg0 + 0xBC))->vf20();
-    *(s32 *)(arg0 + 0xB8) = 0;
+    memcpy(((RemoteSaveBlock *)arg0)->obj6C, str, strlen(str));
+    ((RemoteSaveBlock *)arg0)->unkB4 = ((RemoteSaveBlock *)arg0)->unk1D4;
+    ((RemoteSaveBlock *)arg0)->unkAC = RemoteSaveLayout_GetVersion(((RemoteSaveBlock *)arg0)->objBC, ((RemoteSaveBlock *)arg0)->unkB4);
+    *(s32 *)((u8 *)&((RemoteSaveBlock *)arg0)->unkB0) = ((Sub64C98 *)(arg0 + 0xBC))->vf20();
+    ((RemoteSaveBlock *)arg0)->unkB8 = 0;
 }
 #pragma cplusplus reset
 
@@ -543,13 +589,13 @@ int RemoteSaveBlock_SetWrite(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     if (arg1 >= 3) {
         return 0;
     }
-    M2C_FIELD(arg0, s32 *, 0x1D8) = 2;
+    ((RemoteSaveBlock *)arg0)->unk1D8 = 2;
     SaveBlock_BeginRequest(arg0);
-    e = &((struct Entry *)((u8 *)arg0 + 0x3C))[arg4];
+    e = &((struct Entry *)(((RemoteSaveBlock *)arg0)->obj3C))[arg4];
     memcpy(e->prev, e->cur, 6);
     memset(e->cur, 0, 6);
-    M2C_FIELD(arg0, s32 *, 8) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x1D4) = arg1;
+    ((RemoteSaveBlock *)arg0)->unk8 = arg2;
+    ((RemoteSaveBlock *)arg0)->unk1D4 = arg1;
     return 1;
 }
 
@@ -559,23 +605,23 @@ int RemoteSaveBlock_SetRead(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, 
         return 0;
     }
     if (arg5 != 0) {
-        M2C_FIELD(arg0, s32 *, 0x1D8) = 1;
+        ((RemoteSaveBlock *)arg0)->unk1D8 = 1;
     } else {
-        M2C_FIELD(arg0, s32 *, 0x1D8) = 0;
+        ((RemoteSaveBlock *)arg0)->unk1D8 = 0;
     }
     SaveBlock_BeginRequest(arg0);
-    e = &((struct Entry *)((u8 *)arg0 + 0x3C))[arg4];
+    e = &((struct Entry *)(((RemoteSaveBlock *)arg0)->obj3C))[arg4];
     memcpy(e->prev, e->cur, 6);
     memset(e->cur, 0, 6);
-    M2C_FIELD(arg0, s32 *, 8) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x1D4) = arg1;
+    ((RemoteSaveBlock *)arg0)->unk8 = arg2;
+    ((RemoteSaveBlock *)arg0)->unk1D4 = arg1;
     return 1;
 }
 
 void RemoteSaveBlock_ClearRequest(char *arg0) {
     SaveBlock_ClearRequest(arg0);
-    memset(arg0 + 0x1C4, 0, 0x10);
-    *(s32 *)(arg0 + 0x1DC) = 0;
+    memset(((RemoteSaveBlock *)arg0)->obj1C4, 0, 0x10);
+    ((RemoteSaveBlock *)arg0)->unk1DC = 0;
 }
 
 extern s32 memcmp(void *, void *, s32);
@@ -592,18 +638,18 @@ int RemoteAddress_IsSet(u8 *arg0) {
 }
 
 void RemoteSaveBlock_IsChecksumGood(void *arg0) {
-    SaveBlock_IsChecksumGood(arg0, (u8 *)M2C_FIELD(arg0, s32 *, 8), SaveBlock_GetSizeOfSection(arg0, M2C_FIELD(arg0, s32 *, 0xB4)), M2C_FIELD(arg0, s32 *, 0xB8));
+    SaveBlock_IsChecksumGood(arg0, (u8 *)((RemoteSaveBlock *)arg0)->unk8, SaveBlock_GetSizeOfSection(arg0, ((RemoteSaveBlock *)arg0)->unkB4), ((RemoteSaveBlock *)arg0)->unkB8);
 }
 
 void RemoteSaveBlock_CalcChecksum(char *arg0) {
-    SaveBlock_CalcChecksum(arg0, (u8 *)(*(s32 *)(arg0 + 8)), SaveBlock_GetSizeOfSection(arg0, *(s32 *)(arg0 + 0xB4)), arg0 + 0xB8);
+    SaveBlock_CalcChecksum(arg0, (u8 *)(((RemoteSaveBlock *)arg0)->unk8), SaveBlock_GetSizeOfSection(arg0, ((RemoteSaveBlock *)arg0)->unkB4), (u8 *)&((RemoteSaveBlock *)arg0)->unkB8);
 }
 
-int RemoteSaveBlock_HasSection(char *arg0) { return *(s32 *)(arg0 + 0xB4) == *(s32 *)(arg0 + 0x1D4); }
+int RemoteSaveBlock_HasSection(char *arg0) { return ((RemoteSaveBlock *)arg0)->unkB4 == ((RemoteSaveBlock *)arg0)->unk1D4; }
 
 char *RemoteSaveBlock_GetHeader(char *arg0) { return arg0 + 0x6C; }
 
-s32 RemoteSaveBlock_GetSection(char *arg0) { return *(s32 *)(arg0 + 0x1D4); }
+s32 RemoteSaveBlock_GetSection(char *arg0) { return ((RemoteSaveBlock *)arg0)->unk1D4; }
 
 char *RemoteSaveBlock_GetRemoteLayout(char *arg0) { return arg0 + 0xBC; }
 

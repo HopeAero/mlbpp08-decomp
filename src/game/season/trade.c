@@ -2925,14 +2925,22 @@ s32 Trade_IsStar(void *arg0, void *arg1) {
 
 void *CpuTradePicker_Create(void *);
 void CpuTrade_Set(void *, void *);
+typedef struct CpuTrade {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ u8 obj4[0x1ADC];
+    /* 1AE0 */ u8 obj1AE0[0x10];
+    /* 1AF0 */ u8 obj1AF0[0x10];
+    /* 1B00 */ s32 unk1B00;
+    /* 1B04 */ u8 obj1B04[0x4];
+} CpuTrade;
 extern void* gCpuTrade[];
 extern void *lbl_1_data_1562E8[];
 /* Prepares the part that makes the teams of the machine trade. */
 void *CpuTrade_Create(void *arg0) {
     CpuTradePicker_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_1562E8);
-    *(s32 *)((u8 *)arg0 + 0x1B00) = 0;
-    *((u8 *)arg0 + 0x1B04) = 0;
+    ((CpuTrade *)arg0)->unk1B00 = 0;
+    *(((CpuTrade *)arg0)->obj1B04) = 0;
     return arg0;
 }
 
@@ -3093,7 +3101,7 @@ void TradeResult_Copy(Pk9 *__restrict dst, const Pk9 *__restrict src) {
 void CpuTrade_StartDay(u8 *arg0) {
     u32 v;
     s32 n;
-    *(u32 *)(arg0 + 0x1b00) = 0;
+    *(u32 *)((u8 *)&((CpuTrade *)arg0)->unk1B00) = 0;
     n = Season_GetMonth(Season_GetCalendar());
     if ((u32)(n - 1) <= 6) {
         v = gCpuTradeOdds[n * 3 + 1];
@@ -3221,7 +3229,7 @@ extern "C" s32 CpuTrade_CanOffer(void *arg0, void *arg1) {
     if (((V634B04 *)arg0)->vf24() == 0) {
         return 0;
     }
-    if (*((u8 *)arg0 + 0x1B04) == 0) {
+    if (*(((CpuTrade *)arg0)->obj1B04) == 0) {
         return 0;
     }
     if (TradeOffer_IsPending(arg1) != 0) {
@@ -3258,7 +3266,7 @@ u16 CpuTrade_RollOffer(u8 *arg0) {
         a = 0x10;
         b = 0x2bc;
     }
-    if (*(s32 *)(arg0 + 0x1b00) == a) {
+    if (((CpuTrade *)arg0)->unk1B00 == a) {
         return 0;
     }
     return Rand_TestPerMille(b);
@@ -3535,10 +3543,10 @@ int CpuTrade_PickWanted(u8 *self) {
     u16 id;
 
     mgr = ((void *(*)(void))RosterPlan_GetShared)();
-    NumberMap_Clear(self + 0x1AF0);
+    NumberMap_Clear(((CpuTrade *)self)->obj1AF0);
     pick = ((s32 (*)(void *))CpuTrade_RollPartners)(self);
     PlayerScoreList_Create(&big);
-    for (NumberMap_Begin((s32 *)&it, self + 0x1AE0); NumberMap_End(&end, self + 0x1AE0), NumberMap_AreDifferent(&it, &end); NumberMapIter_Next((s32 *)&it)) {
+    for (NumberMap_Begin((s32 *)&it, ((CpuTrade *)self)->obj1AE0); NumberMap_End(&end, self + 0x1AE0), NumberMap_AreDifferent(&it, &end); NumberMapIter_Next((s32 *)&it)) {
         PlayerScoreList_Empty(&big);
         x = Draft_NeedsBatter(mgr);
         mode = 2;
@@ -3639,7 +3647,7 @@ void CpuTrade_ListCandidates(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     RosterPlan_GetShared();
     team = RosterPlan_GetTeam();
-    PlayerSearch_ClearExcludedTeams(arg0 + 4);
+    PlayerSearch_ClearExcludedTeams(((CpuTrade *)arg0)->obj4);
     n = Season_CountTeams();
     for (i = 0; i < n; i++) {
         if (CpuTrade_CanTeamGive(arg0, i, arg3) == 0) {
@@ -3731,7 +3739,7 @@ int CpuTrade_IsPlayerWanted(u8 *arg0, u16 arg1) {
     u8 found[4];
     u8 end[4];
     key = arg1;
-    if (((int (*)(void *))NumberMap_IsEmpty)(arg0 + 0x1AF0) != 0) {
+    if (((int (*)(void *))NumberMap_IsEmpty)(((CpuTrade *)arg0)->obj1AF0) != 0) {
         return 0;
     }
     NumberMap_End(end, arg0 + 0x1AF0);
@@ -3793,7 +3801,7 @@ extern "C" int CpuTrade_PickOffered(void *arg0) {
     id = 0;
     n = ((s32 (*)(void *, void *))CpuTrade_RollPlan)(self, ((void *(*)(void *))RosterPlan_GetTeam)(((void *(*)(void))RosterPlan_GetShared)()));
     m = ((s32 (*)(void *))CpuTrade_RollCount)(self);
-    NumberMap_Clear(self + 0x1AE0);
+    NumberMap_Clear(((CpuTrade *)self)->obj1AE0);
     g = ((void *(*)(void))RosterPlan_GetShared)();
     B635E1C table;
     IdList_Create(&table);
@@ -5228,6 +5236,10 @@ void *RenewalContractList_GetRow(void *arg0, void *arg1) {
     return node + idx * 0x4C + 0xc;
 }
 
+typedef struct FreeAgentLists {
+    /* 0000 */ u8 pad0[0x78];
+    /* 0078 */ u8 obj78[0x4];
+} FreeAgentLists;
 void *FreeAgentLists_Create(void *arg0) {
     typedef struct { u8 pad[0x78]; u8 m78[4]; } Obj;
     extern void fn_1_5CA5C8(void *);
@@ -5251,7 +5263,7 @@ void *FreeAgents_Create(void *arg0) {
 void *FreeAgentLists_Destroy(void *, s32);
 void *FreeAgentLists_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        RosterIdList_Destroy((u8 *)arg0 + 0x78, -1);
+        RosterIdList_Destroy(((FreeAgentLists *)arg0)->obj78, -1);
         RosterIdList_Destroy(arg0, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -5260,10 +5272,14 @@ void *FreeAgentLists_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
+typedef struct FreeAgents {
+    /* 0000 */ u8 pad0[0x9318];
+    /* 9318 */ u8 obj9318[0x4];
+} FreeAgents;
 void *FreeAgents_Destroy(void *arg0, s32 arg1) {
     extern void FreeAgentMarket_Destroy(void *, s32);
     if (arg0 != 0) {
-        FreeAgentLists_Destroy((char *)arg0 + 0x9318, -1);
+        FreeAgentLists_Destroy(((FreeAgents *)arg0)->obj9318, -1);
         FreeAgentMarket_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -5296,7 +5312,7 @@ void FreeAgents_ListUserPlayers(u8 *arg0) {
 extern void *fn_1_5CB2E0(void *, void *);
 void *FreeAgentLists_Copy(void *arg0, void *arg1) {
     fn_1_5CB2E0(arg0, arg1);
-    fn_1_5CB2E0((u8 *)arg0 + 0x78, (u8 *)arg1 + 0x78);
+    fn_1_5CB2E0(((FreeAgentLists *)arg0)->obj78, (u8 *)arg1 + 0x78);
     return arg0;
 }
 
@@ -5534,12 +5550,17 @@ s32 SeasonTirednessRules_Destroy(s32 arg0, int arg1) {
     return arg0;
 }
 
+typedef struct SeasonCelebration {
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ s32 unk38;
+    /* 003C */ s32 unk3C;
+} SeasonCelebration;
 /* Prepares the task that shows the celebration of a title. */
 void *SeasonCelebration_Create(void *arg0) {
     UpdateTask_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_156440);
-    *(s32 *)((u8 *)arg0 + 0x38) = 0;
-    *(s32 *)((u8 *)arg0 + 0x3C) = 0;
+    ((SeasonCelebration *)arg0)->unk38 = 0;
+    ((SeasonCelebration *)arg0)->unk3C = 0;
     return arg0;
 }
 
@@ -5649,7 +5670,7 @@ void SeasonCelebration_StepWait(void) {
 /* Tells whether the celebration has ended. */
 s32 SeasonCelebration_IsOver(void *arg0) {
     s32 FieldScene_IsOver();
-    if (M2C_FIELD(arg0, s32 *, 0x38) != 3) {
+    if (((SeasonCelebration *)arg0)->unk38 != 3) {
         return 0;
     }
     if (Celebration_Get() == 0) {
@@ -5659,7 +5680,7 @@ s32 SeasonCelebration_IsOver(void *arg0) {
 }
 
 void SeasonCelebration_SetStep(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x38) = arg1;
+    ((SeasonCelebration *)arg0)->unk38 = arg1;
 }
 #pragma opt_optimizecontrolflow off
 typedef struct { u8 d[0x120]; } List639C60;

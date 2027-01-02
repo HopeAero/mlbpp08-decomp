@@ -348,6 +348,26 @@ extern "C" void *Keyboard_Create(void *p, s32 arg1, s32 arg2) {
 #pragma cplusplus on
 #pragma opt_common_subs off
 
+typedef struct Keyboard {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ s32 unkDC;
+    /* 00E0 */ s32 unkE0;
+    /* 00E4 */ s32 unkE4;
+    /* 00E8 */ s32 unkE8;
+    /* 00EC */ s32 unkEC;
+    /* 00F0 */ s32 unkF0;
+    /* 00F4 */ u8 padF4[0xB4];
+    /* 01A8 */ u8 *unk1A8;
+    /* 01AC */ u8 unk1AC;
+    /* 01AD */ u8 pad1AD[0x3];
+    /* 01B0 */ void *unk1B0;
+    /* 01B4 */ u8 pad1B4[0x14];
+    /* 01C8 */ void *unk1C8;
+    /* 01CC */ void *unk1CC;
+    /* 01D0 */ void *unk1D0;
+    /* 01D4 */ u8 pad1D4[0xC];
+    /* 01E0 */ u8 obj1E0[0x4];
+} Keyboard;
 /* Puts away the on-screen keyboard. */
 extern "C" void *Keyboard_Destroy(void *arg0, s32 arg1) {
     extern void *lbl_1_data_14154[];
@@ -355,16 +375,16 @@ extern "C" void *Keyboard_Destroy(void *arg0, s32 arg1) {
     s32 i;
     u8 *self = (u8 *)arg0;
     if (arg0 != 0) {
-        DtorC9A9C *obj = *(DtorC9A9C **)(self + 0x1CC);
+        DtorC9A9C *obj = ((DtorC9A9C *)((Keyboard *)self)->unk1CC);
         *(void **)self = lbl_1_data_14154;
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x1CC) = 0;
+            ((Keyboard *)self)->unk1CC = 0;
         }
-        obj = *(DtorC9A9C **)(self + 0x1C8);
+        obj = ((DtorC9A9C *)((Keyboard *)self)->unk1C8);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x1C8) = 0;
+            ((Keyboard *)self)->unk1C8 = 0;
         }
         for (i = 0, off = 0; i < 5; i++, off += 4) {
             DtorC9A9C *q = *(DtorC9A9C **)(self + off + 0x1B4);
@@ -373,7 +393,7 @@ extern "C" void *Keyboard_Destroy(void *arg0, s32 arg1) {
                 *(void **)(self + off + 0x1B4) = 0;
             }
         }
-        Picture_Destroy(self + 0x1E0, -1);
+        Picture_Destroy(((Keyboard *)self)->obj1E0, -1);
         Pane_Destroy(self, 0);
         if (arg1 > 0) Memory_Delete(self);
     }
@@ -420,22 +440,22 @@ void Keyboard_Build(void *arg) {
 
     v.x = v.y = v.z = 0.0f;
     v.w = 1.0f;
-    if (*(s32 *)(self + 0xF0) == 1) {
+    if (((Keyboard *)self)->unkF0 == 1) {
         Layout_LoadPoint(&v, FILE_env_keyboard, 0x40009BB0);
     } else {
         Layout_LoadPoint(&v, FILE_env_keyboard, 0x400001B4);
     }
-    *(void **)(self + 0x1CC) = SurfBuilder_Create(0x40);
-    if (*(s32 *)(self + 0xF0) == 1) {
-        SurfBuilder_AddGroup(*(void **)(self + 0x1CC), FILE_env_keyboard, 0x4000B380);
-        SurfBuilder_AddGroup(*(void **)(self + 0x1CC), FILE_env_keyboard, 0x4000B0B4);
+    ((Keyboard *)self)->unk1CC = SurfBuilder_Create(0x40);
+    if (((Keyboard *)self)->unkF0 == 1) {
+        SurfBuilder_AddGroup(((Keyboard *)self)->unk1CC, FILE_env_keyboard, 0x4000B380);
+        SurfBuilder_AddGroup(((Keyboard *)self)->unk1CC, FILE_env_keyboard, 0x4000B0B4);
     } else {
-        SurfBuilder_AddGroup(*(void **)(self + 0x1CC), FILE_env_keyboard, 0x40002AD8);
-        SurfBuilder_AddGroup(*(void **)(self + 0x1CC), FILE_env_keyboard, 0x4000280C);
+        SurfBuilder_AddGroup(((Keyboard *)self)->unk1CC, FILE_env_keyboard, 0x40002AD8);
+        SurfBuilder_AddGroup(((Keyboard *)self)->unk1CC, FILE_env_keyboard, 0x4000280C);
     }
-    Screen_AttachNode(self + 0x1E0, (void *)self);
-    Pane_SetRoot(self + 0x1E0, 0);
-    Picture_SetData(self + 0x1E0, SurfBuilder_Build(*(void **)(self + 0x1CC), 1));
+    Screen_AttachNode(((Keyboard *)self)->obj1E0, (void *)self);
+    Pane_SetRoot(((Keyboard *)self)->obj1E0, 0);
+    Picture_SetData(((Keyboard *)self)->obj1E0, SurfBuilder_Build(((Keyboard *)self)->unk1CC, 1));
     for (i = 0; i < CountCB3C4(self); i++) {
         o = ((void *(*)(void *, s32, u16))Label_Add)(self, 0xD, lbl_1_rodata_14CE8);
         ((SelfCB3C4 *)self)->obj[i] = o;
@@ -448,9 +468,9 @@ void Keyboard_Build(void *arg) {
         ((void (*)(void *, s32))Text_SetLineSpacing)(((SelfCB3C4 *)self)->obj[i], 0);
         Pane_SetPosXY(((SelfCB3C4 *)self)->obj[i], 5.0f, (f32)(i * 0x20 + 5));
     }
-    *(void **)(self + 0x1C8) = ((void *(*)(void *, s32))StretchFrame_New)(self, 2);
-    Pane_SetRoot(*(void **)(self + 0x1C8), 0);
-    o = *(void **)(self + 0x1C8);
+    ((Keyboard *)self)->unk1C8 = ((void *(*)(void *, s32))StretchFrame_New)(self, 2);
+    Pane_SetRoot(((Keyboard *)self)->unk1C8, 0);
+    o = ((Keyboard *)self)->unk1C8;
     StretchFrame_SetWidth(o, 36.0f);
     StretchFrame_SetHeight(o, 42.0f);
     p.x = p.y = p.z = 0.0f;
@@ -461,12 +481,12 @@ void Keyboard_Build(void *arg) {
     Layout_LoadPoint(&q, FILE_env_keyboard, 0x400001BC);
     Vec_SubtractSelf(&p, &v);
     Vec_SubtractSelf(&q, &v);
-    *(void **)(self + 0x1D0) = ((void *(*)(void *, void *, s32, s32, s32, s32, s32, s32, f32))ScrollBar_Add)(
-        *(void **)(self + 0x1B0), self, CountCB3C4(self) * 10, CountCB3C4(self), CountCB3C4(self) - 1,
+    ((Keyboard *)self)->unk1D0 = ((void *(*)(void *, void *, s32, s32, s32, s32, s32, s32, f32))ScrollBar_Add)(
+        ((Keyboard *)self)->unk1B0, self, CountCB3C4(self) * 10, CountCB3C4(self), CountCB3C4(self) - 1,
         (s32)(q.y - p.y), 0, 0, 0.125f);
-    Pane_SetRoot(*(void **)(*(u8 **)(self + 0x1D0) + 0x64), 0);
-    ((void (*)(void *, f32, f32))ScrollBar_SetPos)(*(void **)(self + 0x1D0), p.x, p.y);
-    ((void (*)(void *, void *))Keyboard_ShowPage)(self, self + *(s32 *)(self + 0xEC) * 0x14 + 0xF4);
+    Pane_SetRoot(*(void **)(((u8 *)((Keyboard *)self)->unk1D0) + 0x64), 0);
+    ((void (*)(void *, f32, f32))ScrollBar_SetPos)(((Keyboard *)self)->unk1D0, p.x, p.y);
+    ((void (*)(void *, void *))Keyboard_ShowPage)(self, self + ((Keyboard *)self)->unkEC * 0x14 + 0xF4);
 }
 #pragma opt_common_subs reset
 #pragma ppc_iro_level reset
@@ -556,18 +576,18 @@ void Keyboard_Press(void *arg0) {
     u8 *self = (u8 *)arg0;
     u16 *str;
     u16 *tmp;
-    u8 *d = *(u8 **)(self + 0x1A8);
-    if (*(s32 *)(self + 0xEC) == 4) {
+    u8 *d = ((Keyboard *)self)->unk1A8;
+    if (((Keyboard *)self)->unkEC == 4) {
         tmp = NULL;
     } else {
         {
-            s32 row = *(s32 *)(self + 0xE0);
-            tmp = TextCB804(self, d, *(s32 *)(self + 0xDC), row);
+            s32 row = ((Keyboard *)self)->unkE0;
+            tmp = TextCB804(self, d, ((Keyboard *)self)->unkDC, row);
         }
     }
     str = tmp;
-    if (*(s32 *)(self + 0xEC) != 4) {
-        if (*(s32 *)(self + 0xEC) == 3 && self[0x1AC] == 0) {
+    if (((Keyboard *)self)->unkEC != 4) {
+        if (((Keyboard *)self)->unkEC == 3 && self[0x1AC] == 0) {
             u16 *s2;
             PairCB804 code;
             s32 *list;
@@ -590,19 +610,19 @@ void Keyboard_Press(void *arg0) {
             list = Keyboard_GetVariantRows(&code);
 SetCB804(m, list, CountCB804(self));
             ((void (*)(void *, void *))Keyboard_ShowPage)(self, m);
-            *(s32 *)(self + 0xE4) = *(s32 *)(self + 0xDC);
-            *(s32 *)(self + 0xE8) = *(s32 *)(self + 0xE0);
-            *(s32 *)(self + 0xDC) = 0;
-            *(s32 *)(self + 0xE0) = 0;
-            Pane_SetPosXY(*(void **)(self + 0x1C8), 0.0f, 0.0f);
+            ((Keyboard *)self)->unkE4 = ((Keyboard *)self)->unkDC;
+            ((Keyboard *)self)->unkE8 = ((Keyboard *)self)->unkE0;
+            ((Keyboard *)self)->unkDC = 0;
+            ((Keyboard *)self)->unkE0 = 0;
+            Pane_SetPosXY(((Keyboard *)self)->unk1C8, 0.0f, 0.0f);
         } else {
             ArgCB804 arg;
             arg.id = 0xA6;
             arg.zero = 0;
             arg.fmt = ((u8 *)lbl_1_data_14148);
             arg.str = &str;
-            if (*(void **)(self + 0x1B0) != 0) {
-                Task_SendMessage(*(void **)(self + 0x1B0), &arg);
+            if (((Keyboard *)self)->unk1B0 != 0) {
+                Task_SendMessage(((Keyboard *)self)->unk1B0, &arg);
             }
         }
     }
@@ -617,16 +637,16 @@ void Keyboard_Cancel(void *arg0) {
         s32 id;
         s32 param;
     } msg;
-    void *target = *(void **)((u8 *)arg0 + 0x1B0);
+    void *target = ((Keyboard *)arg0)->unk1B0;
     if (target != 0) {
         msg.vtbl = lbl_1_data_14190;
         msg.id = 0xA5;
         msg.param = 0;
         Task_SendMessage(target, &msg);
     }
-    if (*(s32 *)((u8 *)arg0 + 0xEC) == 3 && *((u8 *)arg0 + 0x1AC) != 0) {
+    if (((Keyboard *)arg0)->unkEC == 3 && *((u8 *)&((Keyboard *)arg0)->unk1AC) != 0) {
         setModeCBA74(arg0, 3);
-        *((u8 *)arg0 + 0x1AC) = 0;
+        *((u8 *)&((Keyboard *)arg0)->unk1AC) = 0;
     }
 }
 #pragma use_lmw_stmw reset
@@ -635,11 +655,11 @@ void Keyboard_Cancel(void *arg0) {
 #pragma use_lmw_stmw on
 /* moves the cursor; 1 if it is not where it was, or the page changed */
 s32 Keyboard_MoveCursor(u8 *arg0, s32 arg1, s32 arg2) {
-    s32 row = *(s32 *)(arg0 + 0xDC);
-    s32 column = *(s32 *)(arg0 + 0xE0);
-    s32 items = *(s32 *)(*(u8 **)(arg0 + 0x1A8) + 8);
-    Keyboard_StepCursor(arg0, *(const s32 *)(arg0 + 0xDC), *(const s32 *)(arg0 + 0xE0), arg1, arg2);
-    if (row != *(s32 *)(arg0 + 0xDC) || column != *(s32 *)(arg0 + 0xE0) || items != *(s32 *)(*(u8 **)(arg0 + 0x1A8) + 8)) {
+    s32 row = ((Keyboard *)arg0)->unkDC;
+    s32 column = ((Keyboard *)arg0)->unkE0;
+    s32 items = *(s32 *)(((Keyboard *)arg0)->unk1A8 + 8);
+    Keyboard_StepCursor(arg0, *(const s32 *)((u8 *)&((Keyboard *)arg0)->unkDC), *(const s32 *)((u8 *)&((Keyboard *)arg0)->unkE0), arg1, arg2);
+    if (row != ((Keyboard *)arg0)->unkDC || column != ((Keyboard *)arg0)->unkE0 || items != *(s32 *)(((Keyboard *)arg0)->unk1A8 + 8)) {
         return 1;
     }
     return 0;
@@ -687,7 +707,7 @@ void Keyboard_StepCursor(void *arg, s32 row, s32 col, s32 drow, s32 dcol) {
     u8 *self = (u8 *)arg;
 
     r = row + drow;
-    m = *(MsgCBC30 **)(self + 0x1A8);
+    m = ((MsgCBC30 *)((Keyboard *)self)->unk1A8);
     col += dcol;
     flag = 0;
     if (r < 0) {
@@ -747,9 +767,9 @@ void Keyboard_StepCursor(void *arg, s32 row, s32 col, s32 drow, s32 dcol) {
     if (CmpCBC30(s, blankTextCB3C4) == 0) {
         Keyboard_StepCursor(arg, r, col, drow, dcol);
     } else {
-        *(s32 *)(self + 0xDC) = r;
-        *(s32 *)(self + 0xE0) = col;
-        Pane_SetPosXY(*(void **)(self + 0x1C8), (f32)(r * 26), (f32)(col * 32));
+        ((Keyboard *)self)->unkDC = r;
+        ((Keyboard *)self)->unkE0 = col;
+        Pane_SetPosXY(((Keyboard *)self)->unk1C8, (f32)(r * 26), (f32)(col * 32));
     }
 }
 #pragma function_align reset
@@ -799,9 +819,9 @@ extern "C" void Keyboard_ShowPage(void *arg0, void *arg1) {
 #pragma use_lmw_stmw on
 /* Puts the cursor of the keyboard on a column and row. */
 void Keyboard_SetCursor(u8 *arg0, s32 arg1, s32 arg2) {
-    *(s32 *)(arg0 + 0xDC) = arg1;
-    *(s32 *)(arg0 + 0xE0) = arg2;
-    Pane_SetPosXY(*(void **)(arg0 + 0x1C8), (f32)(arg1 * 26), (f32)(arg2 << 5));
+    ((Keyboard *)arg0)->unkDC = arg1;
+    ((Keyboard *)arg0)->unkE0 = arg2;
+    Pane_SetPosXY(((Keyboard *)arg0)->unk1C8, (f32)(arg1 * 26), (f32)(arg2 << 5));
 }
 #pragma use_lmw_stmw reset
 
@@ -809,7 +829,7 @@ void Keyboard_SetCursor(u8 *arg0, s32 arg1, s32 arg2) {
 #pragma cplusplus on
 /* Shows or hides the letters of the keyboard. */
 extern "C" void Keyboard_ShowLetters(u8 *arg0, s32 arg1) {
-    ((UnkC7CB0Cls *)(arg0 + 0x1E0))->vf10();
+    ((UnkC7CB0Cls *)(((Keyboard *)arg0)->obj1E0))->vf10();
 }
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
@@ -818,7 +838,7 @@ extern "C" void Keyboard_ShowLetters(u8 *arg0, s32 arg1) {
 #pragma cplusplus on
 /* Shows or hides the frame on the chosen key. */
 extern "C" void Keyboard_ShowFrame(u8 *arg0, s32 arg1) {
-    (*(UnkC7CB0Cls **)(arg0 + 0x1C8))->vf10();
+    (((UnkC7CB0Cls *)((Keyboard *)arg0)->unk1C8))->vf10();
 }
 #pragma cplusplus reset
 #pragma use_lmw_stmw reset
@@ -854,39 +874,39 @@ void Keyboard_SetLetterSet(u8 *arg0, s32 arg1) {
     SlotCC4D0 *slot = &((ObjCC4D0 *)arg0)->slots[arg1];
     resetSlotCC4D0(slot);
     Keyboard_ShowPage(arg0, slot);
-    *(s32 *)(arg0 + 0xDC) = 0;
-    *(s32 *)(arg0 + 0xE0) = 0;
-    Pane_SetPosXY(*(void **)(arg0 + 0x1C8), 0.0f, 0.0f);
-    if (*(s32 *)(arg0 + 0xEC) == 3) {
-        s32 a = *(s32 *)(arg0 + 0xE4);
-        s32 b = *(s32 *)(arg0 + 0xE8);
-        *(s32 *)(arg0 + 0xDC) = a;
-        *(s32 *)(arg0 + 0xE0) = b;
-        Pane_SetPosXY(*(void **)(arg0 + 0x1C8), (f32)(a * 26), (f32)(b << 5));
+    ((Keyboard *)arg0)->unkDC = 0;
+    ((Keyboard *)arg0)->unkE0 = 0;
+    Pane_SetPosXY(((Keyboard *)arg0)->unk1C8, 0.0f, 0.0f);
+    if (((Keyboard *)arg0)->unkEC == 3) {
+        s32 a = ((Keyboard *)arg0)->unkE4;
+        s32 b = ((Keyboard *)arg0)->unkE8;
+        ((Keyboard *)arg0)->unkDC = a;
+        ((Keyboard *)arg0)->unkE0 = b;
+        Pane_SetPosXY(((Keyboard *)arg0)->unk1C8, (f32)(a * 26), (f32)(b << 5));
         arg0[0x1AC] = 0;
     }
-    *(s32 *)(arg0 + 0xEC) = arg1;
+    ((Keyboard *)arg0)->unkEC = arg1;
 }
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
 /* Puts the cursor on the first key of its row, when it comes in from the side. */
 void Keyboard_GoToFirstColumn(u8 *arg0) {
-    s32 v = *(s32 *)(arg0 + 0xE0);
-    *(s32 *)(arg0 + 0xDC) = 0;
-    *(s32 *)(arg0 + 0xE0) = v;
-    Pane_SetPosXY(*(void **)(arg0 + 0x1C8), 0.0f, (f32)(v << 5));
+    s32 v = ((Keyboard *)arg0)->unkE0;
+    ((Keyboard *)arg0)->unkDC = 0;
+    ((Keyboard *)arg0)->unkE0 = v;
+    Pane_SetPosXY(((Keyboard *)arg0)->unk1C8, 0.0f, (f32)(v << 5));
 }
 #pragma use_lmw_stmw reset
 
 #pragma use_lmw_stmw on
 /* Puts the cursor on the last key of its row, when it comes in from the other side. */
 void Keyboard_GoToLastColumn(u8 *arg0) {
-    s32 v = *(s32 *)(arg0 + 0xE0);
-    *(s32 *)(arg0 + 0xDC) = 0;
-    *(s32 *)(arg0 + 0xE0) = v;
-    Pane_SetPosXY(*(void **)(arg0 + 0x1C8), 0.0f, (f32)(v << 5));
-    Keyboard_StepCursor(arg0, *(s32 *)(arg0 + 0xDC), *(s32 *)(arg0 + 0xE0), -1, 0);
+    s32 v = ((Keyboard *)arg0)->unkE0;
+    ((Keyboard *)arg0)->unkDC = 0;
+    ((Keyboard *)arg0)->unkE0 = v;
+    Pane_SetPosXY(((Keyboard *)arg0)->unk1C8, 0.0f, (f32)(v << 5));
+    Keyboard_StepCursor(arg0, ((Keyboard *)arg0)->unkDC, ((Keyboard *)arg0)->unkE0, -1, 0);
 }
 #pragma use_lmw_stmw reset
 
@@ -899,7 +919,7 @@ void fn_1_CC690(u8 *arg0, s32 arg1) {
 #pragma use_lmw_stmw on
 /* Tells whether the keyboard is showing the letters like a chosen one. */
 s32 Keyboard_IsShowingVariants(u8 *arg0) {
-    if (*(s32 *)(arg0 + 0xEC) == 3 && *(u8 *)(arg0 + 0x1AC) != 0) {
+    if (((Keyboard *)arg0)->unkEC == 3 && ((Keyboard *)arg0)->unk1AC != 0) {
         return 1;
     }
     return 0;
@@ -1927,6 +1947,10 @@ void ClubData_Release(void) {
     }
 }
 
+typedef struct ClubData {
+    /* 0000 */ u8 pad0[0x34];
+    /* 0034 */ s32 unk34;
+} ClubData;
 extern int FileLoader_Request(void *, int);
 extern s32 lbl_1_data_14380[];
 #pragma use_lmw_stmw on
@@ -1939,14 +1963,14 @@ s32 ClubData_Load(void *arg0, void *arg1) {
     if (t == 3 || t == 4 || t == 9) {
         return 0;
     }
-    switch (*(s32 *)((u8 *)arg0 + 0x34)) {
+    switch (((ClubData *)arg0)->unk34) {
     case 0:
         FileLoader_Request(Engine_GetFiles(), FILE_TeamStats);
-        *(s32 *)((u8 *)arg0 + 0x34) = 1;
+        ((ClubData *)arg0)->unk34 = 1;
         break;
     case 1:
         if (FileLoader_IsLoaded(Engine_GetFiles(), FILE_TeamStats) != 0) {
-            *(s32 *)((u8 *)arg0 + 0x34) = 2;
+            ((ClubData *)arg0)->unk34 = 2;
         }
         break;
     case 2:
@@ -1955,7 +1979,7 @@ s32 ClubData_Load(void *arg0, void *arg1) {
         for (i = 0; i < 30; i++) {
             dst[14] = FileData_GetAddress(FILE_TeamStats, *src);
             dst++;
-            *(s32 *)((u8 *)arg0 + 0x34) = 3;
+            ((ClubData *)arg0)->unk34 = 3;
             src++;
         }
         break;

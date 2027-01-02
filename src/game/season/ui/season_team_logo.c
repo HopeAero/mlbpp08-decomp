@@ -75,8 +75,8 @@ s32 Arrange_IsTeamUnedited(void);
 void *SeasonTeamLogo_Create(void *arg0, void *arg1, s32 arg2) {
     TeamLogo_Create(arg0, arg1, 0);
     *(void **)arg0 = lbl_1_data_14F700;
-    M2C_FIELD(arg0, void **, 0x210) = 0;
-    M2C_FIELD(arg0, s32 *, 0x214) = arg2;
+    ((SeasonTeamLogo *)arg0)->numberText = 0;
+    ((SeasonTeamLogo *)arg0)->unk214 = arg2;
     return arg0;
 }
 #pragma dont_inline reset
@@ -84,13 +84,13 @@ void *SeasonTeamLogo_Create(void *arg0, void *arg1, s32 arg2) {
 #pragma cplusplus on
 extern "C" void *SeasonTeamLogo_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        VObj5B979C *obj = *(VObj5B979C **)((u8 *)arg0 + 0x210);
+        VObj5B979C *obj = ((VObj5B979C *)((SeasonTeamLogo *)arg0)->numberText);
         *(void **)arg0 = lbl_1_data_14F700;
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(void **)((u8 *)arg0 + 0x210) = 0;
+            ((SeasonTeamLogo *)arg0)->numberText = 0;
         }
         TeamLogo_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -155,7 +155,7 @@ extern "C" void SeasonTeamLogo_Build(void *arg0) {
     TeamLogo_Init(arg0);
     ((SeasonTeamLogo *)arg0)->numberText = NumberText_Create(arg0, 1, 0x10);
     Pane_SetRoot(((SeasonTeamLogo *)arg0)->numberText, 0);
-    (*(VObj5B979C **)((u8 *)arg0 + 0x210))->vf10(0);
+    (((VObj5B979C *)((SeasonTeamLogo *)arg0)->numberText))->vf10(0);
     NumberText_SetAlign(((SeasonTeamLogo *)arg0)->numberText, 1);
     if (((SeasonTeamLogo *)arg0)->unk214 == 0) {
         Pane_SetPos(((SeasonTeamLogo *)arg0)->numberText, &lbl_1_bss_204A0);

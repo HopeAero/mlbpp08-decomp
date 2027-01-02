@@ -9,6 +9,15 @@
 typedef void (SeqOwner159::*SeqOwnerFn159)();
 typedef struct SeqStep159 { SeqOwnerFn159 fn; s32 unkC; } SeqStep159;
 static inline void SeqStep159_call(SeqOwner159 *self, SeqStep159 *step) { (self->*(step->fn))(); }
+typedef struct PieceTextures {
+    /* 0000 */ void *unk0;
+    /* 0004 */ void * *unk4;
+    /* 0008 */ u8 *unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ s32 unk10;
+    /* 0014 */ s32 unk14;
+    /* 0018 */ s32 unk18;
+} PieceTextures;
 #pragma cplusplus reset
 extern void *lbl_1_data_25910[];
 extern void *lbl_1_data_258F8[];
@@ -18,11 +27,11 @@ void PieceTextures_Create(void *arg0) {
     extern void *lbl_1_data_258E0[];
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, u8 **, 8) = ((u8 *)lbl_1_data_258E0);
-    M2C_FIELD(arg0, s32 *, 0x10) = -1;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
+    ((PieceTextures *)arg0)->unkC = 0;
+    ((PieceTextures *)arg0)->unk8 = ((u8 *)lbl_1_data_258E0);
+    ((PieceTextures *)arg0)->unk10 = -1;
+    ((PieceTextures *)arg0)->unk14 = 0;
+    ((PieceTextures *)arg0)->unk18 = 0;
 }
 
 /* Takes away what gives a piece its pictures, letting go of the piece's texture set first. */
@@ -32,17 +41,17 @@ void *PieceTextures_Delete(void *arg0, s32 arg1) {
     void **prev;
     void *next;
     if ((s32)arg0 != 0) {
-        value = M2C_FIELD(arg0, s32 *, 0xC);
-        M2C_FIELD(arg0, u8 **, 8) = ((u8 *)lbl_1_data_258F8);
+        value = ((PieceTextures *)arg0)->unkC;
+        ((PieceTextures *)arg0)->unk8 = ((u8 *)lbl_1_data_258F8);
         if (value != 0) {
             TextureSet_RemoveHook(value, arg0);
         }
         if ((s32)arg0 != 0) {
-            prev = M2C_FIELD(arg0, void ***, 4);
-            next = M2C_FIELD(arg0, void **, 0);
-            M2C_FIELD(arg0, u8 **, 8) = ((u8 *)lbl_1_data_25910);
-            M2C_FIELD(arg0, void ***, 4) = NULL;
-            M2C_FIELD(arg0, void **, 0) = NULL;
+            prev = ((PieceTextures *)arg0)->unk4;
+            next = ((PieceTextures *)arg0)->unk0;
+            ((PieceTextures *)arg0)->unk8 = ((u8 *)lbl_1_data_25910);
+            ((PieceTextures *)arg0)->unk4 = NULL;
+            ((PieceTextures *)arg0)->unk0 = NULL;
             if ((s32)prev != 0) {
                 *prev = next;
             }
@@ -65,15 +74,15 @@ void *PieceTextures_Destroy(void *arg0, s32 arg1) {
     void **prev;
     if (arg0 != NULL) {
         if ((s32)arg0 != 0) {
-            value = M2C_FIELD(arg0, s32 *, 0xC);
-            M2C_FIELD(arg0, u8 **, 8) = ((u8 *)lbl_1_data_258F8);
+            value = ((PieceTextures *)arg0)->unkC;
+            ((PieceTextures *)arg0)->unk8 = ((u8 *)lbl_1_data_258F8);
             if (value != 0) { TextureSet_RemoveHook(value, arg0); }
             if ((s32)arg0 != 0) {
-                prev = M2C_FIELD(arg0, void ***, 4);
-                next = M2C_FIELD(arg0, void **, 0);
-                M2C_FIELD(arg0, u8 **, 8) = ((u8 *)lbl_1_data_25910);
-                M2C_FIELD(arg0, void ***, 4) = NULL;
-                M2C_FIELD(arg0, void **, 0) = NULL;
+                prev = ((PieceTextures *)arg0)->unk4;
+                next = ((PieceTextures *)arg0)->unk0;
+                ((PieceTextures *)arg0)->unk8 = ((u8 *)lbl_1_data_25910);
+                ((PieceTextures *)arg0)->unk4 = NULL;
+                ((PieceTextures *)arg0)->unk0 = NULL;
                 if ((s32)prev != 0) { *prev = next; }
                 if ((s32)next != 0) { M2C_FIELD(next, void ***, 4) = prev; }
             }
@@ -118,9 +127,9 @@ extern void fn_1_157384(void *, s32, s32, s32);
 extern void fn_1_157A58(void *, s32, s32, s32);
 /* Tells which kind of piece it is, which painter it uses and whose look it follows. */
 int PieceTextures_Init(u8 *arg0, int arg1, int arg2, int arg3) {
-    *(int *)(arg0 + 0x10) = arg1;
-    *(int *)(arg0 + 0x14) = arg2;
-    *(int *)(arg0 + 0x18) = arg3;
+    *(int *)((u8 *)&((PieceTextures *)arg0)->unk10) = arg1;
+    *(int *)((u8 *)&((PieceTextures *)arg0)->unk14) = arg2;
+    *(int *)((u8 *)&((PieceTextures *)arg0)->unk18) = arg3;
     return 1;
 }
 
@@ -300,16 +309,21 @@ void fn_1_1595CC(void) {
 
 void fn_1_1595D0(void) {}
 
+typedef struct TextureHook {
+    /* 0000 */ void *unk0;
+    /* 0004 */ void * *unk4;
+    /* 0008 */ u8 *unk8;
+} TextureHook;
 /* Takes an object that changes pictures at drawing time out of the list it was in. */
 void *TextureHook_Destroy(void *arg0, s32 arg1) {
     void *next;
     void **prev;
     if ((s32)arg0 != 0) {
-        prev = M2C_FIELD(arg0, void ***, 4);
-        next = M2C_FIELD(arg0, void **, 0);
-        M2C_FIELD(arg0, u8 **, 8) = ((u8 *)lbl_1_data_25910);
-        M2C_FIELD(arg0, void ***, 4) = NULL;
-        M2C_FIELD(arg0, void **, 0) = NULL;
+        prev = ((TextureHook *)arg0)->unk4;
+        next = ((TextureHook *)arg0)->unk0;
+        ((TextureHook *)arg0)->unk8 = ((u8 *)lbl_1_data_25910);
+        ((TextureHook *)arg0)->unk4 = NULL;
+        ((TextureHook *)arg0)->unk0 = NULL;
         if ((s32)prev != 0) {
             *prev = next;
         }
@@ -323,18 +337,28 @@ void *TextureHook_Destroy(void *arg0, s32 arg1) {
     return arg0;
 }
 
+typedef struct TextureSwap {
+    /* 0000 */ void *unk0;
+    /* 0004 */ void * *unk4;
+    /* 0008 */ u8 *unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ s32 unk10;
+    /* 0014 */ s32 unk14;
+    /* 0018 */ s32 unk18;
+    /* 001C */ s32 unk1C;
+} TextureSwap;
 extern void TextureSwap_Create(void *);
 /* Prepares a change of pictures and colours for a simple object, such as the bat. */
 void TextureSwap_Create(void *arg0) {
     extern void *lbl_1_data_25920[];
     M2C_FIELD(arg0, s32 *, 0) = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, u8 **, 8) = ((u8 *)lbl_1_data_25920);
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
+    ((TextureSwap *)arg0)->unkC = 0;
+    ((TextureSwap *)arg0)->unk8 = ((u8 *)lbl_1_data_25920);
+    ((TextureSwap *)arg0)->unk10 = 0;
+    ((TextureSwap *)arg0)->unk14 = 0;
+    ((TextureSwap *)arg0)->unk18 = 0;
+    ((TextureSwap *)arg0)->unk1C = 0;
 }
 
 extern void* TextureSwap_Destroy(void*, s32);
@@ -346,15 +370,15 @@ void *TextureSwap_Destroy(void *arg0, s32 arg1) {
     void **prev;
     if (arg0 != NULL) {
         if ((s32)arg0 != 0) {
-            value = M2C_FIELD(arg0, s32 *, 0xC);
-            M2C_FIELD(arg0, u8 **, 8) = ((u8 *)lbl_1_data_258F8);
+            value = ((TextureSwap *)arg0)->unkC;
+            ((TextureSwap *)arg0)->unk8 = ((u8 *)lbl_1_data_258F8);
             if (value != 0) { TextureSet_RemoveHook(value, arg0); }
             if ((s32)arg0 != 0) {
-                prev = M2C_FIELD(arg0, void ***, 4);
-                next = M2C_FIELD(arg0, void **, 0);
-                M2C_FIELD(arg0, u8 **, 8) = ((u8 *)lbl_1_data_25910);
-                M2C_FIELD(arg0, void ***, 4) = NULL;
-                M2C_FIELD(arg0, void **, 0) = NULL;
+                prev = ((TextureSwap *)arg0)->unk4;
+                next = ((TextureSwap *)arg0)->unk0;
+                ((TextureSwap *)arg0)->unk8 = ((u8 *)lbl_1_data_25910);
+                ((TextureSwap *)arg0)->unk4 = NULL;
+                ((TextureSwap *)arg0)->unk0 = NULL;
                 if ((s32)prev != 0) { *prev = next; }
                 if ((s32)next != 0) { M2C_FIELD(next, void ***, 4) = prev; }
             }
@@ -367,14 +391,14 @@ void *TextureSwap_Destroy(void *arg0, s32 arg1) {
 /* Gives the pictures a simple object has to use. */
 void TextureSwap_SetPictures(void *arg0, void *arg1_, s32 arg2) {
     s32 arg1 = (s32)arg1_;
-    M2C_FIELD(arg0, s32 *, 0x10) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x14) = arg2;
+    ((TextureSwap *)arg0)->unk10 = arg1;
+    ((TextureSwap *)arg0)->unk14 = arg2;
 }
 
 /* Gives the palettes a simple object has to use, such as the colour of the bat. */
 void TextureSwap_SetPalettes(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0x18) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x1C) = arg2;
+    ((TextureSwap *)arg0)->unk18 = arg1;
+    ((TextureSwap *)arg0)->unk1C = arg2;
 }
 
 #pragma function_align 4
@@ -382,16 +406,16 @@ void TextureSwap_SetPalettes(void *arg0, s32 arg1, s32 arg2) {
 void TextureSwap_Apply(u8 *arg0, u32 *arg1, u32 *arg2) {
     u32 n;
     u32 *src;
-    src = *(u32 **)(arg0 + 0x10);
+    src = *(u32 **)((u8 *)&((TextureSwap *)arg0)->unk10);
     if (src != 0) {
-        for (n = *(u32 *)(arg0 + 0x14); n != 0; n--) {
+        for (n = ((u32)((TextureSwap *)arg0)->unk14); n != 0; n--) {
             *arg1 = *src++;
             arg1 += 2;
         }
     }
-    src = *(u32 **)(arg0 + 0x18);
+    src = *(u32 **)((u8 *)&((TextureSwap *)arg0)->unk18);
     if (src != 0) {
-        for (n = *(u32 *)(arg0 + 0x1C); n != 0; n--) {
+        for (n = ((u32)((TextureSwap *)arg0)->unk1C); n != 0; n--) {
             *arg2 = *src++;
             arg2 += 2;
         }

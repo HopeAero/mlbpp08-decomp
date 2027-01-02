@@ -26,10 +26,46 @@
 
 /* Score Card: 0xE60 bytes. */
 typedef struct ScoreCard {
-    u8 pad0[0xE30];
+    /* 0000 */ u8 pad0[0x40];
+    /* 0040 */ u8 obj40[0x100];
+    /* 0140 */ u8 obj140[0x2C0];
+    /* 0400 */ s32 unk400;
+    /* 0404 */ s32 unk404;
+    /* 0408 */ s32 unk408;
+    /* 040C */ f32 unk40C;
+    /* 0410 */ s32 unk410;
+    /* 0414 */ s32 unk414;
+    /* 0418 */ s32 unk418;
+    /* 041C */ s32 unk41C;
+    /* 0420 */ u8 obj420[0x1E0];
+    /* 0600 */ s32 unk600;
+    /* 0604 */ s32 unk604;
+    /* 0608 */ s32 unk608;
+    /* 060C */ s32 unk60C;
+    /* 0610 */ u8 obj610[0x1E0];
+    /* 07F0 */ s32 unk7F0;
+    /* 07F4 */ s32 unk7F4;
+    /* 07F8 */ s32 unk7F8;
+    /* 07FC */ s32 unk7FC;
+    /* 0800 */ s32 unk800;
+    /* 0804 */ s32 unk804;
+    /* 0808 */ u8 pad808[0x8];
+    /* 0810 */ u8 obj810[0x200];
+    /* 0A10 */ u8 objA10[0x200];
+    /* 0C10 */ u8 objC10[0x220];
     /* E30 */ s32 unkE30;
     /* E34 */ u8 unkE34;
-    u8 padE35[0x2B];
+    /* 0E35 */ u8 padE35[0x3];
+    /* 0E38 */ s32 unkE38;
+    /* 0E3C */ s32 unkE3C;
+    /* 0E40 */ s32 unkE40;
+    /* 0E44 */ s32 unkE44;
+    /* 0E48 */ u16 unkE48;
+    /* 0E4A */ u16 unkE4A;
+    /* 0E4C */ u8 padE4C[0x4];
+    /* 0E50 */ s32 unkE50;
+    /* 0E54 */ s32 unkE54;
+    /* 0E58 */ u8 padE58[0x8];
 } ScoreCard;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
@@ -185,56 +221,56 @@ void *ScoreCard_Create(void *p) {
 
     UpdateTask_Create(p);
     *(u32 **)p = (u32 *)((u8 *)lbl_1_data_9580);
-    ((s32 (*)())Scene_Init)((u8 *)p + 0x40);
-    ((s32 (*)())Camera_Create)((u8 *)p + 0x140);
-    *(s32 *)((u8 *)p + 0x400) = 0;
-    *(s32 *)((u8 *)p + 0x404) = 0;
-    *(s32 *)((u8 *)p + 0x408) = 4;
-    *(s32 *)((u8 *)p + 0x410) = 0;
-    *(s32 *)((u8 *)p + 0x414) = 0;
-    *(s32 *)((u8 *)p + 0x418) = 0;
-    *(s32 *)((u8 *)p + 0x41C) = 0;
-    __construct_array((u8 *)p + 0x420, (void *)Node3D_Init, (void *)Node3D_Destroy, 0xF0, 2);
-    __construct_array((u8 *)p + 0x610, (void *)Node3D_Init, (void *)Node3D_Destroy, 0xF0, 2);
-    __construct_array((u8 *)p + 0x810, (void *)Node3D_Init, (void *)Node3D_Destroy, 0xF0, 2);
-    __construct_array((u8 *)p + 0xA10, (void *)Node3D_Init, (void *)Node3D_Destroy, 0xF0, 2);
-    __construct_array((u8 *)p + 0xC10, (void *)Node3D_Init, (void *)Node3D_Destroy, 0xF0, 2);
-    *(s32 *)((u8 *)p + 0xE30) = 1;
-    *(s32 *)((u8 *)p + 0xE50) = 1;
+    ((s32 (*)())Scene_Init)(((ScoreCard *)p)->obj40);
+    ((s32 (*)())Camera_Create)(((ScoreCard *)p)->obj140);
+    ((ScoreCard *)p)->unk400 = 0;
+    ((ScoreCard *)p)->unk404 = 0;
+    ((ScoreCard *)p)->unk408 = 4;
+    ((ScoreCard *)p)->unk410 = 0;
+    ((ScoreCard *)p)->unk414 = 0;
+    ((ScoreCard *)p)->unk418 = 0;
+    ((ScoreCard *)p)->unk41C = 0;
+    __construct_array(((ScoreCard *)p)->obj420, (void *)Node3D_Init, (void *)Node3D_Destroy, 0xF0, 2);
+    __construct_array(((ScoreCard *)p)->obj610, (void *)Node3D_Init, (void *)Node3D_Destroy, 0xF0, 2);
+    __construct_array(((ScoreCard *)p)->obj810, (void *)Node3D_Init, (void *)Node3D_Destroy, 0xF0, 2);
+    __construct_array(((ScoreCard *)p)->objA10, (void *)Node3D_Init, (void *)Node3D_Destroy, 0xF0, 2);
+    __construct_array(((ScoreCard *)p)->objC10, (void *)Node3D_Init, (void *)Node3D_Destroy, 0xF0, 2);
+    ((ScoreCard *)p)->unkE30 = 1;
+    ((ScoreCard *)p)->unkE50 = 1;
     ((u8 *)p)[0xE34] = 0;
     ((u8 *)p)[0xE4C] = 0;
-    *(s32 *)((u8 *)p + 0xE54) = 0;
+    ((ScoreCard *)p)->unkE54 = 0;
     ((u8 *)p)[0xE58] = 0;
     ((u8 *)p)[0xE59] = 0;
-    *(s32 *)((u8 *)p + 0x600) = 0;
-    *(s32 *)((u8 *)p + 0x604) = 0;
-    *(s32 *)((u8 *)p + 0x7F0) = 0;
-    *(s32 *)((u8 *)p + 0x7F4) = 0;
-    *(s32 *)((u8 *)p + 0x800) = 0;
+    ((ScoreCard *)p)->unk600 = 0;
+    ((ScoreCard *)p)->unk604 = 0;
+    ((ScoreCard *)p)->unk7F0 = 0;
+    ((ScoreCard *)p)->unk7F4 = 0;
+    ((ScoreCard *)p)->unk800 = 0;
     for (j = 0; j < 4; j++) {
         *(s32 *)((u8 *)p + 0x9F0 + j * 4) = 0;
         *(s32 *)((u8 *)p + 0xBF0 + j * 4) = 0;
         *(s32 *)((u8 *)p + 0xDF0 + j * 4) = 0;
         *(s32 *)((u8 *)p + 0xE10 + j * 4) = 0;
     }
-    *(s32 *)((u8 *)p + 0xE38) = 0;
-    *(s32 *)((u8 *)p + 0xE40) = 0;
-    *(s16 *)((u8 *)p + 0xE48) = 0;
+    ((ScoreCard *)p)->unkE38 = 0;
+    ((ScoreCard *)p)->unkE40 = 0;
+    *(s16 *)((u8 *)&((ScoreCard *)p)->unkE48) = 0;
     ((u8 *)p)[0xE5A] = 0;
-    *(s32 *)((u8 *)p + 0x608) = 0;
-    *(s32 *)((u8 *)p + 0x60C) = 0;
-    *(s32 *)((u8 *)p + 0x7F8) = 0;
-    *(s32 *)((u8 *)p + 0x7FC) = 0;
-    *(s32 *)((u8 *)p + 0x804) = 0;
+    ((ScoreCard *)p)->unk608 = 0;
+    ((ScoreCard *)p)->unk60C = 0;
+    ((ScoreCard *)p)->unk7F8 = 0;
+    ((ScoreCard *)p)->unk7FC = 0;
+    ((ScoreCard *)p)->unk804 = 0;
     for (j = 0; j < 4; j++) {
         *(s32 *)((u8 *)p + 0xA00 + j * 4) = 0;
         *(s32 *)((u8 *)p + 0xC00 + j * 4) = 0;
         *(s32 *)((u8 *)p + 0xE00 + j * 4) = 0;
         *(s32 *)((u8 *)p + 0xE20 + j * 4) = 0;
     }
-    *(s32 *)((u8 *)p + 0xE3C) = 0;
-    *(s32 *)((u8 *)p + 0xE44) = 0;
-    *(s16 *)((u8 *)p + 0xE4A) = 0;
+    ((ScoreCard *)p)->unkE3C = 0;
+    ((ScoreCard *)p)->unkE44 = 0;
+    *(s16 *)((u8 *)&((ScoreCard *)p)->unkE4A) = 0;
     ((u8 *)p)[0xE5B] = 0;
     return p;
 }
@@ -244,44 +280,44 @@ void ScoreCard_BuildEffects(void *card);
 void ScoreCard_Start(u8 *self, s32 a, s32 b) {
     u32 v;
 
-    *(s32 *)(self + 0x404) = a;
-    *(s32 *)(self + 0x600) = 0;
-    *(s32 *)(self + 0x604) = 0;
-    *(s32 *)(self + 0x7F0) = 0;
-    *(s32 *)(self + 0x7F4) = 0;
-    *(s32 *)(self + 0x608) = 0;
-    *(s32 *)(self + 0x60C) = 0;
-    *(s32 *)(self + 0x7F8) = 0;
-    *(s32 *)(self + 0x7FC) = 0;
-    Screen_AttachNode(self + 0x40, (void *)GameRoot_GetCardLayer());
-    Screen_AttachNode(self + 0x140, (void *)((self + 0x40)));
-    *(u8 **)(self + 0x400) = self + 0x40;
-    *(s32 *)(self + 0xE38) = **(u8 **)((u8 *)lbl_1_bss_12068 + 8);
-    *(s32 *)(self + 0xE3C) = **(u8 **)((u8 *)lbl_1_bss_12068 + 0xC);
-    *(u8 **)(self + 0xE40) = *(u8 **)((u8 *)lbl_1_bss_12068 + 8);
-    *(u8 **)(self + 0xE44) = *(u8 **)((u8 *)lbl_1_bss_12068 + 0xC);
+    ((ScoreCard *)self)->unk404 = a;
+    ((ScoreCard *)self)->unk600 = 0;
+    ((ScoreCard *)self)->unk604 = 0;
+    ((ScoreCard *)self)->unk7F0 = 0;
+    ((ScoreCard *)self)->unk7F4 = 0;
+    ((ScoreCard *)self)->unk608 = 0;
+    ((ScoreCard *)self)->unk60C = 0;
+    ((ScoreCard *)self)->unk7F8 = 0;
+    ((ScoreCard *)self)->unk7FC = 0;
+    Screen_AttachNode(((ScoreCard *)self)->obj40, (void *)GameRoot_GetCardLayer());
+    Screen_AttachNode(((ScoreCard *)self)->obj140, (void *)((self + 0x40)));
+    *(u8 **)((u8 *)&((ScoreCard *)self)->unk400) = self + 0x40;
+    ((ScoreCard *)self)->unkE38 = **(u8 **)((u8 *)lbl_1_bss_12068 + 8);
+    ((ScoreCard *)self)->unkE3C = **(u8 **)((u8 *)lbl_1_bss_12068 + 0xC);
+    *(u8 **)((u8 *)&((ScoreCard *)self)->unkE40) = *(u8 **)((u8 *)lbl_1_bss_12068 + 8);
+    *(u8 **)((u8 *)&((ScoreCard *)self)->unkE44) = *(u8 **)((u8 *)lbl_1_bss_12068 + 0xC);
     if (gMatch->bottom != 0) {
-        *(u16 *)(self + 0xE48) = (*(u8 **)((u8 *)lbl_1_bss_12068 + 8))[0x803];
-        *(u16 *)(self + 0xE4A) = (*(u8 **)((u8 *)lbl_1_bss_12068 + 0xC))[0x803];
-        *(s32 *)(self + 0xE50) = 1;
+        ((ScoreCard *)self)->unkE48 = (*(u8 **)((u8 *)lbl_1_bss_12068 + 8))[0x803];
+        ((ScoreCard *)self)->unkE4A = (*(u8 **)((u8 *)lbl_1_bss_12068 + 0xC))[0x803];
+        ((ScoreCard *)self)->unkE50 = 1;
         if (gMatch->unk59 != 0) {
-            *(u16 *)(self + 0xE4A) = *(u16 *)(self + 0xE4A) - b;
+            ((ScoreCard *)self)->unkE4A = ((ScoreCard *)self)->unkE4A - b;
         }
     } else {
-        *(u16 *)(self + 0xE48) = (*(u8 **)((u8 *)lbl_1_bss_12068 + 8))[0x803];
-        *(u16 *)(self + 0xE4A) = (*(u8 **)((u8 *)lbl_1_bss_12068 + 0xC))[0x803];
-        *(s32 *)(self + 0xE50) = 0;
+        ((ScoreCard *)self)->unkE48 = (*(u8 **)((u8 *)lbl_1_bss_12068 + 8))[0x803];
+        ((ScoreCard *)self)->unkE4A = (*(u8 **)((u8 *)lbl_1_bss_12068 + 0xC))[0x803];
+        ((ScoreCard *)self)->unkE50 = 0;
     }
     *(u16 *)(self + 0xE48) = *(u16 *)(self + 0xE48) > 0x63 ? 0x63 : *(u16 *)(self + 0xE48);
     *(u16 *)(self + 0xE4A) = *(u16 *)(self + 0xE4A) > 0x63 ? 0x63 : *(u16 *)(self + 0xE4A);
-    if (*(s32 *)(self + 0x404) == 0) {
+    if (((ScoreCard *)self)->unk404 == 0) {
         self[0xE4C] = 0;
-        *(s32 *)(self + 0x408) = 1;
+        ((ScoreCard *)self)->unk408 = 1;
     } else {
         self[0xE4C] = b;
-        *(s32 *)(self + 0x408) = 0;
+        ((ScoreCard *)self)->unk408 = 0;
     }
-    *(f32 *)(self + 0x40C) = 0.0f;
+    ((ScoreCard *)self)->unk40C = 0.0f;
     *(void **)(self + 0x410) = FileData_LoadTexture(FILE_env_bigscore, 0x40000020);
     *(void **)(self + 0x414) = FileData_LoadPalette(FILE_env_bigscore, 0x40040260);
     ((void (*)(u8 *))ScoreCard_BuildLogos)(self);
@@ -352,13 +388,13 @@ extern void Camera_Destroy(void *, s32);
 void *ScoreCard_Destroy(u8 *self, s32 deleting) {
     if (self != 0) {
         gScoreCard[0] = 0;
-        __destroy_arr(self + 0xC10, Node3D_Destroy, 0xF0, 2);
-        __destroy_arr(self + 0xA10, Node3D_Destroy, 0xF0, 2);
-        __destroy_arr(self + 0x810, Node3D_Destroy, 0xF0, 2);
-        __destroy_arr(self + 0x610, Node3D_Destroy, 0xF0, 2);
-        __destroy_arr(self + 0x420, Node3D_Destroy, 0xF0, 2);
-        Camera_Destroy(self + 0x140, -1);
-        Scene_Destroy(self + 0x40, -1);
+        __destroy_arr(((ScoreCard *)self)->objC10, Node3D_Destroy, 0xF0, 2);
+        __destroy_arr(((ScoreCard *)self)->objA10, Node3D_Destroy, 0xF0, 2);
+        __destroy_arr(((ScoreCard *)self)->obj810, Node3D_Destroy, 0xF0, 2);
+        __destroy_arr(((ScoreCard *)self)->obj610, Node3D_Destroy, 0xF0, 2);
+        __destroy_arr(((ScoreCard *)self)->obj420, Node3D_Destroy, 0xF0, 2);
+        Camera_Destroy(((ScoreCard *)self)->obj140, -1);
+        Scene_Destroy(((ScoreCard *)self)->obj40, -1);
         UpdateTask_Destroy(self, 0);
         if (deleting > 0) {
             Memory_Delete(self);

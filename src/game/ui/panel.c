@@ -328,25 +328,44 @@ static inline u32 kind198FB4(u8 *p) {
 extern void *Picture_Destroy(void *, s32);
 extern void Picture_Create();
 
+typedef struct Panel {
+    /* 0000 */ void *unk0;
+    /* 0004 */ u8 pad4[0xF0];
+    /* 00F4 */ void *unkF4;
+    /* 00F8 */ s32 unkF8;
+    /* 00FC */ u8 padFC[0x2C];
+    /* 0128 */ s32 unk128;
+    /* 012C */ s32 *unk12C;
+    /* 0130 */ s32 unk130;
+    /* 0134 */ f32 unk134;
+    /* 0138 */ f32 unk138;
+    /* 013C */ f32 unk13C;
+    /* 0140 */ f32 unk140;
+    /* 0144 */ s32 unk144;
+    /* 0148 */ s32 unk148;
+    /* 014C */ s32 unk14C;
+    /* 0150 */ f32 unk150;
+    /* 0154 */ f32 unk154;
+} Panel;
 void *Panel_Create(void *arg0, s32 arg1) {
     Picture_Create(arg0);
-    M2C_FIELD(arg0, void **, 0) = lbl_1_data_3F140;
+    ((Panel *)arg0)->unk0 = lbl_1_data_3F140;
     M2C_FIELD(arg0, s32 *, 0xF4) = 0;
-    M2C_FIELD(arg0, s32 *, 0xF8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x130) = 0;
-    M2C_FIELD(arg0, s32 *, 0x144) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x14C) = 0;
-    M2C_FIELD(arg0, f32 *, 0x150) = 1.0f;
-    M2C_FIELD(arg0, f32 *, 0x154) = 1.0f;
+    ((Panel *)arg0)->unkF8 = 0;
+    ((Panel *)arg0)->unk130 = 0;
+    ((Panel *)arg0)->unk144 = arg1;
+    ((Panel *)arg0)->unk14C = 0;
+    ((Panel *)arg0)->unk150 = 1.0f;
+    ((Panel *)arg0)->unk154 = 1.0f;
     return arg0;
 }
 
 void *Panel_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        M2C_FIELD(arg0, void **, 0) = lbl_1_data_3F140;
-        if (M2C_FIELD(arg0, void **, 0xF4) != 0) {
-            Memory_DeleteArray(M2C_FIELD(arg0, void **, 0xF4));
-            M2C_FIELD(arg0, void **, 0xF4) = 0;
+        ((Panel *)arg0)->unk0 = lbl_1_data_3F140;
+        if (((Panel *)arg0)->unkF4 != 0) {
+            Memory_DeleteArray(((Panel *)arg0)->unkF4);
+            ((Panel *)arg0)->unkF4 = 0;
         }
         Picture_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -530,12 +549,12 @@ extern "C" s32 Panel_Init(Frame_19D0B4 *self) {
 extern void Panel_PlacePiecesFromCorner(void *arg0);
 extern void Panel_PlacePiecesFromCenter(void *arg0);
 void Panel_SetInnerSize(u8 *arg0, f32 arg1, f32 arg2) {
-    if (*(f32 *)(arg0 + 0x150) == arg1 && *(f32 *)(arg0 + 0x154) == arg2) {
+    if (((Panel *)arg0)->unk150 == arg1 && ((Panel *)arg0)->unk154 == arg2) {
         return;
     }
-    *(f32 *)(arg0 + 0x150) = arg1;
-    *(f32 *)(arg0 + 0x154) = arg2;
-    switch (*(s32 *)(arg0 + 0x14C)) {
+    ((Panel *)arg0)->unk150 = arg1;
+    ((Panel *)arg0)->unk154 = arg2;
+    switch (((Panel *)arg0)->unk14C) {
     case 0:
         Panel_PlacePiecesFromCorner(arg0);
         break;
@@ -557,15 +576,15 @@ void Panel_Draw(void *arg0) {
 void Panel_GetCenter(u8 *arg0, f32 *arg1) {
     f32 *p;
     f32 off;
-    switch (*(s32 *)(arg0 + 0x14C)) {
+    switch (((Panel *)arg0)->unk14C) {
     case 0:
         p = Pane_GetPos(arg0);
         arg1[0] = p[0];
         arg1[1] = p[1];
         arg1[2] = p[2];
         arg1[3] = p[3];
-        off = 0.5f * *(f32 *)(arg0 + 0x150);
-        arg1[0] = arg1[0] + (*(f32 *)(arg0 + 0x134) + off);
+        off = 0.5f * ((Panel *)arg0)->unk150;
+        arg1[0] = arg1[0] + (((Panel *)arg0)->unk134 + off);
         break;
     case 1:
         p = Pane_GetPos(arg0);
@@ -580,8 +599,8 @@ void Panel_GetCenter(u8 *arg0, f32 *arg1) {
 #pragma optimization_level reset
 #pragma cplusplus on
 extern "C" void Panel_SetOuterWidth(Obj19D660Cls *self, f32 arg1) {
-    f32 t = *(f32 *)((u8 *)self + 0x134);
-    t += *(f32 *)((u8 *)self + 0x138);
+    f32 t = ((Panel *)self)->unk134;
+    t += ((Panel *)self)->unk138;
     if (arg1 < t) {
         return;
     }
@@ -591,9 +610,9 @@ extern "C" void Panel_SetOuterWidth(Obj19D660Cls *self, f32 arg1) {
 
 void Panel_SetInnerWidth(void *arg0, f32 arg1) {
     s32 mode;
-    if (M2C_FIELD(arg0, f32 *, 0x150) != arg1) {
-        mode = M2C_FIELD(arg0, s32 *, 0x14C);
-        M2C_FIELD(arg0, f32 *, 0x150) = arg1;
+    if (((Panel *)arg0)->unk150 != arg1) {
+        mode = ((Panel *)arg0)->unk14C;
+        ((Panel *)arg0)->unk150 = arg1;
         switch (mode) {
         case 0:
             Panel_PlacePiecesFromCorner(arg0);
@@ -619,11 +638,11 @@ extern "C" void Panel_SetOuterHeight(Obj19D6C0Cls *arg0, f32 arg1) {
 #pragma cplusplus reset
 
 void Panel_SetInnerHeight(void *arg0, f32 arg1) {
-    if (*(f32 *)((u8 *)arg0 + 0x154) == arg1) {
+    if (((Panel *)arg0)->unk154 == arg1) {
         return;
     }
-    *(f32 *)((u8 *)arg0 + 0x154) = arg1;
-    switch (*(s32 *)((u8 *)arg0 + 0x14C)) {
+    ((Panel *)arg0)->unk154 = arg1;
+    switch (((Panel *)arg0)->unk14C) {
     case 0:
         Panel_PlacePiecesFromCorner(arg0);
         break;
@@ -646,7 +665,7 @@ extern "C" void Panel_SetOpacity(Frame_19D0B4 *self, f32 solid) {
 
 extern void *Picture_ResolveData(s32, uintptr_t);
 void Panel_SetPalette(u8 *arg0, s32 arg1) {
-    u8 *p = Panel_GetKindInfo(*(u32 *)(arg0 + 0x144));
+    u8 *p = Panel_GetKindInfo(((u32)((Panel *)arg0)->unk144));
     s32 *t;
     if (p == NULL) {
         return;
@@ -664,17 +683,17 @@ void Panel_SetPalette(u8 *arg0, s32 arg1) {
         if (r[0] == 0) {
             return;
         }
-        *(s32 *)(arg0 + 0x130) = *(s32 *)r[1];
+        ((Panel *)arg0)->unk130 = *(s32 *)r[1];
     } else {
         if (arg1 >= t[0]) {
             return;
         }
-        *(s32 *)(arg0 + 0x130) = ((s32 *)t[1])[arg1];
-        *(s32 *)(arg0 + 0x130) = (s32)FileData_LoadPalette(*(s32 *)(p + 0x0), *(s32 *)(arg0 + 0x130));
+        ((Panel *)arg0)->unk130 = ((s32 *)t[1])[arg1];
+        ((Panel *)arg0)->unk130 = (s32)FileData_LoadPalette(*(s32 *)(p + 0x0), ((Panel *)arg0)->unk130);
     }
-    *(s32 *)(arg0 + 0x128) = 1;
-    *(s32 **)(arg0 + 0x12C) = (s32 *)(arg0 + 0x130);
-    *(s32 *)(arg0 + 0x148) = arg1;
+    ((Panel *)arg0)->unk128 = 1;
+    ((Panel *)arg0)->unk12C = (s32 *)(arg0 + 0x130);
+    ((Panel *)arg0)->unk148 = arg1;
 }
 #pragma cplusplus on
 #pragma dont_inline off
@@ -732,14 +751,14 @@ void Panel_GetInnerPos(u8 *arg0, void *arg1) {
     b[1] = p[1];
     b[2] = p[2];
     b[3] = p[3];
-    Vec4_Set(a, *(f32 *)(arg0 + 0x150), *(f32 *)(arg0 + 0x154), 0.0f, 1.0f);
-    y = *(s32 *)(arg0 + 0x14C);
-    x = *(s32 *)(arg0 + 0x144);
+    Vec4_Set(a, ((Panel *)arg0)->unk150, ((Panel *)arg0)->unk154, 0.0f, 1.0f);
+    y = ((Panel *)arg0)->unk14C;
+    x = ((Panel *)arg0)->unk144;
     Panel_CalcInnerPos(arg1, x, y, b, a);
 }
 
 void Panel_PlacePieces(void *arg0) {
-    switch (*(s32 *)((u8 *)arg0 + 0x14C)) {
+    switch (((Panel *)arg0)->unk14C) {
     case 0:
         Panel_PlacePiecesFromCorner(arg0);
         break;
@@ -761,15 +780,15 @@ void Panel_PlacePiecesFromCorner(void *arg0) {
     v[0] = 0.0f;
     v[3] = 1.0f;
     for (i = 0; i < 9; i++) {
-        E19DADC *e = &(*(E19DADC **)(self + 0xF4))[i];
+        E19DADC *e = &(((E19DADC *)((Panel *)self)->unkF4))[i];
         switch (i) {
-        case 0: case 3: case 6: v[0] = 0.0f; f4 = *(f32 *)(self + 0x134); break;
-        case 1: case 4: case 7: v[0] = *(f32 *)(self + 0x134); f4 = *(f32 *)(self + 0x150); break;
-        case 2: case 5: case 8: v[0] = *(f32 *)(self + 0x134) + *(f32 *)(self + 0x150); f4 = *(f32 *)(self + 0x138); break;
+        case 0: case 3: case 6: v[0] = 0.0f; f4 = ((Panel *)self)->unk134; break;
+        case 1: case 4: case 7: v[0] = ((Panel *)self)->unk134; f4 = ((Panel *)self)->unk150; break;
+        case 2: case 5: case 8: v[0] = ((Panel *)self)->unk134 + ((Panel *)self)->unk150; f4 = ((Panel *)self)->unk138; break;
         }
-        if (i >= 0 && i <= 2) { v[1] = 0.0f; f5 = *(f32 *)(self + 0x13C); }
-        else if (i >= 3 && i <= 5) { v[1] = *(f32 *)(self + 0x13C); f5 = *(f32 *)(self + 0x154); }
-        else { v[1] = *(f32 *)(self + 0x13C) + *(f32 *)(self + 0x154); f5 = *(f32 *)(self + 0x140); }
+        if (i >= 0 && i <= 2) { v[1] = 0.0f; f5 = ((Panel *)self)->unk13C; }
+        else if (i >= 3 && i <= 5) { v[1] = ((Panel *)self)->unk13C; f5 = ((Panel *)self)->unk154; }
+        else { v[1] = ((Panel *)self)->unk13C + ((Panel *)self)->unk154; f5 = ((Panel *)self)->unk140; }
         e->x = (s32)v[0];
         e->y = (s32)v[1];
         e->w = e->x + f4;

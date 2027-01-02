@@ -467,14 +467,24 @@ void *DemoOverlay_New(void *arg0) {
     return p;
 }
 
+typedef struct DemoOverlay {
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ u32 unk38;
+    /* 003C */ u8 pad3C[0x4];
+    /* 0040 */ u8 obj40[0x100];
+    /* 0140 */ u8 obj140[0x100];
+    /* 0240 */ u8 obj240[0x100];
+    /* 0340 */ u8 obj340[0x100];
+    /* 0440 */ u8 obj440[0x4];
+} DemoOverlay;
 /* Frees what is drawn over the demo match. */
 void *DemoOverlay_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Picture_Destroy((u8 *)arg0 + 0x440, -1);
-        Picture_Destroy((u8 *)arg0 + 0x340, -1);
-        Picture_Destroy((u8 *)arg0 + 0x240, -1);
-        Picture_Destroy((u8 *)arg0 + 0x140, -1);
-        Picture_Destroy((u8 *)arg0 + 0x40, -1);
+        Picture_Destroy(((DemoOverlay *)arg0)->obj440, -1);
+        Picture_Destroy(((DemoOverlay *)arg0)->obj340, -1);
+        Picture_Destroy(((DemoOverlay *)arg0)->obj240, -1);
+        Picture_Destroy(((DemoOverlay *)arg0)->obj140, -1);
+        Picture_Destroy(((DemoOverlay *)arg0)->obj40, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -485,8 +495,8 @@ extern void DemoOverlay_Build(void *);
 #pragma cplusplus on
 /* Blinks the sign of the demo match. */
 extern "C" void DemoOverlay_Update(u8 *arg0) {
-    ((VCallObjA9020 *)(arg0 + 0x240))->vf10((*(u32 *)(arg0 + 0x38) >> 5) & 1);
-    *(u32 *)(arg0 + 0x38) = *(u32 *)(arg0 + 0x38) + 1;
+    ((VCallObjA9020 *)(((DemoOverlay *)arg0)->obj240))->vf10((((DemoOverlay *)arg0)->unk38 >> 5) & 1);
+    ((DemoOverlay *)arg0)->unk38 = ((DemoOverlay *)arg0)->unk38 + 1;
 }
 #pragma cplusplus reset
 

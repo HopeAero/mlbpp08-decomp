@@ -32,13 +32,20 @@
 
 /* Postseason Result Banner: 0x180 bytes. */
 typedef struct PostseasonResultBanner {
-    u8 pad0[0x44];
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ u8 obj38[0xC];
     /* 044 */ u8 unk44;
     u8 pad45[0x3];
     /* 048 */ s32 step;
     /* 04C */ s32 status;
     /* 050 */ void *unk50;
-    u8 pad54[0x12C];
+    /* 0054 */ u8 pad54[0xC];
+    /* 0060 */ u8 obj60[0x100];
+    /* 0160 */ void *unk160;
+    /* 0164 */ void *unk164;
+    /* 0168 */ void *unk168;
+    /* 016C */ void *unk16C;
+    /* 0170 */ u8 pad170[0x10];
 } PostseasonResultBanner;
 
 #include "unk8003E330.h"
@@ -493,12 +500,12 @@ void *PostseasonResultBanner_Create(void *arg0) {
     UpdateTask_Create(arg0);
     *(void **)p = ((u8 *)lbl_1_data_150830);
     p[0x44] = 0;
-    *(s32 *)(p + 0x50) = 0;
-    Quad_Create(p + 0x60);
-    *(s32 *)(p + 0x160) = 0;
-    *(s32 *)(p + 0x164) = 0;
-    *(s32 *)(p + 0x168) = 0;
-    *(s32 *)(p + 0x16C) = 0;
+    *(s32 *)((u8 *)&((PostseasonResultBanner *)p)->unk50) = 0;
+    Quad_Create(((PostseasonResultBanner *)p)->obj60);
+    *(s32 *)((u8 *)&((PostseasonResultBanner *)p)->unk160) = 0;
+    *(s32 *)((u8 *)&((PostseasonResultBanner *)p)->unk164) = 0;
+    *(s32 *)((u8 *)&((PostseasonResultBanner *)p)->unk168) = 0;
+    *(s32 *)((u8 *)&((PostseasonResultBanner *)p)->unk16C) = 0;
     p[0x170] = 1;
     PostseasonResultBanner_SetStatus(arg0, 0);
     PostseasonResultBanner_SetStep(arg0, 0);
@@ -513,33 +520,33 @@ void PostseasonResultBanner_SetStatus(void *arg0, s32 arg1) {
 #pragma cplusplus on
 extern "C" void *PostseasonResultBanner_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VDel5D1730 *a = *(VDel5D1730 **)(arg0 + 0x50);
+        VDel5D1730 *a = ((VDel5D1730 *)((PostseasonResultBanner *)arg0)->unk50);
         *(void **)arg0 = ((u8 *)lbl_1_data_150830);
         if (a != 0) {
             if (a != 0) a->vf08(1);
-            *(VDel5D1730 **)(arg0 + 0x50) = 0;
+            *(VDel5D1730 **)((u8 *)&((PostseasonResultBanner *)arg0)->unk50) = 0;
         }
-        VDel5D1730 *b = *(VDel5D1730 **)(arg0 + 0x160);
+        VDel5D1730 *b = ((VDel5D1730 *)((PostseasonResultBanner *)arg0)->unk160);
         if (b != 0) {
             if (b != 0) b->vf08(1);
-            *(VDel5D1730 **)(arg0 + 0x160) = 0;
+            *(VDel5D1730 **)((u8 *)&((PostseasonResultBanner *)arg0)->unk160) = 0;
         }
-        VDel5D1730 *c = *(VDel5D1730 **)(arg0 + 0x164);
+        VDel5D1730 *c = ((VDel5D1730 *)((PostseasonResultBanner *)arg0)->unk164);
         if (c != 0) {
             if (c != 0) c->vf08(1);
-            *(VDel5D1730 **)(arg0 + 0x164) = 0;
+            *(VDel5D1730 **)((u8 *)&((PostseasonResultBanner *)arg0)->unk164) = 0;
         }
-        VDel5D1730 *d = *(VDel5D1730 **)(arg0 + 0x168);
+        VDel5D1730 *d = ((VDel5D1730 *)((PostseasonResultBanner *)arg0)->unk168);
         if (d != 0) {
             if (d != 0) d->vf08(1);
-            *(VDel5D1730 **)(arg0 + 0x168) = 0;
+            *(VDel5D1730 **)((u8 *)&((PostseasonResultBanner *)arg0)->unk168) = 0;
         }
-        VDel5D1730 *e = *(VDel5D1730 **)(arg0 + 0x16C);
+        VDel5D1730 *e = ((VDel5D1730 *)((PostseasonResultBanner *)arg0)->unk16C);
         if (e != 0) {
             if (e != 0) e->vf08(1);
-            *(VDel5D1730 **)(arg0 + 0x16C) = 0;
+            *(VDel5D1730 **)((u8 *)&((PostseasonResultBanner *)arg0)->unk16C) = 0;
         }
-        Quad_Destroy(arg0 + 0x60, -1);
+        Quad_Destroy(((PostseasonResultBanner *)arg0)->obj60, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -570,7 +577,7 @@ void PostseasonResultBanner_SetStep(void *arg0, s32 arg1) {
 }
 
 void PostseasonResultBanner_SetStepFunc(void *__restrict arg0, Unk1507F4 *__restrict arg1) {
-    s32 *dst = (s32 *)((u8 *)arg0 + 0x38);
+    s32 *dst = (s32 *)(((PostseasonResultBanner *)arg0)->obj38);
     s32 *src = (s32 *)arg1;
     dst[0] = src[0];
     dst[1] = src[1];
@@ -586,7 +593,7 @@ void PostseasonResultBanner_StepIdle(void) {
 extern "C" void PostseasonResultBanner_StepAppear(u8 *arg0) {
     PostseasonResultBanner *self = (PostseasonResultBanner *)arg0;
     self->unk44 = 0;
-    (*(VObj5D1914 **)((u8 *)self + 0x50))->vf10(1);
+    (((VObj5D1914 *)((PostseasonResultBanner *)self)->unk50))->vf10(1);
     Node_SetAlphaTree(self->unk50, 0.0f);
     PostseasonResultBanner_SetStatus((u8 *)self, 1);
     PostseasonResultBanner_SetStep((u8 *)self, 2);
@@ -619,7 +626,7 @@ extern "C" void PostseasonResultBanner_StepFadeOut(PostseasonResultBanner *self)
     }
     Node_SetAlphaTree(self->unk50, t);
     if (t <= 0.0f) {
-        (*(Cls5D1A28 **)((u8 *)self + 0x50))->vf10(0);
+        (((Cls5D1A28 *)((PostseasonResultBanner *)self)->unk50))->vf10(0);
         PostseasonResultBanner_SetStatus((u8 *)self, 2);
         PostseasonResultBanner_SetStep((u8 *)self, 0);
     }
@@ -670,36 +677,36 @@ void PostseasonResultBanner_Build(void *self_, void *a, s32 b) {
     V5D1B1C v2;
     V5D1B1C v3;
     S5D1B1C s;
-    *(void **)(self + 0x50) = (void *)Node_AddChild(a);
-    A5D1B1C(*(void **)(self + 0x50), 0);
-    Screen_AttachNode(self + 0x60, *(void **)(self + 0x50));
-    Pane_SetRoot(self + 0x60, 0);
+    ((PostseasonResultBanner *)self)->unk50 = (void *)Node_AddChild(a);
+    A5D1B1C(((PostseasonResultBanner *)self)->unk50, 0);
+    Screen_AttachNode(((PostseasonResultBanner *)self)->obj60, ((PostseasonResultBanner *)self)->unk50);
+    Pane_SetRoot(((PostseasonResultBanner *)self)->obj60, 0);
     h = (f32)(s32)Layout_GetHeight();
-    Quad_SetRect(self + 0x60, Math_SetRect(&v0, 0.0f, 0.0f, (f32)(s32)Layout_GetWidth(), h));
+    Quad_SetRect(((PostseasonResultBanner *)self)->obj60, Math_SetRect(&v0, 0.0f, 0.0f, (f32)(s32)Layout_GetWidth(), h));
     for (i = 0; i < 4; i++) {
-        Quad_SetCornerColor(self + 0x60, i, Math_SetFourFloats(&v1, 0.0f, 0.0f, 0.0f, 0.75f));
+        Quad_SetCornerColor(((PostseasonResultBanner *)self)->obj60, i, Math_SetFourFloats(&v1, 0.0f, 0.0f, 0.0f, 0.75f));
     }
-    *(void **)(self + 0x160) = (void *)Picture_AddEmpty(*(void **)(self + 0x50));
-    *(void **)(self + 0x164) = (void *)SurfBuilder_Create(0x40);
+    ((PostseasonResultBanner *)self)->unk160 = (void *)Picture_AddEmpty(((PostseasonResultBanner *)self)->unk50);
+    ((PostseasonResultBanner *)self)->unk164 = (void *)SurfBuilder_Create(0x40);
     if (b != 0x2c) {
-        *(void **)(self + 0x16c) = (void *)SeasonTeamLogo_New(*(void **)(self + 0x50), 2);
-        Pane_SetRoot(*(void **)(self + 0x16c), 0);
+        ((PostseasonResultBanner *)self)->unk16C = (void *)SeasonTeamLogo_New(((PostseasonResultBanner *)self)->unk50, 2);
+        Pane_SetRoot(((PostseasonResultBanner *)self)->unk16C, 0);
         SeasonLayout_GetPicturePosition(&v2, FILE_season_playoff, iconPos5D1);
-        Pane_SetPos(*(void **)(self + 0x16c), &v2);
-        SeasonTeamLogo_SetTeam(*(void **)(self + 0x16c), b, 0);
-        Pane_SetScaleXY(*(void **)(self + 0x16c), 0.6f, 0.6f);
-        if (TeamLogo_HasBigMark(*(void **)(self + 0x16c)) != 0) {
-            Pane_AddPosXY(*(void **)(self + 0x16c), 2.0f, 2.0f);
+        Pane_SetPos(((PostseasonResultBanner *)self)->unk16C, &v2);
+        SeasonTeamLogo_SetTeam(((PostseasonResultBanner *)self)->unk16C, b, 0);
+        Pane_SetScaleXY(((PostseasonResultBanner *)self)->unk16C, 0.6f, 0.6f);
+        if (TeamLogo_HasBigMark(((PostseasonResultBanner *)self)->unk16C) != 0) {
+            Pane_AddPosXY(((PostseasonResultBanner *)self)->unk16C, 2.0f, 2.0f);
         }
     }
     s = lbl_1_rodata_3D304;
     s.w[4] = frameTex5D1;
     s.w[5] = frameAnim5D1;
-    *(void **)(self + 0x168) = (void *)NumberText_CreateWithStyle(*(void **)(self + 0x50), &s, 0x10);
-    Pane_SetRoot(*(void **)(self + 0x168), 0);
+    ((PostseasonResultBanner *)self)->unk168 = (void *)NumberText_CreateWithStyle(((PostseasonResultBanner *)self)->unk50, &s, 0x10);
+    Pane_SetRoot(((PostseasonResultBanner *)self)->unk168, 0);
     SeasonLayout_GetPicturePosition(&v3, FILE_season_playoff, framePos5D1);
-    Pane_SetPos(*(void **)(self + 0x168), &v3);
-    NumberText_SetAlign(*(void **)(self + 0x168), 1);
+    Pane_SetPos(((PostseasonResultBanner *)self)->unk168, &v3);
+    NumberText_SetAlign(((PostseasonResultBanner *)self)->unk168, 1);
 }
 #pragma inline_depth(smart)
 #pragma dont_inline reset
@@ -710,44 +717,44 @@ int SurfBuilder_AddFromFile(), SurfBuilder_Build(), SurfBuilder_Clear(), Picture
 void PostseasonResultBanner_BuildPicture(void *self_, s32 mode, s32 arg2) {
     u8 *self = (u8 *)self_;
     s32 *t = ((s32 *)&lbl_1_data_1507C0);
-    if (*(void **)(self + 0x16c) != 0) {
-        A5D1D64(*(void **)(self + 0x16c), 1);
+    if (((PostseasonResultBanner *)self)->unk16C != 0) {
+        A5D1D64(((PostseasonResultBanner *)self)->unk16C, 1);
     }
-    if (*(void **)(self + 0x168) != 0) {
-        A5D1D64(*(void **)(self + 0x168), 0);
+    if (((PostseasonResultBanner *)self)->unk168 != 0) {
+        A5D1D64(((PostseasonResultBanner *)self)->unk168, 0);
     }
-    SurfBuilder_Clear(*(void **)(self + 0x164));
+    SurfBuilder_Clear(((PostseasonResultBanner *)self)->unk164);
     if (mode == 0) goto c0;
     if (mode == 1) goto c1;
     if (mode == 2) goto c2;
     if (mode == 3) goto c3;
     goto done;
 c0:
-    SurfBuilder_AddFromFile(*(void **)(self + 0x164), FILE_season_playoff, t[5]);
-    SurfBuilder_AddFromFile(*(void **)(self + 0x164), FILE_season_playoff, t[0]);
+    SurfBuilder_AddFromFile(((PostseasonResultBanner *)self)->unk164, FILE_season_playoff, t[5]);
+    SurfBuilder_AddFromFile(((PostseasonResultBanner *)self)->unk164, FILE_season_playoff, t[0]);
     goto done;
 c1:
-    SurfBuilder_AddFromFile(*(void **)(self + 0x164), FILE_season_playoff, t[4]);
-    SurfBuilder_AddFromFile(*(void **)(self + 0x164), FILE_season_playoff, t[0]);
+    SurfBuilder_AddFromFile(((PostseasonResultBanner *)self)->unk164, FILE_season_playoff, t[4]);
+    SurfBuilder_AddFromFile(((PostseasonResultBanner *)self)->unk164, FILE_season_playoff, t[0]);
     goto done;
 c2:
-    SurfBuilder_AddFromFile(*(void **)(self + 0x164), FILE_season_playoff, t[6]);
-    SurfBuilder_AddFromFile(*(void **)(self + 0x164), FILE_season_playoff, t[0]);
+    SurfBuilder_AddFromFile(((PostseasonResultBanner *)self)->unk164, FILE_season_playoff, t[6]);
+    SurfBuilder_AddFromFile(((PostseasonResultBanner *)self)->unk164, FILE_season_playoff, t[0]);
     goto done;
 c3:
-    SurfBuilder_AddFromFile(*(void **)(self + 0x164), FILE_season_playoff, t[3]);
-    SurfBuilder_AddFromFile(*(void **)(self + 0x164), FILE_season_playoff, t[7]);
-    SurfBuilder_AddFromFile(*(void **)(self + 0x164), FILE_season_playoff, t[8]);
+    SurfBuilder_AddFromFile(((PostseasonResultBanner *)self)->unk164, FILE_season_playoff, t[3]);
+    SurfBuilder_AddFromFile(((PostseasonResultBanner *)self)->unk164, FILE_season_playoff, t[7]);
+    SurfBuilder_AddFromFile(((PostseasonResultBanner *)self)->unk164, FILE_season_playoff, t[8]);
     if (self[0x170] != 0) {
-        SurfBuilder_AddFromFile(*(void **)(self + 0x164), FILE_season_playoff, t[1]);
-        SurfBuilder_AddFromFile(*(void **)(self + 0x164), FILE_season_playoff, t[2]);
+        SurfBuilder_AddFromFile(((PostseasonResultBanner *)self)->unk164, FILE_season_playoff, t[1]);
+        SurfBuilder_AddFromFile(((PostseasonResultBanner *)self)->unk164, FILE_season_playoff, t[2]);
     }
-    if (self[0x170] != 0 && *(void **)(self + 0x168) != 0) {
-        NumberText_SetValue(*(void **)(self + 0x168), arg2, 1, 0);
-        A5D1D64(*(void **)(self + 0x168), 1);
+    if (self[0x170] != 0 && ((PostseasonResultBanner *)self)->unk168 != 0) {
+        NumberText_SetValue(((PostseasonResultBanner *)self)->unk168, arg2, 1, 0);
+        A5D1D64(((PostseasonResultBanner *)self)->unk168, 1);
     }
 done:
-    Picture_SetData(*(void **)(self + 0x160), SurfBuilder_Build(*(void **)(self + 0x164), 1));
+    Picture_SetData(((PostseasonResultBanner *)self)->unk160, SurfBuilder_Build(((PostseasonResultBanner *)self)->unk164, 1));
 }
 #pragma pool_data reset
 #pragma dont_inline reset
@@ -955,6 +962,10 @@ int ContractRenewal_CanLosePlayer(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     return 1;
 }
 
+typedef struct ContractRenewal {
+    /* 0000 */ u8 pad0[0x9588];
+    /* 9588 */ u8 obj9588[0x4];
+} ContractRenewal;
 /* Team contract pass (CPU and user): each player with 0 years left gets his
    requested salary from Contract_CalcAskingSalary (others keep the current one). Players
    who become free agents are kept on a list unless the team would fall below
@@ -975,7 +986,7 @@ extern "C" void ContractRenewal_PrepareTeam(void *arg0, s32 arg1) {
     s32 others;
     s32 pitchers;
     u32 i;
-    ShortBag_Clear((u8 *)arg0 + 0x9588);
+    ShortBag_Clear(((ContractRenewal *)arg0)->obj9588);
     AskingSalary_Open();
     others = (u8)Roster_CountFielders((void *)arg1);
     pitchers = Roster_CountPitchers((void *)arg1);
@@ -1147,17 +1158,29 @@ extern "C" s32 ContractRenewal_CanRelease(void *self, void *p, s32 flag) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
+typedef struct RosterRow {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s16 unkC;
+    /* 000E */ u8 padE[0x2];
+    /* 0010 */ s32 unk10;
+    /* 0014 */ s32 unk14;
+    /* 0018 */ u32 unk18;
+    /* 001C */ u8 pad1C[0x2C];
+    /* 0048 */ s32 unk48;
+} RosterRow;
 void RosterRow_Create(void *arg) {
     u8 *arg0 = arg;
     int i;
-    *(s32 *)(arg0 + 0x0) = 0;
-    *(s32 *)(arg0 + 0x4) = 0;
-    *(s32 *)(arg0 + 0x8) = 0;
-    *(s16 *)(arg0 + 0xC) = 0;
-    *(s32 *)(arg0 + 0x10) = 0x2C;
-    *(s32 *)(arg0 + 0x14) = 0x2C;
-    *(s32 *)(arg0 + 0x18) = 0;
-    *(s32 *)(arg0 + 0x48) = 0;
+    ((RosterRow *)arg0)->unk0 = 0;
+    ((RosterRow *)arg0)->unk4 = 0;
+    ((RosterRow *)arg0)->unk8 = 0;
+    ((RosterRow *)arg0)->unkC = 0;
+    ((RosterRow *)arg0)->unk10 = 0x2C;
+    ((RosterRow *)arg0)->unk14 = 0x2C;
+    *(s32 *)((u8 *)&((RosterRow *)arg0)->unk18) = 0;
+    ((RosterRow *)arg0)->unk48 = 0;
     for (i = 0; i < 0x2C; i++) {
         arg0[0x1C + i] = 2;
     }
@@ -1165,14 +1188,14 @@ void RosterRow_Create(void *arg) {
 
 void RosterRow_CreateWithValues(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     int i;
-    *(s32 *)(arg0 + 0x0) = 0;
-    *(s32 *)(arg0 + 0x4) = arg1;
-    *(s32 *)(arg0 + 0x8) = arg2;
-    *(s16 *)(arg0 + 0xC) = arg3;
-    *(s32 *)(arg0 + 0x10) = arg4;
-    *(s32 *)(arg0 + 0x14) = arg5;
-    *(s32 *)(arg0 + 0x18) = 0;
-    *(s32 *)(arg0 + 0x48) = arg6;
+    ((RosterRow *)arg0)->unk0 = 0;
+    ((RosterRow *)arg0)->unk4 = arg1;
+    ((RosterRow *)arg0)->unk8 = arg2;
+    ((RosterRow *)arg0)->unkC = arg3;
+    ((RosterRow *)arg0)->unk10 = arg4;
+    ((RosterRow *)arg0)->unk14 = arg5;
+    *(s32 *)((u8 *)&((RosterRow *)arg0)->unk18) = 0;
+    ((RosterRow *)arg0)->unk48 = arg6;
     for (i = 0; i < 0x2C; i++) {
         arg0[0x1C + i] = 2;
     }
@@ -1180,21 +1203,21 @@ void RosterRow_CreateWithValues(u8 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4
 
 #pragma use_lmw_stmw reset
 int RosterRow_HasNewTeam(u8 *arg0) {
-    return *(s32 *)(arg0 + 0x14) != 0x2c;
+    return ((RosterRow *)arg0)->unk14 != 0x2c;
 }
 
 void RosterRow_SetOfferingTeam(u8 *arg0, s32 arg1, s32 arg2) {
     u32 mask = 1 << arg1;
     if (arg2 != 0) {
-        *(u32 *)(arg0 + 0x18) |= mask;
+        ((RosterRow *)arg0)->unk18 |= mask;
     } else {
-        *(u32 *)(arg0 + 0x18) &= mask ^ 0xFFFFFFFF;
+        ((RosterRow *)arg0)->unk18 &= mask ^ 0xFFFFFFFF;
     }
 }
 
 #pragma dont_inline on
 s32 RosterRow_IsOfferingTeam(void *arg0, s32 arg1) {
-    return (*(u32 *)((u8 *)arg0 + 0x18) & (1 << arg1)) != 0;
+    return (((RosterRow *)arg0)->unk18 & (1 << arg1)) != 0;
 }
 #pragma dont_inline reset
 
@@ -1228,8 +1251,19 @@ void *PlayerOffers_Create(Obj5D2F94 *arg0) {
     return arg0;
 }
 
+typedef struct OfferRowList {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ u8 obj10[0x4];
+    /* 0014 */ void *unk14;
+    /* 0018 */ void *unk18;
+    /* 001C */ u8 pad1C[0x4C00];
+    /* 4C1C */ void *unk4C1C;
+} OfferRowList;
 void *OfferRowList_Create(void *arg0) {
-    *(void **)((u8 *)arg0 + 0x4C1C) = ((u8 *)lbl_1_data_1508A8);
+    ((OfferRowList *)arg0)->unk4C1C = ((u8 *)lbl_1_data_1508A8);
     OfferRowList_Init(arg0);
     return arg0;
 }
@@ -1518,7 +1552,7 @@ void *OfferRowList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    OfferRowBlock_Create((char *)arg0 + 0x10);
+    OfferRowBlock_Create(((OfferRowList *)arg0)->obj10);
     return arg0;
 }
 
@@ -1528,9 +1562,9 @@ void *OfferRowList_Free(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_1508B4);
         OfferRowList_Clear(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        OfferRowBlock_Destroy((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((OfferRowList *)arg0)->unk18) + 4) = 0;
+        *(int *)((u8 *)&((OfferRowList *)arg0)->unk18) = 0;
+        OfferRowBlock_Destroy(((OfferRowList *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -1538,10 +1572,10 @@ void *OfferRowList_Free(void *arg0, int arg1) {
 
 #pragma dont_inline on
 int OfferRowList_Add(void *arg0, void *arg1) {
-    RosterRow_Copy((char *)*(void **)((char *)arg0 + 0x18) + *(s32 *)((char *)arg0 + 0xc) * 0x4C + 12, arg1);
-    *(s32 *)((char *)arg0 + 4) += 1;
-    *(s32 *)((char *)arg0 + 0xc) += 1;
-    if (*(s32 *)((char *)arg0 + 0xc) >= 0x100) {
+    RosterRow_Copy((char *)((OfferRowList *)arg0)->unk18 + ((OfferRowList *)arg0)->unkC * 0x4C + 12, arg1);
+    ((OfferRowList *)arg0)->unk4 += 1;
+    ((OfferRowList *)arg0)->unkC += 1;
+    if (((OfferRowList *)arg0)->unkC >= 0x100) {
         OfferRowList_AddBlock(arg0);
     }
     return 1;
@@ -1552,7 +1586,7 @@ int OfferRowList_Add(void *arg0, void *arg1) {
 void *OfferRowList_Get(void *arg0, void *arg1) {
     u32 count = (u32)arg1 >> 8;
     u32 index = (u32)arg1 & 0xFF;
-    void *node = (char *)arg0 + 0x10;
+    void *node = ((OfferRowList *)arg0)->obj10;
     u32 i;
     for (i = 0; i < count; i++) {
         node = *(void **)((char *)node + 4);
@@ -1585,17 +1619,17 @@ public:
 };
 extern "C" int OfferRowList_Clear(void *arg0) {
     Cls5D3A18 *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(Cls5D3A18 **)((char *)arg0 + 0x14);
+    *(s32 *)(((char *)((OfferRowList *)arg0)->unk18) + 4) = 0;
+    *(s32 *)((u8 *)&((OfferRowList *)arg0)->unk18) = 0;
+    p = ((Cls5D3A18 *)((OfferRowList *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((OfferRowList *)arg0)->unk18 = ((OfferRowList *)arg0)->obj10;
+    ((OfferRowList *)arg0)->unk14 = ((OfferRowList *)arg0)->obj10;
+    ((OfferRowList *)arg0)->unk4 = 0;
+    ((OfferRowList *)arg0)->unk8 = 1;
+    ((OfferRowList *)arg0)->unkC = 0;
     return 1;
 }
 
@@ -1607,12 +1641,12 @@ int OfferRowList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)node + 8) = ((OfferRowList *)arg0)->unk18;
+    *(void **)((char *)node + 4) = ((OfferRowList *)arg0)->obj10;
+    *(void **)((char *)((OfferRowList *)arg0)->unk18 + 4) = node;
+    ((OfferRowList *)arg0)->unk18 = node;
+    ((OfferRowList *)arg0)->unk8 += 1;
+    ((OfferRowList *)arg0)->unkC = 0;
     return 1;
 }
 

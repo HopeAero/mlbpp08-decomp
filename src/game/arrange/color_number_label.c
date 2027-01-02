@@ -13,7 +13,8 @@
 
 /* Color Number Label: 0x1F0 bytes. */
 typedef struct ColorNumberLabel {
-    u8 pad0[0x1E0];
+    /* 0000 */ u8 pad0[0xE0];
+    /* 00E0 */ u8 objE0[0x100];
     /* 1E0 */ void *unk1E0;
     /* 1E4 */ s32 unk1E4;
     u8 pad1E8[0x8];
@@ -137,9 +138,9 @@ void *ColorNumberLabel_Create(void *arg0) {
 void *ColorNumberLabel_Init(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = lbl_1_data_2DB0;
-    Picture_Create((char *)arg0 + 0xE0);
-    *(int *)((char *)arg0 + 0x1E0) = 0;
-    *(int *)((char *)arg0 + 0x1E4) = 0;
+    Picture_Create(((ColorNumberLabel *)arg0)->objE0);
+    *(int *)((u8 *)&((ColorNumberLabel *)arg0)->unk1E0) = 0;
+    *(int *)((u8 *)&((ColorNumberLabel *)arg0)->unk1E4) = 0;
     return arg0;
 }
 
@@ -147,13 +148,13 @@ void *ColorNumberLabel_Init(void *arg0) {
 /* Frees the label of the chosen colour. */
 extern "C" void *ColorNumberLabel_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VObj *obj = *(VObj **)((char *)arg0 + 0x1E0);
+        VObj *obj = ((VObj *)((ColorNumberLabel *)arg0)->unk1E0);
         *(void **)arg0 = lbl_1_data_2DB0;
         if (obj != 0) {
             delete obj;
-            *(VObj **)((char *)arg0 + 0x1E0) = 0;
+            *(VObj **)((u8 *)&((ColorNumberLabel *)arg0)->unk1E0) = 0;
         }
-        Picture_Destroy((char *)arg0 + 0xE0, -1);
+        Picture_Destroy(((ColorNumberLabel *)arg0)->objE0, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -189,9 +190,9 @@ extern "C" void ColorNumberLabel_SetNone(void *arg0) {
 extern "C" void ColorNumberLabel_Build(void *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
     void *obj;
-    Screen_AttachNode((char *)arg0 + 0xE0, arg0);
-    Pane_SetRoot((char *)arg0 + 0xE0, 0);
-    Picture_Load((char *)arg0 + 0xE0, FILE_env_arrange_original_common, 0x40000588);
+    Screen_AttachNode(((ColorNumberLabel *)arg0)->objE0, arg0);
+    Pane_SetRoot(((ColorNumberLabel *)arg0)->objE0, 0);
+    Picture_Load(((ColorNumberLabel *)arg0)->objE0, FILE_env_arrange_original_common, 0x40000588);
     Math_ClearVec4(pos);
     Layout_LoadPoint(pos, FILE_env_arrange_original_common, 0x4000004C);
     obj = NumberText_Create(arg0, 0xB, 0x10);

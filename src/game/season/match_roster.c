@@ -446,6 +446,17 @@ extern "C" void *ScoreLine_Create(void *arg0) {
     return arg0;
 }
 
+typedef struct ScoreLine {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ VObjDel44E4D4 *unkDC;
+    /* 00E0 */ VObjDel44E4D4 *unkE0;
+    /* 00E4 */ VObjDel44E4D4 *unkE4;
+    /* 00E8 */ u8 padE8[0x8];
+    /* 00F0 */ void *unkF0;
+    /* 00F4 */ u8 padF4[0x4];
+    /* 00F8 */ void *unkF8;
+    /* 00FC */ void *unkFC;
+} ScoreLine;
 #pragma cplusplus on
 extern ScreenCallback lbl_1_data_153FA8[];
 #pragma opt_common_subs off
@@ -477,17 +488,17 @@ extern "C" void *ScoreLine_Destroy(u8 *arg0, s32 arg1) {
                 *(VObjDel44E4D4 **)(arg0 + koff + 0xF0) = 0;
             }
         }
-        if (*(VObjDel44E4D4 **)(arg0 + 0xE0)) {
-            delete *(VObjDel44E4D4 **)(arg0 + 0xE0);
-            *(VObjDel44E4D4 **)(arg0 + 0xE0) = 0;
+        if (((ScoreLine *)arg0)->unkE0) {
+            delete ((ScoreLine *)arg0)->unkE0;
+            ((ScoreLine *)arg0)->unkE0 = 0;
         }
-        if (*(VObjDel44E4D4 **)(arg0 + 0xDC)) {
-            delete *(VObjDel44E4D4 **)(arg0 + 0xDC);
-            *(VObjDel44E4D4 **)(arg0 + 0xDC) = 0;
+        if (((ScoreLine *)arg0)->unkDC) {
+            delete ((ScoreLine *)arg0)->unkDC;
+            ((ScoreLine *)arg0)->unkDC = 0;
         }
-        if (*(VObjDel44E4D4 **)(arg0 + 0xE4)) {
-            delete *(VObjDel44E4D4 **)(arg0 + 0xE4);
-            *(VObjDel44E4D4 **)(arg0 + 0xE4) = 0;
+        if (((ScoreLine *)arg0)->unkE4) {
+            delete ((ScoreLine *)arg0)->unkE4;
+            ((ScoreLine *)arg0)->unkE4 = 0;
         }
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -622,35 +633,35 @@ extern "C" void ScoreLine_SetTeams(u8 *arg0, int arg1, int arg2, int arg3) {
     u8 *p = arg0;
     u32 i;
     for (i = 0; i < 2; i++) {
-        SeasonTeamCell_SetTeam(*(void **)(p + 0xF0), i == 0 ? arg2 : arg1, 2, 0);
+        SeasonTeamCell_SetTeam(((ScoreLine *)p)->unkF0, i == 0 ? arg2 : arg1, 2, 0);
         p += 4;
     }
     if (arg3 != 0) {
-        Window_SetPanelColor(*(void **)(arg0 + 0xE4), 6);
+        Window_SetPanelColor(((void *)((ScoreLine *)arg0)->unkE4), 6);
     } else {
-        Window_SetPanelColor(*(void **)(arg0 + 0xE4), 0);
+        Window_SetPanelColor(((void *)((ScoreLine *)arg0)->unkE4), 0);
     }
 }
 #pragma use_lmw_stmw reset
 /* Shows the score of the panel without marking who wins. */
 extern "C" void ScoreLine_ShowPlainScore(u8 *arg0, int arg1, int arg2) {
     ScoreLine_SetNumbers(arg0, arg1, arg2);
-    NumberText_SetColor(*(void **)(arg0 + 0xF8), 0);
-    NumberText_SetColor(*(void **)(arg0 + 0xFC), 0);
+    NumberText_SetColor(((ScoreLine *)arg0)->unkF8, 0);
+    NumberText_SetColor(((ScoreLine *)arg0)->unkFC, 0);
 }
 
 /* Shows the final score of the panel and colours the winner, the loser or a tie. */
 extern "C" void ScoreLine_ShowResult(u8 *arg0, u32 arg1, u32 arg2) {
     ScoreLine_SetNumbers(arg0, arg1, arg2);
     if (arg1 > arg2) {
-        NumberText_SetColor(*(void **)(arg0 + 0xF8), 3);
-        NumberText_SetColor(*(void **)(arg0 + 0xFC), 1);
+        NumberText_SetColor(((ScoreLine *)arg0)->unkF8, 3);
+        NumberText_SetColor(((ScoreLine *)arg0)->unkFC, 1);
     } else if (arg1 == arg2) {
-        NumberText_SetColor(*(void **)(arg0 + 0xF8), 6);
-        NumberText_SetColor(*(void **)(arg0 + 0xFC), 6);
+        NumberText_SetColor(((ScoreLine *)arg0)->unkF8, 6);
+        NumberText_SetColor(((ScoreLine *)arg0)->unkFC, 6);
     } else {
-        NumberText_SetColor(*(void **)(arg0 + 0xF8), 1);
-        NumberText_SetColor(*(void **)(arg0 + 0xFC), 3);
+        NumberText_SetColor(((ScoreLine *)arg0)->unkF8, 1);
+        NumberText_SetColor(((ScoreLine *)arg0)->unkFC, 3);
     }
 }
 
@@ -660,23 +671,23 @@ extern "C" void ScoreLine_SetNumbers(u8 *arg0, u32 arg1, u32 arg2) {
     if (arg1 >= 10) {
         f32 v[4] __attribute__((aligned(16)));
         SeasonLayout_GetPicturePosition(v, FILE_season_match, numberPlaces_153F88[1]);
-        Pane_SetPos(*(void **)(arg0 + 0xF8), v);
+        Pane_SetPos(((ScoreLine *)arg0)->unkF8, v);
     } else {
         f32 v[4] __attribute__((aligned(16)));
         SeasonLayout_GetPicturePosition(v, FILE_season_match, numberPlaces_153F88[2]);
-        Pane_SetPos(*(void **)(arg0 + 0xF8), v);
+        Pane_SetPos(((ScoreLine *)arg0)->unkF8, v);
     }
     if (arg2 >= 10) {
         f32 v[4] __attribute__((aligned(16)));
         SeasonLayout_GetPicturePosition(v, FILE_season_match, numberPlaces_153F88[4]);
-        Pane_SetPos(*(void **)(arg0 + 0xFC), v);
+        Pane_SetPos(((ScoreLine *)arg0)->unkFC, v);
     } else {
         f32 v[4] __attribute__((aligned(16)));
         SeasonLayout_GetPicturePosition(v, FILE_season_match, numberPlaces_153F88[5]);
-        Pane_SetPos(*(void **)(arg0 + 0xFC), v);
+        Pane_SetPos(((ScoreLine *)arg0)->unkFC, v);
     }
-    NumberText_SetValue(*(void **)(arg0 + 0xF8), Math_LimitRange(0, arg1, 99), 1, 0);
-    NumberText_SetValue(*(void **)(arg0 + 0xFC), Math_LimitRange(0, arg2, 99), 1, 0);
+    NumberText_SetValue(((ScoreLine *)arg0)->unkF8, Math_LimitRange(0, arg1, 99), 1, 0);
+    NumberText_SetValue(((ScoreLine *)arg0)->unkFC, Math_LimitRange(0, arg2, 99), 1, 0);
 }
 #pragma cplusplus reset
 extern void* lbl_1_bss_20720[];
@@ -965,13 +976,19 @@ void Season_RestoreLineups(void *arg0) {
     }
 }
 
+typedef struct MatchRoster {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ u8 obj4[0x1B80];
+    /* 1B84 */ u8 obj1B84[0x280];
+    /* 1E04 */ u8 unk1E04;
+} MatchRoster;
 /* Prepares the empty list of up to forty players that goes to a Season match. */
 void *MatchRoster_Create(void *arg0) {
     MatchRosterBase_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_154058);
-    *(u8 *)((u8 *)arg0 + 0x1E04) = 1;
-    Memory_Clear((u8 *)arg0 + 4, 0x1B80);
-    Memory_Clear((u8 *)arg0 + 0x1B84, 0x280);
+    ((MatchRoster *)arg0)->unk1E04 = 1;
+    Memory_Clear(((MatchRoster *)arg0)->obj4, 0x1B80);
+    Memory_Clear(((MatchRoster *)arg0)->obj1B84, 0x280);
     return arg0;
 }
 
@@ -990,8 +1007,8 @@ void* MatchRoster_Destroy(void* arg0, int arg1) {
 
 /* Empties the list of players that goes to a match. */
 void MatchRoster_Clear(void *arg0) {
-    Memory_Clear((u8 *)arg0 + 4, 0x1B80);
-    Memory_Clear((u8 *)arg0 + 0x1B84, 0x280);
+    Memory_Clear(((MatchRoster *)arg0)->obj4, 0x1B80);
+    Memory_Clear(((MatchRoster *)arg0)->obj1B84, 0x280);
 }
 
 /* Fills the lists of both teams of today's match with their season players. */
@@ -1014,7 +1031,7 @@ void MatchRoster_MarkUniform(void *arg0, s32 arg1) {
 }
 
 void MatchRoster_SetSeasonMode(u8 *arg0, s32 arg1) {
-    *(u8 *)(arg0 + 0x1E04) = arg1;
+    ((MatchRoster *)arg0)->unk1E04 = arg1;
 }
 
 s32 fn_1_5F7124(void) { return 0; }
@@ -1028,7 +1045,7 @@ void MatchRoster_SendToMatch(u8 *arg0, u8 *arg1, s32 arg2, s32 arg3, s32 arg4) {
     if (arg4 != 0) {
         buf[1] = arg1[0x888];
     }
-    Match_BuildTeamFromList(arg2, arg0 + 0x1B84, arg3, buf);
+    Match_BuildTeamFromList(arg2, ((MatchRoster *)arg0)->obj1B84, arg3, buf);
     MatchRoster_MarkUniform(arg0, arg2);
 }
 #pragma use_lmw_stmw off
@@ -1392,9 +1409,20 @@ int MatchEntryIter_Equal(void *arg0, void *arg1) {
 }
 
 void *MatchEntryList_Init(void *);
+typedef struct MatchEntryList {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ u8 obj10[0x4];
+    /* 0014 */ void *unk14;
+    /* 0018 */ void *unk18;
+    /* 001C */ u8 pad1C[0x100];
+    /* 011C */ u32 unk11C;
+} MatchEntryList;
 extern void *lbl_1_data_154048[];
 void *MatchEntryList_Create(void *arg0) {
-    M2C_FIELD(arg0, u32 *, 0x11C) = (u32)((u8 *)lbl_1_data_154048);
+    ((MatchEntryList *)arg0)->unk11C = (u32)((u8 *)lbl_1_data_154048);
     MatchEntryList_Init(arg0);
     return arg0;
 }
@@ -1769,7 +1797,7 @@ void *MatchEntryList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    MatchEntryChunk_Create((char *)arg0 + 0x10);
+    MatchEntryChunk_Create(((MatchEntryList *)arg0)->obj10);
     return arg0;
 }
 
@@ -1779,9 +1807,9 @@ void *MatchEntryList_Release(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_154088);
         MatchEntryList_FreeAll(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        MatchEntryChunk_Destroy((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((MatchEntryList *)arg0)->unk18) + 4) = 0;
+        *(int *)((u8 *)&((MatchEntryList *)arg0)->unk18) = 0;
+        MatchEntryChunk_Destroy(((MatchEntryList *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -1817,17 +1845,17 @@ int MatchEntryList_GetCount(int* arg0) { return arg0[1]; }
 #pragma cplusplus on
 extern "C" int MatchEntryList_FreeAll(void *arg0) {
     V5F875C *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(V5F875C **)((char *)arg0 + 0x14);
+    *(s32 *)(((char *)((MatchEntryList *)arg0)->unk18) + 4) = 0;
+    *(s32 *)((u8 *)&((MatchEntryList *)arg0)->unk18) = 0;
+    p = ((V5F875C *)((MatchEntryList *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((MatchEntryList *)arg0)->unk18 = ((MatchEntryList *)arg0)->obj10;
+    ((MatchEntryList *)arg0)->unk14 = ((MatchEntryList *)arg0)->obj10;
+    ((MatchEntryList *)arg0)->unk4 = 0;
+    ((MatchEntryList *)arg0)->unk8 = 1;
+    ((MatchEntryList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -1840,12 +1868,12 @@ int MatchEntryList_AddChunk(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)node + 8) = ((MatchEntryList *)arg0)->unk18;
+    *(void **)((char *)node + 4) = ((MatchEntryList *)arg0)->obj10;
+    *(void **)((char *)((MatchEntryList *)arg0)->unk18 + 4) = node;
+    ((MatchEntryList *)arg0)->unk18 = node;
+    ((MatchEntryList *)arg0)->unk8 += 1;
+    ((MatchEntryList *)arg0)->unkC = 0;
     return 1;
 }
 
@@ -2717,11 +2745,18 @@ void LastSeason_SetHits(void *arg0, int arg1) { struct { unsigned int a:10; unsi
 
 void LastSeason_SetHomeRuns(void *arg0, int arg1) { struct { unsigned int a:10; unsigned int b:10; unsigned int c:10; unsigned int d:2; } *p = arg0; p->c = Math_LimitTop(arg1, 999); }
 
-void LastSeason_SetRunsBattedIn(void *arg0, int arg1) { struct { unsigned int a:10; unsigned int b:10; unsigned int c:10; unsigned int d:2; } *p = (void *)((char *)arg0 + 4); p->a = Math_LimitTop(arg1, 999); }
+typedef struct LastSeason {
+    /* 0000 */ u8 pad0[0x1];
+    /* 0001 */ u8 obj1[0x1];
+    /* 0002 */ u8 obj2[0x1];
+    /* 0003 */ u8 obj3[0x1];
+    /* 0004 */ u8 obj4[0x4];
+} LastSeason;
+void LastSeason_SetRunsBattedIn(void *arg0, int arg1) { struct { unsigned int a:10; unsigned int b:10; unsigned int c:10; unsigned int d:2; } *p = (void *)(((LastSeason *)arg0)->obj4); p->a = Math_LimitTop(arg1, 999); }
 
-void LastSeason_SetSteals(void *arg0, int arg1) { struct { unsigned int a:10; unsigned int b:10; unsigned int c:10; unsigned int d:2; } *p = (void *)((char *)arg0 + 4); p->b = Math_LimitTop(arg1, 999); }
+void LastSeason_SetSteals(void *arg0, int arg1) { struct { unsigned int a:10; unsigned int b:10; unsigned int c:10; unsigned int d:2; } *p = (void *)(((LastSeason *)arg0)->obj4); p->b = Math_LimitTop(arg1, 999); }
 
-void LastSeason_SetPlateAppearances(void *arg0, int arg1) { struct { unsigned int a:10; unsigned int b:10; unsigned int c:10; unsigned int d:2; } *p = (void *)((char *)arg0 + 4); p->c = Math_LimitTop(arg1, 999); }
+void LastSeason_SetPlateAppearances(void *arg0, int arg1) { struct { unsigned int a:10; unsigned int b:10; unsigned int c:10; unsigned int d:2; } *p = (void *)(((LastSeason *)arg0)->obj4); p->c = Math_LimitTop(arg1, 999); }
 
 extern u32 SeasonPitching_GetGamesStarted(void *);
 extern u32 SeasonPitching_GetSaves(void *);

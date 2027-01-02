@@ -115,39 +115,60 @@ void PlateGroup_StartBunt(Unk7730Owner *arg0);
 #pragma fp_contract reset
 
 
+typedef struct PlateGroup {
+    /* 0000 */ u8 pad0[0x22A0];
+    /* 22A0 */ u8 obj22A0[0x1C30];
+    /* 3ED0 */ u8 obj3ED0[0x1C30];
+    /* 5B00 */ u8 obj5B00[0x1C30];
+    /* 7730 */ u8 obj7730[0xA8];
+    /* 77D8 */ u8 obj77D8[0x64];
+    /* 783C */ u8 obj783C[0x68];
+    /* 78A4 */ u8 obj78A4[0x58];
+    /* 78FC */ s32 unk78FC;
+    /* 7900 */ s32 unk7900;
+    /* 7904 */ u8 unk7904;
+    /* 7905 */ u8 pad7905[0x3];
+    /* 7908 */ s32 unk7908;
+    /* 790C */ s32 unk790C;
+    /* 7910 */ u8 unk7910;
+    /* 7911 */ u8 pad7911[0x3];
+    /* 7914 */ s32 unk7914;
+    /* 7918 */ f32 unk7918;
+    /* 791C */ s32 unk791C;
+} PlateGroup;
 /* Builds the group of players around the plate: batter, pitcher, catcher and umpire. */
 void *PlateGroup_Create(void *arg0) {
     u8 *p = arg0;
     PlateBatterModel_Create(arg0);
-    PlatePitcherModel_Create(p + 0x22A0);
-    PlateCatcherModel_Create(p + 0x3ED0);
-    PlateUmpireModel_Create(p + 0x5B00);
-    BatterAnim_Create(p + 0x7730);
-    PitcherAnim_Create(p + 0x77D8);
-    CatcherAnim_Create(p + 0x783C);
-    UmpireAnim_Create(p + 0x78A4);
-    *(s32 *)(p + 0x78FC) = 0;
-    *(s32 *)(p + 0x7900) = 0;
-    *(u8 *)(p + 0x7904) = 0;
-    *(s32 *)(p + 0x7908) = 0;
-    *(s32 *)(p + 0x790C) = 0;
-    *(u8 *)(p + 0x7910) = 0;
-    *(s32 *)(p + 0x7914) = 0;
-    *(f32 *)(p + 0x7918) = 0.0f;
-    *(s32 *)(p + 0x791C) = 0;
+    PlatePitcherModel_Create(((PlateGroup *)p)->obj22A0);
+    PlateCatcherModel_Create(((PlateGroup *)p)->obj3ED0);
+    PlateUmpireModel_Create(((PlateGroup *)p)->obj5B00);
+    BatterAnim_Create(((PlateGroup *)p)->obj7730);
+    PitcherAnim_Create(((PlateGroup *)p)->obj77D8);
+    CatcherAnim_Create(((PlateGroup *)p)->obj783C);
+    UmpireAnim_Create(((PlateGroup *)p)->obj78A4);
+    ((PlateGroup *)p)->unk78FC = 0;
+    ((PlateGroup *)p)->unk7900 = 0;
+    ((PlateGroup *)p)->unk7904 = 0;
+    ((PlateGroup *)p)->unk7908 = 0;
+    ((PlateGroup *)p)->unk790C = 0;
+    ((PlateGroup *)p)->unk7910 = 0;
+    ((PlateGroup *)p)->unk7914 = 0;
+    ((PlateGroup *)p)->unk7918 = 0.0f;
+    ((PlateGroup *)p)->unk791C = 0;
     return arg0;
 }
 
 /* Destroys the four people around the plate and what moves them. */
 void *PlateGroup_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        UmpireAnim_Destroy((s32)((u8 *)arg0 + 0x78A4), -1);
-        CatcherAnim_Destroy((s32)((u8 *)arg0 + 0x783C), -1);
-        PitcherAnim_Destroy((s32)((u8 *)arg0 + 0x77D8), -1);
-        BatterAnim_Destroy((u8 *)arg0 + 0x7730, -1);
-        PlateUmpireModel_Destroy((u8 *)arg0 + 0x5B00, -1);
-        PlateCatcherModel_Destroy((u8 *)arg0 + 0x3ED0, -1);
-        PlatePitcherModel_Destroy((u8 *)arg0 + 0x22A0, -1);
+        UmpireAnim_Destroy((s32)(((PlateGroup *)arg0)->obj78A4), -1);
+        CatcherAnim_Destroy((s32)(((PlateGroup *)arg0)->obj783C), -1);
+        PitcherAnim_Destroy((s32)(((PlateGroup *)arg0)->obj77D8), -1);
+        BatterAnim_Destroy(((PlateGroup *)arg0)->obj7730, -1);
+        PlateUmpireModel_Destroy(((PlateGroup *)arg0)->obj5B00, -1);
+        PlateCatcherModel_Destroy(((PlateGroup *)arg0)->obj3ED0, -1);
+        PlatePitcherModel_Destroy(((PlateGroup *)arg0)->obj22A0, -1);
         PlateBatterModel_Destroy(arg0, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -173,29 +194,29 @@ struct Body17B2E8 {
 extern "C" s32 PlateGroup_Init(u8 *p, void *skin) {
     s32 who;
     who = (s32)MatchLoad_GetCrew((void *)MatchLoad_Get());
-    PlateCatcherModel_Init(p + 0x3ED0, skin);
-    CatcherAnim_SetModel(p + 0x783C, p + 0x3ED0, (void *)((s32)MotionFiles_GetCatcherMotions(MotionFiles_Get())));
+    PlateCatcherModel_Init(((PlateGroup *)p)->obj3ED0, skin);
+    CatcherAnim_SetModel(((PlateGroup *)p)->obj783C, p + 0x3ED0, (void *)((s32)MotionFiles_GetCatcherMotions(MotionFiles_Get())));
     PlateGroup_PlaceCatcher(p);
     CatcherAnim_Start(p + 0x783C, 0);
     CatcherAnim_Update(p + 0x783C);
     ((Body17B2E8 *)(p + 0x3ED0))->vf10(0);
     ((Body17B2E8 *)p)->vf58(skin, 1);
     PlateGroup_PlaceBatter(p);
-    BatterAnim_Start(p + 0x7730, 1);
+    BatterAnim_Start(((PlateGroup *)p)->obj7730, 1);
     BatterAnim_Update(p + 0x7730);
     PlateBatterModel_PlaceBat(p);
     ((Body17B2E8 *)p)->vf10(0);
-    PlatePitcherModel_Init(p + 0x22A0, skin);
+    PlatePitcherModel_Init(((PlateGroup *)p)->obj22A0, skin);
     PlateGroup_PlacePitcher(p);
     if (Bases_CountOccupied()) {
-        PitcherAnim_SetFromStretch(p + 0x77D8, 1);
+        PitcherAnim_SetFromStretch(((PlateGroup *)p)->obj77D8, 1);
     } else {
-        PitcherAnim_SetFromStretch(p + 0x77D8, 0);
+        PitcherAnim_SetFromStretch(((PlateGroup *)p)->obj77D8, 0);
     }
     PlateGroup_StartPitcherWait(p);
     ((Body17B2E8 *)(p + 0x22A0))->vf10(0);
-    PlateUmpireModel_Init(p + 0x5B00, skin);
-    UmpireAnim_SetModel(p + 0x78A4, p + 0x5B00, (void *)((s32)MotionFiles_GetUmpireMotions(MotionFiles_Get())));
+    PlateUmpireModel_Init(((PlateGroup *)p)->obj5B00, skin);
+    UmpireAnim_SetModel(((PlateGroup *)p)->obj78A4, p + 0x5B00, (void *)((s32)MotionFiles_GetUmpireMotions(MotionFiles_Get())));
     PlateGroup_PlaceUmpire(p);
     UmpireAnim_Start(p + 0x78A4, 0);
     UmpireAnim_Update(p + 0x78A4);
@@ -211,27 +232,27 @@ void PlateGroup_GetBatter(void) {
 
 /* Gives the figure of the pitcher of the at-bat. */
 void *PlateGroup_GetPitcher(void *arg0) {
-    return (u8 *)arg0 + 0x22A0;
+    return ((PlateGroup *)arg0)->obj22A0;
 }
 
 /* Gives the figure of the catcher of the at-bat. */
 void *PlateGroup_GetCatcher(void *arg0) {
-    return (u8 *)arg0 + 0x3ED0;
+    return ((PlateGroup *)arg0)->obj3ED0;
 }
 
 /* Gives the figure of the umpire behind the plate. */
 void *PlateGroup_GetUmpire(void *arg0) {
-    return (u8 *)arg0 + 0x5B00;
+    return ((PlateGroup *)arg0)->obj5B00;
 }
 
 /* Gives what moves the batter of the at-bat. */
 void *PlateGroup_GetBatterAnim(void *arg0) {
-    return (u8 *)arg0 + 0x7730;
+    return ((PlateGroup *)arg0)->obj7730;
 }
 
 /* Gives what moves the pitcher of the at-bat. */
 void *PlateGroup_GetPitcherAnim(void *arg0) {
-    return (u8 *)arg0 + 0x77D8;
+    return ((PlateGroup *)arg0)->obj77D8;
 }
 #pragma cplusplus on
 extern "C" {
@@ -243,7 +264,7 @@ void Anim_SetMoverMirrored(void *, s32);
 #define GAME_17B4DC(at) (*(u8 **)(((u8 *)gMatch) + (at)))
 /* Puts the batter on their side of the plate, facing it, with their own look and bat. */
 extern "C" void PlateGroup_PlaceBatter(u8 *p) {
-    BatterAnim_SetModel(p + 0x7730, p, (s32)MotionFiles_GetBattingForm(MotionFiles_Get(), GAME_17B4DC(0x19EF0)[5]), (s32)MotionFiles_GetBatterShared(MotionFiles_Get()), (s32)MotionFiles_GetBatterExtra(MotionFiles_Get()), PlateBatterModel_GetBat(p));
+    BatterAnim_SetModel(((PlateGroup *)p)->obj7730, p, (s32)MotionFiles_GetBattingForm(MotionFiles_Get(), GAME_17B4DC(0x19EF0)[5]), (s32)MotionFiles_GetBatterShared(MotionFiles_Get()), (s32)MotionFiles_GetBatterExtra(MotionFiles_Get()), PlateBatterModel_GetBat(p));
     PlateGroup_SetBatFade(p);
     if (gMatch->leftBatter == 0) {
         f32 at[4] __attribute__((aligned(16)));
@@ -251,14 +272,14 @@ extern "C" void PlateGroup_PlaceBatter(u8 *p) {
         Model_SetPosition(p, Math_SetVec4(at, -11.6875f, 0.0f, 1.0f));
         Model_SetRotation(p, Math_SetVec4(turn, 0.0f, 3.1415927f, 0.0f));
         PlateBatterModel_SetSide(p, 0);
-        Anim_SetMoverMirrored(p + 0x7730, 0);
+        Anim_SetMoverMirrored(((PlateGroup *)p)->obj7730, 0);
     } else {
         f32 at[4] __attribute__((aligned(16)));
         f32 turn[4] __attribute__((aligned(16)));
         Model_SetPosition(p, Math_SetVec4(at, 11.6875f, 0.0f, 1.0f));
         Model_SetRotation(p, Math_SetVec4(turn, 0.0f, 3.1415927f, 0.0f));
         PlateBatterModel_SetSide(p, 1);
-        Anim_SetMoverMirrored(p + 0x7730, 1);
+        Anim_SetMoverMirrored(((PlateGroup *)p)->obj7730, 1);
     }
     Look_DressForMatch(p, GAME_17B4DC(0x19F10), GAME_17B4DC(0x19EF0));
     PlateBatterModel_SetBatType(p, Look_GetBatModel(GAME_17B4DC(0x19F10)));
@@ -280,27 +301,27 @@ void Model_SetGloveColor(void *, s32);
 #define GAME_17B6B4(at) (*(u8 **)(((u8 *)gMatch) + (at)))
 /* Puts the pitcher on the mound, at the height the ground has there. */
 extern "C" void PlateGroup_PlacePitcher(u8 *p) {
-    PitcherAnim_SetModel(p + 0x77D8, p + 0x22A0, MotionFiles_GetPitchingForm(MotionFiles_Get(), 0));
+    PitcherAnim_SetModel(((PlateGroup *)p)->obj77D8, ((PlateGroup *)p)->obj22A0, MotionFiles_GetPitchingForm(MotionFiles_Get(), 0));
     if (gMatch->leftPitcher == 0) {
         f32 at[4] __attribute__((aligned(16)));
-        Model_SetPosition(p + 0x22A0, Math_SetVec4(at, 0.0f, 10.26739f * Field_GetMoundHeight((s32)AtBatScene_Get()), -189.33069f));
-        Model_SetSide(p + 0x22A0, 0);
-        Anim_SetMoverMirrored(p + 0x77D8, 0);
+        Model_SetPosition(((PlateGroup *)p)->obj22A0, Math_SetVec4(at, 0.0f, 10.26739f * Field_GetMoundHeight((s32)AtBatScene_Get()), -189.33069f));
+        Model_SetSide(((PlateGroup *)p)->obj22A0, 0);
+        Anim_SetMoverMirrored(((PlateGroup *)p)->obj77D8, 0);
     } else {
         f32 at[4] __attribute__((aligned(16)));
-        Model_SetPosition(p + 0x22A0, Math_SetVec4(at, 0.0f, 10.26739f * Field_GetMoundHeight((s32)AtBatScene_Get()), -189.33069f));
-        Model_SetSide(p + 0x22A0, 1);
-        Anim_SetMoverMirrored(p + 0x77D8, 1);
+        Model_SetPosition(((PlateGroup *)p)->obj22A0, Math_SetVec4(at, 0.0f, 10.26739f * Field_GetMoundHeight((s32)AtBatScene_Get()), -189.33069f));
+        Model_SetSide(((PlateGroup *)p)->obj22A0, 1);
+        Anim_SetMoverMirrored(((PlateGroup *)p)->obj77D8, 1);
     }
-    *(s32 *)(p + 0x78FC) = 0;
-    Look_DressForMatch(p + 0x22A0, GAME_17B6B4(0x19FA0), GAME_17B6B4(0x19EF4));
-    Model_SetGloveColor(p + 0x22A0, Look_GetGloveModel(GAME_17B6B4(0x19FA0)));
+    ((PlateGroup *)p)->unk78FC = 0;
+    Look_DressForMatch(((PlateGroup *)p)->obj22A0, GAME_17B6B4(0x19FA0), GAME_17B6B4(0x19EF4));
+    Model_SetGloveColor(((PlateGroup *)p)->obj22A0, Look_GetGloveModel(GAME_17B6B4(0x19FA0)));
     {
         f32 none[4] __attribute__((aligned(16)));
-        Anim_SetHeadTurn(fn_1_B9BD0(p + 0x22A0), Math_SetVec4(none, 0.0f, 0.0f, 0.0f));
+        Anim_SetHeadTurn(fn_1_B9BD0(((PlateGroup *)p)->obj22A0), Math_SetVec4(none, 0.0f, 0.0f, 0.0f));
     }
-    Model_SetAccessory1(p + 0x22A0, 0);
-    Model_SetAccessory2(p + 0x22A0, 0);
+    Model_SetAccessory1(((PlateGroup *)p)->obj22A0, 0);
+    Model_SetAccessory2(((PlateGroup *)p)->obj22A0, 0);
 }
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -312,25 +333,25 @@ u8 Player_GetThrowingHand(void *);
 extern "C" void PlateGroup_PlaceCatcher(u8 *p) {
     {
         f32 at[4] __attribute__((aligned(16)));
-        Model_SetPosition(p + 0x3ED0, Math_SetVec4(at, 0.0f, 0.0f, 20.53478f));
+        Model_SetPosition(((PlateGroup *)p)->obj3ED0, Math_SetVec4(at, 0.0f, 0.0f, 20.53478f));
     }
     {
         f32 turn[4] __attribute__((aligned(16)));
-        Model_SetRotation(p + 0x3ED0, Math_SetVec4(turn, 0.0f, 3.1415927f, 0.0f));
+        Model_SetRotation(((PlateGroup *)p)->obj3ED0, Math_SetVec4(turn, 0.0f, 3.1415927f, 0.0f));
     }
     if (Player_GetThrowingHand(GAME_17B840(0x19FB8)) == 0) {
-        PlateCatcherModel_SetSide(p + 0x3ED0, 0);
-        Anim_SetMoverMirrored(p + 0x783C, 0);
+        PlateCatcherModel_SetSide(((PlateGroup *)p)->obj3ED0, 0);
+        Anim_SetMoverMirrored(((PlateGroup *)p)->obj783C, 0);
     } else {
-        PlateCatcherModel_SetSide(p + 0x3ED0, 1);
-        Anim_SetMoverMirrored(p + 0x783C, 1);
+        PlateCatcherModel_SetSide(((PlateGroup *)p)->obj3ED0, 1);
+        Anim_SetMoverMirrored(((PlateGroup *)p)->obj783C, 1);
     }
-    Look_DressForMatch(p + 0x3ED0, GAME_17B840(0x19FB8), GAME_17B840(0x19EF4));
-    Model_SetGloveColor(p + 0x3ED0, Look_GetGloveModel(GAME_17B840(0x19FB8)));
-    Model_SetCatcherGear(p + 0x3ED0, Look_GetCatcherGear(GAME_17B840(0x19FB8)));
+    Look_DressForMatch(((PlateGroup *)p)->obj3ED0, GAME_17B840(0x19FB8), GAME_17B840(0x19EF4));
+    Model_SetGloveColor(((PlateGroup *)p)->obj3ED0, Look_GetGloveModel(GAME_17B840(0x19FB8)));
+    Model_SetCatcherGear(((PlateGroup *)p)->obj3ED0, Look_GetCatcherGear(GAME_17B840(0x19FB8)));
     {
         f32 none[4] __attribute__((aligned(16)));
-        Anim_SetHeadTurn(fn_1_B9BD0(p + 0x3ED0), Math_SetVec4(none, 0.0f, 0.0f, 0.0f));
+        Anim_SetHeadTurn(fn_1_B9BD0(((PlateGroup *)p)->obj3ED0), Math_SetVec4(none, 0.0f, 0.0f, 0.0f));
     }
 }
 #pragma cplusplus reset
@@ -354,14 +375,14 @@ void PlateGroup_PlaceUmpire(u8 *arg0) {
     f32 u[4] __attribute__((aligned(16)));
     f32 w[4] __attribute__((aligned(16)));
     s32 x = (s32)MatchLoad_GetCrew((void *)MatchLoad_Get());
-    Model_SetPosition(arg0 + 0x5B00, Math_SetVec4(v, 0.0f, 0.0f, 30.53478f));
-    Model_SetRotation(arg0 + 0x5B00, Math_SetVec4(u, 0.0f, 3.1415927f, 0.0f));
-    Model_SetSide(arg0 + 0x5B00, 0);
-    Anim_SetMoverMirrored(arg0 + 0x78A4, 0);
-    Look_DressForMatch(arg0 + 0x5B00, MatchCrew_GetHomeUmpire((void *)x), 0);
-    Model_SetFace(arg0 + 0x5B00, 0xF6);
-    Model_SetUniform(arg0 + 0x5B00, Look_GetSpecialUniform(0, 0));
-    Anim_SetHeadTurn(fn_1_B9BD0(arg0 + 0x5B00), Math_SetVec4(w, 0.0f, 0.0f, 0.0f));
+    Model_SetPosition(((PlateGroup *)arg0)->obj5B00, Math_SetVec4(v, 0.0f, 0.0f, 30.53478f));
+    Model_SetRotation(((PlateGroup *)arg0)->obj5B00, Math_SetVec4(u, 0.0f, 3.1415927f, 0.0f));
+    Model_SetSide(((PlateGroup *)arg0)->obj5B00, 0);
+    Anim_SetMoverMirrored(((PlateGroup *)arg0)->obj78A4, 0);
+    Look_DressForMatch(((PlateGroup *)arg0)->obj5B00, MatchCrew_GetHomeUmpire((void *)x), 0);
+    Model_SetFace(((PlateGroup *)arg0)->obj5B00, 0xF6);
+    Model_SetUniform(((PlateGroup *)arg0)->obj5B00, Look_GetSpecialUniform(0, 0));
+    Anim_SetHeadTurn(fn_1_B9BD0(((PlateGroup *)arg0)->obj5B00), Math_SetVec4(w, 0.0f, 0.0f, 0.0f));
 }
 #pragma dont_inline reset
 extern s8 fn_1_17C240(void *arg0);
@@ -377,7 +398,7 @@ void PlateGroup_UpdateBatter(u8 *p) {
     if ((void *)gMatch->batter.who == 0) {
         return;
     }
-    switch (BatterAnim_GetMotion(p + 0x7730)) {
+    switch (BatterAnim_GetMotion(((PlateGroup *)p)->obj7730)) {
     case 1:
     case 2:
         if (PlateGroup_IsPitchStarted(p) != 0) {
@@ -385,7 +406,7 @@ void PlateGroup_UpdateBatter(u8 *p) {
         }
         break;
     case 3:
-        if (PitcherAnim_GetMotion(p + 0x77D8) == 3) {
+        if (PitcherAnim_GetMotion(((PlateGroup *)p)->obj77D8) == 3) {
             BatterAnim_Start(p + 0x7730, 4);
         }
         break;
@@ -550,18 +571,18 @@ void PlateGroup_UpdatePitcher(u8 *p) {
         return;
     }
     if (Bases_CountOccupied()) {
-        PitcherAnim_SetFromStretch(p + 0x77D8, 1);
+        PitcherAnim_SetFromStretch(((PlateGroup *)p)->obj77D8, 1);
     } else {
-        PitcherAnim_SetFromStretch(p + 0x77D8, 0);
+        PitcherAnim_SetFromStretch(((PlateGroup *)p)->obj77D8, 0);
     }
     switch (PitcherAnim_GetMotion(p + 0x77D8)) {
     case 0:
-        if (*(s32 *)(p + 0x78FC) > 0) {
-            *(s32 *)(p + 0x78FC) -= 1;
+        if (((PlateGroup *)p)->unk78FC > 0) {
+            ((PlateGroup *)p)->unk78FC -= 1;
             PitcherAnim_Update(p + 0x77D8);
             return;
         }
-        *(s32 *)(p + 0x78FC) = Rand_RangeFromMatch(150) + 10;
+        ((PlateGroup *)p)->unk78FC = Rand_RangeFromMatch(150) + 10;
         if (gAtBat[0x37568] == 10) {
             PlateGroup_DecideRunnerLook(p);
         }
@@ -660,11 +681,11 @@ typedef struct Spot4 {
 void PlateGroup_UpdateCatcher(u8 *p) {
     if (gAtBat[0x37650] == 0) {
         Spot4 at;
-        Model_SetPosition(p + 0x3ED0, Math_SetVec4(&at.x, 0.0f, 0.0f, 20.53478f));
-        *(s32 *)(p + 0x7900) = 0;
-        *(u8 *)(p + 0x7904) = 0;
-        *(s32 *)(p + 0x7908) = 0;
-        *(s32 *)(p + 0x790C) = 0;
+        Model_SetPosition(((PlateGroup *)p)->obj3ED0, Math_SetVec4(&at.x, 0.0f, 0.0f, 20.53478f));
+        ((PlateGroup *)p)->unk7900 = 0;
+        ((PlateGroup *)p)->unk7904 = 0;
+        ((PlateGroup *)p)->unk7908 = 0;
+        ((PlateGroup *)p)->unk790C = 0;
         if (*(u16 *)(gMatch->fielder[0].record + 4) == 0 && p[0x7910] == 0 && Practice_IsPitching() == 0
             && gAtBat[0x37734] == 0 && gAtBat[0x37568] == 6) {
             if (Rand_Range(1) != 0) {
@@ -677,11 +698,11 @@ void PlateGroup_UpdateCatcher(u8 *p) {
             && gAtBat[0x37734] == 0 && gAtBat[0x37568] == 6) {
             PlateGroup_NotifyCatcher(p, 10);
             p[0x7910] = 1;
-        } else if (p[0x7910] == 0 && CatcherAnim_GetMotion(p + 0x783C) != 4 && CatcherAnim_GetMotion(p + 0x783C) != 5 && gAtBat[0x37568] == 6
+        } else if (p[0x7910] == 0 && CatcherAnim_GetMotion(((PlateGroup *)p)->obj783C) != 4 && CatcherAnim_GetMotion(p + 0x783C) != 5 && gAtBat[0x37568] == 6
             && Player_GetCatcherTrait((void *)gMatch->fielder[1].who) > 2 && AtBatScene_IsBatterIntroOn((u8 *)AtBatScene_Get()) == 0) {
             p[0x7910] = 1;
             PlateGroup_NotifyCatcher(p, 7);
-        } else if (CatcherAnim_GetMotion(p + 0x783C) == 4 || CatcherAnim_GetMotion(p + 0x783C) == 5) {
+        } else if (CatcherAnim_GetMotion(((PlateGroup *)p)->obj783C) == 4 || CatcherAnim_GetMotion(p + 0x783C) == 5) {
             if (Anim_IsMoverMotionOver(p + 0x783C) != 0) {
                 PlateGroup_NotifyCatcher(p, 0);
             }
@@ -694,7 +715,7 @@ void PlateGroup_UpdateCatcher(u8 *p) {
         }
         PlateCatcherModel_OpenMitt(p + 0x3ED0);
     } else if (gAtBat[0x37650] == 1) {
-        switch (CatcherAnim_GetMotion(p + 0x783C)) {
+        switch (CatcherAnim_GetMotion(((PlateGroup *)p)->obj783C)) {
         case 0:
         case 4:
         case 5:
@@ -717,12 +738,12 @@ void PlateGroup_UpdateCatcher(u8 *p) {
             break;
         }
         p[0x7910] = 0;
-        if (*(s32 *)(p + 0x790C) > 12) {
-            PlateCatcherModel_OpenMitt(p + 0x3ED0);
+        if (((PlateGroup *)p)->unk790C > 12) {
+            PlateCatcherModel_OpenMitt(((PlateGroup *)p)->obj3ED0);
         }
-        *(s32 *)(p + 0x790C) += 1;
+        ((PlateGroup *)p)->unk790C += 1;
     } else if (gAtBat[0x37650] == 2) {
-        if (CatcherAnim_GetMotion(p + 0x783C) == 8 || CatcherAnim_GetMotion(p + 0x783C) == 9) {
+        if (CatcherAnim_GetMotion(((PlateGroup *)p)->obj783C) == 8 || CatcherAnim_GetMotion(p + 0x783C) == 9) {
             if (Anim_IsMoverMotionOver(p + 0x783C) != 0 && *(s32 *)(gAtBat + 0x37644) < *(s32 *)(gAtBat + 0x37648) / 2) {
                 PlateGroup_NotifyCatcher(p, 5);
             }
@@ -734,9 +755,9 @@ void PlateGroup_UpdateCatcher(u8 *p) {
         PlateGroup_NotifyCatcher(p, 5);
     } else if (gAtBat[0x37650] == 4) {
         PlateGroup_NotifyCatcher(p, 5);
-        PlateCatcherModel_CloseMitt(p + 0x3ED0);
+        PlateCatcherModel_CloseMitt(((PlateGroup *)p)->obj3ED0);
     }
-    CatcherAnim_Update(p + 0x783C);
+    CatcherAnim_Update(((PlateGroup *)p)->obj783C);
 }
 
 /* Whether the presentation of the batter is still going on. */
@@ -746,7 +767,7 @@ BOOL AtBatScene_IsBatterIntroOn(u8 *arg0) {
 
 /* One frame of the umpire behind the plate: after a gesture goes back to his resting pose. */
 void PlateGroup_UpdateUmpire(u8 *arg0) {
-    s32 state = UmpireAnim_GetMotion(arg0 + 0x78A4);
+    s32 state = UmpireAnim_GetMotion(((PlateGroup *)arg0)->obj78A4);
     if ((u32)(state - 6) <= 1 || state == 2 || state == 4) {
         if (Anim_IsMoverMotionOver(arg0 + 0x78A4) != 0) {
             UmpireAnim_Start(arg0 + 0x78A4, 0);
@@ -762,7 +783,7 @@ void PlateGroup_PickBatterFace(u8 *p) {
     } else {
         Model_SetExpression(p, 13);
     }
-    switch (BatterAnim_GetMotion(p + 0x7730)) {
+    switch (BatterAnim_GetMotion(((PlateGroup *)p)->obj7730)) {
     case 0:
         Model_SetExpression(p, 0);
         break;
@@ -909,9 +930,9 @@ extern void Model_SetSkinColor(void *, s32);
 /* Picks the look on the pitcher's face for what he is doing. */
 void PlateGroup_PickPitcherFace(u8 *p) {
     u32 now;
-    Model_SetSkinColor(p + 0x22A0, (s32)Look_GetSkinPalette(Player_GetSkinColor((void *)gMatch->fielder[0].who)));
+    Model_SetSkinColor(((PlateGroup *)p)->obj22A0, (s32)Look_GetSkinPalette(Player_GetSkinColor((void *)gMatch->fielder[0].who)));
     if (gAtBat[0x37713] == 3) {
-        now = PitcherAnim_GetMotion(p + 0x77D8);
+        now = PitcherAnim_GetMotion(((PlateGroup *)p)->obj77D8);
         if (now - 13 <= 7 || now <= 3) {
             Model_SetExpression(p + 0x22A0, 4);
         } else {
@@ -920,7 +941,7 @@ void PlateGroup_PickPitcherFace(u8 *p) {
         return;
     }
     Model_SetExpression(p + 0x22A0, 13);
-    switch (PitcherAnim_GetMotion(p + 0x77D8)) {
+    switch (PitcherAnim_GetMotion(((PlateGroup *)p)->obj77D8)) {
     case 12:
         Model_SetExpression(p + 0x22A0, 4);
         break;
@@ -929,7 +950,7 @@ void PlateGroup_PickPitcherFace(u8 *p) {
         break;
     case 2: {
         f32 end = 2.0f + PitcherAnim_GetReleaseFrame(p);
-        if (Anim_GetControllerFrame(p + 0x7730) < end) {
+        if (Anim_GetControllerFrame(((PlateGroup *)p)->obj7730) < end) {
             Model_SetExpression(p + 0x22A0, 3);
         }
         break;
@@ -1071,23 +1092,23 @@ void PlateGroup_PickCatcherFace(u8 *arg0) {
         || (gAtBat[0x37650] > 2
             && (0.0f != *(f32 *)(gAtBat + 0x37C50) || 0.0f != *(f32 *)(gAtBat + 0x37C54))
             && *(f32 *)(gAtBat + 0x375A8) > 90.0f)) {
-        Model_SetExpression(arg0 + 0x3ED0, 7);
+        Model_SetExpression(((PlateGroup *)arg0)->obj3ED0, 7);
     } else {
-        Model_SetExpression(arg0 + 0x3ED0, 0);
+        Model_SetExpression(((PlateGroup *)arg0)->obj3ED0, 0);
     }
 }
 
 /* Gives the umpire his expression by the call he is making. */
 void PlateGroup_PickUmpireFace(u8 *arg0) {
-    switch (UmpireAnim_GetMotion(arg0 + 0x78A4)) {
+    switch (UmpireAnim_GetMotion(((PlateGroup *)arg0)->obj78A4)) {
     case 7:
-        Model_SetExpression(arg0 + 0x5B00, 10);
+        Model_SetExpression(((PlateGroup *)arg0)->obj5B00, 10);
         break;
     case 8:
-        Model_SetExpression(arg0 + 0x5B00, 3);
+        Model_SetExpression(((PlateGroup *)arg0)->obj5B00, 3);
         break;
     default:
-        Model_SetExpression(arg0 + 0x5B00, 0);
+        Model_SetExpression(((PlateGroup *)arg0)->obj5B00, 0);
         break;
     }
 }
@@ -1202,9 +1223,9 @@ extern void PlateGroup_StartPitcherWarmUp(u8 *arg0);
 /* Passes what happens in the play to the pitcher and to the others around the plate. */
 void PlateGroup_NotifyPitcher(u8 *p, u32 what) {
     if (Bases_CountOccupied()) {
-        PitcherAnim_SetFromStretch(p + 0x77D8, 1);
+        PitcherAnim_SetFromStretch(((PlateGroup *)p)->obj77D8, 1);
     } else {
-        PitcherAnim_SetFromStretch(p + 0x77D8, 0);
+        PitcherAnim_SetFromStretch(((PlateGroup *)p)->obj77D8, 0);
     }
     switch (what) {
     case 1:
@@ -1216,7 +1237,7 @@ void PlateGroup_NotifyPitcher(u8 *p, u32 what) {
     case 23: {
         u8 now = gAtBat[0x3767A];
         if (now == 0x40 || now == 0x80 || now == 0x20) {
-            PitcherAnim_SetFromStretch(p + 0x77D8, 1);
+            PitcherAnim_SetFromStretch(((PlateGroup *)p)->obj77D8, 1);
         }
         PlateGroup_StartPitcherRecover(p);
         break;
@@ -1296,10 +1317,10 @@ void PlateGroup_NotifyPitcher(u8 *p, u32 what) {
 
 /* Passes a message of the play to the catcher: rest, sign, move to the ball, catch, block or throw. */
 void PlateGroup_NotifyCatcher(u8 *arg0, s32 arg1) {
-    if (arg1 == *(s32 *)(arg0 + 0x7914) && arg1 != 0 && arg1 != 5) {
+    if (arg1 == ((PlateGroup *)arg0)->unk7914 && arg1 != 0 && arg1 != 5) {
         return;
     }
-    *(s32 *)(arg0 + 0x7914) = arg1;
+    ((PlateGroup *)arg0)->unk7914 = arg1;
     switch (arg1) {
     case 0:
         PlateGroup_StartCatcherRest(arg0);
@@ -1363,30 +1384,30 @@ void PlateGroup_NotifyCatcher(u8 *arg0, s32 arg1) {
 void PlateGroup_NotifyUmpire(u8 *p, s32 what) {
     switch (what) {
     case 0:
-        UmpireAnim_Start(p + 0x78A4, 0);
+        UmpireAnim_Start(((PlateGroup *)p)->obj78A4, 0);
         return;
     case 1:
         if (gMatch->strikes == 3 && gMatch->outs == 2) {
-            UmpireAnim_Start(p + 0x78A4, 8);
+            UmpireAnim_Start(((PlateGroup *)p)->obj78A4, 8);
         } else {
-            UmpireAnim_Start(p + 0x78A4, 1);
+            UmpireAnim_Start(((PlateGroup *)p)->obj78A4, 1);
         }
         return;
     case 2:
         if (gAtBat[0x37714] == 3) {
-            UmpireAnim_Start(p + 0x78A4, 7);
+            UmpireAnim_Start(((PlateGroup *)p)->obj78A4, 7);
         } else {
-            UmpireAnim_Start(p + 0x78A4, 3);
+            UmpireAnim_Start(((PlateGroup *)p)->obj78A4, 3);
         }
         return;
     case 3:
-        UmpireAnim_Start(p + 0x78A4, 5);
+        UmpireAnim_Start(((PlateGroup *)p)->obj78A4, 5);
         return;
     case 4:
-        UmpireAnim_Start(p + 0x78A4, 9);
+        UmpireAnim_Start(((PlateGroup *)p)->obj78A4, 9);
         return;
     case 5:
-        UmpireAnim_Start(p + 0x78A4, 10);
+        UmpireAnim_Start(((PlateGroup *)p)->obj78A4, 10);
         return;
     }
 }
@@ -1394,7 +1415,7 @@ void PlateGroup_NotifyUmpire(u8 *p, s32 what) {
 #pragma dont_inline on
 /* Whether the batter is dodging the pitch, so he cannot swing or bunt. */
 s32 PlateGroup_IsBatterDodging(u8 *arg0) {
-    if (BatterAnim_GetMotion(arg0 + 0x7730) == 0x1F || BatterAnim_GetMotion(arg0 + 0x7730) == 0x20 || BatterAnim_GetMotion(arg0 + 0x7730) == 0x21) {
+    if (BatterAnim_GetMotion(((PlateGroup *)arg0)->obj7730) == 0x1F || BatterAnim_GetMotion(((PlateGroup *)arg0)->obj7730) == 0x20 || BatterAnim_GetMotion(((PlateGroup *)arg0)->obj7730) == 0x21) {
         return 1;
     }
     return 0;
@@ -1416,10 +1437,10 @@ s32 PlateGroup_IsPitchStarted(u8 *who) {
 
 /* Tells whether the pitcher waits, is throwing or is doing something else. */
 s32 PlateGroup_GetDeliveryStage(u8 *arg0) {
-    if (PitcherAnim_GetMotion(arg0 + 0x77D8) == 0 || PitcherAnim_GetMotion(arg0 + 0x77D8) == 1) {
+    if (PitcherAnim_GetMotion(((PlateGroup *)arg0)->obj77D8) == 0 || PitcherAnim_GetMotion(((PlateGroup *)arg0)->obj77D8) == 1) {
         return 1;
     }
-    return PitcherAnim_GetMotion(arg0 + 0x77D8) == 2 ? 2 : 0;
+    return PitcherAnim_GetMotion(((PlateGroup *)arg0)->obj77D8) == 2 ? 2 : 0;
 }
 
 #pragma dont_inline on
@@ -1428,7 +1449,7 @@ s32 PlateGroup_GetReleaseStage(u8 *arg0) {
     f32 a;
     f32 b;
     if (PlateGroup_GetDeliveryStage(arg0) == 2) {
-        a = Anim_GetControllerFrame(arg0 + 0x77D8);
+        a = Anim_GetControllerFrame(((PlateGroup *)arg0)->obj77D8);
         b = PitcherAnim_GetReleaseFrame(arg0);
         if (a >= b && gAtBat[0x37650] == 1) {
             return 1;
@@ -1442,12 +1463,12 @@ s32 PlateGroup_GetReleaseStage(u8 *arg0) {
 #pragma dont_inline reset
 /* Makes the batter follow with his eyes a long ball that goes near the pole. */
 void PlateGroup_StartBatterWatchPole(u8 *arg0) {
-    BatterAnim_Start(arg0 + 0x7730, 0x36);
+    BatterAnim_Start(((PlateGroup *)arg0)->obj7730, 0x36);
 }
 
 /* Whether the motion of the batter has ended. */
 s32 PlateGroup_IsBatterMotionDone(u8 *arg0) {
-    return Anim_IsMoverMotionOver(arg0 + 0x7730);
+    return Anim_IsMoverMotionOver(((PlateGroup *)arg0)->obj7730);
 }
 extern void LooseBat_SetPosition(void *arg0, void *arg1, f32 x, f32 y, f32 z);
 extern void Node3D_SetChanged(void *, int);
@@ -1467,14 +1488,14 @@ void PlateGroup_ReleaseBat(u8 *p) {
     Math_CopyVec4_F118(bat + 0x50, Math_SetVec4(at, 0.0f, 0.0f, 0.0f));
     LooseBat_SetPosition(p, bat, *(f32 *)(gAtBat + 0x37C18), *(f32 *)(gAtBat + 0x37C24), *(f32 *)(gAtBat + 0x37C30));
     if (gMatch->leftBatter != 0) {
-        *(f32 *)(p + 0x7918) = 180.0f - *(s16 *)(gAtBat + 0x37682);
-        if (*(f32 *)(p + 0x7918) > 180.0f) {
-            *(f32 *)(p + 0x7918) -= 360.0f;
+        ((PlateGroup *)p)->unk7918 = 180.0f - *(s16 *)(gAtBat + 0x37682);
+        if (((PlateGroup *)p)->unk7918 > 180.0f) {
+            ((PlateGroup *)p)->unk7918 -= 360.0f;
         }
     } else {
-        *(f32 *)(p + 0x7918) = *(s16 *)(gAtBat + 0x37682);
+        ((PlateGroup *)p)->unk7918 = *(s16 *)(gAtBat + 0x37682);
     }
-    *(f32 *)(bat + 0x58) = 3.1415927f * *(f32 *)(p + 0x7918) / 180.0f;
+    *(f32 *)(bat + 0x58) = 3.1415927f * ((PlateGroup *)p)->unk7918 / 180.0f;
     Node3D_SetChanged(bat, 1);
     BatModel_UpdateBrokenShadow(PlateBatterModel_GetBat(p));
 }
@@ -1484,7 +1505,7 @@ void PlateGroup_MoveLooseBat(u8 *p) {
     u8 *bat;
     if (gAtBat[0x37C3E] != 0 && gAtBat[0x37C3E] != 2) {
         bat = (u8 *)BatModel_GetBrokenPiece(PlateBatterModel_GetBat(p));
-        *(f32 *)(bat + 0x58) = 3.1415927f * *(f32 *)(p + 0x7918) / 180.0f;
+        *(f32 *)(bat + 0x58) = 3.1415927f * ((PlateGroup *)p)->unk7918 / 180.0f;
         LooseBat_Turn(p, (f32 *)bat, 0.0f, 0.0f, 3.1415927f * *(s16 *)(gAtBat + 0x37C3C) / 180.0f);
         LooseBat_SetPosition(p, bat, *(f32 *)(gAtBat + 0x37C18), *(f32 *)(gAtBat + 0x37C24), *(f32 *)(gAtBat + 0x37C30));
         Node3D_SetChanged(bat, 1);
@@ -1505,31 +1526,31 @@ f32 PitcherAnim_GetReleaseFrame(void *a0) {
 
 /* Tells which of the four ways of winding up the pitcher is using. */
 s32 PlateGroup_GetWindupKind(u8 *arg0) {
-    return *(s32 *)(arg0 + 0x791C);
+    return ((PlateGroup *)arg0)->unk791C;
 }
 
 /* Starts the motion of the batter for his presentation. */
 void PlateGroup_StartBatterIntro(u8 *arg0) {
-    BatterAnim_Start(arg0 + 0x7730, 0x3A);
+    BatterAnim_Start(((PlateGroup *)arg0)->obj7730, 0x3A);
 }
 
 /* Lets the bat become see-through in the stances in which it covers the view from behind. */
 void PlateGroup_SetBatFade(u8 *arg0) {
     if (gAtBat[0x375D8] == 0) {
-        BatterAnim_GetForm(arg0 + 0x7730);
+        BatterAnim_GetForm(((PlateGroup *)arg0)->obj7730);
         switch (BattingForm_GetFlags() & 0xF000) {
         case 0x1000:
-            BatterAnim_SetSeeThrough(arg0 + 0x7730, 1, 0);
+            BatterAnim_SetSeeThrough(((PlateGroup *)arg0)->obj7730, 1, 0);
             break;
         case 0x2000:
-            BatterAnim_SetSeeThrough(arg0 + 0x7730, 1, 1);
+            BatterAnim_SetSeeThrough(((PlateGroup *)arg0)->obj7730, 1, 1);
             break;
         default:
-            BatterAnim_SetSeeThrough(arg0 + 0x7730, 0, 0);
+            BatterAnim_SetSeeThrough(((PlateGroup *)arg0)->obj7730, 0, 0);
             break;
         }
     } else {
-        BatterAnim_SetSeeThrough(arg0 + 0x7730, 0, 0);
+        BatterAnim_SetSeeThrough(((PlateGroup *)arg0)->obj7730, 0, 0);
     }
 }
 
@@ -1836,10 +1857,10 @@ void PlateGroup_StartBatterSettle(Unk7730Owner *arg0) {
 
 /* Puts the batter in his stance, waiting for the pitch. */
 void PlateGroup_StartStance(u8 *arg0) {
-    s32 v = BatterAnim_GetMotion(arg0 + 0x7730);
+    s32 v = BatterAnim_GetMotion(((PlateGroup *)arg0)->obj7730);
     if ((u32)(v - 0x38) > 1) {
-        BatterAnim_Start(arg0 + 0x7730, 1);
-        BatterAnim_Update(arg0 + 0x7730);
+        BatterAnim_Start(((PlateGroup *)arg0)->obj7730, 1);
+        BatterAnim_Update(((PlateGroup *)arg0)->obj7730);
         PlateBatterModel_PlaceBat(arg0);
     }
 }
@@ -1882,24 +1903,24 @@ void PlateGroup_StartStrikeoutFinish(Unk7730Owner *arg0) {
 
 /* Brings the batter back to his stance after a swing. */
 void PlateGroup_StartSwingReturn(u8 *arg0) {
-    if (BatterAnim_GetMotion(arg0 + 0x7730) != 0xF) {
-        BatterAnim_Start(arg0 + 0x7730, 0xF);
-        BatterAnim_Update(arg0 + 0x7730);
+    if (BatterAnim_GetMotion(((PlateGroup *)arg0)->obj7730) != 0xF) {
+        BatterAnim_Start(((PlateGroup *)arg0)->obj7730, 0xF);
+        BatterAnim_Update(((PlateGroup *)arg0)->obj7730);
         PlateBatterModel_PlaceBat(arg0);
     }
 }
 
 /* Makes the batter complain after hitting himself with a foul. */
 void PlateGroup_StartFoulPain(u8 *arg0) {
-    if (BatterAnim_GetMotion(arg0 + 0x7730) == 0x16 || BatterAnim_GetMotion(arg0 + 0x7730) == 0x17) {
+    if (BatterAnim_GetMotion(((PlateGroup *)arg0)->obj7730) == 0x16 || BatterAnim_GetMotion(((PlateGroup *)arg0)->obj7730) == 0x17) {
         return;
     }
     if (Rand_Range(1) != 0) {
-        BatterAnim_Start(arg0 + 0x7730, 0x16);
+        BatterAnim_Start(((PlateGroup *)arg0)->obj7730, 0x16);
     } else {
-        BatterAnim_Start(arg0 + 0x7730, 0x17);
+        BatterAnim_Start(((PlateGroup *)arg0)->obj7730, 0x17);
     }
-    BatterAnim_Update(arg0 + 0x7730);
+    BatterAnim_Update(((PlateGroup *)arg0)->obj7730);
     PlateBatterModel_PlaceBat(arg0);
 }
 
@@ -1908,8 +1929,8 @@ void PlateGroup_StartHitByPitch(void *arg0) {
     u8 *self = arg0;
     s32 flag;
 
-    if (BatterAnim_GetMotion(self + 0x7730) == 0x1C || BatterAnim_GetMotion(self + 0x7730) == 0x1D
-        || BatterAnim_GetMotion(self + 0x7730) == 0x1E) {
+    if (BatterAnim_GetMotion(((PlateGroup *)self)->obj7730) == 0x1C || BatterAnim_GetMotion(((PlateGroup *)self)->obj7730) == 0x1D
+        || BatterAnim_GetMotion(((PlateGroup *)self)->obj7730) == 0x1E) {
         return;
     }
     flag = 0;
@@ -1924,13 +1945,13 @@ void PlateGroup_StartHitByPitch(void *arg0) {
         gAtBat[0x376AF] = 0;
     }
     if (gAtBat[0x376AF] != 0 || gAtBat[0x3767A] == 0x40) {
-        BatterAnim_Start(self + 0x7730, 0x1C);
+        BatterAnim_Start(((PlateGroup *)self)->obj7730, 0x1C);
     } else if (gAtBat[0x3767A] == 0x80) {
-        BatterAnim_Start(self + 0x7730, 0x1E);
+        BatterAnim_Start(((PlateGroup *)self)->obj7730, 0x1E);
     } else {
-        BatterAnim_Start(self + 0x7730, 0x1D);
+        BatterAnim_Start(((PlateGroup *)self)->obj7730, 0x1D);
     }
-    BatterAnim_Update(self + 0x7730);
+    BatterAnim_Update(((PlateGroup *)self)->obj7730);
     PlateBatterModel_PlaceBat(self);
 }
 
@@ -1938,20 +1959,20 @@ void PlateGroup_StartHitByPitch(void *arg0) {
 void PlateGroup_StartDodge(u8 *arg0) {
     if (PlateGroup_IsBatterDodging(arg0) == 0) {
         if (*(f32 *)(gAtBat + 0x375EC) > 6.0f) {
-            BatterAnim_Start(arg0 + 0x7730, 0x1F);
+            BatterAnim_Start(((PlateGroup *)arg0)->obj7730, 0x1F);
         } else {
-            BatterAnim_Start(arg0 + 0x7730, 0x20);
+            BatterAnim_Start(((PlateGroup *)arg0)->obj7730, 0x20);
         }
-        BatterAnim_Update(arg0 + 0x7730);
+        BatterAnim_Update(((PlateGroup *)arg0)->obj7730);
         PlateBatterModel_PlaceBat(arg0);
     }
 }
 
 /* Makes the batter go back to the centre of his box. */
 void PlateGroup_StartBatterRecenter(u8 *arg0) {
-    if (BatterAnim_GetMotion(arg0 + 0x7730) != 0x1B) {
-        BatterAnim_Start(arg0 + 0x7730, 0x1B);
-        BatterAnim_Update(arg0 + 0x7730);
+    if (BatterAnim_GetMotion(((PlateGroup *)arg0)->obj7730) != 0x1B) {
+        BatterAnim_Start(((PlateGroup *)arg0)->obj7730, 0x1B);
+        BatterAnim_Update(((PlateGroup *)arg0)->obj7730);
         PlateBatterModel_PlaceBat(arg0);
     }
 }
@@ -1961,12 +1982,12 @@ void PlateGroup_StartCloseStrike(u8 *arg0) {
     if (PlateGroup_IsBatterDodging(arg0) != 0) {
         return;
     }
-    if (BatterAnim_GetMotion(arg0 + 0x7730) == 0x19 || BatterAnim_GetMotion(arg0 + 0x7730) == 0x22 ||
-        BatterAnim_GetMotion(arg0 + 0x7730) == 0x23 || BatterAnim_GetMotion(arg0 + 0x7730) == 0x24) {
+    if (BatterAnim_GetMotion(((PlateGroup *)arg0)->obj7730) == 0x19 || BatterAnim_GetMotion(((PlateGroup *)arg0)->obj7730) == 0x22 ||
+        BatterAnim_GetMotion(((PlateGroup *)arg0)->obj7730) == 0x23 || BatterAnim_GetMotion(((PlateGroup *)arg0)->obj7730) == 0x24) {
         return;
     }
-    BatterAnim_Start(arg0 + 0x7730, 0x19);
-    BatterAnim_Update(arg0 + 0x7730);
+    BatterAnim_Start(((PlateGroup *)arg0)->obj7730, 0x19);
+    BatterAnim_Update(((PlateGroup *)arg0)->obj7730);
     PlateBatterModel_PlaceBat(arg0);
 }
 
@@ -1977,23 +1998,23 @@ void PlateGroup_StartCalledStrikeout(void *arg0) {
     if (PlateGroup_IsBatterDodging(p) != 0) {
         return;
     }
-    if (BatterAnim_GetMotion(p + 0x7730) == 0x22 || BatterAnim_GetMotion(p + 0x7730) == 0x23 ||
-        BatterAnim_GetMotion(p + 0x7730) == 0x24) {
+    if (BatterAnim_GetMotion(((PlateGroup *)p)->obj7730) == 0x22 || BatterAnim_GetMotion(((PlateGroup *)p)->obj7730) == 0x23 ||
+        BatterAnim_GetMotion(((PlateGroup *)p)->obj7730) == 0x24) {
         return;
     }
     if (gAtBat[0x37714] == 1 && fn_1_17C240((void *)gMatch->batter.who) == 0) {
-        BatterAnim_Start(p + 0x7730, 0x24);
+        BatterAnim_Start(((PlateGroup *)p)->obj7730, 0x24);
     } else {
         switch (Rand_Range(1)) {
         case 0:
-            BatterAnim_Start(p + 0x7730, 0x22);
+            BatterAnim_Start(((PlateGroup *)p)->obj7730, 0x22);
             break;
         case 1:
-            BatterAnim_Start(p + 0x7730, 0x23);
+            BatterAnim_Start(((PlateGroup *)p)->obj7730, 0x23);
             break;
         }
     }
-    BatterAnim_Update(p + 0x7730);
+    BatterAnim_Update(((PlateGroup *)p)->obj7730);
     PlateBatterModel_PlaceBat(p);
 }
 #pragma dont_inline reset
@@ -2001,21 +2022,21 @@ void PlateGroup_StartCalledStrikeout(void *arg0) {
 void PlateGroup_StartShowBunt(void *arg0) {
     s32 temp;
     if (*(u8 *)(gAtBat + 0x37686) != 3) {
-        if (BatterAnim_GetMotion((u8 *)arg0 + 0x7730) == 0x28) {
+        if (BatterAnim_GetMotion(((PlateGroup *)arg0)->obj7730) == 0x28) {
             return;
         }
-        BatterAnim_Start((u8 *)arg0 + 0x7730, 0x28);
+        BatterAnim_Start(((PlateGroup *)arg0)->obj7730, 0x28);
     } else {
         temp = *(s32 *)(gAtBat + 0x37644);
         if ((u32)(temp - 8) <= 1) {
-            BatterAnim_SetRate((u8 *)arg0 + 0x7730, 20.0f / (f32)temp);
+            BatterAnim_SetRate(((PlateGroup *)arg0)->obj7730, 20.0f / (f32)temp);
         } else {
-            BatterAnim_SetRate((u8 *)arg0 + 0x7730, 2.0f);
+            BatterAnim_SetRate(((PlateGroup *)arg0)->obj7730, 2.0f);
         }
-        BatterAnim_Start((u8 *)arg0 + 0x7730, 0x29);
-        BatterAnim_SetBuntSide((u8 *)arg0 + 0x7730, *(s16 *)(gAtBat + 0x37684));
+        BatterAnim_Start(((PlateGroup *)arg0)->obj7730, 0x29);
+        BatterAnim_SetBuntSide(((PlateGroup *)arg0)->obj7730, *(s16 *)(gAtBat + 0x37684));
     }
-    BatterAnim_Update((u8 *)arg0 + 0x7730);
+    BatterAnim_Update(((PlateGroup *)arg0)->obj7730);
     PlateBatterModel_PlaceBat(arg0);
 }
 
@@ -2040,17 +2061,17 @@ void PlateGroup_StartDragBunt(Unk7730Owner *arg0) {
 /* Makes the batter start running after the bunt. */
 void PlateGroup_StartRunAfterBunt(void *arg0) {
     if (gAtBat[0x37686] == 4) {
-        if (BatterAnim_GetMotion((u8 *)arg0 + 0x7730) == 0x2E) {
+        if (BatterAnim_GetMotion(((PlateGroup *)arg0)->obj7730) == 0x2E) {
             return;
         }
-        BatterAnim_Start((u8 *)arg0 + 0x7730, 0x2E);
-        BatterAnim_SetBuntSide((u8 *)arg0 + 0x7730, *(s16 *)(gAtBat + 0x37684));
-        BatterAnim_SetReach((u8 *)arg0 + 0x7730, 0.0f, PlateGroup_GetBuntHeight(arg0));
+        BatterAnim_Start(((PlateGroup *)arg0)->obj7730, 0x2E);
+        BatterAnim_SetBuntSide(((PlateGroup *)arg0)->obj7730, *(s16 *)(gAtBat + 0x37684));
+        BatterAnim_SetReach(((PlateGroup *)arg0)->obj7730, 0.0f, PlateGroup_GetBuntHeight(arg0));
     } else if (gAtBat[0x37686] == 3) {
-        BatterAnim_Start((u8 *)arg0 + 0x7730, 0x2F);
-        BatterAnim_SetBuntSide((u8 *)arg0 + 0x7730, *(s16 *)(gAtBat + 0x37684));
+        BatterAnim_Start(((PlateGroup *)arg0)->obj7730, 0x2F);
+        BatterAnim_SetBuntSide(((PlateGroup *)arg0)->obj7730, *(s16 *)(gAtBat + 0x37684));
     }
-    BatterAnim_Update((u8 *)arg0 + 0x7730);
+    BatterAnim_Update(((PlateGroup *)arg0)->obj7730);
     PlateBatterModel_PlaceBat(arg0);
 }
 
@@ -2068,26 +2089,26 @@ void PlateGroup_StartDragBuntRun(Unk7730Owner *arg0) {
 /* Makes the batter pull the bat back from the bunt. */
 void PlateGroup_StartBuntPullBack(u8 *arg0) {
     if (gAtBat[0x37686] == 6 || gAtBat[0x37689] == 1) {
-        if (BatterAnim_GetMotion(arg0 + 0x7730) == 0x2B) {
+        if (BatterAnim_GetMotion(((PlateGroup *)arg0)->obj7730) == 0x2B) {
             return;
         }
-        BatterAnim_Start(arg0 + 0x7730, 0x2B);
+        BatterAnim_Start(((PlateGroup *)arg0)->obj7730, 0x2B);
     } else {
-        if (BatterAnim_GetMotion(arg0 + 0x7730) == 0x2A) {
+        if (BatterAnim_GetMotion(((PlateGroup *)arg0)->obj7730) == 0x2A) {
             return;
         }
-        BatterAnim_Start(arg0 + 0x7730, 0x2A);
+        BatterAnim_Start(((PlateGroup *)arg0)->obj7730, 0x2A);
     }
-    BatterAnim_Update(arg0 + 0x7730);
+    BatterAnim_Update(((PlateGroup *)arg0)->obj7730);
     PlateBatterModel_PlaceBat(arg0);
 }
 
 /* Makes the batter hit the ball of the fielding practice. */
 void PlateGroup_StartFungo(u8 *arg0) {
-    if (BatterAnim_GetMotion(arg0 + 0x7730) != 0x27) {
-        BatterAnim_Start(arg0 + 0x7730, 0x27);
-        BatterAnim_SetDelay(arg0 + 0x7730, 2);
-        BatterAnim_Update(arg0 + 0x7730);
+    if (BatterAnim_GetMotion(((PlateGroup *)arg0)->obj7730) != 0x27) {
+        BatterAnim_Start(((PlateGroup *)arg0)->obj7730, 0x27);
+        BatterAnim_SetDelay(((PlateGroup *)arg0)->obj7730, 2);
+        BatterAnim_Update(((PlateGroup *)arg0)->obj7730);
         PlateBatterModel_PlaceBat(arg0);
     }
 }
@@ -2108,18 +2129,18 @@ void PlateGroup_StartSwingAfterBluff(Unk7730Owner *arg0) {
 
 /* Makes the batter pull back from a false bunt, ready to swing. */
 void PlateGroup_StartBluffBunt(u8 *arg0) {
-    if (BatterAnim_GetMotion(arg0 + 0x7730) != 0x34) {
-        BatterAnim_Start(arg0 + 0x7730, 0x34);
-        BatterAnim_Update(arg0 + 0x7730);
+    if (BatterAnim_GetMotion(((PlateGroup *)arg0)->obj7730) != 0x34) {
+        BatterAnim_Start(((PlateGroup *)arg0)->obj7730, 0x34);
+        BatterAnim_Update(((PlateGroup *)arg0)->obj7730);
         PlateBatterModel_PlaceBat(arg0);
     }
 }
 
 /* Goes on with the swing that followed a false bunt from the moment it meets the ball. */
 void PlateGroup_StartBluffContact(u8 *arg0) {
-    if (BatterAnim_GetMotion(arg0 + 0x7730) != 0x33) {
-        BatterAnim_Start(arg0 + 0x7730, 0x33);
-        BatterAnim_Update(arg0 + 0x7730);
+    if (BatterAnim_GetMotion(((PlateGroup *)arg0)->obj7730) != 0x33) {
+        BatterAnim_Start(((PlateGroup *)arg0)->obj7730, 0x33);
+        BatterAnim_Update(((PlateGroup *)arg0)->obj7730);
         PlateBatterModel_PlaceBat(arg0);
     }
 }
@@ -2131,27 +2152,27 @@ void PlateGroup_StartPitcherWait(u8 *arg0) {
     void PlateGroup_StartPitcherTired(u8 *);
     Pitcher_CalcPressure(arg0);
     if (*(u8 *)(gMatch->fielder[0].record + 0x19) == 0 || Trait_HasPokerFace() != 0) {
-        PitcherAnim_Start(arg0 + 0x77D8, 0);
+        PitcherAnim_Start(((PlateGroup *)arg0)->obj77D8, 0);
     } else if ((gAtBat[0x37713] != 0 && Player_HasShortTemperTrait((void *)gMatch->fielder[0].who) == 0) ||
                gAtBat[0x37713] == 3) {
         if (gAtBat[0x37713] == 1) {
-            PitcherAnim_Start(arg0 + 0x77D8, 0x15);
+            PitcherAnim_Start(((PlateGroup *)arg0)->obj77D8, 0x15);
         } else if (gAtBat[0x37713] == 2) {
-            PitcherAnim_Start(arg0 + 0x77D8, 0x16);
+            PitcherAnim_Start(((PlateGroup *)arg0)->obj77D8, 0x16);
         } else {
-            PitcherAnim_Start(arg0 + 0x77D8, 0x17);
+            PitcherAnim_Start(((PlateGroup *)arg0)->obj77D8, 0x17);
         }
     } else {
         s16 v = **(s16 **)(((u8 *)gMatch) + 0x19FA4);
         if (v > 0) {
-            PitcherAnim_Start(arg0 + 0x77D8, 0);
+            PitcherAnim_Start(((PlateGroup *)arg0)->obj77D8, 0);
         } else if (v <= -50) {
             PlateGroup_StartPitcherTired(arg0);
         } else {
-            PitcherAnim_Start(arg0 + 0x77D8, 0);
+            PitcherAnim_Start(((PlateGroup *)arg0)->obj77D8, 0);
         }
     }
-    PitcherAnim_Update(arg0 + 0x77D8);
+    PitcherAnim_Update(((PlateGroup *)arg0)->obj77D8);
 }
 #pragma dont_inline reset
 
@@ -2160,17 +2181,17 @@ extern void PitcherAnim_SetModel(void *, void *, void *);
 /* Starts the pitcher's throwing motion. */
 void PlateGroup_StartDelivery(u8 *arg0) {
     if (*(s32 *)(((u8 *)gMatch) + 0x19FA0) != 0) {
-        *(s32 *)(arg0 + 0x78FC) = 0;
-        if (PitcherAnim_GetMotion(arg0 + 0x77D8) != 1) {
-            if (PitcherAnim_GetMotion(arg0 + 0x77D8) == 0x17) {
-                PitcherAnim_Start(arg0 + 0x77D8, 0x18);
+        ((PlateGroup *)arg0)->unk78FC = 0;
+        if (PitcherAnim_GetMotion(((PlateGroup *)arg0)->obj77D8) != 1) {
+            if (PitcherAnim_GetMotion(((PlateGroup *)arg0)->obj77D8) == 0x17) {
+                PitcherAnim_Start(((PlateGroup *)arg0)->obj77D8, 0x18);
             } else {
-                PitcherAnim_SetModel(arg0 + 0x77D8, arg0 + 0x22A0, MotionFiles_GetPitchingForm(MotionFiles_Get(), PlateGroup_PickWindupKind(arg0)));
-                PitcherAnim_Start(arg0 + 0x77D8, 1);
-                PitcherAnim_SetDeliveryRate(arg0 + 0x77D8, 1.0f);
-                PitcherAnim_Update(arg0 + 0x77D8);
-                if (BatterAnim_GetMotion(arg0 + 0x7730) == 0x38) {
-                    BatterAnim_Start(arg0 + 0x7730, 0x39);
+                PitcherAnim_SetModel(((PlateGroup *)arg0)->obj77D8, ((PlateGroup *)arg0)->obj22A0, MotionFiles_GetPitchingForm(MotionFiles_Get(), PlateGroup_PickWindupKind(arg0)));
+                PitcherAnim_Start(((PlateGroup *)arg0)->obj77D8, 1);
+                PitcherAnim_SetDeliveryRate(((PlateGroup *)arg0)->obj77D8, 1.0f);
+                PitcherAnim_Update(((PlateGroup *)arg0)->obj77D8);
+                if (BatterAnim_GetMotion(((PlateGroup *)arg0)->obj7730) == 0x38) {
+                    BatterAnim_Start(((PlateGroup *)arg0)->obj7730, 0x39);
                 }
             }
         }
@@ -2179,9 +2200,9 @@ void PlateGroup_StartDelivery(u8 *arg0) {
 
 /* Makes the pitcher recover after the pitch. */
 void PlateGroup_StartPitcherRecover(u8 *arg0) {
-    if (PitcherAnim_GetMotion(arg0 + 0x77D8) != 3) {
-        PitcherAnim_Start(arg0 + 0x77D8, 3);
-        PitcherAnim_Update(arg0 + 0x77D8);
+    if (PitcherAnim_GetMotion(((PlateGroup *)arg0)->obj77D8) != 3) {
+        PitcherAnim_Start(((PlateGroup *)arg0)->obj77D8, 3);
+        PitcherAnim_Update(((PlateGroup *)arg0)->obj77D8);
     }
 }
 
@@ -2194,123 +2215,123 @@ void fn_1_17F640(u8 *arg0) {
 }
 /* The pitcher looks down or shakes it off when things go badly for them; otherwise goes back to the resting pose. */
 void PlateGroup_StartPitcherStepOff(u8 *p) {
-    *(s32 *)(p + 0x78FC) = 0;
+    ((PlateGroup *)p)->unk78FC = 0;
     if ((gAtBat[0x37713] != 0 && Trait_HasPokerFace() == 0 && Player_HasShortTemperTrait((void *)gMatch->fielder[0].who) == 0)
         || (**(s16 **)(((u8 *)gMatch) + 0x19FA4) <= -50 && Trait_HasPokerFace() == 0)) {
-        if (PitcherAnim_GetMotion(p + 0x77D8) == 0x19 || PitcherAnim_GetMotion(p + 0x77D8) == 0x1A) {
+        if (PitcherAnim_GetMotion(((PlateGroup *)p)->obj77D8) == 0x19 || PitcherAnim_GetMotion(((PlateGroup *)p)->obj77D8) == 0x1A) {
             return;
         }
         if (gAtBat[0x37713] == 3) {
-            PitcherAnim_Start(p + 0x77D8, 0x1A);
-            PitcherAnim_Update(p + 0x77D8);
+            PitcherAnim_Start(((PlateGroup *)p)->obj77D8, 0x1A);
+            PitcherAnim_Update(((PlateGroup *)p)->obj77D8);
             return;
         }
         if (gAtBat[0x37713] == 2) {
-            PitcherAnim_Start(p + 0x77D8, 0x19);
-            PitcherAnim_Update(p + 0x77D8);
+            PitcherAnim_Start(((PlateGroup *)p)->obj77D8, 0x19);
+            PitcherAnim_Update(((PlateGroup *)p)->obj77D8);
             return;
         }
-        if (PitcherAnim_GetMotion(p + 0x77D8) == 12) {
-            PitcherAnim_Start(p + 0x77D8, 0x19);
-            PitcherAnim_Update(p + 0x77D8);
+        if (PitcherAnim_GetMotion(((PlateGroup *)p)->obj77D8) == 12) {
+            PitcherAnim_Start(((PlateGroup *)p)->obj77D8, 0x19);
+            PitcherAnim_Update(((PlateGroup *)p)->obj77D8);
             return;
         }
     }
-    if (PitcherAnim_GetMotion(p + 0x77D8) != 7) {
-        PitcherAnim_Start(p + 0x77D8, 7);
-        PitcherAnim_Update(p + 0x77D8);
+    if (PitcherAnim_GetMotion(((PlateGroup *)p)->obj77D8) != 7) {
+        PitcherAnim_Start(((PlateGroup *)p)->obj77D8, 7);
+        PitcherAnim_Update(((PlateGroup *)p)->obj77D8);
     }
 }
 
 /* Makes the pitcher throw to the base on his glove side: first for a right-hander, third for a left-hander. */
 void PlateGroup_StartPickoffGloveSide(u8 *arg0) {
-    if (PitcherAnim_GetMotion(arg0 + 0x77D8) != 0x1E) {
-        PitcherAnim_Start(arg0 + 0x77D8, 0x1E);
-        PitcherAnim_Update(arg0 + 0x77D8);
-        *(s32 *)(arg0 + 0x78FC) = 0;
+    if (PitcherAnim_GetMotion(((PlateGroup *)arg0)->obj77D8) != 0x1E) {
+        PitcherAnim_Start(((PlateGroup *)arg0)->obj77D8, 0x1E);
+        PitcherAnim_Update(((PlateGroup *)arg0)->obj77D8);
+        ((PlateGroup *)arg0)->unk78FC = 0;
     }
 }
 
 /* Makes the pitcher turn and throw to second base. */
 void PlateGroup_StartPickoffToSecond(u8 *arg0) {
-    if (PitcherAnim_GetMotion(arg0 + 0x77D8) != 0x1F) {
-        PitcherAnim_Start(arg0 + 0x77D8, 0x1F);
-        PitcherAnim_Update(arg0 + 0x77D8);
-        *(s32 *)(arg0 + 0x78FC) = 0;
+    if (PitcherAnim_GetMotion(((PlateGroup *)arg0)->obj77D8) != 0x1F) {
+        PitcherAnim_Start(((PlateGroup *)arg0)->obj77D8, 0x1F);
+        PitcherAnim_Update(((PlateGroup *)arg0)->obj77D8);
+        ((PlateGroup *)arg0)->unk78FC = 0;
     }
 }
 
 /* Makes the pitcher throw to the base on his arm side: third for a right-hander, first for a left-hander. */
 void PlateGroup_StartPickoffArmSide(u8 *arg0) {
-    if (PitcherAnim_GetMotion(arg0 + 0x77D8) != 0x20) {
-        PitcherAnim_Start(arg0 + 0x77D8, 0x20);
-        PitcherAnim_Update(arg0 + 0x77D8);
-        *(s32 *)(arg0 + 0x78FC) = 0;
+    if (PitcherAnim_GetMotion(((PlateGroup *)arg0)->obj77D8) != 0x20) {
+        PitcherAnim_Start(((PlateGroup *)arg0)->obj77D8, 0x20);
+        PitcherAnim_Update(((PlateGroup *)arg0)->obj77D8);
+        ((PlateGroup *)arg0)->unk78FC = 0;
     }
 }
 
 /* Makes the pitcher react to a ball that just missed the zone. */
 void PlateGroup_StartPitcherCloseBall(u8 *arg0) {
-    if (PitcherAnim_GetMotion(arg0 + 0x77D8) != 4) {
-        PitcherAnim_Start(arg0 + 0x77D8, 4);
-        PitcherAnim_Update(arg0 + 0x77D8);
+    if (PitcherAnim_GetMotion(((PlateGroup *)arg0)->obj77D8) != 4) {
+        PitcherAnim_Start(((PlateGroup *)arg0)->obj77D8, 4);
+        PitcherAnim_Update(((PlateGroup *)arg0)->obj77D8);
     }
 }
 
 /* Makes the pitcher celebrate the strikeout that ends the half inning, more strongly if he is a battler. */
 void PlateGroup_StartPitcherStrikeoutJoy(u8 *arg0) {
     if (Trait_HasPokerFace() == 0 && Trait_IsBattlerActive() != 0) {
-        if (PitcherAnim_GetMotion(arg0 + 0x77D8) == 6) {
+        if (PitcherAnim_GetMotion(((PlateGroup *)arg0)->obj77D8) == 6) {
             return;
         }
-        PitcherAnim_Start(arg0 + 0x77D8, 6);
+        PitcherAnim_Start(((PlateGroup *)arg0)->obj77D8, 6);
     } else {
-        if (PitcherAnim_GetMotion(arg0 + 0x77D8) == 5) {
+        if (PitcherAnim_GetMotion(((PlateGroup *)arg0)->obj77D8) == 5) {
             return;
         }
-        PitcherAnim_Start(arg0 + 0x77D8, 5);
+        PitcherAnim_Start(((PlateGroup *)arg0)->obj77D8, 5);
     }
-    PitcherAnim_Update(arg0 + 0x77D8);
+    PitcherAnim_Update(((PlateGroup *)arg0)->obj77D8);
 }
 
 /* Makes the pitcher regret having given a walk. */
 void PlateGroup_StartPitcherWalkDismay(u8 *arg0) {
-    if (PitcherAnim_GetMotion(arg0 + 0x77D8) != 0x21) {
-        PitcherAnim_Start(arg0 + 0x77D8, 0x21);
-        PitcherAnim_Update(arg0 + 0x77D8);
+    if (PitcherAnim_GetMotion(((PlateGroup *)arg0)->obj77D8) != 0x21) {
+        PitcherAnim_Start(((PlateGroup *)arg0)->obj77D8, 0x21);
+        PitcherAnim_Update(((PlateGroup *)arg0)->obj77D8);
     }
 }
 
 /* Makes a pitcher with a short temper show that he is losing it. */
 void PlateGroup_StartPitcherAnger(u8 *arg0) {
-    *(s32 *)(arg0 + 0x78FC) = 0;
-    if (PitcherAnim_GetMotion(arg0 + 0x77D8) != 0xB) {
-        PitcherAnim_Start(arg0 + 0x77D8, 0xB);
-        PitcherAnim_Update(arg0 + 0x77D8);
+    ((PlateGroup *)arg0)->unk78FC = 0;
+    if (PitcherAnim_GetMotion(((PlateGroup *)arg0)->obj77D8) != 0xB) {
+        PitcherAnim_Start(((PlateGroup *)arg0)->obj77D8, 0xB);
+        PitcherAnim_Update(((PlateGroup *)arg0)->obj77D8);
     }
 }
 
 /* Puts the pitcher in the waiting pose of someone exhausted. */
 void PlateGroup_StartPitcherTired(u8 *arg0) {
-    if (PitcherAnim_GetMotion(arg0 + 0x77D8) != 0xC) {
-        PitcherAnim_Start(arg0 + 0x77D8, 0xC);
-        PitcherAnim_Update(arg0 + 0x77D8);
+    if (PitcherAnim_GetMotion(((PlateGroup *)arg0)->obj77D8) != 0xC) {
+        PitcherAnim_Start(((PlateGroup *)arg0)->obj77D8, 0xC);
+        PitcherAnim_Update(((PlateGroup *)arg0)->obj77D8);
     }
 }
 
 /* Makes the pitcher take a moment after having let a batter reach base. */
 void PlateGroup_StartPitcherRegret(u8 *arg0) {
-    if (PitcherAnim_GetMotion(arg0 + 0x77D8) != 9) {
-        PitcherAnim_Start(arg0 + 0x77D8, 9);
-        PitcherAnim_Update(arg0 + 0x77D8);
+    if (PitcherAnim_GetMotion(((PlateGroup *)arg0)->obj77D8) != 9) {
+        PitcherAnim_Start(((PlateGroup *)arg0)->obj77D8, 9);
+        PitcherAnim_Update(((PlateGroup *)arg0)->obj77D8);
     }
 }
 
 /* Makes the pitcher do a small gesture while he waits. */
 void PlateGroup_StartPitcherFidget(u8 *arg0) {
-    if (PitcherAnim_GetMotion(arg0 + 0x77D8) != 0xA) {
-        PitcherAnim_Start(arg0 + 0x77D8, 0xA);
-        PitcherAnim_Update(arg0 + 0x77D8);
+    if (PitcherAnim_GetMotion(((PlateGroup *)arg0)->obj77D8) != 0xA) {
+        PitcherAnim_Start(((PlateGroup *)arg0)->obj77D8, 0xA);
+        PitcherAnim_Update(((PlateGroup *)arg0)->obj77D8);
     }
 }
 
@@ -2319,64 +2340,64 @@ void PlateGroup_StartPitcherWatchHit(u8 *arg0, s32 arg1) {
     if (*(s32 *)(((u8 *)gMatch) + 0x19FA0) != 0 && gAtBat[0x37713] != 3) {
         switch (arg1) {
         case 0:
-            PitcherAnim_Start(arg0 + 0x77D8, 0xD);
+            PitcherAnim_Start(((PlateGroup *)arg0)->obj77D8, 0xD);
             break;
         case 1:
             if (gMatch->leftPitcher == 0) {
-                PitcherAnim_Start(arg0 + 0x77D8, 0xE);
+                PitcherAnim_Start(((PlateGroup *)arg0)->obj77D8, 0xE);
             } else {
-                PitcherAnim_Start(arg0 + 0x77D8, 0xF);
+                PitcherAnim_Start(((PlateGroup *)arg0)->obj77D8, 0xF);
             }
             break;
         case 3:
             if (gMatch->leftPitcher == 0) {
-                PitcherAnim_Start(arg0 + 0x77D8, 0xF);
+                PitcherAnim_Start(((PlateGroup *)arg0)->obj77D8, 0xF);
             } else {
-                PitcherAnim_Start(arg0 + 0x77D8, 0xE);
+                PitcherAnim_Start(((PlateGroup *)arg0)->obj77D8, 0xE);
             }
             break;
         case 4:
-            PitcherAnim_Start(arg0 + 0x77D8, 0x10);
+            PitcherAnim_Start(((PlateGroup *)arg0)->obj77D8, 0x10);
             break;
         case 5:
             if (gMatch->leftPitcher == 0) {
-                PitcherAnim_Start(arg0 + 0x77D8, 0x11);
+                PitcherAnim_Start(((PlateGroup *)arg0)->obj77D8, 0x11);
             } else {
-                PitcherAnim_Start(arg0 + 0x77D8, 0x12);
+                PitcherAnim_Start(((PlateGroup *)arg0)->obj77D8, 0x12);
             }
             break;
         case 6:
             if (gMatch->leftPitcher == 0) {
-                PitcherAnim_Start(arg0 + 0x77D8, 0x12);
+                PitcherAnim_Start(((PlateGroup *)arg0)->obj77D8, 0x12);
             } else {
-                PitcherAnim_Start(arg0 + 0x77D8, 0x11);
+                PitcherAnim_Start(((PlateGroup *)arg0)->obj77D8, 0x11);
             }
             break;
         }
-        PitcherAnim_Update(arg0 + 0x77D8);
+        PitcherAnim_Update(((PlateGroup *)arg0)->obj77D8);
     }
 }
 
 /* Makes the pitcher look up at a ball that goes very high near him. */
 void PlateGroup_StartPitcherWatchPopup(u8 *arg0) {
     if (gAtBat[0x37713] != 3) {
-        PitcherAnim_Start(arg0 + 0x77D8, 0x13);
-        PitcherAnim_Update(arg0 + 0x77D8);
+        PitcherAnim_Start(((PlateGroup *)arg0)->obj77D8, 0x13);
+        PitcherAnim_Update(((PlateGroup *)arg0)->obj77D8);
     }
 }
 
 /* Makes the pitcher celebrate the strikeout that wins the match. */
 void PlateGroup_StartPitcherVictory(u8 *arg0) {
-    if (PitcherAnim_GetMotion(arg0 + 0x77D8) != 0x22) {
-        PitcherAnim_Start(arg0 + 0x77D8, 0x22);
-        PitcherAnim_Update(arg0 + 0x77D8);
+    if (PitcherAnim_GetMotion(((PlateGroup *)arg0)->obj77D8) != 0x22) {
+        PitcherAnim_Start(((PlateGroup *)arg0)->obj77D8, 0x22);
+        PitcherAnim_Update(((PlateGroup *)arg0)->obj77D8);
     }
 }
 
 /* Starts the warm-up throws of a new pitcher. */
 void PlateGroup_StartPitcherWarmUp(u8 *arg0) {
-    if (PitcherAnim_GetMotion(arg0 + 0x77D8) != 0x23 && PitcherAnim_Start(arg0 + 0x77D8, 0x23) != 0) {
-        PitcherAnim_Update(arg0 + 0x77D8);
+    if (PitcherAnim_GetMotion(((PlateGroup *)arg0)->obj77D8) != 0x23 && PitcherAnim_Start(((PlateGroup *)arg0)->obj77D8, 0x23) != 0) {
+        PitcherAnim_Update(((PlateGroup *)arg0)->obj77D8);
     }
 }
 extern void PlateGroup_StartLookAtThird(u8 *);
@@ -2457,30 +2478,30 @@ void PlateGroup_DecideRunnerLook(u8 *p) {
 /* Makes the pitcher look at the runner on first. */
 void PlateGroup_StartLookAtFirst(u8 *arg0) {
     if (gMatch->leftPitcher != 0) {
-        PitcherAnim_Start(arg0 + 0x77D8, 0x1D);
+        PitcherAnim_Start(((PlateGroup *)arg0)->obj77D8, 0x1D);
     } else {
-        PitcherAnim_Start(arg0 + 0x77D8, 0x1B);
+        PitcherAnim_Start(((PlateGroup *)arg0)->obj77D8, 0x1B);
     }
-    PitcherAnim_Update(arg0 + 0x77D8);
-    *(s32 *)(arg0 + 0x78FC) = 0;
+    PitcherAnim_Update(((PlateGroup *)arg0)->obj77D8);
+    ((PlateGroup *)arg0)->unk78FC = 0;
 }
 
 /* Makes the pitcher look at the runner on second. */
 void PlateGroup_StartLookAtSecond(u8 *arg0) {
-    PitcherAnim_Start(arg0 + 0x77D8, 0x1C);
-    PitcherAnim_Update(arg0 + 0x77D8);
-    *(s32 *)(arg0 + 0x78FC) = 0;
+    PitcherAnim_Start(((PlateGroup *)arg0)->obj77D8, 0x1C);
+    PitcherAnim_Update(((PlateGroup *)arg0)->obj77D8);
+    ((PlateGroup *)arg0)->unk78FC = 0;
 }
 
 /* Makes the pitcher look at the runner on third. */
 void PlateGroup_StartLookAtThird(u8 *arg0) {
     if (gMatch->leftPitcher != 0) {
-        PitcherAnim_Start(arg0 + 0x77D8, 0x1B);
+        PitcherAnim_Start(((PlateGroup *)arg0)->obj77D8, 0x1B);
     } else {
-        PitcherAnim_Start(arg0 + 0x77D8, 0x1D);
+        PitcherAnim_Start(((PlateGroup *)arg0)->obj77D8, 0x1D);
     }
-    PitcherAnim_Update(arg0 + 0x77D8);
-    *(s32 *)(arg0 + 0x78FC) = 0;
+    PitcherAnim_Update(((PlateGroup *)arg0)->obj77D8);
+    ((PlateGroup *)arg0)->unk78FC = 0;
 }
 
 s32 fn_1_1801B8(void) { return 0; }
@@ -2668,42 +2689,42 @@ extern "C" f32 CatcherGlove_CalcHeight(u8 *p, s32 zone) {
 
 /* Puts the catcher in his resting squat. */
 void PlateGroup_StartCatcherRest(u8 *arg0) {
-    if (CatcherAnim_GetMotion(arg0 + 0x783C) == 0) {
+    if (CatcherAnim_GetMotion(((PlateGroup *)arg0)->obj783C) == 0) {
         return;
     }
-    CatcherAnim_Start(arg0 + 0x783C, 0);
-    CatcherAnim_Update(arg0 + 0x783C);
+    CatcherAnim_Start(((PlateGroup *)arg0)->obj783C, 0);
+    CatcherAnim_Update(((PlateGroup *)arg0)->obj783C);
 }
 
 /* Makes the catcher follow a long ball that goes near the pole. */
 void PlateGroup_StartCatcherWatchPole(u8 *arg0) {
-    if (CatcherAnim_GetMotion(arg0 + 0x783C) == 0x20) {
+    if (CatcherAnim_GetMotion(((PlateGroup *)arg0)->obj783C) == 0x20) {
         return;
     }
-    CatcherAnim_Start(arg0 + 0x783C, 0x20);
-    CatcherAnim_Update(arg0 + 0x783C);
+    CatcherAnim_Start(((PlateGroup *)arg0)->obj783C, 0x20);
+    CatcherAnim_Update(((PlateGroup *)arg0)->obj783C);
 }
 
 /* Makes the catcher get ready while the pitcher winds up. */
 void PlateGroup_StartCatcherReady(u8 *arg0) {
-    if (CatcherAnim_GetMotion(arg0 + 0x783C) == 1 || CatcherAnim_GetMotion(arg0 + 0x783C) == 2) {
+    if (CatcherAnim_GetMotion(((PlateGroup *)arg0)->obj783C) == 1 || CatcherAnim_GetMotion(((PlateGroup *)arg0)->obj783C) == 2) {
         return;
     }
     if (Rand_Range(1) != 0) {
-        CatcherAnim_Start(arg0 + 0x783C, 1);
+        CatcherAnim_Start(((PlateGroup *)arg0)->obj783C, 1);
     } else {
-        CatcherAnim_Start(arg0 + 0x783C, 2);
+        CatcherAnim_Start(((PlateGroup *)arg0)->obj783C, 2);
     }
-    CatcherAnim_Update(arg0 + 0x783C);
+    CatcherAnim_Update(((PlateGroup *)arg0)->obj783C);
 }
 
 /* Puts the catcher back in his squat after a gesture. */
 void PlateGroup_StartCatcherSquat(u8 *arg0) {
-    if (CatcherAnim_GetMotion(arg0 + 0x783C) == 3) {
+    if (CatcherAnim_GetMotion(((PlateGroup *)arg0)->obj783C) == 3) {
         return;
     }
-    CatcherAnim_Start(arg0 + 0x783C, 3);
-    CatcherAnim_Update(arg0 + 0x783C);
+    CatcherAnim_Start(((PlateGroup *)arg0)->obj783C, 3);
+    CatcherAnim_Update(((PlateGroup *)arg0)->obj783C);
 }
 /* The catcher shows where they want the pitch: moves to one side, to the other or stays in the middle. */
 void PlateGroup_SetCatcherSpot(void *arg0) {
@@ -2713,110 +2734,116 @@ void PlateGroup_SetCatcherSpot(void *arg0) {
     if (Pitch_IsPitchout() != 0 && gAtBat[0x37711] == 1 && gAtBat[0x37732] != 0) {
         if (gMatch->leftBatter == 0) {
             if (left == 0) {
-                if (CatcherAnim_GetMotion(p + 0x783C) == 6) {
+                if (CatcherAnim_GetMotion(((PlateGroup *)p)->obj783C) == 6) {
                     return;
                 }
-                CatcherAnim_Start(p + 0x783C, 6);
+                CatcherAnim_Start(((PlateGroup *)p)->obj783C, 6);
             } else {
-                if (CatcherAnim_GetMotion(p + 0x783C) == 7) {
+                if (CatcherAnim_GetMotion(((PlateGroup *)p)->obj783C) == 7) {
                     return;
                 }
-                CatcherAnim_Start(p + 0x783C, 7);
+                CatcherAnim_Start(((PlateGroup *)p)->obj783C, 7);
             }
         } else {
             if (left == 0) {
-                if (CatcherAnim_GetMotion(p + 0x783C) == 7) {
+                if (CatcherAnim_GetMotion(((PlateGroup *)p)->obj783C) == 7) {
                     return;
                 }
-                CatcherAnim_Start(p + 0x783C, 7);
+                CatcherAnim_Start(((PlateGroup *)p)->obj783C, 7);
             } else {
-                if (CatcherAnim_GetMotion(p + 0x783C) == 6) {
+                if (CatcherAnim_GetMotion(((PlateGroup *)p)->obj783C) == 6) {
                     return;
                 }
-                CatcherAnim_Start(p + 0x783C, 6);
+                CatcherAnim_Start(((PlateGroup *)p)->obj783C, 6);
             }
         }
-        *(s32 *)(p + 0x7900) = 2;
+        ((PlateGroup *)p)->unk7900 = 2;
         return;
     }
     if (spot <= 1) {
         if (left == 0) {
-            if (CatcherAnim_GetMotion(p + 0x783C) == 9) {
+            if (CatcherAnim_GetMotion(((PlateGroup *)p)->obj783C) == 9) {
                 return;
             }
-            CatcherAnim_Start(p + 0x783C, 9);
+            CatcherAnim_Start(((PlateGroup *)p)->obj783C, 9);
         } else {
-            if (CatcherAnim_GetMotion(p + 0x783C) == 8) {
+            if (CatcherAnim_GetMotion(((PlateGroup *)p)->obj783C) == 8) {
                 return;
             }
-            CatcherAnim_Start(p + 0x783C, 8);
+            CatcherAnim_Start(((PlateGroup *)p)->obj783C, 8);
         }
-        *(s32 *)(p + 0x7900) = 3;
+        ((PlateGroup *)p)->unk7900 = 3;
     } else if (spot >= 9) {
         if (left == 0) {
-            if (CatcherAnim_GetMotion(p + 0x783C) == 8) {
+            if (CatcherAnim_GetMotion(((PlateGroup *)p)->obj783C) == 8) {
                 return;
             }
-            CatcherAnim_Start(p + 0x783C, 8);
+            CatcherAnim_Start(((PlateGroup *)p)->obj783C, 8);
         } else {
-            if (CatcherAnim_GetMotion(p + 0x783C) == 9) {
+            if (CatcherAnim_GetMotion(((PlateGroup *)p)->obj783C) == 9) {
                 return;
             }
-            CatcherAnim_Start(p + 0x783C, 9);
+            CatcherAnim_Start(((PlateGroup *)p)->obj783C, 9);
         }
-        *(s32 *)(p + 0x7900) = 1;
+        ((PlateGroup *)p)->unk7900 = 1;
     } else {
-        if (CatcherAnim_GetMotion(p + 0x783C) == 3) {
+        if (CatcherAnim_GetMotion(((PlateGroup *)p)->obj783C) == 3) {
             return;
         }
-        CatcherAnim_Start(p + 0x783C, 3);
+        CatcherAnim_Start(((PlateGroup *)p)->obj783C, 3);
     }
-    CatcherAnim_Update(p + 0x783C);
+    CatcherAnim_Update(((PlateGroup *)p)->obj783C);
 }
 #pragma cplusplus on
 extern "C" {
 }
+typedef struct CatcherGlove {
+    /* 0000 */ u8 pad0[0x3ED0];
+    /* 3ED0 */ u8 obj3ED0[0x396C];
+    /* 783C */ u8 obj783C[0xC4];
+    /* 7900 */ s32 unk7900;
+} CatcherGlove;
 /* Moves the catcher's glove after the pitch: picks the zone and how far into it, and only starts again if it changed. */
 extern "C" void CatcherGlove_MoveToBall(u8 *p) {
     s32 zone;
     u8 left;
     f32 x, y;
-    if (*(s32 *)(p + 0x7900) == 2) {
+    if (((CatcherGlove *)p)->unk7900 == 2) {
         return;
     }
     if (gAtBat[0x3768A] != 0 && !(gAtBat[0x3767A] & 2)) {
         return;
     }
-    if ((*(s32 *)(p + 0x7900) == 1 || *(s32 *)(p + 0x7900) == 3) && p[0x7904] == 0) {
+    if ((((CatcherGlove *)p)->unk7900 == 1 || ((CatcherGlove *)p)->unk7900 == 3) && p[0x7904] == 0) {
         Reach4 hand;
         Math_ClearVec4(&hand);
         {
             Reach4 now;
-            Model_GetBonePosition(&now, p + 0x3ED0, 6);
+            Model_GetBonePosition(&now, ((CatcherGlove *)p)->obj3ED0, 6);
             Math_CopyVec4_F118(&hand, &now);
         }
         {
             f32 at[4] __attribute__((aligned(16)));
-            Model_SetPosition(p + 0x3ED0, Math_SetVec4(at, hand.x, 0.0f, 20.53478f));
+            Model_SetPosition(((CatcherGlove *)p)->obj3ED0, Math_SetVec4(at, hand.x, 0.0f, 20.53478f));
         }
         p[0x7904] = 1;
     }
     left = Player_GetThrowingHand((void *)gMatch->fielder[1].who);
-    zone = CatcherGlove_PickZone(p, *(s32 *)(p + 0x7900));
-    x = CatcherGlove_CalcSide(p, zone, *(s32 *)(p + 0x7900));
+    zone = CatcherGlove_PickZone(p, ((CatcherGlove *)p)->unk7900);
+    x = CatcherGlove_CalcSide(p, zone, ((CatcherGlove *)p)->unk7900);
     y = CatcherGlove_CalcHeight(p, zone);
     if (left == 0) {
-        Anim_SetMoverMirrored(p + 0x783C, 0);
+        Anim_SetMoverMirrored(((CatcherGlove *)p)->obj783C, 0);
     } else {
-        Anim_SetMoverMirrored(p + 0x783C, 1);
+        Anim_SetMoverMirrored(((CatcherGlove *)p)->obj783C, 1);
     }
-    CatcherAnim_Start(p + 0x783C, 10);
-    if (zone != CatcherAnim_GetZone(p + 0x783C) || Math_GetAbsoluteFloat(x - CatcherAnim_GetGloveSide(p + 0x783C)) > 0.02f || Math_GetAbsoluteFloat(y - CatcherAnim_GetGloveHeight(p + 0x783C)) > 0.02f) {
-        CatcherAnim_SetZone(p + 0x783C, zone);
-        CatcherAnim_SetGloveSide(p + 0x783C, x);
-        CatcherAnim_SetGloveHeight(p + 0x783C, y);
+    CatcherAnim_Start(((CatcherGlove *)p)->obj783C, 10);
+    if (zone != CatcherAnim_GetZone(((CatcherGlove *)p)->obj783C) || Math_GetAbsoluteFloat(x - CatcherAnim_GetGloveSide(((CatcherGlove *)p)->obj783C)) > 0.02f || Math_GetAbsoluteFloat(y - CatcherAnim_GetGloveHeight(((CatcherGlove *)p)->obj783C)) > 0.02f) {
+        CatcherAnim_SetZone(((CatcherGlove *)p)->obj783C, zone);
+        CatcherAnim_SetGloveSide(((CatcherGlove *)p)->obj783C, x);
+        CatcherAnim_SetGloveHeight(((CatcherGlove *)p)->obj783C, y);
     }
-    CatcherAnim_Update(p + 0x783C);
+    CatcherAnim_Update(((CatcherGlove *)p)->obj783C);
 }
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -2825,76 +2852,76 @@ extern "C" void PlateGroup_StartCatch(u8 *p) {
     s32 zone;
     u8 left;
     f32 x, y;
-    if (*(s32 *)(p + 0x7900) == 2) {
+    if (((PlateGroup *)p)->unk7900 == 2) {
         return;
     }
     if (gAtBat[0x3768A] != 0) {
         return;
     }
     left = Player_GetThrowingHand((void *)gMatch->fielder[1].who);
-    zone = CatcherGlove_PickZone(p, *(s32 *)(p + 0x7900));
-    x = CatcherGlove_CalcSide(p, zone, *(s32 *)(p + 0x7900));
+    zone = CatcherGlove_PickZone(p, ((PlateGroup *)p)->unk7900);
+    x = CatcherGlove_CalcSide(p, zone, ((PlateGroup *)p)->unk7900);
     y = CatcherGlove_CalcHeight(p, zone);
     if (left == 0) {
-        Anim_SetMoverMirrored(p + 0x783C, 0);
+        Anim_SetMoverMirrored(((PlateGroup *)p)->obj783C, 0);
     } else {
-        Anim_SetMoverMirrored(p + 0x783C, 1);
+        Anim_SetMoverMirrored(((PlateGroup *)p)->obj783C, 1);
     }
-    CatcherAnim_Start(p + 0x783C, 11);
-    CatcherAnim_SetZone(p + 0x783C, zone);
-    CatcherAnim_SetGloveSide(p + 0x783C, x);
-    CatcherAnim_SetGloveHeight(p + 0x783C, y);
-    CatcherAnim_Update(p + 0x783C);
+    CatcherAnim_Start(((PlateGroup *)p)->obj783C, 11);
+    CatcherAnim_SetZone(((PlateGroup *)p)->obj783C, zone);
+    CatcherAnim_SetGloveSide(((PlateGroup *)p)->obj783C, x);
+    CatcherAnim_SetGloveHeight(((PlateGroup *)p)->obj783C, y);
+    CatcherAnim_Update(((PlateGroup *)p)->obj783C);
 }
 #pragma cplusplus reset
 
 /* Makes a good catcher give a signal before the pitch, by the side of the batter. */
 void PlateGroup_StartCatcherSign(void *arg0) {
     u8 *p = arg0;
-    if (CatcherAnim_GetMotion(p + 0x783C) == 4 || CatcherAnim_GetMotion(p + 0x783C) == 5) {
+    if (CatcherAnim_GetMotion(((PlateGroup *)p)->obj783C) == 4 || CatcherAnim_GetMotion(((PlateGroup *)p)->obj783C) == 5) {
         return;
     }
-    if (Model_GetSide(p + 0x3ED0) == 0) {
+    if (Model_GetSide(((PlateGroup *)p)->obj3ED0) == 0) {
         if (gMatch->leftBatter == 0) {
-            CatcherAnim_Start(p + 0x783C, 4);
+            CatcherAnim_Start(((PlateGroup *)p)->obj783C, 4);
         } else {
-            CatcherAnim_Start(p + 0x783C, 5);
+            CatcherAnim_Start(((PlateGroup *)p)->obj783C, 5);
         }
     } else {
         if (gMatch->leftBatter == 0) {
-            CatcherAnim_Start(p + 0x783C, 5);
+            CatcherAnim_Start(((PlateGroup *)p)->obj783C, 5);
         } else {
-            CatcherAnim_Start(p + 0x783C, 4);
+            CatcherAnim_Start(((PlateGroup *)p)->obj783C, 4);
         }
     }
-    CatcherAnim_Update(p + 0x783C);
+    CatcherAnim_Update(((PlateGroup *)p)->obj783C);
 }
 
 /* Makes the catcher encourage a pitcher who has not thrown yet, in one of two ways. */
 void PlateGroup_StartCatcherGreetA(u8 *arg0) {
-    if (CatcherAnim_GetMotion(arg0 + 0x783C) == 12) {
+    if (CatcherAnim_GetMotion(((PlateGroup *)arg0)->obj783C) == 12) {
         return;
     }
-    CatcherAnim_Start(arg0 + 0x783C, 12);
-    CatcherAnim_Update(arg0 + 0x783C);
+    CatcherAnim_Start(((PlateGroup *)arg0)->obj783C, 12);
+    CatcherAnim_Update(((PlateGroup *)arg0)->obj783C);
 }
 
 /* Makes the catcher encourage a pitcher who has not thrown yet, in the other way. */
 void PlateGroup_StartCatcherGreetB(u8 *arg0) {
-    if (CatcherAnim_GetMotion(arg0 + 0x783C) == 13) {
+    if (CatcherAnim_GetMotion(((PlateGroup *)arg0)->obj783C) == 13) {
         return;
     }
-    CatcherAnim_Start(arg0 + 0x783C, 13);
-    CatcherAnim_Update(arg0 + 0x783C);
+    CatcherAnim_Start(((PlateGroup *)arg0)->obj783C, 13);
+    CatcherAnim_Update(((PlateGroup *)arg0)->obj783C);
 }
 
 /* Makes the catcher calm a pitcher who has already given three walks. */
 void PlateGroup_StartCatcherCalm(u8 *arg0) {
-    if (CatcherAnim_GetMotion(arg0 + 0x783C) == 14) {
+    if (CatcherAnim_GetMotion(((PlateGroup *)arg0)->obj783C) == 14) {
         return;
     }
-    CatcherAnim_Start(arg0 + 0x783C, 14);
-    CatcherAnim_Update(arg0 + 0x783C);
+    CatcherAnim_Start(((PlateGroup *)arg0)->obj783C, 14);
+    CatcherAnim_Update(((PlateGroup *)arg0)->obj783C);
 }
 
 void fn_1_181084(u8 *arg0) {
@@ -2910,41 +2937,41 @@ void PlateGroup_StartCatcherLunge(void *arg0) {
     u8 *self = arg0;
     u8 *p;
 
-    if (CatcherAnim_GetMotion(self + 0x783C) == 0x10 || CatcherAnim_GetMotion(self + 0x783C) == 0x11
-        || CatcherAnim_GetMotion(self + 0x783C) == 0x12 || CatcherAnim_GetMotion(self + 0x783C) == 0x13) {
+    if (CatcherAnim_GetMotion(((PlateGroup *)self)->obj783C) == 0x10 || CatcherAnim_GetMotion(((PlateGroup *)self)->obj783C) == 0x11
+        || CatcherAnim_GetMotion(((PlateGroup *)self)->obj783C) == 0x12 || CatcherAnim_GetMotion(((PlateGroup *)self)->obj783C) == 0x13) {
         return;
     }
     p = gAtBat;
     if (*(f32 *)(p + 0x37750) > 0.0f) {
         if (*(f32 *)(p + 0x37754) > 0.0f) {
-            if (Model_GetSide(self + 0x3ED0) == 0) {
-                CatcherAnim_Start(self + 0x783C, 0x10);
+            if (Model_GetSide(((PlateGroup *)self)->obj3ED0) == 0) {
+                CatcherAnim_Start(((PlateGroup *)self)->obj783C, 0x10);
             } else {
-                CatcherAnim_Start(self + 0x783C, 0x11);
+                CatcherAnim_Start(((PlateGroup *)self)->obj783C, 0x11);
             }
         } else {
-            if (Model_GetSide(self + 0x3ED0) == 0) {
-                CatcherAnim_Start(self + 0x783C, 0x12);
+            if (Model_GetSide(((PlateGroup *)self)->obj3ED0) == 0) {
+                CatcherAnim_Start(((PlateGroup *)self)->obj783C, 0x12);
             } else {
-                CatcherAnim_Start(self + 0x783C, 0x13);
+                CatcherAnim_Start(((PlateGroup *)self)->obj783C, 0x13);
             }
         }
     } else {
         if (*(f32 *)(p + 0x37754) > 0.0f) {
-            if (Model_GetSide(self + 0x3ED0) == 0) {
-                CatcherAnim_Start(self + 0x783C, 0x11);
+            if (Model_GetSide(((PlateGroup *)self)->obj3ED0) == 0) {
+                CatcherAnim_Start(((PlateGroup *)self)->obj783C, 0x11);
             } else {
-                CatcherAnim_Start(self + 0x783C, 0x10);
+                CatcherAnim_Start(((PlateGroup *)self)->obj783C, 0x10);
             }
         } else {
-            if (Model_GetSide(self + 0x3ED0) == 0) {
-                CatcherAnim_Start(self + 0x783C, 0x13);
+            if (Model_GetSide(((PlateGroup *)self)->obj3ED0) == 0) {
+                CatcherAnim_Start(((PlateGroup *)self)->obj783C, 0x13);
             } else {
-                CatcherAnim_Start(self + 0x783C, 0x12);
+                CatcherAnim_Start(((PlateGroup *)self)->obj783C, 0x12);
             }
         }
     }
-    CatcherAnim_Update(self + 0x783C);
+    CatcherAnim_Update(((PlateGroup *)self)->obj783C);
 }
 
 extern f32 *Math_SetVec4(f32 *, f32, f32, f32);
@@ -2964,89 +2991,89 @@ void PlateGroup_StartCatcherBlock(void *arg0) {
     f32 v[4] __attribute__((aligned(16)));
     f32 buf[4] __attribute__((aligned(16)));
     f32 res[4] __attribute__((aligned(16)));
-    if (CatcherAnim_GetMotion(p + 0x783C) == 0x15 || CatcherAnim_GetMotion(p + 0x783C) == 0x16) {
+    if (CatcherAnim_GetMotion(((PlateGroup *)p)->obj783C) == 0x15 || CatcherAnim_GetMotion(((PlateGroup *)p)->obj783C) == 0x16) {
         return;
     }
-    if (*(s32 *)(p + 0x7900) == 1 || *(s32 *)(p + 0x7900) == 3) {
+    if (((PlateGroup *)p)->unk7900 == 1 || ((PlateGroup *)p)->unk7900 == 3) {
         Math_ClearVec4(v);
-        Model_GetBonePosition(buf, p + 0x3ED0, 6);
+        Model_GetBonePosition(buf, ((PlateGroup *)p)->obj3ED0, 6);
         Math_CopyVec4_F118(v, buf);
-        Model_SetPosition(p + 0x3ED0, Math_SetVec4(res, v[0], 0.0f, 20.53478f));
+        Model_SetPosition(((PlateGroup *)p)->obj3ED0, Math_SetVec4(res, v[0], 0.0f, 20.53478f));
     }
     if (*(f32 *)(gAtBat + 0x37750) > 0.0f) {
-        if (Model_GetSide(p + 0x3ED0) == 0) {
-            CatcherAnim_Start(p + 0x783C, 0x15);
+        if (Model_GetSide(((PlateGroup *)p)->obj3ED0) == 0) {
+            CatcherAnim_Start(((PlateGroup *)p)->obj783C, 0x15);
         } else {
-            CatcherAnim_Start(p + 0x783C, 0x16);
+            CatcherAnim_Start(((PlateGroup *)p)->obj783C, 0x16);
         }
     } else {
-        if (Model_GetSide(p + 0x3ED0) == 0) {
-            CatcherAnim_Start(p + 0x783C, 0x16);
+        if (Model_GetSide(((PlateGroup *)p)->obj3ED0) == 0) {
+            CatcherAnim_Start(((PlateGroup *)p)->obj783C, 0x16);
         } else {
-            CatcherAnim_Start(p + 0x783C, 0x15);
+            CatcherAnim_Start(((PlateGroup *)p)->obj783C, 0x15);
         }
     }
-    CatcherAnim_Update(p + 0x783C);
+    CatcherAnim_Update(((PlateGroup *)p)->obj783C);
 }
 /* The catcher's throw to a base, by the message of the play; left-handed catchers use the mirrored one. */
 void PlateGroup_StartCatcherThrow(u8 *p, s32 what) {
-    if (CatcherAnim_GetMotion(p + 0x783C) >= 0x17 && CatcherAnim_GetMotion(p + 0x783C) <= 0x1F) {
+    if (CatcherAnim_GetMotion(((PlateGroup *)p)->obj783C) >= 0x17 && CatcherAnim_GetMotion(((PlateGroup *)p)->obj783C) <= 0x1F) {
         return;
     }
     switch (what) {
     case 15:
-        if (Model_GetSide(p + 0x3ED0) == 0) {
-            CatcherAnim_Start(p + 0x783C, 0x17);
+        if (Model_GetSide(((PlateGroup *)p)->obj3ED0) == 0) {
+            CatcherAnim_Start(((PlateGroup *)p)->obj783C, 0x17);
         } else {
-            CatcherAnim_Start(p + 0x783C, 0x19);
+            CatcherAnim_Start(((PlateGroup *)p)->obj783C, 0x19);
         }
         break;
     case 16:
-        CatcherAnim_Start(p + 0x783C, 0x18);
+        CatcherAnim_Start(((PlateGroup *)p)->obj783C, 0x18);
         break;
     case 17:
-        if (Model_GetSide(p + 0x3ED0) == 0) {
-            CatcherAnim_Start(p + 0x783C, 0x19);
+        if (Model_GetSide(((PlateGroup *)p)->obj3ED0) == 0) {
+            CatcherAnim_Start(((PlateGroup *)p)->obj783C, 0x19);
         } else {
-            CatcherAnim_Start(p + 0x783C, 0x17);
+            CatcherAnim_Start(((PlateGroup *)p)->obj783C, 0x17);
         }
         break;
     case 18:
-        if (Model_GetSide(p + 0x3ED0) == 0) {
-            CatcherAnim_Start(p + 0x783C, 0x1A);
+        if (Model_GetSide(((PlateGroup *)p)->obj3ED0) == 0) {
+            CatcherAnim_Start(((PlateGroup *)p)->obj783C, 0x1A);
         } else {
-            CatcherAnim_Start(p + 0x783C, 0x1C);
+            CatcherAnim_Start(((PlateGroup *)p)->obj783C, 0x1C);
         }
         break;
     case 19:
-        CatcherAnim_Start(p + 0x783C, 0x1B);
+        CatcherAnim_Start(((PlateGroup *)p)->obj783C, 0x1B);
         break;
     case 20:
-        if (Model_GetSide(p + 0x3ED0) == 0) {
-            CatcherAnim_Start(p + 0x783C, 0x1C);
+        if (Model_GetSide(((PlateGroup *)p)->obj3ED0) == 0) {
+            CatcherAnim_Start(((PlateGroup *)p)->obj783C, 0x1C);
         } else {
-            CatcherAnim_Start(p + 0x783C, 0x1A);
+            CatcherAnim_Start(((PlateGroup *)p)->obj783C, 0x1A);
         }
         break;
     case 21:
-        if (Model_GetSide(p + 0x3ED0) == 0) {
-            CatcherAnim_Start(p + 0x783C, 0x1D);
+        if (Model_GetSide(((PlateGroup *)p)->obj3ED0) == 0) {
+            CatcherAnim_Start(((PlateGroup *)p)->obj783C, 0x1D);
         } else {
-            CatcherAnim_Start(p + 0x783C, 0x1F);
+            CatcherAnim_Start(((PlateGroup *)p)->obj783C, 0x1F);
         }
         break;
     case 22:
-        CatcherAnim_Start(p + 0x783C, 0x1E);
+        CatcherAnim_Start(((PlateGroup *)p)->obj783C, 0x1E);
         break;
     case 23:
-        if (Model_GetSide(p + 0x3ED0) == 0) {
-            CatcherAnim_Start(p + 0x783C, 0x1F);
+        if (Model_GetSide(((PlateGroup *)p)->obj3ED0) == 0) {
+            CatcherAnim_Start(((PlateGroup *)p)->obj783C, 0x1F);
         } else {
-            CatcherAnim_Start(p + 0x783C, 0x1D);
+            CatcherAnim_Start(((PlateGroup *)p)->obj783C, 0x1D);
         }
         break;
     }
-    CatcherAnim_Update(p + 0x783C);
+    CatcherAnim_Update(((PlateGroup *)p)->obj783C);
 }
 extern u8 **lbl_1_bss_12068;
 /* Which celebration the batter does after a home run, by the inning, the score and the runners. */
@@ -3233,7 +3260,7 @@ s32 PlateGroup_PickWindupKind(void *arg0) {
     u32 kind = PitchingForm_GetFlags(PitchingForm_GetNumber(MotionFiles_GetPitchingForm(MotionFiles_Get(), 0))) & 0xF0;
     s32 pick = 0;
     if (kind != 0x10 && kind != 0x20) {
-        *(s32 *)(p + 0x791C) = 0;
+        ((PlateGroup *)p)->unk791C = 0;
         return 0;
     }
     switch (PitchingForm_GetNumber(MotionFiles_GetPitchingForm(MotionFiles_Get(), 0))) {
@@ -3275,7 +3302,7 @@ s32 PlateGroup_PickWindupKind(void *arg0) {
         }
         break;
     }
-    *(s32 *)(p + 0x791C) = pick;
+    ((PlateGroup *)p)->unk791C = pick;
     return pick;
 }
 /* from text_00181CE0 */

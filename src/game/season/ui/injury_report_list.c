@@ -52,6 +52,10 @@ public:
     virtual void vf3C();
     virtual void vf40(void *);
 };
+typedef struct StandingsHelpPrompt {
+    /* 0000 */ u8 pad0[0x160];
+    /* 0160 */ void *unk160;
+} StandingsHelpPrompt;
 /* Prepares the navigation prompt for the standings heading. */
 extern "C" void *StandingsHelpPrompt_Create(void *arg0) {
     SeasonHelpArrows_Create(arg0);
@@ -63,13 +67,13 @@ extern "C" void *StandingsHelpPrompt_Create(void *arg0) {
 /* Cleans up the standings heading’s navigation prompt. */
 extern "C" void *StandingsHelpPrompt_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Obj573E14 *obj = M2C_FIELD(arg0, Obj573E14 **, 0x160);
+        Obj573E14 *obj = ((Obj573E14 *)((StandingsHelpPrompt *)arg0)->unk160);
         *(void **)arg0 = ((unsigned char *)lbl_1_data_14A9C0);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            M2C_FIELD(arg0, void **, 0x160) = 0;
+            ((StandingsHelpPrompt *)arg0)->unk160 = 0;
         }
         SeasonHelpArrows_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -82,25 +86,25 @@ extern "C" void StandingsHelpPrompt_Build(void *arg0) {
     void *p;
     Pane_SetRoot(arg0, 0);
     p = StretchBar_New(arg0);
-    M2C_FIELD(arg0, void **, 0x160) = p;
+    ((StandingsHelpPrompt *)arg0)->unk160 = p;
     Pane_SetRoot(p, 0);
-    StretchBar_SetAxis(M2C_FIELD(arg0, void **, 0x160), 0);
-    StretchBar_LoadPictures(M2C_FIELD(arg0, void **, 0x160), FILE_record_rect, lbl_1_data_14A9B0[0],
+    StretchBar_SetAxis(((StandingsHelpPrompt *)arg0)->unk160, 0);
+    StretchBar_LoadPictures(((StandingsHelpPrompt *)arg0)->unk160, FILE_record_rect, lbl_1_data_14A9B0[0],
         lbl_1_data_14A9B0[1], lbl_1_data_14A9B0[2]);
-    M2C_FIELD(arg0, Obj573EAC **, 0x160)->vf10(0);
+    ((Obj573EAC *)((StandingsHelpPrompt *)arg0)->unk160)->vf10(0);
     SeasonHelp_SetControllerButton(arg0);
 }
 
 /* Shows or hides the navigation prompt. */
 extern "C" void StandingsHelpPrompt_SetPromptVisible(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, Obj573F3C **, 0x160)->vf10();
+    ((Obj573F3C *)((StandingsHelpPrompt *)arg0)->unk160)->vf10();
 }
 #pragma cplusplus reset
 
 /* Updates the navigation prompt in the standings heading. */
 void StandingsHelpPrompt_UpdatePrompt(void *arg0) {
     extern void StretchBar_SetWidth(void *);
-    StretchBar_SetWidth(M2C_FIELD(arg0, void **, 0x160));
+    StretchBar_SetWidth(((StandingsHelpPrompt *)arg0)->unk160);
 }
 
 /* Installs the shared match action table used by two derived objects. */

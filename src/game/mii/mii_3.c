@@ -171,24 +171,40 @@ __declspec(noinline) u16 fn_1_DB668(u16 key) {
     return value;
 }
 
+typedef struct MiiSlot {
+    /* 0000 */ void * *unk0;
+    /* 0004 */ s32 unk4;
+    /* 0008 */ u8 obj8[0x88];
+    /* 0090 */ s32 unk90;
+    /* 0094 */ s32 unk94;
+    /* 0098 */ u16 unk98;
+    /* 009A */ u8 pad9A[0x2];
+    /* 009C */ s32 unk9C;
+    /* 00A0 */ s32 unkA0;
+    /* 00A4 */ void *unkA4;
+    /* 00A8 */ void *unkA8;
+    /* 00AC */ u8 objAC[0x3C];
+    /* 00E8 */ u8 objE8[0x28];
+    /* 0110 */ u8 unk110;
+} MiiSlot;
 /* Prepares an empty place for a Mii. */
 u8 *MiiSlot_Create(u8 *arg0) {
-    *(void ***)(arg0 + 0x0) = lbl_1_data_15B78;
-    *(s32 *)(arg0 + 0x4) = 0;
-    *(s32 *)(arg0 + 0x94) = 0;
-    *(u16 *)(arg0 + 0x98) = 0;
-    *(s32 *)(arg0 + 0xA0) = 0;
-    *(s32 *)(arg0 + 0xA4) = 0;
-    *(s32 *)(arg0 + 0xA8) = 0;
-    PaletteCopy_Init(arg0 + 0xE8);
-    *(u8 *)(arg0 + 0x110) = 0;
+    ((MiiSlot *)arg0)->unk0 = lbl_1_data_15B78;
+    ((MiiSlot *)arg0)->unk4 = 0;
+    ((MiiSlot *)arg0)->unk94 = 0;
+    ((MiiSlot *)arg0)->unk98 = 0;
+    ((MiiSlot *)arg0)->unkA0 = 0;
+    *(s32 *)((u8 *)&((MiiSlot *)arg0)->unkA4) = 0;
+    *(s32 *)((u8 *)&((MiiSlot *)arg0)->unkA8) = 0;
+    PaletteCopy_Init(((MiiSlot *)arg0)->objE8);
+    ((MiiSlot *)arg0)->unk110 = 0;
     return arg0;
 }
 
 /* Puts away a place for a Mii. */
 void *MiiSlot_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        PaletteCopy_Destroy((char *)arg0 + 0xE8, -1);
+        PaletteCopy_Destroy(((MiiSlot *)arg0)->objE8, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -197,7 +213,7 @@ void *MiiSlot_Destroy(void *arg0, int arg1) {
 }
 
 /* Tells whether the Mii of a place has its head and its picture made. */
-s32 MiiSlot_IsReady(void *p) { return *(s32 *)((u8 *)p + 4) == 2; }
+s32 MiiSlot_IsReady(void *p) { return ((MiiSlot *)p)->unk4 == 2; }
 
 #pragma use_lmw_stmw reset
 
@@ -225,8 +241,8 @@ __declspec(noinline) u16 fn_1_DB7A0(void *p) { return 0x8000; }
 
 /* Gives the colours of a Mii, if they are made. */
 s32 MiiSlot_GetColors(void *arg0) {
-    if (*((u8 *)arg0 + 0x110) != 0) {
-        return PaletteCopy_GetPalette((s32)((u8 *)arg0 + 0xE8));
+    if (*((u8 *)&((MiiSlot *)arg0)->unk110) != 0) {
+        return PaletteCopy_GetPalette((s32)(((MiiSlot *)arg0)->objE8));
     }
     return 0;
 }
@@ -336,11 +352,11 @@ extern s32 RFLGetModelBufferSize(s32, s32);
 #pragma scheduling reset
 /* Gets the memory for the head and the picture of a Mii. */
 s32 MiiSlot_CreateMemory(void *arg0, s32 arg1, s32 arg2) {
-    *(s32 *)((char *)arg0 + 0x9C) = arg1;
-    *(s32 *)((char *)arg0 + 0xA0) = arg2;
-    *(void **)((char *)arg0 + 0xA4) = Heap_Alloc(gMem2Heap, RFLGetModelBufferSize(arg1, arg2), 0x20);
-    *(void **)((char *)arg0 + 0xA8) = Heap_Alloc(gMem2Heap, 0x8000, 0x20);
-    PaletteCopy_Load((char *)arg0 + 0xE8, FileData_LoadPalette(FILE_PWM_mii, 0x400002A0));
+    ((MiiSlot *)arg0)->unk9C = arg1;
+    ((MiiSlot *)arg0)->unkA0 = arg2;
+    ((MiiSlot *)arg0)->unkA4 = Heap_Alloc(gMem2Heap, RFLGetModelBufferSize(arg1, arg2), 0x20);
+    ((MiiSlot *)arg0)->unkA8 = Heap_Alloc(gMem2Heap, 0x8000, 0x20);
+    PaletteCopy_Load(((MiiSlot *)arg0)->objE8, FileData_LoadPalette(FILE_PWM_mii, 0x400002A0));
     return 1;
 }
 #pragma scheduling off
@@ -349,22 +365,22 @@ extern s32 RFLInitCharModel(void *, s32, s32, s32, s32, s32, s32);
 #pragma scheduling 750
 /* Frees the head and the picture of a Mii. */
 void MiiSlot_FreeMemory(u8 *arg0) {
-    if (*(void **)(arg0 + 0xa4) != 0) {
-        Memory_Free(*(void **)(arg0 + 0xa4));
-        *(void **)(arg0 + 0xa4) = 0;
+    if (((MiiSlot *)arg0)->unkA4 != 0) {
+        Memory_Free(((MiiSlot *)arg0)->unkA4);
+        ((MiiSlot *)arg0)->unkA4 = 0;
     }
-    if (*(void **)(arg0 + 0xa8) != 0) {
-        Memory_Free(*(void **)(arg0 + 0xa8));
-        *(void **)(arg0 + 0xa8) = 0;
+    if (((MiiSlot *)arg0)->unkA8 != 0) {
+        Memory_Free(((MiiSlot *)arg0)->unkA8);
+        ((MiiSlot *)arg0)->unkA8 = 0;
     }
-    PaletteCopy_Free(arg0 + 0xe8);
-    *(u8 *)(arg0 + 0x110) = 0;
+    PaletteCopy_Free(((MiiSlot *)arg0)->objE8);
+    ((MiiSlot *)arg0)->unk110 = 0;
 }
 #pragma scheduling reset
 
 /* Makes the head of a Mii with the console's library. */
 s32 MiiSlot_MakeHead(u8 *arg0) {
-    return RFLInitCharModel(arg0 + 8, *(s32 *)(arg0 + 0x90), *(s32 *)(arg0 + 0x94), *(u16 *)(arg0 + 0x98), *(s32 *)(arg0 + 0xa4), *(s32 *)(arg0 + 0x9c), *(s32 *)(arg0 + 0xa0)) == 0;
+    return RFLInitCharModel(((MiiSlot *)arg0)->obj8, ((MiiSlot *)arg0)->unk90, ((MiiSlot *)arg0)->unk94, ((MiiSlot *)arg0)->unk98, *(s32 *)((u8 *)&((MiiSlot *)arg0)->unkA4), ((MiiSlot *)arg0)->unk9C, ((MiiSlot *)arg0)->unkA0) == 0;
 }
 
 
@@ -385,12 +401,12 @@ s32 MiiSlot_MakeIcon(u8 *arg0) {
     DB954Args args;
 
     DB954ArgsInit(&args, 0x80, 0x80);
-    return RFLMakeIcon(*(s32 *)(arg0 + 0xa8), *(s32 *)(arg0 + 0x90), *(s32 *)(arg0 + 0x94), *(u16 *)(arg0 + 0x98), 0, &args) == 0;
+    return RFLMakeIcon(*(s32 *)((u8 *)&((MiiSlot *)arg0)->unkA8), ((MiiSlot *)arg0)->unk90, ((MiiSlot *)arg0)->unk94, ((MiiSlot *)arg0)->unk98, 0, &args) == 0;
 }
 #pragma scheduling reset
 /* Reads the name, birthday and other data of a Mii. */
 s32 MiiSlot_ReadInfo(u8 *arg0) {
-    return RFLGetAdditionalInfo(arg0 + 0xac, *(s32 *)(arg0 + 0x90), *(s32 *)(arg0 + 0x94), *(u16 *)(arg0 + 0x98)) == 0;
+    return RFLGetAdditionalInfo(((MiiSlot *)arg0)->objAC, ((MiiSlot *)arg0)->unk90, ((MiiSlot *)arg0)->unk94, ((MiiSlot *)arg0)->unk98) == 0;
 }
 
 #pragma scheduling on
@@ -405,7 +421,7 @@ void MiiSlot_MakeColors(void *p) {
         PaletteCopy_SetColor(arg0 + 0xe8, i, (u8 *)&col);
     }
     col.r >>= 1; col.g >>= 1; col.b >>= 1;
-    PaletteCopy_SetColor(arg0 + 0xe8, 0xd0, (u8 *)&col);
+    PaletteCopy_SetColor(((MiiSlot *)arg0)->objE8, 0xd0, (u8 *)&col);
     arg0[0x110] = 1;
 }
 #pragma scheduling reset

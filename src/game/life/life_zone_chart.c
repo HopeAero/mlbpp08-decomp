@@ -20,7 +20,14 @@ typedef struct LifeZoneChart {
     /* 03C */ u8 unk3C;
     u8 pad3D[0x3];
     /* 040 */ s32 unk40;
-    u8 pad44[0x25C];
+    /* 0044 */ u8 pad44[0xC];
+    /* 0050 */ u8 obj50[0xE0];
+    /* 0130 */ void *unk130;
+    /* 0134 */ void *unk134;
+    /* 0138 */ u8 obj138[0x24];
+    /* 015C */ u8 obj15C[0x34];
+    /* 0190 */ u8 obj190[0x4];
+    /* 0194 */ u8 pad194[0x10C];
 } LifeZoneChart;
 extern void Window_SetImmediateDraw(void *, s32);
 extern void Window_AddText(void *, s32, u32, s32, u32);
@@ -715,18 +722,18 @@ void *LifeZoneChart_Create(void *arg0) {
     s32 i;
     UpdateTask_Create(arg0);
     *(void **)p = ((u8 *)lbl_1_data_132470);
-    *(s32 *)(p + 0x38) = 0;
-    *(u8 *)(p + 0x3C) = 0;
-    *(s32 *)(p + 0x40) = 0;
-    Pane_Create(p + 0x50);
-    *(s32 *)(p + 0x130) = 0;
-    *(s32 *)(p + 0x134) = 0;
-    Picture_Create(p + 0x190);
+    *(s32 *)((u8 *)&((LifeZoneChart *)p)->unk38) = 0;
+    ((LifeZoneChart *)p)->unk3C = 0;
+    ((LifeZoneChart *)p)->unk40 = 0;
+    Pane_Create(((LifeZoneChart *)p)->obj50);
+    *(s32 *)((u8 *)&((LifeZoneChart *)p)->unk130) = 0;
+    *(s32 *)((u8 *)&((LifeZoneChart *)p)->unk134) = 0;
+    Picture_Create(((LifeZoneChart *)p)->obj190);
     for (i = 0; i < 9; i++) {
-        ((s32 *)(p + 0x138))[i] = 0;
+        ((s32 *)(((LifeZoneChart *)p)->obj138))[i] = 0;
     }
     for (i = 0; i < 2; i++) {
-        ((s32 *)(p + 0x15C))[i] = 0;
+        ((s32 *)(((LifeZoneChart *)p)->obj15C))[i] = 0;
     }
     return arg0;
 }
@@ -737,16 +744,16 @@ extern "C" void *LifeZoneChart_Destroy(void *arg0, s32 arg1) {
     s32 off;
     s32 i;
     if (arg0 != 0) {
-        VObjDel44E4D4 *obj = *(VObjDel44E4D4 **)(self + 0x130);
+        VObjDel44E4D4 *obj = ((VObjDel44E4D4 *)((LifeZoneChart *)self)->unk130);
         *(void **)self = ((u8 *)lbl_1_data_132470);
         if (obj != 0) {
             delete obj;
-            *(VObjDel44E4D4 **)(self + 0x130) = 0;
+            *(VObjDel44E4D4 **)((u8 *)&((LifeZoneChart *)self)->unk130) = 0;
         }
-        obj = *(VObjDel44E4D4 **)(self + 0x134);
+        obj = ((VObjDel44E4D4 *)((LifeZoneChart *)self)->unk134);
         if (obj != 0) {
             delete obj;
-            *(VObjDel44E4D4 **)(self + 0x134) = 0;
+            *(VObjDel44E4D4 **)((u8 *)&((LifeZoneChart *)self)->unk134) = 0;
         }
         for (i = 0, off = 0; i < 9; i++, off += 4) {
             obj = *(VObjDel44E4D4 **)(self + off + 0x138);
@@ -762,8 +769,8 @@ extern "C" void *LifeZoneChart_Destroy(void *arg0, s32 arg1) {
                 *(VObjDel44E4D4 **)(self + (u32)off + 0x15C) = 0;
             }
         }
-        Picture_Destroy(self + 0x190, -1);
-        Pane_Destroy(self + 0x50, -1);
+        Picture_Destroy(((LifeZoneChart *)self)->obj190, -1);
+        Pane_Destroy(((LifeZoneChart *)self)->obj50, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -900,7 +907,7 @@ extern "C" void LifeZoneChart_ShowSide(void *arg0, s32 side) {
 #pragma opt_propagation reset
 
 void LifeZoneChart_SetPos(void *arg0, void *arg1) {
-    Pane_SetPos((u8 *)arg0 + 0x50);
+    Pane_SetPos(((LifeZoneChart *)arg0)->obj50);
 }
 
 void LifeAgent_GetName(int arg0) {

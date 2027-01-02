@@ -2822,6 +2822,11 @@ void HitForecast_ResolveBunt(void) {
 
 #define G (*(u8 **)gAtBat)
 #define E (((E745C90 *)(gMatch + 0x19FA0))[num])
+typedef struct HitForecast {
+    /* 0000 */ u8 pad0[0x1];
+    /* 0001 */ u8 obj1[0x6E];
+    /* 006F */ u8 obj6F[0x4];
+} HitForecast;
 /* In quick play, rolls whether the fielder of the play makes an error, and writes it down. */
 void HitForecast_RollError(s32 num) {
     s32 next;
@@ -2831,7 +2836,7 @@ void HitForecast_RollError(s32 num) {
     if (Match_IsRealMatch() != 0 && Match_IsExhibitionMode() == 0 && G[0x375C7] != 0 && ((MatchState *)gMatch)->unk26 != 0) {
         t = 0x10 - (u8)((s32 (*)(void *))Player_GetErrorResistance)(E.player);
         if ((u8)((s32 (*)(void *))Player_GetErrorResistance)(E.player) < 4) t <<= 1;
-        next = num + 1;
+        next = (s32)((HitForecast *)num)->obj1;
         v = ((s32 (*)(void *, u8))Player_GetPositionFit)(E.player, next);
         if (v == 1) t += 0xC;
         else if (v == 2) t += 0x78;
@@ -2854,7 +2859,7 @@ void HitForecast_RollError(s32 num) {
             break;
         }
         if (Rand_Range(kind) < t) {
-            *(s16 *)(G + 0x375BA) = num + 0x6F;
+            *(s16 *)(G + 0x375BA) = (s32)((HitForecast *)num)->obj6F;
             Stats_AddOne(E.name + 0x1A);
             Stats_AddOne(lbl_1_bss_12068[1] + ((MatchState *)gMatch)->inning + 0x830);
             Stats_AddOne(lbl_1_bss_12068[1] + 0x805);

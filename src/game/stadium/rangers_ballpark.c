@@ -302,18 +302,40 @@ s32 RangersBallpark_Open(s32 arg0, s32 arg1, s32 arg2) {
     return result;
 }
 
+typedef struct RangersBallpark {
+    /* 0000 */ u8 pad0[0x40];
+    /* 0040 */ u8 obj40[0x284];
+    /* 02C4 */ s32 unk2C4;
+    /* 02C8 */ u8 pad2C8[0x14];
+    /* 02DC */ void *unk2DC;
+    /* 02E0 */ u8 pad2E0[0x2E4];
+    /* 05C4 */ s32 unk5C4;
+    /* 05C8 */ void *unk5C8;
+    /* 05CC */ u8 pad5CC[0x10];
+    /* 05DC */ s32 unk5DC;
+    /* 05E0 */ u8 pad5E0[0xCC];
+    /* 06AC */ void *unk6AC;
+    /* 06B0 */ u8 pad6B0[0x20];
+    /* 06D0 */ u8 obj6D0[0x28];
+    /* 06F8 */ u32 unk6F8;
+    /* 06FC */ u8 pad6FC[0x80];
+    /* 077C */ u8 unk77C;
+    /* 077D */ u8 pad77D[0xBF];
+    /* 083C */ void *unk83C;
+    /* 0840 */ u8 unk840;
+} RangersBallpark;
 /* Asks for the files of Rangers Ballpark (Texas), with the ones of the fireworks. */
 void RangersBallpark_RequestFiles(void *arg0) {
     Stadium_RequestFiles(arg0);
-    FileList_AddFile(M2C_FIELD(arg0, void **, 0x5C8), FILE_stadium_hanabi);
+    FileList_AddFile(((RangersBallpark *)arg0)->unk5C8, FILE_stadium_hanabi);
 }
 
 /* Prepares Rangers Ballpark (Texas) once its files are loaded: one more solid surface, 22. The mesh of this stadium has
    none; the only one of the disc is in front of the left wall of Fenway Park (docs/stadiums.md). */
 void RangersBallpark_Build(void *arg0) {
     Stadium_Build(arg0);
-    if (M2C_FIELD(arg0, s32 *, 0x5C4) == 7) return;
-    M2C_FIELD(arg0, u32 *, 0x6F8) |= 0x400000;
+    if (((RangersBallpark *)arg0)->unk5C4 == 7) return;
+    ((RangersBallpark *)arg0)->unk6F8 |= 0x400000;
 }
 
 /* Changes the wind of Rangers Ballpark (Texas): it always blows the same way and only its strength changes. */
@@ -349,9 +371,9 @@ extern "C" void RangersBallpark_RunHomeRunShow(VC702330 *self, s32 arg1) {
             if (self->v6C() == 7) {
                 f32 a[4] __attribute__((aligned(16)));
                 f32 b[4] __attribute__((aligned(16)));
-                M2C_FIELD(self, u8 *, 0x840) = 1;
+                ((RangersBallpark *)self)->unk840 = 1;
                 *(Vec3u_6F61B0 *)((u8 *)self + 0xFC) = *(Vec3u_6F61B0 *)lbl_1_data_167368;
-                M2C_FIELD(self, s32 *, 0x83C) = Fireworks_Open((s32)self, M2C_FIELD(self, s32 *, 0x5DC), (s32)Scene_GetCamera(M2C_FIELD(self, void **, 0x2DC), 0));
+                M2C_FIELD(self, s32 *, 0x83C) = Fireworks_Open((s32)self, ((RangersBallpark *)self)->unk5DC, (s32)Scene_GetCamera(((RangersBallpark *)self)->unk2DC, 0));
                 a[0] = 0.0f;
                 a[1] = 550.0f;
                 a[2] = -1900.0f;
@@ -360,21 +382,21 @@ extern "C" void RangersBallpark_RunHomeRunShow(VC702330 *self, s32 arg1) {
                 b[1] = 100.0f;
                 b[2] = 0.0f;
                 b[3] = 1.0f;
-                Fireworks_SetArea(M2C_FIELD(self, void **, 0x83C), a, b);
-                Fireworks_SetSize(M2C_FIELD(self, void **, 0x83C), 1.0f, 0.2f);
-                Fireworks_SetPace(M2C_FIELD(self, void **, 0x83C), 10, 30);
-                Fireworks_SetOn(M2C_FIELD(self, u8 **, 0x83C), 1);
+                Fireworks_SetArea(((RangersBallpark *)self)->unk83C, a, b);
+                Fireworks_SetSize(((RangersBallpark *)self)->unk83C, 1.0f, 0.2f);
+                Fireworks_SetPace(((RangersBallpark *)self)->unk83C, 10, 30);
+                Fireworks_SetOn(((u8 *)((RangersBallpark *)self)->unk83C), 1);
             }
         } else if (arg1 == 2) {
-            if (M2C_FIELD(self, u8 *, 0x840) != 0) {
+            if (((RangersBallpark *)self)->unk840 != 0) {
                 *(Vec3u_6F61B0 *)((u8 *)self + 0xFC) = *(Vec3u_6F61B0 *)__ptmf_null;
-                M2C_FIELD(self, u8 *, 0x840) = 0;
-                if (M2C_FIELD(self, void **, 0x83C) != 0) {
-                    Task_Kill(M2C_FIELD(self, void **, 0x83C));
-                    M2C_FIELD(self, void **, 0x83C) = 0;
+                ((RangersBallpark *)self)->unk840 = 0;
+                if (((RangersBallpark *)self)->unk83C != 0) {
+                    Task_Kill(((RangersBallpark *)self)->unk83C);
+                    ((RangersBallpark *)self)->unk83C = 0;
                 }
             }
-            StadiumMesh_ClearSpecialHit((u8 *)self + 0x6D0);
+            StadiumMesh_ClearSpecialHit(((RangersBallpark *)self)->obj6D0);
         }
     }
 }
@@ -383,11 +405,11 @@ extern "C" void RangersBallpark_RunHomeRunShow(VC702330 *self, s32 arg1) {
 /* Tells whether the home run just hit gets the show of Rangers Ballpark (Texas): fireworks. */
 s32 RangersBallpark_GetHomeRunShow(void *arg0) {
     void *p;
-    if (M2C_FIELD(arg0, u8 *, 0x77C) != 0) {
+    if (((RangersBallpark *)arg0)->unk77C != 0) {
         return 2;
     }
     if (Stadium_IsHomeTeamBatting(arg0) != 0 && gMatch->homePark == 0xE) {
-        p = M2C_FIELD(arg0, void **, 0x6AC);
+        p = ((RangersBallpark *)arg0)->unk6AC;
         if (p == 0 || M2C_FIELD(p, u8 *, 0x3CC) == 0) {
             return 7;
         }
@@ -398,35 +420,35 @@ s32 RangersBallpark_GetHomeRunShow(void *arg0) {
 /* After a home run in Rangers Ballpark (Texas), points the camera at its show before following the batter. */
 void RangersBallpark_StartHomeRunCamera(void *arg0, s32 arg1) {
     f32 v[4] __attribute__((aligned(16)));
-    if (M2C_FIELD(arg0, u8 *, 0x840) != 0) {
+    if (((RangersBallpark *)arg0)->unk840 != 0) {
         f32 k;
-        PlayCamera_UsePlace((u8 *)arg0 + 0x40, 0xC);
+        PlayCamera_UsePlace(((RangersBallpark *)arg0)->obj40, 0xC);
         v[0] = 0.0f;
         v[1] = 500.0f;
         v[2] = -1900.0f;
         v[3] = 1.0f;
-        M2C_FIELD(arg0, s32 *, 0x2C4) = 0xFA;
+        ((RangersBallpark *)arg0)->unk2C4 = 0xFA;
         ((FieldPlay *)gField)->cameraToX = v[0] / 10.26739f;
         ((FieldPlay *)gField)->cameraToZ = v[2] / 10.26739f;
         ((FieldPlay *)gField)->cameraToY = v[1] / 10.26739f;
         k = 15.5f;
-        ((FieldPlay *)gField)->unk6C = 165.811f * k / PlayCamera_GetDistance((u8 *)arg0 + 0x40);
+        ((FieldPlay *)gField)->unk6C = 165.811f * k / PlayCamera_GetDistance(((RangersBallpark *)arg0)->obj40);
         *(Vec3u_6F61B0 *)((u8 *)arg0 + 0xFC) = *(Vec3u_6F61B0 *)lbl_1_data_167374;
     } else {
-        PlayCamera_StartHomeRunTrot((u8 *)arg0 + 0x40);
+        PlayCamera_StartHomeRunTrot(((RangersBallpark *)arg0)->obj40);
     }
 }
 
 /* Keeps the camera on the show of Rangers Ballpark (Texas) for some seconds and then goes on to the batter. */
 void RangersBallpark_UpdateHomeRunCamera(void *arg0, s32 arg1) {
     f32 v[4] __attribute__((aligned(16)));
-    if (M2C_FIELD(arg0, u8 *, 0x840) == 0) {
-        PlayCamera_UpdateHomeRunTrot((u8 *)arg0 + 0x40);
-    } else if (PlayCamera_TryCutGameEndingTrot((u8 *)arg0 + 0x40) == 0) {
-        if (M2C_FIELD(arg0, s32 *, 0x2C4) > 0) {
+    if (((RangersBallpark *)arg0)->unk840 == 0) {
+        PlayCamera_UpdateHomeRunTrot(((RangersBallpark *)arg0)->obj40);
+    } else if (PlayCamera_TryCutGameEndingTrot(((RangersBallpark *)arg0)->obj40) == 0) {
+        if (((RangersBallpark *)arg0)->unk2C4 > 0) {
             f32 k;
-            M2C_FIELD(arg0, s32 *, 0x2C4) -= 1;
-            PlayCamera_Approach((u8 *)arg0 + 0x40, 0.1f);
+            ((RangersBallpark *)arg0)->unk2C4 -= 1;
+            PlayCamera_Approach(((RangersBallpark *)arg0)->obj40, 0.1f);
             v[0] = 0.0f;
             v[1] = 500.0f;
             v[2] = -1900.0f;
@@ -435,9 +457,9 @@ void RangersBallpark_UpdateHomeRunCamera(void *arg0, s32 arg1) {
             ((FieldPlay *)gField)->cameraToZ = v[2] / 10.26739f;
             ((FieldPlay *)gField)->cameraToY = v[1] / 10.26739f;
             k = 15.5f;
-            ((FieldPlay *)gField)->unk6C = 165.811f * k / PlayCamera_GetDistance((u8 *)arg0 + 0x40);
-        } else if (M2C_FIELD(arg0, s32 *, 0x2C4) == 0) {
-            PlayCamera_StartHomeRunThirdBase((u8 *)arg0 + 0x40);
+            ((FieldPlay *)gField)->unk6C = 165.811f * k / PlayCamera_GetDistance(((RangersBallpark *)arg0)->obj40);
+        } else if (((RangersBallpark *)arg0)->unk2C4 == 0) {
+            PlayCamera_StartHomeRunThirdBase(((RangersBallpark *)arg0)->obj40);
         }
     }
 }

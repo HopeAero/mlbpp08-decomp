@@ -32,7 +32,10 @@
 
 /* Life Batting Stats Menu: 0x3120 bytes. */
 typedef struct LifeBattingStatsMenu {
-    u8 pad0[0x3080];
+    /* 0000 */ u8 pad0[0x2BA0];
+    /* 2BA0 */ u8 obj2BA0[0xE0];
+    /* 2C80 */ u8 obj2C80[0x300];
+    /* 2F80 */ u8 obj2F80[0x100];
     /* 3080 */ void *unk3080;
     /* 3084 */ void *unk3084;
     u8 pad3088[0x8];
@@ -42,7 +45,9 @@ typedef struct LifeBattingStatsMenu {
     /* 30A0 */ f32 unk30A0;
     u8 pad30A4[0xC];
     /* 30B0 */ u8 unk30B0;
-    u8 pad30B1[0x6F];
+    /* 30B1 */ u8 pad30B1[0x3];
+    /* 30B4 */ u8 obj30B4[0x4];
+    /* 30B8 */ u8 pad30B8[0x68];
 } LifeBattingStatsMenu;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
@@ -120,25 +125,25 @@ extern void SeasonScreen_UpdateHelpOverlay(void *);
 void *LifeBattingStatsMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_135508);
-    Pane_Create((u8 *)arg0 + 0x2BA0);
-    __construct_array((u8 *)arg0 + 0x2C80, Picture_Create, Picture_Destroy, 0x100, 3);
-    Picture_Create((u8 *)arg0 + 0x2F80);
-    *(s32 *)((u8 *)arg0 + 0x3080) = 0;
-    *(s32 *)((u8 *)arg0 + 0x3084) = 0;
-    Math_ClearVec4((u8 *)arg0 + 0x3090);
-    Math_ClearVec4((u8 *)arg0 + 0x30A0);
-    *(u8 *)((u8 *)arg0 + 0x30B0) = 0;
-    ListCursor_Create((u8 *)arg0 + 0x30B4);
+    Pane_Create(((LifeBattingStatsMenu *)arg0)->obj2BA0);
+    __construct_array(((LifeBattingStatsMenu *)arg0)->obj2C80, Picture_Create, Picture_Destroy, 0x100, 3);
+    Picture_Create(((LifeBattingStatsMenu *)arg0)->obj2F80);
+    *(s32 *)((u8 *)&((LifeBattingStatsMenu *)arg0)->unk3080) = 0;
+    *(s32 *)((u8 *)&((LifeBattingStatsMenu *)arg0)->unk3084) = 0;
+    Math_ClearVec4((u8 *)&((LifeBattingStatsMenu *)arg0)->unk3090);
+    Math_ClearVec4((u8 *)&((LifeBattingStatsMenu *)arg0)->unk30A0);
+    ((LifeBattingStatsMenu *)arg0)->unk30B0 = 0;
+    ListCursor_Create(((LifeBattingStatsMenu *)arg0)->obj30B4);
     return arg0;
 }
 
 /* Deletes the screen of batting statistics. */
 void *LifeBattingStatsMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        ListCursor_Destroy((u8 *)arg0 + 0x30B4, -1);
-        Picture_Destroy((u8 *)arg0 + 0x2F80, -1);
-        __destroy_arr((u8 *)arg0 + 0x2C80, Picture_Destroy, 0x100, 3);
-        Pane_Destroy((u8 *)arg0 + 0x2BA0, -1);
+        ListCursor_Destroy(((LifeBattingStatsMenu *)arg0)->obj30B4, -1);
+        Picture_Destroy(((LifeBattingStatsMenu *)arg0)->obj2F80, -1);
+        __destroy_arr(((LifeBattingStatsMenu *)arg0)->obj2C80, Picture_Destroy, 0x100, 3);
+        Pane_Destroy(((LifeBattingStatsMenu *)arg0)->obj2BA0, -1);
         SeasonScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -148,9 +153,9 @@ void *LifeBattingStatsMenu_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus on
 /* Frees everything the screen of batting statistics built. */
 extern "C" void LifeBattingStatsMenu_Release(u8 *arg0) {
-    if (*(Obj425D24 **)(arg0 + 0x3084) != 0) {
-        delete *(Obj425D24 **)(arg0 + 0x3084);
-        *(Obj425D24 **)(arg0 + 0x3084) = 0;
+    if (((Obj425D24 *)((LifeBattingStatsMenu *)arg0)->unk3084) != 0) {
+        delete ((Obj425D24 *)((LifeBattingStatsMenu *)arg0)->unk3084);
+        *(Obj425D24 **)((u8 *)&((LifeBattingStatsMenu *)arg0)->unk3084) = 0;
     }
     fn_1_E4D1C(arg0);
 }
@@ -160,14 +165,14 @@ extern "C" void LifeBattingStatsMenu_Release(u8 *arg0) {
 /* Shows the cursor when the screen of batting statistics is in. */
 extern "C" void LifeBattingStatsMenu_EndEnter(u8 *arg0) {
     SeasonScreen_Refresh(arg0);
-    (*(Obj425D84 **)(arg0 + 0x3084))->vf10(1);
+    (((Obj425D84 *)((LifeBattingStatsMenu *)arg0)->unk3084))->vf10(1);
 }
 
 #pragma cplusplus on
 /* Hides the cursor when the screen of batting statistics leaves. */
 extern "C" void LifeBattingStatsMenu_OnLeave(u8 *arg0) {
     fn_1_17308(arg0);
-    (*(Obj425D84 **)(arg0 + 0x3084))->vf10(0);
+    (((Obj425D84 *)((LifeBattingStatsMenu *)arg0)->unk3084))->vf10(0);
 }
 #pragma cplusplus reset
 
@@ -230,7 +235,7 @@ extern "C" void LifeBattingStatsMenu_Update(u8 *self) {
             }
             if (((LifeBattingStatsMenu *)self)->unk30B0 != 0) {
                 if (c != 0) {
-                    if (b == ListCursor_GetIndex(self + 0x30b4)) {
+                    if (b == ListCursor_GetIndex(((LifeBattingStatsMenu *)self)->obj30B4)) {
                         PICK(0x160);
                     } else if (a == ListCursor_GetIndex(self + 0x30b4)) {
                         PICK(0x15f);
@@ -238,7 +243,7 @@ extern "C" void LifeBattingStatsMenu_Update(u8 *self) {
                         flag426898(self, 0);
                     }
                 } else {
-                    if (b == ListCursor_GetIndex(self + 0x30b4)) {
+                    if (b == ListCursor_GetIndex(((LifeBattingStatsMenu *)self)->obj30B4)) {
                         PICK(0x15e);
                     } else {
                         flag426898(self, 0);
@@ -255,11 +260,11 @@ extern "C" void LifeBattingStatsMenu_Update(u8 *self) {
             }
             SND(0x1002);
         } else if (Input_IsLeftPressed(0) != 0) {
-            if (((LifeBattingStatsMenu *)self)->unk30B0 != 0 && ListCursor_MoveLeft(self + 0x30b4) != 0) {
+            if (((LifeBattingStatsMenu *)self)->unk30B0 != 0 && ListCursor_MoveLeft(((LifeBattingStatsMenu *)self)->obj30B4) != 0) {
                 SND(0x1000);
             }
         } else if (Input_IsRightPressed(0) != 0) {
-            if (((LifeBattingStatsMenu *)self)->unk30B0 != 0 && ListCursor_MoveRight(self + 0x30b4) != 0) {
+            if (((LifeBattingStatsMenu *)self)->unk30B0 != 0 && ListCursor_MoveRight(((LifeBattingStatsMenu *)self)->obj30B4) != 0) {
                 SND(0x1000);
             }
         }
@@ -317,10 +322,10 @@ void LifeBattingStatsMenu_Build(void * self_) {
     u8 r;
     Math_ClearVec4(&a);
     Math_ClearVec4(&b);
-    ((s32 (*)())Screen_AttachNode)(self + 0x2ba0, Screen_GetLayer(self, 0xc));
-    ((s32 (*)())Pane_SetRoot)(self + 0x2ba0, 0);
+    ((s32 (*)())Screen_AttachNode)(((LifeBattingStatsMenu *)self)->obj2BA0, Screen_GetLayer(self, 0xc));
+    ((s32 (*)())Pane_SetRoot)(((LifeBattingStatsMenu *)self)->obj2BA0, 0);
     for (q = 0; q < 3; q++) {
-        ((s32 (*)())Screen_AttachNode)(self + q * 0x100 + 0x2c80, (s32)(self + 0x2ba0));
+        ((s32 (*)())Screen_AttachNode)(self + q * 0x100 + 0x2c80, (s32)(((LifeBattingStatsMenu *)self)->obj2BA0));
         ((s32 (*)())Pane_SetRoot)(self + q * 0x100 + 0x2c80, 0);
     }
     SeasonLayout_GetPicturePosition(&e, FILE_mylife_myrecord, 0x40021b60);
@@ -328,8 +333,8 @@ void LifeBattingStatsMenu_Build(void * self_) {
     SeasonLayout_GetPicturePosition(&g, FILE_mylife_myrecord, 0x40021b64);
     Vec_Subtract(&f, &g, &a);
     Math_CopyVec4_F118(&b, &f);
-    Math_CopyVec4_F118(self + 0x3090, &a);
-    Math_CopyVec4_F118(self + 0x30a0, &b);
+    Math_CopyVec4_F118((u8 *)&((LifeBattingStatsMenu *)self)->unk3090, &a);
+    Math_CopyVec4_F118((u8 *)&((LifeBattingStatsMenu *)self)->unk30A0, &b);
     flag = 0;
     if (Life_IsPitcher() != 0) {
         for (s = 0; s < 3; s++) {
@@ -337,7 +342,7 @@ void LifeBattingStatsMenu_Build(void * self_) {
             Pane_SetPosXY(self + s * 0x100 + 0x2c80, a.x + b.x * (f32)s, a.y);
             v10426C10(self + s * 0x100 + 0x2c80, 1);
         }
-        ListCursor_InitLine(self + 0x30b4, 3, 1, 2);
+        ListCursor_InitLine(((LifeBattingStatsMenu *)self)->obj30B4, 3, 1, 2);
         flag = 1;
     } else {
         for (r = 0; r < 2; r++) {
@@ -345,14 +350,14 @@ void LifeBattingStatsMenu_Build(void * self_) {
             Pane_SetPosXY(self + r * 0x100 + 0x2c80, a.x + b.x * (f32)r, a.y);
             v10426C10(self + r * 0x100 + 0x2c80, 1);
         }
-        ListCursor_InitLine(self + 0x30b4, 2, 1, 0);
+        ListCursor_InitLine(((LifeBattingStatsMenu *)self)->obj30B4, 2, 1, 0);
     }
-    ((s32 (*)())Screen_AttachNode)(self + 0x2f80, (s32)(self + 0x2ba0));
-    ((s32 (*)())Pane_SetRoot)(self + 0x2f80, 0);
-    Picture_Load(self + 0x2f80, FILE_mylife_myrecord, 0x40021ec8);
-    if (flag != 0) Pane_SetPosXY(self + 0x2f80, a.x + 2.0f * b.x, a.y);
-    else Pane_SetPosXY(self + 0x2f80, a.x, a.y);
-    v10426C10(self + 0x2f80, self[0x30b0] == 0);
+    ((s32 (*)())Screen_AttachNode)(((LifeBattingStatsMenu *)self)->obj2F80, (s32)(((LifeBattingStatsMenu *)self)->obj2BA0));
+    ((s32 (*)())Pane_SetRoot)(((LifeBattingStatsMenu *)self)->obj2F80, 0);
+    Picture_Load(((LifeBattingStatsMenu *)self)->obj2F80, FILE_mylife_myrecord, 0x40021ec8);
+    if (flag != 0) Pane_SetPosXY(((LifeBattingStatsMenu *)self)->obj2F80, a.x + 2.0f * b.x, a.y);
+    else Pane_SetPosXY(((LifeBattingStatsMenu *)self)->obj2F80, a.x, a.y);
+    v10426C10(((LifeBattingStatsMenu *)self)->obj2F80, self[0x30b0] == 0);
     LifeStatsGrid_InitSetup((u8 *)&cfg);
     cfg.x0 = 2;
     cfg.x4 = flag != 0 ? 2 : 1;
@@ -381,15 +386,15 @@ void LifeBattingStatsMenu_Build(void * self_) {
     Math_CopyVec4_F118(&d, &m);
     cfg.pts[3].x = d.x;
     cfg.pts[3].y = d.y;
-    *(void **)(self + 0x3080) = LifeStatsGrid_New(self, (void *)Screen_GetLayer(self, 0xb), &cfg);
-    v1C426C10(*(void **)(self + 0x3080), 0);
-    v28426C10(*(void **)(self + 0x3080), (const f32 *)&c);
-    v2C426C10(*(void **)(self + 0x3080), self[0x30b0]);
-    *(void **)(self + 0x3084) = CursorFrame_New((void *)((self + 0x2ba0)), 0);
-    ((s32 (*)())Pane_SetRoot)(*(void **)(self + 0x3084), 0);
-    CursorFrame_FitPictureFromFile(*(void **)(self + 0x3084), FILE_mylife_myrecord, (s32)lbl_1_data_1354F8[0], 1);
-    v10426C10(*(void **)(self + 0x3084), 0);
-    CursorFrame_SetStill((void *)(*(s32 *)(self + 0x3084)), self[0x30b0] == 0);
+    ((LifeBattingStatsMenu *)self)->unk3080 = LifeStatsGrid_New(self, (void *)Screen_GetLayer(self, 0xb), &cfg);
+    v1C426C10(((LifeBattingStatsMenu *)self)->unk3080, 0);
+    v28426C10(((LifeBattingStatsMenu *)self)->unk3080, (const f32 *)&c);
+    v2C426C10(((LifeBattingStatsMenu *)self)->unk3080, self[0x30b0]);
+    ((LifeBattingStatsMenu *)self)->unk3084 = CursorFrame_New((void *)((((LifeBattingStatsMenu *)self)->obj2BA0)), 0);
+    ((s32 (*)())Pane_SetRoot)(((LifeBattingStatsMenu *)self)->unk3084, 0);
+    CursorFrame_FitPictureFromFile(((LifeBattingStatsMenu *)self)->unk3084, FILE_mylife_myrecord, (s32)lbl_1_data_1354F8[0], 1);
+    v10426C10(((LifeBattingStatsMenu *)self)->unk3084, 0);
+    CursorFrame_SetStill((void *)(*(s32 *)((u8 *)&((LifeBattingStatsMenu *)self)->unk3084)), self[0x30b0] == 0);
     LifeBattingStatsMenu_PlaceCursor(self);
 }
 #pragma pop
@@ -397,7 +402,7 @@ void LifeBattingStatsMenu_Build(void * self_) {
 /* Puts the cursor of the screen of batting statistics on the chosen option. */
 void LifeBattingStatsMenu_PlaceCursor(u8 *arg0) {
     LifeBattingStatsMenu *self = (LifeBattingStatsMenu *)arg0;
-    f32 ofs = self->unk30A0 * (f32)ListCursor_GetIndex((u8 *)self + 0x30B4);
+    f32 ofs = self->unk30A0 * (f32)ListCursor_GetIndex(((LifeBattingStatsMenu *)self)->obj30B4);
     Pane_SetPosXY(self->unk3084, self->unk3090 + ofs, self->unk3094);
 }
 

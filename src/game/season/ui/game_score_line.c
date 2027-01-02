@@ -389,6 +389,18 @@ extern "C" void *GameScoreLine_Create(void *arg0) {
     return arg0;
 }
 
+typedef struct GameScoreLine {
+    /* 0000 */ u8 pad0[0x104];
+    /* 0104 */ V5F4BC4 *unk104;
+    /* 0108 */ VObj606088 *unk108;
+    /* 010C */ V5F4BC4 *unk10C;
+    /* 0110 */ V5F4BC4 *unk110;
+    /* 0114 */ V5F4BC4 *unk114;
+    /* 0118 */ V5F4BC4 *unk118;
+    /* 011C */ u8 pad11C[0x8];
+    /* 0124 */ V5F4BC4 *unk124;
+    /* 0128 */ V5F4BC4 *unk128;
+} GameScoreLine;
 #pragma use_lmw_stmw on
 extern "C" void *GameScoreLine_Destroy(void *arg0, int arg1) {
     s32 off;
@@ -397,10 +409,10 @@ extern "C" void *GameScoreLine_Destroy(void *arg0, int arg1) {
     register u8 *self = (u8 *)arg0;
     if (arg0) {
         *(void **)self = ((u8 *)lbl_1_data_153EB8);
-        q = *(V5F4BC4 **)(self + 0x128);
+        q = ((GameScoreLine *)self)->unk128;
         if (q) {
             if (q) q->vf08(1);
-            *(V5F4BC4 **)(self + 0x128) = 0;
+            ((GameScoreLine *)self)->unk128 = 0;
         }
         for (i = 0, off = 0; i < 2; i++, off += 4) {
             q = *(V5F4BC4 **)(self + off + 0x11c);
@@ -409,40 +421,40 @@ extern "C" void *GameScoreLine_Destroy(void *arg0, int arg1) {
                 *(V5F4BC4 **)(self + (u32)off + 0x11c) = 0;
             }
         }
-        q = *(V5F4BC4 **)(self + 0x124);
+        q = ((GameScoreLine *)self)->unk124;
         if (q) {
             if (q) q->vf08(1);
-            *(V5F4BC4 **)(self + 0x124) = 0;
+            ((GameScoreLine *)self)->unk124 = 0;
         }
-        q = *(V5F4BC4 **)(self + 0x118);
+        q = ((GameScoreLine *)self)->unk118;
         if (q) {
             if (q) q->vf08(1);
-            *(V5F4BC4 **)(self + 0x118) = 0;
+            ((GameScoreLine *)self)->unk118 = 0;
         }
-        q = *(V5F4BC4 **)(self + 0x114);
+        q = ((GameScoreLine *)self)->unk114;
         if (q) {
             if (q) q->vf08(1);
-            *(V5F4BC4 **)(self + 0x114) = 0;
+            ((GameScoreLine *)self)->unk114 = 0;
         }
-        q = *(V5F4BC4 **)(self + 0x110);
+        q = ((GameScoreLine *)self)->unk110;
         if (q) {
             if (q) q->vf08(1);
-            *(V5F4BC4 **)(self + 0x110) = 0;
+            ((GameScoreLine *)self)->unk110 = 0;
         }
-        q = *(V5F4BC4 **)(self + 0x104);
+        q = ((GameScoreLine *)self)->unk104;
         if (q) {
             if (q) q->vf08(1);
-            *(V5F4BC4 **)(self + 0x104) = 0;
+            ((GameScoreLine *)self)->unk104 = 0;
         }
-        q = *(V5F4BC4 **)(self + 0x108);
+        q = ((V5F4BC4 *)((GameScoreLine *)self)->unk108);
         if (q) {
             if (q) q->vf08(1);
-            *(V5F4BC4 **)(self + 0x108) = 0;
+            *(V5F4BC4 **)((u8 *)&((GameScoreLine *)self)->unk108) = 0;
         }
-        q = *(V5F4BC4 **)(self + 0x10c);
+        q = ((GameScoreLine *)self)->unk10C;
         if (q) {
             if (q) q->vf08(1);
-            *(V5F4BC4 **)(self + 0x10c) = 0;
+            ((GameScoreLine *)self)->unk10C = 0;
         }
         ScoreLine_Destroy((u8 *)arg0, 0);
         if (0 < arg1) Memory_Delete(arg0);
@@ -576,7 +588,7 @@ extern "C" void GameScoreLine_ShowInningSuffix(void *arg0, s32 arg1) {
     if (i < 0 || (u32)i >= 4) {
         i = 0;
     }
-    Picture_Load(*(void **)((u8 *)arg0 + 0x10C), FILE_season_match, kindPictures_153E78[i]);
+    Picture_Load(((void *)((GameScoreLine *)arg0)->unk10C), FILE_season_match, kindPictures_153E78[i]);
 }
 
 extern "C" void fn_1_5F5194(void *arg0, int arg1) {
@@ -596,15 +608,15 @@ extern "C" void fn_1_5F5208(u8 *arg0, int arg1) {
     (*(VObj606088 **)(arg0 + 0x118))->vf10(arg1);
 }
 extern "C" void GameScoreLine_ShowInningBox(u8 *arg0, int arg1) {
-    (*(VObj606088 **)(arg0 + 0x108))->vf10(arg1);
+    (((GameScoreLine *)arg0)->unk108)->vf10(arg1);
 }
 extern "C" void GameScoreLine_ShowNoGame(u8 *arg0, int arg1) {
-    (*(VObj5F51A8 **)(arg0 + 0x124))->vf10();
+    (((VObj5F51A8 *)((GameScoreLine *)arg0)->unk124))->vf10();
     if (arg1 != 0) {
-        (*(VObj606088 **)(arg0 + 0x108))->vf10(0);
+        (((GameScoreLine *)arg0)->unk108)->vf10(0);
         fn_1_5F6048(arg0, 0);
     } else {
-        (*(VObj606088 **)(arg0 + 0x108))->vf10(1);
+        (((GameScoreLine *)arg0)->unk108)->vf10(1);
         fn_1_5F6048(arg0, 1);
     }
 }
@@ -615,10 +627,10 @@ extern "C" void GameScoreLine_SetInning(void *arg0, s32 arg1, s32 arg2) {
     Math_ClearVec4(buf);
     off = arg2 * 4;
     Layout_LoadPoint(buf, FILE_season_match, *(s32 *)((u8 *)iconCells + off));
-    Pane_SetPos(*(void **)((u8 *)arg0 + 0x118), buf);
+    Pane_SetPos(((void *)((GameScoreLine *)arg0)->unk118), buf);
     (*(VObj606088 **)((u8 *)arg0 + off + 0x11C))->vf10(1);
     (*(VObj606088 **)((u8 *)arg0 + (arg2 == 0) * 4 + 0x11C))->vf10(0);
-    NumberText_SetValue(*(void **)((u8 *)arg0 + 0x128), arg1, 1, 0);
+    NumberText_SetValue(((void *)((GameScoreLine *)arg0)->unk128), arg1, 1, 0);
     GameScoreLine_ShowInningSuffix(arg0, arg1);
 }
 

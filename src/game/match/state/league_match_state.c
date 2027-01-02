@@ -24,9 +24,13 @@
 
 /* League Match State: 0x3AE4 bytes. */
 typedef struct LeagueMatchState {
-    u8 pad0[0x3AA8];
+    /* 0000 */ u8 pad0[0x5C];
+    /* 005C */ u8 obj5C[0x4];
+    /* 0060 */ s32 unk60;
+    /* 0064 */ u8 pad64[0x3A44];
     /* 3AA8 */ void *unk3AA8;
-    u8 pad3AAC[0x38];
+    /* 3AAC */ u8 obj3AAC[0x4];
+    /* 3AB0 */ u8 pad3AB0[0x34];
 } LeagueMatchState;
 #pragma dont_reuse_strings on
 void MatchState_RequestBallpark(void);
@@ -486,7 +490,7 @@ void *LeagueMatchState_Create(s32 arg0) {
     void MatchState_Create(s32);
     MatchState_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_122848);
-    LeagueMatchState_CreateSteps((s32 *)(arg0 + 0x3AAC));
+    LeagueMatchState_CreateSteps((s32 *)((s32)((LeagueMatchState *)arg0)->obj3AAC));
     fn_1_30174C((int *)(arg0 + 0x3AAC), arg0);
     return (void *)arg0;
 }
@@ -500,7 +504,7 @@ void MatchState_ResetForStart(void *);
 /* Takes apart a League match. */
 void *LeagueMatchState_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
-        LeagueMatchState_DestroySteps((int)(arg0 + 0x3AAC), -1);
+        LeagueMatchState_DestroySteps((int)(((LeagueMatchState *)arg0)->obj3AAC), -1);
         MatchState_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete((void *)arg0);
     }
@@ -560,7 +564,7 @@ void LeagueMatchState_RunStates(void *self) {
     }
     arg0[0x65] = 0;
     arg0[0x66] = 0;
-    LeagueMatchState_RunLevel(arg0 + 0x3AAC, lbl_1_data_1220A8, 4);
+    LeagueMatchState_RunLevel(((LeagueMatchState *)arg0)->obj3AAC, lbl_1_data_1220A8, 4);
 }
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
@@ -568,13 +572,13 @@ void LeagueMatchState_RunStates(void *self) {
 /* Prepares a League match and chooses between the field and quick play. */
 void LeagueMatchState_ChooseStart(u8 *arg0) {
     Match_CopyTeamsToLineups();
-    MatchCrew_Generate(M2C_FIELD(arg0, s32 *, 0x60));
+    MatchCrew_Generate(((LeagueMatchState *)arg0)->unk60);
     if (fn_1_CD270() != 0) {
         MatchState_SetPlayedWhole(1);
-        LeagueMatchState_SetStep(arg0 + 0x3AAC, 1);
+        LeagueMatchState_SetStep(((LeagueMatchState *)arg0)->obj3AAC, 1);
     } else {
         MatchState_SetPlayedWhole(0);
-        LeagueMatchState_SetStep(arg0 + 0x3AAC, 2);
+        LeagueMatchState_SetStep(((LeagueMatchState *)arg0)->obj3AAC, 2);
     }
 }
 
@@ -618,7 +622,7 @@ extern "C" void LeagueMatchState_RunField(u8 *arg0) {
         lbl_1_bss_11F81 = 1;
     }
     arg0[0x65] = 1;
-    LeagueMatchState_RunLevel(arg0 + 0x3AAC, lbl_1_data_122130, 6);
+    LeagueMatchState_RunLevel(((LeagueMatchState *)arg0)->obj3AAC, lbl_1_data_122130, 6);
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
@@ -633,7 +637,7 @@ void LeagueMatchState_CreateField(u8 *arg0) {
     MatchState_CreateCommentary(arg0);
     MatchState_ResetForStart(arg0);
     ModeFormations_Load();
-    LeagueMatchState_NextStep(arg0 + 0x3AAC);
+    LeagueMatchState_NextStep(((LeagueMatchState *)arg0)->obj3AAC);
 }
 #pragma dont_inline reset
 
@@ -689,7 +693,7 @@ void LeagueMatchState_RunLoad(u8 *arg0) {
         lbl_1_data_122208[10].v = lbl_1_data_122330;
         lbl_1_bss_11F82 = 1;
     }
-    LeagueMatchState_RunLevel(arg0 + 0x3AAC, lbl_1_data_122208, 11);
+    LeagueMatchState_RunLevel(((LeagueMatchState *)arg0)->obj3AAC, lbl_1_data_122208, 11);
     if (LeagueMatchState_IsInnerOver(arg0 + 0x3AAC, 11) != 0) {
         LeagueMatchState_NextStep(arg0 + 0x3AAC);
     }
@@ -702,14 +706,14 @@ void LeagueMatchState_NextStep(void *);
 void LeagueMatchState_RequestBallpark(u8 *arg0)
 {
     MatchState_RequestBallpark();
-    LeagueMatchState_NextStep(arg0 + 0x3AAC);
+    LeagueMatchState_NextStep(((LeagueMatchState *)arg0)->obj3AAC);
 }
 
 /* Waits until the ballpark is ready (League). */
 void LeagueMatchState_WaitBallpark(u8 *arg0)
 {
     if (MatchState_IsBallparkLoaded() != 0) {
-        LeagueMatchState_NextStep(arg0 + 0x3AAC);
+        LeagueMatchState_NextStep(((LeagueMatchState *)arg0)->obj3AAC);
     }
 }
 
@@ -718,7 +722,7 @@ void LeagueMatchState_RequestMotionFiles(u8 *arg0)
 {
     MotionFiles_Get();
     MotionFiles_RequestShared();
-    LeagueMatchState_NextStep(arg0 + 0x3AAC);
+    LeagueMatchState_NextStep(((LeagueMatchState *)arg0)->obj3AAC);
 }
 
 /* Waits until the motions of the players are loaded (League). */
@@ -726,7 +730,7 @@ void LeagueMatchState_WaitMotionFiles(u8 *arg0)
 {
     MotionFiles_Get();
     if (MotionFiles_WaitShared() != 0) {
-        LeagueMatchState_NextStep(arg0 + 0x3AAC);
+        LeagueMatchState_NextStep(((LeagueMatchState *)arg0)->obj3AAC);
     }
 }
 
@@ -734,7 +738,7 @@ void LeagueMatchState_WaitMotionFiles(u8 *arg0)
 void LeagueMatchState_RequestPanels(u8 *arg0)
 {
     Match_RequestHudFiles();
-    LeagueMatchState_NextStep(arg0 + 0x3AAC);
+    LeagueMatchState_NextStep(((LeagueMatchState *)arg0)->obj3AAC);
 }
 
 /* Waits until the files of the panels are loaded (League). */
@@ -742,7 +746,7 @@ void LeagueMatchState_WaitPanels(u8 *arg0)
 {
     Scene_GetManager();
     if (Scene_AreFilesLoaded() != 0) {
-        LeagueMatchState_NextStep(arg0 + 0x3AAC);
+        LeagueMatchState_NextStep(((LeagueMatchState *)arg0)->obj3AAC);
     }
 }
 
@@ -754,14 +758,14 @@ void LeagueMatchState_CreateCutIns(u8 *arg0) {
     } else {
         CutIn_New(arg0, 1);
     }
-    LeagueMatchState_NextStep(arg0 + 0x3AAC);
+    LeagueMatchState_NextStep(((LeagueMatchState *)arg0)->obj3AAC);
 }
 
 /* Waits until the cut-in pictures are ready (League). */
 void LeagueMatchState_WaitCutIns(u8 *arg0) {
     extern s32 CutIn_IsLoaded(void *);
     if (MatchState_GetCutIns() != 0 && CutIn_IsLoaded(MatchState_GetCutIns()) != 0) {
-        LeagueMatchState_NextStep(arg0 + 0x3AAC);
+        LeagueMatchState_NextStep(((LeagueMatchState *)arg0)->obj3AAC);
     }
 }
 
@@ -771,14 +775,14 @@ void LeagueMatchState_RequestLastFiles(u8 *arg0) {
     extern const s32 lbl_1_rodata_25F48[];
     MatchState_SetFileLists(arg0, ((u8 *)lbl_1_rodata_25F40), ((u8 *)lbl_1_rodata_25F48));
     MatchState_EnterLoad(arg0);
-    LeagueMatchState_NextStep(arg0 + 0x3AAC);
+    LeagueMatchState_NextStep(((LeagueMatchState *)arg0)->obj3AAC);
 }
 
 /* Waits until the last files of a League match are loaded. */
 void LeagueMatchState_WaitLastFiles(u8 *arg0)
 {
     if (MatchState_IsLoadOver() != 0) {
-        LeagueMatchState_NextStep(arg0 + 0x3AAC);
+        LeagueMatchState_NextStep(((LeagueMatchState *)arg0)->obj3AAC);
     }
 }
 
@@ -794,7 +798,7 @@ void LeagueMatchState_PrepareMatch(u8 *arg0) {
     MatchState_SetBallparkTime();
     MatchState_ResetView(arg0);
     Uniform_BuildForMatch();
-    LeagueMatchState_NextStep(arg0 + 0x3AAC);
+    LeagueMatchState_NextStep(((LeagueMatchState *)arg0)->obj3AAC);
 }
 
 /* Steps of this scene; the first call fills in their member pointers. */
@@ -821,7 +825,7 @@ void LeagueMatchState_RunFaces(u8 *arg0) {
         lbl_1_data_122348[2].v = lbl_1_data_122390;
         lbl_1_bss_11F83 = 1;
     }
-    LeagueMatchState_RunLevel(arg0 + 0x3AAC, lbl_1_data_122348, 3);
+    LeagueMatchState_RunLevel(((LeagueMatchState *)arg0)->obj3AAC, lbl_1_data_122348, 3);
     if (LeagueMatchState_IsInnerOver(arg0 + 0x3AAC, 3) != 0) {
         MatchState_SetPhase(arg0, 2);
         LeagueMatchState_NextStep(arg0 + 0x3AAC);
@@ -834,7 +838,7 @@ void LeagueMatchState_StartFaces(u8 *arg0)
 {
     MatchLooks_Get();
     MatchLooks_StartAll();
-    LeagueMatchState_NextStep(arg0 + 0x3AAC);
+    LeagueMatchState_NextStep(((LeagueMatchState *)arg0)->obj3AAC);
 }
 
 /* Waits until the heads are loaded (League). */
@@ -842,7 +846,7 @@ void LeagueMatchState_WaitFaces(u8 *arg0)
 {
     MatchLooks_Get();
     if (MatchLooks_IsAllDone() != 0) {
-        LeagueMatchState_NextStep(arg0 + 0x3AAC);
+        LeagueMatchState_NextStep(((LeagueMatchState *)arg0)->obj3AAC);
     }
 }
 
@@ -875,7 +879,7 @@ void LeagueMatchState_RunIntro(u8 *arg0) {
         lbl_1_data_1223A8[2].v = lbl_1_data_1223F0;
         lbl_1_bss_11F84 = 1;
     }
-    LeagueMatchState_RunLevel(arg0 + 0x3AAC, lbl_1_data_1223A8, 3);
+    LeagueMatchState_RunLevel(((LeagueMatchState *)arg0)->obj3AAC, lbl_1_data_1223A8, 3);
     if (LeagueMatchState_IsInnerOver(arg0 + 0x3AAC, 3) != 0) {
         LeagueMatchState_NextStep(arg0 + 0x3AAC);
     }
@@ -885,14 +889,14 @@ void LeagueMatchState_RunIntro(u8 *arg0) {
 void LeagueMatchState_StartIntro(u8 *arg0)
 {
     MatchState_EnterIntro();
-    LeagueMatchState_NextStep(arg0 + 0x3AAC);
+    LeagueMatchState_NextStep(((LeagueMatchState *)arg0)->obj3AAC);
 }
 
 /* Waits until the opening scene ends (League). */
 void LeagueMatchState_WaitIntro(u8 *arg0)
 {
     if (MatchState_IsIntroOver() != 0) {
-        LeagueMatchState_NextStep(arg0 + 0x3AAC);
+        LeagueMatchState_NextStep(((LeagueMatchState *)arg0)->obj3AAC);
     }
 }
 
@@ -976,7 +980,7 @@ void LeagueMatchState_RunPlay(u8 *arg0) {
         lbl_1_data_122450[19].v = lbl_1_data_122674;
         lbl_1_bss_11F85 = 1;
     }
-    LeagueMatchState_RunLevel(arg0 + 0x3AAC, lbl_1_data_122450, 20);
+    LeagueMatchState_RunLevel(((LeagueMatchState *)arg0)->obj3AAC, lbl_1_data_122450, 20);
 }
 #pragma use_lmw_stmw reset
 
@@ -990,7 +994,7 @@ void LeagueMatchState_StartNewFaces(u8 *arg0)
 {
     MatchLooks_Get();
     MatchLooks_StartAll();
-    LeagueMatchState_NextStep(arg0 + 0x3AAC);
+    LeagueMatchState_NextStep(((LeagueMatchState *)arg0)->obj3AAC);
 }
 
 /* Waits until those heads are loaded (League). */
@@ -998,7 +1002,7 @@ void LeagueMatchState_WaitNewFaces(u8 *arg0)
 {
     MatchLooks_Get();
     if (MatchLooks_IsAllDone() != 0) {
-        LeagueMatchState_NextStep(arg0 + 0x3AAC);
+        LeagueMatchState_NextStep(((LeagueMatchState *)arg0)->obj3AAC);
     }
 }
 
@@ -1006,7 +1010,7 @@ void LeagueMatchState_WaitNewFaces(u8 *arg0)
 void LeagueMatchState_StartPreparation(u8 *arg0)
 {
     MatchState_EnterPreparation();
-    LeagueMatchState_NextStep(arg0 + 0x3AAC);
+    LeagueMatchState_NextStep(((LeagueMatchState *)arg0)->obj3AAC);
 }
 
 /* With the at-bat ready starts the game, or goes where it is needed (League). */
@@ -1014,14 +1018,14 @@ void LeagueMatchState_WaitPreparation(u8 *arg0) {
     if (MatchState_IsPreparationOver(arg0) != 0) {
         switch (MatchState_GetResult(arg0)) {
         case 2:
-            LeagueMatchState_SetStep(arg0 + 0x3AAC, 5);
+            LeagueMatchState_SetStep(((LeagueMatchState *)arg0)->obj3AAC, 5);
             break;
         case 3:
-            LeagueMatchState_SetStep(arg0 + 0x3AAC, 0xB);
+            LeagueMatchState_SetStep(((LeagueMatchState *)arg0)->obj3AAC, 0xB);
             break;
         case 11:
         case 12:
-            LeagueMatchState_SetStep(arg0 + 0x3AAC, 0xF);
+            LeagueMatchState_SetStep(((LeagueMatchState *)arg0)->obj3AAC, 0xF);
             break;
         }
     }
@@ -1031,7 +1035,7 @@ void LeagueMatchState_WaitPreparation(u8 *arg0) {
 void LeagueMatchState_StartPlay(u8 *arg0)
 {
     MatchState_EnterPlay();
-    LeagueMatchState_NextStep(arg0 + 0x3AAC);
+    LeagueMatchState_NextStep(((LeagueMatchState *)arg0)->obj3AAC);
 }
 
 /* When the game stops, goes to what made it stop: change of sides, end, injury, pause or replay (League). */
@@ -1040,23 +1044,23 @@ void LeagueMatchState_WaitPlay(u8 *arg0) {
     if (MatchState_IsPlayOver(arg0) != 0) {
         switch (MatchState_GetResult(arg0)) {
         case 4:
-            LeagueMatchState_SetStep(arg0 + 0x3AAC, 7);
+            LeagueMatchState_SetStep(((LeagueMatchState *)arg0)->obj3AAC, 7);
             break;
         case 5:
-            LeagueMatchState_SetStep(arg0 + 0x3AAC, 9);
+            LeagueMatchState_SetStep(((LeagueMatchState *)arg0)->obj3AAC, 9);
             break;
         case 3:
-            LeagueMatchState_SetStep(arg0 + 0x3AAC, 0xB);
+            LeagueMatchState_SetStep(((LeagueMatchState *)arg0)->obj3AAC, 0xB);
             break;
         case 6:
-            LeagueMatchState_SetStep(arg0 + 0x3AAC, 0xD);
+            LeagueMatchState_SetStep(((LeagueMatchState *)arg0)->obj3AAC, 0xD);
             break;
         case 11:
         case 12:
-            LeagueMatchState_SetStep(arg0 + 0x3AAC, 0xF);
+            LeagueMatchState_SetStep(((LeagueMatchState *)arg0)->obj3AAC, 0xF);
             break;
         case 10:
-            LeagueMatchState_SetStep(arg0 + 0x3AAC, 0x12);
+            LeagueMatchState_SetStep(((LeagueMatchState *)arg0)->obj3AAC, 0x12);
             break;
         }
     }
@@ -1066,7 +1070,7 @@ void LeagueMatchState_WaitPlay(u8 *arg0) {
 void LeagueMatchState_StartSideChange(u8 *arg0)
 {
     MatchState_EnterSideChange();
-    LeagueMatchState_NextStep(arg0 + 0x3AAC);
+    LeagueMatchState_NextStep(((LeagueMatchState *)arg0)->obj3AAC);
 }
 
 /* After the change of sides goes to the at-bat or to a substitution (League). */
@@ -1074,13 +1078,13 @@ void LeagueMatchState_WaitSideChange(u8 *arg0) {
     if (MatchState_IsSideChangeOver(arg0) != 0) {
         switch (MatchState_GetResult(arg0)) {
         case 1:
-            LeagueMatchState_SetStep(arg0 + 0x3AAC, 0);
+            LeagueMatchState_SetStep(((LeagueMatchState *)arg0)->obj3AAC, 0);
             break;
         case 7:
-            LeagueMatchState_SetStep(arg0 + 0x3AAC, 0xD);
+            LeagueMatchState_SetStep(((LeagueMatchState *)arg0)->obj3AAC, 0xD);
             break;
         case 6:
-            LeagueMatchState_SetStep(arg0 + 0x3AAC, 0xD);
+            LeagueMatchState_SetStep(((LeagueMatchState *)arg0)->obj3AAC, 0xD);
             break;
         }
     }
@@ -1090,13 +1094,13 @@ void LeagueMatchState_WaitSideChange(u8 *arg0) {
 void LeagueMatchState_StartMatchEnd(u8 *arg0)
 {
     MatchState_EnterMatchEnd();
-    LeagueMatchState_NextStep(arg0 + 0x3AAC);
+    LeagueMatchState_NextStep(((LeagueMatchState *)arg0)->obj3AAC);
 }
 
 /* Waits until the end of a League match is over. */
 void LeagueMatchState_WaitMatchEnd(u8 *arg0) {
     if (MatchState_IsMatchEndOver(arg0) != 0) {
-        LeagueMatchState_SetLevelStep((s32 *)(arg0 + 0x3AAC), 0, 3);
+        LeagueMatchState_SetLevelStep((s32 *)(((LeagueMatchState *)arg0)->obj3AAC), 0, 3);
     }
 }
 
@@ -1104,7 +1108,7 @@ void LeagueMatchState_WaitMatchEnd(u8 *arg0) {
 void LeagueMatchState_StartInjury(u8 *arg0)
 {
     MatchState_EnterInjury();
-    LeagueMatchState_NextStep(arg0 + 0x3AAC);
+    LeagueMatchState_NextStep(((LeagueMatchState *)arg0)->obj3AAC);
 }
 
 /* After the injury goes to the change of the player or to the at-bat (League). */
@@ -1112,13 +1116,13 @@ void LeagueMatchState_WaitInjury(u8 *arg0) {
     if (MatchState_IsInjuryOver(arg0) != 0) {
         switch (MatchState_GetResult(arg0)) {
         case 1:
-            LeagueMatchState_SetStep(arg0 + 0x3AAC, 0);
+            LeagueMatchState_SetStep(((LeagueMatchState *)arg0)->obj3AAC, 0);
             break;
         case 7:
-            LeagueMatchState_SetStep(arg0 + 0x3AAC, 0xD);
+            LeagueMatchState_SetStep(((LeagueMatchState *)arg0)->obj3AAC, 0xD);
             break;
         case 6:
-            LeagueMatchState_SetStep(arg0 + 0x3AAC, 0xD);
+            LeagueMatchState_SetStep(((LeagueMatchState *)arg0)->obj3AAC, 0xD);
             break;
         }
     }
@@ -1135,24 +1139,24 @@ void LeagueMatchState_StartPause(u8 *arg0) {
         MatchState_EnterPause(arg0, 1);
         break;
     }
-    LeagueMatchState_NextStep(arg0 + 0x3AAC);
+    LeagueMatchState_NextStep(((LeagueMatchState *)arg0)->obj3AAC);
 }
 
 /* After the pause goes on, shows a replay or leaves (League). */
 void LeagueMatchState_WaitPause(u8 *arg0) {
     if (MatchState_IsPauseOver(arg0) != 0) {
         if (MatchState_GetPhase(arg0) == 4) {
-            LeagueMatchState_SetStep(arg0 + 0x3AAC, 0x11);
+            LeagueMatchState_SetStep(((LeagueMatchState *)arg0)->obj3AAC, 0x11);
         } else {
             switch (MatchState_GetResult(arg0)) {
             case 1:
-                LeagueMatchState_SetStep(arg0 + 0x3AAC, 0);
+                LeagueMatchState_SetStep(((LeagueMatchState *)arg0)->obj3AAC, 0);
                 break;
             case 2:
-                LeagueMatchState_SetStep(arg0 + 0x3AAC, 5);
+                LeagueMatchState_SetStep(((LeagueMatchState *)arg0)->obj3AAC, 5);
                 break;
             case 9:
-                LeagueMatchState_SetStep(arg0 + 0x3AAC, 0x12);
+                LeagueMatchState_SetStep(((LeagueMatchState *)arg0)->obj3AAC, 0x12);
                 break;
             }
         }
@@ -1169,7 +1173,7 @@ void LeagueMatchState_StartHandOver(u8 *arg0) {
         MatchState_EnterHandOver(arg0, 1);
         break;
     }
-    LeagueMatchState_NextStep(arg0 + 0x3AAC);
+    LeagueMatchState_NextStep(((LeagueMatchState *)arg0)->obj3AAC);
 }
 
 /* Waits until the field is closed and goes to quick play (League). */
@@ -1177,11 +1181,11 @@ void LeagueMatchState_WaitHandOver(u8 *arg0) {
     if (MatchState_IsHandOverOver(arg0) != 0) {
         switch (MatchState_GetResult(arg0)) {
         case 3:
-            LeagueMatchState_SetStep(arg0 + 0x3AAC, 0xB);
+            LeagueMatchState_SetStep(((LeagueMatchState *)arg0)->obj3AAC, 0xB);
             break;
         case 11:
         case 12:
-            LeagueMatchState_SetStep(arg0 + 0x3AAC, 0x11);
+            LeagueMatchState_SetStep(((LeagueMatchState *)arg0)->obj3AAC, 0x11);
             break;
         }
     }
@@ -1193,7 +1197,7 @@ void LeagueMatchState_GoToQuickPlay(u8 *arg0) {
     MatchState_ReleaseStadium(arg0);
     MatchState_ReleaseFiles(arg0);
     MatchState_SetPlayedWhole(0);
-    LeagueMatchState_SetLevelStep((s32 *)(arg0 + 0x3AAC), 0, 2);
+    LeagueMatchState_SetLevelStep((s32 *)(((LeagueMatchState *)arg0)->obj3AAC), 0, 2);
     LeagueMatchState_SetLevelStep((s32 *)(arg0 + 0x3AAC), 1, 1);
 }
 
@@ -1201,7 +1205,7 @@ void LeagueMatchState_GoToQuickPlay(u8 *arg0) {
 void LeagueMatchState_StartReplay(u8 *arg0)
 {
     MatchState_EnterReplay();
-    LeagueMatchState_NextStep(arg0 + 0x3AAC);
+    LeagueMatchState_NextStep(((LeagueMatchState *)arg0)->obj3AAC);
 }
 
 /* After the replay goes to the change of sides or to the at-bat (League). */
@@ -1209,10 +1213,10 @@ void LeagueMatchState_WaitReplay(u8 *arg0) {
     if (MatchState_IsReplayOver() != 0) {
         switch (MatchState_GetResult(arg0)) {
         case 4:
-            LeagueMatchState_SetStep(arg0 + 0x3AAC, 7);
+            LeagueMatchState_SetStep(((LeagueMatchState *)arg0)->obj3AAC, 7);
             break;
         case 1:
-            LeagueMatchState_SetStep(arg0 + 0x3AAC, 0);
+            LeagueMatchState_SetStep(((LeagueMatchState *)arg0)->obj3AAC, 0);
             break;
         }
     }
@@ -1268,14 +1272,14 @@ void LeagueMatchState_RunQuickPlay(u8 *arg0) {
         lbl_1_bss_11F86 = 1;
     }
     arg0[0x66] = 1;
-    LeagueMatchState_RunLevel(arg0 + 0x3AAC, lbl_1_data_1226B0, 11);
+    LeagueMatchState_RunLevel(((LeagueMatchState *)arg0)->obj3AAC, lbl_1_data_1226B0, 11);
 }
 #pragma use_lmw_stmw reset
 
 /* Opens quick play for a League match, from its beginning. */
 void LeagueMatchState_OpenQuickPlay(u8 *arg0) {
     ((LeagueMatchState *)arg0)->unk3AA8 = fn_1_506554(0, arg0, Engine_GetRootNode(), -1);
-    LeagueMatchState_SetStep(arg0 + 0x3AAC, 2);
+    LeagueMatchState_SetStep(((LeagueMatchState *)arg0)->obj3AAC, 2);
 }
 const s32 lbl_1_rodata_25F40[2] = { 0, 0 };
 const s32 lbl_1_rodata_25F48[2] = { FILE_PWM_mot_long_Main, 0 };
@@ -1286,7 +1290,7 @@ void LeagueMatchState_ReopenQuickPlay(u8 *arg0) {
     Fade_SetOpacity(0.0f);
     r = fn_1_506554(1, arg0, Engine_GetRootNode(), -1);
     ((LeagueMatchState *)arg0)->unk3AA8 = r;
-    LeagueMatchState_SetStep(arg0 + 0x3AAC, 2);
+    LeagueMatchState_SetStep(((LeagueMatchState *)arg0)->obj3AAC, 2);
 }
 
 extern s8 lbl_1_bss_11F87;
@@ -1315,7 +1319,7 @@ void LeagueMatchState_RunQuickPlayLoad(u8 *arg0) {
         lbl_1_data_1227F0[2].v = lbl_1_data_122838;
         lbl_1_bss_11F87 = 1;
     }
-    LeagueMatchState_RunLevel(arg0 + 0x3AAC, lbl_1_data_1227F0, 3);
+    LeagueMatchState_RunLevel(((LeagueMatchState *)arg0)->obj3AAC, lbl_1_data_1227F0, 3);
     if (LeagueMatchState_IsInnerOver(arg0 + 0x3AAC, 3) != 0) {
         MatchState_SetPhase(arg0, 2);
         QuickPlayScreen_StartBuilding(((LeagueMatchState *)arg0)->unk3AA8);
@@ -1328,13 +1332,13 @@ void LeagueMatchState_RunQuickPlayLoad(u8 *arg0) {
 /* Starts loading the quick play screen (League). */
 void LeagueMatchState_StartQuickPlayLoad(u8 *arg0) {
     QuickPlayScreen_StartLoading(((LeagueMatchState *)arg0)->unk3AA8);
-    LeagueMatchState_NextStep(arg0 + 0x3AAC);
+    LeagueMatchState_NextStep(((LeagueMatchState *)arg0)->obj3AAC);
 }
 
 /* Waits until the quick play screen is loaded (League). */
 void LeagueMatchState_WaitQuickPlayLoad(u8 *arg0) {
     if (fn_1_506668(((LeagueMatchState *)arg0)->unk3AA8) != 0) {
-        LeagueMatchState_NextStep(arg0 + 0x3AAC);
+        LeagueMatchState_NextStep(((LeagueMatchState *)arg0)->obj3AAC);
     }
 }
 
@@ -1347,13 +1351,13 @@ void LeagueMatchState_UpdateQuickPlay(u8 *arg0) {
         QuickPlayScreen_ReleaseFiles(((LeagueMatchState *)arg0)->unk3AA8);
         Task_Kill(((LeagueMatchState *)arg0)->unk3AA8);
         MatchState_SetPhase(arg0, 3);
-        LeagueMatchState_SetLevelStep((s32 *)(arg0 + 0x3AAC), 0, 3);
+        LeagueMatchState_SetLevelStep((s32 *)(((LeagueMatchState *)arg0)->obj3AAC), 0, 3);
     } else if (QuickPlay_WantsField(((LeagueMatchState *)arg0)->unk3AA8) != 0) {
         QuickPlayScreen_ReleaseFiles(((LeagueMatchState *)arg0)->unk3AA8);
         Task_Kill(((LeagueMatchState *)arg0)->unk3AA8);
-        LeagueMatchState_SetStep(arg0 + 0x3AAC, 4);
+        LeagueMatchState_SetStep(((LeagueMatchState *)arg0)->obj3AAC, 4);
     } else if (QuickPlay_WantsScreen(((LeagueMatchState *)arg0)->unk3AA8) != 0) {
-        LeagueMatchState_SetStep(arg0 + 0x3AAC, 8);
+        LeagueMatchState_SetStep(((LeagueMatchState *)arg0)->obj3AAC, 8);
     }
 }
 
@@ -1390,14 +1394,14 @@ void LeagueMatchState_RecreateField(u8 *arg0) {
         CommentaryTask_StartConditions(CommentaryTask_Get());
     }
     MatchState_ResetForReturn(arg0);
-    LeagueMatchState_NextStep(arg0 + 0x3AAC);
+    LeagueMatchState_NextStep(((LeagueMatchState *)arg0)->obj3AAC);
 }
 
 /* With everything loaded goes to the at-bat in the field (League). */
 void LeagueMatchState_EnterField(u8 *arg0) {
     MatchState_SetBallparkTime();
     Uniform_BuildForMatch();
-    LeagueMatchState_SetLevelStep((s32 *)(arg0 + 0x3AAC), 0, 1);
+    LeagueMatchState_SetLevelStep((s32 *)(((LeagueMatchState *)arg0)->obj3AAC), 0, 1);
     LeagueMatchState_SetLevelStep((s32 *)(arg0 + 0x3AAC), 1, 5);
     LeagueMatchState_SetLevelStep((s32 *)(arg0 + 0x3AAC), 2, 0);
 }
@@ -1409,7 +1413,7 @@ void LeagueMatchState_LeaveQuickPlay(u8 *arg0) {
     Task_Kill(((LeagueMatchState *)arg0)->unk3AA8);
     MatchSub_SaveBackup();
     Scene_RequestChange(Scene_GetManager(), v);
-    LeagueMatchState_NextStep(arg0 + 0x3AAC);
+    LeagueMatchState_NextStep(((LeagueMatchState *)arg0)->obj3AAC);
 }
 
 /* Gives the screen asked for from quick play. */
@@ -1424,8 +1428,8 @@ void LeagueMatchState_WaitScreen(void *arg0) {
     Scene_GetManager();
     if (Scene_IsMatchBack() != 0) {
         Match_RefreshFielders();
-        LineupChange_Resolve((char *)arg0 + 0x5C);
-        LeagueMatchState_SetStep((char *)arg0 + 0x3AAC, 1);
+        LineupChange_Resolve(((LeagueMatchState *)arg0)->obj5C);
+        LeagueMatchState_SetStep(((LeagueMatchState *)arg0)->obj3AAC, 1);
     }
 }
 

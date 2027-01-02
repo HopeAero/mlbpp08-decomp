@@ -1098,6 +1098,10 @@ extern void *lbl_1_data_1557B0[];
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 
+typedef struct CalendarDayGrid {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ VObjDel44E4D4 *unkDC;
+} CalendarDayGrid;
 extern "C" void *CalendarDayGrid_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         s32 off;
@@ -1109,9 +1113,9 @@ extern "C" void *CalendarDayGrid_Destroy(void *arg0, s32 arg1) {
                 *(VObjDel44E4D4 **)((u8 *)arg0 + off + 0xE0) = 0;
             }
         }
-        if (*(VObjDel44E4D4 **)((u8 *)arg0 + 0xDC)) {
-            delete *(VObjDel44E4D4 **)((u8 *)arg0 + 0xDC);
-            *(VObjDel44E4D4 **)((u8 *)arg0 + 0xDC) = 0;
+        if (((CalendarDayGrid *)arg0)->unkDC) {
+            delete ((CalendarDayGrid *)arg0)->unkDC;
+            ((CalendarDayGrid *)arg0)->unkDC = 0;
         }
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);

@@ -760,21 +760,37 @@ extern "C" void ControllerNotice_Build(void *self_) {
 extern void Panel_SetPalette(void *, s32);
 #pragma cplusplus on
 
+typedef struct ControlPanel {
+    /* 0000 */ u8 pad0[0xE0];
+    /* 00E0 */ s32 unkE0;
+    /* 00E4 */ u8 unkE4;
+    /* 00E5 */ u8 padE5[0x3];
+    /* 00E8 */ u32 unkE8;
+    /* 00EC */ s32 unkEC;
+    /* 00F0 */ u8 padF0[0xF0];
+    /* 01E0 */ void *unk1E0;
+    /* 01E4 */ u8 pad1E4[0x11C];
+    /* 0300 */ u8 obj300[0x520];
+    /* 0820 */ u8 obj820[0x520];
+    /* 0D40 */ u8 objD40[0x200];
+    /* 0F40 */ u8 objF40[0x300];
+    /* 1240 */ void *unk1240;
+} ControlPanel;
 extern "C" void ControlPanel_ShowLayout(u8 *arg0, s32 arg1) {
     if (arg1 == 0) {
-        Panel_SetPalette(*(void **)(arg0 + 0x1E0), 3);
-        if (*(u32 *)(arg0 + 0xE8) <= 1) {
-            Picture_Load(arg0 + 0xD40, FILE_env_controller, lbl_1_data_6F760[*(u32 *)(arg0 + 0xEC)][0]);
+        Panel_SetPalette(((ControlPanel *)arg0)->unk1E0, 3);
+        if (((ControlPanel *)arg0)->unkE8 <= 1) {
+            Picture_Load(((ControlPanel *)arg0)->objD40, FILE_env_controller, lbl_1_data_6F760[((u32)((ControlPanel *)arg0)->unkEC)][0]);
         }
-        ((VObj2B485C *)(arg0 + 0x300))->vf10(1);
-        ((VObj2B485C *)(arg0 + 0x820))->vf10(0);
+        ((VObj2B485C *)(((ControlPanel *)arg0)->obj300))->vf10(1);
+        ((VObj2B485C *)(((ControlPanel *)arg0)->obj820))->vf10(0);
     } else {
-        Panel_SetPalette(*(void **)(arg0 + 0x1E0), 0);
-        if (*(u32 *)(arg0 + 0xE8) <= 1) {
-            Picture_Load(arg0 + 0xD40, FILE_env_controller, lbl_1_data_6F760[*(u32 *)(arg0 + 0xEC)][1]);
+        Panel_SetPalette(((ControlPanel *)arg0)->unk1E0, 0);
+        if (((ControlPanel *)arg0)->unkE8 <= 1) {
+            Picture_Load(((ControlPanel *)arg0)->objD40, FILE_env_controller, lbl_1_data_6F760[((u32)((ControlPanel *)arg0)->unkEC)][1]);
         }
-        ((VObj2B485C *)(arg0 + 0x300))->vf10(0);
-        ((VObj2B485C *)(arg0 + 0x820))->vf10(1);
+        ((VObj2B485C *)(((ControlPanel *)arg0)->obj300))->vf10(0);
+        ((VObj2B485C *)(((ControlPanel *)arg0)->obj820))->vf10(1);
     }
 }
 
@@ -816,54 +832,54 @@ extern "C" void fn_1_2B457C(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 void ControlPanel_ShowRumble(u8 *arg0, s32 arg1) {
-    if (*(u32 *)(arg0 + 0xE8) <= 1) {
+    if (((ControlPanel *)arg0)->unkE8 <= 1) {
         if (arg1 != 0) {
-            Picture_Load(arg0 + 0xF40, FILE_env_controller, lbl_1_data_724E0[1]);
+            Picture_Load(((ControlPanel *)arg0)->objF40, FILE_env_controller, lbl_1_data_724E0[1]);
         } else {
-            Picture_Load(arg0 + 0xF40, FILE_env_controller, lbl_1_data_724E0[0]);
+            Picture_Load(((ControlPanel *)arg0)->objF40, FILE_env_controller, lbl_1_data_724E0[0]);
         }
     }
 }
 
 void ControlPanel_SelectNextOption(u8 *arg0) {
     s32 mode;
-    *(s32 *)(arg0 + 0xE0) += 1;
-    if (*(s32 *)(arg0 + 0xE0) > 3) {
-        *(s32 *)(arg0 + 0xE0) = 0;
+    ((ControlPanel *)arg0)->unkE0 += 1;
+    if (((ControlPanel *)arg0)->unkE0 > 3) {
+        ((ControlPanel *)arg0)->unkE0 = 0;
     }
-    mode = *(s32 *)(arg0 + 0xEC);
-    if (mode == 1 && *(s32 *)(arg0 + 0xE0) == 2) {
-        *(s32 *)(arg0 + 0xE0) = 3;
-    } else if (mode == 2 && *(s32 *)(arg0 + 0xE0) == 3) {
-        *(s32 *)(arg0 + 0xE0) = 0;
+    mode = ((ControlPanel *)arg0)->unkEC;
+    if (mode == 1 && ((ControlPanel *)arg0)->unkE0 == 2) {
+        ((ControlPanel *)arg0)->unkE0 = 3;
+    } else if (mode == 2 && ((ControlPanel *)arg0)->unkE0 == 3) {
+        ((ControlPanel *)arg0)->unkE0 = 0;
     }
-    if (*(u8 *)(arg0 + 0xE4) == 0) return;
-    CursorFrame_FitPictureFromFile(*(void **)(arg0 + 0x1240), FILE_env_controller,
-        lbl_1_data_724E8[*(s32 *)(arg0 + 0xEC)][*(s32 *)(arg0 + 0xE0)], 1);
+    if (((ControlPanel *)arg0)->unkE4 == 0) return;
+    CursorFrame_FitPictureFromFile(((ControlPanel *)arg0)->unk1240, FILE_env_controller,
+        lbl_1_data_724E8[((ControlPanel *)arg0)->unkEC][((ControlPanel *)arg0)->unkE0], 1);
 }
 
 void ControlPanel_SelectPrevOption(u8 *arg0) {
-    s32 *p = (s32 *)(arg0 + 0xE0);
+    s32 *p = (s32 *)((u8 *)&((ControlPanel *)arg0)->unkE0);
     *p -= 1;
     if (*p < 0) {
         *p = 3;
     }
-    if (*(s32 *)(arg0 + 0xEC) == 1 && *p == 2) {
+    if (((ControlPanel *)arg0)->unkEC == 1 && *p == 2) {
         *p = 1;
-    } else if (*(s32 *)(arg0 + 0xEC) == 2 && *p == 3) {
+    } else if (((ControlPanel *)arg0)->unkEC == 2 && *p == 3) {
         *p = 2;
     }
-    if (*(u8 *)(arg0 + 0xE4) != 0) {
-        CursorFrame_FitPictureFromFile(*(void **)(arg0 + 0x1240), FILE_env_controller, lbl_1_data_724E8[*(s32 *)(arg0 + 0xEC)][*p], 1);
+    if (((ControlPanel *)arg0)->unkE4 != 0) {
+        CursorFrame_FitPictureFromFile(((ControlPanel *)arg0)->unk1240, FILE_env_controller, lbl_1_data_724E8[((ControlPanel *)arg0)->unkEC][*p], 1);
     }
 }
 
 s32 ControlPanel_ResetOption(u8 *arg0) {
-    *(s32 *)(arg0 + 0xE0) = 0;
-    if (*(u8 *)(arg0 + 0xE4) == 0) {
+    ((ControlPanel *)arg0)->unkE0 = 0;
+    if (((ControlPanel *)arg0)->unkE4 == 0) {
         return;
     }
-    return CursorFrame_FitPictureFromFile(*(void **)(arg0 + 0x1240), FILE_env_controller, lbl_1_data_724E8[*(s32 *)(arg0 + 0xEC)][0], 1);
+    return CursorFrame_FitPictureFromFile(((ControlPanel *)arg0)->unk1240, FILE_env_controller, lbl_1_data_724E8[((ControlPanel *)arg0)->unkEC][0], 1);
 }
 
 #pragma cplusplus on

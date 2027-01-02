@@ -31,21 +31,43 @@
 
 /* Batting Order Menu: 0x48F0 bytes. */
 typedef struct BattingOrderMenu {
-    u8 pad0[0x2B44];
+    /* 0000 */ u8 pad0[0x2B34];
+    /* 2B34 */ s32 unk2B34;
+    /* 2B38 */ s32 unk2B38;
+    /* 2B3C */ s32 unk2B3C;
+    /* 2B40 */ s32 unk2B40;
     /* 2B44 */ s32 unk2B44;
-    u8 pad2B48[0x3A8];
+    /* 2B48 */ u8 pad2B48[0x8];
+    /* 2B50 */ u8 obj2B50[0xE0];
+    /* 2C30 */ u8 obj2C30[0x100];
+    /* 2D30 */ u8 obj2D30[0x1C];
+    /* 2D4C */ u8 obj2D4C[0x6C];
+    /* 2DB8 */ u8 obj2DB8[0x1C];
+    /* 2DD4 */ u8 obj2DD4[0x1C];
+    /* 2DF0 */ u8 obj2DF0[0x100];
     /* 2EF0 */ s32 state;
     /* 2EF4 */ s32 unk2EF4;
     /* 2EF8 */ s32 unk2EF8;
     /* 2EFC */ s32 unk2EFC;
     /* 2F00 */ u8 unk2F00;
-    u8 pad2F01[0x1F3];
+    /* 2F01 */ u8 pad2F01[0xF];
+    /* 2F10 */ u8 obj2F10[0xE0];
+    /* 2FF0 */ u8 obj2FF0[0x100];
+    /* 30F0 */ s32 unk30F0;
     /* 30F4 */ u8 unk30F4;
-    u8 pad30F5[0x170B];
+    /* 30F5 */ u8 pad30F5[0xB];
+    /* 3100 */ u8 obj3100[0xAA0];
+    /* 3BA0 */ u8 obj3BA0[0xAA0];
+    /* 4640 */ u8 obj4640[0xE0];
+    /* 4720 */ u8 obj4720[0xE0];
     /* 4800 */ u8 unk4800;
-    u8 pad4801[0x37];
+    /* 4801 */ u8 pad4801[0x1B];
+    /* 481C */ u8 obj481C[0x1C];
     /* 4838 */ s32 unk4838;
-    u8 pad483C[0xAB];
+    /* 483C */ u8 pad483C[0x4];
+    /* 4840 */ u8 obj4840[0x80];
+    /* 48C0 */ u8 obj48C0[0xC];
+    /* 48CC */ u8 obj48CC[0x1B];
     /* 48E7 */ u8 unk48E7;
     u8 pad48E8[0x8];
 } BattingOrderMenu;
@@ -498,38 +520,38 @@ void *BattingOrderMenu_Create(void *arg0) {
     s32 i;
     LineupMenu_Create(arg0);
     *(void **)arg0 = &(*(void * *)lbl_1_data_259C);
-    Pane_Create(p + 0x2B50);
-    Picture_Create(p + 0x2C30);
-    CursorList_Create(p + 0x2D30);
-    ListCursor_Create(p + 0x2D4C);
-    PictureList_Create(p + 0x2DB8);
-    PictureList_Create(p + 0x2DD4);
-    Picture_Create(p + 0x2DF0);
-    Pane_Create(p + 0x2F10);
-    Picture_Create(p + 0x2FF0);
-    __construct_array(p + 0x3100, OrderRow_Create, OrderRow_Destroy, 0x110, 10);
-    __construct_array(p + 0x3BA0, OrderRow_Create, OrderRow_Destroy, 0x110, 10);
-    Pane_Create(p + 0x4640);
-    Pane_Create(p + 0x4720);
-    BenchList_Create((s32)(p + 0x4800));
-    NodeGroup_Create(p + 0x481C);
-    Slide_Create(p + 0x4840);
-    OrderPick_Create(p + 0x48C0);
-    *(s32 *)(p + 0x2B34) = 0;
-    *(s32 *)(p + 0x2B38) = 0;
-    *(s32 *)(p + 0x2B3C) = 0;
-    *(s32 *)(p + 0x2B40) = 0;
-    *(s32 *)(p + 0x2B44) = 0;
-    *(s32 *)(p + 0x30F0) = 0;
-    *(s32 *)(p + 0x2EF0) = 0;
-    *(s32 *)(p + 0x2EF4) = 0;
-    *(s32 *)(p + 0x2EF8) = 0;
-    *(s32 *)(p + 0x2EFC) = 0;
+    Pane_Create(((BattingOrderMenu *)p)->obj2B50);
+    Picture_Create(((BattingOrderMenu *)p)->obj2C30);
+    CursorList_Create(((BattingOrderMenu *)p)->obj2D30);
+    ListCursor_Create(((BattingOrderMenu *)p)->obj2D4C);
+    PictureList_Create(((BattingOrderMenu *)p)->obj2DB8);
+    PictureList_Create(((BattingOrderMenu *)p)->obj2DD4);
+    Picture_Create(((BattingOrderMenu *)p)->obj2DF0);
+    Pane_Create(((BattingOrderMenu *)p)->obj2F10);
+    Picture_Create(((BattingOrderMenu *)p)->obj2FF0);
+    __construct_array(((BattingOrderMenu *)p)->obj3100, OrderRow_Create, OrderRow_Destroy, 0x110, 10);
+    __construct_array(((BattingOrderMenu *)p)->obj3BA0, OrderRow_Create, OrderRow_Destroy, 0x110, 10);
+    Pane_Create(((BattingOrderMenu *)p)->obj4640);
+    Pane_Create(((BattingOrderMenu *)p)->obj4720);
+    BenchList_Create((s32)((u8 *)&((BattingOrderMenu *)p)->unk4800));
+    NodeGroup_Create(((BattingOrderMenu *)p)->obj481C);
+    Slide_Create(((BattingOrderMenu *)p)->obj4840);
+    OrderPick_Create(((BattingOrderMenu *)p)->obj48C0);
+    ((BattingOrderMenu *)p)->unk2B34 = 0;
+    ((BattingOrderMenu *)p)->unk2B38 = 0;
+    ((BattingOrderMenu *)p)->unk2B3C = 0;
+    ((BattingOrderMenu *)p)->unk2B40 = 0;
+    ((BattingOrderMenu *)p)->unk2B44 = 0;
+    ((BattingOrderMenu *)p)->unk30F0 = 0;
+    ((BattingOrderMenu *)p)->state = 0;
+    ((BattingOrderMenu *)p)->unk2EF4 = 0;
+    ((BattingOrderMenu *)p)->unk2EF8 = 0;
+    ((BattingOrderMenu *)p)->unk2EFC = 0;
     p[0x2F00] = 0;
-    *(s32 *)(p + 0x4838) = 0;
+    ((BattingOrderMenu *)p)->unk4838 = 0;
     p[0x30F4] = 0;
     p[0x48E7] = 0;
-    q = p + 0x48CC;
+    q = ((BattingOrderMenu *)p)->obj48CC;
     for (i = 0; i < 9; i++) {
         memset(q, 0, 3);
         q += 3;
@@ -577,28 +599,41 @@ s32 BenchList_Create(s32 arg0) {
     return arg0;
 }
 
+typedef struct OrderPick {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ s32 unk4;
+    /* 0008 */ u8 unk8;
+} OrderPick;
 /* Prepares the note of what has been picked up in the batting order. */
 void OrderPick_Create(void *arg0) {
     *(s32 *)arg0 = 0;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(u8 *)((char *)arg0 + 8) = 0;
+    ((OrderPick *)arg0)->unk4 = 0;
+    ((OrderPick *)arg0)->unk8 = 0;
 }
 
 extern void *lbl_1_data_2780[];
 void *CursorList_Create(void *);
 void *CursorList_CreateItems(void *);
+typedef struct CursorList {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ void *unk4;
+    /* 0008 */ void *unk8;
+    /* 000C */ int unkC;
+    /* 0010 */ u8 pad10[0x4];
+    /* 0014 */ int unk14;
+} CursorList;
 /* Prepares an empty list of cursors. */
 void *CursorList_Create(void *arg0) {
     *(void **)arg0 = ((u8 *)lbl_1_data_2780);
-    CursorList_CreateItems((char *)arg0 + 4);
+    CursorList_CreateItems((u8 *)&((CursorList *)arg0)->unk4);
     return arg0;
 }
 
 /* Prepares the inner part of a list of cursors. */
 void *CursorList_CreateItems(void *arg0) {
     *(void **)arg0 = ((u8 *)lbl_1_data_27A0);
-    CursorList_CreateEnd((char *)arg0 + 4);
-    *(int *)((char *)arg0 + 0x14) = 0;
+    CursorList_CreateEnd((u8 *)&((CursorList *)arg0)->unk4);
+    ((CursorList *)arg0)->unk14 = 0;
     return arg0;
 }
 
@@ -609,8 +644,8 @@ void CursorList_InitLink(void *);
 void *CursorList_CreateEnd(void *arg0) {
     CursorList_InitLink(arg0);
     *(void **)arg0 = ((unsigned char *)lbl_1_data_27B0);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    ((CursorList *)arg0)->unk8 = arg0;
+    ((CursorList *)arg0)->unk4 = arg0;
     return arg0;
 }
 
@@ -639,9 +674,9 @@ void *CursorList_DestroyItems(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_27A0);
         CursorList_ClearLinks(arg0);
-        *(int *)((char *)arg0 + 8) = 0;
-        *(int *)((char *)arg0 + 0xc) = 0;
-        CursorList_DestroyEnd((s32)((char *)arg0 + 4), -1);
+        *(int *)((u8 *)&((CursorList *)arg0)->unk8) = 0;
+        ((CursorList *)arg0)->unkC = 0;
+        CursorList_DestroyEnd((s32)((u8 *)&((CursorList *)arg0)->unk4), -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -663,7 +698,7 @@ void CursorList_ClearLinks(void *arg0) {
 /* Removes the first link of a list of cursors. */
 extern "C" void CursorList_RemoveLast(void *arg0) {
     s32 *list = (s32 *)arg0;
-    u8 *sentinel = (u8 *)list + 4;
+    u8 *sentinel = (u8 *)&((CursorList *)list)->unk4;
     u8 *node = (u8 *)list[2];
     *(u8 **)(*(u8 **)(node + 4) + 8) = sentinel;
     list[2] = *(s32 *)(list[2] + 4);
@@ -694,7 +729,7 @@ extern "C" void *CursorList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_2780);
         ((V1AC60 *)arg0)->vf18();
-        CursorList_DestroyItems((char *)arg0 + 4, -1);
+        CursorList_DestroyItems((u8 *)&((CursorList *)arg0)->unk4, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -715,7 +750,7 @@ extern "C" void CursorList_Clear(s32 arg0) {
     s32 end;
 
     CursorList_ClearPlace(&it);
-    for (CursorList_GetFirst(&begin, (void *)(arg0 + 4)), CursorList_SetPlace(&it, &begin);
+    for (CursorList_GetFirst(&begin, (void *)((s32)&((CursorList *)arg0)->unk4)), CursorList_SetPlace(&it, &begin);
          CursorList_GetEnd(&end, (void *)(arg0 + 4)), CursorList_AreDifferent(&it, &end);
          CursorList_MoveNext(&next, &it, 0)) {
         VObj *obj = *(VObj **)CursorList_GetEntry(&it);
@@ -758,18 +793,26 @@ void CursorList_CopyPlace(s32 *arg0, s32 *arg1) { *arg0 = *arg1; }
 extern void *lbl_1_data_2720[];
 void *PictureList_Create(void *);
 void *PictureList_CreateItems(void *);
+typedef struct PictureList {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ void *unk4;
+    /* 0008 */ void *unk8;
+    /* 000C */ int unkC;
+    /* 0010 */ u8 pad10[0x4];
+    /* 0014 */ int unk14;
+} PictureList;
 /* Prepares an empty list of pictures. */
 void *PictureList_Create(void *arg0) {
     *(void **)arg0 = ((u8 *)lbl_1_data_2720);
-    PictureList_CreateItems((char *)arg0 + 4);
+    PictureList_CreateItems((u8 *)&((PictureList *)arg0)->unk4);
     return arg0;
 }
 
 /* Prepares the inner part of a list of pictures. */
 void *PictureList_CreateItems(void *arg0) {
     *(void **)arg0 = ((unsigned int *)lbl_1_data_2740);
-    PictureList_CreateEnd((char *)arg0 + 4);
-    *(int *)((char *)arg0 + 0x14) = 0;
+    PictureList_CreateEnd((u8 *)&((PictureList *)arg0)->unk4);
+    ((PictureList *)arg0)->unk14 = 0;
     return arg0;
 }
 
@@ -780,8 +823,8 @@ void PictureList_InitLink(void *);
 void *PictureList_CreateEnd(void *arg0) {
     PictureList_InitLink(arg0);
     *(void **)arg0 = ((unsigned char *)lbl_1_data_2750);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    ((PictureList *)arg0)->unk8 = arg0;
+    ((PictureList *)arg0)->unk4 = arg0;
     return arg0;
 }
 
@@ -814,9 +857,9 @@ void *PictureList_DestroyItems(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((unsigned int *)lbl_1_data_2740);
         PictureList_ClearLinks(arg0);
-        *(int *)((char *)arg0 + 8) = 0;
-        *(int *)((char *)arg0 + 0xc) = 0;
-        PictureList_DestroyEnd((s32)((char *)arg0 + 4), -1);
+        *(int *)((u8 *)&((PictureList *)arg0)->unk8) = 0;
+        ((PictureList *)arg0)->unkC = 0;
+        PictureList_DestroyEnd((s32)((u8 *)&((PictureList *)arg0)->unk4), -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -837,7 +880,7 @@ void PictureList_ClearLinks(void *arg0) {
 /* Removes the first link of a list of pictures. */
 extern "C" void PictureList_RemoveLast(void *arg0) {
     s32 *list = (s32 *)arg0;
-    u8 *sentinel = (u8 *)list + 4;
+    u8 *sentinel = (u8 *)&((PictureList *)list)->unk4;
     u8 *node = (u8 *)list[2];
     *(u8 **)(*(u8 **)(node + 4) + 8) = sentinel;
     list[2] = *(s32 *)(list[2] + 4);
@@ -872,7 +915,7 @@ extern "C" void *PictureList_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_2720);
         ((V1AC60 *)arg0)->vf18();
-        PictureList_DestroyItems((char *)arg0 + 4, -1);
+        PictureList_DestroyItems((u8 *)&((PictureList *)arg0)->unk4, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -894,7 +937,7 @@ extern "C" void PictureList_Clear(s32 arg0) {
     s32 end;
 
     PictureList_ClearPlace(&it);
-    for (PictureList_GetFirst(&begin, (void *)(arg0 + 4)), PictureList_SetPlace(&it, &begin);
+    for (PictureList_GetFirst(&begin, (void *)((s32)&((PictureList *)arg0)->unk4)), PictureList_SetPlace(&it, &begin);
          PictureList_GetEnd(&end, (void *)(arg0 + 4)), PictureList_AreDifferent(&it, &end);
          PictureList_MoveNext(&next, &it, 0)) {
         VObj *obj = *(VObj **)PictureList_GetEntry(&it);
@@ -938,21 +981,21 @@ void PictureList_CopyPlace(s32 *arg0, s32 *arg1) { *arg0 = *arg1; }
 /* Frees the batting order screen. */
 void *BattingOrderMenu_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        Slide_Destroy((u8 *)arg0 + 0x4840, -1);
-        NodeGroup_Destroy((u8 *)arg0 + 0x481C, -1);
-        Pane_Destroy((u8 *)arg0 + 0x4720, -1);
-        Pane_Destroy((u8 *)arg0 + 0x4640, -1);
-        __destroy_arr((u8 *)arg0 + 0x3BA0, OrderRow_Destroy, 0x110, 10);
-        __destroy_arr((u8 *)arg0 + 0x3100, OrderRow_Destroy, 0x110, 10);
-        Picture_Destroy((u8 *)arg0 + 0x2FF0, -1);
-        Pane_Destroy((u8 *)arg0 + 0x2F10, -1);
-        Picture_Destroy((u8 *)arg0 + 0x2DF0, -1);
-        PictureList_Destroy((u8 *)arg0 + 0x2DD4, -1);
-        PictureList_Destroy((u8 *)arg0 + 0x2DB8, -1);
-        ListCursor_Destroy((u8 *)arg0 + 0x2D4C, -1);
-        CursorList_Destroy((u8 *)arg0 + 0x2D30, -1);
-        Picture_Destroy((u8 *)arg0 + 0x2C30, -1);
-        Pane_Destroy((u8 *)arg0 + 0x2B50, -1);
+        Slide_Destroy(((BattingOrderMenu *)arg0)->obj4840, -1);
+        NodeGroup_Destroy(((BattingOrderMenu *)arg0)->obj481C, -1);
+        Pane_Destroy(((BattingOrderMenu *)arg0)->obj4720, -1);
+        Pane_Destroy(((BattingOrderMenu *)arg0)->obj4640, -1);
+        __destroy_arr(((BattingOrderMenu *)arg0)->obj3BA0, OrderRow_Destroy, 0x110, 10);
+        __destroy_arr(((BattingOrderMenu *)arg0)->obj3100, OrderRow_Destroy, 0x110, 10);
+        Picture_Destroy(((BattingOrderMenu *)arg0)->obj2FF0, -1);
+        Pane_Destroy(((BattingOrderMenu *)arg0)->obj2F10, -1);
+        Picture_Destroy(((BattingOrderMenu *)arg0)->obj2DF0, -1);
+        PictureList_Destroy(((BattingOrderMenu *)arg0)->obj2DD4, -1);
+        PictureList_Destroy(((BattingOrderMenu *)arg0)->obj2DB8, -1);
+        ListCursor_Destroy(((BattingOrderMenu *)arg0)->obj2D4C, -1);
+        CursorList_Destroy(((BattingOrderMenu *)arg0)->obj2D30, -1);
+        Picture_Destroy(((BattingOrderMenu *)arg0)->obj2C30, -1);
+        Pane_Destroy(((BattingOrderMenu *)arg0)->obj2B50, -1);
         LineupMenu_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -1026,7 +1069,7 @@ extern "C" void BattingOrderMenu_LoadOrder(void *arg0) {
 }
 #pragma cplusplus reset
 /* Sets whether the order on the screen is the one with a designated hitter. */
-void BattingOrderMenu_SetUsesDh(void *arg0, s32 arg1) { *((u8 *)arg0 + 0x2f00) = arg1; }
+void BattingOrderMenu_SetUsesDh(void *arg0, s32 arg1) { *((u8 *)&((BattingOrderMenu *)arg0)->unk2F00) = arg1; }
 
 /* Forgets the batting order kept to be pasted in the other one. */
 void KeptOrder_Clear(u8 *arg0) {
@@ -1043,30 +1086,30 @@ extern "C" void BattingOrderMenu_Release(void *self) {
     char *q;
     s32 i;
     char *arg0 = (char *)self;
-    p = *(V1B53CObj **)(arg0 + 0x2B34);
+    p = *(V1B53CObj **)((u8 *)&((BattingOrderMenu *)arg0)->unk2B34);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        *(void **)(arg0 + 0x2B34) = 0;
+        *(void **)((u8 *)&((BattingOrderMenu *)arg0)->unk2B34) = 0;
     }
-    p = *(V1B53CObj **)(arg0 + 0x2B38);
+    p = *(V1B53CObj **)((u8 *)&((BattingOrderMenu *)arg0)->unk2B38);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        *(void **)(arg0 + 0x2B38) = 0;
+        *(void **)((u8 *)&((BattingOrderMenu *)arg0)->unk2B38) = 0;
     }
-    p = *(V1B53CObj **)(arg0 + 0x2B3C);
+    p = *(V1B53CObj **)((u8 *)&((BattingOrderMenu *)arg0)->unk2B3C);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        *(void **)(arg0 + 0x2B3C) = 0;
+        *(void **)((u8 *)&((BattingOrderMenu *)arg0)->unk2B3C) = 0;
     }
-    p = *(V1B53CObj **)(arg0 + 0x2B40);
+    p = *(V1B53CObj **)((u8 *)&((BattingOrderMenu *)arg0)->unk2B40);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        *(void **)(arg0 + 0x2B40) = 0;
+        *(void **)((u8 *)&((BattingOrderMenu *)arg0)->unk2B40) = 0;
     }
-    p = *(V1B53CObj **)(arg0 + 0x30F0);
+    p = *(V1B53CObj **)((u8 *)&((BattingOrderMenu *)arg0)->unk30F0);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        *(void **)(arg0 + 0x30F0) = 0;
+        *(void **)((u8 *)&((BattingOrderMenu *)arg0)->unk30F0) = 0;
     }
     q = arg0 + 0x3BA0;
     for (i = 0; i < 10; i++) {
@@ -1109,7 +1152,7 @@ void BattingOrderMenu_Refresh(void *arg0) {
 void BattingOrderMenu_EndSwap(void *arg0) {
     fn_1_17308(arg0);
     if (((BattingOrderMenu *)arg0)->unk30F4 != 0) {
-        Screen_AttachNode((char *)arg0 + 0x2F10, (void *)Screen_GetLayer(arg0, 9));
+        Screen_AttachNode(((BattingOrderMenu *)arg0)->obj2F10, (void *)Screen_GetLayer(arg0, 9));
     }
 }
 typedef struct {
@@ -1159,7 +1202,7 @@ extern "C" void BattingOrderMenu_Update(u8 *arg0)
     if (s == 3) goto c3;
     goto end;
 c0:
-    n = ListCursor_GetIndex(self + 0x2D4C);
+    n = ListCursor_GetIndex(((BattingOrderMenu *)self)->obj2D4C);
     if (Input_IsAcceptPressed(0)) {
         if (n == 1) {
             if (self[0x48E7]) {
@@ -1302,7 +1345,7 @@ void BattingOrderMenu_KeepOrder(u8 *arg0) {
     u8 *p;
     s32 i;
     if (((BattingOrderMenu *)arg0)->unk48E7 != 0) {
-        p = arg0 + 0x48CC;
+        p = ((BattingOrderMenu *)arg0)->obj48CC;
         for (i = 0; i < 9; i++) {
             OrderEntry_Copy(BattingOrderMenu_GetTeamEntry(arg0, i), p);
             p += 3;
@@ -1336,7 +1379,7 @@ void BattingOrderMenu_MoveUp(u8 *arg0) {
         }
         if (((BattingOrderMenu *)arg0)->unk2EFC > 0) {
             ((BattingOrderMenu *)arg0)->unk2EFC = ((BattingOrderMenu *)arg0)->unk2EFC - 1;
-        } else if (OrderPick_IsActive(arg0 + 0x48C0) != 0) {
+        } else if (OrderPick_IsActive(((BattingOrderMenu *)arg0)->obj48C0) != 0) {
             if (BattingOrderMenu_HasBenchBelow(arg0) != 0) {
                 ((BattingOrderMenu *)arg0)->unk2EFC = 8;
             } else {
@@ -1345,16 +1388,16 @@ void BattingOrderMenu_MoveUp(u8 *arg0) {
             }
         } else {
             ((BattingOrderMenu *)arg0)->state = 0;
-            ListCursor_SetIndex(arg0 + 0x2D4C, 2);
+            ListCursor_SetIndex(((BattingOrderMenu *)arg0)->obj2D4C, 2);
         }
     } else {
         if (old > 0) {
             ((BattingOrderMenu *)arg0)->unk2EFC = old - 1;
-        } else if (OrderPick_IsActive(arg0 + 0x48C0) != 0) {
+        } else if (OrderPick_IsActive(((BattingOrderMenu *)arg0)->obj48C0) != 0) {
             ((BattingOrderMenu *)arg0)->unk2EFC = 8;
         } else {
             ((BattingOrderMenu *)arg0)->state = 0;
-            ListCursor_SetIndex(arg0 + 0x2D4C, 0);
+            ListCursor_SetIndex(((BattingOrderMenu *)arg0)->obj2D4C, 0);
         }
     }
     if (old != ((BattingOrderMenu *)arg0)->unk2EFC || ((BattingOrderMenu *)arg0)->state == 0) {
@@ -1385,7 +1428,7 @@ void BattingOrderMenu_MoveDown(u8 *arg0) {
         }
         if (((BattingOrderMenu *)arg0)->unk2EFC + ((BattingOrderMenu *)arg0)->unk4838 < ((BattingOrderMenu *)arg0)->unk4800 - 1) {
             ((BattingOrderMenu *)arg0)->unk2EFC = ((BattingOrderMenu *)arg0)->unk2EFC + 1;
-        } else if (OrderPick_IsActive(arg0 + 0x48C0) != 0) {
+        } else if (OrderPick_IsActive(((BattingOrderMenu *)arg0)->obj48C0) != 0) {
             if (BattingOrderMenu_HasBenchAbove(arg0) != 0) {
                 ((BattingOrderMenu *)arg0)->unk2EFC = 1;
             } else {
@@ -1393,16 +1436,16 @@ void BattingOrderMenu_MoveDown(u8 *arg0) {
             }
         } else {
             ((BattingOrderMenu *)arg0)->state = 0;
-            ListCursor_SetIndex(arg0 + 0x2D4C, 2);
+            ListCursor_SetIndex(((BattingOrderMenu *)arg0)->obj2D4C, 2);
         }
     } else {
         if (old < 8) {
             ((BattingOrderMenu *)arg0)->unk2EFC = old + 1;
-        } else if (OrderPick_IsActive(arg0 + 0x48C0) != 0) {
+        } else if (OrderPick_IsActive(((BattingOrderMenu *)arg0)->obj48C0) != 0) {
             ((BattingOrderMenu *)arg0)->unk2EFC = 0;
         } else {
             ((BattingOrderMenu *)arg0)->state = 0;
-            ListCursor_SetIndex(arg0 + 0x2D4C, 0);
+            ListCursor_SetIndex(((BattingOrderMenu *)arg0)->obj2D4C, 0);
         }
     }
     if (old != ((BattingOrderMenu *)arg0)->unk2EFC || ((BattingOrderMenu *)arg0)->state == 0) {
@@ -1465,7 +1508,7 @@ int OrderPick_GetKind(int* arg0) { return *arg0; }
 /* Moves the cursor to the column before. */
 void BattingOrderMenu_MoveLeft(u8 *arg0) {
     s32 old = ((BattingOrderMenu *)arg0)->unk2EF8;
-    if (OrderPick_IsActive(arg0 + 0x48C0) != 0) {
+    if (OrderPick_IsActive(((BattingOrderMenu *)arg0)->obj48C0) != 0) {
         if (OrderPick_GetKind((int *)(arg0 + 0x48C0)) == 1) {
             return;
         }
@@ -1514,11 +1557,11 @@ struct V1C374 : V1A3AC {
 };
 /* Picks up what is under the cursor, or changes it with what was picked before. */
 extern "C" void BattingOrderMenu_Accept(u8 *self) {
-    if (OrderPick_IsActive(self + 0x48C0) != 0) {
+    if (OrderPick_IsActive(((BattingOrderMenu *)self)->obj48C0) != 0) {
         if (((V1C374 *)self)->v104() != 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             ((BattingOrderMenu *)self)->unk48E7 = 1;
-            ((List1E5B0 *)(self + 0x2DD4))->vf14(0)->vf10(0);
+            ((List1E5B0 *)(((BattingOrderMenu *)self)->obj2DD4))->vf14(0)->vf10(0);
             BattingOrderMenu_DrawOrder(self);
             OrderPick_Clear(self + 0x48C0);
         } else {
@@ -1532,7 +1575,7 @@ extern "C" void BattingOrderMenu_Accept(u8 *self) {
             u8 v = p->entries[((BattingOrderMenu *)self)->unk2EFC].mark = !p->entries[((BattingOrderMenu *)self)->unk2EFC].mark;
             OrderRow_SetMark((F054Obj *)&p->slots[((BattingOrderMenu *)self)->unk2EFC], v != 0);
             ((BattingOrderMenu *)self)->unk48E7 = 1;
-            ((List1E5B0 *)(self + 0x2DD4))->vf14(0)->vf10(0);
+            ((List1E5B0 *)(((BattingOrderMenu *)self)->obj2DD4))->vf14(0)->vf10(0);
         } else {
             s32 a = 0;
             s32 b;
@@ -1558,15 +1601,15 @@ extern "C" void BattingOrderMenu_Accept(u8 *self) {
 #pragma dont_inline on
 /* Drops what was picked up in the batting order. */
 void OrderPick_Clear(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, u8 *, 8) = 0;
+    ((OrderPick *)arg0)->unk4 = 0;
+    ((OrderPick *)arg0)->unk8 = 0;
 }
 
 /* Notes what was picked up in the batting order and from where. */
 void OrderPick_Set(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 0) = arg2;
-    M2C_FIELD(arg0, u8 *, 8) = 1;
+    ((OrderPick *)arg0)->unk4 = arg1;
+    ((OrderPick *)arg0)->unk0 = arg2;
+    ((OrderPick *)arg0)->unk8 = 1;
 }
 #pragma dont_inline reset
 
@@ -1582,7 +1625,7 @@ s32 PictureList_GetAt(s32 arg0, int arg1) {
     s32 end;
 
     PictureList_ClearPlace(&it);
-    for (PictureList_GetFirst(&begin, (void *)(arg0 + 4)), PictureList_SetPlace(&it, &begin);
+    for (PictureList_GetFirst(&begin, (void *)((s32)&((PictureList *)arg0)->unk4)), PictureList_SetPlace(&it, &begin);
          PictureList_GetEnd(&end, (void *)(arg0 + 4)), PictureList_AreDifferent(&it, &end);
          PictureList_MoveNext(&next, &it, 0)) {
         s32 value = *(s32 *)PictureList_GetEntry(&it);
@@ -1670,7 +1713,7 @@ extern "C" void BattingOrderMenu_ScrollBenchUp(Unk1CA08 *arg0) {
     f32 v = PlayerPlate_GetHeight();
     arg0->benchSlide.vf28();
     arg0->benchSlide.vf10(8, 0.0f, v);
-    arg0->benchSlide.vf18((u8 *)arg0 + 0x4720);
+    arg0->benchSlide.vf18(((BattingOrderMenu *)arg0)->obj4720);
     ScrollBar_SetPosition((void *)((BattingOrderMenu *)arg0)->unk2B44, --((BattingOrderMenu *)arg0)->unk4838 + 9, 0);
     arg0->state = 2;
 }
@@ -1682,7 +1725,7 @@ extern "C" void BattingOrderMenu_ScrollBenchDown(Unk1CA08 *arg0) {
     f32 v = (f32)(-PlayerPlate_GetHeight());
     arg0->benchSlide.vf28();
     arg0->benchSlide.vf10(8, 0.0f, v);
-    arg0->benchSlide.vf18((u8 *)arg0 + 0x4720);
+    arg0->benchSlide.vf18(((BattingOrderMenu *)arg0)->obj4720);
     ScrollBar_SetPosition((void *)((BattingOrderMenu *)arg0)->unk2B44, ++((BattingOrderMenu *)arg0)->unk4838 + 9, 0);
     arg0->state = 2;
 }
@@ -1738,15 +1781,15 @@ extern "C" void BattingOrderMenu_DrawViewButton(u8 *);
 /* Changes between seeing the bench and seeing the other batting order. */
 extern "C" void BattingOrderMenu_SwapView(u8 *arg0) {
     if (M2C_FIELD(arg0, bool *, 0x30F4)) {
-        Pane_SetPosXY(arg0 + 0x2B50, 0.0f, 0.0f);
-        SlideGroup_Add(Screen_GetTransitions(arg0), arg0 + 0x2F10);
+        Pane_SetPosXY(((BattingOrderMenu *)arg0)->obj2B50, 0.0f, 0.0f);
+        SlideGroup_Add(Screen_GetTransitions(arg0), ((BattingOrderMenu *)arg0)->obj2F10);
         SlideGroup_Add(Screen_GetTransitions(arg0), arg0 + 0x2B50);
         SlideGroup_Start(Screen_GetTransitions(arg0), arg0 + 0x2F10, 2, 3, 0, 5);
         SlideGroup_Start(Screen_GetTransitions(arg0), arg0 + 0x2B50, 1, 3, 0, 5);
     } else {
-        Pane_SetPosXY(arg0 + 0x2F10, 0.0f, 0.0f);
+        Pane_SetPosXY(((BattingOrderMenu *)arg0)->obj2F10, 0.0f, 0.0f);
         SlideGroup_Add(Screen_GetTransitions(arg0), arg0 + 0x2F10);
-        SlideGroup_Add(Screen_GetTransitions(arg0), arg0 + 0x2B50);
+        SlideGroup_Add(Screen_GetTransitions(arg0), ((BattingOrderMenu *)arg0)->obj2B50);
         SlideGroup_Start(Screen_GetTransitions(arg0), arg0 + 0x2F10, 1, 3, 0, 5);
         SlideGroup_Start(Screen_GetTransitions(arg0), arg0 + 0x2B50, 2, 3, 0, 5);
     }
@@ -1795,24 +1838,24 @@ void BattingOrderMenu_DrawCursors(void *self_) {
     void *o;
     u8 *self = (u8 *)self_;
     Math_ClearVec4(&a);
-    C1CCA0(self + 0x2D30, 0);
-    if (*(s32 *)(self + 0x2EF0) == 0) {
+    C1CCA0(((BattingOrderMenu *)self)->obj2D30, 0);
+    if (((BattingOrderMenu *)self)->state == 0) {
         V1CCA0x b;
-        o = B1CCA0(self + 0x2D30, 1);
+        o = B1CCA0(((BattingOrderMenu *)self)->obj2D30, 1);
         A1CCA0(o, 1);
         CursorFrame_SetSizeKind(o, 6);
-        b = Pane_GetWorldPos(B1CCA0(self + 0x2DB8, ListCursor_GetIndex(self + 0x2D4C)));
+        b = Pane_GetWorldPos(B1CCA0(((BattingOrderMenu *)self)->obj2DB8, ListCursor_GetIndex(((BattingOrderMenu *)self)->obj2D4C)));
         Math_CopyVec4_F118(&a, &b);
         Pane_SetPosXY(o, a.x, a.y);
-    } else if (*(s32 *)(self + 0x2EF0) == 1) {
-        o = B1CCA0(self + 0x2D30, 1);
+    } else if (((BattingOrderMenu *)self)->state == 1) {
+        o = B1CCA0(((BattingOrderMenu *)self)->obj2D30, 1);
         A1CCA0(o, 1);
-        switch (*(s32 *)(self + 0x2EF8)) {
+        switch (((BattingOrderMenu *)self)->unk2EF8) {
         case 0:
             {
                 V1CCA0x c;
                 CursorFrame_SetSizeKind(o, 4);
-                c = Pane_GetWorldPos(*(void **)(self + *(s32 *)(self + 0x2EFC) * 0x110 + 0x3104));
+                c = Pane_GetWorldPos(*(void **)(self + ((BattingOrderMenu *)self)->unk2EFC * 0x110 + 0x3104));
                 Math_CopyVec4_F118(&a, &c);
             }
             break;
@@ -1820,7 +1863,7 @@ void BattingOrderMenu_DrawCursors(void *self_) {
             {
                 V1CCA0x d;
                 CursorFrame_SetSizeKind(o, 2);
-                d = Pane_GetWorldPos(*(void **)(self + *(s32 *)(self + 0x2EFC) * 0x110 + 0x3108));
+                d = Pane_GetWorldPos(*(void **)(self + ((BattingOrderMenu *)self)->unk2EFC * 0x110 + 0x3108));
                 Math_CopyVec4_F118(&a, &d);
             }
             break;
@@ -1829,7 +1872,7 @@ void BattingOrderMenu_DrawCursors(void *self_) {
                 V1CCA0x e;
                 CursorFrame_SetKind(o, 2);
                 CursorFrame_SetSize(o, 26.0f, 28.0f);
-                e = Pane_GetWorldPos(self + *(s32 *)(self + 0x2EFC) * 0x110 + 0x3110);
+                e = Pane_GetWorldPos(self + ((BattingOrderMenu *)self)->unk2EFC * 0x110 + 0x3110);
                 Math_CopyVec4_F118(&a, &e);
             }
             break;
@@ -1837,22 +1880,22 @@ void BattingOrderMenu_DrawCursors(void *self_) {
             {
                 V1CCA0x f;
                 CursorFrame_SetSizeKind(o, 1);
-                f = Pane_GetWorldPos(B1CCA0(self + 0x481C, *(s32 *)(self + 0x4838) + *(s32 *)(self + 0x2EFC)));
+                f = Pane_GetWorldPos(B1CCA0(((BattingOrderMenu *)self)->obj481C, ((BattingOrderMenu *)self)->unk4838 + ((BattingOrderMenu *)self)->unk2EFC));
                 Math_CopyVec4_F118(&a, &f);
             }
             break;
         }
         Pane_SetPosXY(o, a.x, a.y);
-        if (OrderPick_IsActive(self + 0x48C0)) {
-            o = B1CCA0(self + 0x2D30, 0);
+        if (OrderPick_IsActive(((BattingOrderMenu *)self)->obj48C0)) {
+            o = B1CCA0(((BattingOrderMenu *)self)->obj2D30, 0);
             A1CCA0(o, 1);
-            switch (OrderPick_GetKind((int *)(self + 0x48C0))) {
+            switch (OrderPick_GetKind((int *)(((BattingOrderMenu *)self)->obj48C0))) {
             case 0:
                 {
                     V1CCA0x g;
-                    if (*(s32 *)(self + 0x2EF8) == 3) CursorFrame_SetSizeKind(o, 1);
+                    if (((BattingOrderMenu *)self)->unk2EF8 == 3) CursorFrame_SetSizeKind(o, 1);
                     else CursorFrame_SetSizeKind(o, 4);
-                    g = Pane_GetWorldPos(*(void **)(self + OrderPick_GetRow((int *)(self + 0x48C0)) * 0x110 + 0x3104));
+                    g = Pane_GetWorldPos(*(void **)(self + OrderPick_GetRow((int *)(((BattingOrderMenu *)self)->obj48C0)) * 0x110 + 0x3104));
                     Math_CopyVec4_F118(&a, &g);
                 }
                 break;
@@ -1860,7 +1903,7 @@ void BattingOrderMenu_DrawCursors(void *self_) {
                 {
                     V1CCA0x h;
                     CursorFrame_SetSizeKind(o, 2);
-                    h = Pane_GetWorldPos(*(void **)(self + OrderPick_GetRow((int *)(self + 0x48C0)) * 0x110 + 0x3108));
+                    h = Pane_GetWorldPos(*(void **)(self + OrderPick_GetRow((int *)(((BattingOrderMenu *)self)->obj48C0)) * 0x110 + 0x3108));
                     Math_CopyVec4_F118(&a, &h);
                 }
                 break;
@@ -1868,7 +1911,7 @@ void BattingOrderMenu_DrawCursors(void *self_) {
                 {
                     V1CCA0x k;
                     CursorFrame_SetSizeKind(o, 1);
-                    k = Pane_GetWorldPos(B1CCA0(self + 0x481C, OrderPick_GetRow((int *)(self + 0x48C0))));
+                    k = Pane_GetWorldPos(B1CCA0(((BattingOrderMenu *)self)->obj481C, OrderPick_GetRow((int *)(((BattingOrderMenu *)self)->obj48C0))));
                     Math_CopyVec4_F118(&a, &k);
                 }
                 break;
@@ -1890,7 +1933,7 @@ extern "C" void CursorList_ShowAll(s32 arg0, s32 arg1) {
     s32 end;
 
     CursorList_ClearPlace(&it);
-    for (CursorList_GetFirst(&begin, (void *)(arg0 + 4)), CursorList_SetPlace(&it, &begin);
+    for (CursorList_GetFirst(&begin, (void *)((s32)&((CursorList *)arg0)->unk4)), CursorList_SetPlace(&it, &begin);
          CursorList_GetEnd(&end, (void *)(arg0 + 4)), CursorList_AreDifferent(&it, &end);
          CursorList_MoveNext(&next, &it, 0)) {
         (*(Obj2 **)CursorList_GetEntry(&it))->vf10(arg1);
@@ -1911,7 +1954,7 @@ s32 CursorList_GetAt(s32 arg0, int arg1) {
     s32 end;
 
     CursorList_ClearPlace(&it);
-    for (CursorList_GetFirst(&begin, (void *)(arg0 + 4)), CursorList_SetPlace(&it, &begin);
+    for (CursorList_GetFirst(&begin, (void *)((s32)&((CursorList *)arg0)->unk4)), CursorList_SetPlace(&it, &begin);
          CursorList_GetEnd(&end, (void *)(arg0 + 4)), CursorList_AreDifferent(&it, &end);
          CursorList_MoveNext(&next, &it, 0)) {
         s32 value = *(s32 *)CursorList_GetEntry(&it);
@@ -1966,16 +2009,16 @@ void BattingOrderMenu_ShowSheetPlayer(void *arg0, s32 arg1) {
 s32 BattingOrderMenu_GetCursorPlayer(u8 *arg0)
 {
   int new_var;
-  if ((*((s32 *) (arg0 + 0x2EF8))) == 3)
+  if ((*((s32 *) ((u8 *)&((BattingOrderMenu *)arg0)->unk2EF8))) == 3)
   {
-    new_var = ((*((s32 *) (arg0 + 0x4838))) + (*((s32 *) (arg0 + 0x2EFC)))) + 0x4801;
+    new_var = ((*((s32 *) ((u8 *)&((BattingOrderMenu *)arg0)->unk4838))) + (*((s32 *) ((u8 *)&((BattingOrderMenu *)arg0)->unk2EFC)))) + 0x4801;
     return arg0[new_var];
   }
-  if (arg0[((*((s32 *) (arg0 + 0x2EFC))) * 3) + 0x48CD] == 1)
+  if (arg0[((*((s32 *) ((u8 *)&((BattingOrderMenu *)arg0)->unk2EFC))) * 3) + 0x48CD] == 1)
   {
     return -1;
   }
-  return arg0[((*((s32 *) (arg0 + 0x2EFC))) * 3) + 0x48CC];
+  return arg0[((*((s32 *) ((u8 *)&((BattingOrderMenu *)arg0)->unk2EFC))) * 3) + 0x48CC];
 }
 
 #pragma dont_inline on
@@ -2165,14 +2208,14 @@ extern "C" void BattingOrderMenu_BuildParts(LineupScreen1D45C *self) {
 
 /* Tells whether the order on the screen is the one with a designated hitter. */
 s32 BattingOrderMenu_UsesDh(void *arg0) {
-    return *((u8 *)arg0 + 0x2F00);
+    return *((u8 *)&((BattingOrderMenu *)arg0)->unk2F00);
 }
 
 void CursorList_AddLink(void *, void *);
 /* Adds a cursor at the end of a list. */
 void CursorList_Add(void *arg0, void *arg1) {
     void *local = arg1;
-    CursorList_AddLink((char *)arg0 + 4, &local);
+    CursorList_AddLink((u8 *)&((CursorList *)arg0)->unk4, &local);
 }
 
 void *CursorList_CreateLink(void *, void *);
@@ -2182,20 +2225,20 @@ void CursorList_AddLink(void *arg0, void *arg1) {
     if (node != 0) {
         node = CursorList_CreateLink(node, *(void **)arg1);
     }
-    *(void **)((char *)node + 4) = *(void **)((char *)arg0 + 8);
-    *(void **)((char *)node + 8) = (char *)arg0 + 4;
-    *(void **)((char *)*(void **)((char *)arg0 + 8) + 8) = node;
-    *(void **)((char *)arg0 + 8) = node;
-    *(unsigned int *)((char *)arg0 + 0x14) += 1;
+    *(void **)((char *)node + 4) = ((CursorList *)arg0)->unk8;
+    *(void **)((char *)node + 8) = (u8 *)&((CursorList *)arg0)->unk4;
+    *(void **)((char *)((CursorList *)arg0)->unk8 + 8) = node;
+    ((CursorList *)arg0)->unk8 = node;
+    *(unsigned int *)((u8 *)&((CursorList *)arg0)->unk14) += 1;
 }
 
 /* Prepares a link of a list of cursors with its cursor. */
 void *CursorList_CreateLink(void *arg0, void *arg1) {
     CursorList_InitLink(arg0);
-    *(void **)((char *)arg0 + 0xc) = arg1;
+    *(void **)((u8 *)&((CursorList *)arg0)->unkC) = arg1;
     *(void **)arg0 = (void *)((unsigned char *)lbl_1_data_27B0);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    ((CursorList *)arg0)->unk8 = arg0;
+    ((CursorList *)arg0)->unk4 = arg0;
     return arg0;
 }
 
@@ -2205,7 +2248,7 @@ void BattingOrderMenu_PlaceTeamName(void *arg0) {
     Math_ClearVec4(pos);
     Layout_LoadPoint(pos, FILE_env_arrange_appoint_order, 0x4000015C);
     Pane_SetPosXY((void *)LineupMenu_GetTeamLogo(arg0), pos[0], pos[1]);
-    Screen_AttachNode((void *)LineupMenu_GetTeamLogo(arg0), (void *)(((char *)arg0 + 0x2B50)));
+    Screen_AttachNode((void *)LineupMenu_GetTeamLogo(arg0), (void *)((((BattingOrderMenu *)arg0)->obj2B50)));
 }
 #pragma cplusplus on
 extern "C" s16 PlayerPlate_GetHeight(void);
@@ -2227,13 +2270,13 @@ extern "C" void BattingOrderMenu_BuildBench(u8 *self) {
     s32 i;
     Math_ClearVec4(&pos);
     Layout_LoadPoint(&pos, FILE_env_arrange_appoint_order, 0x40000150);
-    BattingOrderMenu_BuildRows(self, tex, self + 0x3100, pos, *(bool *)(self + 0x2F00));
-    ((s32 (*)(s32, s32))Screen_AttachNode)((s32)(self + 0x4640), (s32)((void *)tex));
+    BattingOrderMenu_BuildRows(self, tex, ((BattingOrderMenu *)self)->obj3100, pos, *(bool *)((u8 *)&((BattingOrderMenu *)self)->unk2F00));
+    ((s32 (*)(s32, s32))Screen_AttachNode)((s32)(((BattingOrderMenu *)self)->obj4640), (s32)((void *)tex));
     Pane_SetRoot(self + 0x4640, 0);
     Pane_SetRect(self + 0x4640, lbl_1_bss_1C0);
     Pane_SetRectTransformed(self + 0x4640, 1);
     Pane_SetClipping(self + 0x4640, 1);
-    ((s32 (*)(s32, s32))Screen_AttachNode)((s32)(self + 0x4720), (s32)(self + 0x4640));
+    ((s32 (*)(s32, s32))Screen_AttachNode)((s32)(((BattingOrderMenu *)self)->obj4720), (s32)(self + 0x4640));
     Pane_SetRoot(self + 0x4720, 0);
     Math_ClearVec4(&pos2);
     Layout_LoadPoint(&pos2, FILE_env_arrange_appoint_order, 0x40000194);
@@ -2408,7 +2451,7 @@ void PictureList_AddLink(void *, void *);
 /* Adds a picture at the end of a list. */
 void PictureList_Add(void *arg0, void *arg1) {
     void *local = arg1;
-    PictureList_AddLink((char *)arg0 + 4, &local);
+    PictureList_AddLink((u8 *)&((PictureList *)arg0)->unk4, &local);
 }
 
 void *PictureList_CreateLink(void *, void *);
@@ -2418,20 +2461,20 @@ void PictureList_AddLink(void *arg0, void *arg1) {
     if (node != 0) {
         node = PictureList_CreateLink(node, *(void **)arg1);
     }
-    *(void **)((char *)node + 4) = *(void **)((char *)arg0 + 8);
-    *(void **)((char *)node + 8) = (char *)arg0 + 4;
-    *(void **)((char *)*(void **)((char *)arg0 + 8) + 8) = node;
-    *(void **)((char *)arg0 + 8) = node;
-    *(unsigned int *)((char *)arg0 + 0x14) += 1;
+    *(void **)((char *)node + 4) = ((PictureList *)arg0)->unk8;
+    *(void **)((char *)node + 8) = (u8 *)&((PictureList *)arg0)->unk4;
+    *(void **)((char *)((PictureList *)arg0)->unk8 + 8) = node;
+    ((PictureList *)arg0)->unk8 = node;
+    *(unsigned int *)((u8 *)&((PictureList *)arg0)->unk14) += 1;
 }
 
 /* Prepares a link of a list of pictures with its picture. */
 void *PictureList_CreateLink(void *arg0, void *arg1) {
     PictureList_InitLink(arg0);
-    *(void **)((char *)arg0 + 0xc) = arg1;
+    *(void **)((u8 *)&((PictureList *)arg0)->unkC) = arg1;
     *(void **)arg0 = (void *)((unsigned char *)lbl_1_data_2750);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    ((PictureList *)arg0)->unk8 = arg0;
+    ((PictureList *)arg0)->unk4 = arg0;
     return arg0;
 }
 
@@ -2483,7 +2526,7 @@ struct Unk1E700Cls { virtual void vf08(); virtual void vf0C(); virtual void vf10
 #pragma use_lmw_stmw on
 /* Writes the names, positions and marks of the other batting order. */
 extern "C" void BattingOrderMenu_DrawOtherOrder(void *a0) {
-    u8 *p = (u8 *)a0 + 0x3BA0;
+    u8 *p = ((BattingOrderMenu *)a0)->obj3BA0;
     s32 i;
     u8 *arg0 = (u8 *)a0;
     for (i = 0; i < 9; i++) {
@@ -2522,9 +2565,9 @@ extern "C" void BattingOrderMenu_DrawAll(void *arg0) {
 /* Changes the picture that tells what the R button shows. */
 void BattingOrderMenu_DrawViewButton(u8 *arg0) {
     if (((BattingOrderMenu *)arg0)->unk30F4 != 0) {
-        Picture_Load(arg0 + 0x2DF0, FILE_env_arrange_appoint_order, swappedOrderPicture);
+        Picture_Load(((BattingOrderMenu *)arg0)->obj2DF0, FILE_env_arrange_appoint_order, swappedOrderPicture);
     } else {
-        Picture_Load(arg0 + 0x2DF0, FILE_env_arrange_appoint_order, normalOrderPicture);
+        Picture_Load(((BattingOrderMenu *)arg0)->obj2DF0, FILE_env_arrange_appoint_order, normalOrderPicture);
     }
 }
 
@@ -2535,13 +2578,13 @@ void BattingOrderMenu_ReadTeam(u8 *arg0) {
     u8 *p;
     u8 *base;
     s32 i;
-    base = arg0 + 0x48CC;
+    base = ((BattingOrderMenu *)arg0)->obj48CC;
     p = base;
     for (i = 0; i < 9; i++) {
         memset(p, 0, 3);
         p += 3;
     }
-    BenchList_Clear(arg0 + 0x4800);
+    BenchList_Clear((u8 *)&((BattingOrderMenu *)arg0)->unk4800);
     Arrange_GetEditedSlot();
     {
         s32 k;
@@ -2583,7 +2626,7 @@ void *Player_GetSavedName(void *arg0) {
 /* Gives a place of the edited team's order that this screen shows. */
 void *BattingOrderMenu_GetTeamEntry(void *arg0, s32 arg1) {
     u8 *base = Arrange_GetEditedSlot();
-    if (*((u8 *)arg0 + 0x2F00) != 0) {
+    if (*((u8 *)&((BattingOrderMenu *)arg0)->unk2F00) != 0) {
         return base + arg1 * 3 + 0x1E;
     }
     return base + arg1 * 3 + 3;
@@ -2592,7 +2635,7 @@ void *BattingOrderMenu_GetTeamEntry(void *arg0, s32 arg1) {
 /* Gives a place of the order this screen does not show. */
 void *BattingOrderMenu_GetOtherEntry(void *arg0, s32 arg1) {
     u8 *base = Arrange_GetEditedSlot();
-    if (*((u8 *)arg0 + 0x2F00) != 0) {
+    if (*((u8 *)&((BattingOrderMenu *)arg0)->unk2F00) != 0) {
         return base + arg1 * 3 + 3;
     }
     return base + arg1 * 3 + 0x1E;
@@ -2604,14 +2647,14 @@ void *BattingOrderMenu_GetOtherEntry(void *arg0, s32 arg1) {
 extern "C" void BattingOrderMenu_Undo(void *arg0) {
     ((Obj1F318 *)arg0)->vf118();
     BattingOrderMenu_DrawOrder(arg0);
-    *((u8 *)arg0 + 0x48E7) = 0;
-    ((Obj1 *)((char *)arg0 + 0x2dd4))->vf14(0)->vf10(1);
+    *((u8 *)&((BattingOrderMenu *)arg0)->unk48E7) = 0;
+    ((Obj1 *)(((BattingOrderMenu *)arg0)->obj2DD4))->vf14(0)->vf10(1);
 }
 /* Keeps a copy of the order to paste it in the other one. */
 extern "C" void BattingOrderMenu_CopyOrder(void *arg0) {
     KeptOrder_Clear(gKeptBattingOrder);
-    KeptOrder_Set(gKeptBattingOrder, (u8 *)arg0 + 0x48CC, (u8 *)arg0 + 0x4800, *((u8 *)arg0 + 0x2F00));
-    ((Obj1 *)((char *)arg0 + 0x2dd4))->vf14(1)->vf10(0);
+    KeptOrder_Set(gKeptBattingOrder, ((BattingOrderMenu *)arg0)->obj48CC, (u8 *)&((BattingOrderMenu *)arg0)->unk4800, *((u8 *)&((BattingOrderMenu *)arg0)->unk2F00));
+    ((Obj1 *)(((BattingOrderMenu *)arg0)->obj2DD4))->vf14(1)->vf10(0);
 }
 #pragma cplusplus reset
 
@@ -2661,11 +2704,11 @@ extern "C" void BattingOrderMenu_PasteOrder(u8 *self) {
             for (i = 0; i < 9; i++) {
                 OrderEntry_Copy(&p->entries[i], (u8 *)&((Entry1E5B0 *)(gKeptBattingOrder + 2))[i]);
             }
-            BenchList_Copy(self + 0x4800, gKeptBattingOrder + 0x1D);
+            BenchList_Copy((u8 *)&((BattingOrderMenu *)self)->unk4800, gKeptBattingOrder + 0x1D);
             BattingOrderMenu_DrawOrder(self);
         } else {
             if (gKeptBattingOrder[1] != 0) {
-                BenchList_Copy(self + 0x4800, gKeptBattingOrder + 0x1D);
+                BenchList_Copy((u8 *)&((BattingOrderMenu *)self)->unk4800, gKeptBattingOrder + 0x1D);
                 for (j = 0; j < 9; j++) {
                     OrderEntry_Copy(&p->entries[j], (u8 *)&((Entry1E5B0 *)(gKeptBattingOrder + 2))[j]);
                     if (((Entry1E5B0 *)(gKeptBattingOrder + 2))[j].position == 0xA) {
@@ -2676,7 +2719,7 @@ extern "C" void BattingOrderMenu_PasteOrder(u8 *self) {
                     }
                 }
             } else {
-                BenchList_Copy(self + 0x4800, gKeptBattingOrder + 0x1D);
+                BenchList_Copy((u8 *)&((BattingOrderMenu *)self)->unk4800, gKeptBattingOrder + 0x1D);
                 for (k = 0; k < 9; k++) {
                     OrderEntry_Copy(&p->entries[k], (u8 *)&((Entry1E5B0 *)(gKeptBattingOrder + 2))[k]);
                     if (((Entry1E5B0 *)(gKeptBattingOrder + 2))[k].position == 1) {
@@ -2690,7 +2733,7 @@ extern "C" void BattingOrderMenu_PasteOrder(u8 *self) {
             BattingOrderMenu_DrawOrder(self);
         }
         ((BattingOrderMenu *)self)->unk48E7 = 1;
-        ((List1E5B0 *)(self + 0x2DD4))->vf14(0)->vf10(0);
+        ((List1E5B0 *)(((BattingOrderMenu *)self)->obj2DD4))->vf14(0)->vf10(0);
     }
 }
 #pragma use_lmw_stmw reset
@@ -2882,7 +2925,7 @@ s32 fn_1_1F650(void) { return 0; }
 
 /* Tells how many pictures a list has. */
 s32 PictureList_GetCount(void *arg0) {
-    return PictureList_CountLinks((char *)arg0 + 4);
+    return PictureList_CountLinks((u8 *)&((PictureList *)arg0)->unk4);
 }
 
 #pragma cplusplus on
@@ -2894,7 +2937,7 @@ extern "C" void PictureList_ShowAll(s32 arg0, s32 arg1) {
     s32 end;
 
     PictureList_ClearPlace(&it);
-    for (PictureList_GetFirst(&begin, (void *)(arg0 + 4)), PictureList_SetPlace(&it, &begin);
+    for (PictureList_GetFirst(&begin, (void *)((s32)&((PictureList *)arg0)->unk4)), PictureList_SetPlace(&it, &begin);
          PictureList_GetEnd(&end, (void *)(arg0 + 4)), PictureList_AreDifferent(&it, &end);
          PictureList_MoveNext(&next, &it, 0)) {
         (*(Obj2 **)PictureList_GetEntry(&it))->vf10(arg1);
@@ -2904,7 +2947,7 @@ extern "C" void PictureList_ShowAll(s32 arg0, s32 arg1) {
 
 /* Tells how many cursors a list has. */
 s32 CursorList_GetCount(void *arg0) {
-    return CursorList_CountLinks((char *)arg0 + 4);
+    return CursorList_CountLinks((u8 *)&((CursorList *)arg0)->unk4);
 }
 
 /* Gives the link before one of a list of pictures. */
@@ -2917,7 +2960,7 @@ s32 PictureList_GetNextLink(void *arg0) {
 
 /* Gives what a link of a list of pictures keeps. */
 void *PictureList_GetLinkValue(void *arg0) {
-    return (char *)arg0 + 0xC;
+    return (u8 *)&((PictureList *)arg0)->unkC;
 }
 
 /* Gives the link before one of a list of cursors. */
@@ -2930,17 +2973,17 @@ s32 CursorList_GetNextLink(void *arg0) {
 
 /* Gives what a link of a list of cursors keeps. */
 void *CursorList_GetLinkValue(void *arg0) {
-    return (char *)arg0 + 0xC;
+    return (u8 *)&((CursorList *)arg0)->unkC;
 }
 
 /* Gives the count kept inside a list of pictures. */
 s32 PictureList_CountLinks(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x14);
+    return ((s32)((PictureList *)arg0)->unk14);
 }
 
 /* Gives the count kept inside a list of cursors. */
 s32 CursorList_CountLinks(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x14);
+    return ((s32)((CursorList *)arg0)->unk14);
 }
 
 /* Destroys a link of a list of pictures. */

@@ -40,29 +40,38 @@ typedef struct SaveLoadMenu {
     u8 pad4[0x2934];
     /* 02938 */ s32 unk2938;
     /* 0293C */ s32 menuSavePort;
-    u8 pad2940[0xD0000];
+    /* 2940 */ u8 obj2940[0x4];
+    /* 2944 */ u8 pad2944[0xCFFFC];
 } SaveLoadMenu;
 
 /* Saved Player Browser: 0xF70 bytes. */
 typedef struct SavedPlayerBrowser {
-    u8 pad0[0x1F4];
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ void *unkDC;
+    /* 00E0 */ u8 padE0[0x114];
     /* 1F4 */ void *unk1F4;
     u8 pad1F8[0x10];
     /* 208 */ s32 unk208;
-    u8 pad20C[0x6C];
+    /* 020C */ u8 obj20C[0x6C];
     /* 278 */ u8 unk278;
     u8 pad279[0x3];
     /* 27C */ s32 unk27C;
     /* 280 */ s32 unk280;
-    u8 pad284[0x40];
+    /* 0284 */ u8 obj284[0x10];
+    /* 0294 */ u8 obj294[0x30];
     /* 2C4 */ f32 unk2C4;
     /* 2C8 */ f32 unk2C8;
     /* 2CC */ s32 unk2CC;
     u8 pad2D0[0x10];
     /* 2E0 */ void *unk2E0;
-    u8 pad2E4[0x10];
+    /* 02E4 */ u8 pad2E4[0xC];
+    /* 02F0 */ s32 unk2F0;
     /* 2F4 */ void *unk2F4;
-    u8 pad2F8[0xC68];
+    /* 02F8 */ u8 pad2F8[0x8];
+    /* 0300 */ u8 obj300[0xE0];
+    /* 03E0 */ u8 obj3E0[0xE0];
+    /* 04C0 */ u8 obj4C0[0xE0];
+    /* 05A0 */ u8 obj5A0[0x9C0];
     /* F60 */ u8 unkF60;
     u8 padF61[0xF];
 } SavedPlayerBrowser;
@@ -572,25 +581,25 @@ void * SavedPlayerBrowser_Create(void * self_) {
     s32 i;
     Pane_Create(self);
     self->vt = ((u8 *)lbl_1_data_72F38);
-    ListCursor_Create((u8 *)self + 0x20C);
-    Pane_Create((u8 *)self + 0x300);
-    Pane_Create((u8 *)self + 0x3E0);
-    Pane_Create((u8 *)self + 0x4C0);
-    __construct_array((u8 *)self + 0x5A0, (void *)Pane_Create, (void *)Pane_Destroy, 0xE0, 4);
+    ListCursor_Create(((SavedPlayerBrowser *)self)->obj20C);
+    Pane_Create(((SavedPlayerBrowser *)self)->obj300);
+    Pane_Create(((SavedPlayerBrowser *)self)->obj3E0);
+    Pane_Create(((SavedPlayerBrowser *)self)->obj4C0);
+    __construct_array(((SavedPlayerBrowser *)self)->obj5A0, (void *)Pane_Create, (void *)Pane_Destroy, 0xE0, 4);
     self->x2F0 = 0;
     self->xF60 = 0;
     for (i = 0; i < 70; i++) self->xDC[i] = 0;
     for (i = 0; i < 4; i++) self->x2E0[i] = 0;
-    ListCursor_SetOrientation((u8 *)self + 0x20C, 1);
-    fn_1_8216C((u8 *)self + 0x20C, 0);
-    ListCursor_SetVerticalMode((u8 *)self + 0x20C, 2);
-    ListCursor_SetHorizontalMode((u8 *)self + 0x20C, 0);
-    ListCursor_SetVerticalMode((u8 *)self + 0x20C, 2);
-    fn_1_C7D24((u8 *)self + 0x20C, 2);
-    fn_1_C7D2C((u8 *)self + 0x20C, 2);
-    ListCursor_SetCount((u8 *)self + 0x20C, 0x28);
-    ListCursor_SetColumns((u8 *)self + 0x20C, 4);
-    ListCursor_SetIndex((u8 *)self + 0x20C, 0);
+    ListCursor_SetOrientation(((SavedPlayerBrowser *)self)->obj20C, 1);
+    fn_1_8216C(((SavedPlayerBrowser *)self)->obj20C, 0);
+    ListCursor_SetVerticalMode(((SavedPlayerBrowser *)self)->obj20C, 2);
+    ListCursor_SetHorizontalMode(((SavedPlayerBrowser *)self)->obj20C, 0);
+    ListCursor_SetVerticalMode(((SavedPlayerBrowser *)self)->obj20C, 2);
+    fn_1_C7D24(((SavedPlayerBrowser *)self)->obj20C, 2);
+    fn_1_C7D2C(((SavedPlayerBrowser *)self)->obj20C, 2);
+    ListCursor_SetCount(((SavedPlayerBrowser *)self)->obj20C, 0x28);
+    ListCursor_SetColumns(((SavedPlayerBrowser *)self)->obj20C, 4);
+    ListCursor_SetIndex(((SavedPlayerBrowser *)self)->obj20C, 0);
     self->x208 = 0;
     self->x27C = 0;
     self->x2CC = 0;
@@ -650,11 +659,11 @@ extern "C" void *SavedPlayerBrowser_Destroy(void *arg0, int arg1) {
                 }
             }
         }
-        __destroy_arr((u8 *)arg0 + 0x5A0, (void *)Pane_Destroy, 0xE0, 4);
-        Pane_Destroy((u8 *)arg0 + 0x4C0, -1);
-        Pane_Destroy((u8 *)arg0 + 0x3E0, -1);
-        Pane_Destroy((u8 *)arg0 + 0x300, -1);
-        ListCursor_Destroy((u8 *)arg0 + 0x20C, -1);
+        __destroy_arr(((SavedPlayerBrowser *)arg0)->obj5A0, (void *)Pane_Destroy, 0xE0, 4);
+        Pane_Destroy(((SavedPlayerBrowser *)arg0)->obj4C0, -1);
+        Pane_Destroy(((SavedPlayerBrowser *)arg0)->obj3E0, -1);
+        Pane_Destroy(((SavedPlayerBrowser *)arg0)->obj300, -1);
+        ListCursor_Destroy(((SavedPlayerBrowser *)arg0)->obj20C, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -692,7 +701,7 @@ extern "C" void SavedPlayerBrowser_Update(Unk2C2D7C *self) {
 void fn_1_2C2E14(void) {}
 
 /* Switches the custom player browser into its interactive browsing state. */
-void SavedPlayerBrowser_StartInput(void *arg0) { M2C_FIELD(arg0, s32 *, 0x2F0) = 1; }
+void SavedPlayerBrowser_StartInput(void *arg0) { ((SavedPlayerBrowser *)arg0)->unk2F0 = 1; }
 
 s32 ListCursor_IsAtBottom(void *);
 #pragma cplusplus  on
@@ -723,7 +732,7 @@ void SavedPlayerBrowser_UpdateInput(u8 *self) {
         ScrollBar_SetPosition(((SavedPlayerBrowser *)self)->unk1F4, top + 2, 0);
     }
     if (((SavedPlayerBrowser *)self)->unk278 != 0) {
-        f32 v = Pane_GetY(self + 0x4C0);
+        f32 v = Pane_GetY(((SavedPlayerBrowser *)self)->obj4C0);
         f32 t = -((f32)I(0x27C) * F(0x2DC));
         if (v < t) {
             y = 8.0f + v;
@@ -813,11 +822,11 @@ extern "C" void SavedPlayerBrowser_Close(u8 *arg0) {
     s32 i;
     ((SavedPlayerBrowser *)arg0)->unkF60 = 1;
     PlayerSheet_SetVisible(((SavedPlayerBrowser *)arg0)->unk2F4, 0);
-    (*(VDelObj **)(arg0 + 0x2E0))->vf10(0);
+    (((VDelObj *)((SavedPlayerBrowser *)arg0)->unk2E0))->vf10(0);
     ScrollBar_Show(((SavedPlayerBrowser *)arg0)->unk1F4, 0);
     p = arg0;
     for (i = 0; i < 0x46; i++, p += 4) {
-        (*(VDelObj **)(p + 0xDC))->vf10(0);
+        (((VDelObj *)((SavedPlayerBrowser *)p)->unkDC))->vf10(0);
     }
 }
 #pragma cplusplus reset
@@ -841,29 +850,29 @@ extern "C" void SavedPlayerBrowser_Open(u8 *arg0)
   u8 *p;
   s32 i;
   ((SavedPlayerBrowser *)arg0)->unkF60 = 0;
-  PlayerSheet_SetVisible(*((void **) (arg0 + 0x2F4)), 1);
-  *((s32 *) (arg0 + 0x2F0)) = 0;
-  (*((VObj2B485C **) (arg0 + 0x2E0)))->vf10(1);
-  ScrollBar_Show(*((void **) (arg0 + 0x1F4)), 1);
-  *((s32 *) (arg0 + 0x208)) = 0;
-  *((s32 *) (arg0 + 0x27C)) = 0;
-  *((s32 *) (arg0 + 0x2CC)) = 0;
-  *((s32 *) (arg0 + 0x280)) = 0;
+  PlayerSheet_SetVisible(*((void **) ((u8 *)&((SavedPlayerBrowser *)arg0)->unk2F4)), 1);
+  *((s32 *) ((u8 *)&((SavedPlayerBrowser *)arg0)->unk2F0)) = 0;
+  (*((VObj2B485C **) ((u8 *)&((SavedPlayerBrowser *)arg0)->unk2E0)))->vf10(1);
+  ScrollBar_Show(*((void **) ((u8 *)&((SavedPlayerBrowser *)arg0)->unk1F4)), 1);
+  *((s32 *) ((u8 *)&((SavedPlayerBrowser *)arg0)->unk208)) = 0;
+  *((s32 *) ((u8 *)&((SavedPlayerBrowser *)arg0)->unk27C)) = 0;
+  *((s32 *) ((u8 *)&((SavedPlayerBrowser *)arg0)->unk2CC)) = 0;
+  *((s32 *) ((u8 *)&((SavedPlayerBrowser *)arg0)->unk280)) = 0;
   ((SavedPlayerBrowser *)arg0)->unk278 = 0;
-  ListCursor_SetIndex(arg0 + 0x20C, 0);
-  Pane_SetY(arg0 + 0x4C0, 0.0f);
+  ListCursor_SetIndex(((SavedPlayerBrowser *)arg0)->obj20C, 0);
+  Pane_SetY(((SavedPlayerBrowser *)arg0)->obj4C0, 0.0f);
   p = arg0;
   for (i = 0; i < 70; i++, p += 4)
   {
-    (*((VObj2B485C **) (p + 0xDC)))->vf10(1);
+    (*((VObj2B485C **) ((u8 *)&((SavedPlayerBrowser *)p)->unkDC)))->vf10(1);
   }
-  PlayerSheet_SetInputLocked(*((void **) (arg0 + 0x2F4)), 0);
+  PlayerSheet_SetInputLocked(*((void **) ((u8 *)&((SavedPlayerBrowser *)arg0)->unk2F4)), 0);
   for (i = 0; i < 200; i++)
   {
     ((Obj2C333C *)arg0)->e[i].a = 0;
     ((Obj2C333C *)arg0)->e[i].b = -1;
   }
-  Pane_SetPosXY(*((void **) (arg0 + 0x2E0)), *((f32 *) (arg0 + 0x284)), *((f32 *) (arg0 + 0x294)));
+  Pane_SetPosXY(*((void **) ((u8 *)&((SavedPlayerBrowser *)arg0)->unk2E0)), *((f32 *) (((SavedPlayerBrowser *)arg0)->obj284)), *((f32 *) (((SavedPlayerBrowser *)arg0)->obj294)));
 }
 #pragma optimization_level reset
 #pragma cplusplus reset
@@ -880,8 +889,8 @@ void SavedPlayerBrowser_SetPlayers(u8 *arg0, s32 arg1, s32 arg2) {
     ((SavedPlayerBrowser *)arg0)->unk2C4 = f;
     ((SavedPlayerBrowser *)arg0)->unk2C8 = f;
     ((SavedPlayerBrowser *)arg0)->unk278 = 0;
-    ListCursor_SetIndex(arg0 + 0x20C, 0);
-    Pane_SetY(arg0 + 0x4C0, 0.0f);
+    ListCursor_SetIndex(((SavedPlayerBrowser *)arg0)->obj20C, 0);
+    Pane_SetY(((SavedPlayerBrowser *)arg0)->obj4C0, 0.0f);
     SavedPlayerBrowser_CollectUsed(arg0, arg1, arg2);
     SavedPlayerBrowser_Reload(arg0, arg1, arg2);
 }
@@ -1028,7 +1037,7 @@ void SavedPlayerBrowser_CollectUsed(void *a0, s32 arg1, s32 arg2) {
 void SavedPlayerBrowser_Reload(u8 *arg0, s32 arg1, s32 arg2) {
     ((SavedPlayerBrowser *)arg0)->unk27C = 0;
     ((SavedPlayerBrowser *)arg0)->unk208 = 0;
-    ListCursor_SetIndex(arg0 + 0x20C, ((SavedPlayerBrowser *)arg0)->unk208 * 4 + ListCursor_GetColumn(arg0 + 0x20C));
+    ListCursor_SetIndex(((SavedPlayerBrowser *)arg0)->obj20C, ((SavedPlayerBrowser *)arg0)->unk208 * 4 + ListCursor_GetColumn(arg0 + 0x20C));
     SavedPlayerBrowser_CollectUsed(arg0, arg1, arg2);
     SavedPlayerBrowser_SortPlayers(arg0);
     SavedPlayerBrowser_RefreshPlates(arg0);
@@ -1132,7 +1141,7 @@ typedef struct { u8 b[16]; } B2C402C;
 void SavedPlayerBrowser_ResetClip(u8 *arg0) {
     B2C402C a;
     B2C402C b;
-    Pane_SetTreeRect(arg0 + 0x3E0, Math_SetRect(&a, 0.0f, 320.0f, 512.0f, 440.0f));
+    Pane_SetTreeRect(((SavedPlayerBrowser *)arg0)->obj3E0, Math_SetRect(&a, 0.0f, 320.0f, 512.0f, 440.0f));
     Pane_SetTreeRect(arg0 + 0x3E0, Math_SetRect(&b, 0.0f, 320.0f, 512.0f, 410.0f));
 }
 #pragma scheduling reset
@@ -1207,7 +1216,7 @@ void *SaveLoadMenu_Create(void *arg0) {
     MenuScreen_Create(arg0);
     ((SaveLoadMenu *)arg0)->vtable = lbl_1_data_72FE0;
     ((SaveLoadMenu *)arg0)->unk2938 = 0;
-    memset((u8 *)arg0 + 0x2940, 0, 0xD0000);
+    memset(((SaveLoadMenu *)arg0)->obj2940, 0, 0xD0000);
     return arg0;
 }
 
@@ -1304,11 +1313,11 @@ void fn_1_2C4440(void *arg0) {
 /* Opens the confirmation dialog asking whether to reload saved data. */
 void SaveLoadMenu_OpenConfirm(void *arg0) {
     u8 *p = arg0;
-    if (SavePort_IsBusy(*(int *)(p + 0x293C)) == 0) {
+    if (SavePort_IsBusy(((int)((SaveLoadMenu *)p)->menuSavePort)) == 0) {
         Popup_Get();
         if (fn_1_B8908() == 0) {
             Popup_Open(Popup_Get(), 0x5F, 0, 0, 1);
-            *(s32 *)(p + 0x2938) = 1;
+            ((SaveLoadMenu *)p)->unk2938 = 1;
         }
     }
 }
@@ -1320,10 +1329,10 @@ void SaveLoadMenu_WaitConfirm(void *arg0) {
     if (fn_1_B8908() == 0) {
         Popup_Get();
         if (Popup_IsAccepted() != 0) {
-            MenuSavePort_StartReadAll(*(int *)(p + 0x293C), p + 0x2940, 0xD0000);
-            *(s32 *)(p + 0x2938) = 3;
+            MenuSavePort_StartReadAll(((int)((SaveLoadMenu *)p)->menuSavePort), ((SaveLoadMenu *)p)->obj2940, 0xD0000);
+            ((SaveLoadMenu *)p)->unk2938 = 3;
         } else {
-            *(s32 *)(p + 0x2938) = 4;
+            ((SaveLoadMenu *)p)->unk2938 = 4;
         }
     }
 }
@@ -1351,16 +1360,16 @@ void SaveLoadMenu_UnpackSection(u8 *self, int id);
 /* Waits for the save file read to finish and unpacks all sections on success. */
 void SaveLoadMenu_WaitLoad(void *arg0) {
     u8 *p = arg0;
-    if (SavePort_IsBusy(*(int *)(p + 0x293C)) == 0) {
+    if (SavePort_IsBusy(((int)((SaveLoadMenu *)p)->menuSavePort)) == 0) {
         Popup_Get();
         if (fn_1_B8908() == 0) {
-            switch (SavePort_GetResult(*(int *)(p + 0x293C))) {
+            switch (SavePort_GetResult(((int)((SaveLoadMenu *)p)->menuSavePort))) {
             case 1:
                 SaveLoadMenu_UnpackAll(p);
-                *(s32 *)(p + 0x2938) = 4;
+                ((SaveLoadMenu *)p)->unk2938 = 4;
                 break;
             case 2:
-                *(s32 *)(p + 0x2938) = 4;
+                ((SaveLoadMenu *)p)->unk2938 = 4;
                 break;
             }
         }

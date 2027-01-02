@@ -158,10 +158,17 @@ extern "C" void PostMatchIncome_DestroyCalculationContext(void) {
 }
 #pragma cplusplus reset
 
+typedef struct SeasonMatchBonus {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ u8 obj4[0x10];
+    /* 0014 */ u32 unk14;
+    /* 0018 */ u32 unk18;
+    /* 001C */ u32 unk1C;
+} SeasonMatchBonus;
 /* Initializes the match bonus object and its value map. */
 void *SeasonMatchBonus_Init(void *arg0) {
     *(void **)arg0 = ((u8 *)lbl_1_data_15F8C8);
-    SeasonMatchBonusMap_Init((char *)arg0 + 4);
+    SeasonMatchBonusMap_Init(((SeasonMatchBonus *)arg0)->obj4);
     return arg0;
 }
 
@@ -688,21 +695,21 @@ void SeasonMatchBonus_ClearEventFlags(void *arg0) {
 void SeasonMatchBonus_SetEventFlag(void *arg0, s32 arg1) {
     u32 *flags;
     if (arg1 >= 0) {
-        flags = &M2C_FIELD(arg0, u32 *, 0x14);
+        flags = &((SeasonMatchBonus *)arg0)->unk14;
         if (arg1 <= 19) {
             *flags |= 1 << arg1;
             return;
         }
     }
     if (arg1 >= 20) {
-        flags = &M2C_FIELD(arg0, u32 *, 0x18);
+        flags = &((SeasonMatchBonus *)arg0)->unk18;
         if (arg1 <= 30) {
             *flags |= 1 << (arg1 - 20);
             return;
         }
     }
     if (arg1 >= 31) {
-        flags = &M2C_FIELD(arg0, u32 *, 0x1C);
+        flags = &((SeasonMatchBonus *)arg0)->unk1C;
         if (arg1 <= 35) {
             *flags |= 1 << (arg1 - 31);
         }
@@ -765,21 +772,21 @@ void SeasonMatchBonus_RemoveOverlappingEvents(void *arg0) {
 void SeasonMatchBonus_ClearEventFlag(void *arg0, s32 arg1) {
     u32 *flags;
     if (arg1 >= 0) {
-        flags = &M2C_FIELD(arg0, u32 *, 0x14);
+        flags = &((SeasonMatchBonus *)arg0)->unk14;
         if (arg1 <= 19) {
             *flags &= ~(1 << arg1);
             return;
         }
     }
     if (arg1 >= 20) {
-        flags = &M2C_FIELD(arg0, u32 *, 0x18);
+        flags = &((SeasonMatchBonus *)arg0)->unk18;
         if (arg1 <= 30) {
             *flags &= ~(1 << (arg1 - 20));
             return;
         }
     }
     if (arg1 >= 31) {
-        flags = &M2C_FIELD(arg0, u32 *, 0x1C);
+        flags = &((SeasonMatchBonus *)arg0)->unk1C;
         if (arg1 <= 35) {
             *flags &= ~(1 << (arg1 - 31));
         }
@@ -1056,12 +1063,22 @@ int SeasonMatchBonusMap_KeyLess(void *arg0, void *arg1, void *arg2) {
     return *(s32 *)arg1 < *(s32 *)arg2;
 }
 
+typedef struct SeasonTravelDayAdvance {
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ void *unk38;
+    /* 003C */ void *unk3C;
+    /* 0040 */ u8 pad40[0x10];
+    /* 0050 */ u8 unk50;
+    /* 0051 */ u8 pad51[0x27];
+    /* 0078 */ s32 unk78;
+    /* 007C */ s32 unk7C;
+} SeasonTravelDayAdvance;
 /* Initializes the long day advance with record processing counters. */
 void *SeasonTravelDayAdvance_Init(void *arg0) {
     DayAdvance_CreateLong(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_15F8E0);
-    M2C_FIELD(arg0, s32 *, 0x78) = 0;
-    M2C_FIELD(arg0, s32 *, 0x7C) = 0;
+    ((SeasonTravelDayAdvance *)arg0)->unk78 = 0;
+    ((SeasonTravelDayAdvance *)arg0)->unk7C = 0;
     return arg0;
 }
 
@@ -1100,8 +1117,8 @@ void SeasonTravelDayAdvance_Setup(void) {
 extern void *SeasonRosterWork_New(void);
 /* Creates the calendar and day-work objects used during travel. */
 void SeasonTravelDayAdvance_AttachCalendarAndDayWork(void *arg0) {
-    M2C_FIELD(arg0, void **, 0x38) = SeasonRosterWork_New();
-    M2C_FIELD(arg0, void **, 0x3C) = SeasonDayTasks_New(arg0);
+    ((SeasonTravelDayAdvance *)arg0)->unk38 = SeasonRosterWork_New();
+    ((SeasonTravelDayAdvance *)arg0)->unk3C = SeasonDayTasks_New(arg0);
 }
 
 void DayAdvanceLong_Update(void);
@@ -1120,15 +1137,15 @@ void DayAdvance_ResetRecordSteps(s32 *);
 /* Resets the travel step and both record cursors. */
 void SeasonTravelDayAdvance_ResetRecordCursors(void *arg0) {
     DayAdvance_ResetRecordSteps(arg0);
-    M2C_FIELD(arg0, s32 *, 0x78) = 0;
-    M2C_FIELD(arg0, s32 *, 0x7C) = 0;
+    ((SeasonTravelDayAdvance *)arg0)->unk78 = 0;
+    ((SeasonTravelDayAdvance *)arg0)->unk7C = 0;
 }
 
 /* Processes one batting record category and advances when the batting pass is complete. */
 int SeasonTravelDayAdvance_StepBattingRecords(void *arg0) {
-    M2C_FIELD(arg0, u8 *, 0x50) = 1;
-    Record_UpdateCareerBatting(M2C_FIELD(arg0, s32 *, 0x78));
-    if (++M2C_FIELD(arg0, s32 *, 0x78) > 18) {
+    ((SeasonTravelDayAdvance *)arg0)->unk50 = 1;
+    Record_UpdateCareerBatting(((SeasonTravelDayAdvance *)arg0)->unk78);
+    if (++((SeasonTravelDayAdvance *)arg0)->unk78 > 18) {
         DayAdvance_StepRecordsDone(arg0);
     }
     return 1;
@@ -1136,9 +1153,9 @@ int SeasonTravelDayAdvance_StepBattingRecords(void *arg0) {
 
 /* Processes one pitching record category and advances when the pitching pass is complete. */
 int SeasonTravelDayAdvance_StepPitchingRecords(void *arg0) {
-    M2C_FIELD(arg0, u8 *, 0x50) = 1;
-    Record_UpdateCareerPitching(M2C_FIELD(arg0, s32 *, 0x7C));
-    if (++M2C_FIELD(arg0, s32 *, 0x7C) > 14) {
+    ((SeasonTravelDayAdvance *)arg0)->unk50 = 1;
+    Record_UpdateCareerPitching(((SeasonTravelDayAdvance *)arg0)->unk7C);
+    if (++((SeasonTravelDayAdvance *)arg0)->unk7C > 14) {
         DayAdvance_StepCheckStop(arg0);
     }
     return 1;

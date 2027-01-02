@@ -108,42 +108,69 @@ void *TeamNameMarkMenu_New(void *arg0) {
     return p;
 }
 
+typedef struct TeamNameMarkMenu {
+    /* 0000 */ u8 pad0[0x2938];
+    /* 2938 */ void *unk2938;
+    /* 293C */ u8 pad293C[0x4];
+    /* 2940 */ u8 obj2940[0x800];
+    /* 3140 */ u8 obj3140[0x600];
+    /* 3740 */ u8 obj3740[0x100];
+    /* 3840 */ u8 obj3840[0x100];
+    /* 3940 */ u8 obj3940[0x100];
+    /* 3A40 */ u8 obj3A40[0x300];
+    /* 3D40 */ s32 unk3D40;
+    /* 3D44 */ void *unk3D44;
+    /* 3D48 */ void *unk3D48;
+    /* 3D4C */ void *unk3D4C;
+    /* 3D50 */ void *unk3D50;
+    /* 3D54 */ u8 obj3D54[0x6C];
+    /* 3DC0 */ void *unk3DC0;
+    /* 3DC4 */ void *unk3DC4;
+    /* 3DC8 */ void *unk3DC8;
+    /* 3DCC */ s32 unk3DCC;
+    /* 3DD0 */ void *unk3DD0;
+    /* 3DD4 */ u8 *unk3DD4;
+    /* 3DD8 */ s32 unk3DD8;
+    /* 3DDC */ void *unk3DDC;
+    /* 3DE0 */ void *unk3DE0;
+    /* 3DE4 */ s32 unk3DE4;
+} TeamNameMarkMenu;
 /* Prepares the Team Name/Mark screen, with eight options. */
 void *TeamNameMarkMenu_Create(void *arg0) {
     MenuScreen_Create(arg0);
     *(void **)arg0 = lbl_1_data_4A30;
-    __construct_array((u8 *)arg0 + 0x2940, Picture_Create, Picture_Destroy, 0x100, 8);
-    __construct_array((u8 *)arg0 + 0x3140, Picture_Create, Picture_Destroy, 0x100, 8);
-    Picture_Create((u8 *)arg0 + 0x3940);
-    __construct_array((u8 *)arg0 + 0x3A40, Picture_Create, Picture_Destroy, 0x100, 3);
-    ListCursor_Create((u8 *)arg0 + 0x3D54);
-    *(s32 *)((u8 *)arg0 + 0x2938) = 0;
-    *(s32 *)((u8 *)arg0 + 0x3D40) = 0;
-    *(s32 *)((u8 *)arg0 + 0x3D44) = 0;
-    *(s32 *)((u8 *)arg0 + 0x3D48) = 0;
-    *(s32 *)((u8 *)arg0 + 0x3D4C) = 0;
-    *(s32 *)((u8 *)arg0 + 0x3D50) = 0;
-    *(s32 *)((u8 *)arg0 + 0x3DC0) = 0;
-    *(s32 *)((u8 *)arg0 + 0x3DC4) = 0;
-    *(s32 *)((u8 *)arg0 + 0x3DC8) = 0;
-    *(s32 *)((u8 *)arg0 + 0x3DCC) = 0;
-    *(s32 *)((u8 *)arg0 + 0x3DD0) = 0;
-    *(s32 *)((u8 *)arg0 + 0x3DD4) = 0;
-    *(s32 *)((u8 *)arg0 + 0x3DD8) = 0;
-    *(s32 *)((u8 *)arg0 + 0x3DDC) = 0;
-    *(s32 *)((u8 *)arg0 + 0x3DE0) = 0;
-    *(s32 *)((u8 *)arg0 + 0x3DE4) = 0;
+    __construct_array(((TeamNameMarkMenu *)arg0)->obj2940, Picture_Create, Picture_Destroy, 0x100, 8);
+    __construct_array(((TeamNameMarkMenu *)arg0)->obj3140, Picture_Create, Picture_Destroy, 0x100, 8);
+    Picture_Create(((TeamNameMarkMenu *)arg0)->obj3940);
+    __construct_array(((TeamNameMarkMenu *)arg0)->obj3A40, Picture_Create, Picture_Destroy, 0x100, 3);
+    ListCursor_Create(((TeamNameMarkMenu *)arg0)->obj3D54);
+    *(s32 *)((u8 *)&((TeamNameMarkMenu *)arg0)->unk2938) = 0;
+    ((TeamNameMarkMenu *)arg0)->unk3D40 = 0;
+    *(s32 *)((u8 *)&((TeamNameMarkMenu *)arg0)->unk3D44) = 0;
+    *(s32 *)((u8 *)&((TeamNameMarkMenu *)arg0)->unk3D48) = 0;
+    *(s32 *)((u8 *)&((TeamNameMarkMenu *)arg0)->unk3D4C) = 0;
+    *(s32 *)((u8 *)&((TeamNameMarkMenu *)arg0)->unk3D50) = 0;
+    *(s32 *)((u8 *)&((TeamNameMarkMenu *)arg0)->unk3DC0) = 0;
+    *(s32 *)((u8 *)&((TeamNameMarkMenu *)arg0)->unk3DC4) = 0;
+    *(s32 *)((u8 *)&((TeamNameMarkMenu *)arg0)->unk3DC8) = 0;
+    ((TeamNameMarkMenu *)arg0)->unk3DCC = 0;
+    *(s32 *)((u8 *)&((TeamNameMarkMenu *)arg0)->unk3DD0) = 0;
+    *(s32 *)((u8 *)&((TeamNameMarkMenu *)arg0)->unk3DD4) = 0;
+    ((TeamNameMarkMenu *)arg0)->unk3DD8 = 0;
+    *(s32 *)((u8 *)&((TeamNameMarkMenu *)arg0)->unk3DDC) = 0;
+    *(s32 *)((u8 *)&((TeamNameMarkMenu *)arg0)->unk3DE0) = 0;
+    ((TeamNameMarkMenu *)arg0)->unk3DE4 = 0;
     return arg0;
 }
 
 /* Frees the Team Name/Mark screen. */
 void *TeamNameMarkMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        ListCursor_Destroy((u8 *)arg0 + 0x3D54, -1);
-        __destroy_arr((u8 *)arg0 + 0x3A40, Picture_Destroy, 0x100, 3);
-        Picture_Destroy((u8 *)arg0 + 0x3940, -1);
-        __destroy_arr((u8 *)arg0 + 0x3140, Picture_Destroy, 0x100, 8);
-        __destroy_arr((u8 *)arg0 + 0x2940, Picture_Destroy, 0x100, 8);
+        ListCursor_Destroy(((TeamNameMarkMenu *)arg0)->obj3D54, -1);
+        __destroy_arr(((TeamNameMarkMenu *)arg0)->obj3A40, Picture_Destroy, 0x100, 3);
+        Picture_Destroy(((TeamNameMarkMenu *)arg0)->obj3940, -1);
+        __destroy_arr(((TeamNameMarkMenu *)arg0)->obj3140, Picture_Destroy, 0x100, 8);
+        __destroy_arr(((TeamNameMarkMenu *)arg0)->obj2940, Picture_Destroy, 0x100, 8);
         MenuScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -323,16 +350,16 @@ extern "C" void TeamNameMarkMenu_Update(void *self) {
     O4BE40 *o = (O4BE40 *)self;
     u8 *s = (u8 *)self;
     Screen_Update(self);
-    switch (*(s32 *)(s + 0x3DE4)) {
+    switch (((TeamNameMarkMenu *)s)->unk3DE4) {
     case 0:
         if (Input_IsAcceptPressed(0) != 0) {
-            s32 k = ListCursor_GetIndex(s + 0x3D54);
+            s32 k = ListCursor_GetIndex(((TeamNameMarkMenu *)s)->obj3D54);
             if (k == 7) {
                 if (TeamNameMarkMenu_IsChanged(self) != 0) {
-                    YesNoWindow_SetText(*(void **)(s + 0x3DE0), (const f32 *)lbl_1_rodata_3378, 1, 0, 0x19);
-                    (*(O4BE40 **)(s + 0x3DE0))->Show(1);
-                    YesNoWindow_Open(*(void **)(s + 0x3DE0), 1, 1);
-                    *(s32 *)(s + 0x3DE4) = 1;
+                    YesNoWindow_SetText(((TeamNameMarkMenu *)s)->unk3DE0, (const f32 *)lbl_1_rodata_3378, 1, 0, 0x19);
+                    (((O4BE40 *)((TeamNameMarkMenu *)s)->unk3DE0))->Show(1);
+                    YesNoWindow_Open(((TeamNameMarkMenu *)s)->unk3DE0, 1, 1);
+                    ((TeamNameMarkMenu *)s)->unk3DE4 = 1;
                 } else {
                     Sound_PlayEffect(Engine_GetSound(), 0x1003);
                 }
@@ -348,11 +375,11 @@ extern "C" void TeamNameMarkMenu_Update(void *self) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1002);
             }
         } else if (Input_IsUpPressed(0) != 0) {
-            ListCursor_MoveUp(s + 0x3D54);
+            ListCursor_MoveUp(((TeamNameMarkMenu *)s)->obj3D54);
             o->M54();
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         } else if (Input_IsDownPressed(0) != 0) {
-            ListCursor_MoveDown(s + 0x3D54);
+            ListCursor_MoveDown(((TeamNameMarkMenu *)s)->obj3D54);
             o->M54();
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
@@ -408,7 +435,7 @@ s32 Scene_LoadCursor(void *, s32, s32);
 /* Puts the cursor on the option chosen the last time. */
 void TeamNameMarkMenu_LoadCursor(void *arg0) {
     if (Scene_HasCursor(Scene_GetManager(), 0x54) != 0) {
-        ListCursor_SetIndex((u8 *)arg0 + 0x3D54, Scene_LoadCursor(Scene_GetManager(), 0x54, 1));
+        ListCursor_SetIndex(((TeamNameMarkMenu *)arg0)->obj3D54, Scene_LoadCursor(Scene_GetManager(), 0x54, 1));
     }
 }
 
@@ -593,18 +620,18 @@ extern "C" void TeamNameMarkMenu_Build(void *self_) {
     TeamNameMarkMenu_BuildHelp(self);
     s32 ids[3] = { 0x40042E90, 0x40042E48, 0x40042E00 };
     for (s32 i = 0; i < 3; i++) {
-        Screen_AttachNode(((It4C1EC *)((u8 *)self + 0x3A40))[i].x, (void *)Screen_GetLayer(self, 0xC));
-        Pane_SetRoot(((It4C1EC *)((u8 *)self + 0x3A40))[i].x, 0);
-        Picture_Load(((It4C1EC *)((u8 *)self + 0x3A40))[i].x, FILE_env_arrange_original_team, ids[i]);
+        Screen_AttachNode(((It4C1EC *)(((TeamNameMarkMenu *)self)->obj3A40))[i].x, (void *)Screen_GetLayer(self, 0xC));
+        Pane_SetRoot(((It4C1EC *)(((TeamNameMarkMenu *)self)->obj3A40))[i].x, 0);
+        Picture_Load(((It4C1EC *)(((TeamNameMarkMenu *)self)->obj3A40))[i].x, FILE_env_arrange_original_team, ids[i]);
     }
-    *(void **)((u8 *)self + 0x2938) = CursorFrame_New((void *)h, 6);
-    Pane_SetRoot(*(void **)((u8 *)self + 0x2938), 0);
-    CursorFrame_SetSize(*(void **)((u8 *)self + 0x2938), 130.0f, 34.0f);
-    (*(Obj4C1EC **)((u8 *)self + 0x2938))->v10(0);
-    *(void **)((u8 *)self + 0x3DE0) = ((void *(*)(void *, s32, s32, s32, s32))YesNoWindow_Add)((void *)Screen_GetLayer(self, 0xC), 1, 5, 0, 0);
-    YesNoWindow_SetText(*(void **)((u8 *)self + 0x3DE0), (const f32 *)lbl_1_rodata_3378, 1, 1, 0x19);
-    (*(Obj4C1EC **)((u8 *)self + 0x3DE0))->v10(0);
-    fn_1_4C488(*(void **)((u8 *)self + 0x3DE0), 0);
+    ((TeamNameMarkMenu *)self)->unk2938 = CursorFrame_New((void *)h, 6);
+    Pane_SetRoot(((TeamNameMarkMenu *)self)->unk2938, 0);
+    CursorFrame_SetSize(((TeamNameMarkMenu *)self)->unk2938, 130.0f, 34.0f);
+    (((Obj4C1EC *)((TeamNameMarkMenu *)self)->unk2938))->v10(0);
+    ((TeamNameMarkMenu *)self)->unk3DE0 = ((void *(*)(void *, s32, s32, s32, s32))YesNoWindow_Add)((void *)Screen_GetLayer(self, 0xC), 1, 5, 0, 0);
+    YesNoWindow_SetText(((TeamNameMarkMenu *)self)->unk3DE0, (const f32 *)lbl_1_rodata_3378, 1, 1, 0x19);
+    (((Obj4C1EC *)((TeamNameMarkMenu *)self)->unk3DE0))->v10(0);
+    fn_1_4C488(((TeamNameMarkMenu *)self)->unk3DE0, 0);
     TeamNameMarkMenu_Refresh(self);
 }
 
@@ -628,20 +655,20 @@ extern "C" void TeamNameMarkMenu_BuildPanels(void *arg0) {
     void *p = (void *)Screen_GetLayer(arg0, 5);
     Math_ClearVec4(v);
     Layout_LoadPoint(v, FILE_env_arrange_original_team, 0x400000C0);
-    M2C_FIELD(arg0, void **, 0x3D48) = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 5), 0);
-    Pane_SetRoot(M2C_FIELD(arg0, void **, 0x3D48), 0);
-    M2C_FIELD(arg0, V4C48C **, 0x3D48)->v3C(496.0f, 345.0f);
-    Pane_SetPosXY(M2C_FIELD(arg0, void **, 0x3D48), v[0], v[1]);
+    ((TeamNameMarkMenu *)arg0)->unk3D48 = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 5), 0);
+    Pane_SetRoot(((TeamNameMarkMenu *)arg0)->unk3D48, 0);
+    ((V4C48C *)((TeamNameMarkMenu *)arg0)->unk3D48)->v3C(496.0f, 345.0f);
+    Pane_SetPosXY(((TeamNameMarkMenu *)arg0)->unk3D48, v[0], v[1]);
     Layout_LoadPoint(v, FILE_env_arrange_original_team, 0x400000C4);
-    M2C_FIELD(arg0, void **, 0x3D4C) = Screen_CreatePanel(p, 1);
-    Pane_SetRoot(M2C_FIELD(arg0, void **, 0x3D4C), 0);
-    M2C_FIELD(arg0, V4C48C **, 0x3D4C)->v3C(142.0f, 325.0f);
-    Pane_SetPosXY(M2C_FIELD(arg0, void **, 0x3D4C), v[0], v[1]);
+    ((TeamNameMarkMenu *)arg0)->unk3D4C = Screen_CreatePanel(p, 1);
+    Pane_SetRoot(((TeamNameMarkMenu *)arg0)->unk3D4C, 0);
+    ((V4C48C *)((TeamNameMarkMenu *)arg0)->unk3D4C)->v3C(142.0f, 325.0f);
+    Pane_SetPosXY(((TeamNameMarkMenu *)arg0)->unk3D4C, v[0], v[1]);
     Layout_LoadPoint(v, FILE_env_arrange_original_team, 0x400000C8);
-    M2C_FIELD(arg0, void **, 0x3D50) = Screen_CreatePanel(p, 1);
-    Pane_SetRoot(M2C_FIELD(arg0, void **, 0x3D50), 0);
-    M2C_FIELD(arg0, V4C48C **, 0x3D50)->v3C(157.0f, 57.0f);
-    Pane_SetPosXY(M2C_FIELD(arg0, void **, 0x3D50), v[0], v[1]);
+    ((TeamNameMarkMenu *)arg0)->unk3D50 = Screen_CreatePanel(p, 1);
+    Pane_SetRoot(((TeamNameMarkMenu *)arg0)->unk3D50, 0);
+    ((V4C48C *)((TeamNameMarkMenu *)arg0)->unk3D50)->v3C(157.0f, 57.0f);
+    Pane_SetPosXY(((TeamNameMarkMenu *)arg0)->unk3D50, v[0], v[1]);
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -679,9 +706,9 @@ extern "C" void TeamNameMarkMenu_BuildRows(void *self) {
         ((s32 (*)(s32, s32))Pane_SetPos)((s32)(&s->s2[j]), (s32)(Pane_GetPos(&s->s1[j])));
         s->s2[j].Show(0);
     }
-    ((Spr4C600 *)((u8 *)self + 0x3840))->Show(!TeamNameMarkMenu_IsChanged(self));
-    ((Spr4C600 *)((u8 *)self + 0x3740))->Show(!TeamNameMarkMenu_HasLogoText(self));
-    ListCursor_InitLine((u8 *)self + 0x3D54, 8, 0, 0);
+    ((Spr4C600 *)(((TeamNameMarkMenu *)self)->obj3840))->Show(!TeamNameMarkMenu_IsChanged(self));
+    ((Spr4C600 *)(((TeamNameMarkMenu *)self)->obj3740))->Show(!TeamNameMarkMenu_HasLogoText(self));
+    ListCursor_InitLine(((TeamNameMarkMenu *)self)->obj3D54, 8, 0, 0);
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
@@ -692,10 +719,10 @@ void TeamNameMarkMenu_BuildHelp(void *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
     Layout_LoadPoint(pos, FILE_env_arrange_original_team, 0x400000FC);
-    *(void **)((u8 *)arg0 + 0x3D44) = HelpBox_New((void *)Screen_GetLayer(arg0, 4), 0x100, 0x30);
-    Pane_SetRoot(*(void **)((u8 *)arg0 + 0x3D44), 0);
-    Pane_SetPosXY(*(void **)((u8 *)arg0 + 0x3D44), pos[0], pos[1]);
-    HelpBox_SetLines(*(void **)((u8 *)arg0 + 0x3D44), 1);
+    ((TeamNameMarkMenu *)arg0)->unk3D44 = HelpBox_New((void *)Screen_GetLayer(arg0, 4), 0x100, 0x30);
+    Pane_SetRoot(((TeamNameMarkMenu *)arg0)->unk3D44, 0);
+    Pane_SetPosXY(((TeamNameMarkMenu *)arg0)->unk3D44, pos[0], pos[1]);
+    HelpBox_SetLines(((TeamNameMarkMenu *)arg0)->unk3D44, 1);
 }
 #pragma dont_inline reset
 
@@ -706,7 +733,7 @@ __declspec(section ".rodata") static T4C84C lbl_1_rodata_3410 = { { 12, 13, 14, 
 /* Changes the help line for the option under the cursor. */
 void TeamNameMarkMenu_DrawHelp(void *arg0, s32 arg1) {
     T4C84C ids = lbl_1_rodata_3410;
-    HelpBox_SetText(*(void **)((u8 *)arg0 + 0x3D44), (void *)Arrange_GetHelpText(ids.v[arg1]));
+    HelpBox_SetText(((TeamNameMarkMenu *)arg0)->unk3D44, (void *)Arrange_GetHelpText(ids.v[arg1]));
 }
 #pragma legacy_struct_alignment reset
 #pragma dont_inline reset
@@ -714,12 +741,12 @@ void TeamNameMarkMenu_DrawHelp(void *arg0, s32 arg1) {
 void TeamNameMarkMenu_Cancel(void *);
 /* Waits for the answer to the question of undoing the changes, and undoes them if it is yes. */
 void TeamNameMarkMenu_WaitAnswer(u8 *arg0) {
-    if (YesNoWindow_IsWaiting(*(void **)(arg0 + 0x3DE0)) == 0) {
-        if (YesNoWindow_ReadAnswer(*(void **)(arg0 + 0x3DE0)) != 0) {
+    if (YesNoWindow_IsWaiting(((TeamNameMarkMenu *)arg0)->unk3DE0) == 0) {
+        if (YesNoWindow_ReadAnswer(((TeamNameMarkMenu *)arg0)->unk3DE0) != 0) {
             TeamNameMarkMenu_Cancel(arg0);
-            *(s32 *)(arg0 + 0x3DE4) = 0;
+            ((TeamNameMarkMenu *)arg0)->unk3DE4 = 0;
         } else {
-            *(s32 *)(arg0 + 0x3DE4) = 0;
+            ((TeamNameMarkMenu *)arg0)->unk3DE4 = 0;
         }
     }
 }
@@ -785,10 +812,10 @@ extern "C" void TeamNameMarkMenu_BuildPreview(u8 *self) {
     NEW(0x3dcc, ((s32 (*)(void *, s32))MarkNameLabel_Create)(h, 0));
     PLACE(0x3dcc);
     Layout_LoadPoint((f32 *)&v, FILE_env_arrange_original_team, tbl[1]);
-    Screen_AttachNode(self + 0x3940, h);
-    Pane_SetRoot(self + 0x3940, 0);
-    Picture_Load(self + 0x3940, FILE_env_arrange_original_common, (fn_1_26040)(0));
-    Pane_SetPosXY(self + 0x3940, v.x, v.y);
+    Screen_AttachNode(((TeamNameMarkMenu *)self)->obj3940, h);
+    Pane_SetRoot(((TeamNameMarkMenu *)self)->obj3940, 0);
+    Picture_Load(((TeamNameMarkMenu *)self)->obj3940, FILE_env_arrange_original_common, (fn_1_26040)(0));
+    Pane_SetPosXY(((TeamNameMarkMenu *)self)->obj3940, v.x, v.y);
     NEW(0x3dc4, (NumberText_Create)(h, 0xb, 0x10));
     NumberText_SetAlign(SPR(0x3dc4), 0);
     ((void (*)(void *, s32))NumberText_SetSpacing)(SPR(0x3dc4), -5);
@@ -803,8 +830,8 @@ extern "C" void TeamNameMarkMenu_Cancel(void *arg0) {
     if (((u8 *)Arrange_GetEditedSlot())[0x5D] != 0) {
         Arrange_RestoreRecord(1);
         TeamNameMarkMenu_Refresh(p);
-        ((VObj4CF14Sub *)(p + 0x3840))->vf10(!TeamNameMarkMenu_IsChanged(p));
-        ((VObj4CF14Sub *)(p + 0x3740))->vf10(!TeamNameMarkMenu_HasLogoText(p));
+        ((VObj4CF14Sub *)(((TeamNameMarkMenu *)p)->obj3840))->vf10(!TeamNameMarkMenu_IsChanged(p));
+        ((VObj4CF14Sub *)(((TeamNameMarkMenu *)p)->obj3740))->vf10(!TeamNameMarkMenu_HasLogoText(p));
     }
 }
 extern void Math_ClearVec4(f32 *);
@@ -822,36 +849,36 @@ extern "C" void TeamNameMarkMenu_Refresh(void *self) {
     u8 *q = p + 0x42;
     V4CCEC v;
     Math_ClearVec4((f32 *)&v);
-    TeamPanel_SetName(*(void **)(s + 0x3DDC), q);
-    TeamPanel_SetInitial(*(void **)(s + 0x3DDC), q[0x15]);
-    TeamPanel_SetInitialColor(*(void **)(s + 0x3DDC), q[0x1C]);
-    TeamPanel_SetCity(*(void **)(s + 0x3DDC), q[0x16]);
-    TeamWordmark_RefreshArrangeTeam(*(void **)(s + 0x3DD8), p);
-    if (q[0x1B] & 0x10) ColorNumberLabel_SetNumber(*(void **)(s + 0x3DC8), q[0x19] + 1);
-    else ColorNumberLabel_SetNone(*(void **)(s + 0x3DC8));
+    TeamPanel_SetName(((TeamNameMarkMenu *)s)->unk3DDC, q);
+    TeamPanel_SetInitial(((TeamNameMarkMenu *)s)->unk3DDC, q[0x15]);
+    TeamPanel_SetInitialColor(((TeamNameMarkMenu *)s)->unk3DDC, q[0x1C]);
+    TeamPanel_SetCity(((TeamNameMarkMenu *)s)->unk3DDC, q[0x16]);
+    TeamWordmark_RefreshArrangeTeam(*(void **)((u8 *)&((TeamNameMarkMenu *)s)->unk3DD8), p);
+    if (q[0x1B] & 0x10) ColorNumberLabel_SetNumber(((TeamNameMarkMenu *)s)->unk3DC8, q[0x19] + 1);
+    else ColorNumberLabel_SetNone(((TeamNameMarkMenu *)s)->unk3DC8);
     if (Match_IsSeasonMode()) {
-        TeamFlag_ShowRecord(*(void **)(s + 0x3DD0), (u8 *)q);
-        TeamMark_ShowRecord(*(u8 **)(s + 0x3DD4), q);
+        TeamFlag_ShowRecord(((TeamNameMarkMenu *)s)->unk3DD0, (u8 *)q);
+        TeamMark_ShowRecord(((TeamNameMarkMenu *)s)->unk3DD4, q);
     } else {
-        TeamFlag_ShowSlot(*(void **)(s + 0x3DD0), (u8 *)p);
-        TeamMark_ShowTeam(*(u8 **)(s + 0x3DD4), p);
+        TeamFlag_ShowSlot(((TeamNameMarkMenu *)s)->unk3DD0, (u8 *)p);
+        TeamMark_ShowTeam(((TeamNameMarkMenu *)s)->unk3DD4, p);
     }
     if (q[0x1B] & 2) Layout_LoadPoint((f32 *)&v, FILE_env_arrange_original_team, 0x40000114);
     else Layout_LoadPoint((f32 *)&v, FILE_env_arrange_original_team, 0x40000110);
-    TeamLogo_ShowArrangeTeam(*(void **)(s + 0x3DC0), p);
-    Pane_SetPosXY(*(void **)(s + 0x3DC0), v.x, v.y);
+    TeamLogo_ShowArrangeTeam(((TeamNameMarkMenu *)s)->unk3DC0, p);
+    Pane_SetPosXY(((TeamNameMarkMenu *)s)->unk3DC0, v.x, v.y);
     if (q[0x1B] & 2) {
         u8 n = q[0x18];
-        Picture_SetAutoPos(s + 0x3940, 0);
-        Picture_Load(s + 0x3940, FILE_env_arrange_original_common, fn_1_26040(n));
-        if ((s32)p[0x59] <= 0x17) ((O4CCEC *)(s + 0x3940))->Show(1);
-        else ((O4CCEC *)(s + 0x3940))->Show(0);
-        (*(O4CCEC **)(s + 0x3DC4))->Show(0);
+        Picture_SetAutoPos(((TeamNameMarkMenu *)s)->obj3940, 0);
+        Picture_Load(((TeamNameMarkMenu *)s)->obj3940, FILE_env_arrange_original_common, fn_1_26040(n));
+        if ((s32)p[0x59] <= 0x17) ((O4CCEC *)(((TeamNameMarkMenu *)s)->obj3940))->Show(1);
+        else ((O4CCEC *)(((TeamNameMarkMenu *)s)->obj3940))->Show(0);
+        (((O4CCEC *)((TeamNameMarkMenu *)s)->unk3DC4))->Show(0);
     } else {
-        ((O4CCEC *)(s + 0x3940))->Show(0);
-        (*(O4CCEC **)(s + 0x3DC4))->Show(1);
+        ((O4CCEC *)(((TeamNameMarkMenu *)s)->obj3940))->Show(0);
+        (((O4CCEC *)((TeamNameMarkMenu *)s)->unk3DC4))->Show(1);
     }
-    MarkNameLabel_ShowTeam(*(void **)(s + 0x3DCC), q);
+    MarkNameLabel_ShowTeam(*(void **)((u8 *)&((TeamNameMarkMenu *)s)->unk3DCC), q);
 }
 #pragma dont_inline reset
 
@@ -859,10 +886,10 @@ extern "C" void TeamNameMarkMenu_Refresh(void *self) {
 extern "C" void TeamNameMarkMenu_DrawCursor(void *arg0) {
     s32 idx;
     f32 v[2] __attribute__((aligned(16)));
-    M2C_FIELD(arg0, VObj4CF14Sub **, 0x2938)->vf10(1);
-    idx = ListCursor_GetIndex((u8 *)arg0 + 0x3D54);
+    ((VObj4CF14Sub *)((TeamNameMarkMenu *)arg0)->unk2938)->vf10(1);
+    idx = ListCursor_GetIndex(((TeamNameMarkMenu *)arg0)->obj3D54);
     Pane_GetWorldPos(v, (u8 *)arg0 + (idx << 8) + 0x2940);
-    Pane_SetPosXY(M2C_FIELD(arg0, void **, 0x2938), v[0], v[1]);
+    Pane_SetPosXY(((TeamNameMarkMenu *)arg0)->unk2938, v[0], v[1]);
     TeamNameMarkMenu_DrawHelp(arg0, idx);
 }
 #pragma cplusplus reset

@@ -36,7 +36,11 @@ typedef struct NoticeMap {
 typedef struct ShopCardOffer {
     u8 pad0[0xE0];
     /* 0E0 */ s32 step;
-    u8 padE4[0x12C];
+    /* 00E4 */ u8 padE4[0xC];
+    /* 00F0 */ u8 objF0[0x100];
+    /* 01F0 */ void *unk1F0;
+    /* 01F4 */ u8 obj1F4[0x4];
+    /* 01F8 */ u8 pad1F8[0x18];
 } ShopCardOffer;
 
 /* Shop New Cards: 0x110 bytes. */
@@ -44,16 +48,21 @@ typedef struct ShopNewCards {
     u8 pad0[0xE0];
     /* 0E0 */ s32 unkE0;
     /* 0E4 */ u8 *unkE4;
-    u8 padE8[0x1C];
+    /* 00E8 */ u8 objE8[0x1C];
     /* 104 */ void *shopCardList;
     u8 pad108[0x8];
 } ShopNewCards;
 
 /* Shop Notices: 0x120 bytes. */
 typedef struct ShopNotices {
-    u8 pad0[0xF0];
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ void *unk4;
+    /* 0008 */ u8 pad8[0x8];
+    /* 0010 */ u8 obj10[0xE0];
     /* 0F0 */ u8 unkF0;
-    u8 padF1[0x2F];
+    /* 00F1 */ u8 padF1[0xF];
+    /* 0100 */ u8 obj100[0x4];
+    /* 0104 */ u8 pad104[0x1C];
 } ShopNotices;
 extern void *NoticeQueue_CreateEntry();
 
@@ -174,12 +183,16 @@ void ExtraItem_Clear(s32 *arg0) {
     arg0[4] = -1;
 }
 
+typedef struct ShopTalk {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ void *unkDC;
+} ShopTalk;
 #pragma dont_inline on
 /* Starts a talk of the shop: a part of the screen with a window of text. */
 void *ShopTalk_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_163738);
-    *(s32 *)((u8 *)arg0 + 0xDC) = 0;
+    *(s32 *)((u8 *)&((ShopTalk *)arg0)->unkDC) = 0;
     Node_SetVisible(arg0, 0);
     return arg0;
 }
@@ -201,13 +214,13 @@ s32 ShopTalk_Destroy(s32 arg0, int arg1) {
 void ShopTalk_BuildWindow(void *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
     Math_ClearVec4(pos);
-    *(void **)((u8 *)arg0 + 0xDC) = TextWindow_New(ShopNotices_GetScreen(ShopNotices_Get()), arg0, 2, 1, 0);
+    ((ShopTalk *)arg0)->unkDC = TextWindow_New(ShopNotices_GetScreen(ShopNotices_Get()), arg0, 2, 1, 0);
     Layout_LoadPoint(pos, FILE_env_shop, 0x4012 * 0x10000 - 0x4D30);
-    TextWindow_SetPosXY(*(void **)((u8 *)arg0 + 0xDC), pos[0], pos[1]);
-    fn_1_2809D8(*(void **)((u8 *)arg0 + 0xDC), 0xF);
-    TextWindow_SetLetterSpacing(*(void **)((u8 *)arg0 + 0xDC), 0);
-    TextWindow_SetFastTextAllowed(*(void **)((u8 *)arg0 + 0xDC), 0);
-    TextWindow_SetSkipAllowed(*(void **)((u8 *)arg0 + 0xDC), 0);
+    TextWindow_SetPosXY(((ShopTalk *)arg0)->unkDC, pos[0], pos[1]);
+    fn_1_2809D8(((ShopTalk *)arg0)->unkDC, 0xF);
+    TextWindow_SetLetterSpacing(((ShopTalk *)arg0)->unkDC, 0);
+    TextWindow_SetFastTextAllowed(((ShopTalk *)arg0)->unkDC, 0);
+    TextWindow_SetSkipAllowed(((ShopTalk *)arg0)->unkDC, 0);
 }
 #pragma dont_inline reset
 
@@ -219,10 +232,10 @@ void *ShopCardOffer_Create(void *arg0) {
     u8 *p = arg0;
     ShopTalk_Create(p);
     *(void **)p = ((u8 *)lbl_1_data_163780);
-    *(s32 *)(p + 0xE0) = 0;
-    Picture_Create(p + 0xF0);
-    *(s32 *)(p + 0x1F0) = 0;
-    SlideGroup_Create(p + 0x1F4);
+    ((ShopCardOffer *)p)->step = 0;
+    Picture_Create(((ShopCardOffer *)p)->objF0);
+    *(s32 *)((u8 *)&((ShopCardOffer *)p)->unk1F0) = 0;
+    SlideGroup_Create(((ShopCardOffer *)p)->obj1F4);
     return p;
 }
 #pragma dont_inline reset
@@ -231,14 +244,14 @@ void *ShopCardOffer_Create(void *arg0) {
 /* Frees the talk that offers the baseball cards. */
 extern "C" void *ShopCardOffer_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VObj_6D7BDC *obj = *(VObj_6D7BDC **)((u8 *)arg0 + 0x1F0);
+        VObj_6D7BDC *obj = ((VObj_6D7BDC *)((ShopCardOffer *)arg0)->unk1F0);
         *(void **)arg0 = ((u8 *)lbl_1_data_163780);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((u8 *)arg0 + 0x1F0) = 0;
+            ((ShopCardOffer *)arg0)->unk1F0 = 0;
         }
-        SlideGroup_Destroy((u8 *)arg0 + 0x1F4, -1);
-        Picture_Destroy((u8 *)arg0 + 0xF0, -1);
+        SlideGroup_Destroy(((ShopCardOffer *)arg0)->obj1F4, -1);
+        Picture_Destroy(((ShopCardOffer *)arg0)->objF0, -1);
         ShopTalk_Destroy((s32)arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -274,7 +287,7 @@ extern "C" void ShopCardOffer_Update(VObj_6D5BE0 *arg0) {
     Pane_Draw();
     if (arg0->vf40() != 0) {
         ShopCardOffer_UpdateInput(arg0);
-        if (SlideGroup_IsOver(p + 0x1F4) == 0) {
+        if (SlideGroup_IsOver(((ShopCardOffer *)p)->obj1F4) == 0) {
             SlideGroup_Update(p + 0x1F4);
             if (SlideGroup_IsOver(p + 0x1F4) != 0) {
                 ShopCardOffer_EndSlide(arg0);
@@ -421,18 +434,18 @@ extern "C" void ShopCardOffer_SayOffer(void *arg0) {
 /* Creates the poster of the baseball cards, hidden. */
 extern "C" void ShopCardOffer_BuildPoster(void *arg0) {
     u8 *p = (u8 *)arg0;
-    *(void **)(p + 0x1F0) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(p + 0x1F0), FILE_env_shop, 0x4011B964);
-    Screen_AttachNode(p + 0xF0, (void *)arg0);
+    ((ShopCardOffer *)p)->unk1F0 = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup(((ShopCardOffer *)p)->unk1F0, FILE_env_shop, 0x4011B964);
+    Screen_AttachNode(((ShopCardOffer *)p)->objF0, (void *)arg0);
     Pane_SetRoot(p + 0xF0, 0);
-    Picture_SetData(p + 0xF0, SurfBuilder_Build(*(void **)(p + 0x1F0), 1));
+    Picture_SetData(p + 0xF0, SurfBuilder_Build(((ShopCardOffer *)p)->unk1F0, 1));
     ((VObj_6D9F8C *)(p + 0xF0))->vf10(0);
 }
 
 /* Slides in the poster of the baseball cards with its text. */
 extern "C" void ShopCardOffer_ShowPoster(void *arg0) {
     u8 *p = (u8 *)arg0;
-    SlideGroup_AddFullScreen(p + 0x1F4, p + 0xF0);
+    SlideGroup_AddFullScreen(((ShopCardOffer *)p)->obj1F4, ((ShopCardOffer *)p)->objF0);
     SlideGroup_StartAll(p + 0x1F4, 1, 2, 0, 5);
     ((VObj_6D9F8C *)(p + 0xF0))->vf10(1);
     ShopCardOffer_SayOffer(arg0);
@@ -444,8 +457,8 @@ extern "C" void ShopCardOffer_ShowPoster(void *arg0) {
 #pragma opt_common_subs off
 /* Slides the poster of the baseball cards out and ends the talk. */
 void ShopCardOffer_CloseTalk(void *arg0) {
-    SlideGroup_AddFullScreen((u8 *)arg0 + 0x1F4, (u8 *)arg0 + 0xF0);
-    SlideGroup_StartAll((u8 *)arg0 + 0x1F4, 2, 2, 0, 5);
+    SlideGroup_AddFullScreen(((ShopCardOffer *)arg0)->obj1F4, ((ShopCardOffer *)arg0)->objF0);
+    SlideGroup_StartAll(((ShopCardOffer *)arg0)->obj1F4, 2, 2, 0, 5);
     ShopCardOffer_SetStep(arg0, 4);
     Sound_PlayEffect(Engine_GetSound(), 0x2192);
 }
@@ -453,30 +466,30 @@ void ShopCardOffer_CloseTalk(void *arg0) {
 #pragma cplusplus on
 /* Hides the poster of the baseball cards. */
 extern "C" void ShopCardOffer_HidePoster(void *arg0) {
-    ((VObj_6DAA10 *)((u8 *)arg0 + 0xF0))->vf10(0);
+    ((VObj_6DAA10 *)(((ShopCardOffer *)arg0)->objF0))->vf10(0);
 }
 
 /* Prepares the talk that tells which baseball cards came in the packs bought. */
 void *ShopNewCards_Create(void *arg0) {
     ShopTalk_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_1637C8);
-    *(s32 *)((u8 *)arg0 + 0xE0) = 0;
-    *(s32 *)((u8 *)arg0 + 0xE4) = 0;
-    SlideGroup_Create((u8 *)arg0 + 0xE8);
-    *(s32 *)((u8 *)arg0 + 0x104) = 0;
+    ((ShopNewCards *)arg0)->unkE0 = 0;
+    *(s32 *)((u8 *)&((ShopNewCards *)arg0)->unkE4) = 0;
+    SlideGroup_Create(((ShopNewCards *)arg0)->objE8);
+    *(s32 *)((u8 *)&((ShopNewCards *)arg0)->shopCardList) = 0;
     return arg0;
 }
 
 /* Frees the talk that tells which baseball cards came. */
 extern "C" void *ShopNewCards_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VObj_6D7BDC *obj = *(VObj_6D7BDC **)((u8 *)arg0 + 0x104);
+        VObj_6D7BDC *obj = ((VObj_6D7BDC *)((ShopNewCards *)arg0)->shopCardList);
         *(void **)arg0 = ((u8 *)lbl_1_data_1637C8);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((u8 *)arg0 + 0x104) = 0;
+            ((ShopNewCards *)arg0)->shopCardList = 0;
         }
-        SlideGroup_Destroy((u8 *)arg0 + 0xE8, -1);
+        SlideGroup_Destroy(((ShopNewCards *)arg0)->objE8, -1);
         ShopTalk_Destroy((s32)arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -500,9 +513,9 @@ extern "C" void *ShopNewCards_CreateIn(void *arg0) {
 extern "C" void ShopNewCards_Build(void *arg0) {
     u8 *p = (u8 *)arg0;
     ShopTalk_BuildWindow(arg0);
-    *(void **)(p + 0x104) = ShopCardList_New((s32)arg0);
-    Pane_SetRoot(*(void **)(p + 0x104), 0);
-    (*(VObj_6D9F8C **)(p + 0x104))->vf10(0);
+    ((ShopNewCards *)p)->shopCardList = ShopCardList_New((s32)arg0);
+    Pane_SetRoot(((ShopNewCards *)p)->shopCardList, 0);
+    (((VObj_6D9F8C *)((ShopNewCards *)p)->shopCardList))->vf10(0);
 }
 
 /* One frame of the talk of the new cards: texts, list of players and buttons. */
@@ -524,11 +537,11 @@ extern "C" void ShopNewCards_Update(void *arg0) {
             break;
         }
         ShopNewCards_UpdateInput(arg0);
-        if (SlideGroup_IsOver((u8 *)arg0 + 0xE8) == 0) {
-            SlideGroup_Update((u8 *)arg0 + 0xE8);
-            if (SlideGroup_IsOver((u8 *)arg0 + 0xE8) != 0) {
+        if (SlideGroup_IsOver(((ShopNewCards *)arg0)->objE8) == 0) {
+            SlideGroup_Update(((ShopNewCards *)arg0)->objE8);
+            if (SlideGroup_IsOver(((ShopNewCards *)arg0)->objE8) != 0) {
                 ShopNewCards_EndSlide(arg0);
-                SlideGroup_Reset((u8 *)arg0 + 0xE8);
+                SlideGroup_Reset(((ShopNewCards *)arg0)->objE8);
             }
         }
     }
@@ -555,17 +568,17 @@ extern "C" void ShopNewCards_Start(void *arg0, VObj_6D6414 *arg1) {
     s32 tmp[2];
     s32 end[2];
     s32 v = *arg1->vf08();
-    *(s32 *)((u8 *)arg0 + 0xE4) = v;
-    ShopCardList_Clear(*(s32 *)((u8 *)arg0 + 0x104));
+    *(s32 *)((u8 *)&((ShopNewCards *)arg0)->unkE4) = v;
+    ShopCardList_Clear(*(s32 *)((u8 *)&((ShopNewCards *)arg0)->shopCardList));
     CardList_ClearPlace(it);
     CardList_GetFirstPlace(tmp, v);
     CardList_CopyPlace(it, tmp);
     while (CardList_GetEndPlace(end, (void *)v), CardList_HasMore(it, end)) {
         s32 *e = CardList_GetEntry(it);
-        ShopCardList_AddCard(*(s32 *)((u8 *)arg0 + 0x104), e[0], e[1]);
+        ShopCardList_AddCard(*(s32 *)((u8 *)&((ShopNewCards *)arg0)->shopCardList), e[0], e[1]);
         CardList_GoNext(it);
     }
-    ShopCardList_ShowTeam((void *)(*(s32 *)((u8 *)arg0 + 0x104)));
+    ShopCardList_ShowTeam((void *)(*(s32 *)((u8 *)&((ShopNewCards *)arg0)->shopCardList)));
     ShopNewCards_SayTotals(arg0);
 }
 #pragma cplusplus reset
@@ -674,7 +687,7 @@ void ShopNewCards_CloseList(void *arg0);
 /* Moves through the list of new cards and changes its team with the buttons, or goes on. */
 void ShopNewCards_UpdateInput(void *arg0) {
     ShopNewCards *self = (ShopNewCards *)arg0;
-    if (SlideGroup_IsOver((u8 *)self + 0xE8) != 0 &&
+    if (SlideGroup_IsOver(((ShopNewCards *)self)->objE8) != 0 &&
         ShopCardList_IsScrolling(self->shopCardList) == 0 &&
         ShopCardList_IsTeamMoving(self->shopCardList) == 0) {
         if (Input_IsUpPressed(0) != 0) {
@@ -756,21 +769,21 @@ extern "C" void ShopNewCards_SayTotals(void *self) {
     str.s = lbl_1_rodata_44CB8;
     GlyphText_Create(buf);
     GlyphText_AddString(buf, (u16 *)((void *)a));
-    p = *(u8 **)(s + 0xE4);
+    p = ((ShopNewCards *)s)->unkE4;
     Text_Copy(num, (void *)(Text_FormatNumber(*(s32 *)(p + 0x224) + *(s32 *)(p + 0x228))));
     Text_SetColor(num, 0x6000);
     GlyphText_AddString(buf, (u16 *)num);
-    p = *(u8 **)(s + 0xE4);
+    p = ((ShopNewCards *)s)->unkE4;
     if (*(s32 *)(p + 0x224) + *(s32 *)(p + 0x228) > 1) GlyphText_AddString(buf, (u16 *)((void *)c));
     else GlyphText_AddString(buf, (u16 *)((void *)b));
     GlyphText_AddString(buf, (u16 *)((void *)d));
-    Text_Copy(num, (void *)(Text_FormatNumber(*(s32 *)(*(u8 **)(s + 0xE4) + 0x220))));
+    Text_Copy(num, (void *)(Text_FormatNumber(*(s32 *)(((ShopNewCards *)s)->unkE4 + 0x220))));
     Text_SetColor(num, 0x2000);
     GlyphText_AddString(buf, (u16 *)num);
     GlyphText_AddString(buf, (u16 *)((void *)e));
     GlyphText_AddString(buf, (u16 *)((void *)g));
     if (ShopNewCards_HasEnoughDoubles(s)) GlyphText_AddString(buf, (u16 *)&str);
-    ShopWallet_AddDoubles(((void *(*)(void))ShopWallet_Get)(), *(s32 *)(*(u8 **)(s + 0xE4) + 0x220));
+    ShopWallet_AddDoubles(((void *(*)(void))ShopWallet_Get)(), *(s32 *)(((ShopNewCards *)s)->unkE4 + 0x220));
     ((O6D684C *)ShopTalk_GetWindow(s))->f();
     g = (s32)GlyphText_GetString(buf);
     TextWindow_SetText((void *)ShopTalk_GetWindow(s), (u16 *)g, 0x1F, 0, 0);
@@ -850,9 +863,9 @@ int ShopNewCards_HasEnoughDoubles(void *arg0) {
 /* Slides in the list of new cards. */
 extern "C" void ShopNewCards_ShowList(void *arg0) {
     u8 *p = (u8 *)arg0;
-    SlideGroup_AddFullScreen(p + 0xE8, *(void **)(p + 0x104));
+    SlideGroup_AddFullScreen(((ShopNewCards *)p)->objE8, ((ShopNewCards *)p)->shopCardList);
     SlideGroup_StartAll(p + 0xE8, 1, 2, 0, 5);
-    (*(VObj_6D9F8C **)(p + 0x104))->vf10(1);
+    (((VObj_6D9F8C *)((ShopNewCards *)p)->shopCardList))->vf10(1);
     ShopNewCards_SetStep(arg0, 3);
 }
 #pragma cplusplus reset
@@ -860,7 +873,7 @@ extern "C" void ShopNewCards_ShowList(void *arg0) {
 /* Slides the list of new cards out and ends the talk. */
 void ShopNewCards_CloseList(void *arg0) {
     u8 *p = (u8 *)arg0;
-    SlideGroup_AddFullScreen(p + 0xE8, *(void **)(p + 0x104));
+    SlideGroup_AddFullScreen(((ShopNewCards *)p)->objE8, ((ShopNewCards *)p)->shopCardList);
     SlideGroup_StartAll(p + 0xE8, 2, 2, 0, 5);
     ShopNewCards_SetStep(arg0, 5);
 }
@@ -868,7 +881,7 @@ void ShopNewCards_CloseList(void *arg0) {
 #pragma cplusplus on
 /* Hides the list of new cards. */
 extern "C" void ShopNewCards_HideList(void *arg0) {
-    (*(VObj_6D9F8C **)((u8 *)arg0 + 0x104))->vf10(0);
+    (((VObj_6D9F8C *)((ShopNewCards *)arg0)->shopCardList))->vf10(0);
 }
 #pragma cplusplus reset
 
@@ -897,12 +910,12 @@ extern void *NoticeQueue_Destroy(void *, int);
 void *ShopNotices_Create(void *arg0, void *arg1, void *arg2) {
     s32 buf[8];
     u8 *p = arg0;
-    *(void **)(p + 4) = arg1;
+    ((ShopNotices *)p)->unk4 = arg1;
     *(void **)p = ((u8 *)lbl_1_data_163818);
-    Pane_Create(p + 0x10);
-    NoticeMap_Create(p + 0xF0);
+    Pane_Create(((ShopNotices *)p)->obj10);
+    NoticeMap_Create((u8 *)&((ShopNotices *)p)->unkF0);
     NoticeQueue_Create(buf);
-    NoticeQueue_CopyTo((s32)(p + 0x100), buf);
+    NoticeQueue_CopyTo((s32)(((ShopNotices *)p)->obj100), buf);
     NoticeQueue_Destroy(buf, -1);
     Screen_AttachNode(p + 0x10, (void *)arg2);
     Pane_SetRoot(p + 0x10, 0);
@@ -912,11 +925,20 @@ void *ShopNotices_Create(void *arg0, void *arg1, void *arg2) {
 extern void *lbl_1_data_163824[];
 void *NoticeQueue_Create(void *);
 void *NoticeQueue_InitEnd(void *);
+typedef struct NoticeQueue {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ void *unk4;
+    /* 0008 */ void *unk8;
+    /* 000C */ int unkC;
+    /* 0010 */ u32 unk10;
+    /* 0014 */ u8 pad14[0x4];
+    /* 0018 */ int unk18;
+} NoticeQueue;
 /* Prepares an empty queue of notices of the shop. */
 void *NoticeQueue_Create(void *arg0) {
     *(void **)arg0 = ((unsigned int *)lbl_1_data_163824);
-    NoticeQueue_InitEnd((char *)arg0 + 4);
-    *(int *)((char *)arg0 + 0x18) = 0;
+    NoticeQueue_InitEnd((u8 *)&((NoticeQueue *)arg0)->unk4);
+    ((NoticeQueue *)arg0)->unk18 = 0;
     return arg0;
 }
 
@@ -926,8 +948,8 @@ void NoticeQueue_InitLink(void *);
 void *NoticeQueue_InitEnd(void *arg0) {
     NoticeQueue_InitLink(arg0);
     *(void **)arg0 = ((unsigned char *)lbl_1_data_163830);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    ((NoticeQueue *)arg0)->unk8 = arg0;
+    ((NoticeQueue *)arg0)->unk4 = arg0;
     return arg0;
 }
 
@@ -955,9 +977,9 @@ void *NoticeQueue_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((unsigned int *)lbl_1_data_163824);
         NoticeQueue_Clear(arg0);
-        *(int *)((char *)arg0 + 8) = 0;
-        *(int *)((char *)arg0 + 0xc) = 0;
-        NoticeQueue_DestroyEnd((s32)((char *)arg0 + 4), -1);
+        *(int *)((u8 *)&((NoticeQueue *)arg0)->unk8) = 0;
+        ((NoticeQueue *)arg0)->unkC = 0;
+        NoticeQueue_DestroyEnd((s32)((u8 *)&((NoticeQueue *)arg0)->unk4), -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -982,7 +1004,7 @@ void NoticeQueue_Clear(void *arg0) {
 /* Takes the last notice off the queue. */
 extern "C" void NoticeQueue_RemoveLast(void *arg0) {
     s32 *list = (s32 *)arg0;
-    u8 *sentinel = (u8 *)list + 4;
+    u8 *sentinel = (u8 *)&((NoticeQueue *)list)->unk4;
     u8 *node = (u8 *)list[2];
     *(u8 **)(*(u8 **)(node + 4) + 8) = sentinel;
     list[2] = *(s32 *)(list[2] + 4);
@@ -1132,7 +1154,7 @@ extern "C" int ShopNotices_Update(u8 *self) {
     int end;
     void **entry;
 
-    if (NoticeQueue_GetCount(self + 0x100) == 0) {
+    if (NoticeQueue_GetCount(((ShopNotices *)self)->obj100) == 0) {
         return 1;
     }
     entry = (void **)NoticeQueue_GetFirst(self + 0x100);
@@ -1169,7 +1191,7 @@ extern "C" long long *NoticeQueue_GetFirst(void *);
 /* Puts a talk in the queue of the shop and opens it if there was none. */
 extern "C" void ShopNotices_Queue(u8 *arg0, void *arg1, VObj_6D75D0 *arg2) {
     struct { void *a; void *b; } e;
-    int existed = NoticeQueue_GetCount(arg0 + 0x100) != 0;
+    int existed = NoticeQueue_GetCount(((ShopNotices *)arg0)->obj100) != 0;
     e.a = arg1;
     if (arg2 == 0) {
         e.b = 0;
@@ -1218,7 +1240,7 @@ void ShopNotices_ClearQueue(void *arg0) {
 #pragma cplusplus reset
 /* Tells whether the shop still has a talk open or waiting. */
 int ShopNotices_HasPending(void *arg0) {
-    return NoticeQueue_GetCount((char *)arg0 + 0x100) != 0;
+    return NoticeQueue_GetCount(((ShopNotices *)arg0)->obj100) != 0;
 }
 
 void *NoticeQueue_CreateCopy(void *, void *);
@@ -1339,7 +1361,7 @@ s32 NoticeQueue_GetLinkNext(void *arg0) {
 }
 
 void *NoticeQueue_GetLinkValue(void *arg0) {
-    return (char *)arg0 + 0xC;
+    return (u8 *)&((NoticeQueue *)arg0)->unkC;
 }
 
 /* Creates a queue with the same notices as another. */
@@ -1347,8 +1369,8 @@ void *NoticeQueue_CreateCopy(void *arg0, void *arg1) {
     void *begin;
     void *end;
     *(void **)arg0 = ((unsigned int *)lbl_1_data_163824);
-    NoticeQueue_InitEnd((char *)arg0 + 4);
-    *(int *)((char *)arg0 + 0x18) = 0;
+    NoticeQueue_InitEnd((u8 *)&((NoticeQueue *)arg0)->unk4);
+    ((NoticeQueue *)arg0)->unk18 = 0;
     NoticeQueue_GetFirstPlace(&begin, arg1);
     while ((NoticeQueue_GetEndPlace(&end, arg1), NoticeQueue_HasMore(&begin, &end))) {
         NoticeQueue_AddEntry(arg0, NoticeQueue_GetEntry(&begin));
@@ -1364,18 +1386,18 @@ void NoticeQueue_AddEntry(void *arg0, const D7CF0_Pair *arg1) {
     if (value != 0) {
         value = NoticeQueue_CreateEntry(value, *arg1);
     }
-    *(void **)((char *)value + 4) = *(void **)((char *)arg0 + 8);
-    *(void **)((char *)value + 8) = (char *)arg0 + 4;
-    *(void **)((char *)*(void **)((char *)arg0 + 8) + 8) = value;
-    *(void **)((char *)arg0 + 8) = value;
-    *(unsigned int *)((char *)arg0 + 0x18) += 1;
+    *(void **)((char *)value + 4) = ((NoticeQueue *)arg0)->unk8;
+    *(void **)((char *)value + 8) = (u8 *)&((NoticeQueue *)arg0)->unk4;
+    *(void **)((char *)((NoticeQueue *)arg0)->unk8 + 8) = value;
+    ((NoticeQueue *)arg0)->unk8 = value;
+    *(unsigned int *)((u8 *)&((NoticeQueue *)arg0)->unk18) += 1;
 }
 
 #pragma cplusplus on
 /* Takes the first notice off the queue. */
 extern "C" void NoticeQueue_RemoveFirst(void *arg0) {
     s32 *list = (s32 *)arg0;
-    u8 *sentinel = (u8 *)list + 4;
+    u8 *sentinel = (u8 *)&((NoticeQueue *)list)->unk4;
     u8 *node = (u8 *)list[3];
     *(u8 **)(*(u8 **)(node + 8) + 4) = sentinel;
     list[3] = *(s32 *)(list[3] + 8);
@@ -1406,10 +1428,10 @@ void *NoticeQueue_DestroyLink(void *arg0, int arg1) {
 void *NoticeQueue_CreateEntry(void *arg0, const u32 *arg1) {
     NoticeQueue_InitLink(arg0);
     *(void **)arg0 = ((unsigned char *)lbl_1_data_163830);
-    *(u32 *)((u8 *)arg0 + 0xC) = arg1[0];
-    *(u32 *)((u8 *)arg0 + 0x10) = arg1[1];
-    *(void **)((u8 *)arg0 + 8) = arg0;
-    *(void **)((u8 *)arg0 + 4) = arg0;
+    *(u32 *)((u8 *)&((NoticeQueue *)arg0)->unkC) = arg1[0];
+    ((NoticeQueue *)arg0)->unk10 = arg1[1];
+    ((NoticeQueue *)arg0)->unk8 = arg0;
+    ((NoticeQueue *)arg0)->unk4 = arg0;
     return arg0;
 }
 

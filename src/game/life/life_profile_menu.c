@@ -49,11 +49,24 @@ typedef struct LifeProfileMenu {
     u8 pad2BAA[0x1];
     /* 2BAB */ u8 unk2BAB;
     /* 2BAC */ u8 unk2BAC;
-    u8 pad2BAD[0x11F];
+    /* 2BAD */ u8 pad2BAD[0x3];
+    /* 2BB0 */ u8 obj2BB0[0x40];
+    /* 2BF0 */ s32 unk2BF0;
+    /* 2BF4 */ u8 obj2BF4[0x6C];
+    /* 2C60 */ u8 obj2C60[0x6C];
     /* 2CCC */ void *cursorFrame;
-    u8 pad2CD0[0x18];
+    /* 2CD0 */ void *unk2CD0;
+    /* 2CD4 */ void *unk2CD4;
+    /* 2CD8 */ s32 unk2CD8;
+    /* 2CDC */ s32 unk2CDC;
+    /* 2CE0 */ s32 unk2CE0;
+    /* 2CE4 */ s32 unk2CE4;
     /* 2CE8 */ void *scrollListBase;
-    u8 pad2CEC[0x94];
+    /* 2CEC */ u8 pad2CEC[0x4];
+    /* 2CF0 */ u8 obj2CF0[0x80];
+    /* 2D70 */ u8 obj2D70[0x4];
+    /* 2D74 */ u8 obj2D74[0x4];
+    /* 2D78 */ u8 pad2D78[0x8];
 } LifeProfileMenu;
 
 void Screen_SetState(void *, s32);
@@ -139,37 +152,37 @@ void *LifeProfileMenu_Create(void *a) {
     s32 z;
     SeasonScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_136388);
-    p = arg0 + 0x2BB0;
+    p = ((LifeProfileMenu *)arg0)->obj2BB0;
     do {
         Math_ClearVec4(p);
         p += 0x10;
     } while (p < arg0 + 0x2BF0);
     z = 0;
-    *(s32 *)(arg0 + 0x2BF0) = z;
-    ListCursor_Create(arg0 + 0x2BF4);
-    ListCursor_Create(arg0 + 0x2C60);
-    *(s32 *)(arg0 + 0x2CCC) = z;
-    *(s32 *)(arg0 + 0x2CD0) = z;
-    *(s32 *)(arg0 + 0x2CD4) = z;
-    *(s32 *)(arg0 + 0x2CE8) = z;
-    Slide_Create(arg0 + 0x2CF0);
-    LifeProfileFrameHolder_Init((int *)(arg0 + 0x2D70), 0);
-    LifeProfileSheetHolder_Init((int *)(arg0 + 0x2D74), 0);
-    *(s32 *)(arg0 + 0x2CD8) = z;
-    *(s32 *)(arg0 + 0x2CDC) = z;
-    *(s32 *)(arg0 + 0x2CE0) = z;
-    *(s32 *)(arg0 + 0x2CE4) = z;
+    ((LifeProfileMenu *)arg0)->unk2BF0 = z;
+    ListCursor_Create(((LifeProfileMenu *)arg0)->obj2BF4);
+    ListCursor_Create(((LifeProfileMenu *)arg0)->obj2C60);
+    *(s32 *)((u8 *)&((LifeProfileMenu *)arg0)->cursorFrame) = z;
+    *(s32 *)((u8 *)&((LifeProfileMenu *)arg0)->unk2CD0) = z;
+    *(s32 *)((u8 *)&((LifeProfileMenu *)arg0)->unk2CD4) = z;
+    *(s32 *)((u8 *)&((LifeProfileMenu *)arg0)->scrollListBase) = z;
+    Slide_Create(((LifeProfileMenu *)arg0)->obj2CF0);
+    LifeProfileFrameHolder_Init((int *)(((LifeProfileMenu *)arg0)->obj2D70), 0);
+    LifeProfileSheetHolder_Init((int *)(((LifeProfileMenu *)arg0)->obj2D74), 0);
+    ((LifeProfileMenu *)arg0)->unk2CD8 = z;
+    ((LifeProfileMenu *)arg0)->unk2CDC = z;
+    ((LifeProfileMenu *)arg0)->unk2CE0 = z;
+    ((LifeProfileMenu *)arg0)->unk2CE4 = z;
     return arg0;
 }
 
 /* Deletes the screen with the player's profile. */
 void *LifeProfileMenu_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
-        LifeProfileSheetHolder_Destroy(arg0 + 0x2D74, -1);
-        LifeProfileFrameHolder_Destroy(arg0 + 0x2D70, -1);
-        Slide_Destroy(arg0 + 0x2CF0, -1);
-        ListCursor_Destroy(arg0 + 0x2C60, -1);
-        ListCursor_Destroy(arg0 + 0x2BF4, -1);
+        LifeProfileSheetHolder_Destroy(((LifeProfileMenu *)arg0)->obj2D74, -1);
+        LifeProfileFrameHolder_Destroy(((LifeProfileMenu *)arg0)->obj2D70, -1);
+        Slide_Destroy(((LifeProfileMenu *)arg0)->obj2CF0, -1);
+        ListCursor_Destroy(((LifeProfileMenu *)arg0)->obj2C60, -1);
+        ListCursor_Destroy(((LifeProfileMenu *)arg0)->obj2BF4, -1);
         SeasonScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -195,17 +208,17 @@ void LifeProfileMenu_Init(LifeProfileMenu *self) {
 extern "C" void LifeProfileMenu_Release(u8 *arg0) {
     u8 i;
 
-    if (*(VDel438544 **)(arg0 + 0x2CD0) != 0) {
-        delete *(VDel438544 **)(arg0 + 0x2CD0);
-        *(VDel438544 **)(arg0 + 0x2CD0) = 0;
+    if (((VDel438544 *)((LifeProfileMenu *)arg0)->unk2CD0) != 0) {
+        delete ((VDel438544 *)((LifeProfileMenu *)arg0)->unk2CD0);
+        *(VDel438544 **)((u8 *)&((LifeProfileMenu *)arg0)->unk2CD0) = 0;
     }
-    if (*(VDel438544 **)(arg0 + 0x2CD4) != 0) {
-        delete *(VDel438544 **)(arg0 + 0x2CD4);
-        *(VDel438544 **)(arg0 + 0x2CD4) = 0;
+    if (((VDel438544 *)((LifeProfileMenu *)arg0)->unk2CD4) != 0) {
+        delete ((VDel438544 *)((LifeProfileMenu *)arg0)->unk2CD4);
+        *(VDel438544 **)((u8 *)&((LifeProfileMenu *)arg0)->unk2CD4) = 0;
     }
-    if (*(VDel438544 **)(arg0 + 0x2CCC) != 0) {
-        delete *(VDel438544 **)(arg0 + 0x2CCC);
-        *(VDel438544 **)(arg0 + 0x2CCC) = 0;
+    if (((VDel438544 *)((LifeProfileMenu *)arg0)->cursorFrame) != 0) {
+        delete ((VDel438544 *)((LifeProfileMenu *)arg0)->cursorFrame);
+        *(VDel438544 **)((u8 *)&((LifeProfileMenu *)arg0)->cursorFrame) = 0;
     }
     for (i = 0; i < 4; i++) {
         if (((VDel438544 **)(arg0 + 0x2CD8))[i] != 0) {
@@ -223,7 +236,7 @@ void SeasonScreen_Build(void *);
 extern "C" void LifeProfileMenu_OnEnter(LifeProfileMenu *self) {
     fn_1_14348((u8 *)self);
     if (self->unk2BAC == 0) {
-        (*(VBase658 **)((u8 *)self + 0x2CCC))->vf10(0);
+        (((VBase658 *)((LifeProfileMenu *)self)->cursorFrame))->vf10(0);
     }
 }
 
@@ -232,7 +245,7 @@ extern "C" void SeasonScreen_Refresh(void *);
 extern "C" void LifeProfileMenu_EndEnter(LifeProfileMenu *self) {
     SeasonScreen_Refresh((u8 *)self);
     if (self->unk2BAC == 0) {
-        (*(VBase658 **)((u8 *)self + 0x2CCC))->vf10(0);
+        (((VBase658 *)((LifeProfileMenu *)self)->cursorFrame))->vf10(0);
     }
 }
 
@@ -241,7 +254,7 @@ extern "C" void fn_1_17308(void *);
 extern "C" void LifeProfileMenu_OnLeave(LifeProfileMenu *self) {
     fn_1_17308((u8 *)self);
     if (self->unk2BAC == 0) {
-        (*(VBase658 **)((u8 *)self + 0x2CCC))->vf10(0);
+        (((VBase658 *)((LifeProfileMenu *)self)->cursorFrame))->vf10(0);
     }
 }
 
@@ -263,7 +276,7 @@ struct Obj438BB0 { u8 pad[0x2BF4]; struct Sub438BB0 m2BF4; };
 void LifeProfileMenu_RequestFiles(u8 *arg0) {
     Scene_SetFiles(Scene_GetManager(), lbl_1_data_136308, 1);
     Screen_SetState(arg0, 2);
-    CharacterViews_LoadFiles(*(void **)(arg0 + 0x2BF0));
+    CharacterViews_LoadFiles(*(void **)((u8 *)&((LifeProfileMenu *)arg0)->unk2BF0));
 }
 
 /* Builds the screen with the player's profile when its files are in. */
@@ -279,22 +292,22 @@ void LifeProfileMenu_BuildStep(void *arg0) {
 extern "C" void LifeProfileMenu_Update(u8 *arg0) {
     Screen_Update(arg0);
     if (Input_IsUpPressed(0) != 0) {
-        ListCursor_MoveUp(arg0 + 0x2C60);
+        ListCursor_MoveUp(((LifeProfileMenu *)arg0)->obj2C60);
     } else if (Input_IsDownPressed(0) != 0) {
-        ListCursor_MoveDown(arg0 + 0x2C60);
+        ListCursor_MoveDown(((LifeProfileMenu *)arg0)->obj2C60);
     } else if (Input_IsLeftPressed(0) != 0) {
         if (((LifeProfileMenu *)arg0)->unk2BAC == 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
-            ListCursor_MoveLeft(arg0 + 0x2BF4);
+            ListCursor_MoveLeft(((LifeProfileMenu *)arg0)->obj2BF4);
         }
     } else if (Input_IsRightPressed(0) != 0) {
         if (((LifeProfileMenu *)arg0)->unk2BAC == 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
-            ListCursor_MoveRight(arg0 + 0x2BF4);
+            ListCursor_MoveRight(((LifeProfileMenu *)arg0)->obj2BF4);
         }
     } else if (Input_IsAcceptPressed(0) != 0) {
         if (((LifeProfileMenu *)arg0)->unk2BAC == 0) {
-            switch (ListCursor_GetIndex(arg0 + 0x2BF4)) {
+            switch (ListCursor_GetIndex(((LifeProfileMenu *)arg0)->obj2BF4)) {
             case 0:
                 Sound_PlayEffect(Engine_GetSound(), 0x1003);
                 break;
@@ -393,7 +406,7 @@ void LifeProfileMenu_BuildParts(void *arg0) {
     LifeProfileMenu_CalcPlaces(arg0);
     LifeProfileMenu_BuildTitle(arg0);
     LifeProfileMenu_BuildPortrait(arg0);
-    if (*((u8 *)arg0 + 0x2BAC) == 0) {
+    if (*((u8 *)&((LifeProfileMenu *)arg0)->unk2BAC) == 0) {
         LifeProfileMenu_BuildButtons(arg0);
         LifeProfileMenu_BuildPresentMark(arg0);
         LifeProfileMenu_BuildCursor((u8 *)arg0);
@@ -415,8 +428,8 @@ extern "C" void LifeProfileMenu_BuildTitle(void *arg0) {
     obj = (VObj445428 *)Picture_AddEmpty((void *)Screen_GetLayer(arg0, 0xC));
     M2C_FIELD(arg0, VObj445428 **, 0x2CD0) = obj;
     Picture_Load(obj, (s32)tbl[0], (s32)tbl[16]);
-    Pane_SetPos(M2C_FIELD(arg0, VObj445428 **, 0x2CD0), buf);
-    M2C_FIELD(arg0, VObj445428 **, 0x2CD0)->v10(1);
+    Pane_SetPos(((VObj445428 *)((LifeProfileMenu *)arg0)->unk2CD0), buf);
+    ((VObj445428 *)((LifeProfileMenu *)arg0)->unk2CD0)->v10(1);
 }
 #pragma cplusplus reset
 
@@ -444,8 +457,8 @@ extern "C" void LifeProfileMenu_BuildPresentMark(void *arg0) {
     VObj445428 *obj = (VObj445428 *)Picture_AddEmpty((void *)Screen_GetLayer(arg0, 0xC));
     M2C_FIELD(arg0, VObj445428 **, 0x2CD4) = obj;
     Picture_Load(obj, (s32)lbl_1_data_136300[0], (s32)lbl_1_data_136358[0]);
-    Pane_SetPos(M2C_FIELD(arg0, VObj445428 **, 0x2CD4), (u8 *)arg0 + 0x2BB0);
-    M2C_FIELD(arg0, VObj445428 **, 0x2CD4)->v10(1);
+    Pane_SetPos(((VObj445428 *)((LifeProfileMenu *)arg0)->unk2CD4), ((LifeProfileMenu *)arg0)->obj2BB0);
+    ((VObj445428 *)((LifeProfileMenu *)arg0)->unk2CD4)->v10(1);
 }
 
 class VObj438E4C {
@@ -466,17 +479,17 @@ extern "C" void LifeProfileMenu_BuildPortrait(void *arg0) {
     Math_ClearVec4(a);
     Math_ClearVec4(b);
     Layout_LoadPoint(a, (s32)tbl[0], (s32)tbl[26]);
-    LifeProfileFrameHolder_Set((u8 *)arg0 + 0x2D70, LifeProfileFrame_New((void *)Screen_GetLayer(arg0, 0xB)));
-    Pane_SetRoot(LifeProfileFrameHolder_Get((u8 *)arg0 + 0x2D70), 0);
-    Pane_SetPos(LifeProfileFrameHolder_Get((u8 *)arg0 + 0x2D70), a);
-    LifeProfileFrameHolder_Get((u8 *)arg0 + 0x2D70)->v10(1);
+    LifeProfileFrameHolder_Set(((LifeProfileMenu *)arg0)->obj2D70, LifeProfileFrame_New((void *)Screen_GetLayer(arg0, 0xB)));
+    Pane_SetRoot(LifeProfileFrameHolder_Get(((LifeProfileMenu *)arg0)->obj2D70), 0);
+    Pane_SetPos(LifeProfileFrameHolder_Get(((LifeProfileMenu *)arg0)->obj2D70), a);
+    LifeProfileFrameHolder_Get(((LifeProfileMenu *)arg0)->obj2D70)->v10(1);
     Layout_LoadPoint(b, (s32)tbl[1], (s32)tbl[27]);
     Vec_AddSelf(a, b);
     obj = (VObj438E4C *)LifePortrait_New(arg0, (void *)Screen_GetLayer(arg0, 0xB));
     M2C_FIELD(arg0, VObj438E4C **, 0x2B98) = obj;
     obj->v1C(0);
-    M2C_FIELD(arg0, VObj438E4C **, 0x2B98)->v28(a);
-    M2C_FIELD(arg0, VObj438E4C **, 0x2B98)->v20(1);
+    ((VObj438E4C *)((LifeProfileMenu *)arg0)->lifePortrait)->v28(a);
+    ((VObj438E4C *)((LifeProfileMenu *)arg0)->lifePortrait)->v20(1);
 }
 
 #pragma cplusplus on
@@ -505,9 +518,9 @@ extern "C" void LifeProfileMenu_BuildSheet(LifeProfileMenu *self) {
     Math_ClearVec4(buf1);
     Layout_LoadPoint(buf0, (s32)tbl[1], (s32)tbl[28]);
     Layout_LoadPoint(buf1, (s32)tbl[0], (s32)tbl[26]);
-    LifeProfileSheetHolder_Set((u8 *)self + 0x2D74, LifeProfileSheet_New(ScrollListBase_GetLayerNode(self->scrollListBase, 3), 0));
-    Pane_SetRoot(LifeProfileSheetHolder_Get((u8 *)self + 0x2D74), 0);
-    LifeProfileSheetHolder_Get((u8 *)self + 0x2D74)->v10(1);
+    LifeProfileSheetHolder_Set(((LifeProfileMenu *)self)->obj2D74, LifeProfileSheet_New(ScrollListBase_GetLayerNode(self->scrollListBase, 3), 0));
+    Pane_SetRoot(LifeProfileSheetHolder_Get(((LifeProfileMenu *)self)->obj2D74), 0);
+    LifeProfileSheetHolder_Get(((LifeProfileMenu *)self)->obj2D74)->v10(1);
 }
 
 /* Adds the list that slides the sheet, with its bar. */
@@ -533,18 +546,18 @@ extern "C" void LifeProfileMenu_BuildList(LifeProfileMenu *self) {
     list = (List43904C *)PageScrollList_New(self, (void *)Screen_GetLayer(self, 0xB), 0);
     M2C_FIELD(self, List43904C **, 0x2CE8) = list;
     Vec_Add(listPos, start, base);
-    Pane_SetPos(ScrollListBase_GetLayerNode(M2C_FIELD(self, List43904C **, 0x2CE8), 3), listPos);
-    ScrollListBase_SetExtraRows(M2C_FIELD(self, List43904C **, 0x2CE8), 1);
-    M2C_FIELD(self, List43904C **, 0x2CE8)->v24(1);
+    Pane_SetPos(ScrollListBase_GetLayerNode(((List43904C *)((LifeProfileMenu *)self)->scrollListBase), 3), listPos);
+    ScrollListBase_SetExtraRows(((List43904C *)((LifeProfileMenu *)self)->scrollListBase), 1);
+    ((List43904C *)((LifeProfileMenu *)self)->scrollListBase)->v24(1);
     step[1] = 38.0f;
-    PageScrollList_Init(M2C_FIELD(self, List43904C **, 0x2CE8), 7, self->unk2B9E, step);
-    PageScrollList_SetClipRect(M2C_FIELD(self, List43904C **, 0x2CE8),
+    PageScrollList_Init(((List43904C *)((LifeProfileMenu *)self)->scrollListBase), 7, self->unk2B9E, step);
+    PageScrollList_SetClipRect(((List43904C *)((LifeProfileMenu *)self)->scrollListBase),
                 Math_SetRect(rect, start[0] + base[0], start[1] + base[1], end[0] + base[0], end[1] + base[1]));
     Layout_LoadPoint(start, (s32)lbl_1_data_136304, (s32)lbl_1_data_136378[0]);
     Layout_LoadPoint(end, (s32)lbl_1_data_136304, (s32)lbl_1_data_136378[1]);
-    ScrollListBase_AddScrollBar(M2C_FIELD(self, List43904C **, 0x2CE8), (s32)(end[1] - start[1]));
+    ScrollListBase_AddScrollBar(((List43904C *)((LifeProfileMenu *)self)->scrollListBase), (s32)(end[1] - start[1]));
     Vec_Add(barPos, start, base);
-    Pane_SetPos(ScrollListBase_GetScrollBarNode(M2C_FIELD(self, List43904C **, 0x2CE8)), barPos);
+    Pane_SetPos(ScrollListBase_GetScrollBarNode(((List43904C *)((LifeProfileMenu *)self)->scrollListBase)), barPos);
     for (i = 0; i < self->unk2B9E; i++) {
         if (i == self->unk2BA0 || i == self->unk2BA2 ||
             i == self->unk2BA4 || i == self->unk2BA6) {
@@ -555,7 +568,7 @@ extern "C" void LifeProfileMenu_BuildList(LifeProfileMenu *self) {
             height = 27;
         }
         step[1] = height;
-        M2C_FIELD(self, List43904C **, 0x2CE8)->v1C(step);
+        ((List43904C *)((LifeProfileMenu *)self)->scrollListBase)->v1C(step);
     }
 }
 
@@ -571,9 +584,9 @@ extern "C" void LifeProfileMenu_BuildCursor(u8 *arg0) {
     void *obj = CursorFrame_New((void *)Screen_GetLayer((u8 *)self, 0xD), 0);
     self->cursorFrame = obj;
     Pane_SetRoot(obj, 0);
-    Pane_SetPos(self->cursorFrame, (u8 *)self + 0x2BB0);
+    Pane_SetPos(self->cursorFrame, ((LifeProfileMenu *)self)->obj2BB0);
     CursorFrame_SetSize(self->cursorFrame, 65.0f, 45.0f);
-    (*(VBase658 **)((u8 *)self + 0x2CCC))->vf10(0);
+    (((VBase658 *)((LifeProfileMenu *)self)->cursorFrame))->vf10(0);
 }
 #pragma cplusplus reset
 
@@ -582,8 +595,8 @@ extern "C" void LifeProfileMenu_BuildCursor(u8 *arg0) {
 extern "C" void LifeProfileMenu_PlaceCursor(u8 *arg0) {
     LifeProfileMenu *self = (LifeProfileMenu *)arg0;
     if (self->unk2BAC == 0) {
-        Pane_SetPos(self->cursorFrame, (f32 *)((u8 *)self + ListCursor_GetIndex((u8 *)self + 0x2BF4) * 16 + 0x2BB0));
-        (*(VBase658 **)((u8 *)self + 0x2CCC))->vf10(1);
+        Pane_SetPos(self->cursorFrame, (f32 *)((u8 *)self + ListCursor_GetIndex(((LifeProfileMenu *)self)->obj2BF4) * 16 + 0x2BB0));
+        (((VBase658 *)((LifeProfileMenu *)self)->cursorFrame))->vf10(1);
     }
 }
 #pragma cplusplus reset

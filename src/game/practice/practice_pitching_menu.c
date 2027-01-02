@@ -33,16 +33,35 @@
 
 /* Practice Options Menu: 0x31D0 bytes. */
 typedef struct PracticeOptionsMenu {
-    u8 pad0[0x3194];
+    /* 0000 */ u8 pad0[0x3190];
+    /* 3190 */ int unk3190;
     /* 3194 */ s32 mainSavePort;
-    u8 pad3198[0x38];
+    /* 3198 */ u8 obj3198[0x19];
+    /* 31B1 */ u8 obj31B1[0x19];
+    /* 31CA */ u8 unk31CA;
+    /* 31CB */ u8 pad31CB[0x5];
 } PracticeOptionsMenu;
 
 /* Practice Pitching Menu: 0x2F40 bytes. */
 typedef struct PracticePitchingMenu {
-    u8 pad0[0x2D08];
+    /* 0000 */ u8 pad0[0x2940];
+    /* 2940 */ u8 obj2940[0xE0];
+    /* 2A20 */ u8 obj2A20[0xE0];
+    /* 2B00 */ u8 obj2B00[0xE0];
+    /* 2BE0 */ void *unk2BE0;
+    /* 2BE4 */ void *unk2BE4;
+    /* 2BE8 */ u8 pad2BE8[0x14];
+    /* 2BFC */ void *unk2BFC;
+    /* 2C00 */ u8 obj2C00[0x100];
+    /* 2D00 */ void *unk2D00;
+    /* 2D04 */ void *unk2D04;
     /* 2D08 */ void *playerCard;
-    u8 pad2D0C[0x21C];
+    /* 2D0C */ u8 obj2D0C[0xD8];
+    /* 2DE4 */ void *unk2DE4;
+    /* 2DE8 */ u8 pad2DE8[0x4];
+    /* 2DEC */ void *unk2DEC;
+    /* 2DF0 */ u8 pad2DF0[0xA0];
+    /* 2E90 */ u8 obj2E90[0x98];
     /* 2F28 */ f32 unk2F28;
     u8 pad2F2C[0x4];
     /* 2F30 */ u8 unk2F30;
@@ -872,30 +891,30 @@ extern "C" void *PracticePitchingMenu_Destroy(void *arg0, s32 arg1) {
     VObj296FE0 *obj;
     if (arg0 != 0) {
         *(void **)self = ((u8 *)lbl_1_data_6EA74);
-        obj = *(VObj296FE0 **)(self + 0x2BE0);
+        obj = ((VObj296FE0 *)((PracticePitchingMenu *)self)->unk2BE0);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x2BE0) = 0;
+            ((PracticePitchingMenu *)self)->unk2BE0 = 0;
         }
-        obj = *(VObj296FE0 **)(self + 0x2D00);
+        obj = ((VObj296FE0 *)((PracticePitchingMenu *)self)->unk2D00);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x2D00) = 0;
+            ((PracticePitchingMenu *)self)->unk2D00 = 0;
         }
-        obj = *(VObj296FE0 **)(self + 0x2DEC);
+        obj = ((VObj296FE0 *)((PracticePitchingMenu *)self)->unk2DEC);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x2DEC) = 0;
+            ((PracticePitchingMenu *)self)->unk2DEC = 0;
         }
-        obj = *(VObj296FE0 **)(self + 0x2BE4);
+        obj = ((VObj296FE0 *)((PracticePitchingMenu *)self)->unk2BE4);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x2BE4) = 0;
+            ((PracticePitchingMenu *)self)->unk2BE4 = 0;
         }
-        obj = *(VObj296FE0 **)(self + 0x2BFC);
+        obj = ((VObj296FE0 *)((PracticePitchingMenu *)self)->unk2BFC);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x2BFC) = 0;
+            ((PracticePitchingMenu *)self)->unk2BFC = 0;
         }
         for (i = 0, off = 0; i < 2; i++, off += 4) {
             obj = *(VObj296FE0 **)(self + off + 0x2DE4);
@@ -918,12 +937,12 @@ extern "C" void *PracticePitchingMenu_Destroy(void *arg0, s32 arg1) {
                 *(VObj296FE0 **)(self + (s32)koff + 0x2BE8) = 0;
             }
         }
-        SlideGroup_Destroy(self + 0x2E90, -1);
-        __destroy_arr(self + 0x2D0C, (void *)ListCursor_Destroy, 0x6C, 2);
-        Picture_Destroy(self + 0x2C00, -1);
-        Pane_Destroy(self + 0x2B00, -1);
-        Pane_Destroy(self + 0x2A20, -1);
-        Pane_Destroy(self + 0x2940, -1);
+        SlideGroup_Destroy(((PracticePitchingMenu *)self)->obj2E90, -1);
+        __destroy_arr(((PracticePitchingMenu *)self)->obj2D0C, (void *)ListCursor_Destroy, 0x6C, 2);
+        Picture_Destroy(((PracticePitchingMenu *)self)->obj2C00, -1);
+        Pane_Destroy(((PracticePitchingMenu *)self)->obj2B00, -1);
+        Pane_Destroy(((PracticePitchingMenu *)self)->obj2A20, -1);
+        Pane_Destroy(((PracticePitchingMenu *)self)->obj2940, -1);
         MenuScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1140,7 +1159,7 @@ extern "C" void PracticePitchingMenu_OnClose(u8 *arg0) {
     u8 *p = arg0;
     s32 i;
     for (i = 0; i < 2; i++, p += 4) {
-        (*(VDelObj **)(p + 0x2DE4))->vf10(0);
+        (((VDelObj *)((PracticePitchingMenu *)p)->unk2DE4))->vf10(0);
     }
 }
 #pragma cplusplus reset
@@ -1314,8 +1333,8 @@ s32 PracticePitchingMenu_GetPlayerData(void *arg0, s16 arg1) {
 void PracticePitchingMenu_StartGridScroll(void *arg0, f32 arg1) {
     PracticePitchingMenu *self = (PracticePitchingMenu *)arg0;
     if (self->unk2F3C != 1) {
-        f32 f = Pane_GetY((u8 *)self + 0x2A20);
-        s32 i = ListCursor_GetFirstRow((u8 *)self + 0x2D0C);
+        f32 f = Pane_GetY(((PracticePitchingMenu *)self)->obj2A20);
+        s32 i = ListCursor_GetFirstRow(((PracticePitchingMenu *)self)->obj2D0C);
         self->unk2F38 = -(self->unk2F28 * i);
         self->unk2F30 = 1;
         self->unk2F34 = arg1 * (self->unk2F38 - f);
@@ -1337,7 +1356,7 @@ void PracticePitchingMenu_UpdateScrollBar(void *arg0) {
     u8 *self = arg0;
     if (((PracticePitchingMenu *)arg0)->unk2F3C != 1) {
         if (ListCursor_GetCount(&self[0x2D0C]) > 0x21) {
-            ScrollBar_SetPosition(M2C_FIELD(self, void **, 0x2D04), ListCursor_GetFirstRow(&self[0x2D0C]) + ListCursor_GetVisibleRows(&self[0x2D0C]) - 1, 0);
+            ScrollBar_SetPosition(((PracticePitchingMenu *)self)->unk2D04, ListCursor_GetFirstRow(&self[0x2D0C]) + ListCursor_GetVisibleRows(&self[0x2D0C]) - 1, 0);
         }
     }
 }
@@ -1360,9 +1379,9 @@ void *PracticeOptionsMenu_Create(char *arg0) {
     MatchOptionsMenu_Create(arg0);
     *(u8 **)arg0 = ((u8 *)lbl_1_data_6EB50);
     p = arg0 + 0x3198;
-    *(int *)(arg0 + 0x3194) = 0;
-    *(int *)(arg0 + 0x3190) = 0;
-    *(u8 *)(arg0 + 0x31CA) = 0;
+    *(int *)((u8 *)&((PracticeOptionsMenu *)arg0)->mainSavePort) = 0;
+    ((PracticeOptionsMenu *)arg0)->unk3190 = 0;
+    ((PracticeOptionsMenu *)arg0)->unk31CA = 0;
     for (i = 0; i < 2; i++) {
         memset(p, 0, 0x19);
         p += 0x19;
@@ -1383,8 +1402,8 @@ void* PracticeOptionsMenu_Destroy(register void* arg0, register int arg1) {
 void PracticeOptionsMenu_LoadSettings(char *arg0) {
     u8 *p;
     MatchOptionsMenu_Init(arg0);
-    MatchOptions_CopyBlock(arg0 + 0x3198, Match_GetPracticeOptions(0));
-    MatchOptions_CopyBlock(arg0 + 0x31B1, Match_GetPracticeOptions(1));
+    MatchOptions_CopyBlock(((PracticeOptionsMenu *)arg0)->obj3198, Match_GetPracticeOptions(0));
+    MatchOptions_CopyBlock(((PracticeOptionsMenu *)arg0)->obj31B1, Match_GetPracticeOptions(1));
     Match_SetOptions(0, Match_GetPracticeOptions(0));
     Match_SetOptions(1, Match_GetPracticeOptions(1));
     p = (u8 *)Match_GetPracticeSettings();
@@ -1446,21 +1465,21 @@ void MatchOptionsMenu_SetSaveMode(char* arg0, int arg1) {
 
 /* Runs the save sequence that writes updated practice options to storage. */
 int PracticeOptionsMenu_UpdateSave(char* arg0) {
-    switch (*(int*)(arg0 + 0x3190)) {
+    switch (((PracticeOptionsMenu *)arg0)->unk3190) {
     case 0:
-        *(int*)(arg0 + 0x3190) = 1;
+        ((PracticeOptionsMenu *)arg0)->unk3190 = 1;
     case 1:
-        *(int*)(arg0 + 0x3190) = 2;
+        ((PracticeOptionsMenu *)arg0)->unk3190 = 2;
         break;
     case 2:
-        MainSavePort_StartWrite(*(int*)(arg0 + 0x3194), 10, PracticeOptions_Pack(), 0x36);
-        *(int*)(arg0 + 0x3190) = 3;
+        MainSavePort_StartWrite(((int)((PracticeOptionsMenu *)arg0)->mainSavePort), 10, PracticeOptions_Pack(), 0x36);
+        ((PracticeOptionsMenu *)arg0)->unk3190 = 3;
         break;
     case 3:
-        if (SavePort_IsBusy(*(int*)(arg0 + 0x3194)) == 0) {
+        if (SavePort_IsBusy(((int)((PracticeOptionsMenu *)arg0)->mainSavePort)) == 0) {
             Popup_Get();
             if (fn_1_B8908() == 0) {
-                SavePort_GetResult(*(int*)(arg0 + 0x3194));
+                SavePort_GetResult(((int)((PracticeOptionsMenu *)arg0)->mainSavePort));
                 return 1;
             }
         }
@@ -1497,13 +1516,13 @@ void PracticeOptionsMenu_ApplySettings(char *arg0) {
 #pragma scheduling reset
 /* Checks whether the player changed any practice option or preset. */
 int PracticeOptionsMenu_HasChanges(char* arg0) {
-    if (*(unsigned char*)(arg0 + 0x31CA) != 0) {
+    if (*(unsigned char*)((u8 *)&((PracticeOptionsMenu *)arg0)->unk31CA) != 0) {
         return 1;
     }
-    if (memcmp(arg0 + 0x3198, Match_GetPracticeOptions(0), 0x19) != 0) {
+    if (memcmp(((PracticeOptionsMenu *)arg0)->obj3198, Match_GetPracticeOptions(0), 0x19) != 0) {
         return 1;
     }
-    return memcmp(arg0 + 0x31B1, Match_GetPracticeOptions(1), 0x19) != 0;
+    return memcmp(((PracticeOptionsMenu *)arg0)->obj31B1, Match_GetPracticeOptions(1), 0x19) != 0;
 }
 extern void MatchOptionsMenu_Build(void *);
 extern void MatchOptionsMenu_Refresh(void *);

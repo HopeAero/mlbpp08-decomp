@@ -642,15 +642,15 @@ extern "C" void LeagueModeStandingsMenu_Release(u8 *arg0) {
     u8 *q;
     int i, j;
     LeagueTableMenu_Release(arg0);
-    if (*(VDel3A4 **)(arg0 + 0x2BA4) != 0) {
-        delete *(VDel3A4 **)(arg0 + 0x2BA4);
-        *(VDel3A4 **)(arg0 + 0x2BA4) = 0;
+    if (*(VDel3A4 **)((u8 *)&((LeagueModeStandingsMenu *)arg0)->unk2BA4) != 0) {
+        delete *(VDel3A4 **)((u8 *)&((LeagueModeStandingsMenu *)arg0)->unk2BA4);
+        *(VDel3A4 **)((u8 *)&((LeagueModeStandingsMenu *)arg0)->unk2BA4) = 0;
     }
     row = arg0;
     for (i = 0; i < 6; i++, arg0 += 4) {
-        if (*(VDel3A4 **)(arg0 + 0x2BA8) != 0) {
-            delete *(VDel3A4 **)(arg0 + 0x2BA8);
-            *(VDel3A4 **)(arg0 + 0x2BA8) = 0;
+        if (*(VDel3A4 **)((u8 *)&((LeagueModeStandingsMenu *)arg0)->unk2BA8) != 0) {
+            delete *(VDel3A4 **)((u8 *)&((LeagueModeStandingsMenu *)arg0)->unk2BA8);
+            *(VDel3A4 **)((u8 *)&((LeagueModeStandingsMenu *)arg0)->unk2BA8) = 0;
         }
         q = row;
         for (j = 0; j < 6; j++, q += 4) {

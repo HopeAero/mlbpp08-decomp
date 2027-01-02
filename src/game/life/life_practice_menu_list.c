@@ -29,7 +29,9 @@
 
 /* Life Practice List: 0x11E0 bytes. */
 typedef struct LifePracticeList {
-    u8 pad0[0x268];
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ u8 objDC[0x120];
+    /* 01FC */ u8 obj1FC[0x6C];
     /* 0268 */ f32 unk268;
     /* 026C */ f32 unk26C;
     /* 0270 */ s16 unk270;
@@ -38,9 +40,20 @@ typedef struct LifePracticeList {
     /* 0276 */ s16 unk276;
     /* 0278 */ s32 unk278;
     /* 027C */ u8 unk27C;
-    u8 pad27D[0xEFF];
+    /* 027D */ u8 pad27D[0x3];
+    /* 0280 */ u8 obj280[0xE0];
+    /* 0360 */ u8 obj360[0xE0];
+    /* 0440 */ u8 obj440[0x600];
+    /* 0A40 */ u8 objA40[0x600];
+    /* 1040 */ u8 obj1040[0x100];
+    /* 1140 */ u8 obj1140[0x4];
+    /* 1144 */ u8 obj1144[0x18];
+    /* 115C */ u8 obj115C[0x18];
+    /* 1174 */ u8 obj1174[0x4];
+    /* 1178 */ u8 obj1178[0x4];
     /* 117C */ void *unk117C;
-    u8 pad1180[0x60];
+    /* 1180 */ u8 obj1180[0x4];
+    /* 1184 */ u8 pad1184[0x5C];
 } LifePracticeList;
 #pragma cplusplus on
 struct D890C_Holder {
@@ -212,22 +225,22 @@ void *LifePracticeList_Create(void *arg0) {
     u8 *p = (u8 *)arg0;
     Pane_Create(arg0);
     *(void **)p = ((u8 *)lbl_1_data_133078);
-    DrillList_Create(p + 0xDC);
-    ListCursor_Create(p + 0x1FC);
-    Pane_Create(p + 0x280);
-    Pane_Create(p + 0x360);
-    __construct_array(p + 0x440, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 6);
-    __construct_array(p + 0xA40, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 6);
-    Picture_Create(p + 0x1040);
-    ComposedPictureHolder_Init((int *)(p + 0x1140), 0);
-    __construct_array(p + 0x1144, (void *)ComposedPictureHolder_InitNull, (void *)ComposedPictureHolder_Destroy, 4, 6);
-    __construct_array(p + 0x115C, (void *)ComposedPictureHolder_InitNull, (void *)ComposedPictureHolder_Destroy, 4, 6);
-    PanelHolder_Init((int *)(p + 0x1174), 0);
-    CursorFrameHolder_Init(p + 0x1178, 0);
-    Blinker_Create(p + 0x1180);
+    DrillList_Create(((LifePracticeList *)p)->objDC);
+    ListCursor_Create(((LifePracticeList *)p)->obj1FC);
+    Pane_Create(((LifePracticeList *)p)->obj280);
+    Pane_Create(((LifePracticeList *)p)->obj360);
+    __construct_array(((LifePracticeList *)p)->obj440, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 6);
+    __construct_array(((LifePracticeList *)p)->objA40, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 6);
+    Picture_Create(((LifePracticeList *)p)->obj1040);
+    ComposedPictureHolder_Init((int *)(((LifePracticeList *)p)->obj1140), 0);
+    __construct_array(((LifePracticeList *)p)->obj1144, (void *)ComposedPictureHolder_InitNull, (void *)ComposedPictureHolder_Destroy, 4, 6);
+    __construct_array(((LifePracticeList *)p)->obj115C, (void *)ComposedPictureHolder_InitNull, (void *)ComposedPictureHolder_Destroy, 4, 6);
+    PanelHolder_Init((int *)(((LifePracticeList *)p)->obj1174), 0);
+    CursorFrameHolder_Init(((LifePracticeList *)p)->obj1178, 0);
+    Blinker_Create(((LifePracticeList *)p)->obj1180);
     p[0x27C] = 0;
-    *(f32 *)(p + 0x268) = 0.0f;
-    *(f32 *)(p + 0x26C) = 0.0f;
+    ((LifePracticeList *)p)->unk268 = 0.0f;
+    ((LifePracticeList *)p)->unk26C = 0.0f;
     return arg0;
 }
 
@@ -237,9 +250,20 @@ void ComposedPictureHolder_InitNull(int *arg0) {
     ComposedPictureHolder_Init(arg0, 0);
 }
 
+typedef struct DrillList {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ u8 obj10[0x4];
+    /* 0014 */ void *unk14;
+    /* 0018 */ char *unk18;
+    /* 001C */ u8 pad1C[0x100];
+    /* 011C */ u32 unk11C;
+} DrillList;
 /* Starts the list of drills that can be practised. */
 void *DrillList_Create(void *arg0) {
-    M2C_FIELD(arg0, u32 *, 0x11C) = (u32)((u8 *)lbl_1_data_1330B8);
+    ((DrillList *)arg0)->unk11C = (u32)((u8 *)lbl_1_data_1330B8);
     DrillList_Init(arg0);
     return arg0;
 }
@@ -259,19 +283,19 @@ void *DrillList_Destroy(register void *arg0, register int arg1) {
 /* Deletes the list of drills of the practice screen. */
 void *LifePracticeList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        Blinker_Destroy((u8 *)arg0 + 0x1180, -1);
-        CursorFrameHolder_Destroy((u8 *)arg0 + 0x1178, -1);
-        PanelHolder_Destroy((u8 *)arg0 + 0x1174, -1);
-        __destroy_arr((u8 *)arg0 + 0x115C, (void *)ComposedPictureHolder_Destroy, 4, 6);
-        __destroy_arr((u8 *)arg0 + 0x1144, (void *)ComposedPictureHolder_Destroy, 4, 6);
-        ((void (*)(void *, s32))ComposedPictureHolder_Destroy)((u8 *)arg0 + 0x1140, -1);
-        Picture_Destroy((u8 *)arg0 + 0x1040, -1);
-        __destroy_arr((u8 *)arg0 + 0xA40, (void *)Picture_Destroy, 0x100, 6);
-        __destroy_arr((u8 *)arg0 + 0x440, (void *)Picture_Destroy, 0x100, 6);
-        Pane_Destroy((u8 *)arg0 + 0x360, -1);
-        Pane_Destroy((u8 *)arg0 + 0x280, -1);
-        ListCursor_Destroy((u8 *)arg0 + 0x1FC, -1);
-        ((void (*)(void *, s32))DrillList_Destroy)((u8 *)arg0 + 0xDC, -1);
+        Blinker_Destroy(((LifePracticeList *)arg0)->obj1180, -1);
+        CursorFrameHolder_Destroy(((LifePracticeList *)arg0)->obj1178, -1);
+        PanelHolder_Destroy(((LifePracticeList *)arg0)->obj1174, -1);
+        __destroy_arr(((LifePracticeList *)arg0)->obj115C, (void *)ComposedPictureHolder_Destroy, 4, 6);
+        __destroy_arr(((LifePracticeList *)arg0)->obj1144, (void *)ComposedPictureHolder_Destroy, 4, 6);
+        ((void (*)(void *, s32))ComposedPictureHolder_Destroy)(((LifePracticeList *)arg0)->obj1140, -1);
+        Picture_Destroy(((LifePracticeList *)arg0)->obj1040, -1);
+        __destroy_arr(((LifePracticeList *)arg0)->objA40, (void *)Picture_Destroy, 0x100, 6);
+        __destroy_arr(((LifePracticeList *)arg0)->obj440, (void *)Picture_Destroy, 0x100, 6);
+        Pane_Destroy(((LifePracticeList *)arg0)->obj360, -1);
+        Pane_Destroy(((LifePracticeList *)arg0)->obj280, -1);
+        ListCursor_Destroy(((LifePracticeList *)arg0)->obj1FC, -1);
+        ((void (*)(void *, s32))DrillList_Destroy)(((LifePracticeList *)arg0)->objDC, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -554,7 +578,7 @@ void LifePracticeList_RefreshRows(u8 *self) {
     s32 top;
     s32 i;
     void *o;
-    top = (s32)(-Pane_GetY(self + 0x280) / (f32) ((LifePracticeList *)self)->unk278);
+    top = (s32)(-Pane_GetY(((LifePracticeList *)self)->obj280) / (f32) ((LifePracticeList *)self)->unk278);
     for (i = 0; i < 6; i++) {
         idx = i + top;
         o = self + 0x440 + i * 0x100;
@@ -571,8 +595,8 @@ void LifePracticeList_RefreshRows(u8 *self) {
 extern void CursorFrameHolder_Access(void *);
 /* Puts the cursor on the chosen drill. */
 void LifePracticeList_PlaceCursor(char *arg0) {
-    f32 a = (f32)(((LifePracticeList *)arg0)->unk276 + ((LifePracticeList *)arg0)->unk278 * ListCursor_GetVisibleRow(arg0 + 0x1FC));
-    CursorFrameHolder_Access(arg0 + 0x1178);
+    f32 a = (f32)(((LifePracticeList *)arg0)->unk276 + ((LifePracticeList *)arg0)->unk278 * ListCursor_GetVisibleRow(((LifePracticeList *)arg0)->obj1FC));
+    CursorFrameHolder_Access(((LifePracticeList *)arg0)->obj1178);
     Pane_SetPosXY((f32)((LifePracticeList *)arg0)->unk274, a);
 }
 
@@ -581,7 +605,7 @@ int ListCursor_DidMove(void *);
 void LifePracticeList_StartScroll(char *arg0);
 /* Goes to the drill above. */
 void LifePracticeList_MoveUp(u8 *arg0) {
-    ListCursor_MoveUp(arg0 + 0x1FC);
+    ListCursor_MoveUp(((LifePracticeList *)arg0)->obj1FC);
     if (ListCursor_DidMove(arg0 + 0x1FC) == 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (ListCursor_DidWrap(arg0 + 0x1FC) != 0) {
@@ -593,7 +617,7 @@ void LifePracticeList_MoveUp(u8 *arg0) {
 s32 ListCursor_MoveDown(void *);
 /* Goes to the drill below. */
 void LifePracticeList_MoveDown(u8 *arg0) {
-    ListCursor_MoveDown(arg0 + 0x1FC);
+    ListCursor_MoveDown(((LifePracticeList *)arg0)->obj1FC);
     if (ListCursor_DidMove(arg0 + 0x1FC) == 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (ListCursor_DidWrap(arg0 + 0x1FC) != 0) {
@@ -608,8 +632,8 @@ void LifePracticeList_StartScroll(char *arg0) {
     f32 f;
     f32 v;
     ((LifePracticeList *)arg0)->unk27C = 1;
-    f = Pane_GetY(arg0 + 0x280);
-    v = (f32)(-(((LifePracticeList *)arg0)->unk278 * ListCursor_GetFirstRow(arg0 + 0x1FC)));
+    f = Pane_GetY(((LifePracticeList *)arg0)->obj280);
+    v = (f32)(-(((LifePracticeList *)arg0)->unk278 * ListCursor_GetFirstRow(((LifePracticeList *)arg0)->obj1FC)));
     ((LifePracticeList *)arg0)->unk26C = v;
     ((LifePracticeList *)arg0)->unk268 = (v - f) / 8.0f;
 }
@@ -629,10 +653,10 @@ extern "C" s32 LifePracticeList_Update(u8 *arg0) {
     f32 speed;
     f32 cur;
 
-    ((VObj406F74 *)(arg0 + 0x1040))->vf10(1);
-    Blinker_Update((s32)(arg0 + 0x1180));
+    ((VObj406F74 *)(((LifePracticeList *)arg0)->obj1040))->vf10(1);
+    Blinker_Update((s32)(((LifePracticeList *)arg0)->obj1180));
     if (((LifePracticeList *)arg0)->unk27C != 0) {
-        if (Pane_GetY(arg0 + 0x280) != ((LifePracticeList *)arg0)->unk26C) {
+        if (Pane_GetY(((LifePracticeList *)arg0)->obj280) != ((LifePracticeList *)arg0)->unk26C) {
             Pane_AddY(arg0 + 0x280, ((LifePracticeList *)arg0)->unk268);
             speed = ((LifePracticeList *)arg0)->unk268;
             if (speed > 0.0f) {
@@ -652,8 +676,8 @@ extern "C" s32 LifePracticeList_Update(u8 *arg0) {
             ((LifePracticeList *)arg0)->unk27C = 0;
         }
     }
-    if ((u32)DrillList_GetSize((int *)(arg0 + 0xDC)) > 5) {
-        ScrollBar_SetPosition(((LifePracticeList *)arg0)->unk117C, ListCursor_GetFirstRow(arg0 + 0x1FC) + ListCursor_GetVisibleRows(arg0 + 0x1FC) - 1, 0);
+    if ((u32)DrillList_GetSize((int *)(((LifePracticeList *)arg0)->objDC)) > 5) {
+        ScrollBar_SetPosition(((LifePracticeList *)arg0)->unk117C, ListCursor_GetFirstRow(((LifePracticeList *)arg0)->obj1FC) + ListCursor_GetVisibleRows(arg0 + 0x1FC) - 1, 0);
     }
     LifePracticeList_RefreshRows((u8 *)arg0);
     LifePracticeList_PlaceCursor((char *)arg0);
@@ -665,7 +689,7 @@ extern "C" s32 LifePracticeList_Update(u8 *arg0) {
 s32 *DrillList_At(void *, int);
 /* Tells which drill is under the cursor of the MLB Life practice list. */
 s32 LifePracticeList_GetDrill(u8 *arg0) {
-    return *DrillList_At(arg0 + 0xDC, ListCursor_GetIndex(arg0 + 0x1FC));
+    return *DrillList_At(((LifePracticeList *)arg0)->objDC, ListCursor_GetIndex(((LifePracticeList *)arg0)->obj1FC));
 }
 
 extern void *lbl_1_data_1330C4[];
@@ -678,7 +702,7 @@ void *DrillList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    DrillChunk_Create((char *)arg0 + 0x10);
+    DrillChunk_Create(((DrillList *)arg0)->obj10);
     return arg0;
 }
 
@@ -689,9 +713,9 @@ void *DrillList_Release(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_1330C4);
         DrillList_Clear(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        DrillChunk_Destroy((char *)arg0 + 0x10, -1);
+        *(int *)(((DrillList *)arg0)->unk18 + 4) = 0;
+        *(int *)((u8 *)&((DrillList *)arg0)->unk18) = 0;
+        DrillChunk_Destroy(((DrillList *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -711,17 +735,17 @@ int DrillList_GetCount(int* arg0) {
 /* Takes all the drills out of the list. */
 extern "C" int DrillList_Clear(void *arg0) {
     fn_1_4071D8_cls *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(fn_1_4071D8_cls **)((char *)arg0 + 0x14);
+    *(s32 *)(((DrillList *)arg0)->unk18 + 4) = 0;
+    *(s32 *)((u8 *)&((DrillList *)arg0)->unk18) = 0;
+    p = ((fn_1_4071D8_cls *)((DrillList *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((u8 *)&((DrillList *)arg0)->unk18) = ((DrillList *)arg0)->obj10;
+    ((DrillList *)arg0)->unk14 = ((DrillList *)arg0)->obj10;
+    ((DrillList *)arg0)->unk4 = 0;
+    ((DrillList *)arg0)->unk8 = 1;
+    ((DrillList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset

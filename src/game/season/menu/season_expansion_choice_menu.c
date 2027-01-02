@@ -199,23 +199,34 @@ void SeasonExpansionChoiceMenu_New(void *arg0) {
     }
 }
 
+typedef struct SeasonExpansionChoiceMenu {
+    /* 0000 */ u8 pad0[0x2B98];
+    /* 2B98 */ u8 obj2B98[0xC];
+    /* 2BA4 */ int unk2BA4;
+    /* 2BA8 */ u8 obj2BA8[0x6C];
+    /* 2C14 */ void *unk2C14;
+    /* 2C18 */ void *unk2C18;
+    /* 2C1C */ void *unk2C1C;
+    /* 2C20 */ void *unk2C20;
+    /* 2C24 */ u8 obj2C24[0x4];
+} SeasonExpansionChoiceMenu;
 /* Prepares the expansion choice. */
 void *SeasonExpansionChoiceMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_158DB0);
-    *(int *)((u8 *)arg0 + 0x2BA4) = -1;
-    ListCursor_Create((u8 *)arg0 + 0x2BA8);
-    *(int *)((u8 *)arg0 + 0x2C14) = 0;
-    *(int *)((u8 *)arg0 + 0x2C18) = 0;
-    memset((u8 *)arg0 + 0x2C1C, 0, 8);
-    memset((u8 *)arg0 + 0x2C24, 0, 8);
+    ((SeasonExpansionChoiceMenu *)arg0)->unk2BA4 = -1;
+    ListCursor_Create(((SeasonExpansionChoiceMenu *)arg0)->obj2BA8);
+    *(int *)((u8 *)&((SeasonExpansionChoiceMenu *)arg0)->unk2C14) = 0;
+    *(int *)((u8 *)&((SeasonExpansionChoiceMenu *)arg0)->unk2C18) = 0;
+    memset((u8 *)&((SeasonExpansionChoiceMenu *)arg0)->unk2C1C, 0, 8);
+    memset(((SeasonExpansionChoiceMenu *)arg0)->obj2C24, 0, 8);
     return arg0;
 }
 
 /* Cleans up the expansion choice. */
 void *SeasonExpansionChoiceMenu_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        ListCursor_Destroy((u8 *)arg0 + 0x2BA8, -1);
+        ListCursor_Destroy(((SeasonExpansionChoiceMenu *)arg0)->obj2BA8, -1);
         SeasonScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -241,32 +252,32 @@ extern "C" void SeasonExpansionChoiceMenu_Release(u8 *arg0) {
             *(Obj657618 **)(arg0 + i * 4 + 0x2C24) = 0;
         }
     }
-    if (*(Obj657618 **)(arg0 + 0x2C14) != 0) {
-        delete *(Obj657618 **)(arg0 + 0x2C14);
-        *(Obj657618 **)(arg0 + 0x2C14) = 0;
+    if (((Obj657618 *)((SeasonExpansionChoiceMenu *)arg0)->unk2C14) != 0) {
+        delete ((Obj657618 *)((SeasonExpansionChoiceMenu *)arg0)->unk2C14);
+        *(Obj657618 **)((u8 *)&((SeasonExpansionChoiceMenu *)arg0)->unk2C14) = 0;
     }
-    if (*(Obj657618 **)(arg0 + 0x2C18) != 0) {
-        delete *(Obj657618 **)(arg0 + 0x2C18);
-        *(Obj657618 **)(arg0 + 0x2C18) = 0;
+    if (((Obj657618 *)((SeasonExpansionChoiceMenu *)arg0)->unk2C18) != 0) {
+        delete ((Obj657618 *)((SeasonExpansionChoiceMenu *)arg0)->unk2C18);
+        *(Obj657618 **)((u8 *)&((SeasonExpansionChoiceMenu *)arg0)->unk2C18) = 0;
     }
 }
 
 /* Starts the entrance to the expansion choice. */
 extern "C" void SeasonExpansionChoiceMenu_StartEnter(u8 *arg0) {
     fn_1_14348(arg0);
-    (*(VObj64B **)(arg0 + 0x2C14))->vf10(0);
+    (((VObj64B *)((SeasonExpansionChoiceMenu *)arg0)->unk2C14))->vf10(0);
 }
 
 /* Refreshes the expansion choice. */
 extern "C" void SeasonExpansionChoiceMenu_Refresh(u8 *arg0) {
     SeasonScreen_Refresh(arg0);
-    (*(VObj64B **)(arg0 + 0x2C14))->vf10(1);
+    (((VObj64B *)((SeasonExpansionChoiceMenu *)arg0)->unk2C14))->vf10(1);
 }
 
 /* Starts leaving the expansion choice. */
 extern "C" void SeasonExpansionChoiceMenu_StartLeave(u8 *arg0) {
     fn_1_17308(arg0);
-    (*(VObj64B **)(arg0 + 0x2C14))->vf10(0);
+    (((VObj64B *)((SeasonExpansionChoiceMenu *)arg0)->unk2C14))->vf10(0);
 }
 #pragma cplusplus reset
 
@@ -285,7 +296,7 @@ void SeasonExpansionChoiceMenu_RequestFiles(void *arg0) {
 void SeasonExpansionChoiceMenu_Build(u8 *arg0) {
     SeasonScreen_Build(arg0);
     Screen_AddTitle(arg0, FILE_season_opening_modeselect, 0x4000018C);
-    ListCursor_InitLine(arg0 + 0x2BA8, 2, 1, 0);
+    ListCursor_InitLine(((SeasonExpansionChoiceMenu *)arg0)->obj2BA8, 2, 1, 0);
     SeasonExpansionChoiceMenu_BuildChoiceControls(arg0);
     SeasonExpansionChoiceMenu_RefreshOptionHelp(arg0);
     SeasonExpansionChoiceMenu_SetStep(arg0, 0);
@@ -314,7 +325,7 @@ void SeasonExpansionChoiceMenu_SetStep(void *arg0, s32 arg1) {
 /* Stores the input action for the current expansion choice step. */
 void SeasonExpansionChoiceMenu_InstallStepMethod(void *__restrict arg0, Unk55CDA8 arg1) {
     Unk55CDA8 *__restrict src = &arg1;
-    Unk55CDA8 *__restrict dst = (Unk55CDA8 *)((u8 *)arg0 + 0x2B98);
+    Unk55CDA8 *__restrict dst = (Unk55CDA8 *)(((SeasonExpansionChoiceMenu *)arg0)->obj2B98);
     dst->unk0 = src->unk0;
     dst->unk4 = src->unk4;
     dst->unk8 = src->unk8;
@@ -332,17 +343,17 @@ extern "C" void SeasonExpansionChoiceMenu_RefreshOptionHelp(void *);
 extern "C" void SeasonExpansionChoiceMenu_SelectExpansionOption(VObj652B *arg0) {
     u8 *p = (u8 *)arg0;
     if (Input_IsLeftPressed(0) != 0) {
-        if (ListCursor_MoveLeft(p + 0x2BA8) != 0) {
+        if (ListCursor_MoveLeft(((SeasonExpansionChoiceMenu *)p)->obj2BA8) != 0) {
             SeasonExpansionChoiceMenu_RefreshOptionHelp(arg0);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsRightPressed(0) != 0) {
-        if (ListCursor_MoveRight(p + 0x2BA8) != 0) {
+        if (ListCursor_MoveRight(((SeasonExpansionChoiceMenu *)p)->obj2BA8) != 0) {
             SeasonExpansionChoiceMenu_RefreshOptionHelp(arg0);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsAcceptPressed(0) != 0) {
-        if (ListCursor_GetIndex(p + 0x2BA8) == 0) {
+        if (ListCursor_GetIndex(((SeasonExpansionChoiceMenu *)p)->obj2BA8) == 0) {
             arg0->vfC0(0xC4, 0);
             SeasonSetup_SetExpansionOptions(SeasonSetup_Get(), 0, 0);
         } else if (ListCursor_GetIndex(p + 0x2BA8) == 1) {
@@ -363,11 +374,11 @@ extern "C" void SeasonExpansionChoiceMenu_SelectExpansionOption(VObj652B *arg0) 
 extern "C" void SeasonExpansionChoiceMenu_RefreshOptionHelp(void *self) {
     u8 *arg0 = (u8 *)self;
     u8 *p;
-    s32 idx = ListCursor_GetIndex(arg0 + 0x2BA8);
+    s32 idx = ListCursor_GetIndex(((SeasonExpansionChoiceMenu *)arg0)->obj2BA8);
     p = arg0 + idx * 4;
-    CursorFrame_SetSize(*(void **)(arg0 + 0x2C14), Math_GetRectWidth((*(VObj655F5C **)(p + 0x2C24))->vf38()), Math_GetRectHeight((*(VObj655F5C **)(p + 0x2C24))->vf38()));
-    Pane_SetPos(*(void **)(arg0 + 0x2C14), ((void *(*)(void *))Pane_GetPos)(*(void **)(p + 0x2C24)));
-    HelpBox_SetText(*(void **)(arg0 + 0x2C18), Text_GetSeasonText(0xB, idx));
+    CursorFrame_SetSize(((SeasonExpansionChoiceMenu *)arg0)->unk2C14, Math_GetRectWidth((*(VObj655F5C **)(p + 0x2C24))->vf38()), Math_GetRectHeight((*(VObj655F5C **)(p + 0x2C24))->vf38()));
+    Pane_SetPos(((SeasonExpansionChoiceMenu *)arg0)->unk2C14, ((void *(*)(void *))Pane_GetPos)(*(void **)(p + 0x2C24)));
+    HelpBox_SetText(((SeasonExpansionChoiceMenu *)arg0)->unk2C18, Text_GetSeasonText(0xB, idx));
 }
 #pragma cplusplus reset
 typedef struct { f32 v[4]; } __attribute__((aligned(16))) Vec658E98;
@@ -430,15 +441,15 @@ void SeasonExpansionChoiceMenu_BuildChoiceControls(void *arg0) {
     v40658E98(B658, (f32)Rect_GetWidth(&v40));
     SeasonLayout_GetIntegerBounds(&v30, FILE_season_opening_modeselect, p, q);
     v44658E98(B658, (f32)Rect_GetHeight(&v30));
-    *(void **)((u8 *)arg0 + 0x2C1C) = Picture_AddFromFile((void *)Screen_GetLayer(arg0, 0xA), FILE_season_opening_modeselect, a.v[0], 0);
-    *(void **)((u8 *)arg0 + 0x2C20) = Picture_AddFromFile((void *)Screen_GetLayer(arg0, 9), FILE_season_opening_modeselect, a.v[1], 0);
+    ((SeasonExpansionChoiceMenu *)arg0)->unk2C1C = Picture_AddFromFile((void *)Screen_GetLayer(arg0, 0xA), FILE_season_opening_modeselect, a.v[0], 0);
+    ((SeasonExpansionChoiceMenu *)arg0)->unk2C20 = Picture_AddFromFile((void *)Screen_GetLayer(arg0, 9), FILE_season_opening_modeselect, a.v[1], 0);
     C658 = HelpBox_New((void *)Screen_GetLayer(arg0, 0xB), 0x100, 0x30);
     Pane_SetRoot(C658, 0);
     HelpBox_SetLines(C658, 2);
     SeasonLayout_GetPicturePosition(&v20, FILE_season_opening_modeselect, 0x40000060);
     Pane_SetPos(C658, &v20);
-    *(void **)((u8 *)arg0 + 0x2C14) = CursorFrame_New((void *)Screen_GetLayer(arg0, 9), 0);
-    Pane_SetRoot(*(void **)((u8 *)arg0 + 0x2C14), 0);
+    ((SeasonExpansionChoiceMenu *)arg0)->unk2C14 = CursorFrame_New((void *)Screen_GetLayer(arg0, 9), 0);
+    Pane_SetRoot(((SeasonExpansionChoiceMenu *)arg0)->unk2C14, 0);
 }
 #undef A658
 #undef B658

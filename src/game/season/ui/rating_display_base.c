@@ -1107,15 +1107,24 @@ static inline int c24_67FE68(void *o) { return ((C67FE68 *)o)->v24(); }
 
 #pragma cplusplus reset
 
+typedef struct RatingDisplayBase {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ s32 unkDC;
+    /* 00E0 */ void *unkE0;
+    /* 00E4 */ s32 unkE4;
+    /* 00E8 */ s32 unkE8;
+    /* 00EC */ s32 unkEC;
+    /* 00F0 */ u8 unkF0;
+} RatingDisplayBase;
 void *RatingDisplayBase_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_15DF58);
-    *(s32 *)((u8 *)arg0 + 0xDC) = 0;
-    *(s32 *)((u8 *)arg0 + 0xE0) = 0;
-    *(s32 *)((u8 *)arg0 + 0xE4) = 0;
-    *(s32 *)((u8 *)arg0 + 0xE8) = 0;
-    *(s32 *)((u8 *)arg0 + 0xEC) = 0;
-    *((u8 *)arg0 + 0xF0) = 1;
+    ((RatingDisplayBase *)arg0)->unkDC = 0;
+    *(s32 *)((u8 *)&((RatingDisplayBase *)arg0)->unkE0) = 0;
+    ((RatingDisplayBase *)arg0)->unkE4 = 0;
+    ((RatingDisplayBase *)arg0)->unkE8 = 0;
+    ((RatingDisplayBase *)arg0)->unkEC = 0;
+    *((u8 *)&((RatingDisplayBase *)arg0)->unkF0) = 1;
     return arg0;
 }
 
@@ -1187,7 +1196,7 @@ extern "C" void RatingDisplayBase_Build(Obj681168 *self, void *arg1) {
 
 void RatingDisplayBase_SetPosXY(void *arg0, f32 arg1, f32 arg2) {
     Pane_SetPosXY(arg0, arg1, arg2);
-    Pane_SetPosXY(*(void **)((u8 *)arg0 + 0xE0), arg1, arg2);
+    Pane_SetPosXY(((RatingDisplayBase *)arg0)->unkE0, arg1, arg2);
 }
 
 #pragma cplusplus on
@@ -1268,22 +1277,22 @@ extern "C" void RatingDisplayBase_StepPulse(PulsePart *self) {
 #pragma fp_contract reset
 
 void RatingDisplayBase_PauseGlow(char *arg0) {
-    *(u8 *)(arg0 + 0xF0) = 0;
+    ((RatingDisplayBase *)arg0)->unkF0 = 0;
 }
 
 void RatingDisplayBase_ResumeGlow(char *arg0) {
-    *(u8 *)(arg0 + 0xF0) = 1;
+    ((RatingDisplayBase *)arg0)->unkF0 = 1;
 }
 
 BOOL RatingDisplayBase_IsGlowing(u8 *arg0) {
-    return *(s32 *)(arg0 + 0xEC) != 0;
+    return ((RatingDisplayBase *)arg0)->unkEC != 0;
 }
 
 struct Unk12 { s32 a; s32 b; s32 c; };
 extern struct Unk12 lbl_1_rodata_4119C;
 void RatingDisplayBase_SetBackground(u8 *arg0, s32 arg1) {
     struct Unk12 s = lbl_1_rodata_4119C;
-    Picture_Load(*(void **)(arg0 + 0xE0), FILE_season_grow, ((s32 *)&s)[arg1]);
+    Picture_Load(((RatingDisplayBase *)arg0)->unkE0, FILE_season_grow, ((s32 *)&s)[arg1]);
 }
 __declspec(section ".rodata") struct Unk12 lbl_1_rodata_4119C = { 0x40042f18, 0x40042ed0, 0x40042f60 };
 

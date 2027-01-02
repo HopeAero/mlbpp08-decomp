@@ -560,6 +560,27 @@ extern "C" void *ControlMenu_Create(void *arg0, s32 arg1) {
 #pragma pop
 #pragma cplusplus reset
 
+typedef struct ControlMenu {
+    /* 0000 */ u8 pad0[0x2938];
+    /* 2938 */ void *unk2938;
+    /* 293C */ u8 pad293C[0x4];
+    /* 2940 */ u8 obj2940[0x1C0];
+    /* 2B00 */ void *unk2B00;
+    /* 2B04 */ u8 pad2B04[0x8];
+    /* 2B0C */ void *unk2B0C;
+    /* 2B10 */ u8 pad2B10[0x50];
+    /* 2B60 */ u8 obj2B60[0x300];
+    /* 2E60 */ u8 obj2E60[0x300];
+    /* 3160 */ u8 obj3160[0x300];
+    /* 3460 */ u8 obj3460[0x300];
+    /* 3760 */ u8 obj3760[0x300];
+    /* 3A60 */ u8 obj3A60[0x100];
+    /* 3B60 */ u8 obj3B60[0x100];
+    /* 3C60 */ u8 obj3C60[0x10C];
+    /* 3D6C */ u8 obj3D6C[0x24];
+    /* 3D90 */ u8 obj3D90[0xE0];
+    /* 3E70 */ u8 obj3E70[0x4];
+} ControlMenu;
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 #pragma opt_propagation off
@@ -587,7 +608,7 @@ extern "C" void *ControlMenu_Destroy(void *arg0, s32 arg1) {
     s32 j;
     if (arg0 != 0) {
         *(void **)self = ((u8 *)lbl_1_data_6F628);
-        Screen_DetachNode(self + 0x3D90);
+        Screen_DetachNode(((ControlMenu *)self)->obj3D90);
         for (i = 0, rowOff = 0, off = 0, none1 = 0; i < 2; i++, rowOff += 0xC, off += 4) {
             row = (u8 *)(rowOff + (u32)self);
             for (j = 0, columnOff = 0; j < 3; j++, columnOff += 4) {
@@ -617,16 +638,16 @@ extern "C" void *ControlMenu_Destroy(void *arg0, s32 arg1) {
                 }
             }
         }
-        Quad_Destroy(self + 0x3E70, -1);
-        Pane_Destroy(self + 0x3D90, -1);
-        SlideGroup_Destroy(self + 0x3D6C, -1);
-        __destroy_arr(self + 0x3A60, (void *)Picture_Destroy, 0x100, 3);
-        __destroy_arr(self + 0x3760, (void *)Picture_Destroy, 0x100, 3);
-        __destroy_arr(self + 0x3460, (void *)Picture_Destroy, 0x100, 3);
-        __destroy_arr(self + 0x3160, (void *)Picture_Destroy, 0x100, 3);
-        __destroy_arr(self + 0x2E60, (void *)Picture_Destroy, 0x100, 3);
-        __destroy_arr(self + 0x2B60, (void *)Picture_Destroy, 0x100, 3);
-        __destroy_arr(self + 0x2940, (void *)Pane_Destroy, 0xE0, 2);
+        Quad_Destroy(((ControlMenu *)self)->obj3E70, -1);
+        Pane_Destroy(((ControlMenu *)self)->obj3D90, -1);
+        SlideGroup_Destroy(((ControlMenu *)self)->obj3D6C, -1);
+        __destroy_arr(((ControlMenu *)self)->obj3A60, (void *)Picture_Destroy, 0x100, 3);
+        __destroy_arr(((ControlMenu *)self)->obj3760, (void *)Picture_Destroy, 0x100, 3);
+        __destroy_arr(((ControlMenu *)self)->obj3460, (void *)Picture_Destroy, 0x100, 3);
+        __destroy_arr(((ControlMenu *)self)->obj3160, (void *)Picture_Destroy, 0x100, 3);
+        __destroy_arr(((ControlMenu *)self)->obj2E60, (void *)Picture_Destroy, 0x100, 3);
+        __destroy_arr(((ControlMenu *)self)->obj2B60, (void *)Picture_Destroy, 0x100, 3);
+        __destroy_arr(((ControlMenu *)self)->obj2940, (void *)Pane_Destroy, 0xE0, 2);
         MenuScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -659,7 +680,7 @@ extern "C" void ControlMenu_Build(VObj2A50DC *arg0) {
     fn_1_16070(arg0->vfD0(), 0);
     fn_1_CC7C8(arg0->vfD0(), 0);
     MenuScreen_Build(arg0);
-    p = *(void **)((u8 *)arg0 + 0x2938);
+    p = ((ControlMenu *)arg0)->unk2938;
     if (p != 0) {
         Screen_AttachNode(fn_1_CC724(arg0), p);
     }
@@ -1374,7 +1395,7 @@ extern "C" void ControlMenu_TestRumble(void *arg0, f32 arg1, f32 arg2, s32 arg3,
 
 /* Clears the movement of the panels before a new one. */
 void ControlMenu_ResetSlide(char *arg0, s32 arg1) {
-    SlideGroup_ShowAll(arg0 + 0x3d6c);
+    SlideGroup_ShowAll(((ControlMenu *)arg0)->obj3D6C);
     SlideGroup_Reset(arg0 + 0x3d6c);
 }
 
@@ -1382,7 +1403,7 @@ void ControlMenu_ResetSlide(char *arg0, s32 arg1) {
 /* Starts to slide a panel in or out. */
 extern "C" void ControlMenu_StartSlide(char *arg0, s32 arg1, VDelObj *arg2, s32 arg3) {
     arg2->vf10(1);
-    SlideGroup_AddFullScreen(arg0 + 0x3D6C, arg2);
+    SlideGroup_AddFullScreen(((ControlMenu *)arg0)->obj3D6C, arg2);
     SlideGroup_Start(arg0 + 0x3D6C, arg2, arg1, arg3, 0, 5);
 }
 
@@ -1390,11 +1411,11 @@ extern "C" void ControlMenu_StartSlide(char *arg0, s32 arg1, VDelObj *arg2, s32 
 /* Hides the panels of all the controllers. */
 extern "C" void ControlMenu_HidePanels(u8 *arg0) {
     u8 *p = arg0;
-    u8 *q = arg0 + 0x2B60;
+    u8 *q = ((ControlMenu *)arg0)->obj2B60;
     s32 i;
     for (i = 0; i < 3; i++) {
-        (*(VDelObj **)(p + 0x2B00))->vf10(0);
-        (*(VDelObj **)(p + 0x2B0C))->vf10(0);
+        (((VDelObj *)((ControlMenu *)p)->unk2B00))->vf10(0);
+        (((VDelObj *)((ControlMenu *)p)->unk2B0C))->vf10(0);
         ((VDelObj *)q)->vf10(0);
         p += 4;
         q += 0x100;
@@ -1425,12 +1446,12 @@ void ControlMenu_UpdateConnected(void * self_, int idx_) {
             ((V2B3060 *)(self + 0x3A60 + i * 0x100))->vf10(1);
         }
         if (MergedPad_GetDeviceKind(PadManager_GetMergedPad((s32)Engine_GetPad(), 0)) == 3) {
-            ((V2B3060 *)(self + 0x3B60))->vf10(0);
+            ((V2B3060 *)(((ControlMenu *)self)->obj3B60))->vf10(0);
         } else if (MergedPad_GetDeviceKind(PadManager_GetMergedPad((s32)Engine_GetPad(), 0)) == 2) {
-            ((V2B3060 *)(self + 0x3A60))->vf10(0);
+            ((V2B3060 *)(((ControlMenu *)self)->obj3A60))->vf10(0);
         }
         if (MergedPad_IsGcPadConnected(PadManager_GetMergedPad((s32)Engine_GetPad(), 0))) {
-            ((V2B3060 *)(self + 0x3C60))->vf10(0);
+            ((V2B3060 *)(((ControlMenu *)self)->obj3C60))->vf10(0);
         }
     } else {
         

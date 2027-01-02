@@ -1319,6 +1319,19 @@ void SuccessWipe_Start(u8 *arg0, u8 arg1) {
     arg0[0x201] = 0;
 }
 
+typedef struct SuccessWipe {
+    /* 0000 */ u8 pad0[0x58];
+    /* 0058 */ void *unk58;
+    /* 005C */ u8 pad5C[0x28];
+    /* 0084 */ void *unk84;
+    /* 0088 */ u8 pad88[0x4];
+    /* 008C */ void *unk8C;
+    /* 0090 */ u8 pad90[0x170];
+    /* 0200 */ s8 unk200;
+    /* 0201 */ s8 unk201;
+    /* 0202 */ u8 pad202[0x6];
+    /* 0208 */ f32 unk208;
+} SuccessWipe;
 #pragma cplusplus on
 extern "C" void SuccessWipe_Animate(u8 *arg0, s32 arg1);
 /* Creates, moves and deletes the closing shape. */
@@ -1326,17 +1339,17 @@ extern "C" void SuccessWipe_Update(u8 *arg0) {
     s32 i;
     s32 j;
     s32 k;
-    if (*(s8 *)(arg0 + 0x200) == 0) {
+    if (((SuccessWipe *)arg0)->unk200 == 0) {
         return;
     }
-    if (*(s8 *)(arg0 + 0x201) == 0) {
+    if (((SuccessWipe *)arg0)->unk201 == 0) {
         for (i = 0; i < 2; i++) {
             *(void **)(arg0 + i * 4 + 0x84) = SurfBuilder_Create(0x40);
-            *(void **)(arg0 + i * 4 + 0x8C) = Picture_AddEmpty(*(void **)(arg0 + 0x58));
+            *(void **)(arg0 + i * 4 + 0x8C) = Picture_AddEmpty(((SuccessWipe *)arg0)->unk58);
         }
     }
-    SuccessWipe_Animate(arg0, *(s8 *)(arg0 + 0x200) - 1);
-    if (*(s8 *)(arg0 + 0x200) == 0 || *(s8 *)(arg0 + 0x201) == 0) {
+    SuccessWipe_Animate(arg0, ((SuccessWipe *)arg0)->unk200 - 1);
+    if (((SuccessWipe *)arg0)->unk200 == 0 || ((SuccessWipe *)arg0)->unk201 == 0) {
         for (i = 0; i < 2; i++) {
             (*(VObj1CCB34 **)(arg0 + i * 4 + 0x8C))->vf10(0);
         }
@@ -1509,11 +1522,11 @@ void SuccessStage_DestroyParts(void *);
 #pragma cplusplus on
 /* Changes the shape that closes the screen. */
 extern "C" void SuccessWipe_SetPicture(u8 *arg0, s32 arg1) {
-    V1B2C8C *p = *(V1B2C8C **)(arg0 + 0x8C);
+    V1B2C8C *p = ((V1B2C8C *)((SuccessWipe *)arg0)->unk8C);
     int flag;
     if (arg1 != 0) {
-        SurfBuilder_AddGroup(*(void **)(arg0 + 0x84), FILE_ScsDispBase1, arg1);
-        Picture_SetData(p, SurfBuilder_Build(*(void **)(arg0 + 0x84), 1));
+        SurfBuilder_AddGroup(((SuccessWipe *)arg0)->unk84, FILE_ScsDispBase1, arg1);
+        Picture_SetData(p, SurfBuilder_Build(((SuccessWipe *)arg0)->unk84, 1));
         SuccessWipe_Place(arg0);
         flag = 1;
     } else {
@@ -1525,15 +1538,15 @@ extern "C" void SuccessWipe_SetPicture(u8 *arg0, s32 arg1) {
 
 /* Centres the closing shape for its present size. */
 void SuccessWipe_Place(u8 *arg0) {
-    f32 dx = 512.0f * *(f32 *)(arg0 + 0x208);
+    f32 dx = 512.0f * ((SuccessWipe *)arg0)->unk208;
     f32 dy;
     dx -= 512.0f;
     dx *= 0.5f;
-    dy = 448.0f * *(f32 *)(arg0 + 0x208);
+    dy = 448.0f * ((SuccessWipe *)arg0)->unk208;
     dy -= 448.0f;
     dy *= 0.5f;
-    Pane_SetPosXY(*(void **)(arg0 + 0x8C), -dx, -dy);
-    Pane_SetScaleXY(*(void **)(arg0 + 0x8C), *(f32 *)(arg0 + 0x208), *(f32 *)(arg0 + 0x208));
+    Pane_SetPosXY(((SuccessWipe *)arg0)->unk8C, -dx, -dy);
+    Pane_SetScaleXY(((SuccessWipe *)arg0)->unk8C, ((SuccessWipe *)arg0)->unk208, ((SuccessWipe *)arg0)->unk208);
 }
 
 #pragma cplusplus on
@@ -1867,19 +1880,30 @@ extern "C" void SuccessMap_Scroll(u8 *arg0, s32 arg1)
 #pragma cplusplus reset
 #pragma cplusplus reset
 
+typedef struct SuccessDate {
+    /* 0000 */ u8 pad0[0xE8];
+    /* 00E8 */ void *unkE8;
+    /* 00EC */ u8 unkEC;
+    /* 00ED */ u8 padED[0x2];
+    /* 00EF */ u8 unkEF;
+    /* 00F0 */ u16 unkF0;
+    /* 00F2 */ u16 unkF2;
+    /* 00F4 */ u16 unkF4;
+    /* 00F6 */ u16 unkF6;
+} SuccessDate;
 /* Shows the sign with the date of the story. */
 void SuccessDate_Show(u8 *arg0) {
-    s8 s = *(s8 *)(arg0 + 0xEC);
+    s8 s = *(s8 *)((u8 *)&((SuccessDate *)arg0)->unkEC);
     if (s >= 5) {
-        *(u8 *)(arg0 + 0xEC) = 3;
-    } else if (*(void **)(arg0 + 0xE8) == 0 || s == 0) {
-        *(u8 *)(arg0 + 0xEC) = 1;
-        *(u16 *)(arg0 + 0xF0) = 0xC0;
-        *(u16 *)(arg0 + 0xF4) = 8;
-        *(u16 *)(arg0 + 0xF6) = 0x94;
-        *(u16 *)(arg0 + 0xF2) = 0x94;
-        *(void **)(arg0 + 0xE8) = Picture_AddEmpty(SuccessStage_GetDateLayer(arg0));
-        Pane_SetRoot(*(void **)(arg0 + 0xE8), 1);
+        ((SuccessDate *)arg0)->unkEC = 3;
+    } else if (((SuccessDate *)arg0)->unkE8 == 0 || s == 0) {
+        ((SuccessDate *)arg0)->unkEC = 1;
+        ((SuccessDate *)arg0)->unkF0 = 0xC0;
+        ((SuccessDate *)arg0)->unkF4 = 8;
+        ((SuccessDate *)arg0)->unkF6 = 0x94;
+        ((SuccessDate *)arg0)->unkF2 = 0x94;
+        ((SuccessDate *)arg0)->unkE8 = Picture_AddEmpty(SuccessStage_GetDateLayer(arg0));
+        Pane_SetRoot(((SuccessDate *)arg0)->unkE8, 1);
         SuccessDate_Draw(arg0, 0);
     }
 }
@@ -1887,36 +1911,36 @@ void SuccessDate_Show(u8 *arg0) {
 #pragma cplusplus on
 /* Takes the date sign away and deletes it. */
 extern "C" void SuccessDate_Hide(u8 *arg0) {
-    VObj1CD934 *o = *(VObj1CD934 **)(arg0 + 0xE8);
+    VObj1CD934 *o = ((VObj1CD934 *)((SuccessDate *)arg0)->unkE8);
     if (o != 0) {
-        *(u8 *)(arg0 + 0xEC) = 5;
-        *(u16 *)(arg0 + 0xF4) = 0xC0;
+        ((SuccessDate *)arg0)->unkEC = 5;
+        ((SuccessDate *)arg0)->unkF4 = 0xC0;
         o->vf10(1);
-        *(u8 *)(arg0 + 0xEF) = 1;
+        ((SuccessDate *)arg0)->unkEF = 1;
     }
 }
 #pragma cplusplus reset
 
 /* Brings the date sign in again. */
 void SuccessDate_SlideIn(u8 *arg0) {
-    if (*(void **)(arg0 + 0xE8) != 0) {
-        *(u8 *)(arg0 + 0xEC) = 1;
-        *(u16 *)(arg0 + 0xF0) = 0xC0;
-        *(u16 *)(arg0 + 0xF4) = 8;
-        *(u16 *)(arg0 + 0xF6) = 0x94;
-        *(u16 *)(arg0 + 0xF2) = 0x94;
+    if (((SuccessDate *)arg0)->unkE8 != 0) {
+        ((SuccessDate *)arg0)->unkEC = 1;
+        ((SuccessDate *)arg0)->unkF0 = 0xC0;
+        ((SuccessDate *)arg0)->unkF4 = 8;
+        ((SuccessDate *)arg0)->unkF6 = 0x94;
+        ((SuccessDate *)arg0)->unkF2 = 0x94;
     }
 }
 
 #pragma cplusplus on
 /* Takes the date sign out but keeps it. */
 extern "C" void SuccessDate_SlideOut(u8 *arg0) {
-    VObj1CD934 *o = *(VObj1CD934 **)(arg0 + 0xE8);
+    VObj1CD934 *o = ((VObj1CD934 *)((SuccessDate *)arg0)->unkE8);
     if (o != 0) {
-        *(u8 *)(arg0 + 0xEC) = 5;
-        *(u16 *)(arg0 + 0xF4) = 0xC0;
+        ((SuccessDate *)arg0)->unkEC = 5;
+        ((SuccessDate *)arg0)->unkF4 = 0xC0;
         o->vf10(1);
-        *(u8 *)(arg0 + 0xEF) = 0;
+        ((SuccessDate *)arg0)->unkEF = 0;
     }
 }
 
@@ -2069,7 +2093,7 @@ extern "C" s32 SuccessDate_Update(void *arg0) {
 void SuccessDate_SetHeight(u8 *arg0, s32 arg1, s32 arg2)
 {
     void Pane_SetY(void *, f32);
-    void *obj = M2C_FIELD(arg0, void **, 0xE8);
+    void *obj = ((SuccessDate *)arg0)->unkE8;
     s16 value;
 
     if (obj != 0) {
@@ -2082,7 +2106,7 @@ void SuccessDate_SetHeight(u8 *arg0, s32 arg1, s32 arg2)
             value = arg2 + 148;
             M2C_FIELD(arg0, s16 *, 0xF6) = value;
             M2C_FIELD(arg0, s16 *, 0xF2) = value;
-            ((void (*)(void *, f32))Pane_SetY)(M2C_FIELD(arg0, void **, 0xE8), (f32)value);
+            ((void (*)(void *, f32))Pane_SetY)(((SuccessDate *)arg0)->unkE8, (f32)value);
         } else if (arg1 == 1) {
             value = arg2 + 148;
             M2C_FIELD(arg0, s16 *, 0xF2) = value;

@@ -231,10 +231,17 @@ extern "C" void *PlayerPlateName_Destroy(O3A *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
+typedef struct PlayerPlateName {
+    /* 0000 */ u8 pad0[0xE4];
+    /* 00E4 */ f32 unkE4;
+    /* 00E8 */ f32 unkE8;
+    /* 00EC */ f32 unkEC;
+    /* 00F0 */ f32 unkF0;
+} PlayerPlateName;
 void PlayerPlateName_SetPosXY(u8 *arg0, f32 arg1, f32 arg2) {
-    *(f32 *)(arg0 + 0xE4) = arg1;
-    *(f32 *)(arg0 + 0xE8) = arg2;
-    ((void (*)(void *, f32, f32))Pane_SetPosXY)(arg0, (f32)(f64)arg1 + *(f32 *)(arg0 + 0xEC), (f32)(f64)arg2 + *(f32 *)(arg0 + 0xF0));
+    ((PlayerPlateName *)arg0)->unkE4 = arg1;
+    ((PlayerPlateName *)arg0)->unkE8 = arg2;
+    ((void (*)(void *, f32, f32))Pane_SetPosXY)(arg0, (f32)(f64)arg1 + ((PlayerPlateName *)arg0)->unkEC, (f32)(f64)arg2 + ((PlayerPlateName *)arg0)->unkF0);
 }
 
 #pragma cplusplus on

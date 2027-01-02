@@ -42,7 +42,10 @@
 
 /* Player Plate: 0x3F0 bytes. */
 typedef struct PlayerPlate {
-    u8 pad0[0x3E0];
+    /* 0000 */ u8 pad0[0xE0];
+    /* 00E0 */ u8 objE0[0x100];
+    /* 01E0 */ u8 obj1E0[0x100];
+    /* 02E0 */ u8 obj2E0[0x100];
     /* 3E0 */ void *playerPlateName;
     /* 3E4 */ void *numberText;
     u8 pad3E8[0x8];
@@ -267,6 +270,22 @@ extern "C" void LifeTraitPanel_StartScroll(u8 *arg0);
 #pragma dont_inline reset
 #pragma cplusplus reset
 
+typedef struct LifeData {
+    /* 0000 */ u8 pad0[0x44];
+    /* 0044 */ Unk8003E330 *unk44;
+    /* 0048 */ u8 pad48[0x8];
+    /* 0050 */ u8 obj50[0x47D4C];
+    /* 47D9C */ u8 obj47D9C[0xC4];
+    /* 47E60 */ u8 obj47E60[0x10];
+    /* 47E70 */ u8 obj47E70[0x50];
+    /* 47EC0 */ u8 obj47EC0[0xD0];
+    /* 47F90 */ u8 obj47F90[0xA6C1C];
+    /* EEBAC */ u8 objEEBAC[0x364C];
+    /* F21F8 */ u8 objF21F8[0x1DAA8];
+    /* 10FCA0 */ u8 unk10FCA0;
+    /* 10FCA1 */ u8 pad10FCA1[0x35F];
+    /* 110000 */ u8 obj110000[0x4];
+} LifeData;
 extern void *fn_1_4DF200(void *);
 extern void fn_1_4DF294(u32 *);
 extern void *fn_1_4DF2B0(void *);
@@ -279,9 +298,9 @@ void *LifeData_Create(void *a0) {
     u8 *arg0 = a0;
     SeasonDataBase_Create(arg0);
     *(void **)arg0 = ((u32 *)lbl_1_data_14141C);
-    LifeData_ClearCareer(arg0 + 0x50);
+    LifeData_ClearCareer(((LifeData *)arg0)->obj50);
     p = arg0 + 0xF0000 + 0x21F8;
-    tail = arg0 + 0x110000;
+    tail = ((LifeData *)arg0)->obj110000;
     end = tail - 0x360;
     do {
         LifeCareer_Create(p);
@@ -297,9 +316,9 @@ void *LifeData_ClearCareer(void *arg0) {
     Unk4DFCB8 *a;
     Unk4DFD44 *c;
     SeasonData_ClearLeague(arg0);
-    LifeSeason_ClearState((u8 *)arg0 + 0x47D9C);
-    fn_1_4DFC64((s32)((u8 *)arg0 + 0x47E60));
-    Life_ClearCareer((u8 *)arg0 + 0x47E70);
+    LifeSeason_ClearState(((LifeData *)arg0)->obj47D9C);
+    fn_1_4DFC64((s32)(((LifeData *)arg0)->obj47E60));
+    Life_ClearCareer(((LifeData *)arg0)->obj47E70);
     a = self->unk8ED24;
     do {
         PlayerSeasonData_Create((s32)a);
@@ -620,23 +639,29 @@ void* fn_1_4DF8B8(u8* arg0) {
 
 void *AllStarPlayer_Clear(void *);
 void *AllStarCandidate_Clear(void *);
+typedef struct AllStarData {
+    /* 0000 */ u8 pad0[0xB00];
+    /* 0B00 */ u8 objB00[0xDC0];
+    /* 18C0 */ u8 obj18C0[0x2C];
+    /* 18EC */ u8 obj18EC[0x4];
+} AllStarData;
 /* Empties the teams, the candidates and the hosts of the All-Star Game. */
 void *AllStarData_Clear(u8 *arg0) {
     u8 *p = arg0;
-    u8 *end = arg0 + 0xB00;
+    u8 *end = ((AllStarData *)arg0)->objB00;
     u8 *end2;
     s32 i;
     do {
         AllStarPlayer_Clear(p);
         p += 0x2C;
     } while (p < end);
-    end2 = arg0 + 0x18C0;
+    end2 = ((AllStarData *)arg0)->obj18C0;
     p = end;
     do {
         AllStarCandidate_Clear(p);
         p += 0x2C;
     } while (p < end2);
-    AwardEntry_InitPlayerEntry(arg0 + 0x18EC);
+    AwardEntry_InitPlayerEntry(((AllStarData *)arg0)->obj18EC);
     for (i = 0; i < 21; i++) {
         ((u16 *)(arg0 + 0x18C0))[i] = 0x92;
     }
@@ -803,7 +828,7 @@ void *fn_1_4DFD74(void *arg0) {
 /* Deletes the part of the data that holds the career. */
 void *LifeData_DestroyCareer(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        LifeSeason_DestroyState((u8 *)arg0 + 0x47D9C, -1);
+        LifeSeason_DestroyState(((LifeData *)arg0)->obj47D9C, -1);
         SeasonData_DestroyLeague(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -816,7 +841,7 @@ void *LifeData_DestroyCareer(void *arg0, s32 arg1) {
 /* Deletes the data of MLB Life and what it holds. */
 void *LifeData_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        LifeData_DestroyCareer((u8 *)arg0 + 0x50, -1);
+        LifeData_DestroyCareer(((LifeData *)arg0)->obj50, -1);
         SeasonDataBase_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -864,7 +889,7 @@ void LifeData_CreateParts(void *arg0) {
     if (p != 0) {
         p = LifePlayerTables_Create(p);
     }
-    *(Unk8003E330 **)((u8 *)arg0 + 0x44) = p;
+    ((LifeData *)arg0)->unk44 = p;
     LifeContactBook_Create();
 }
 
@@ -1027,7 +1052,7 @@ extern void LifeStats_SetData(u32);
 extern void LifeData_AfterLoad(void *);
 /* Puts a saved career in use. */
 void LifeData_TakeSave(u8 *self, u8 *src) {
-    memcpy(self + 0x50, src + 0xBC, 0xF21A8);
+    memcpy(((LifeData *)self)->obj50, src + 0xBC, 0xF21A8);
     LifeData_AfterLoad(self);
 }
 
@@ -1111,7 +1136,7 @@ extern "C" void LifeData_AfterLoad(void *self_) {
     s32 i;
     self->v5();
     LifeContactBook_Clear(LifeContactBook_Get());
-    p = (u8 *)self_ + 0x47F90;
+    p = ((LifeData *)self_)->obj47F90;
     for (i = 0; i < 200; i++) {
         if (*(s32 *)p != 0) {
             LifeContactBook_Add(LifeContactBook_Get(), p);
@@ -1127,7 +1152,7 @@ extern "C" void LifeData_AfterLoad(void *self_) {
 /* Copies the contacts to the saved game. */
 void LifeData_StoreContacts(void *arg0) {
     s32 n = LifeContactBook_GetCount(LifeContactBook_Get());
-    u8 *p = (u8 *)arg0 + 0x47F90;
+    u8 *p = ((LifeData *)arg0)->obj47F90;
     u8 *q;
     s32 i;
     q = p;
@@ -1158,7 +1183,7 @@ void LifeData_StoreContact(Elem4E0600 *__restrict dst, Elem4E0600 *__restrict sr
 /* Puts in use the retired players just read from their file. */
 void LifeData_TakePastPlayers(void *arg0, void *arg1) {
     u8 *q = arg1;
-    u8 *p = (u8 *)arg0 + 0xF21F8;
+    u8 *p = ((LifeData *)arg0)->objF21F8;
     s32 i;
     for (i = 0; i < 3; i++) {
         LifeCareer_Copy(p, q);
@@ -1169,7 +1194,7 @@ void LifeData_TakePastPlayers(void *arg0, void *arg1) {
 
 /* Copies the retired players in use to be saved. */
 void LifeData_GivePastPlayers(void *arg0, void *arg1) {
-    u8 *p = (u8 *)arg0 + 0xF21F8;
+    u8 *p = ((LifeData *)arg0)->objF21F8;
     u8 *q = arg1;
     s32 i;
     for (i = 0; i < 3; i++) {
@@ -1204,8 +1229,8 @@ typedef struct {
 extern void LifeData_CopyPlayerStats(void *, void *);
 /* Makes the screens read the present player again. */
 void LifeData_UseCurrentPlayer(u8 *self) {
-    Life_SetPlayerData((u32)(self + 0x47EC0));
-    LifeStats_SetData((u32)(self + 0xEEBAC));
+    Life_SetPlayerData((u32)(((LifeData *)self)->obj47EC0));
+    LifeStats_SetData((u32)(((LifeData *)self)->objEEBAC));
     Life_UseCurrentPlayerRecord();
 }
 
@@ -1215,8 +1240,8 @@ void LifeData_KeepRetiredPlayer(u8 *self) {
     u8 *p = LifeData_GetPastPlayer(self);
     s32 v;
     memset(p, 0, 0x9E38);
-    LifeData_CopyPlayerLife(p, self + 0x47EC0);
-    LifeData_CopyPlayerStats(p + 0x68D4, self + 0xEEBAC);
+    LifeData_CopyPlayerLife(p, ((LifeData *)self)->obj47EC0);
+    LifeData_CopyPlayerStats(p + 0x68D4, ((LifeData *)self)->objEEBAC);
     v = LifeSeason_GetStartKind();
     *(s32 *)(p + 0x9E30) = v;
     p[0x9E34] = 1;
@@ -1499,7 +1524,7 @@ void *LifeData_GetPastPlayer(char *p, int i) {
 
 /* Gives the retired player being looked at. */
 void *LifeData_GetOpenPastPlayer(char *p) {
-    return p + 0xF21F8 - 0 + *(u8 *)(p + 0x10FCA0) * 0x9E38 - 0xF21F8 + 0xF21F8;
+    return p + 0xF21F8 - 0 + ((LifeData *)p)->unk10FCA0 * 0x9E38 - 0xF21F8 + 0xF21F8;
 }
 
 void Player_SetPostseasonStatsTable(u32 arg0, u32 arg1, u16 arg2) {
@@ -1572,11 +1597,11 @@ void *PlayerPlate_Create(void *p) {
     u8 *arg0 = p;
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_1414F0);
-    Picture_Create(arg0 + 0xE0);
-    Picture_Create(arg0 + 0x1E0);
-    Picture_Create(arg0 + 0x2E0);
-    *(s32 *)(arg0 + 0x3E0) = 0;
-    *(s32 *)(arg0 + 0x3E4) = 0;
+    Picture_Create(((PlayerPlate *)arg0)->objE0);
+    Picture_Create(((PlayerPlate *)arg0)->obj1E0);
+    Picture_Create(((PlayerPlate *)arg0)->obj2E0);
+    *(s32 *)((u8 *)&((PlayerPlate *)arg0)->playerPlateName) = 0;
+    *(s32 *)((u8 *)&((PlayerPlate *)arg0)->numberText) = 0;
     return arg0;
 }
 
@@ -1584,25 +1609,25 @@ void *PlayerPlate_Create(void *p) {
 /* Deletes the plate with the name of a player and what it holds. */
 extern "C" void *PlayerPlate_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
-        C3A75 *obj = *(C3A75 **)(arg0 + 0x3E0);
+        C3A75 *obj = ((C3A75 *)((PlayerPlate *)arg0)->playerPlateName);
         C3A75 *obj2;
         *(u32 **)arg0 = (u32 *)((u8 *)lbl_1_data_1414F0);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(C3A75 **)(arg0 + 0x3E0) = 0;
+            *(C3A75 **)((u8 *)&((PlayerPlate *)arg0)->playerPlateName) = 0;
         }
-        obj2 = *(C3A75 **)(arg0 + 0x3E4);
+        obj2 = ((C3A75 *)((PlayerPlate *)arg0)->numberText);
         if (obj2 != 0) {
             if (obj2 != 0) {
                 obj2->vf08(1);
             }
-            *(C3A75 **)(arg0 + 0x3E4) = 0;
+            *(C3A75 **)((u8 *)&((PlayerPlate *)arg0)->numberText) = 0;
         }
-        Screen_DetachNode(arg0 + 0xE0);
-        Screen_DetachNode(arg0 + 0x1E0);
-        Screen_DetachNode(arg0 + 0x2E0);
+        Screen_DetachNode(((PlayerPlate *)arg0)->objE0);
+        Screen_DetachNode(((PlayerPlate *)arg0)->obj1E0);
+        Screen_DetachNode(((PlayerPlate *)arg0)->obj2E0);
         Picture_Destroy(arg0 + 0x2E0, -1);
         Picture_Destroy(arg0 + 0x1E0, -1);
         Picture_Destroy(arg0 + 0xE0, -1);
@@ -1646,26 +1671,26 @@ public:
 extern "C" void PlayerPlate_Build(u8 *self, s32 arg1) {
     Vec4E1514 v;
 
-    Screen_AttachNode(self + 0xE0, self);
+    Screen_AttachNode(((PlayerPlate *)self)->objE0, self);
     Pane_SetRoot(self + 0xE0, 0);
     PlayerPlate_SetBack(self, 0);
-    Screen_AttachNode(self + 0x1E0, self);
+    Screen_AttachNode(((PlayerPlate *)self)->obj1E0, self);
     Pane_SetRoot(self + 0x1E0, 0);
     ((Obj4E1514 *)(self + 0x1E0))->f10(0);
     PlayerPlate_SetForm(self, 6);
-    *(s32 *)(self + 0x3E0) = (s32)((s32 (*)(s32, s32))PlayerPlateName_New)((s32)(self), (s32)(arg1));
+    *(s32 *)((u8 *)&((PlayerPlate *)self)->playerPlateName) = (s32)((s32 (*)(s32, s32))PlayerPlateName_New)((s32)(self), (s32)(arg1));
     Pane_SetRoot(((PlayerPlate *)self)->playerPlateName, 0);
     PlayerPlate_SetName(self, 0);
     ((Obj4E1514 *)self)->f40();
     ((s32 (*)(s32))Math_ClearVec4)((s32)(&v));
     ((s32 (*)(s32, s32, s32))Layout_LoadPoint)((s32)(&v), (s32)(FILE_env_common), (s32)(lbl_1_data_1414EC));
-    *(s32 *)(self + 0x3E4) = (s32)((s32 (*)(s32, s32, s32))NumberText_Create)((s32)(self), (s32)(1), (s32)(0x10));
+    *(s32 *)((u8 *)&((PlayerPlate *)self)->numberText) = (s32)((s32 (*)(s32, s32, s32))NumberText_Create)((s32)(self), (s32)(1), (s32)(0x10));
     Pane_SetRoot(((PlayerPlate *)self)->numberText, 0);
     NumberText_SetValue(((PlayerPlate *)self)->numberText, 0, 1, 0);
     ((s32 (*)(s32, s32))NumberText_SetAlign)((s32)(((PlayerPlate *)self)->numberText), (s32)(1));
     Pane_SetPosXY(((PlayerPlate *)self)->numberText, v.x, v.y);
-    (*(Obj4E1514 **)(self + 0x3E4))->f10(0);
-    Screen_AttachNode(self + 0x2E0, self);
+    (((Obj4E1514 *)((PlayerPlate *)self)->numberText))->f10(0);
+    Screen_AttachNode(((PlayerPlate *)self)->obj2E0, self);
     Picture_Load(self + 0x2E0, FILE_env_common, lbl_1_data_1414E8);
     Pane_SetRoot(self + 0x2E0, 0);
     ((Obj4E1514 *)(self + 0x2E0))->f10(0);
@@ -1681,7 +1706,7 @@ void fn_1_4E16C0(void) {
 #pragma dont_inline on
 /* Changes the background of a player's plate. */
 void PlayerPlate_SetBack(u8 *arg0, s32 arg1) {
-    s32 r = Picture_IsAutoPos(arg0 + 0xE0);
+    s32 r = Picture_IsAutoPos(((PlayerPlate *)arg0)->objE0);
     Picture_SetAutoPos(arg0 + 0xE0, 0);
     Picture_Load(arg0 + 0xE0, FILE_env_common, (s32)PlayerPlate_GetBackPicture(arg0, arg1));
     Picture_SetAutoPos(arg0 + 0xE0, r);
@@ -1782,16 +1807,16 @@ s32 PlayerPlate_ShowPackedPlayer(u8 *arg0) {
 extern "C" void *PlayerPlate_GetFormPicture(void *arg0, s32 arg1);
 /* Shows the form of a player on his plate; 6 shows none. */
 extern "C" void PlayerPlate_SetForm(u8 *arg0, s32 arg1) {
-    if (Node_IsVisible(arg0 + 0xE0) == 0) {
-        ((VCls5097CC *)(arg0 + 0x1E0))->vf10(0);
+    if (Node_IsVisible(((PlayerPlate *)arg0)->objE0) == 0) {
+        ((VCls5097CC *)(((PlayerPlate *)arg0)->obj1E0))->vf10(0);
     } else if (Match_IsLifeMode() != 0 && arg1 == 4) {
-        ((VCls5097CC *)(arg0 + 0x1E0))->vf10(0);
+        ((VCls5097CC *)(((PlayerPlate *)arg0)->obj1E0))->vf10(0);
     } else if (Match_IsSeasonMode() != 0 && PlayerPlate_AreIconsHidden() != 0) {
-        ((VCls5097CC *)(arg0 + 0x1E0))->vf10(0);
+        ((VCls5097CC *)(((PlayerPlate *)arg0)->obj1E0))->vf10(0);
     } else if (arg1 == 6) {
-        ((VCls5097CC *)(arg0 + 0x1E0))->vf10(0);
+        ((VCls5097CC *)(((PlayerPlate *)arg0)->obj1E0))->vf10(0);
     } else {
-        Picture_Load(arg0 + 0x1E0, FILE_env_common, (s32)PlayerPlate_GetFormPicture(arg0, arg1));
+        Picture_Load(((PlayerPlate *)arg0)->obj1E0, FILE_env_common, (s32)PlayerPlate_GetFormPicture(arg0, arg1));
         ((VCls5097CC *)(arg0 + 0x1E0))->vf10(1);
     }
 }
@@ -1801,19 +1826,19 @@ extern "C" void PlayerPlate_SetForm(u8 *arg0, s32 arg1) {
 #pragma cplusplus on
 /* Shows or hides the mark over the plate. */
 extern "C" void PlayerPlate_SetMarkVisible(u8 *arg0) {
-    ((VCls4E1B70 *)(arg0 + 0x2E0))->vf10();
+    ((VCls4E1B70 *)(((PlayerPlate *)arg0)->obj2E0))->vf10();
 }
 #pragma cplusplus reset
 
 /* Tells if the plate has its mark. */
 unsigned int PlayerPlate_IsMarkVisible(u8 *arg0) {
-    return Node_IsVisible(arg0 + 0x2E0);
+    return Node_IsVisible(((PlayerPlate *)arg0)->obj2E0);
 }
 
 #pragma cplusplus on
 /* Shows or hides the number on the plate. */
 extern "C" void PlayerPlate_SetNumberVisible(u8 *arg0) {
-    (*(VCls4E1B70 **)(arg0 + 0x3E4))->vf10();
+    (((VCls4E1B70 *)((PlayerPlate *)arg0)->numberText))->vf10();
 }
 
 extern void NumberText_SetValue(void *, s32, s32, s32);
@@ -1825,7 +1850,7 @@ extern "C" void PlayerPlate_SetNumber(PlayerPlate *self, s32 arg1) {
 #pragma cplusplus reset
 /* Shows or hides the background of the plate, leaving the name alone. */
 extern "C" void PlayerPlate_SetBackVisible(u8 *arg0, s32 arg1) {
-    ((VCls4E1B70 *)(arg0 + 0xE0))->vf10();
+    ((VCls4E1B70 *)(((PlayerPlate *)arg0)->objE0))->vf10();
 }
 
 #pragma cplusplus reset

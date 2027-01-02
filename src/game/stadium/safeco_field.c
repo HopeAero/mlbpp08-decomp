@@ -568,22 +568,39 @@ extern "C" void SafecoField_StartSideChange(void *arg0) {
     }
 }
 
+typedef struct SafecoField {
+    /* 0000 */ u8 pad0[0x40];
+    /* 0040 */ u8 obj40[0x3A0];
+    /* 03E0 */ u8 obj3E0[0x210];
+    /* 05F0 */ void *unk5F0;
+    /* 05F4 */ u8 pad5F4[0xA8];
+    /* 069C */ void *unk69C;
+    /* 06A0 */ u8 pad6A0[0x18];
+    /* 06B8 */ u8 *unk6B8;
+    /* 06BC */ u8 pad6BC[0x180];
+    /* 083C */ s32 *unk83C;
+    /* 0840 */ void *unk840;
+    /* 0844 */ s32 unk844;
+    /* 0848 */ s32 unk848;
+    /* 084C */ s32 unk84C;
+    /* 0850 */ u8 obj850[0x4];
+} SafecoField;
 #pragma function_align 4
 /* Prepares Safeco Field (Seattle) for the cameras of the play, taking the roof away when it would cover the view. */
 extern "C" void SafecoField_SetFieldView(u8 *arg0) {
     s32 i;
     Stadium_SetFieldView(arg0);
-    if (PlayCamera_IsHighView(arg0 + 0x40)) {
+    if (PlayCamera_IsHighView(((SafecoField *)arg0)->obj40)) {
         u8 flag = 1;
-        if (Camera_TestPlane(arg0 + 0x3E0, arg0 + 0x850) > 0) {
+        if (Camera_TestPlane(((SafecoField *)arg0)->obj3E0, ((SafecoField *)arg0)->obj850) > 0) {
             flag = 0;
         }
-        for (i = 0; i < *(s32 *)(arg0 + 0x844); i++) {
-            (*(u8 **)(arg0 + 0x6B8))[(*(s32 **)(arg0 + 0x83C))[i]] = flag;
+        for (i = 0; i < ((SafecoField *)arg0)->unk844; i++) {
+            (((SafecoField *)arg0)->unk6B8)[(((SafecoField *)arg0)->unk83C)[i]] = flag;
         }
     } else {
-        for (i = 0; i < *(s32 *)(arg0 + 0x844); i++) {
-            (*(u8 **)(arg0 + 0x6B8))[(*(s32 **)(arg0 + 0x83C))[i]] = 1;
+        for (i = 0; i < ((SafecoField *)arg0)->unk844; i++) {
+            (((SafecoField *)arg0)->unk6B8)[(((SafecoField *)arg0)->unk83C)[i]] = 1;
         }
     }
 }
@@ -762,37 +779,37 @@ extern "C" void SafecoField_CloseRoof(u8 *self, s32 n) {
     O70DAD8 *q;
     s32 i;
 
-    if (*(s32 *)(self + 0x848) == 3) {
+    if (((SafecoField *)self)->unk848 == 3) {
         return;
     }
     if (n == 0) {
-        j = 0; for (; j < *(s32 *)(self + 0x844); j++) {
-            o = (*(O70DAD8 ***)(self + 0x5F0))[(*(s32 **)(self + 0x83C))[j]];
-            o->x = (*(P70DAD8 **)(self + 0x840))[j].x;
-            o->y = (*(P70DAD8 **)(self + 0x840))[j].y;
+        j = 0; for (; j < ((SafecoField *)self)->unk844; j++) {
+            o = (((O70DAD8 **)((SafecoField *)self)->unk5F0))[(((SafecoField *)self)->unk83C)[j]];
+            o->x = (((P70DAD8 *)((SafecoField *)self)->unk840))[j].x;
+            o->y = (((P70DAD8 *)((SafecoField *)self)->unk840))[j].y;
             Node3D_SetChanged(o, 1);
             ((V70DAD8 *)o)->f18();
         }
-        *(s32 *)(self + 0x848) = 3;
+        ((SafecoField *)self)->unk848 = 3;
         self[0x794] = 1;
-    } else if (*(s32 *)(self + 0x848) == 4) {
-        for (i = 0; i < *(s32 *)(self + 0x844); i++) {
-            q = (*(O70DAD8 ***)(self + 0x5F0))[(*(s32 **)(self + 0x83C))[i]];
+    } else if (((SafecoField *)self)->unk848 == 4) {
+        for (i = 0; i < ((SafecoField *)self)->unk844; i++) {
+            q = (((O70DAD8 **)((SafecoField *)self)->unk5F0))[(((SafecoField *)self)->unk83C)[i]];
             q->x -= 0.33974615f;
             q->y -= -0.35181597f;
-            if (q->x < (*(P70DAD8 **)(self + 0x840))[i].x) {
-                q->x = (*(P70DAD8 **)(self + 0x840))[i].x;
-                q->y = (*(P70DAD8 **)(self + 0x840))[i].y;
-                *(s32 *)(self + 0x848) = 3;
+            if (q->x < (((P70DAD8 *)((SafecoField *)self)->unk840))[i].x) {
+                q->x = (((P70DAD8 *)((SafecoField *)self)->unk840))[i].x;
+                q->y = (((P70DAD8 *)((SafecoField *)self)->unk840))[i].y;
+                ((SafecoField *)self)->unk848 = 3;
                 self[0x794] = 1;
             }
             Node3D_SetChanged(q, 1);
             ((V70DAD8 *)q)->f18();
         }
-        (*(s32 *)(self + 0x84C))++;
-    } else if (*(s32 *)(self + 0x848) == 2) {
-        *(s32 *)(self + 0x848) = 4;
-        *(s32 *)(self + 0x84C) = 0;
+        (((SafecoField *)self)->unk84C)++;
+    } else if (((SafecoField *)self)->unk848 == 2) {
+        ((SafecoField *)self)->unk848 = 4;
+        ((SafecoField *)self)->unk84C = 0;
     }
 }
 #pragma opt_strength_reduction reset
@@ -813,23 +830,23 @@ void SafecoField_SetRoofFrame(u8 *self, s32 n) {
     if (n == -2) {
         ((V70DCB0 *)self)->fAC(0);
     } else {
-        *(s32 *)(self + 0x848) = 3;
+        ((SafecoField *)self)->unk848 = 3;
         SafecoField_OpenRoof(self, 0);
-        *(s32 *)(self + 0x848) = 4;
+        ((SafecoField *)self)->unk848 = 4;
         for (i = 0; i < n; i++) {
-            for (j = 0; j < *(s32 *)(self + 0x844); j++) {
-                o = (*(O70DCB0 ***)(self + 0x5F0))[(*(s32 **)(self + 0x83C))[j]];
+            for (j = 0; j < ((SafecoField *)self)->unk844; j++) {
+                o = (((O70DCB0 **)((SafecoField *)self)->unk5F0))[(((SafecoField *)self)->unk83C)[j]];
                 o->x = o->x - 0.33974615f;
                 o->y -= -0.35181597f;
-                if (o->x < (*(P70DCB0 **)(self + 0x840))[j].x) {
-                    o->x = (*(P70DCB0 **)(self + 0x840))[j].x;
-                    o->y = (*(P70DCB0 **)(self + 0x840))[j].y;
-                    *(s32 *)(self + 0x848) = 3;
+                if (o->x < (((P70DCB0 *)((SafecoField *)self)->unk840))[j].x) {
+                    o->x = (((P70DCB0 *)((SafecoField *)self)->unk840))[j].x;
+                    o->y = (((P70DCB0 *)((SafecoField *)self)->unk840))[j].y;
+                    ((SafecoField *)self)->unk848 = 3;
                 }
             }
         }
-        for (k = 0; k < *(s32 *)(self + 0x844); k++) {
-            o = (*(O70DCB0 ***)(self + 0x5F0))[(*(s32 **)(self + 0x83C))[k ] ];
+        for (k = 0; k < ((SafecoField *)self)->unk844; k++) {
+            o = (((O70DCB0 **)((SafecoField *)self)->unk5F0))[(((SafecoField *)self)->unk83C)[k ] ];
             Node3D_SetChanged(o, 1);
             ((V70DCB0 *)o)->f18();
         }
@@ -838,7 +855,7 @@ void SafecoField_SetRoofFrame(u8 *self, s32 n) {
     self[0x7D8] = 1;
     self[0x7D9] = 1;
     self[0x7DB] = 1;
-    LampGlare_Show(*(void **)(self + 0x69C), 1);
+    LampGlare_Show(((SafecoField *)self)->unk69C, 1);
 }
 #pragma function_align reset
 #pragma opt_lifetimes reset
@@ -847,14 +864,14 @@ void SafecoField_SetRoofFrame(u8 *self, s32 n) {
 
 /* Tells how far the roof of Safeco Field (Seattle) has closed. */
 s32 SafecoField_GetRoofFrame(void *arg0) {
-    s32 state = *(s32 *)((u8 *)arg0 + 0x848);
+    s32 state = ((SafecoField *)arg0)->unk848;
     if (state == 2) {
         return -1;
     }
     if (state == 3) {
         return -2;
     }
-    return *(s32 *)((u8 *)arg0 + 0x84C);
+    return ((SafecoField *)arg0)->unk84C;
 }
 
 /* Removes Safeco Field (Seattle) from memory. */
@@ -895,6 +912,10 @@ public:
     virtual void v40(); virtual void v44(); virtual void v48();
     virtual void v54(s32 a);
 };
+typedef struct SeasonStadium {
+    /* 0000 */ u8 pad0[0x780];
+    /* 0780 */ u8 obj780[0x4];
+} SeasonStadium;
 /* Prepares the small field seen behind the Season screens once its files are loaded: only the pieces, without
    scoreboard, crowd or collision. */
 extern "C" void SeasonStadium_Build(VObj54 *self) {
@@ -902,7 +923,7 @@ extern "C" void SeasonStadium_Build(VObj54 *self) {
     Stadium_LoadLightSets(self);
     Stadium_LoadTurfDetail(self);
     Stadium_BuildPieces(self);
-    StadiumTree_Load((u8 *)self + 0x780, ((s32 *)self)[0x7E4 / 4], ((s32 *)self)[0x838 / 4]);
+    StadiumTree_Load(((SeasonStadium *)self)->obj780, ((s32 *)self)[0x7E4 / 4], ((s32 *)self)[0x838 / 4]);
     self->v54(0);
     ((s32 *)self)[0x5C4 / 4] = 6;
 }

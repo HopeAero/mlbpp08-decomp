@@ -1229,7 +1229,7 @@ extern "C" void MainMenu_StartLeave(MainMenu *self) {
 
 /* Tells whether the main menu has finished coming in. */
 s32 MainMenu_IsEnterOver(void *arg0) {
-    if (Screen_IsEnterOver(arg0) && *(f32 *)((u8 *)arg0 + 0x2BDC) >= 1.0f) {
+    if (Screen_IsEnterOver(arg0) && ((MainMenu *)arg0)->fade >= 1.0f) {
         return 1;
     }
     return 0;
@@ -1237,7 +1237,7 @@ s32 MainMenu_IsEnterOver(void *arg0) {
 
 /* Tells whether the main menu has finished going out. */
 s32 MainMenu_IsLeaveOver(void *arg0) {
-    if (Screen_IsLeaveOver(arg0) && *(f32 *)((u8 *)arg0 + 0x2BDC) >= 1.0f) {
+    if (Screen_IsLeaveOver(arg0) && ((MainMenu *)arg0)->fade >= 1.0f) {
         return 1;
     }
     return 0;
@@ -1728,16 +1728,16 @@ extern "C" void MainMenu_FadeOutButtons(void *a0) {
     u8 *arg0 = (u8 *)a0;
     D10C4Cpp *p;
     s32 i;
-    *(f32 *)(arg0 + 0x2BDC) += 0.1f;
-    if (*(f32 *)(arg0 + 0x2BDC) >= 1.0f) {
-        *(f32 *)(arg0 + 0x2BDC) = 1.0f;
+    ((MainMenu *)arg0)->fade += 0.1f;
+    if (((MainMenu *)arg0)->fade >= 1.0f) {
+        ((MainMenu *)arg0)->fade = 1.0f;
     }
-    p = (D10C4Cpp *)(arg0 + 0x31D0);
+    p = (D10C4Cpp *)((u8 *)((MainMenu *)arg0)->button);
     for (i = 0; i < 12; i++, p++) {
-        if (*(f32 *)(arg0 + 0x2BDC) >= 1.0f) {
+        if (((MainMenu *)arg0)->fade >= 1.0f) {
             p->v2(0);
         } else {
-            Node_SetAlphaTree(p, 1.0f - *(f32 *)(arg0 + 0x2BDC));
+            Node_SetAlphaTree(p, 1.0f - ((MainMenu *)arg0)->fade);
         }
     }
 }

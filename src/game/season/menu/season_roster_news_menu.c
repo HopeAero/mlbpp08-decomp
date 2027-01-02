@@ -32,10 +32,17 @@
 
 /* Season Roster News Menu: 0x2BE0 bytes. */
 typedef struct SeasonRosterNewsMenu {
-    u8 pad0[0x2BA4];
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ u8 obj4[0x2B94];
+    /* 2B98 */ u8 obj2B98[0xC];
     /* 2BA4 */ s32 unk2BA4;
     /* 2BA8 */ s32 unk2BA8;
-    u8 pad2BAC[0x24];
+    /* 2BAC */ void *unk2BAC;
+    /* 2BB0 */ u8 pad2BB0[0x8];
+    /* 2BB8 */ void *unk2BB8;
+    /* 2BBC */ u8 pad2BBC[0x8];
+    /* 2BC4 */ void *unk2BC4;
+    /* 2BC8 */ u8 pad2BC8[0x8];
     /* 2BD0 */ void *unk2BD0;
     /* 2BD4 */ u8 unk2BD4;
     u8 pad2BD5[0xB];
@@ -356,10 +363,10 @@ void *SeasonRosterNewsMenu_New(void *arg0) {
 void *SeasonRosterNewsMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
     *(void **)arg0 = ((char *)lbl_1_data_149B24);
-    *(int *)((char *)arg0 + 0x2BA4) = -1;
-    *(int *)((char *)arg0 + 0x2BA8) = 0;
-    *(int *)((char *)arg0 + 0x2BD0) = 0;
-    *(char *)((char *)arg0 + 0x2BD4) = 1;
+    *(int *)((u8 *)&((SeasonRosterNewsMenu *)arg0)->unk2BA4) = -1;
+    *(int *)((u8 *)&((SeasonRosterNewsMenu *)arg0)->unk2BA8) = 0;
+    *(int *)((u8 *)&((SeasonRosterNewsMenu *)arg0)->unk2BD0) = 0;
+    *(char *)((u8 *)&((SeasonRosterNewsMenu *)arg0)->unk2BD4) = 1;
     return arg0;
 }
 
@@ -378,17 +385,17 @@ extern "C" void SeasonRosterNewsMenu_Release(void *arg0) {
     s32 i;
     fn_1_E4D1C(arg0);
     for (i = 0; i < 3; i++) {
-        Vt56E490Del *p = *(Vt56E490Del **)((u8 *)arg0 + 0x2BB8);
+        Vt56E490Del *p = ((Vt56E490Del *)((SeasonRosterNewsMenu *)arg0)->unk2BB8);
         if (p != 0) {
             delete p;
-            *(void **)((u8 *)arg0 + 0x2BB8) = 0;
+            ((SeasonRosterNewsMenu *)arg0)->unk2BB8 = 0;
         }
-        p = *(Vt56E490Del **)((u8 *)arg0 + 0x2BAC);
+        p = ((Vt56E490Del *)((SeasonRosterNewsMenu *)arg0)->unk2BAC);
         if (p != 0) {
             delete p;
-            *(void **)((u8 *)arg0 + 0x2BAC) = 0;
+            ((SeasonRosterNewsMenu *)arg0)->unk2BAC = 0;
         }
-        arg0 = (u8 *)arg0 + 4;
+        arg0 = ((SeasonRosterNewsMenu *)arg0)->obj4;
     }
 }
 #pragma cplusplus reset
@@ -397,20 +404,20 @@ extern "C" void SeasonRosterNewsMenu_Release(void *arg0) {
 /* Starts the entrance to the roster news display. */
 extern "C" void SeasonRosterNewsMenu_StartEnter(SeasonRosterNewsMenu *self) {
     fn_1_14348(self);
-    ((Unk56093C **)((u8 *)self + 0x2BAC))[self->unk2BA8]->vf10(0);
+    ((Unk56093C **)((u8 *)&((SeasonRosterNewsMenu *)self)->unk2BAC))[self->unk2BA8]->vf10(0);
 }
 
 #pragma cplusplus on
 extern "C" void SeasonRosterNewsMenu_Refresh(SeasonRosterNewsMenu *self) {
     SeasonScreen_Refresh(self);
-    ((Unk56093C **)((u8 *)self + 0x2BAC))[self->unk2BA8]->vf10(1);
+    ((Unk56093C **)((u8 *)&((SeasonRosterNewsMenu *)self)->unk2BAC))[self->unk2BA8]->vf10(1);
 }
 #pragma cplusplus reset
 
 /* Starts leaving the roster news display. */
 extern "C" void SeasonRosterNewsMenu_StartLeave(SeasonRosterNewsMenu *self) {
     fn_1_17308(self);
-    ((Unk56093C **)((u8 *)self + 0x2BAC))[self->unk2BA8]->vf10(0);
+    ((Unk56093C **)((u8 *)&((SeasonRosterNewsMenu *)self)->unk2BAC))[self->unk2BA8]->vf10(0);
 }
 
 #pragma cplusplus reset
@@ -457,7 +464,7 @@ void SeasonRosterNewsMenu_SetStep(void *arg0, int arg1) {
 
 /* Installs the behavior for the active step of the roster news display. */
 void SeasonRosterNewsMenu_InstallStepMethod(void *__restrict arg0, void *__restrict arg1) {
-    s32 *dst = (s32 *)((u8 *)arg0 + 0x2B98);
+    s32 *dst = (s32 *)(((SeasonRosterNewsMenu *)arg0)->obj2B98);
     s32 *src = (s32 *)arg1;
     dst[0] = src[0];
     dst[1] = src[1];
@@ -669,8 +676,8 @@ extern "C" void SeasonRosterNewsMenu_ShowCurrentTab(void *arg0) {
     u8 *p = (u8 *)arg0;
     s32 i;
     for (i = 0; i < 3; i++) {
-        ((VObj562D68 *)ScrollListBase_GetLayerNode(*(void **)(p + 0x2BC4), 0))->vf10(0);
-        (*(VObj562D68 **)(p + 0x2BAC))->vf10(0);
+        ((VObj562D68 *)ScrollListBase_GetLayerNode(((SeasonRosterNewsMenu *)p)->unk2BC4, 0))->vf10(0);
+        (((VObj562D68 *)((SeasonRosterNewsMenu *)p)->unk2BAC))->vf10(0);
         p += 4;
     }
     ((VObj562D68 *)ScrollListBase_GetLayerNode(*(void **)((u8 *)arg0 + ((SeasonRosterNewsMenu *)arg0)->unk2BA8 * 4 + 0x2BC4), 0))->vf10(1);
@@ -689,8 +696,8 @@ void SeasonRosterNewsMenu_SetNewsListFocus(char *arg0, void *arg1) {
     char *p = arg0;
     s32 i = 0;
     for (; i < 3; i++) {
-        CursorFrame_SetStill(TabbedRowList_GetCursor(*(void **)(p + 0x2BC4)), (s32)arg1);
-        CursorFrame_SetStill(*(void **)(p + 0x2BAC), (s32)arg1);
+        CursorFrame_SetStill(TabbedRowList_GetCursor(((SeasonRosterNewsMenu *)p)->unk2BC4), (s32)arg1);
+        CursorFrame_SetStill(((SeasonRosterNewsMenu *)p)->unk2BAC, (s32)arg1);
         p += 4;
     }
     TeamPicker_SetInactive(((SeasonRosterNewsMenu *)arg0)->unk2BD0, (s32)arg1);

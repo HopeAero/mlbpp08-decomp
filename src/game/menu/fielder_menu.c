@@ -29,15 +29,36 @@
 
 /* Fielder Menu: 0x3260 bytes. */
 typedef struct FielderMenu {
-    u8 pad0[0x2A0];
+    /* 0000 */ u8 pad0[0xE0];
+    /* 00E0 */ u8 objE0[0xE0];
+    /* 01C0 */ u8 obj1C0[0xE0];
     /* 02A0 */ s32 unk2A0;
     /* 02A4 */ s32 unk2A4;
     /* 02A8 */ s32 unk2A8;
     u8 pad2AC[0x2888];
     /* 2B34 */ void *lineupColumn;
-    u8 pad2B38[0x65C];
+    /* 2B38 */ u8 pad2B38[0x8];
+    /* 2B40 */ u8 obj2B40[0x300];
+    /* 2E40 */ u8 obj2E40[0x1C];
+    /* 2E5C */ u8 obj2E5C[0x1C];
+    /* 2E78 */ u8 obj2E78[0x78];
+    /* 2EF0 */ u8 obj2EF0[0xE0];
+    /* 2FD0 */ u8 obj2FD0[0xE0];
+    /* 30B0 */ u8 obj30B0[0xE0];
+    /* 3190 */ void *unk3190;
     /* 3194 */ void *scrollBar;
-    u8 pad3198[0xB9];
+    /* 3198 */ s32 unk3198;
+    /* 319C */ u8 pad319C[0x4];
+    /* 31A0 */ int unk31A0;
+    /* 31A4 */ int unk31A4;
+    /* 31A8 */ int unk31A8;
+    /* 31AC */ int unk31AC;
+    /* 31B0 */ int unk31B0;
+    /* 31B4 */ int unk31B4;
+    /* 31B8 */ s32 unk31B8;
+    /* 31BC */ u8 obj31BC[0x14];
+    /* 31D0 */ u8 obj31D0[0x80];
+    /* 3250 */ u8 obj3250[0x1];
     /* 3251 */ u8 unk3251;
     u8 pad3252[0xE];
 } FielderMenu;
@@ -572,22 +593,22 @@ void FielderMenu_InitOptionFlags(u8 *arg0);
 void *FielderMenu_Create(void *arg0) {
     LineupMenu_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_18640);
-    __construct_array((u8 *)arg0 + 0x2B40, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 3);
-    RowNodeList_Create((u8 *)arg0 + 0x2E40);
-    CursorList_Create((u8 *)arg0 + 0x2E5C);
-    ListCursor_Create((u8 *)arg0 + 0x2E78);
-    FielderMenu_InitBenchPanel((u8 *)arg0 + 0x2EF0);
-    LineupPick_Init((u8 *)arg0 + 0x31BC);
-    Slide_Create((u8 *)arg0 + 0x31D0);
-    FielderMenu_InitOptionFlags((u8 *)arg0 + 0x3250);
-    *(int *)((u8 *)arg0 + 0x2B34) = 0;
-    *(int *)((u8 *)arg0 + 0x31A0) = 0;
-    *(int *)((u8 *)arg0 + 0x31A4) = 0;
-    *(int *)((u8 *)arg0 + 0x31A8) = 0;
-    *(int *)((u8 *)arg0 + 0x31AC) = 0;
-    *(int *)((u8 *)arg0 + 0x31B0) = 0;
-    *(int *)((u8 *)arg0 + 0x31B4) = 0;
-    *((u8 *)arg0 + 0x3251) = (*(u32 *)Match_GetRules() >> 5) & 1;
+    __construct_array(((FielderMenu *)arg0)->obj2B40, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 3);
+    RowNodeList_Create(((FielderMenu *)arg0)->obj2E40);
+    CursorList_Create(((FielderMenu *)arg0)->obj2E5C);
+    ListCursor_Create(((FielderMenu *)arg0)->obj2E78);
+    FielderMenu_InitBenchPanel(((FielderMenu *)arg0)->obj2EF0);
+    LineupPick_Init(((FielderMenu *)arg0)->obj31BC);
+    Slide_Create(((FielderMenu *)arg0)->obj31D0);
+    FielderMenu_InitOptionFlags(((FielderMenu *)arg0)->obj3250);
+    *(int *)((u8 *)&((FielderMenu *)arg0)->lineupColumn) = 0;
+    ((FielderMenu *)arg0)->unk31A0 = 0;
+    ((FielderMenu *)arg0)->unk31A4 = 0;
+    ((FielderMenu *)arg0)->unk31A8 = 0;
+    ((FielderMenu *)arg0)->unk31AC = 0;
+    ((FielderMenu *)arg0)->unk31B0 = 0;
+    ((FielderMenu *)arg0)->unk31B4 = 0;
+    *((u8 *)&((FielderMenu *)arg0)->unk3251) = (*(u32 *)Match_GetRules() >> 5) & 1;
     return arg0;
 }
 
@@ -595,22 +616,27 @@ void *FielderMenu_Create(void *arg0) {
 void *FielderMenu_InitBenchPanel(void *arg0) {
     FielderMenu *self = (FielderMenu *)arg0;
     Pane_Create(self);
-    Pane_Create((char *)self + 0xE0);
-    Pane_Create((char *)self + 0x1C0);
+    Pane_Create(((FielderMenu *)self)->objE0);
+    Pane_Create(((FielderMenu *)self)->obj1C0);
     self->unk2A0 = 0;
     self->unk2A4 = 0;
     self->unk2A8 = 0;
     return self;
 }
 
+typedef struct LineupPick {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ s32 unk4;
+    /* 0008 */ u8 unk8;
+} LineupPick;
 extern void *LinkedListNode_DestroyBase(void*, int);
 extern void LinkedListNode_Free(void*);
 #pragma scheduling off
 /* Initializes the held-player selection state on lineup screens. */
 void LineupPick_Init(void *arg0) {
     *(s32 *)arg0 = 0;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(u8 *)((char *)arg0 + 8) = 0;
+    ((LineupPick *)arg0)->unk4 = 0;
+    ((LineupPick *)arg0)->unk8 = 0;
 }
 #pragma scheduling reset
 
@@ -628,11 +654,19 @@ void *RowNodeList_Create(void *arg0) {
     return arg0;
 }
 
+typedef struct LinkedList {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ u8 obj4[0x4];
+    /* 0008 */ void *unk8;
+    /* 000C */ int unkC;
+    /* 0010 */ u8 pad10[0x4];
+    /* 0014 */ int unk14;
+} LinkedList;
 /* Initializes a doubly linked list header with a sentinel node. */
 void *LinkedList_Create(void *arg0) {
     *(void **)arg0 = ((u8 *)lbl_1_data_187A0);
-    LinkedListNode_InitSentinel((char *)arg0 + 4);
-    *(int *)((char *)arg0 + 0x14) = 0;
+    LinkedListNode_InitSentinel(((LinkedList *)arg0)->obj4);
+    ((LinkedList *)arg0)->unk14 = 0;
     return arg0;
 }
 
@@ -674,9 +708,9 @@ void *LinkedList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_187A0);
         LinkedList_Clear(arg0);
-        *(int *)((char *)arg0 + 8) = 0;
-        *(int *)((char *)arg0 + 0xc) = 0;
-        LinkedListNode_Destroy((s32)((char *)arg0 + 4), -1);
+        *(int *)((u8 *)&((LinkedList *)arg0)->unk8) = 0;
+        ((LinkedList *)arg0)->unkC = 0;
+        LinkedListNode_Destroy((s32)(((LinkedList *)arg0)->obj4), -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -695,7 +729,7 @@ class NodeEC6B4 { public: virtual ~NodeEC6B4(); };
 /* Unlinks and deletes the last node of a doubly linked list. */
 extern "C" void LinkedList_PopBack(void *arg0) {
     s32 *list = (s32 *)arg0;
-    u8 *sentinel = (u8 *)list + 4;
+    u8 *sentinel = ((LinkedList *)list)->obj4;
     u8 *node = (u8 *)list[2];
     *(u8 **)(*(u8 **)(node + 4) + 8) = sentinel;
     list[2] = *(s32 *)(list[2] + 4);
@@ -797,8 +831,8 @@ extern "C" void __destroy_arr(void *, void *, s32, s32);
 /* Destroys the three layout nodes of the bench panel. */
 extern "C" void *FielderMenu_DestroyBenchPanel(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Pane_Destroy((char *)arg0 + 0x1C0, -1);
-        Pane_Destroy((char *)arg0 + 0xE0, -1);
+        Pane_Destroy(((FielderMenu *)arg0)->obj1C0, -1);
+        Pane_Destroy(((FielderMenu *)arg0)->objE0, -1);
         Pane_Destroy(arg0, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -809,12 +843,12 @@ extern "C" void *FielderMenu_DestroyBenchPanel(void *arg0, s32 arg1) {
 /* Destroys the fielder lineup editing screen. */
 extern "C" void *FielderMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Slide_Destroy((char *)arg0 + 0x31D0, -1);
-        FielderMenu_DestroyBenchPanel((char *)arg0 + 0x2EF0, -1);
-        ListCursor_Destroy((char *)arg0 + 0x2E78, -1);
-        CursorList_Destroy((char *)arg0 + 0x2E5C, -1);
-        RowNodeList_Destroy((char *)arg0 + 0x2E40, -1);
-        __destroy_arr((char *)arg0 + 0x2B40, (void *)Picture_Destroy, 0x100, 3);
+        Slide_Destroy(((FielderMenu *)arg0)->obj31D0, -1);
+        FielderMenu_DestroyBenchPanel(((FielderMenu *)arg0)->obj2EF0, -1);
+        ListCursor_Destroy(((FielderMenu *)arg0)->obj2E78, -1);
+        CursorList_Destroy(((FielderMenu *)arg0)->obj2E5C, -1);
+        RowNodeList_Destroy(((FielderMenu *)arg0)->obj2E40, -1);
+        __destroy_arr(((FielderMenu *)arg0)->obj2B40, (void *)Picture_Destroy, 0x100, 3);
         LineupMenu_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1136,22 +1170,22 @@ extern "C" void FielderMenu_BuildParts(ECCFCObj *arg0) {
     Math_ClearVec4(c);
     Layout_LoadPoint(b, FILE_env_order, 0x40045DC4);
     Layout_LoadPoint(c, FILE_env_order, 0x40045DC8);
-    Screen_AttachNode((u8 *)arg0 + 0x2EF0, (void *)Screen_GetLayer(arg0, 2));
-    Pane_SetRoot((u8 *)arg0 + 0x2EF0, 0);
-    *(ED30CPane **)((u8 *)arg0 + 0x3190) = (ED30CPane *)Screen_CreatePanel((u8 *)arg0 + 0x2EF0, 0);
-    Pane_SetRoot(*(ED30CPane **)((u8 *)arg0 + 0x3190), 0);
-    (*(ED30CPane **)((u8 *)arg0 + 0x3190))->vf3C(159.0f, 328.0f);
-    Pane_SetPosXY(*(ED30CPane **)((u8 *)arg0 + 0x3190), a[0], a[1]);
-    ((FielderMenu *)arg0)->scrollBar = ScrollBar_Add(arg0, (u8 *)arg0 + 0x2EF0, 0x28, 0xA, 9, (s32)(c[1] - b[1]), 0, 0, 0.125f);
+    Screen_AttachNode(((FielderMenu *)arg0)->obj2EF0, (void *)Screen_GetLayer(arg0, 2));
+    Pane_SetRoot(((FielderMenu *)arg0)->obj2EF0, 0);
+    *(ED30CPane **)((u8 *)&((FielderMenu *)arg0)->unk3190) = (ED30CPane *)Screen_CreatePanel(((FielderMenu *)arg0)->obj2EF0, 0);
+    Pane_SetRoot(((ED30CPane *)((FielderMenu *)arg0)->unk3190), 0);
+    (((ED30CPane *)((FielderMenu *)arg0)->unk3190))->vf3C(159.0f, 328.0f);
+    Pane_SetPosXY(((ED30CPane *)((FielderMenu *)arg0)->unk3190), a[0], a[1]);
+    ((FielderMenu *)arg0)->scrollBar = ScrollBar_Add(arg0, ((FielderMenu *)arg0)->obj2EF0, 0x28, 0xA, 9, (s32)(c[1] - b[1]), 0, 0, 0.125f);
     Pane_SetRoot(fn_1_10D1C(((FielderMenu *)arg0)->scrollBar), 0);
     ScrollBar_SetPos(((FielderMenu *)arg0)->scrollBar, b[0], b[1]);
-    Screen_AttachNode((u8 *)arg0 + 0x2FD0, (u8 *)arg0 + 0x2EF0);
-    Pane_SetRoot((u8 *)arg0 + 0x2FD0, 0);
-    Pane_SetRect((u8 *)arg0 + 0x2FD0, lbl_1_bss_8208);
-    Pane_SetRectTransformed((u8 *)arg0 + 0x2FD0, 1);
-    Pane_SetClipping((u8 *)arg0 + 0x2FD0, 1);
-    Screen_AttachNode((u8 *)arg0 + 0x30B0, (u8 *)arg0 + 0x2FD0);
-    Pane_SetRoot((u8 *)arg0 + 0x30B0, 0);
+    Screen_AttachNode(((FielderMenu *)arg0)->obj2FD0, ((FielderMenu *)arg0)->obj2EF0);
+    Pane_SetRoot(((FielderMenu *)arg0)->obj2FD0, 0);
+    Pane_SetRect(((FielderMenu *)arg0)->obj2FD0, lbl_1_bss_8208);
+    Pane_SetRectTransformed(((FielderMenu *)arg0)->obj2FD0, 1);
+    Pane_SetClipping(((FielderMenu *)arg0)->obj2FD0, 1);
+    Screen_AttachNode(((FielderMenu *)arg0)->obj30B0, ((FielderMenu *)arg0)->obj2FD0);
+    Pane_SetRoot(((FielderMenu *)arg0)->obj30B0, 0);
     f32 d[4] __attribute__((aligned(16)));
     Math_ClearVec4(d);
     Layout_LoadPoint(d, FILE_env_order, 0x40045DB0);
@@ -1162,7 +1196,7 @@ extern "C" void FielderMenu_BuildParts(ECCFCObj *arg0) {
     Math_ClearVec4(e);
     Layout_LoadPoint(e, FILE_env_order, 0x40045DB4);
     for (s32 i = 0; i < 40; i++) {
-        void *row = PlayerRow_New((u8 *)arg0 + 0x30B0, arg0, 0, 1);
+        void *row = PlayerRow_New(((FielderMenu *)arg0)->obj30B0, arg0, 0, 1);
         Pane_SetRoot(row, 0);
         Pane_SetPosXY(row, e[0], e[1] + (f32)(i * PlayerPlate_GetHeight()));
         ((ED30COwner *)arg0)->vf10(row);
@@ -1220,11 +1254,11 @@ void LinkedList_PushBack(void *arg0, void *arg1) {
     if (node != 0) {
         node = LinkedListNode_Create(node, *(void **)arg1);
     }
-    *(void **)((char *)node + 4) = *(void **)((char *)arg0 + 8);
-    *(void **)((char *)node + 8) = (char *)arg0 + 4;
-    *(void **)((char *)*(void **)((char *)arg0 + 8) + 8) = node;
-    *(void **)((char *)arg0 + 8) = node;
-    *(unsigned int *)((char *)arg0 + 0x14) += 1;
+    *(void **)((char *)node + 4) = ((LinkedList *)arg0)->unk8;
+    *(void **)((char *)node + 8) = ((LinkedList *)arg0)->obj4;
+    *(void **)((char *)((LinkedList *)arg0)->unk8 + 8) = node;
+    ((LinkedList *)arg0)->unk8 = node;
+    *(unsigned int *)((u8 *)&((LinkedList *)arg0)->unk14) += 1;
 }
 
 #pragma dont_inline on
@@ -1303,7 +1337,7 @@ extern "C" void FielderMenu_BuildTopButtons(FielderMenu *self) {
         Picture_SetData((u8 *)self + 0x2B40 + i * 0x100, LineupMenu_GetButtonPicture(ids[i]));
         Pane_SetPosXY((u8 *)self + 0x2B40 + i * 0x100, pos[i][0], pos[i][1]);
     }
-    ListCursor_InitLine((u8 *)self + 0x2E78, count, 1, 0);
+    ListCursor_InitLine(((FielderMenu *)self)->obj2E78, count, 1, 0);
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -1317,7 +1351,7 @@ s32 FielderMenu_IsMinorsEnabled(u8 *arg0) {
 
 /* Gets the option flag block of the fielder lineup screen. */
 void *FielderMenu_GetOptionFlags(void *arg0) {
-    return (u8 *)arg0 + 0x3250;
+    return ((FielderMenu *)arg0)->obj3250;
 }
 
 #pragma push
@@ -1362,7 +1396,7 @@ extern "C" void FielderMenu_FillLists(ECCFCObj *arg0) {
         u8 id = Match_GetRelieverIndex((u8 *)p, k);
         FielderMenu_FillBenchRow(arg0, ((ED974Owner *)arg0)->vf14(arg0->unk31B0 + k), (void *)id);
     }
-    ScrollBar_SetCount((void *)(*(s32 *)((u8 *)arg0 + 0x3194)), arg0->unk31B8);
+    ScrollBar_SetCount((void *)(*(s32 *)((u8 *)&((FielderMenu *)arg0)->scrollBar)), arg0->unk31B8);
     if (arg0->unk3198 > 0 && arg0->unk31B8 - arg0->unk3198 < 10) {
         FielderMenu_ScrollBenchUp((ObjEF2F0 *)arg0);
     }
@@ -1402,7 +1436,7 @@ s32 LinkedList_GetNth(s32 arg0, int arg1) {
     s32 end;
 
     LinkedListIter_Init(&it);
-    for (LinkedList_GetBegin(&begin, (void *)(arg0 + 4)), LinkedListIter_Copy(&it, &begin);
+    for (LinkedList_GetBegin(&begin, (void *)((s32)((LinkedList *)arg0)->obj4)), LinkedListIter_Copy(&it, &begin);
          LinkedList_GetEnd(&end, (void *)(arg0 + 4)), LinkedListIter_NotEqual(&it, &end);
          LinkedListIter_PostIncrement(&next, &it, 0)) {
         s32 value = *(s32 *)LinkedListIter_GetValuePtr(&it);
@@ -1466,12 +1500,12 @@ extern "C" void FielderMenu_DrawCursor(u8 *self) {
     if (I(0x31a0) == 0) {
         OEDD84 *o = OB(0);
         o->f10(1);
-        LOAD(self + (ListCursor_GetIndex(self + 0x2e78) << 8) + 0x2b40);
+        LOAD(self + (ListCursor_GetIndex(((FielderMenu *)self)->obj2E78) << 8) + 0x2b40);
         MOVE(o);
     } else if (I(0x31a0) == 1) {
         switch (I(0x31a4)) {
         case 0:
-            if (LineupPick_IsActive(self + 0x31bc)) {
+            if (LineupPick_IsActive(((FielderMenu *)self)->obj31BC)) {
                 if (LineupPick_GetColumn((int *)(self + 0x31bc)) == 0) {
                     LOAD(LineupColumn_GetPlate((void *)I(0x2b34), LineupPick_GetIndex((int *)(self + 0x31bc))));
                     OB(1)->f10(1);
@@ -1490,7 +1524,7 @@ extern "C" void FielderMenu_DrawCursor(u8 *self) {
                     MOVE(C->f14(2));
             break;
         case 1:
-            if (LineupPick_IsActive(self + 0x31bc) && LineupPick_GetColumn((int *)(self + 0x31bc)) == 1) {
+            if (LineupPick_IsActive(((FielderMenu *)self)->obj31BC) && LineupPick_GetColumn((int *)(self + 0x31bc)) == 1) {
                 LOAD(LineupColumn_GetPositionBadge((void *)I(0x2b34), LineupPick_GetIndex((int *)(self + 0x31bc))));
                 OB(3)->f10(1);
                 CursorFrame_SetSizeKind(C->f14(3), 2);
@@ -1502,7 +1536,7 @@ extern "C" void FielderMenu_DrawCursor(u8 *self) {
                 MOVE(C->f14(4));
             break;
         case 2:
-            if (LineupPick_IsActive(self + 0x31bc)) {
+            if (LineupPick_IsActive(((FielderMenu *)self)->obj31BC)) {
                 if (LineupPick_GetColumn((int *)(self + 0x31bc)) == 0) {
                     OB(1)->f10(1);
                     CursorFrame_SetSizeKind(C->f14(1), 5);
@@ -1583,7 +1617,7 @@ extern "C" void FielderMenu_MoveUp(ECCFCObj *arg0) {
             arg0->m77();
         } else {
             arg0->unk31A0 = 0;
-            ListCursor_SetIndex((u8 *)arg0 + 0x2E78, 1);
+            ListCursor_SetIndex(((FielderMenu *)arg0)->obj2E78, 1);
         }
     } else {
         if (old > 0) {
@@ -1592,7 +1626,7 @@ extern "C" void FielderMenu_MoveUp(ECCFCObj *arg0) {
             arg0->unk31A8 = arg0->unk31AC - 1;
         } else {
             arg0->unk31A0 = 0;
-            ListCursor_SetIndex((u8 *)arg0 + 0x2E78, 0);
+            ListCursor_SetIndex(((FielderMenu *)arg0)->obj2E78, 0);
         }
     }
     if (old != arg0->unk31A8 || arg0->unk31A0 == 0) {
@@ -1621,7 +1655,7 @@ extern "C" void FielderMenu_MoveDown(ECCFCObj *arg0) {
             arg0->m77();
         } else {
             arg0->unk31A0 = 0;
-            ListCursor_SetIndex((u8 *)arg0 + 0x2E78, 1);
+            ListCursor_SetIndex(((FielderMenu *)arg0)->obj2E78, 1);
         }
     } else {
         if (old < arg0->unk31AC - 1) {
@@ -1630,7 +1664,7 @@ extern "C" void FielderMenu_MoveDown(ECCFCObj *arg0) {
             arg0->unk31A8 = 0;
         } else {
             arg0->unk31A0 = 0;
-            ListCursor_SetIndex((u8 *)arg0 + 0x2E78, 0);
+            ListCursor_SetIndex(((FielderMenu *)arg0)->obj2E78, 0);
         }
     }
     if (old != arg0->unk31A8 || arg0->unk31A0 == 0) {
@@ -1748,15 +1782,15 @@ extern "C" void FielderMenu_PressAccept(ECCFCObj *arg0) {
 
 /* Clears the currently held player or position selection. */
 void LineupPick_Clear(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, u8 *, 8) = 0;
+    ((LineupPick *)arg0)->unk4 = 0;
+    ((LineupPick *)arg0)->unk8 = 0;
 }
 
 /* Stores a picked-up column and row index for swapping. */
 void LineupPick_Set(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 0) = arg2;
-    M2C_FIELD(arg0, u8 *, 8) = 1;
+    ((LineupPick *)arg0)->unk4 = arg1;
+    ((LineupPick *)arg0)->unk0 = arg2;
+    ((LineupPick *)arg0)->unk8 = 1;
 }
 
 void ListCursor_SetIndex(void *, s32);
@@ -1770,7 +1804,7 @@ extern "C" void FielderMenu_PressCancel(ECCFCObj *arg0) {
     } else {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
         arg0->unk31A0 = 0;
-        ListCursor_SetIndex((u8 *)arg0 + 0x2E78, 0);
+        ListCursor_SetIndex(((FielderMenu *)arg0)->obj2E78, 0);
     }
     arg0->m58();
 }
@@ -1804,12 +1838,12 @@ extern "C" void FielderMenu_ClampStarterRow(ECCFCObj *arg0) {
 
 /* Checks whether the bench list is scrolled down and can scroll up. */
 s32 FielderMenu_CanScrollUp(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x3198) > 0;
+    return ((FielderMenu *)arg0)->unk3198 > 0;
 }
 
 /* Checks whether more bench players exist below the visible 10-row window. */
 s32 FielderMenu_CanScrollDown(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x3198) + 10 < M2C_FIELD(arg0, s32 *, 0x31B8);
+    return ((FielderMenu *)arg0)->unk3198 + 10 < ((FielderMenu *)arg0)->unk31B8;
 }
 
 #pragma cplusplus on
@@ -1974,15 +2008,15 @@ extern "C" void FielderMenu_UpdateScroll(void *arg) {
         virtual void v28() = 0; virtual s32 v2C() = 0;
     };
     f32 v[2] __attribute__((aligned(16)));
-    if (((SubEF49C *)((u8 *)arg0 + 0x31D0))->v1C() != 0) {
-        ((SubEF49C *)((u8 *)arg0 + 0x31D0))->v28();
+    if (((SubEF49C *)(((FielderMenu *)arg0)->obj31D0))->v1C() != 0) {
+        ((SubEF49C *)(((FielderMenu *)arg0)->obj31D0))->v28();
         arg0->m74();
     }
-    if (((SubEF49C *)((u8 *)arg0 + 0x31D0))->v2C() != 0 && LineupPick_GetColumn((int *)arg0->unk31BC) == 2) {
-        Pane_GetWorldPos(v, PlayerRow_GetPlate(((SubEF49C *)((u8 *)arg0 + 0x2E40))->v14(LineupPick_GetIndex((int *)arg0->unk31BC))));
-        Pane_SetPosXY(((SubEF49C *)((u8 *)arg0 + 0x2E5C))->v14(1), v[0], v[1]);
+    if (((SubEF49C *)(((FielderMenu *)arg0)->obj31D0))->v2C() != 0 && LineupPick_GetColumn((int *)arg0->unk31BC) == 2) {
+        Pane_GetWorldPos(v, PlayerRow_GetPlate(((SubEF49C *)(((FielderMenu *)arg0)->obj2E40))->v14(LineupPick_GetIndex((int *)arg0->unk31BC))));
+        Pane_SetPosXY(((SubEF49C *)(((FielderMenu *)arg0)->obj2E5C))->v14(1), v[0], v[1]);
     }
-    ((SubEF49C *)((u8 *)arg0 + 0x31D0))->v2C();
+    ((SubEF49C *)(((FielderMenu *)arg0)->obj31D0))->v2C();
 }
 #pragma cplusplus reset
 #pragma dont_inline reset
@@ -2022,7 +2056,7 @@ extern "C" void *LinkedListNode_GetValuePtr(void *arg0) {
 }
 /* Gets the number of nodes in a doubly linked list. */
 extern "C" int LinkedList_GetCount(void *arg0) {
-    return *(int *)((char *)arg0 + 0x14);
+    return ((LinkedList *)arg0)->unk14;
 }
 #pragma cplusplus reset
 

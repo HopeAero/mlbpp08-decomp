@@ -27,9 +27,21 @@ typedef struct PitchingPracticePanel {
     /* 048 */ s32 unk48;
     /* 04C */ s32 unk4C;
     /* 050 */ s32 unk50;
-    u8 pad54[0x10C];
+    /* 0054 */ u8 pad54[0xC];
+    /* 0060 */ u8 obj60[0x100];
     /* 160 */ s32 unk160;
-    u8 pad164[0x6CC];
+    /* 0164 */ u8 pad164[0xC];
+    /* 0170 */ u8 obj170[0x100];
+    /* 0270 */ u8 obj270[0x110];
+    /* 0380 */ u8 obj380[0x110];
+    /* 0490 */ u8 obj490[0x100];
+    /* 0590 */ u8 obj590[0x100];
+    /* 0690 */ u8 obj690[0x24];
+    /* 06B4 */ u8 obj6B4[0x2C];
+    /* 06E0 */ u8 obj6E0[0x100];
+    /* 07E0 */ u8 obj7E0[0x24];
+    /* 0804 */ u8 obj804[0x4];
+    /* 0808 */ u8 pad808[0x28];
 } PitchingPracticePanel;
 extern void Node3D_SetUniformScale(void *, f32);
 extern void Node3D_SetChanged(void *, s32);
@@ -223,24 +235,24 @@ void *PitchingPracticePanel_Create(PitchingPracticePanel *self, void *a, void *b
     *(u32 **)((u8 *)self) = ((u32 *)lbl_1_data_9C34);
     self->unk38 = a;
     self->unk3C = b;
-    *(s32 *)((u8 *)self + 0x40) = 0;
+    *(s32 *)((u8 *)&((PitchingPracticePanel *)self)->pitchName) = 0;
     self->unk44 = 0;
-    Picture_Create((u8 *)self + 0x60);
+    Picture_Create(((PitchingPracticePanel *)self)->obj60);
     self->unk160 = 0;
-    Picture_Create((u8 *)self + 0x170);
-    ModelNode_Init((u8 *)self + 0x270);
-    ModelNode_Init((u8 *)self + 0x380);
-    Picture_Create((u8 *)self + 0x490);
-    Picture_Create((u8 *)self + 0x590);
-    Picture_Create((u8 *)self + 0x6E0);
+    Picture_Create(((PitchingPracticePanel *)self)->obj170);
+    ModelNode_Init(((PitchingPracticePanel *)self)->obj270);
+    ModelNode_Init(((PitchingPracticePanel *)self)->obj380);
+    Picture_Create(((PitchingPracticePanel *)self)->obj490);
+    Picture_Create(((PitchingPracticePanel *)self)->obj590);
+    Picture_Create(((PitchingPracticePanel *)self)->obj6E0);
     self->unk48 = 0;
     self->unk4C = 0;
     self->unk50 = 0;
     for (i = 0; i < 9; i++) {
-        ((f32 *)((u8 *)self + 0x690))[i] = 0.0f;
-        ((f32 *)((u8 *)self + 0x6B4))[i] = 0.0f;
-        ((f32 *)((u8 *)self + 0x7E0))[i] = 0.0f;
-        ((f32 *)((u8 *)self + 0x804))[i] = 0.0f;
+        ((f32 *)(((PitchingPracticePanel *)self)->obj690))[i] = 0.0f;
+        ((f32 *)(((PitchingPracticePanel *)self)->obj6B4))[i] = 0.0f;
+        ((f32 *)(((PitchingPracticePanel *)self)->obj7E0))[i] = 0.0f;
+        ((f32 *)(((PitchingPracticePanel *)self)->obj804))[i] = 0.0f;
     }
     PitchingPracticePanel_Build(self);
     return ((u8 *)self);
@@ -251,13 +263,13 @@ void *PitchingPracticePanel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u32 *)lbl_1_data_9C34);
         PitchingPracticePanel_FreeParts(arg0);
-        Picture_Destroy((char *)arg0 + 0x6E0, -1);
-        Picture_Destroy((char *)arg0 + 0x590, -1);
-        Picture_Destroy((char *)arg0 + 0x490, -1);
-        ModelNode_Destroy((char *)arg0 + 0x380, -1);
-        ModelNode_Destroy((char *)arg0 + 0x270, -1);
-        Picture_Destroy((char *)arg0 + 0x170, -1);
-        Picture_Destroy((char *)arg0 + 0x60, -1);
+        Picture_Destroy(((PitchingPracticePanel *)arg0)->obj6E0, -1);
+        Picture_Destroy(((PitchingPracticePanel *)arg0)->obj590, -1);
+        Picture_Destroy(((PitchingPracticePanel *)arg0)->obj490, -1);
+        ModelNode_Destroy(((PitchingPracticePanel *)arg0)->obj380, -1);
+        ModelNode_Destroy(((PitchingPracticePanel *)arg0)->obj270, -1);
+        Picture_Destroy(((PitchingPracticePanel *)arg0)->obj170, -1);
+        Picture_Destroy(((PitchingPracticePanel *)arg0)->obj60, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -453,15 +465,15 @@ extern "C" void PitchingPracticePanel_FreeParts(void *a0) {
     char *q;
     s32 i;
     char *arg0 = (char *)a0;
-    p = *(VCallObj89274 **)(arg0 + 0x40);
+    p = ((VCallObj89274 *)((PitchingPracticePanel *)arg0)->pitchName);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        *(void **)(arg0 + 0x40) = 0;
+        ((PitchingPracticePanel *)arg0)->pitchName = 0;
     }
-    p = *(VCallObj89274 **)(arg0 + 0x44);
+    p = *(VCallObj89274 **)((u8 *)&((PitchingPracticePanel *)arg0)->unk44);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        *(void **)(arg0 + 0x44) = 0;
+        *(void **)((u8 *)&((PitchingPracticePanel *)arg0)->unk44) = 0;
     }
     q = arg0;
     for (i = 0; i < 3; i++) {
@@ -472,10 +484,10 @@ extern "C" void PitchingPracticePanel_FreeParts(void *a0) {
         }
         q += 4;
     }
-    p = *(VCallObj89274 **)(arg0 + 0x160);
+    p = *(VCallObj89274 **)((u8 *)&((PitchingPracticePanel *)arg0)->unk160);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        *(void **)(arg0 + 0x160) = 0;
+        *(void **)((u8 *)&((PitchingPracticePanel *)arg0)->unk160) = 0;
     }
 }
 #pragma cplusplus reset

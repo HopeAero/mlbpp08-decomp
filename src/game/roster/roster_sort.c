@@ -1699,6 +1699,15 @@ int fn_1_81B84(void *arg0, void *arg1) {
 
 extern void *lbl_1_data_8ECC[];
 void *RosterRowBlock_Create(void *);
+typedef struct RosterRowList {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ u8 obj10[0x4];
+    /* 0014 */ void *unk14;
+    /* 0018 */ void *unk18;
+} RosterRowList;
 /* Leaves a list of players with its first block and nothing in it. */
 void *RosterRowList_Init(void *arg0) {
     u32 *fields = (u32 *)arg0;
@@ -1706,7 +1715,7 @@ void *RosterRowList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    RosterRowBlock_Create((char *)arg0 + 0x10);
+    RosterRowBlock_Create(((RosterRowList *)arg0)->obj10);
     return arg0;
 }
 #pragma use_lmw_stmw on
@@ -1722,9 +1731,9 @@ void *RosterRowList_Free(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_8ECC);
         RosterRowList_Clear(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        RosterRowBlock_Destroy((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((RosterRowList *)arg0)->unk18) + 4) = 0;
+        *(int *)((u8 *)&((RosterRowList *)arg0)->unk18) = 0;
+        RosterRowBlock_Destroy(((RosterRowList *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -1732,10 +1741,10 @@ void *RosterRowList_Free(void *arg0, int arg1) {
 
 /* Adds a row to the end of a list of players. */
 int RosterRowList_Add(void *arg0) {
-    ((void (*)(void *))RosterRow_Copy)((char *)*(void **)((char *)arg0 + 0x18) + *(s32 *)((char *)arg0 + 0xc) * 0x4c + 12);
-    *(s32 *)((char *)arg0 + 4) += 1;
-    *(s32 *)((char *)arg0 + 0xc) += 1;
-    if (*(s32 *)((char *)arg0 + 0xc) >= 0x220) {
+    ((void (*)(void *))RosterRow_Copy)((char *)((RosterRowList *)arg0)->unk18 + ((RosterRowList *)arg0)->unkC * 0x4c + 12);
+    ((RosterRowList *)arg0)->unk4 += 1;
+    ((RosterRowList *)arg0)->unkC += 1;
+    if (((RosterRowList *)arg0)->unkC >= 0x220) {
         RosterRowList_AddBlock(arg0);
     }
     return 1;
@@ -1749,17 +1758,17 @@ void *fn_1_81CC4(void *arg0, u32 idx) {
 /* Empties a list of rows of players. */
 extern "C" int RosterRowList_Clear(void *arg0) {
     Unk81CC8Cls *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(Unk81CC8Cls **)((char *)arg0 + 0x14);
+    *(s32 *)(((char *)((RosterRowList *)arg0)->unk18) + 4) = 0;
+    *(s32 *)((u8 *)&((RosterRowList *)arg0)->unk18) = 0;
+    p = ((Unk81CC8Cls *)((RosterRowList *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((RosterRowList *)arg0)->unk18 = ((RosterRowList *)arg0)->obj10;
+    ((RosterRowList *)arg0)->unk14 = ((RosterRowList *)arg0)->obj10;
+    ((RosterRowList *)arg0)->unk4 = 0;
+    ((RosterRowList *)arg0)->unk8 = 1;
+    ((RosterRowList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -1773,12 +1782,12 @@ int RosterRowList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)node + 8) = ((RosterRowList *)arg0)->unk18;
+    *(void **)((char *)node + 4) = ((RosterRowList *)arg0)->obj10;
+    *(void **)((char *)((RosterRowList *)arg0)->unk18 + 4) = node;
+    ((RosterRowList *)arg0)->unk18 = node;
+    ((RosterRowList *)arg0)->unk8 += 1;
+    ((RosterRowList *)arg0)->unkC = 0;
     return 1;
 }
 

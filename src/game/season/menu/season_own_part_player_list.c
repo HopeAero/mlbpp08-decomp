@@ -14,9 +14,13 @@
 
 /* Season Own Part Player List: 0x9E0 bytes. */
 typedef struct SeasonOwnPartPlayerList {
-    u8 pad0[0x8BC];
+    /* 0000 */ u8 pad0[0x8B0];
+    /* 08B0 */ u8 obj8B0[0xC];
     /* 8BC */ s32 unk8BC;
-    u8 pad8C0[0x110];
+    /* 08C0 */ u8 obj8C0[0x58];
+    /* 0918 */ u8 obj918[0x4];
+    /* 091C */ u8 obj91C[0xB0];
+    /* 09CC */ u8 obj9CC[0x4];
     /* 9D0 */ void *unk9D0;
     u8 pad9D4[0xC];
 } SeasonOwnPartPlayerList;
@@ -383,20 +387,20 @@ void *SeasonOwnPartPlayerList_Create(void *arg0)
 {
     ScrollList_Create(arg0, 0);
     *(void **)arg0 = ((u8 *)lbl_1_data_162CA0);
-    *(s32 *)((u8 *)arg0 + 0x8BC) = 1;
-    WindowHolder_Init((u8 *)arg0 + 0x918, 0);
-    __construct_array((u8 *)arg0 + 0x91C, PlayerRowCellHolder_InitNull, PlayerRowCellHolder_Destroy, 4, 0x2C);
-    CursorFrameHolder_Init((u8 *)arg0 + 0x9CC, 0);
-    memset((u8 *)arg0 + 0x8C0, 0, 0x58);
+    ((SeasonOwnPartPlayerList *)arg0)->unk8BC = 1;
+    WindowHolder_Init(((SeasonOwnPartPlayerList *)arg0)->obj918, 0);
+    __construct_array(((SeasonOwnPartPlayerList *)arg0)->obj91C, PlayerRowCellHolder_InitNull, PlayerRowCellHolder_Destroy, 4, 0x2C);
+    CursorFrameHolder_Init(((SeasonOwnPartPlayerList *)arg0)->obj9CC, 0);
+    memset(((SeasonOwnPartPlayerList *)arg0)->obj8C0, 0, 0x58);
     return arg0;
 }
 
 void *SeasonOwnPartPlayerList_Destroy(void *arg0, s32 arg1)
 {
     if (arg0 != 0) {
-        CursorFrameHolder_Destroy((u8 *)arg0 + 0x9CC, -1);
-        __destroy_arr((u8 *)arg0 + 0x91C, PlayerRowCellHolder_Destroy, 4, 0x2C);
-        WindowHolder_Destroy((u8 *)arg0 + 0x918, -1);
+        CursorFrameHolder_Destroy(((SeasonOwnPartPlayerList *)arg0)->obj9CC, -1);
+        __destroy_arr(((SeasonOwnPartPlayerList *)arg0)->obj91C, PlayerRowCellHolder_Destroy, 4, 0x2C);
+        WindowHolder_Destroy(((SeasonOwnPartPlayerList *)arg0)->obj918, -1);
         ScrollList_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -427,7 +431,7 @@ void SeasonOwnPartPlayerList_SetStep(void *arg0, int arg1) {
 }
 
 void SeasonOwnPartPlayerList_InstallStepMethod(void *__restrict arg0, s32 *__restrict arg1) {
-    s32 *__restrict dst = (s32 *)((u8 *)arg0 + 0x8B0);
+    s32 *__restrict dst = (s32 *)(((SeasonOwnPartPlayerList *)arg0)->obj8B0);
     dst[0] = arg1[0];
     dst[1] = arg1[1];
     dst[2] = arg1[2];
@@ -441,7 +445,7 @@ void fn_1_6CF5FC(void *arg0) {
 void SeasonOwnPartPlayerList_UpdatePlayerCard(u8 *arg0) {
     void *ScrollListBase_GetIndex(void *);
     u16 v;
-    if (Node_IsVisible(CursorFrameHolder_Access(arg0 + 0x9CC)) == 0 || CursorFrame_IsBlinking((u8 *)((s32)CursorFrameHolder_Access(arg0 + 0x9CC))) == 0) {
+    if (Node_IsVisible(CursorFrameHolder_Access(((SeasonOwnPartPlayerList *)arg0)->obj9CC)) == 0 || CursorFrame_IsBlinking((u8 *)((s32)CursorFrameHolder_Access(arg0 + 0x9CC))) == 0) {
         return;
     }
     if (((struct VObj6CF604 *)arg0)->vf3C() != 0) {
@@ -469,7 +473,7 @@ void SeasonOwnPartPlayerList_SetPlayers(SeasonOwnPartPlayerList *self, u16 *arg1
     s32 v;
     u16 *src = arg1;
     u8 *q = ((u8 *)self);
-    u8 *p = (u8 *)self + 0x91C;
+    u8 *p = ((SeasonOwnPartPlayerList *)self)->obj91C;
     s32 i;
     s32 n = arg2;
     for (i = 0; i < n; i++) {
@@ -518,13 +522,13 @@ extern "C" void SeasonOwnPartPlayerList_Build(S6CF798 *self) {
     F6CF798 a;
     F6CF798 b;
     ScrollList_Build(self);
-    WindowHolder_Set((u8 *)self + 0x918, Window_New(ScrollListBase_GetBackNode(self)));
-    Pane_SetRoot(WindowHolder_Access((u8 *)self + 0x918), 0);
-    Window_SetImmediateDraw(WindowHolder_Access((u8 *)self + 0x918), 0);
-    Window_AddPanelByPair(WindowHolder_Access((u8 *)self + 0x918), FILE_season_turn, lbl_1_data_162C78, 0, 0);
-    Window_AddPanelByPair(WindowHolder_Access((u8 *)self + 0x918), FILE_season_turn, lbl_1_data_162C80, 1, 0);
-    Window_AddPictureArray(WindowHolder_Access((u8 *)self + 0x918), FILE_season_turn, lbl_1_data_162C70, 1, 0, 0);
-    Window_FlushBatch(WindowHolder_Access((u8 *)self + 0x918));
+    WindowHolder_Set(((SeasonOwnPartPlayerList *)self)->obj918, Window_New(ScrollListBase_GetBackNode(self)));
+    Pane_SetRoot(WindowHolder_Access(((SeasonOwnPartPlayerList *)self)->obj918), 0);
+    Window_SetImmediateDraw(WindowHolder_Access(((SeasonOwnPartPlayerList *)self)->obj918), 0);
+    Window_AddPanelByPair(WindowHolder_Access(((SeasonOwnPartPlayerList *)self)->obj918), FILE_season_turn, lbl_1_data_162C78, 0, 0);
+    Window_AddPanelByPair(WindowHolder_Access(((SeasonOwnPartPlayerList *)self)->obj918), FILE_season_turn, lbl_1_data_162C80, 1, 0);
+    Window_AddPictureArray(WindowHolder_Access(((SeasonOwnPartPlayerList *)self)->obj918), FILE_season_turn, lbl_1_data_162C70, 1, 0, 0);
+    Window_FlushBatch(WindowHolder_Access(((SeasonOwnPartPlayerList *)self)->obj918));
     for (i = 0; i < 0x2c; i++) {
         SeasonLayout_GetGridCellPosition(&v, FILE_season_turn, lbl_1_data_162C90, i, 3);
         PlayerRowCellHolder_Set(self->m91c[i], SeasonRosterNameRow_New(ScrollListBase_GetContentNode(self), 1));

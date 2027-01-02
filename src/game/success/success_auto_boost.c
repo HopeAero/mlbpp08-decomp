@@ -3277,6 +3277,11 @@ static inline s32 Chk206D1C(s32 a, s32 max, s32 n) {
     }
     return 0;
 }
+typedef struct SuccessAutoBoost {
+    /* 0000 */ u8 pad0[0x41];
+    /* 0041 */ s8 unk41;
+    /* 0042 */ s8 unk42;
+} SuccessAutoBoost;
 /* Chooses which breaking ball to improve or whether to learn a new one. */
 s32 SuccessAutoBoost_PickBreakingBall(u8 *self_) {
     s32 r;
@@ -3288,17 +3293,17 @@ s32 SuccessAutoBoost_PickBreakingBall(u8 *self_) {
     s32 j;
     p = self_;
     flag = 0;
-    if (*(s8 *)(p + 0x41) == 0) {
+    if (((SuccessAutoBoost *)p)->unk41 == 0) {
         flag = 1;
         r = SuccessAutoBoost_PickNewPitch(p);
-    } else if (*(s8 *)(p + 0x41) == 1) {
+    } else if (((SuccessAutoBoost *)p)->unk41 == 1) {
         if (Less206D1C(p)) {
             flag = 1;
             r = SuccessAutoBoost_PickNewPitch(p);
         } else {
             r = ((s32 (*)(void *, s32))SuccessAutoBoost_GetPitch)(p, 1);
         }
-    } else if (*(s8 *)(p + 0x41) == 2) {
+    } else if (((SuccessAutoBoost *)p)->unk41 == 2) {
         if (Chk2_206D1C(p)) {
             flag = 1;
             r = SuccessAutoBoost_PickNewPitch(p);
@@ -3310,20 +3315,20 @@ s32 SuccessAutoBoost_PickBreakingBall(u8 *self_) {
             }
         }
     } else {
-        r = *(s8 *)(p + 0x42) / *(s8 *)(p + 0x41) * 6;
+        r = ((SuccessAutoBoost *)p)->unk42 / ((SuccessAutoBoost *)p)->unk41 * 6;
         if (r < 1) {
             r = 1;
         }
-        if (Chk206D1C(*(s8 *)(p + 0x42), *(s8 *)(p + 0x41) * 7, r)) {
+        if (Chk206D1C(((SuccessAutoBoost *)p)->unk42, ((SuccessAutoBoost *)p)->unk41 * 7, r)) {
             flag = 1;
             r = SuccessAutoBoost_PickNewPitch(p);
         } else {
-            i = Rand_Range(*(s8 *)(p + 0x41) - 1);
+            i = Rand_Range(((SuccessAutoBoost *)p)->unk41 - 1);
             r = ((s32 (*)(void *, s32))SuccessAutoBoost_GetPitch)(p, i + 1);
             if (r == 0) {
-                for (j = 0; j < *(s8 *)(p + 0x41) - 1; j++) {
+                for (j = 0; j < ((SuccessAutoBoost *)p)->unk41 - 1; j++) {
                     i++;
-                    i %= *(s8 *)(p + 0x41);
+                    i %= ((SuccessAutoBoost *)p)->unk41;
                     r = ((s32 (*)(void *, s32))SuccessAutoBoost_GetPitch)(p, i + 1);
                     if (r != 0) {
                         break;

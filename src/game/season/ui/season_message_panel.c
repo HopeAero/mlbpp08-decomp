@@ -247,18 +247,28 @@ static inline BOOL List576CD8_IsEnd(List576CD8 *list, u32 i) {
 extern void *lbl_1_data_14B0F4[];
 #pragma dont_inline on
 
+typedef struct SeasonMessagePanel {
+    /* 0000 */ u8 pad0[0xE8];
+    /* 00E8 */ u8 objE8[0x4];
+    /* 00EC */ u8 objEC[0x4];
+    /* 00F0 */ u8 objF0[0x4];
+    /* 00F4 */ u8 objF4[0x4];
+    /* 00F8 */ u8 objF8[0x4];
+    /* 00FC */ s32 unkFC;
+    /* 0100 */ u8 obj100[0x4];
+} SeasonMessagePanel;
 /* Prepares the sliding message panel. */
 void *SeasonMessagePanel_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_14B130);
     *(W578 *)((u8 *)arg0 + 0xDC) = (*(W578 *)lbl_1_data_14B0F4);
-    NodeHolder_Init((u8 *)arg0 + 0xE8, 0);
-    fn_1_D8974((int *)((u8 *)arg0 + 0xEC), 0);
-    WindowHolder_Init((u8 *)arg0 + 0xF0, 0);
-    SeasonMessagePanel_InitPromptHolder((int *)((u8 *)arg0 + 0xF4), 0);
-    SeasonMessagePanel_InitDetailHolder((int *)((u8 *)arg0 + 0xF8), 0);
-    *(s32 *)((u8 *)arg0 + 0xFC) = 0;
-    Math_ClearVec4((u8 *)arg0 + 0x100);
+    NodeHolder_Init(((SeasonMessagePanel *)arg0)->objE8, 0);
+    fn_1_D8974((int *)(((SeasonMessagePanel *)arg0)->objEC), 0);
+    WindowHolder_Init(((SeasonMessagePanel *)arg0)->objF0, 0);
+    SeasonMessagePanel_InitPromptHolder((int *)(((SeasonMessagePanel *)arg0)->objF4), 0);
+    SeasonMessagePanel_InitDetailHolder((int *)(((SeasonMessagePanel *)arg0)->objF8), 0);
+    ((SeasonMessagePanel *)arg0)->unkFC = 0;
+    Math_ClearVec4(((SeasonMessagePanel *)arg0)->obj100);
     return arg0;
 }
 #pragma dont_inline reset
@@ -266,11 +276,11 @@ void *SeasonMessagePanel_Create(void *arg0) {
 /* Cleans up the sliding message panel. */
 void *SeasonMessagePanel_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
-        SeasonMessagePanel_DestroyDetailHolder(arg0 + 0xF8, -1);
-        SeasonMessagePanel_DestroyPromptHolder(arg0 + 0xF4, -1);
-        WindowHolder_Destroy(arg0 + 0xF0, -1);
-        fn_1_D89B4(arg0 + 0xEC, -1);
-        Memory_DestroyHolder(arg0 + 0xE8, -1);
+        SeasonMessagePanel_DestroyDetailHolder(((SeasonMessagePanel *)arg0)->objF8, -1);
+        SeasonMessagePanel_DestroyPromptHolder(((SeasonMessagePanel *)arg0)->objF4, -1);
+        WindowHolder_Destroy(((SeasonMessagePanel *)arg0)->objF0, -1);
+        fn_1_D89B4(((SeasonMessagePanel *)arg0)->objEC, -1);
+        Memory_DestroyHolder(((SeasonMessagePanel *)arg0)->objE8, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -376,15 +386,15 @@ extern "C" void SeasonMessagePanel_UpdateIdle(void) {
 
 /* Finishes opening the message panel once the slide ends. */
 extern "C" void SeasonMessagePanel_FinishOpen(C578 *arg0) {
-    if (fn_1_D8A78((u8 *)arg0 + 0xec)->vf1c() != 0) {
+    if (fn_1_D8A78(((SeasonMessagePanel *)arg0)->objEC)->vf1c() != 0) {
         arg0->w = (*(W578 *)lbl_1_data_14B100);
     }
 }
 
 /* Hides the message panel after its closing slide. */
 extern "C" void SeasonMessagePanel_FinishClose(C578 *arg0) {
-    if (fn_1_D8A78((u8 *)arg0 + 0xec)->vf1c() != 0) {
-        NodeHolder_Access((u8 *)arg0 + 0xe8)->vf10(0);
+    if (fn_1_D8A78(((SeasonMessagePanel *)arg0)->objEC)->vf1c() != 0) {
+        NodeHolder_Access(((SeasonMessagePanel *)arg0)->objE8)->vf10(0);
         arg0->w = (*(W578 *)lbl_1_data_14B10C);
     }
 }
@@ -394,9 +404,9 @@ extern "C" void SeasonMessagePanel_FinishClose(C578 *arg0) {
 extern "C" void SeasonMessagePanel_StartOpen(u8 *arg0) {
     S578Rect r;
     S578Rect t;
-    NodeHolder_Access(arg0 + 0xe8)->vf10(1);
-    Pane_SetPos(NodeHolder_Access(arg0 + 0xe8), arg0 + 0x100);
-    fn_1_D8A78(arg0 + 0xec)->vf28();
+    NodeHolder_Access(((SeasonMessagePanel *)arg0)->objE8)->vf10(1);
+    Pane_SetPos(NodeHolder_Access(arg0 + 0xe8), ((SeasonMessagePanel *)arg0)->obj100);
+    fn_1_D8A78(((SeasonMessagePanel *)arg0)->objEC)->vf28();
     void *v = NodeHolder_Get(arg0 + 0xe8);
     fn_1_D8A78(arg0 + 0xec)->vf18(v);
     Vec_Scale(&t, arg0 + 0x100, (*(const f32 *)lbl_1_rodata_3A880));
@@ -410,12 +420,12 @@ extern "C" void SeasonMessagePanel_StartOpen(u8 *arg0) {
 /* Slides the message panel out of view. */
 extern "C" void SeasonMessagePanel_StartClose(u8 *arg0) {
     S578Rect r;
-    NodeHolder_Access(arg0 + 0xe8)->vf10(1);
+    NodeHolder_Access(((SeasonMessagePanel *)arg0)->objE8)->vf10(1);
     Pane_SetPosXY(NodeHolder_Access(arg0 + 0xe8), 0.0f, 0.0f);
-    fn_1_D8A78(arg0 + 0xec)->vf28();
+    fn_1_D8A78(((SeasonMessagePanel *)arg0)->objEC)->vf28();
     void *v = NodeHolder_Get(arg0 + 0xe8);
     fn_1_D8A78(arg0 + 0xec)->vf18(v);
-    r = *(S578Rect *)(arg0 + 0x100);
+    r = *(S578Rect *)(((SeasonMessagePanel *)arg0)->obj100);
     fn_1_D8A78(arg0 + 0xec)->vf0c(&r, 8);
     Sound_PlayEffect(Engine_GetSound(), 0x1010);
     *(W578 *)(arg0 + 0xdc) = (*(W578 *)lbl_1_data_14B124);
@@ -423,32 +433,32 @@ extern "C" void SeasonMessagePanel_StartClose(u8 *arg0) {
 
 /* Checks whether the message panel is still moving. */
 extern "C" void SeasonMessagePanel_IsMoving(u8 *arg0) {
-    ((V2C *)fn_1_D8A7C(arg0 + 0xEC))->vf2c();
+    ((V2C *)fn_1_D8A7C(((SeasonMessagePanel *)arg0)->objEC))->vf2c();
 }
 
 /* Changes the character of the message panel. */
 extern "C" void SeasonMessagePanel_SetCharacter(u8 *arg0, s32 arg1_) {
     void *arg1 = (void *)arg1_;
-    SeasonCharacter_SetKindAndFace(SeasonMessagePanel_GetCharacter(arg0 + 0xF4), arg1, 0);
+    SeasonCharacter_SetKindAndFace(SeasonMessagePanel_GetCharacter(((SeasonMessagePanel *)arg0)->objF4), arg1, 0);
 }
 
 /* Updates the selection in the message panel. */
 extern "C" void SeasonMessagePanel_SetCharacterFace(u8 *arg0, void *arg1) {
-    SeasonCharacter_SetFace(SeasonMessagePanel_GetCharacter(arg0 + 0xF4), (s32)arg1);
+    SeasonCharacter_SetFace(SeasonMessagePanel_GetCharacter(((SeasonMessagePanel *)arg0)->objF4), (s32)arg1);
 }
 
 /* Sets the text in the sliding message panel. */
 extern "C" void *SeasonMessagePanel_SetMessageText(u8 *arg0, void *arg1) {
-    return TextWindow_SetText(*(void **)(arg0 + 0xFC), arg1, 0x21, 0, 1);
+    return TextWindow_SetText(*(void **)((u8 *)&((SeasonMessagePanel *)arg0)->unkFC), arg1, 0x21, 0, 1);
 }
 
 /* Shows or hides the main season message panel child. */
 extern "C" void SeasonMessagePanel_SetChildVisibilityMode(u8 *arg0, int arg1) {
     if (arg1 == 0) {
-        NodeHolder_Access(arg0 + 0xE8)->vf10(1);
+        NodeHolder_Access(((SeasonMessagePanel *)arg0)->objE8)->vf10(1);
         Pane_SetPosXY(NodeHolder_Access(arg0 + 0xE8), 0.0f, 0.0f);
     } else if (arg1 == 1) {
-        NodeHolder_Access(arg0 + 0xE8)->vf10(0);
+        NodeHolder_Access(((SeasonMessagePanel *)arg0)->objE8)->vf10(0);
     }
 }
 #pragma cplusplus reset
@@ -529,15 +539,21 @@ extern void *NumberTextHolder_Destroy(void *, s32);
 extern void NumberTextHolder_Init(void *, s32);
 #pragma cplusplus on
 struct V5794F0 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); };
+typedef struct SeasonValueDisplay {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ u8 objDC[0x4];
+    /* 00E0 */ u8 objE0[0x4];
+    /* 00E4 */ u8 objE4[0x4];
+} SeasonValueDisplay;
 #pragma cplusplus reset
 extern void *lbl_1_data_14B1B8[];
 /* Prepares a display for a Season total. */
 O3A *SeasonValueDisplay_Create(O3A *arg0) {
     Pane_Create(arg0);
     arg0->vt = (u32 *)((u8 *)lbl_1_data_14B1B8);
-    NumberRollHolder_Init((s32 *)((u8 *)arg0 + 0xDC), 0);
-    NumberTextHolder_Init((u8 *)arg0 + 0xE0, 0);
-    WindowHolder_Init((u8 *)arg0 + 0xE4, 0);
+    NumberRollHolder_Init((s32 *)(((SeasonValueDisplay *)arg0)->objDC), 0);
+    NumberTextHolder_Init(((SeasonValueDisplay *)arg0)->objE0, 0);
+    WindowHolder_Init(((SeasonValueDisplay *)arg0)->objE4, 0);
     arg0->f_e8 = 0;
     return arg0;
 }
@@ -545,9 +561,9 @@ O3A *SeasonValueDisplay_Create(O3A *arg0) {
 /* Releases the display for a Season total. */
 u8 *SeasonValueDisplay_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
-        WindowHolder_Destroy(arg0 + 0xE4, -1);
-        NumberTextHolder_Destroy(arg0 + 0xE0, -1);
-        NumberRollHolder_Destroy(arg0 + 0xDC, -1);
+        WindowHolder_Destroy(((SeasonValueDisplay *)arg0)->objE4, -1);
+        NumberTextHolder_Destroy(((SeasonValueDisplay *)arg0)->objE0, -1);
+        NumberRollHolder_Destroy(((SeasonValueDisplay *)arg0)->objDC, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -585,13 +601,13 @@ extern "C" void *SeasonValueDisplay_New(void *arg0) {
 extern "C" void SeasonValueDisplay_Build(void *arg0) {
     u8 *p = (u8 *)arg0;
     Pane_SetRoot(arg0, 0);
-    WindowHolder_Set(p + 0xE4, Window_New(arg0));
+    WindowHolder_Set(((SeasonValueDisplay *)p)->objE4, Window_New(arg0));
     Pane_SetRoot(WindowHolder_Access(p + 0xE4), 0);
     Window_SetImmediateDraw(WindowHolder_Access(p + 0xE4), 0);
-    NumberTextHolder_Set(p + 0xE0, NumberText_Create(arg0, 2, 0x10));
+    NumberTextHolder_Set(((SeasonValueDisplay *)p)->objE0, NumberText_Create(arg0, 2, 0x10));
     Pane_SetRoot(NumberTextHolder_Access(p + 0xE0), 0);
     NumberText_SetAlign(NumberTextHolder_Access(p + 0xE0), 1);
-    NumberRollHolder_Set(p + 0xDC, MatchDisplayCounter_Create());
+    NumberRollHolder_Set(((SeasonValueDisplay *)p)->objDC, MatchDisplayCounter_Create());
     MatchDisplayCounter_SetNumberText(NumberRollHolder_Access(p + 0xDC), (void *)NumberTextHolder_Get(p + 0xE0));
     MatchDisplayCounter_SetColors(NumberRollHolder_Access(p + 0xDC), 4, 1);
     SeasonValueDisplay_SetTargetValue((O3A *)arg0, 0);
@@ -615,7 +631,7 @@ void SeasonValueDisplay_SetLabelAndPosition(O3A *arg0, s32 file, s32 arg2, s32 o
 
 /* Updates the total to the requested value. */
 void SeasonValueDisplay_SetTargetValue(O3A *arg0, void *arg1) {
-    MatchDisplayCounter_StartCount(NumberRollHolder_Access((u8 *)arg0 + 0xDC), arg0->f_e8, arg1, 1);
+    MatchDisplayCounter_StartCount(NumberRollHolder_Access(((SeasonValueDisplay *)arg0)->objDC), arg0->f_e8, arg1, 1);
     arg0->f_e8 = arg1;
 }
 
@@ -628,7 +644,7 @@ s32 SeasonValueDisplay_GetTargetValue(void *arg0) {
 /* Advances the animated total display. */
 extern "C" void SeasonValueDisplay_Update(void *arg0) {
     Pane_Draw(arg0);
-    ((V5794F0 *)NumberRollHolder_Access((u8 *)arg0 + 0xDC))->vf10();
+    ((V5794F0 *)NumberRollHolder_Access(((SeasonValueDisplay *)arg0)->objDC))->vf10();
 }
 #pragma cplusplus reset
 s32 MonthlyAwardsTabs_Destroy(s32 arg0, int arg1) {
@@ -680,13 +696,17 @@ void MonthlyAwardsPage_FillAwardWinners(void *, void *);
 void MonthlyAwardsTabs_Update(void) {
 }
 
+typedef struct MonthlyAwardsTabs {
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ void *unk38;
+} MonthlyAwardsTabs;
 #pragma cplusplus on
 /* Shows just the selected month’s awards panel. */
 extern "C" void MonthlyAwardsTabs_ShowMonth(void *arg0, int arg1) {
     u8 *p = (u8 *)arg0;
     s32 i;
     for (i = 0; i < 6; i++) {
-        (*(V578B **)(p + 0x38))->vf10(i == arg1);
+        (((V578B *)((MonthlyAwardsTabs *)p)->unk38))->vf10(i == arg1);
         p += 4;
     }
 }
@@ -695,10 +715,10 @@ extern "C" void MonthlyAwardsTabs_Release(void *arg0) {
     u8 *p = (u8 *)arg0;
     s32 i;
     for (i = 0; i < 6; i++) {
-        V578DtorObj *obj = *(V578DtorObj **)(p + 0x38);
+        V578DtorObj *obj = ((V578DtorObj *)((MonthlyAwardsTabs *)p)->unk38);
         if (obj != 0) {
             delete obj;
-            *(V578DtorObj **)(p + 0x38) = 0;
+            *(V578DtorObj **)((u8 *)&((MonthlyAwardsTabs *)p)->unk38) = 0;
         }
         p += 4;
     }
@@ -822,18 +842,25 @@ void SeasonMatchNumberGrid_Build(void *arg0) {
         p += 0x10;
     }
 }
+typedef struct MonthlyAwardsPage {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ void *unkDC;
+    /* 00E0 */ void *unkE0;
+    /* 00E4 */ void *unkE4;
+    /* 00E8 */ void *unkE8;
+} MonthlyAwardsPage;
 #pragma use_lmw_stmw reset
 /* Shows the month’s batting, pitching, rookie and reliever winners. */
 void MonthlyAwardsPage_FillAwardWinners(void *arg0, void *arg1) {
     u8 *p = (u8 *)arg0;
     s32 i = 0;
     for (; i < 2; i++) {
-        MonthlyAwardDisplay_ShowLeagueWinner(*(void **)(p + 0xDC), arg1, 1, i);
-        MonthlyAwardDisplay_ShowLeagueWinner(*(void **)(p + 0xE0), arg1, 0, i);
-        MonthlyAwardDisplay_ShowRookie(*(void **)(p + 0xE4), arg1, i);
+        MonthlyAwardDisplay_ShowLeagueWinner(((MonthlyAwardsPage *)p)->unkDC, arg1, 1, i);
+        MonthlyAwardDisplay_ShowLeagueWinner(((MonthlyAwardsPage *)p)->unkE0, arg1, 0, i);
+        MonthlyAwardDisplay_ShowRookie(((MonthlyAwardsPage *)p)->unkE4, arg1, i);
         p += 0x10;
     }
-    MonthlyAwardDisplay_ShowReliever(*(void **)((u8 *)arg0 + 0xE8), arg1, 2);
+    MonthlyAwardDisplay_ShowReliever(((MonthlyAwardsPage *)arg0)->unkE8, arg1, 2);
 }
 
 #pragma cplusplus on

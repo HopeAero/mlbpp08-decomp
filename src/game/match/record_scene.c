@@ -253,6 +253,21 @@ void RecordScene_Close(void) {
     }
 }
 
+typedef struct RecordScene {
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ s32 unk38;
+    /* 003C */ u8 pad3C[0x18];
+    /* 0054 */ void *unk54;
+    /* 0058 */ u8 pad58[0x18];
+    /* 0070 */ u8 obj70[0x1994];
+    /* 1A04 */ void *unk1A04;
+    /* 1A08 */ u8 pad1A08[0x8];
+    /* 1A10 */ u8 obj1A10[0x80];
+    /* 1A90 */ void *unk1A90;
+    /* 1A94 */ u8 pad1A94[0x48];
+    /* 1ADC */ void *unk1ADC;
+    /* 1AE0 */ u8 obj1AE0[0x4];
+} RecordScene;
 extern void FieldScene_RequestFiles(void *);
 extern void FileList_AddFile(void *, s32);
 extern void FieldScene_Release(void *);
@@ -266,20 +281,20 @@ extern "C" void RecordScene_Release(u8 *arg0) {
     FieldScene_Release(arg0);
     p = arg0;
     for (i = 0; i < 19; i++) {
-        void *o = *(void **)(p + 0x1A90);
+        void *o = ((RecordScene *)p)->unk1A90;
         if (o != 0) {
             SceneMan_Destroy(o, 1);
-            *(void **)(p + 0x1A90) = 0;
+            ((RecordScene *)p)->unk1A90 = 0;
         }
         p += 4;
     }
     {
-        Dtor52A7CC *o = *(Dtor52A7CC **)(arg0 + 0x1ADC);
+        Dtor52A7CC *o = ((Dtor52A7CC *)((RecordScene *)arg0)->unk1ADC);
         if (o != 0) {
             if (o != 0) {
                 o->vf08(1);
             }
-            *(Dtor52A7CC **)(arg0 + 0x1ADC) = 0;
+            *(Dtor52A7CC **)((u8 *)&((RecordScene *)arg0)->unk1ADC) = 0;
         }
     }
     gRecordScene[0] = 0;
@@ -290,8 +305,8 @@ extern "C" void RecordScene_Release(u8 *arg0) {
 
 void RecordScene_RequestFiles(u8 *arg0) {
     FieldScene_RequestFiles(arg0);
-    FileList_AddFile(*(void **)(arg0 + 0x1A04), FILE_demo_record);
-    FileList_SetLoading(*(void **)(arg0 + 0x1A04), 1);
+    FileList_AddFile(((RecordScene *)arg0)->unk1A04, FILE_demo_record);
+    FileList_SetLoading(((RecordScene *)arg0)->unk1A04, 1);
 }
 #pragma function_align 4
 typedef struct V4_52A8C0 { f32 x, y, z, w; } __attribute__((aligned(16))) V4_52A8C0;
@@ -511,18 +526,18 @@ extern void SceneMan_Update(void *);
 void RecordScene_Update(u8 *arg0) {
     s32 i;
     void *p;
-    if (*(s32 *)(arg0 + 0x38) == 5) {
+    if (((RecordScene *)arg0)->unk38 == 5) {
         FieldScene_Update();
-        if (RecordedCamera_Advance(arg0 + 0x1A10) == 0) {
+        if (RecordedCamera_Advance(((RecordScene *)arg0)->obj1A10) == 0) {
             Fade_CoverWith(10, 0, 0, 0);
-            *(s32 *)(arg0 + 0x38) = 6;
+            ((RecordScene *)arg0)->unk38 = 6;
         } else {
-            RecordedCamera_Apply(arg0 + 0x1A10, Scene_GetCamera(*(void **)(arg0 + 0x54), 0));
+            RecordedCamera_Apply(arg0 + 0x1A10, Scene_GetCamera(((RecordScene *)arg0)->unk54, 0));
             p = gStadium;
-            CameraDirector_UseCamera(p, Scene_GetCamera(*(void **)(arg0 + 0x54), 0));
-            Camera_SaveProjection(Scene_GetCamera(*(void **)(arg0 + 0x54), 0));
+            CameraDirector_UseCamera(p, Scene_GetCamera(((RecordScene *)arg0)->unk54, 0));
+            Camera_SaveProjection(Scene_GetCamera(((RecordScene *)arg0)->unk54, 0));
             for (i = 0; i < 19; i++) {
-                SceneMan_Update(*(void **)(arg0 + 0x1A90));
+                SceneMan_Update(((RecordScene *)arg0)->unk1A90);
                 arg0 += 4;
             }
         }
@@ -531,10 +546,10 @@ void RecordScene_Update(u8 *arg0) {
 
 u8 *RecordScene_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
-        BenchPlayers_Destroy(arg0 + 0x1AE0, -1);
-        RecordedCamera_Destroy(arg0 + 0x1A10, -1);
+        BenchPlayers_Destroy(((RecordScene *)arg0)->obj1AE0, -1);
+        RecordedCamera_Destroy(((RecordScene *)arg0)->obj1A10, -1);
         if (arg0 != 0) {
-            ModelSet_Destroy(arg0 + 0x70, -1);
+            ModelSet_Destroy(((RecordScene *)arg0)->obj70, -1);
             UpdateTask_Destroy(arg0, 0);
         }
         if (arg1 > 0) Memory_Delete(arg0);

@@ -308,15 +308,24 @@ extern u8 *MessageQueue_GetDetails();
 extern void WindowHolder_Init(void *, s32);
 extern void *lbl_1_data_153BE0[];
 
+typedef struct TradePanel {
+    /* 0000 */ u8 pad0[0x19C];
+    /* 019C */ u8 obj19C[0x18];
+    /* 01B4 */ u8 obj1B4[0x18];
+    /* 01CC */ u8 obj1CC[0x4];
+    /* 01D0 */ u8 obj1D0[0x8];
+    /* 01D8 */ u8 obj1D8[0x8];
+    /* 01E0 */ u8 obj1E0[0x4];
+} TradePanel;
 void *TradePanel_Create(void *arg0, void *arg1, void *arg2) {
     EventPanel_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_153BE0);
-    __construct_array((u8 *)arg0 + 0x19C, PlayerRowHolder_InitNull, PlayerRowHolder_Destroy, 4, 6);
-    __construct_array((u8 *)arg0 + 0x1B4, WindowHolder_InitNull, WindowHolder_Destroy, 4, 6);
-    WindowHolder_Init((u8 *)arg0 + 0x1CC, 0);
-    __construct_array((u8 *)arg0 + 0x1D0, NumberTextHolder_InitNull, NumberTextHolder_Destroy, 4, 2);
-    __construct_array((u8 *)arg0 + 0x1D8, SeasonTeamCellHolder_InitNull, SeasonTeamCellHolder_Destroy, 4, 2);
-    __construct_array((u8 *)arg0 + 0x1E0, TeamNameHolder_InitNull, TeamNameHolder_Destroy, 4, 2);
+    __construct_array(((TradePanel *)arg0)->obj19C, PlayerRowHolder_InitNull, PlayerRowHolder_Destroy, 4, 6);
+    __construct_array(((TradePanel *)arg0)->obj1B4, WindowHolder_InitNull, WindowHolder_Destroy, 4, 6);
+    WindowHolder_Init(((TradePanel *)arg0)->obj1CC, 0);
+    __construct_array(((TradePanel *)arg0)->obj1D0, NumberTextHolder_InitNull, NumberTextHolder_Destroy, 4, 2);
+    __construct_array(((TradePanel *)arg0)->obj1D8, SeasonTeamCellHolder_InitNull, SeasonTeamCellHolder_Destroy, 4, 2);
+    __construct_array(((TradePanel *)arg0)->obj1E0, TeamNameHolder_InitNull, TeamNameHolder_Destroy, 4, 2);
     return arg0;
 }
 
@@ -327,12 +336,12 @@ void TeamNameHolder_InitNull(int *arg0) {
 
 void *TradePanel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        __destroy_arr((u8 *)arg0 + 0x1E0, TeamNameHolder_Destroy, 4, 2);
-        __destroy_arr((u8 *)arg0 + 0x1D8, SeasonTeamCellHolder_Destroy, 4, 2);
-        __destroy_arr((u8 *)arg0 + 0x1D0, NumberTextHolder_Destroy, 4, 2);
-        WindowHolder_Destroy((u8 *)arg0 + 0x1CC, -1);
-        __destroy_arr((u8 *)arg0 + 0x1B4, WindowHolder_Destroy, 4, 6);
-        __destroy_arr((u8 *)arg0 + 0x19C, PlayerRowHolder_Destroy, 4, 6);
+        __destroy_arr(((TradePanel *)arg0)->obj1E0, TeamNameHolder_Destroy, 4, 2);
+        __destroy_arr(((TradePanel *)arg0)->obj1D8, SeasonTeamCellHolder_Destroy, 4, 2);
+        __destroy_arr(((TradePanel *)arg0)->obj1D0, NumberTextHolder_Destroy, 4, 2);
+        WindowHolder_Destroy(((TradePanel *)arg0)->obj1CC, -1);
+        __destroy_arr(((TradePanel *)arg0)->obj1B4, WindowHolder_Destroy, 4, 6);
+        __destroy_arr(((TradePanel *)arg0)->obj19C, PlayerRowHolder_Destroy, 4, 6);
         EventPanel_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }

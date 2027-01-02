@@ -249,16 +249,41 @@ void *MiiTeams_Create(void *arg0) {
     return p;
 }
 
+typedef struct MiiTeams {
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ s32 unk38;
+    /* 003C */ s32 unk3C;
+    /* 0040 */ u16 unk40;
+    /* 0042 */ u8 obj42[0x92];
+    /* 00D4 */ s32 unkD4;
+    /* 00D8 */ s32 unkD8;
+    /* 00DC */ u16 unkDC;
+    /* 00DE */ u8 padDE[0x96];
+    /* 0174 */ void *unk174;
+    /* 0178 */ void *unk178;
+    /* 017C */ void *unk17C;
+    /* 0180 */ u16 unk180;
+    /* 0182 */ u16 unk182;
+    /* 0184 */ u16 unk184;
+    /* 0186 */ u8 pad186[0x2];
+    /* 0188 */ s32 unk188;
+    /* 018C */ u16 unk18C;
+    /* 018E */ u16 unk18E;
+    /* 0190 */ u8 pad190[0x8];
+    /* 0198 */ s32 unk198;
+    /* 019C */ s32 unk19C;
+    /* 01A0 */ s32 unk1A0;
+} MiiTeams;
 /* Gets ready to build teams of Miis: both empty, and checks whether the console has any Mii. */
 s32 MiiTeams_Open(u8 *arg0) {
     void *h = Mii_GetManager();
     u16 i;
-    *(s32 *)(arg0 + 0x38) = 0;
-    *(s32 *)(arg0 + 0x3C) = 0;
-    *(u16 *)(arg0 + 0x40) = 0;
-    *(s32 *)(arg0 + 0xD4) = 0;
-    *(s32 *)(arg0 + 0xD8) = 0;
-    *(u16 *)(arg0 + 0xDC) = 0;
+    ((MiiTeams *)arg0)->unk38 = 0;
+    ((MiiTeams *)arg0)->unk3C = 0;
+    ((MiiTeams *)arg0)->unk40 = 0;
+    ((MiiTeams *)arg0)->unkD4 = 0;
+    ((MiiTeams *)arg0)->unkD8 = 0;
+    ((MiiTeams *)arg0)->unkDC = 0;
     arg0[0x171] = 0;
     for (i = 0; i < fn_1_DBBC0(h); i++) {
         if (Mii_IsInConsole(h, (void *)i) != 0) {
@@ -266,8 +291,8 @@ s32 MiiTeams_Open(u8 *arg0) {
             break;
         }
     }
-    *(s32 *)(arg0 + 0x198) = 1;
-    *(s32 *)(arg0 + 0x19C) = 0;
+    ((MiiTeams *)arg0)->unk198 = 1;
+    ((MiiTeams *)arg0)->unk19C = 0;
     arg0[0x170] = 1;
     return 1;
 }
@@ -279,8 +304,8 @@ s32 MiiTeams_IsOpen(u8 *arg0) {
 
 /* Stops using the builder of teams of Miis. */
 void MiiTeams_Close(u8 *arg0) {
-    *(s32 *)(arg0 + 0x198) = 0;
-    *(s32 *)(arg0 + 0x19C) = 0;
+    ((MiiTeams *)arg0)->unk198 = 0;
+    ((MiiTeams *)arg0)->unk19C = 0;
     arg0[0x170] = 0;
 }
 
@@ -404,25 +429,25 @@ int MiiTeams_GetSideState(u8 *arg0, int arg1) {
 
 /* Starts filling the teams that have a source of Miis chosen. */
 void MiiTeams_StartBuilding(void *arg0) {
-    if (*(s32 *)((u8 *)arg0 + 0x3c) != 0 || *(s32 *)((u8 *)arg0 + 0xd8) != 0) {
-        *(s32 *)((u8 *)arg0 + 0x198) = 2;
-        *(s32 *)((u8 *)arg0 + 0x19c) = 0;
+    if (((MiiTeams *)arg0)->unk3C != 0 || ((MiiTeams *)arg0)->unkD8 != 0) {
+        ((MiiTeams *)arg0)->unk198 = 2;
+        ((MiiTeams *)arg0)->unk19C = 0;
     }
 }
 
 /* Whether both teams of Miis are finished. */
 int MiiTeams_IsDone(void *arg0) {
-    return *(s32 *)((u8 *)arg0 + 0x198) == 0;
+    return ((MiiTeams *)arg0)->unk198 == 0;
 }
 
 /* Tells which Mii has a given place in a team. */
 u16 MiiTeams_GetMiiIndex(void *arg0, s32 arg1, s32 arg2) {
-    return ((u16 (*)[0x4E])((u8 *)arg0 + 0x42))[arg1][arg2];
+    return ((u16 (*)[0x4E])(((MiiTeams *)arg0)->obj42))[arg1][arg2];
 }
 
 /* Gives the Mii that has a given place in a team. */
 void MiiTeams_GetMii(u8 *arg0, s32 arg1, s32 arg2) {
-    Mii_GetSlot(Mii_GetManager(), ((u16 (*)[78])(arg0 + 0x42))[arg1][arg2]);
+    Mii_GetSlot(Mii_GetManager(), ((u16 (*)[78])(((MiiTeams *)arg0)->obj42))[arg1][arg2]);
 }
 
 /* Tells where the Mii of a given place in a team came from. */
@@ -465,17 +490,17 @@ void MiiTeams_RunStep(Unk159DC8 *arg0) {
 #pragma pool_data reset
 /* Gives back the memory of the lists of shuffled Miis. */
 void MiiTeams_Release(u8 *arg0) {
-    if (*(void **)(arg0 + 0x174) != 0) {
-        Memory_Free(*(void **)(arg0 + 0x174));
-        *(void **)(arg0 + 0x174) = 0;
+    if (((MiiTeams *)arg0)->unk174 != 0) {
+        Memory_Free(((MiiTeams *)arg0)->unk174);
+        ((MiiTeams *)arg0)->unk174 = 0;
     }
-    if (*(void **)(arg0 + 0x178) != 0) {
-        Memory_Free(*(void **)(arg0 + 0x178));
-        *(void **)(arg0 + 0x178) = 0;
+    if (((MiiTeams *)arg0)->unk178 != 0) {
+        Memory_Free(((MiiTeams *)arg0)->unk178);
+        ((MiiTeams *)arg0)->unk178 = 0;
     }
-    if (*(void **)(arg0 + 0x17C) != 0) {
-        Memory_Free(*(void **)(arg0 + 0x17C));
-        *(void **)(arg0 + 0x17C) = 0;
+    if (((MiiTeams *)arg0)->unk17C != 0) {
+        Memory_Free(((MiiTeams *)arg0)->unk17C);
+        ((MiiTeams *)arg0)->unk17C = 0;
     }
 }
 extern s32 Mii_IsConsoleFavorite(void *, u16);
@@ -608,8 +633,8 @@ extern s32 fn_1_DBB80(void *);
 void MiiTeams_WaitLibrary(u8 *arg0) {
     s32 i;
     if (fn_1_DBB80(Mii_GetManager())) {
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i += 1) {
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i += 1) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
     }
@@ -843,9 +868,9 @@ extern void MiiTeams_ShuffleConsoleMiis(u8 *, void *, void *, u16);
 /* If a team uses the Miis of the console, makes the two shuffled lists: favourites and the rest. */
 void MiiTeams_MakeConsoleLists(u8 *arg0) {
     s32 i;
-    if (*(s32 *)(arg0 + 0x3C) != 1 && *(s32 *)(arg0 + 0xD8) != 1) {
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) = 0x10;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+    if (((MiiTeams *)arg0)->unk3C != 1 && ((MiiTeams *)arg0)->unkD8 != 1) {
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) = 0x10;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
     } else {
@@ -853,11 +878,11 @@ void MiiTeams_MakeConsoleLists(u8 *arg0) {
         s32 size;
         n = fn_1_DBBC0(Mii_GetManager()) + 1;
         size = n * 2;
-        *(void **)(arg0 + 0x174) = Heap_Alloc(gMem2Heap, size, 0);
-        *(void **)(arg0 + 0x178) = Heap_Alloc(gMem2Heap, size, 0);
-        MiiTeams_ShuffleConsoleMiis(arg0, *(void **)(arg0 + 0x174), *(void **)(arg0 + 0x178), n);
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+        ((MiiTeams *)arg0)->unk174 = Heap_Alloc(gMem2Heap, size, 0);
+        ((MiiTeams *)arg0)->unk178 = Heap_Alloc(gMem2Heap, size, 0);
+        MiiTeams_ShuffleConsoleMiis(arg0, ((MiiTeams *)arg0)->unk174, ((MiiTeams *)arg0)->unk178, n);
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
     }
@@ -880,57 +905,57 @@ void MiiTeams_TakeFavorite(u8 *arg0) {
     s32 mode;
     u16 id;
     u16 next;
-    if ((*(s32 *)(arg0 + 0x3C) != 1 || *(u16 *)(arg0 + 0x40) >= 12) &&
-        (*(s32 *)(arg0 + 0xD8) != 1 || *(u16 *)(arg0 + 0xDC) >= 12)) {
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+    if ((((MiiTeams *)arg0)->unk3C != 1 || ((MiiTeams *)arg0)->unk40 >= 12) &&
+        (((MiiTeams *)arg0)->unkD8 != 1 || ((MiiTeams *)arg0)->unkDC >= 12)) {
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
         return;
     }
-    id = (*(u16 **)(arg0 + 0x174))[*(u16 *)(arg0 + 0x180)];
+    id = (((u16 *)((MiiTeams *)arg0)->unk174))[((MiiTeams *)arg0)->unk180];
     if (id == 0xFFFF) {
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
         return;
     }
-    *(u16 *)(arg0 + 0x180) += 1;
-    next = (*(u16 **)(arg0 + 0x174))[*(u16 *)(arg0 + 0x180)];
+    ((MiiTeams *)arg0)->unk180 += 1;
+    next = (((u16 *)((MiiTeams *)arg0)->unk174))[((MiiTeams *)arg0)->unk180];
     mode = 0;
-    if (*(s32 *)(arg0 + 0x3C) == 1 && *(s32 *)(arg0 + 0xD8) == 1) {
-        if (*(u16 *)(arg0 + 0x40) <= *(u16 *)(arg0 + 0xDC)) {
+    if (((MiiTeams *)arg0)->unk3C == 1 && ((MiiTeams *)arg0)->unkD8 == 1) {
+        if (((MiiTeams *)arg0)->unk40 <= ((MiiTeams *)arg0)->unkDC) {
             if (next == 0xFFFF && Random_GetBelow(2)) {
                 mode = 1;
             }
         } else {
             mode = 1;
         }
-    } else if (*(s32 *)(arg0 + 0xD8) == 1) {
+    } else if (((MiiTeams *)arg0)->unkD8 == 1) {
         mode = 1;
     }
-    *(s32 *)(arg0 + 0x188) = mode;
+    ((MiiTeams *)arg0)->unk188 = mode;
     switch (mode) {
     case 0:
-        *(u16 *)(arg0 + 0x18C) = *(u16 *)(arg0 + 0x40) + 2;
+        ((MiiTeams *)arg0)->unk18C = ((MiiTeams *)arg0)->unk40 + 2;
         break;
     case 1:
-        *(u16 *)(arg0 + 0x18C) = *(u16 *)(arg0 + 0xDC) + 14;
+        ((MiiTeams *)arg0)->unk18C = ((MiiTeams *)arg0)->unkDC + 14;
         break;
     }
-    *(u16 *)(arg0 + 0x18E) = id;
-    if (Mii_TakeFromConsole(Mii_GetManager(), (void *)id, *(u16 *)(arg0 + 0x18C))) {
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+    ((MiiTeams *)arg0)->unk18E = id;
+    if (Mii_TakeFromConsole(Mii_GetManager(), (void *)id, ((MiiTeams *)arg0)->unk18C)) {
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
     }
@@ -969,57 +994,57 @@ void MiiTeams_TakeOther(u8 *arg0) {
     s32 mode;
     u16 id;
     u16 next;
-    if ((*(s32 *)(arg0 + 0x3C) != 1 || *(u16 *)(arg0 + 0x40) >= 12) &&
-        (*(s32 *)(arg0 + 0xD8) != 1 || *(u16 *)(arg0 + 0xDC) >= 12)) {
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+    if ((((MiiTeams *)arg0)->unk3C != 1 || ((MiiTeams *)arg0)->unk40 >= 12) &&
+        (((MiiTeams *)arg0)->unkD8 != 1 || ((MiiTeams *)arg0)->unkDC >= 12)) {
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
         return;
     }
-    id = (*(u16 **)(arg0 + 0x178))[*(u16 *)(arg0 + 0x180)];
+    id = (((u16 *)((MiiTeams *)arg0)->unk178))[((MiiTeams *)arg0)->unk180];
     if (id == 0xFFFF) {
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
         return;
     }
-    *(u16 *)(arg0 + 0x180) += 1;
-    next = (*(u16 **)(arg0 + 0x178))[*(u16 *)(arg0 + 0x180)];
+    ((MiiTeams *)arg0)->unk180 += 1;
+    next = (((u16 *)((MiiTeams *)arg0)->unk178))[((MiiTeams *)arg0)->unk180];
     mode = 0;
-    if (*(s32 *)(arg0 + 0x3C) == 1 && *(s32 *)(arg0 + 0xD8) == 1) {
-        if (*(u16 *)(arg0 + 0x40) <= *(u16 *)(arg0 + 0xDC)) {
+    if (((MiiTeams *)arg0)->unk3C == 1 && ((MiiTeams *)arg0)->unkD8 == 1) {
+        if (((MiiTeams *)arg0)->unk40 <= ((MiiTeams *)arg0)->unkDC) {
             if (next == 0xFFFF && Random_GetBelow(2)) {
                 mode = 1;
             }
         } else {
             mode = 1;
         }
-    } else if (*(s32 *)(arg0 + 0xD8) == 1) {
+    } else if (((MiiTeams *)arg0)->unkD8 == 1) {
         mode = 1;
     }
-    *(s32 *)(arg0 + 0x188) = mode;
+    ((MiiTeams *)arg0)->unk188 = mode;
     switch (mode) {
     case 0:
-        *(u16 *)(arg0 + 0x18C) = *(u16 *)(arg0 + 0x40) + 2;
+        ((MiiTeams *)arg0)->unk18C = ((MiiTeams *)arg0)->unk40 + 2;
         break;
     case 1:
-        *(u16 *)(arg0 + 0x18C) = *(u16 *)(arg0 + 0xDC) + 14;
+        ((MiiTeams *)arg0)->unk18C = ((MiiTeams *)arg0)->unkDC + 14;
         break;
     }
-    *(u16 *)(arg0 + 0x18E) = id;
-    if (Mii_TakeFromConsole(Mii_GetManager(), (void *)id, *(u16 *)(arg0 + 0x18C))) {
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+    ((MiiTeams *)arg0)->unk18E = id;
+    if (Mii_TakeFromConsole(Mii_GetManager(), (void *)id, ((MiiTeams *)arg0)->unk18C)) {
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
     }
@@ -1046,16 +1071,16 @@ void MiiTeams_WaitOther(Fn15C04CS *arg0) {
 /* If both teams use the console and lack Miis, gets ready to repeat those of the other team. */
 void MiiTeams_BeginSharing(u8 *arg0) {
     s32 i;
-    if (*(s32 *)(arg0 + 0x3C) != 1 || *(s32 *)(arg0 + 0xD8) != 1) {
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) = 0xF;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+    if (((MiiTeams *)arg0)->unk3C != 1 || ((MiiTeams *)arg0)->unkD8 != 1) {
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) = 0xF;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
     } else {
-        *(u16 *)(arg0 + 0x182) = *(u16 *)(arg0 + 0x40);
-        *(u16 *)(arg0 + 0x184) = *(u16 *)(arg0 + 0xDC);
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+        ((MiiTeams *)arg0)->unk182 = ((MiiTeams *)arg0)->unk40;
+        ((MiiTeams *)arg0)->unk184 = ((MiiTeams *)arg0)->unkDC;
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
     }
@@ -1077,29 +1102,29 @@ void MiiTeams_FillFirstFromSecond(u8 *arg0) {
     s32 i;
     u16 id;
     if (p->side[0].count >= 12) {
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
-        }
-        return;
-    }
-    if (*(u16 *)(arg0 + 0x180) >= *(u16 *)(arg0 + 0x184)) {
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
-        }
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
         return;
     }
-    id = it->item[*(u16 *)(arg0 + 0x180)];
-    *(u16 *)(arg0 + 0x180) += 1;
+    if (((MiiTeams *)arg0)->unk180 >= ((MiiTeams *)arg0)->unk184) {
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
+            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+        }
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
+            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+        }
+        return;
+    }
+    id = it->item[((MiiTeams *)arg0)->unk180];
+    ((MiiTeams *)arg0)->unk180 += 1;
     p->current = 0;
     switch (p->current) {
     case 0:
@@ -1111,8 +1136,8 @@ void MiiTeams_FillFirstFromSecond(u8 *arg0) {
     }
     p->item = id;
     if (Mii_TakeFromConsole(Mii_GetManager(), (void *)id, p->slot)) {
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
     }
@@ -1152,29 +1177,29 @@ void MiiTeams_FillSecondFromFirst(u8 *arg0) {
     s32 i;
     u16 id;
     if (p->side[1].count >= 12) {
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
-        }
-        return;
-    }
-    if (*(u16 *)(arg0 + 0x180) >= *(u16 *)(arg0 + 0x182)) {
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
-            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
-        }
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
         return;
     }
-    id = it->item[*(u16 *)(arg0 + 0x180)];
-    *(u16 *)(arg0 + 0x180) += 1;
+    if (((MiiTeams *)arg0)->unk180 >= ((MiiTeams *)arg0)->unk182) {
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
+            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+        }
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
+            *(s32 *)(arg0 + i * 4 + 0x194) = 0;
+        }
+        return;
+    }
+    id = it->item[((MiiTeams *)arg0)->unk180];
+    ((MiiTeams *)arg0)->unk180 += 1;
     p->current = 1;
     switch (p->current) {
     case 0:
@@ -1186,8 +1211,8 @@ void MiiTeams_FillSecondFromFirst(u8 *arg0) {
     }
     p->item = id;
     if (Mii_TakeFromConsole(Mii_GetManager(), (void *)id, p->slot)) {
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
     }
@@ -1214,16 +1239,16 @@ void MiiTeams_WaitSecondFromFirst(Fn15C04CS *arg0) {
 /* Gives back the memory of the lists of the console's Miis. */
 void MiiTeams_FreeConsoleLists(u8 *arg0) {
     s32 i;
-    if (*(void **)(arg0 + 0x174) != 0) {
-        Memory_Free(*(void **)(arg0 + 0x174));
-        *(void **)(arg0 + 0x174) = 0;
+    if (((MiiTeams *)arg0)->unk174 != 0) {
+        Memory_Free(((MiiTeams *)arg0)->unk174);
+        ((MiiTeams *)arg0)->unk174 = 0;
     }
-    if (*(void **)(arg0 + 0x178) != 0) {
-        Memory_Free(*(void **)(arg0 + 0x178));
-        *(void **)(arg0 + 0x178) = 0;
+    if (((MiiTeams *)arg0)->unk178 != 0) {
+        Memory_Free(((MiiTeams *)arg0)->unk178);
+        ((MiiTeams *)arg0)->unk178 = 0;
     }
-    *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-    for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i += 1) {
+    *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+    for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i += 1) {
         *(s32 *)(arg0 + i * 4 + 0x194) = 0;
     }
 }
@@ -1240,15 +1265,15 @@ void MiiTeams_BeginRemotes(Fn15B400S *p) {
 /* Gets ready to fill the first team from player 1's Remote, or skips it if it does not use it. */
 void MiiTeams_BeginFirstFromRemote1(u8 *arg0) {
     s32 i;
-    if (*(s32 *)(arg0 + 0x3C) != 2) {
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) = 0x14;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+    if (((MiiTeams *)arg0)->unk3C != 2) {
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) = 0x14;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
     } else {
-        *(s16 *)(arg0 + 0x180) = 0;
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+        *(s16 *)((u8 *)&((MiiTeams *)arg0)->unk180) = 0;
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
     }
@@ -1260,50 +1285,50 @@ void MiiTeams_FillFirstFromRemote1(u8 *arg0) {
     s32 side;
     u16 id;
     void *bank;
-    if (*(u16 *)(arg0 + 0x40) >= 12) {
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+    if (((MiiTeams *)arg0)->unk40 >= 12) {
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
         return;
     }
     bank = Mii_GetManager();
     side = 0;
-    while (*(u16 *)(arg0 + 0x180) < fn_1_DBDCC(bank)) {
-        id = *(u16 *)(arg0 + 0x180);
+    while (((MiiTeams *)arg0)->unk180 < fn_1_DBDCC(bank)) {
+        id = ((MiiTeams *)arg0)->unk180;
         if (Mii_IsInRemote(bank, 0, id)) {
-            *(s32 *)(arg0 + 0x188) = side;
-            switch (*(s32 *)(arg0 + 0x188)) {
+            ((MiiTeams *)arg0)->unk188 = side;
+            switch (((MiiTeams *)arg0)->unk188) {
             case 0:
-                *(u16 *)(arg0 + 0x18C) = *(u16 *)(arg0 + 0x40) + 2;
+                ((MiiTeams *)arg0)->unk18C = ((MiiTeams *)arg0)->unk40 + 2;
                 break;
             case 1:
-                *(u16 *)(arg0 + 0x18C) = *(u16 *)(arg0 + 0xDC) + 14;
+                ((MiiTeams *)arg0)->unk18C = ((MiiTeams *)arg0)->unkDC + 14;
                 break;
             }
-            *(u16 *)(arg0 + 0x18E) = id;
-            if (Mii_TakeFromRemote(bank, 0, id, *(u16 *)(arg0 + 0x18C))) {
-                *(u16 *)(arg0 + 0x180) += 1;
-                *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-                for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+            ((MiiTeams *)arg0)->unk18E = id;
+            if (Mii_TakeFromRemote(bank, 0, id, ((MiiTeams *)arg0)->unk18C)) {
+                ((MiiTeams *)arg0)->unk180 += 1;
+                *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+                for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
                     *(s32 *)(arg0 + i * 4 + 0x194) = 0;
                 }
                 return;
             }
         }
-        *(u16 *)(arg0 + 0x180) += 1;
+        ((MiiTeams *)arg0)->unk180 += 1;
     }
-    if (*(u16 *)(arg0 + 0x180) >= fn_1_DBDCC(bank)) {
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+    if (((MiiTeams *)arg0)->unk180 >= fn_1_DBDCC(bank)) {
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
     }
@@ -1330,15 +1355,15 @@ void MiiTeams_WaitFirstFromRemote1(Fn15C04CS *arg0) {
 /* Gets ready to fill the second team from player 1's Remote, or skips it if it does not use it. */
 void MiiTeams_BeginSecondFromRemote1(u8 *arg0) {
     s32 i;
-    if (*(s32 *)(arg0 + 0xD8) != 2) {
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) = 0x17;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+    if (((MiiTeams *)arg0)->unkD8 != 2) {
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) = 0x17;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
     } else {
-        *(s16 *)(arg0 + 0x180) = 0;
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+        *(s16 *)((u8 *)&((MiiTeams *)arg0)->unk180) = 0;
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
     }
@@ -1349,50 +1374,50 @@ void MiiTeams_FillSecondFromRemote1(u8 *arg0) {
     s32 side;
     u16 id;
     void *bank;
-    if (*(u16 *)(arg0 + 0xDC) >= 12) {
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+    if (((MiiTeams *)arg0)->unkDC >= 12) {
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
         return;
     }
     bank = Mii_GetManager();
     side = 1;
-    while (*(u16 *)(arg0 + 0x180) < fn_1_DBDCC(bank)) {
-        id = *(u16 *)(arg0 + 0x180);
+    while (((MiiTeams *)arg0)->unk180 < fn_1_DBDCC(bank)) {
+        id = ((MiiTeams *)arg0)->unk180;
         if (Mii_IsInRemote(bank, 0, id)) {
-            *(s32 *)(arg0 + 0x188) = side;
-            switch (*(s32 *)(arg0 + 0x188)) {
+            ((MiiTeams *)arg0)->unk188 = side;
+            switch (((MiiTeams *)arg0)->unk188) {
             case 0:
-                *(u16 *)(arg0 + 0x18C) = *(u16 *)(arg0 + 0x40) + 2;
+                ((MiiTeams *)arg0)->unk18C = ((MiiTeams *)arg0)->unk40 + 2;
                 break;
             case 1:
-                *(u16 *)(arg0 + 0x18C) = *(u16 *)(arg0 + 0xDC) + 14;
+                ((MiiTeams *)arg0)->unk18C = ((MiiTeams *)arg0)->unkDC + 14;
                 break;
             }
-            *(u16 *)(arg0 + 0x18E) = id;
-            if (Mii_TakeFromRemote(bank, 0, id, *(u16 *)(arg0 + 0x18C))) {
-                *(u16 *)(arg0 + 0x180) += 1;
-                *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-                for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+            ((MiiTeams *)arg0)->unk18E = id;
+            if (Mii_TakeFromRemote(bank, 0, id, ((MiiTeams *)arg0)->unk18C)) {
+                ((MiiTeams *)arg0)->unk180 += 1;
+                *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+                for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
                     *(s32 *)(arg0 + i * 4 + 0x194) = 0;
                 }
                 return;
             }
         }
-        *(u16 *)(arg0 + 0x180) += 1;
+        ((MiiTeams *)arg0)->unk180 += 1;
     }
-    if (*(u16 *)(arg0 + 0x180) >= fn_1_DBDCC(bank)) {
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+    if (((MiiTeams *)arg0)->unk180 >= fn_1_DBDCC(bank)) {
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
     }
@@ -1419,15 +1444,15 @@ void MiiTeams_WaitSecondFromRemote1(Fn15C04CS *arg0) {
 /* Gets ready to fill the first team from player 2's Remote, or skips it if it does not use it. */
 void MiiTeams_BeginFirstFromRemote2(u8 *arg0) {
     s32 i;
-    if (*(s32 *)(arg0 + 0x3C) != 3) {
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) = 0x1A;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+    if (((MiiTeams *)arg0)->unk3C != 3) {
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) = 0x1A;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
     } else {
-        *(s16 *)(arg0 + 0x180) = 0;
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+        *(s16 *)((u8 *)&((MiiTeams *)arg0)->unk180) = 0;
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
     }
@@ -1438,50 +1463,50 @@ void MiiTeams_FillFirstFromRemote2(u8 *arg0) {
     s32 side;
     u16 id;
     void *bank;
-    if (*(u16 *)(arg0 + 0x40) >= 12) {
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+    if (((MiiTeams *)arg0)->unk40 >= 12) {
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
         return;
     }
     bank = Mii_GetManager();
     side = 0;
-    while (*(u16 *)(arg0 + 0x180) < fn_1_DBDCC(bank)) {
-        id = *(u16 *)(arg0 + 0x180);
+    while (((MiiTeams *)arg0)->unk180 < fn_1_DBDCC(bank)) {
+        id = ((MiiTeams *)arg0)->unk180;
         if (Mii_IsInRemote(bank, 1, id)) {
-            *(s32 *)(arg0 + 0x188) = side;
-            switch (*(s32 *)(arg0 + 0x188)) {
+            ((MiiTeams *)arg0)->unk188 = side;
+            switch (((MiiTeams *)arg0)->unk188) {
             case 0:
-                *(u16 *)(arg0 + 0x18C) = *(u16 *)(arg0 + 0x40) + 2;
+                ((MiiTeams *)arg0)->unk18C = ((MiiTeams *)arg0)->unk40 + 2;
                 break;
             case 1:
-                *(u16 *)(arg0 + 0x18C) = *(u16 *)(arg0 + 0xDC) + 14;
+                ((MiiTeams *)arg0)->unk18C = ((MiiTeams *)arg0)->unkDC + 14;
                 break;
             }
-            *(u16 *)(arg0 + 0x18E) = id;
-            if (Mii_TakeFromRemote(bank, 1, id, *(u16 *)(arg0 + 0x18C))) {
-                *(u16 *)(arg0 + 0x180) += 1;
-                *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-                for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+            ((MiiTeams *)arg0)->unk18E = id;
+            if (Mii_TakeFromRemote(bank, 1, id, ((MiiTeams *)arg0)->unk18C)) {
+                ((MiiTeams *)arg0)->unk180 += 1;
+                *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+                for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
                     *(s32 *)(arg0 + i * 4 + 0x194) = 0;
                 }
                 return;
             }
         }
-        *(u16 *)(arg0 + 0x180) += 1;
+        ((MiiTeams *)arg0)->unk180 += 1;
     }
-    if (*(u16 *)(arg0 + 0x180) >= fn_1_DBDCC(bank)) {
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+    if (((MiiTeams *)arg0)->unk180 >= fn_1_DBDCC(bank)) {
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
     }
@@ -1508,15 +1533,15 @@ void MiiTeams_WaitFirstFromRemote2(Fn15C04CS *arg0) {
 /* Gets ready to fill the second team from player 2's Remote, or skips it if it does not use it. */
 void MiiTeams_BeginSecondFromRemote2(u8 *arg0) {
     s32 i;
-    if (*(s32 *)(arg0 + 0xD8) != 3) {
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) = 0x1D;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+    if (((MiiTeams *)arg0)->unkD8 != 3) {
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) = 0x1D;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
     } else {
-        *(s16 *)(arg0 + 0x180) = 0;
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+        *(s16 *)((u8 *)&((MiiTeams *)arg0)->unk180) = 0;
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
     }
@@ -1527,50 +1552,50 @@ void MiiTeams_FillSecondFromRemote2(u8 *arg0) {
     s32 side;
     u16 id;
     void *bank;
-    if (*(u16 *)(arg0 + 0xDC) >= 12) {
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+    if (((MiiTeams *)arg0)->unkDC >= 12) {
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
         return;
     }
     bank = Mii_GetManager();
     side = 1;
-    while (*(u16 *)(arg0 + 0x180) < fn_1_DBDCC(bank)) {
-        id = *(u16 *)(arg0 + 0x180);
+    while (((MiiTeams *)arg0)->unk180 < fn_1_DBDCC(bank)) {
+        id = ((MiiTeams *)arg0)->unk180;
         if (Mii_IsInRemote(bank, 1, id)) {
-            *(s32 *)(arg0 + 0x188) = side;
-            switch (*(s32 *)(arg0 + 0x188)) {
+            ((MiiTeams *)arg0)->unk188 = side;
+            switch (((MiiTeams *)arg0)->unk188) {
             case 0:
-                *(u16 *)(arg0 + 0x18C) = *(u16 *)(arg0 + 0x40) + 2;
+                ((MiiTeams *)arg0)->unk18C = ((MiiTeams *)arg0)->unk40 + 2;
                 break;
             case 1:
-                *(u16 *)(arg0 + 0x18C) = *(u16 *)(arg0 + 0xDC) + 14;
+                ((MiiTeams *)arg0)->unk18C = ((MiiTeams *)arg0)->unkDC + 14;
                 break;
             }
-            *(u16 *)(arg0 + 0x18E) = id;
-            if (Mii_TakeFromRemote(bank, 1, id, *(u16 *)(arg0 + 0x18C))) {
-                *(u16 *)(arg0 + 0x180) += 1;
-                *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-                for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+            ((MiiTeams *)arg0)->unk18E = id;
+            if (Mii_TakeFromRemote(bank, 1, id, ((MiiTeams *)arg0)->unk18C)) {
+                ((MiiTeams *)arg0)->unk180 += 1;
+                *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+                for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
                     *(s32 *)(arg0 + i * 4 + 0x194) = 0;
                 }
                 return;
             }
         }
-        *(u16 *)(arg0 + 0x180) += 1;
+        ((MiiTeams *)arg0)->unk180 += 1;
     }
-    if (*(u16 *)(arg0 + 0x180) >= fn_1_DBDCC(bank)) {
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+    if (((MiiTeams *)arg0)->unk180 >= fn_1_DBDCC(bank)) {
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
     }
@@ -1624,11 +1649,11 @@ void MiiTeams_MakeRandomList(u8 *arg0) {
     sum += fn_1_DBFBC(h);
     sum += fn_1_DC06C(h);
     n = sum + 1;
-    *(void **)(arg0 + 0x17C) = Heap_Alloc(gMem2Heap, n * 2, 0);
-    MiiTeams_ShuffleRandomMiis(arg0, *(void **)(arg0 + 0x17C), n);
-    *(s16 *)(arg0 + 0x180) = 0;
-    *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-    for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+    ((MiiTeams *)arg0)->unk17C = Heap_Alloc(gMem2Heap, n * 2, 0);
+    MiiTeams_ShuffleRandomMiis(arg0, ((MiiTeams *)arg0)->unk17C, n);
+    *(s16 *)((u8 *)&((MiiTeams *)arg0)->unk180) = 0;
+    *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+    for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
         *(s32 *)(arg0 + i * 4 + 0x194) = 0;
     }
 }
@@ -1646,14 +1671,14 @@ void MiiTeams_BeginFirstFromRandom(Fn15B400S *p) {
 /* Completes the first team, up to 12, with random Miis. */
 void MiiTeams_FillFirstFromRandom(u8 *arg0) {
     s32 i;
-    u16 n = *(u16 *)(arg0 + 0x40);
+    u16 n = ((MiiTeams *)arg0)->unk40;
     if (n >= 12) {
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
     } else {
@@ -1661,21 +1686,21 @@ void MiiTeams_FillFirstFromRandom(u8 *arg0) {
         void *h;
         s32 slot;
         s32 ok;
-        u16 idx = *(u16 *)(arg0 + 0x180);
-        v = (*(u16 **)(arg0 + 0x17C))[idx];
-        *(u16 *)(arg0 + 0x180) = idx + 1;
-        *(s32 *)(arg0 + 0x188) = 0;
-        switch (*(s32 *)(arg0 + 0x188)) {
+        u16 idx = ((MiiTeams *)arg0)->unk180;
+        v = (((u16 *)((MiiTeams *)arg0)->unk17C))[idx];
+        ((MiiTeams *)arg0)->unk180 = idx + 1;
+        ((MiiTeams *)arg0)->unk188 = 0;
+        switch (((MiiTeams *)arg0)->unk188) {
         case 0:
-            *(u16 *)(arg0 + 0x18C) = n + 2;
+            ((MiiTeams *)arg0)->unk18C = n + 2;
             break;
         case 1:
-            *(u16 *)(arg0 + 0x18C) = *(u16 *)(arg0 + 0xDC) + 14;
+            ((MiiTeams *)arg0)->unk18C = ((MiiTeams *)arg0)->unkDC + 14;
             break;
         }
-        *(u16 *)(arg0 + 0x18E) = v;
+        ((MiiTeams *)arg0)->unk18E = v;
         Mii_GetManager();
-        slot = *(u16 *)(arg0 + 0x18C);
+        slot = ((MiiTeams *)arg0)->unk18C;
         h = Mii_GetManager();
         if (v < fn_1_DBF0C(h)) {
             ok = Mii_TakeRandomFirstKind(h, v, slot);
@@ -1693,8 +1718,8 @@ void MiiTeams_FillFirstFromRandom(u8 *arg0) {
             }
         }
         if (ok) {
-            *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-            for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+            *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+            for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
                 *(s32 *)(arg0 + i * 4 + 0x194) = 0;
             }
         }
@@ -1731,14 +1756,14 @@ void MiiTeams_BeginSecondFromRandom(Fn15B400S *p) {
 /* Completes the second team, up to 12, with random Miis. */
 void MiiTeams_FillSecondFromRandom(u8 *arg0) {
     s32 i;
-    u16 n = *(u16 *)(arg0 + 0xDC);
+    u16 n = ((MiiTeams *)arg0)->unkDC;
     if (n >= 12) {
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-        for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+        *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+        for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
             *(s32 *)(arg0 + i * 4 + 0x194) = 0;
         }
     } else {
@@ -1746,21 +1771,21 @@ void MiiTeams_FillSecondFromRandom(u8 *arg0) {
         void *h;
         s32 slot;
         s32 ok;
-        u16 idx = *(u16 *)(arg0 + 0x180);
-        v = (*(u16 **)(arg0 + 0x17C))[idx];
-        *(u16 *)(arg0 + 0x180) = idx + 1;
-        *(s32 *)(arg0 + 0x188) = 1;
-        switch (*(s32 *)(arg0 + 0x188)) {
+        u16 idx = ((MiiTeams *)arg0)->unk180;
+        v = (((u16 *)((MiiTeams *)arg0)->unk17C))[idx];
+        ((MiiTeams *)arg0)->unk180 = idx + 1;
+        ((MiiTeams *)arg0)->unk188 = 1;
+        switch (((MiiTeams *)arg0)->unk188) {
         case 0:
-            *(u16 *)(arg0 + 0x18C) = 1;
+            ((MiiTeams *)arg0)->unk18C = 1;
             break;
         case 1:
-            *(u16 *)(arg0 + 0x18C) = n + 14;
+            ((MiiTeams *)arg0)->unk18C = n + 14;
             break;
         }
-        *(u16 *)(arg0 + 0x18E) = v;
+        ((MiiTeams *)arg0)->unk18E = v;
         Mii_GetManager();
-        slot = *(u16 *)(arg0 + 0x18C);
+        slot = ((MiiTeams *)arg0)->unk18C;
         h = Mii_GetManager();
         if (v < fn_1_DBF0C(h)) {
             ok = Mii_TakeRandomFirstKind(h, v, slot);
@@ -1778,8 +1803,8 @@ void MiiTeams_FillSecondFromRandom(u8 *arg0) {
             }
         }
         if (ok) {
-            *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-            for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i++) {
+            *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+            for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i++) {
                 *(s32 *)(arg0 + i * 4 + 0x194) = 0;
             }
         }
@@ -1807,12 +1832,12 @@ void MiiTeams_WaitSecondFromRandom(Fn15C04CS *arg0) {
 /* Gives back the memory of the list of random Miis. */
 void MiiTeams_FreeRandomList(u8 *arg0) {
     s32 i;
-    if (*(void **)(arg0 + 0x17C) != 0) {
-        Memory_Free(*(void **)(arg0 + 0x17C));
-        *(void **)(arg0 + 0x17C) = 0;
+    if (((MiiTeams *)arg0)->unk17C != 0) {
+        Memory_Free(((MiiTeams *)arg0)->unk17C);
+        ((MiiTeams *)arg0)->unk17C = 0;
     }
-    *(s32 *)(arg0 + *(s32 *)(arg0 + 0x1A0) * 4 + 0x194) += 1;
-    for (i = *(s32 *)(arg0 + 0x1A0) + 1; i < 3; i += 1) {
+    *(s32 *)(arg0 + ((MiiTeams *)arg0)->unk1A0 * 4 + 0x194) += 1;
+    for (i = ((MiiTeams *)arg0)->unk1A0 + 1; i < 3; i += 1) {
         *(s32 *)(arg0 + i * 4 + 0x194) = 0;
     }
 }

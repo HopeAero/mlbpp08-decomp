@@ -45,19 +45,49 @@ typedef struct SeasonPlayerVoiceMenu {
 
 /* Year Stats Menu: 0x3080 bytes. */
 typedef struct YearStatsMenu {
-    u8 pad0[0x2D60];
+    /* 0000 */ u8 pad0[0x2B98];
+    /* 2B98 */ u8 obj2B98[0xC];
+    /* 2BA4 */ s32 unk2BA4;
+    /* 2BA8 */ u8 pad2BA8[0x148];
+    /* 2CF0 */ u8 obj2CF0[0x10];
+    /* 2D00 */ u8 obj2D00[0x20];
+    /* 2D20 */ u8 obj2D20[0x40];
     /* 2D60 */ s32 unk2D60;
-    u8 pad2D64[0x6C];
+    /* 2D64 */ u8 obj2D64[0x6C];
     /* 2DD0 */ void *userTeam;
     /* 2DD4 */ void *userLeague;
     /* 2DD8 */ s32 unk2DD8;
     /* 2DDC */ s32 unk2DDC;
     /* 2DE0 */ s32 unk2DE0;
     /* 2DE4 */ u8 unk2DE4;
-    u8 pad2DE5[0xB7];
+    /* 2DE5 */ u8 pad2DE5[0xB];
+    /* 2DF0 */ u8 obj2DF0[0xA0];
+    /* 2E90 */ void *unk2E90;
+    /* 2E94 */ s32 unk2E94;
+    /* 2E98 */ void *unk2E98;
     /* 2E9C */ void *unk2E9C;
     /* 2EA0 */ void *unk2EA0;
-    u8 pad2EA4[0x1DC];
+    /* 2EA4 */ s32 unk2EA4;
+    /* 2EA8 */ s32 unk2EA8;
+    /* 2EAC */ s32 unk2EAC;
+    /* 2EB0 */ void *unk2EB0;
+    /* 2EB4 */ u8 obj2EB4[0xC0];
+    /* 2F74 */ u8 obj2F74[0x80];
+    /* 2FF4 */ u8 obj2FF4[0x28];
+    /* 301C */ u8 obj301C[0x28];
+    /* 3044 */ s32 unk3044;
+    /* 3048 */ s32 unk3048;
+    /* 304C */ s32 unk304C;
+    /* 3050 */ s32 unk3050;
+    /* 3054 */ s32 unk3054;
+    /* 3058 */ s32 unk3058;
+    /* 305C */ s32 unk305C;
+    /* 3060 */ s32 unk3060;
+    /* 3064 */ s32 unk3064;
+    /* 3068 */ s32 unk3068;
+    /* 306C */ s32 unk306C;
+    /* 3070 */ s32 unk3070;
+    /* 3074 */ u8 pad3074[0xC];
 } YearStatsMenu;
 #pragma cplusplus on
 extern "C" s32 Input_IsPreviousTabPressed(s32);
@@ -987,10 +1017,10 @@ void *YearStatsMenu_Create(void *arg0) {
     u8 *e;
     SeasonScreen_Create(arg0);
     *(void **)p = ((u8 *)lbl_1_data_1492B8);
-    *(s32 *)(p + 0x2BA4) = 0;
-    Math_ClearVec4(p + 0x2CF0);
-    a = p + 0x2D00;
-    b = p + 0x2D20;
+    ((YearStatsMenu *)p)->unk2BA4 = 0;
+    Math_ClearVec4(((YearStatsMenu *)p)->obj2CF0);
+    a = ((YearStatsMenu *)p)->obj2D00;
+    b = ((YearStatsMenu *)p)->obj2D20;
     do {
         Math_ClearVec4(a);
         a += 0x10;
@@ -1000,47 +1030,47 @@ void *YearStatsMenu_Create(void *arg0) {
         Math_ClearVec4(b);
         b += 0x10;
     } while (b < c);
-    *(s32 *)(p + 0x2D60) = -1;
-    ListCursor_Create(p + 0x2D64);
-    *(s32 *)(p + 0x2DD8) = 0;
-    d = p + 0x2DF0;
-    e = p + 0x2E90;
+    ((YearStatsMenu *)p)->unk2D60 = -1;
+    ListCursor_Create(((YearStatsMenu *)p)->obj2D64);
+    ((YearStatsMenu *)p)->unk2DD8 = 0;
+    d = ((YearStatsMenu *)p)->obj2DF0;
+    e = (u8 *)&((YearStatsMenu *)p)->unk2E90;
     do {
         Math_ClearVec4(d);
         d += 0x10;
     } while (d < e);
     *(s32 *)(p + 0x2E90) = 0;
-    *(s32 *)(p + 0x2E94) = 0;
-    *(s32 *)(p + 0x2E98) = 0;
-    *(s32 *)(p + 0x2E9C) = 0;
-    *(s32 *)(p + 0x2EA0) = 0;
-    *(s32 *)(p + 0x2EA4) = 0;
-    *(s32 *)(p + 0x2EA8) = 0;
-    *(s32 *)(p + 0x2EAC) = 0;
-    *(s32 *)(p + 0x2EB0) = 0;
-    *(s32 *)(p + 0x3044) = 0;
-    *(s32 *)(p + 0x3048) = 0;
-    *(s32 *)(p + 0x304C) = 0;
-    *(s32 *)(p + 0x3050) = 0;
-    *(s32 *)(p + 0x3054) = 0;
-    *(s32 *)(p + 0x3058) = 0;
-    *(s32 *)(p + 0x305C) = 0;
-    *(s32 *)(p + 0x3060) = 0;
-    *(s32 *)(p + 0x3064) = 0;
-    *(s32 *)(p + 0x3068) = 0;
-    *(s32 *)(p + 0x306C) = 0;
-    *(s32 *)(p + 0x3070) = 0;
-    memset(p + 0x2FF4, 0, 0x28);
-    memset(p + 0x301C, 0, 0x28);
-    memset(p + 0x2EB4, 0, 0xC0);
-    memset(p + 0x2F74, 0, 0x80);
+    ((YearStatsMenu *)p)->unk2E94 = 0;
+    *(s32 *)((u8 *)&((YearStatsMenu *)p)->unk2E98) = 0;
+    *(s32 *)((u8 *)&((YearStatsMenu *)p)->unk2E9C) = 0;
+    *(s32 *)((u8 *)&((YearStatsMenu *)p)->unk2EA0) = 0;
+    ((YearStatsMenu *)p)->unk2EA4 = 0;
+    ((YearStatsMenu *)p)->unk2EA8 = 0;
+    ((YearStatsMenu *)p)->unk2EAC = 0;
+    *(s32 *)((u8 *)&((YearStatsMenu *)p)->unk2EB0) = 0;
+    ((YearStatsMenu *)p)->unk3044 = 0;
+    ((YearStatsMenu *)p)->unk3048 = 0;
+    ((YearStatsMenu *)p)->unk304C = 0;
+    ((YearStatsMenu *)p)->unk3050 = 0;
+    ((YearStatsMenu *)p)->unk3054 = 0;
+    ((YearStatsMenu *)p)->unk3058 = 0;
+    ((YearStatsMenu *)p)->unk305C = 0;
+    ((YearStatsMenu *)p)->unk3060 = 0;
+    ((YearStatsMenu *)p)->unk3064 = 0;
+    ((YearStatsMenu *)p)->unk3068 = 0;
+    ((YearStatsMenu *)p)->unk306C = 0;
+    ((YearStatsMenu *)p)->unk3070 = 0;
+    memset(((YearStatsMenu *)p)->obj2FF4, 0, 0x28);
+    memset(((YearStatsMenu *)p)->obj301C, 0, 0x28);
+    memset(((YearStatsMenu *)p)->obj2EB4, 0, 0xC0);
+    memset(((YearStatsMenu *)p)->obj2F74, 0, 0x80);
     return arg0;
 }
 
 /* Cleans up the year-by-year statistics screen when it closes. */
 void *YearStatsMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        ListCursor_Destroy((u8 *)arg0 + 0x2D64, -1);
+        ListCursor_Destroy(((YearStatsMenu *)arg0)->obj2D64, -1);
         SeasonScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1098,19 +1128,19 @@ extern "C" void YearStatsMenu_Release(S5661A0 *self) {
 /* Starts the entrance to the year statistics screen. */
 extern "C" void YearStatsMenu_StartEnter(void *arg0) {
     fn_1_14348(arg0);
-    (*(Unk56093C **)((u8 *)arg0 + 0x2E90))->vf10(0);
+    (((Unk56093C *)((YearStatsMenu *)arg0)->unk2E90))->vf10(0);
 }
 
 #pragma cplusplus on
 extern "C" void YearStatsMenu_Refresh(void *arg0) {
     SeasonScreen_Refresh(arg0);
-    (*(Unk56093C **)((u8 *)arg0 + 0x2E90))->vf10(1);
+    (((Unk56093C *)((YearStatsMenu *)arg0)->unk2E90))->vf10(1);
 }
 
 /* Starts leaving the year statistics screen. */
 extern "C" void YearStatsMenu_StartLeave(void *arg0) {
     fn_1_17308(arg0);
-    (*(Unk56093C **)((u8 *)arg0 + 0x2E90))->vf10(0);
+    (((Unk56093C *)((YearStatsMenu *)arg0)->unk2E90))->vf10(0);
 }
 
 #pragma cplusplus reset
@@ -1137,11 +1167,11 @@ extern "C" void YearStatsMenu_Build(YearStatsMenu *self) {
     self->userTeam = Season_GetUserTeam();
     self->userLeague = (void *)Season_GetUserLeague();
     Screen_AddTitle(self, FILE_season_team_stats, title565F8C);
-    ListCursor_SetOrientation((u8 *)self + 0x2D64, 0);
-    fn_1_8216C((u8 *)self + 0x2D64, 1);
-    ListCursor_SetColumns((u8 *)self + 0x2D64, 5);
-    ListCursor_SetCount((u8 *)self + 0x2D64, 10);
-    ListCursor_SetIndex((u8 *)self + 0x2D64, 0);
+    ListCursor_SetOrientation(((YearStatsMenu *)self)->obj2D64, 0);
+    fn_1_8216C(((YearStatsMenu *)self)->obj2D64, 1);
+    ListCursor_SetColumns(((YearStatsMenu *)self)->obj2D64, 5);
+    ListCursor_SetCount(((YearStatsMenu *)self)->obj2D64, 10);
+    ListCursor_SetIndex(((YearStatsMenu *)self)->obj2D64, 0);
     YearStatsMenu_BuildYearPicker((Screen_565F8C *)self);
     YearStatsMenu_RefreshYearCursor(self);
     YearStatsMenu_SetStep(self, 0);
@@ -1158,7 +1188,7 @@ extern "C" void YearStatsMenu_Update(Ptmf56E6D4 *arg0) {
 /* Hides the year statistics and its cursor. */
 extern "C" void YearStatsMenu_UpdateHide(void *arg0) {
     Screen_UpdateHide(arg0);
-    (*(Unk56093C **)((u8 *)arg0 + 0x2E90))->vf10(0);
+    (((Unk56093C *)((YearStatsMenu *)arg0)->unk2E90))->vf10(0);
 }
 
 #pragma cplusplus reset
@@ -1167,14 +1197,14 @@ extern "C" void YearStatsMenu_UpdateHide(void *arg0) {
 /* Refreshes the detail view for the new year while the screen is hidden. */
 extern "C" void YearStatsMenu_ShowHiddenYearPage(void *arg0) {
     fn_1_230DD0(arg0);
-    (*(Unk56093C **)((u8 *)arg0 + 0x2E90))->vf10(0);
+    (((Unk56093C *)((YearStatsMenu *)arg0)->unk2E90))->vf10(0);
     YearStatsMenu_RefreshYearDetails(arg0);
 }
 
 /* Brings the year statistics back after changing views. */
 extern "C" void YearStatsMenu_UpdateReturn(void *arg0) {
     Screen_UpdateReturn(arg0);
-    (*(Unk56093C **)((u8 *)arg0 + 0x2E90))->vf10(0);
+    (((Unk56093C *)((YearStatsMenu *)arg0)->unk2E90))->vf10(0);
 }
 
 #pragma cplusplus reset
@@ -1193,7 +1223,7 @@ void YearStatsMenu_SetStep(void *arg0, s32 arg1) {
 
 /* Installs the behavior for the active step of the year statistics screen. */
 void YearStatsMenu_InstallStepMethod(void *__restrict arg0, Unk55CDA8 *__restrict arg1) {
-    Unk55CDA8 *dst = (Unk55CDA8 *)((u8 *)arg0 + 0x2B98);
+    Unk55CDA8 *dst = (Unk55CDA8 *)(((YearStatsMenu *)arg0)->obj2B98);
     dst->unk0 = arg1->unk0;
     dst->unk4 = arg1->unk4;
     dst->unk8 = arg1->unk8;
@@ -1211,24 +1241,24 @@ extern "C" s32 ListCursor_MoveLeft(void *);
 extern "C" s32 ListCursor_MoveRight(void *);
 /* Moves around the year grid and opens the highlighted year. */
 extern "C" void YearStatsMenu_HandleYearCursor(YearStatsMenu *self) {
-    (*(Unk56093C **)((u8 *)self + 0x2E90))->vf10(1);
+    (((Unk56093C *)((YearStatsMenu *)self)->unk2E90))->vf10(1);
     if (Input_IsUpPressed(0) != 0) {
-        if (ListCursor_MoveUp((u8 *)self + 0x2D64) != 0) {
+        if (ListCursor_MoveUp(((YearStatsMenu *)self)->obj2D64) != 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
             YearStatsMenu_RefreshYearCursor(self);
         }
     } else if (Input_IsDownPressed(0) != 0) {
-        if (ListCursor_MoveDown((u8 *)self + 0x2D64) != 0) {
+        if (ListCursor_MoveDown(((YearStatsMenu *)self)->obj2D64) != 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
             YearStatsMenu_RefreshYearCursor(self);
         }
     } else if (Input_IsLeftPressed(0) != 0) {
-        if (ListCursor_MoveLeft((u8 *)self + 0x2D64) != 0) {
+        if (ListCursor_MoveLeft(((YearStatsMenu *)self)->obj2D64) != 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
             YearStatsMenu_RefreshYearCursor(self);
         }
     } else if (Input_IsRightPressed(0) != 0) {
-        if (ListCursor_MoveRight((u8 *)self + 0x2D64) != 0) {
+        if (ListCursor_MoveRight(((YearStatsMenu *)self)->obj2D64) != 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
             YearStatsMenu_RefreshYearCursor(self);
         }
@@ -1308,7 +1338,7 @@ extern "C" void YearStatsMenu_UpdateYearPageSlide(YearStatsMenu *self) {
     f32 pos[4] __attribute__((aligned(16)));
 
     self->unk2DDC += 0x40;
-    Math_CopyPoint(pos, (u8 *)self + 0x2CF0);
+    Math_CopyPoint(pos, ((YearStatsMenu *)self)->obj2CF0);
     if (self->unk2DDC < 0x280) {
         pos[0] += (f32)(self->unk2DE0 * self->unk2DDC);
     } else if (self->unk2DDC >= 0x280 && self->unk2DDC < 0x500) {
@@ -1330,9 +1360,9 @@ extern "C" void YearStatsMenu_UpdateYearPageSlide(YearStatsMenu *self) {
 /* Places the selection frame on the highlighted year. */
 void YearStatsMenu_RefreshYearCursor(void *p0) {
     u8 *arg0 = (u8 *)p0;
-    int i = ListCursor_GetIndex(arg0 + 0x2D64);
-    *(int *)(arg0 + 0x2BA4) = i;
-    Pane_SetPos(*(void **)(arg0 + 0x2E90), arg0 + 0x2DF0 + i * 16);
+    int i = ListCursor_GetIndex(((YearStatsMenu *)arg0)->obj2D64);
+    *(int *)((u8 *)&((YearStatsMenu *)arg0)->unk2BA4) = i;
+    Pane_SetPos(((YearStatsMenu *)arg0)->unk2E90, arg0 + 0x2DF0 + i * 16);
 }
 #pragma cplusplus on
 #pragma dont_inline on
@@ -1340,26 +1370,26 @@ struct O566E38 { virtual void v08(); virtual void v0C(); virtual void v10(s32); 
 /* Shows the batting or pitching figures for the selected year. */
 void YearStatsMenu_RefreshYearDetails(void * self_) {
     u8 * self = (u8 *)self_;
-    switch (*(s32 *)(self + 0x2d60)) {
+    switch (((YearStatsMenu *)self)->unk2D60) {
     case 0:
-        (*(O566E38 **)(self + 0x2eb0))->v10(1);
-        (*(O566E38 **)(self + 0x2e98))->v10(1);
-        (*(O566E38 **)(self + 0x2e9c))->v10(0);
-        (*(O566E38 **)(self + 0x2ea0))->v10(0);
+        (((O566E38 *)((YearStatsMenu *)self)->unk2EB0))->v10(1);
+        (((O566E38 *)((YearStatsMenu *)self)->unk2E98))->v10(1);
+        (((O566E38 *)((YearStatsMenu *)self)->unk2E9C))->v10(0);
+        (((O566E38 *)((YearStatsMenu *)self)->unk2EA0))->v10(0);
         break;
     case 1:
     case 2:
-        (*(O566E38 **)(self + 0x2eb0))->v10(0);
-        (*(O566E38 **)(self + 0x2e98))->v10(0);
-        if (*(s32 *)(self + 0x2dd8) == 1) {
-            (*(O566E38 **)(self + 0x2e9c))->v10(1);
-            (*(O566E38 **)(self + 0x2ea0))->v10(0);
-            Picture_Load(*(void **)(self + 0x3044), FILE_season_team_stats, hitTitle565F8C[*(s32 *)(self + 0x2ba4)]);
+        (((O566E38 *)((YearStatsMenu *)self)->unk2EB0))->v10(0);
+        (((O566E38 *)((YearStatsMenu *)self)->unk2E98))->v10(0);
+        if (((YearStatsMenu *)self)->unk2DD8 == 1) {
+            (((O566E38 *)((YearStatsMenu *)self)->unk2E9C))->v10(1);
+            (((O566E38 *)((YearStatsMenu *)self)->unk2EA0))->v10(0);
+            Picture_Load(*(void **)((u8 *)&((YearStatsMenu *)self)->unk3044), FILE_season_team_stats, hitTitle565F8C[((YearStatsMenu *)self)->unk2BA4]);
             YearStatsMenu_FillBatting((Screen_565F8C *)self);
         } else {
-            (*(O566E38 **)(self + 0x2e9c))->v10(0);
-            (*(O566E38 **)(self + 0x2ea0))->v10(1);
-            Picture_Load(*(void **)(self + 0x3048), FILE_season_team_stats, pitchTitle565F8C[*(s32 *)(self + 0x2ba4)]);
+            (((O566E38 *)((YearStatsMenu *)self)->unk2E9C))->v10(0);
+            (((O566E38 *)((YearStatsMenu *)self)->unk2EA0))->v10(1);
+            Picture_Load(*(void **)((u8 *)&((YearStatsMenu *)self)->unk3048), FILE_season_team_stats, pitchTitle565F8C[((YearStatsMenu *)self)->unk2BA4]);
             YearStatsMenu_FillPitching((Screen_565F8C *)self);
         }
         break;

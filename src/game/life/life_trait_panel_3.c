@@ -107,6 +107,31 @@ extern void *LifeInputPanel_Destroy(void *, s32);
 
 #pragma cplusplus on
 
+typedef struct LifeTraitPanel {
+    /* 0000 */ u8 pad0[0x134];
+    /* 0134 */ void *unk134;
+    /* 0138 */ u8 pad138[0x8];
+    /* 0140 */ u8 obj140[0x100];
+    /* 0240 */ u8 obj240[0xE0];
+    /* 0320 */ u8 obj320[0xE0];
+    /* 0400 */ u8 obj400[0x120];
+    /* 0520 */ u8 obj520[0x200];
+    /* 0720 */ u8 obj720[0x80];
+    /* 07A0 */ u8 unk7A0;
+    /* 07A1 */ u8 unk7A1;
+    /* 07A2 */ u8 pad7A2[0x2];
+    /* 07A4 */ void *unk7A4;
+    /* 07A8 */ void *unk7A8;
+    /* 07AC */ u8 obj7AC[0x6E];
+    /* 081A */ s16 unk81A;
+    /* 081C */ s16 unk81C;
+    /* 081E */ s16 unk81E;
+    /* 0820 */ u16 unk820;
+    /* 0822 */ s16 unk822;
+    /* 0824 */ s16 unk824;
+    /* 0826 */ u8 pad826[0x2];
+    /* 0828 */ s32 unk828;
+} LifeTraitPanel;
 extern "C" void *LifeInputPanel_Create(void *);
 extern "C" void *PanelPictureList_Create(void *);
 extern void *lbl_1_data_1412D8[];
@@ -114,25 +139,25 @@ extern void *lbl_1_data_1412D8[];
 void *LifeTraitPanel_Create(void *arg0) {
     LifeInputPanel_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_1412D8);
-    *(s32 *)((u8 *)arg0 + 0x134) = 0;
-    Picture_Create((u8 *)arg0 + 0x140);
-    Pane_Create((u8 *)arg0 + 0x240);
-    Pane_Create((u8 *)arg0 + 0x320);
-    PanelPictureList_Create((u8 *)arg0 + 0x400);
-    __construct_array((u8 *)arg0 + 0x520, Picture_Create, Picture_Destroy, 0x100, 2);
-    Slide_Create((u8 *)arg0 + 0x720);
-    *(u8 *)((u8 *)arg0 + 0x7A0) = 0;
-    *(u8 *)((u8 *)arg0 + 0x7A1) = 0;
-    *(s32 *)((u8 *)arg0 + 0x7A4) = 0;
-    *(s32 *)((u8 *)arg0 + 0x7A8) = 0;
-    ListCursor_Create((u8 *)arg0 + 0x7AC);
-    *(s16 *)((u8 *)arg0 + 0x81A) = 0;
-    *(s16 *)((u8 *)arg0 + 0x81C) = 0;
-    *(s16 *)((u8 *)arg0 + 0x81E) = 0;
-    *(s16 *)((u8 *)arg0 + 0x820) = 0;
-    *(s32 *)((u8 *)arg0 + 0x828) = 0;
-    *(s16 *)((u8 *)arg0 + 0x822) = -1;
-    *(s16 *)((u8 *)arg0 + 0x824) = -1;
+    *(s32 *)((u8 *)&((LifeTraitPanel *)arg0)->unk134) = 0;
+    Picture_Create(((LifeTraitPanel *)arg0)->obj140);
+    Pane_Create(((LifeTraitPanel *)arg0)->obj240);
+    Pane_Create(((LifeTraitPanel *)arg0)->obj320);
+    PanelPictureList_Create(((LifeTraitPanel *)arg0)->obj400);
+    __construct_array(((LifeTraitPanel *)arg0)->obj520, Picture_Create, Picture_Destroy, 0x100, 2);
+    Slide_Create(((LifeTraitPanel *)arg0)->obj720);
+    ((LifeTraitPanel *)arg0)->unk7A0 = 0;
+    ((LifeTraitPanel *)arg0)->unk7A1 = 0;
+    *(s32 *)((u8 *)&((LifeTraitPanel *)arg0)->unk7A4) = 0;
+    *(s32 *)((u8 *)&((LifeTraitPanel *)arg0)->unk7A8) = 0;
+    ListCursor_Create(((LifeTraitPanel *)arg0)->obj7AC);
+    ((LifeTraitPanel *)arg0)->unk81A = 0;
+    ((LifeTraitPanel *)arg0)->unk81C = 0;
+    ((LifeTraitPanel *)arg0)->unk81E = 0;
+    *(s16 *)((u8 *)&((LifeTraitPanel *)arg0)->unk820) = 0;
+    ((LifeTraitPanel *)arg0)->unk828 = 0;
+    ((LifeTraitPanel *)arg0)->unk822 = -1;
+    ((LifeTraitPanel *)arg0)->unk824 = -1;
     return arg0;
 }
 
@@ -141,13 +166,13 @@ void *LifeTraitPanel_Create(void *arg0) {
 /* Deletes the panel that asks one more trait of the new player and what it holds. */
 void *LifeTraitPanel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        ListCursor_Destroy((u8 *)arg0 + 0x7AC, -1);
-        Slide_Destroy((u8 *)arg0 + 0x720, -1);
-        __destroy_arr((u8 *)arg0 + 0x520, Picture_Destroy, 0x100, 2);
-        fn_1_D8B7C((u8 *)arg0 + 0x400, -1);
-        Pane_Destroy((u8 *)arg0 + 0x320, -1);
-        Pane_Destroy((u8 *)arg0 + 0x240, -1);
-        Picture_Destroy((u8 *)arg0 + 0x140, -1);
+        ListCursor_Destroy(((LifeTraitPanel *)arg0)->obj7AC, -1);
+        Slide_Destroy(((LifeTraitPanel *)arg0)->obj720, -1);
+        __destroy_arr(((LifeTraitPanel *)arg0)->obj520, Picture_Destroy, 0x100, 2);
+        fn_1_D8B7C(((LifeTraitPanel *)arg0)->obj400, -1);
+        Pane_Destroy(((LifeTraitPanel *)arg0)->obj320, -1);
+        Pane_Destroy(((LifeTraitPanel *)arg0)->obj240, -1);
+        Picture_Destroy(((LifeTraitPanel *)arg0)->obj140, -1);
         LifeInputPanel_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -168,24 +193,24 @@ extern "C" void LifeTraitPanel_Release(u8 *arg0) {
     s32 it[2];
     s32 begin[2];
     s32 end[2];
-    VDel4FB554 *obj = *(VDel4FB554 **)(arg0 + 0x134);
+    VDel4FB554 *obj = ((VDel4FB554 *)((LifeTraitPanel *)arg0)->unk134);
 
     if (obj != 0) {
         if (obj != 0) {
             obj->vf08(1);
         }
-        *(VDel4FB554 **)(arg0 + 0x134) = 0;
+        *(VDel4FB554 **)((u8 *)&((LifeTraitPanel *)arg0)->unk134) = 0;
     }
-    obj = *(VDel4FB554 **)(arg0 + 0x7A8);
+    obj = ((VDel4FB554 *)((LifeTraitPanel *)arg0)->unk7A8);
     if (obj != 0) {
         if (obj != 0) {
             obj->vf08(1);
         }
-        *(VDel4FB554 **)(arg0 + 0x7A8) = 0;
+        *(VDel4FB554 **)((u8 *)&((LifeTraitPanel *)arg0)->unk7A8) = 0;
     }
 
     PanelPictureIter_Clear(it);
-    for (PanelPictureList_Begin(begin, (u32)(arg0 + 0x400)), PanelPictureIter_Copy(it, begin);
+    for (PanelPictureList_Begin(begin, (u32)(((LifeTraitPanel *)arg0)->obj400)), PanelPictureIter_Copy(it, begin);
          PanelPictureList_End(end, arg0 + 0x400), PanelPictureIter_NotEqual(it, end);
          PanelPictureIter_Next(it)) {
         if (*(VDel4FB554 **)PanelPictureIter_Get(it) != 0) {
@@ -262,43 +287,43 @@ void LifeTraitPanel_Update(u8 *self) {
     fn_1_4C05E4(self);
     if (v->v24() == 0) return;
     if (self[0x7A0] != 0) {
-        if (((V4DDC54 *)(self + 0x720))->v1C()) {
+        if (((V4DDC54 *)(((LifeTraitPanel *)self)->obj720))->v1C()) {
             self[0x7A0] = 0;
-            (*(V4DDC54 **)(self + 0x7A8))->v10(1);
+            (((V4DDC54 *)((LifeTraitPanel *)self)->unk7A8))->v10(1);
         } else {
             if (self[0x7A1] != 0) {
-                (*(V4DDC54 **)(self + 0x7A8))->v10(0);
+                (((V4DDC54 *)((LifeTraitPanel *)self)->unk7A8))->v10(0);
             } else {
-                (*(V4DDC54 **)(self + 0x7A8))->v10(1);
+                (((V4DDC54 *)((LifeTraitPanel *)self)->unk7A8))->v10(1);
             }
             return;
         }
     }
     if (Input_IsUpPressed(0)) {
-        if (ListCursor_MoveUp(self + 0x7AC)) {
+        if (ListCursor_MoveUp(((LifeTraitPanel *)self)->obj7AC)) {
             v->v64();
             LifeTraitPanel_StartScroll(self);
             if (self[0x7A1] == 0) ((s32 (*)(s32, s32))Sound_PlayEffect)((s32)(((s32 (*)(void))Engine_GetSound)()), (s32)(0x1000));
         }
     } else if (Input_IsDownPressed(0)) {
-        if (ListCursor_MoveDown(self + 0x7AC)) {
+        if (ListCursor_MoveDown(((LifeTraitPanel *)self)->obj7AC)) {
             v->v64();
             LifeTraitPanel_StartScroll(self);
             if (self[0x7A1] == 0) ((s32 (*)(s32, s32))Sound_PlayEffect)((s32)(((s32 (*)(void))Engine_GetSound)()), (s32)(0x1000));
         }
     }
     if (Input_IsLeftPressed(0)) {
-        if (ListCursor_MoveLeft(self + 0x7AC)) {
+        if (ListCursor_MoveLeft(((LifeTraitPanel *)self)->obj7AC)) {
             v->v64();
             ((s32 (*)(s32, s32))Sound_PlayEffect)((s32)(((s32 (*)(void))Engine_GetSound)()), (s32)(0x1000));
         }
     } else if (Input_IsRightPressed(0)) {
-        if (ListCursor_MoveRight(self + 0x7AC)) {
+        if (ListCursor_MoveRight(((LifeTraitPanel *)self)->obj7AC)) {
             v->v64();
             ((s32 (*)(s32, s32))Sound_PlayEffect)((s32)(((s32 (*)(void))Engine_GetSound)()), (s32)(0x1000));
         }
     } else if (Input_IsAcceptPressed(0)) {
-        if (*(s16 *)(self + 0x822) != ListCursor_GetIndex(self + 0x7AC) && *(s16 *)(self + 0x824) != ListCursor_GetIndex(self + 0x7AC)) {
+        if (((LifeTraitPanel *)self)->unk822 != ListCursor_GetIndex(((LifeTraitPanel *)self)->obj7AC) && ((LifeTraitPanel *)self)->unk824 != ListCursor_GetIndex(self + 0x7AC)) {
             v->v64();
             LifeInputPanel_SetChanged(self, 1);
             ((s32 (*)(s32, s32))Sound_PlayEffect)((s32)(((s32 (*)(void))Engine_GetSound)()), (s32)(0x1001));
@@ -315,7 +340,7 @@ void LifeTraitPanel_Update(u8 *self) {
         LifeInputPanel_SetState(self, 3);
     }
     LifeTraitPanel_PlaceCursor(self);
-    ScrollBar_SetPosition(*(void **)(self + 0x7A4), ListCursor_GetLastVisibleRow(self + 0x7AC), 0);
+    ScrollBar_SetPosition(((LifeTraitPanel *)self)->unk7A4, ListCursor_GetLastVisibleRow(((LifeTraitPanel *)self)->obj7AC), 0);
 }
 }
 #pragma cplusplus reset
@@ -327,7 +352,7 @@ void LifeTraitPanel_Close(void *arg0) {
 /* Gives the new player the extra trait under the cursor. */
 void LifeTraitPanel_KeepChoice(u8 *arg0) {
     LifeInputPanel_KeepChoice(arg0);
-    Life_SetLastTrait(0, LifeTraitPanel_GetTrait(arg0, ListCursor_GetIndex(arg0 + 0x7ac)));
+    Life_SetLastTrait(0, LifeTraitPanel_GetTrait(arg0, ListCursor_GetIndex(((LifeTraitPanel *)arg0)->obj7AC)));
 }
 #pragma opt_common_subs off
 #pragma cplusplus on
@@ -370,22 +395,22 @@ static inline u8 *Panel4DDFC8(u8 *self, u8 i) { return self + 0x520 + i * 0x100;
 extern "C" void LifeTraitPanel_Build(u8 *self) {
     LifeInputPanel_Build(self);
     self[0x818] = 0x11;
-    *(void **)(self + 0x134) = Screen_CreatePanel((void *)LifeInputPanel_GetGroup(self), 1);
-    Pane_SetRoot(*(void **)(self + 0x134), 0);
+    ((LifeTraitPanel *)self)->unk134 = Screen_CreatePanel((void *)LifeInputPanel_GetGroup(self), 1);
+    Pane_SetRoot(((LifeTraitPanel *)self)->unk134, 0);
     const V4DDFC8 &p0 = SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input, 0x40177468);
     const V4DDFC8 &p1 = SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input, 0x4017746C);
-    (*(C4DDFC8 **)(self + 0x134))->v3C(p1.x - p0.x, p1.y - p0.y);
-    Pane_SetPosXY(*(void **)(self + 0x134), p0.x, p0.y);
-    Screen_AttachNode(self + 0x140, LifeInputPanel_GetGroup(self));
-    Pane_SetRoot(self + 0x140, 0);
-    Picture_Load(self + 0x140, FILE_mylife_myplayer_info_input, 0x401783BC);
-    Screen_AttachNode(self + 0x240, LifeInputPanel_GetGroup(self));
-    Pane_SetRoot(self + 0x240, 0);
-    Pane_SetRect(self + 0x240, Math_SetRect(&Rect4DDFC8(), p0.x, p0.y + 2.0f, p1.x, p1.y));
-    Pane_SetClipping(self + 0x240, 1);
-    Pane_SetRectTransformed(self + 0x240, 1);
-    Screen_AttachNode(self + 0x320, self + 0x240);
-    Pane_SetRoot(self + 0x320, 0);
+    (((C4DDFC8 *)((LifeTraitPanel *)self)->unk134))->v3C(p1.x - p0.x, p1.y - p0.y);
+    Pane_SetPosXY(((LifeTraitPanel *)self)->unk134, p0.x, p0.y);
+    Screen_AttachNode(((LifeTraitPanel *)self)->obj140, LifeInputPanel_GetGroup(self));
+    Pane_SetRoot(((LifeTraitPanel *)self)->obj140, 0);
+    Picture_Load(((LifeTraitPanel *)self)->obj140, FILE_mylife_myplayer_info_input, 0x401783BC);
+    Screen_AttachNode(((LifeTraitPanel *)self)->obj240, LifeInputPanel_GetGroup(self));
+    Pane_SetRoot(((LifeTraitPanel *)self)->obj240, 0);
+    Pane_SetRect(((LifeTraitPanel *)self)->obj240, Math_SetRect(&Rect4DDFC8(), p0.x, p0.y + 2.0f, p1.x, p1.y));
+    Pane_SetClipping(((LifeTraitPanel *)self)->obj240, 1);
+    Pane_SetRectTransformed(((LifeTraitPanel *)self)->obj240, 1);
+    Screen_AttachNode(((LifeTraitPanel *)self)->obj320, ((LifeTraitPanel *)self)->obj240);
+    Pane_SetRoot(((LifeTraitPanel *)self)->obj320, 0);
     V4DDFC8 base, right, down;
     ((void (*)(V4DDFC8 *))Math_ClearVec4)(&base);
     ((void (*)(V4DDFC8 *))Math_ClearVec4)(&right);
@@ -393,10 +418,10 @@ extern "C" void LifeTraitPanel_Build(u8 *self) {
     Math_CopyVec4_F118(&base, &SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input, 0x40177470));
     Math_CopyVec4_F118(&right, &Vec_Subtract(&SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input, 0x40177474), &base));
     Math_CopyVec4_F118(&down, &Vec_Subtract(&SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input, 0x40177478), &base));
-    *(s16 *)(self + 0x81A) = (s32)base.x;
-    *(s16 *)(self + 0x81C) = (s32)base.y;
-    *(s16 *)(self + 0x81E) = (s32)right.x;
-    *(s16 *)(self + 0x820) = (s32)down.y;
+    ((LifeTraitPanel *)self)->unk81A = (s32)base.x;
+    ((LifeTraitPanel *)self)->unk81C = (s32)base.y;
+    ((LifeTraitPanel *)self)->unk81E = (s32)right.x;
+    *(s16 *)((u8 *)&((LifeTraitPanel *)self)->unk820) = (s32)down.y;
     void *parent;
     s32 count, n;
     for (u8 i = 0; i < self[0x818]; i++) {
@@ -415,22 +440,22 @@ extern "C" void LifeTraitPanel_Build(u8 *self) {
         Picture_Load(Panel4DDFC8(self, i), FILE_mylife_myplayer_info_input, 0x40178428);
         ((C4DDFC8 *)Panel4DDFC8(self, i))->v10(0);
     }
-    *(void **)(self + 0x7A8) = CursorFrame_New(LifeInputPanel_GetGroup(self), 0);
-    Pane_SetRoot(*(void **)(self + 0x7A8), 0);
-    CursorFrame_FitPictureFromFile(*(void **)(self + 0x7A8), FILE_mylife_myplayer_info_input, 0x40177B4C, 1);
-    (*(C4DDFC8 **)(self + 0x7A8))->v10(0);
-    Pane_SetPosXY(*(void **)(self + 0x7A8), base.x, base.y);
-    ListCursor_SetOrientation(self + 0x7AC, 1);
-    ListCursor_SetCount(self + 0x7AC, self[0x818]);
-    ListCursor_SetColumns(self + 0x7AC, 2);
-    ListCursor_SetVisibleRows(self + 0x7AC, 3);
-    ListCursor_SetScrollByLine(self + 0x7AC, 1);
+    ((LifeTraitPanel *)self)->unk7A8 = CursorFrame_New(LifeInputPanel_GetGroup(self), 0);
+    Pane_SetRoot(((LifeTraitPanel *)self)->unk7A8, 0);
+    CursorFrame_FitPictureFromFile(((LifeTraitPanel *)self)->unk7A8, FILE_mylife_myplayer_info_input, 0x40177B4C, 1);
+    (((C4DDFC8 *)((LifeTraitPanel *)self)->unk7A8))->v10(0);
+    Pane_SetPosXY(((LifeTraitPanel *)self)->unk7A8, base.x, base.y);
+    ListCursor_SetOrientation(((LifeTraitPanel *)self)->obj7AC, 1);
+    ListCursor_SetCount(((LifeTraitPanel *)self)->obj7AC, self[0x818]);
+    ListCursor_SetColumns(((LifeTraitPanel *)self)->obj7AC, 2);
+    ListCursor_SetVisibleRows(((LifeTraitPanel *)self)->obj7AC, 3);
+    ListCursor_SetScrollByLine(((LifeTraitPanel *)self)->obj7AC, 1);
     Math_CopyVec4_F118(&base, &SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input, 0x4017747C));
     Math_CopyVec4_F118(&right, &SeasonLayout_GetPicturePosition(FILE_mylife_myplayer_info_input, 0x40177480));
     parent = LifeInputPanel_GetGroup(self);
     count = self[0x818];
-    *(void **)(self + 0x7A4) = ScrollBar_Add(self, parent, count / 2 + count % 2, 3, 0, (s32)(right.y - base.y), 0, 0, 0.125f);
-    ScrollBar_SetPos(*(void **)(self + 0x7A4), base.x, base.y);
+    ((LifeTraitPanel *)self)->unk7A4 = ScrollBar_Add(self, parent, count / 2 + count % 2, 3, 0, (s32)(right.y - base.y), 0, 0, 0.125f);
+    ScrollBar_SetPos(((LifeTraitPanel *)self)->unk7A4, base.x, base.y);
     LifeTraitPanel_PlaceCursor(self);
 }
 #pragma fp_contract reset
@@ -443,14 +468,14 @@ extern u8 PackedPlayer_GetMainPosition(void *);
 #pragma cplusplus on
 /* Hides or shows the frame over the chosen trait. */
 extern "C" void LifeTraitPanel_HideCursor(u8 *arg0) {
-    (*(VCls4E1308 **)(arg0 + 0x7A8))->vf10();
+    (((VCls4E1308 *)((LifeTraitPanel *)arg0)->unk7A8))->vf10();
 }
 #pragma cplusplus reset
 
 /* Puts the frame over the chosen trait. */
 void LifeTraitPanel_PlaceCursor(u8 *arg0) {
-    f32 a = (f32)(*(u16 *)(arg0 + 0x81C) + *(u16 *)(arg0 + 0x820) * ListCursor_GetVisibleRow(arg0 + 0x7AC));
-    Pane_SetPosXY(*(void **)(arg0 + 0x7A8), (f32)(*(u16 *)(arg0 + 0x81A) + *(u16 *)(arg0 + 0x81E) * ListCursor_GetColumn(arg0 + 0x7AC)), a);
+    f32 a = (f32)(*(u16 *)((u8 *)&((LifeTraitPanel *)arg0)->unk81C) + ((LifeTraitPanel *)arg0)->unk820 * ListCursor_GetVisibleRow(((LifeTraitPanel *)arg0)->obj7AC));
+    Pane_SetPosXY(((LifeTraitPanel *)arg0)->unk7A8, (f32)(*(u16 *)((u8 *)&((LifeTraitPanel *)arg0)->unk81A) + *(u16 *)((u8 *)&((LifeTraitPanel *)arg0)->unk81E) * ListCursor_GetColumn(arg0 + 0x7AC)), a);
 }
 #pragma cplusplus on
 extern "C" void Math_SetPoint(void *, f32, f32);
@@ -474,36 +499,36 @@ void LifeTraitPanel_StartAtChoice(void * self_) {
 
     r = Life_GetLastTrait(0);
     if (r != 0) {
-        ListCursor_SetIndex(self + 0x7AC, LifeTraitPanel_FindOption(self, r));
+        ListCursor_SetIndex(((LifeTraitPanel *)self)->obj7AC, LifeTraitPanel_FindOption(self, r));
     } else {
-        ListCursor_SetIndex(self + 0x7AC, 0);
+        ListCursor_SetIndex(((LifeTraitPanel *)self)->obj7AC, 0);
     }
     n = ((s32 (*)(void *))ListCursor_GetRow)(self + 0x7AC) - 2;
     half = ListCursor_GetCount(self + 0x7AC) / 2 + ListCursor_GetCount(self + 0x7AC) % 2;
     if (n >= 0) {
         if (n == half - 3) {
-            Pane_SetY(self + 0x320, (f32) - (n * *(u16 *)(self + 0x820)));
+            Pane_SetY(((LifeTraitPanel *)self)->obj320, (f32) - (n * ((LifeTraitPanel *)self)->unk820));
         } else {
-            Pane_SetY(self + 0x320, (f32) - ((n + 1) * *(u16 *)(self + 0x820)));
+            Pane_SetY(((LifeTraitPanel *)self)->obj320, (f32) - ((n + 1) * ((LifeTraitPanel *)self)->unk820));
         }
     } else {
-        Pane_SetY(self + 0x320, 0.0f);
+        Pane_SetY(((LifeTraitPanel *)self)->obj320, 0.0f);
     }
 }
 
 /* Starts moving the list of traits towards the cursor. */
 extern "C" void LifeTraitPanel_StartScroll(u8 *arg0) {
-    s32 a = ((s32 (*)(s32))ListCursor_GetRow)((s32)(arg0 + 0x7AC));
+    s32 a = ((s32 (*)(s32))ListCursor_GetRow)((s32)(((LifeTraitPanel *)arg0)->obj7AC));
     s32 row = -(a - ListCursor_GetVisibleRow(arg0 + 0x7AC));
-    s32 pos = (s32)Pane_GetY(arg0 + 0x320);
-    s32 diff = row * *(u16 *)(arg0 + 0x820) - pos;
-    if (__abs(diff) > *(u16 *)(arg0 + 0x820)) {
+    s32 pos = (s32)Pane_GetY(((LifeTraitPanel *)arg0)->obj320);
+    s32 diff = row * ((LifeTraitPanel *)arg0)->unk820 - pos;
+    if (__abs(diff) > ((LifeTraitPanel *)arg0)->unk820) {
         arg0[0x7A1] = 1;
         ((s32 (*)(s32, s32))Sound_PlayEffect)((s32)(((s32 (*)(void))Engine_GetSound)()), (s32)(0x100E));
     } else {
         arg0[0x7A1] = 0;
     }
-    ((ScrollMove4DE6C8 *)(arg0 + 0x720))->vf28();
+    ((ScrollMove4DE6C8 *)(((LifeTraitPanel *)arg0)->obj720))->vf28();
     ((ScrollMove4DE6C8 *)(arg0 + 0x720))->vf0C((((const ScrollPos4DE6C8 &(*)(const EmptyPos4DE6C8 &, f32, f32))Math_SetPoint)(EmptyPos4DE6C8(), 0.0f, (f32)diff)), 8);
     ((ScrollMove4DE6C8 *)(arg0 + 0x720))->vf18(arg0 + 0x320);
     arg0[0x7A0] = 1;
@@ -564,12 +589,12 @@ void LifeTraitPanel_FillOptions(void *self_) {
         }
         self[0x818] = 11;
     }
-    ListCursor_SetOrientation(self + 0x7ac, 1);
+    ListCursor_SetOrientation(((LifeTraitPanel *)self)->obj7AC, 1);
     ListCursor_SetCount(self + 0x7ac, self[0x818]);
     ListCursor_SetColumns(self + 0x7ac, 2);
     ListCursor_SetVisibleRows(self + 0x7ac, 3);
     ListCursor_SetScrollByLine(self + 0x7ac, 1);
-    ScrollBar_SetCount(*(void **)(self + 0x7a4), self[0x818] / 2 + self[0x818] % 2);
+    ScrollBar_SetCount(((LifeTraitPanel *)self)->unk7A4, self[0x818] / 2 + self[0x818] % 2);
 }
 #pragma inline_depth(smart)
 #pragma dont_inline reset

@@ -317,6 +317,18 @@ extern "C" void *MatchBonusRow_Create(void *arg0, s32 arg1) {
     return arg0;
 }
 
+typedef struct MatchBonusRow {
+    /* 0000 */ u8 pad0[0xE0];
+    /* 00E0 */ s32 unkE0;
+    /* 00E4 */ u8 padE4[0x4];
+    /* 00E8 */ VObjDel44E4D4 *unkE8;
+    /* 00EC */ VObjDel44E4D4 *unkEC;
+    /* 00F0 */ VObjDel44E4D4 *unkF0;
+    /* 00F4 */ u8 objF4[0x8];
+    /* 00FC */ void *unkFC;
+    /* 0100 */ void *unk100;
+    /* 0104 */ void *unk104;
+} MatchBonusRow;
 #pragma cplusplus on
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -327,21 +339,21 @@ extern "C" void *MatchBonusRow_Destroy(void *arg0, s32 arg1) {
         s32 i;
         s32 off;
         *(void **)arg0 = ((u32 *)lbl_1_data_1602D8);
-        if (*(VObjDel44E4D4 **)((u8 *)arg0 + 0xEC) != 0) {
-            delete *(VObjDel44E4D4 **)((u8 *)arg0 + 0xEC);
-            *(VObjDel44E4D4 **)((u8 *)arg0 + 0xEC) = 0;
+        if (((MatchBonusRow *)arg0)->unkEC != 0) {
+            delete ((MatchBonusRow *)arg0)->unkEC;
+            ((MatchBonusRow *)arg0)->unkEC = 0;
         }
-        if (*(VObjDel44E4D4 **)((u8 *)arg0 + 0xFC) != 0) {
-            delete *(VObjDel44E4D4 **)((u8 *)arg0 + 0xFC);
-            *(VObjDel44E4D4 **)((u8 *)arg0 + 0xFC) = 0;
+        if (((VObjDel44E4D4 *)((MatchBonusRow *)arg0)->unkFC) != 0) {
+            delete ((VObjDel44E4D4 *)((MatchBonusRow *)arg0)->unkFC);
+            *(VObjDel44E4D4 **)((u8 *)&((MatchBonusRow *)arg0)->unkFC) = 0;
         }
-        if (*(VObjDel44E4D4 **)((u8 *)arg0 + 0xE8) != 0) {
-            delete *(VObjDel44E4D4 **)((u8 *)arg0 + 0xE8);
-            *(VObjDel44E4D4 **)((u8 *)arg0 + 0xE8) = 0;
+        if (((MatchBonusRow *)arg0)->unkE8 != 0) {
+            delete ((MatchBonusRow *)arg0)->unkE8;
+            ((MatchBonusRow *)arg0)->unkE8 = 0;
         }
-        if (*(VObjDel44E4D4 **)((u8 *)arg0 + 0xF0) != 0) {
-            delete *(VObjDel44E4D4 **)((u8 *)arg0 + 0xF0);
-            *(VObjDel44E4D4 **)((u8 *)arg0 + 0xF0) = 0;
+        if (((MatchBonusRow *)arg0)->unkF0 != 0) {
+            delete ((MatchBonusRow *)arg0)->unkF0;
+            ((MatchBonusRow *)arg0)->unkF0 = 0;
         }
         for (i = 0, off = 0; i < 2; i++, off += 4) {
             if (*(VObjDel44E4D4 **)((u8 *)arg0 + off + 0xF4) != 0) {
@@ -481,23 +493,23 @@ extern "C" void MatchBonusRow_Build(void *arg0) {
 extern "C" void SeasonChangeGauge_SetBarFraction(void *, s32, f32);
 extern "C" void SeasonChangeGauge_SetChange(void *, s32, f32, f32);
 extern "C" void MatchBonusRow_SetBar(u8 *arg0, f32 arg1, f32 arg2) {
-    if (*(Obj6A4250 **)(arg0 + 0xFC) == 0) {
+    if (((Obj6A4250 *)((MatchBonusRow *)arg0)->unkFC) == 0) {
         return;
     }
     if (arg2 < 0.0f) {
-        (*(Obj6A4250 **)(arg0 + 0xFC))->vf10(1);
-        SeasonGauge_SetBarVisible((u8 *)(*(void **)(arg0 + 0xFC)), 2, 1);
-        SeasonChangeGauge_SetBarFraction(*(void **)(arg0 + 0xFC), 2, arg1);
-        SeasonChangeGauge_SetBarFraction(*(void **)(arg0 + 0xFC), 2, arg1);
+        (((Obj6A4250 *)((MatchBonusRow *)arg0)->unkFC))->vf10(1);
+        SeasonGauge_SetBarVisible((u8 *)(((MatchBonusRow *)arg0)->unkFC), 2, 1);
+        SeasonChangeGauge_SetBarFraction(((MatchBonusRow *)arg0)->unkFC, 2, arg1);
+        SeasonChangeGauge_SetBarFraction(((MatchBonusRow *)arg0)->unkFC, 2, arg1);
     } else {
-        (*(Obj6A4250 **)(arg0 + 0xFC))->vf10(1);
+        (((Obj6A4250 *)((MatchBonusRow *)arg0)->unkFC))->vf10(1);
         if (arg1 < arg2) {
-            SeasonChangeGauge_SetChange(*(void **)(arg0 + 0xFC), 1, arg1, arg2);
+            SeasonChangeGauge_SetChange(((MatchBonusRow *)arg0)->unkFC, 1, arg1, arg2);
         } else if (arg1 > arg2) {
-            SeasonChangeGauge_SetChange(*(void **)(arg0 + 0xFC), 1, arg1, arg2);
+            SeasonChangeGauge_SetChange(((MatchBonusRow *)arg0)->unkFC, 1, arg1, arg2);
         } else {
-            SeasonGauge_SetBarVisible((u8 *)(*(void **)(arg0 + 0xFC)), 2, 1);
-            SeasonChangeGauge_SetBarFraction(*(void **)(arg0 + 0xFC), 2, arg1);
+            SeasonGauge_SetBarVisible((u8 *)(((MatchBonusRow *)arg0)->unkFC), 2, 1);
+            SeasonChangeGauge_SetBarFraction(((MatchBonusRow *)arg0)->unkFC, 2, arg1);
         }
     }
 }
@@ -510,38 +522,38 @@ extern "C" void MatchBonusRow_SetBar(u8 *arg0, f32 arg1, f32 arg2) {
 extern "C" void MatchBonusRow_ShowLevelMark(u8 *arg0, s32 arg1) {
     s32 i;
     for (i = 0; i < 2; i++) {
-        if (((VObj6A5050 **)(arg0 + 0xF4))[i] == 0) {
+        if (((VObj6A5050 **)(((MatchBonusRow *)arg0)->objF4))[i] == 0) {
             return;
         }
     }
     if (arg1 == 2) {
-        ((VObj6A5050 **)(arg0 + 0xF4))[0]->vf10(0);
+        ((VObj6A5050 **)(((MatchBonusRow *)arg0)->objF4))[0]->vf10(0);
         ((VObj6A5050 **)(arg0 + 0xF4))[1]->vf10(0);
     } else if (arg1 == 0) {
-        ((VObj6A5050 **)(arg0 + 0xF4))[0]->vf10(1);
+        ((VObj6A5050 **)(((MatchBonusRow *)arg0)->objF4))[0]->vf10(1);
         ((VObj6A5050 **)(arg0 + 0xF4))[1]->vf10(0);
     } else {
-        ((VObj6A5050 **)(arg0 + 0xF4))[0]->vf10(0);
+        ((VObj6A5050 **)(((MatchBonusRow *)arg0)->objF4))[0]->vf10(0);
         ((VObj6A5050 **)(arg0 + 0xF4))[1]->vf10(1);
     }
 }
 extern "C" void MatchBonusRow_SetText(u8 *arg0, void *arg1_) {
     int arg1 = (int)arg1_;
-    VObj6A5050 *o = *(VObj6A5050 **)(arg0 + 0xEC);
+    VObj6A5050 *o = ((VObj6A5050 *)((MatchBonusRow *)arg0)->unkEC);
     if (o != 0) {
         o->vf10(1);
-        (*(VObj6A5050 **)(arg0 + 0xEC))->vf40(arg1);
+        (((VObj6A5050 *)((MatchBonusRow *)arg0)->unkEC))->vf40(arg1);
     }
 }
 
 extern "C" void MatchBonusRow_SetAmount(u8 *arg0, s32 arg1) {
-    VObj6A5050 *o = *(VObj6A5050 **)(arg0 + 0xF0);
+    VObj6A5050 *o = ((VObj6A5050 *)((MatchBonusRow *)arg0)->unkF0);
     if (o != 0) {
         o->vf10(1);
         if (arg1 > 9999) {
             arg1 = 9999;
         }
-        NumberText_SetValue(*(void **)(arg0 + 0xF0), arg1, 1, 0);
+        NumberText_SetValue(((void *)((MatchBonusRow *)arg0)->unkF0), arg1, 1, 0);
     }
 }
 
@@ -553,21 +565,21 @@ extern "C" void fn_1_6A5138(void) {
 extern "C" void MatchBonusRow_SetLevel(u8 *arg0, s32 arg1) {
     u8 *p;
     s32 i;
-    if (*(void **)(arg0 + 0x100) != 0 && *(void **)(arg0 + 0x104) != 0) {
+    if (((MatchBonusRow *)arg0)->unk100 != 0 && ((MatchBonusRow *)arg0)->unk104 != 0) {
         p = arg0;
         for (i = 0; i < 2; i++) {
-            (*(VObj6A5050 **)(p + 0x100))->vf10(1);
+            (((VObj6A5050 *)((MatchBonusRow *)p)->unk100))->vf10(1);
             p += 4;
         }
         if (arg1 == 0) {
-            (*(VObj6A5050 **)(arg0 + 0x100))->vf10(0);
-            NumberText_SetValue(*(void **)(arg0 + 0x104), 1, 1, 0);
+            (((VObj6A5050 *)((MatchBonusRow *)arg0)->unk100))->vf10(0);
+            NumberText_SetValue(((MatchBonusRow *)arg0)->unk104, 1, 1, 0);
         }
         if (arg1 > 9) {
             arg1 = 9;
         }
-        NumberText_SetValue(*(void **)(arg0 + 0x100), arg1, 1, 0);
-        *(s32 *)(arg0 + 0xE0) = arg1;
+        NumberText_SetValue(((MatchBonusRow *)arg0)->unk100, arg1, 1, 0);
+        ((MatchBonusRow *)arg0)->unkE0 = arg1;
     }
 }
 
@@ -673,30 +685,37 @@ void *MatchBonusTotal_Create(O3A *arg0) {
     return arg0;
 }
 
+typedef struct MatchBonusTotal {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ void *unkDC;
+    /* 00E0 */ void *unkE0;
+    /* 00E4 */ void *unkE4;
+    /* 00E8 */ s32 unkE8;
+} MatchBonusTotal;
 #pragma cplusplus on
 extern "C" void *MatchBonusTotal_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        VObj6A55A0b *a = *(VObj6A55A0b **)((u8 *)arg0 + 0xE4);
+        VObj6A55A0b *a = ((VObj6A55A0b *)((MatchBonusTotal *)arg0)->unkE4);
         *(void **)arg0 = ((u32 *)lbl_1_data_160368);
         if (a != 0) {
             if (a != 0) {
                 a->vf18(1);
             }
-            *(void **)((u8 *)arg0 + 0xE4) = 0;
+            ((MatchBonusTotal *)arg0)->unkE4 = 0;
         }
-        VObj6A55A0 *b = *(VObj6A55A0 **)((u8 *)arg0 + 0xE0);
+        VObj6A55A0 *b = ((VObj6A55A0 *)((MatchBonusTotal *)arg0)->unkE0);
         if (b != 0) {
             if (b != 0) {
                 b->vf08(1);
             }
-            *(void **)((u8 *)arg0 + 0xE0) = 0;
+            ((MatchBonusTotal *)arg0)->unkE0 = 0;
         }
-        VObj6A55A0 *c = *(VObj6A55A0 **)((u8 *)arg0 + 0xDC);
+        VObj6A55A0 *c = ((VObj6A55A0 *)((MatchBonusTotal *)arg0)->unkDC);
         if (c != 0) {
             if (c != 0) {
                 c->vf08(1);
             }
-            *(void **)((u8 *)arg0 + 0xDC) = 0;
+            ((MatchBonusTotal *)arg0)->unkDC = 0;
         }
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -723,30 +742,30 @@ extern "C" void *MatchBonusTotal_New(void *arg0) {
 void MatchBonusTotal_Build(void *arg0) {
     f32 v[4] __attribute__((aligned(16)));
     Pane_SetRoot(arg0, 0);
-    *(void **)((u8 *)arg0 + 0xDC) = Window_New(arg0);
-    Window_AddText(*(void **)((u8 *)arg0 + 0xDC), FILE_season_point_get, lbl_1_data_160360, 0, 0);
-    *(void **)((u8 *)arg0 + 0xE0) = NumberText_Create(arg0, 0, 0x10);
-    Pane_SetRoot(*(void **)((u8 *)arg0 + 0xE0), 0);
+    ((MatchBonusTotal *)arg0)->unkDC = Window_New(arg0);
+    Window_AddText(((MatchBonusTotal *)arg0)->unkDC, FILE_season_point_get, lbl_1_data_160360, 0, 0);
+    ((MatchBonusTotal *)arg0)->unkE0 = NumberText_Create(arg0, 0, 0x10);
+    Pane_SetRoot(((MatchBonusTotal *)arg0)->unkE0, 0);
     SeasonLayout_GetPicturePosition(v, FILE_season_point_get, lbl_1_data_160364);
-    Pane_SetPos(*(void **)((u8 *)arg0 + 0xE0), v);
-    NumberText_SetAlign(*(void **)((u8 *)arg0 + 0xE0), 1);
-    NumberText_SetColor(*(void **)((u8 *)arg0 + 0xE0), 4);
-    *(void **)((u8 *)arg0 + 0xE4) = MatchDisplayCounter_Create();
-    MatchDisplayCounter_SetNumberText(*(void **)((u8 *)arg0 + 0xE4), *(void **)((u8 *)arg0 + 0xE0));
-    MatchDisplayCounter_SetColors(*(void **)((u8 *)arg0 + 0xE4), 4, 4);
+    Pane_SetPos(((MatchBonusTotal *)arg0)->unkE0, v);
+    NumberText_SetAlign(((MatchBonusTotal *)arg0)->unkE0, 1);
+    NumberText_SetColor(((MatchBonusTotal *)arg0)->unkE0, 4);
+    ((MatchBonusTotal *)arg0)->unkE4 = MatchDisplayCounter_Create();
+    MatchDisplayCounter_SetNumberText(((MatchBonusTotal *)arg0)->unkE4, ((MatchBonusTotal *)arg0)->unkE0);
+    MatchDisplayCounter_SetColors(((MatchBonusTotal *)arg0)->unkE4, 4, 4);
 }
 
 void MatchBonusTotal_SetAmount(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0xE8) = arg1;
+    ((MatchBonusTotal *)arg0)->unkE8 = arg1;
 }
 
 void MatchBonusTotal_StartCount(u8 *arg0) {
-    MatchDisplayCounter_StartCount(*(void **)(arg0 + 0xE4), 0, *(void **)(arg0 + 0xE8), 0);
+    MatchDisplayCounter_StartCount(((MatchBonusTotal *)arg0)->unkE4, 0, *(void **)((u8 *)&((MatchBonusTotal *)arg0)->unkE8), 0);
 }
 
 #pragma cplusplus on
 extern "C" void MatchBonusTotal_Update(u8 *arg0) {
-    (*(V6A5800 **)(arg0 + 0xE4))->vf10();
+    (((V6A5800 *)((MatchBonusTotal *)arg0)->unkE4))->vf10();
     Pane_Draw(arg0);
 }
 #pragma cplusplus reset
@@ -871,23 +890,46 @@ s32 SeasonAutoPractice_ChooseSpecial(u8 *arg0) {
     return Growth_PickRandomTrait(*(u16 *)(arg0 + 0xF4)) + 0x20;
 }
 
+typedef struct SeasonPracticeBoard {
+    /* 0000 */ u8 pad0[0x9DC];
+    /* 09DC */ void *unk9DC;
+    /* 09E0 */ u16 unk9E0;
+    /* 09E2 */ u8 pad9E2[0x122];
+    /* 0B04 */ u8 objB04[0x420];
+    /* 0F24 */ u8 objF24[0x920];
+    /* 1844 */ s32 unk1844;
+    /* 1848 */ s32 unk1848;
+    /* 184C */ u8 *unk184C;
+    /* 1850 */ u8 obj1850[0xC0];
+    /* 1910 */ u8 obj1910[0x4];
+    /* 1914 */ u8 obj1914[0x4];
+    /* 1918 */ u8 obj1918[0x4];
+    /* 191C */ u8 obj191C[0x4];
+    /* 1920 */ u8 obj1920[0x10];
+    /* 1930 */ u8 obj1930[0x10];
+    /* 1940 */ int unk1940;
+    /* 1944 */ int unk1944;
+    /* 1948 */ s32 unk1948;
+    /* 194C */ u8 pad194C[0x2];
+    /* 194E */ u8 unk194E;
+} SeasonPracticeBoard;
 void *SeasonPracticeBoard_Create(u8 *arg0) {
     SeasonPracticeScrollList_Create(arg0, 0);
     SeasonPracticeRoster_Create(arg0 + 0x9DC);
     *(void **)arg0 = ((u8 *)lbl_1_data_160438);
-    *(void **)(arg0 + 0x9DC) = ((u8 *)lbl_1_data_160438) + 0x68;
-    *(s32 *)(arg0 + 0x1844) = 0;
-    *(s32 *)(arg0 + 0x1848) = 0;
-    __construct_array(arg0 + 0x1850, SeasonPracticePlayerRowHolder_InitNull, SeasonPracticePlayerRowHolder_Destroy, 4, 0x30);
-    SeasonPracticingPanelHolder_Init((int *)(arg0 + 0x1910), 0);
-    SeasonPracticeRoomPanelHolder_Init((int *)(arg0 + 0x1914), 0);
-    CursorFrameHolder_Init(arg0 + 0x1918, 0);
-    SeasonPracticeGearPanelHolder_Init((int *)(arg0 + 0x191C), 0);
-    Math_ClearVec4(arg0 + 0x1920);
-    Math_ClearVec4(arg0 + 0x1930);
-    *(s32 *)(arg0 + 0x1940) = 0xC;
-    *(s32 *)(arg0 + 0x1944) = 0xC;
-    *(s32 *)(arg0 + 0x1948) = 0x72;
+    ((SeasonPracticeBoard *)arg0)->unk9DC = ((u8 *)lbl_1_data_160438) + 0x68;
+    ((SeasonPracticeBoard *)arg0)->unk1844 = 0;
+    ((SeasonPracticeBoard *)arg0)->unk1848 = 0;
+    __construct_array(((SeasonPracticeBoard *)arg0)->obj1850, SeasonPracticePlayerRowHolder_InitNull, SeasonPracticePlayerRowHolder_Destroy, 4, 0x30);
+    SeasonPracticingPanelHolder_Init((int *)(((SeasonPracticeBoard *)arg0)->obj1910), 0);
+    SeasonPracticeRoomPanelHolder_Init((int *)(((SeasonPracticeBoard *)arg0)->obj1914), 0);
+    CursorFrameHolder_Init(((SeasonPracticeBoard *)arg0)->obj1918, 0);
+    SeasonPracticeGearPanelHolder_Init((int *)(((SeasonPracticeBoard *)arg0)->obj191C), 0);
+    Math_ClearVec4(((SeasonPracticeBoard *)arg0)->obj1920);
+    Math_ClearVec4(((SeasonPracticeBoard *)arg0)->obj1930);
+    *(s32 *)((u8 *)&((SeasonPracticeBoard *)arg0)->unk1940) = 0xC;
+    *(s32 *)((u8 *)&((SeasonPracticeBoard *)arg0)->unk1944) = 0xC;
+    ((SeasonPracticeBoard *)arg0)->unk1948 = 0x72;
     arg0[0x194C] = 1;
     arg0[0x194D] = 0;
     arg0[0x194E] = 1;
@@ -901,12 +943,12 @@ void SeasonPracticePlayerRowHolder_InitNull(int *arg0) {
 #pragma dont_inline on
 void *SeasonPracticeBoard_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        SeasonPracticeGearPanelHolder_Destroy((u8 *)arg0 + 0x191C, -1);
-        CursorFrameHolder_Destroy((u8 *)arg0 + 0x1918, -1);
-        SeasonPracticeRoomPanelHolder_Destroy((u8 *)arg0 + 0x1914, -1);
-        SeasonPracticingPanelHolder_Destroy((u8 *)arg0 + 0x1910, -1);
-        __destroy_arr((u8 *)arg0 + 0x1850, SeasonPracticePlayerRowHolder_Destroy, 4, 0x30);
-        SeasonPracticeRoster_Destroy((u8 *)arg0 + 0x9DC, 0);
+        SeasonPracticeGearPanelHolder_Destroy(((SeasonPracticeBoard *)arg0)->obj191C, -1);
+        CursorFrameHolder_Destroy(((SeasonPracticeBoard *)arg0)->obj1918, -1);
+        SeasonPracticeRoomPanelHolder_Destroy(((SeasonPracticeBoard *)arg0)->obj1914, -1);
+        SeasonPracticingPanelHolder_Destroy(((SeasonPracticeBoard *)arg0)->obj1910, -1);
+        __destroy_arr(((SeasonPracticeBoard *)arg0)->obj1850, SeasonPracticePlayerRowHolder_Destroy, 4, 0x30);
+        SeasonPracticeRoster_Destroy((u8 *)&((SeasonPracticeBoard *)arg0)->unk9DC, 0);
         SeasonPracticeScrollList_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -976,17 +1018,17 @@ extern "C" void SeasonPracticeBoard_Init(u8 *self, void *arg1, s32 arg2) {
     Math_ClearVec4((f32 *)&a);
     Math_ClearVec4((f32 *)&b);
     Math_ClearRect(&c);
-    *(Unk6B13DC **)(self + 0x1848) = (Unk6B13DC *)SeasonPracticeScene_New(self, arg2);
-    ((void (*)(void *, void *))SeasonPracticeRoomPanelHolder_Set)(self + 0x1914, SeasonPracticeRoomPanel_New(arg1));
-    slots = (s32 *)(self + 0x1850);
+    *(Unk6B13DC **)((u8 *)&((SeasonPracticeBoard *)self)->unk1848) = (Unk6B13DC *)SeasonPracticeScene_New(self, arg2);
+    ((void (*)(void *, void *))SeasonPracticeRoomPanelHolder_Set)(((SeasonPracticeBoard *)self)->obj1914, SeasonPracticeRoomPanel_New(arg1));
+    slots = (s32 *)(((SeasonPracticeBoard *)self)->obj1850);
     for (i = 0; i < 48; i++) {
         ((void (*)(void *, s32))SeasonPracticePlayerRowHolder_Set)(slots + i, (ScrollListBase_GetContentNode(self), SeasonPracticePlayerRow_New()));
         ((V6A5D78 *)((int (*)(void *))SeasonPracticePlayerRowHolder_Access)(slots + i))->v10(0);
     }
-    ((void (*)(void *, void *))SeasonPracticingPanelHolder_Set)(self + 0x1910, SeasonPracticingPanel_New(arg1));
-    ((void (*)(void *, void *))SeasonPracticeGearPanelHolder_Set)(self + 0x191c, SeasonPracticeGearPanel_New(arg1));
+    ((void (*)(void *, void *))SeasonPracticingPanelHolder_Set)(((SeasonPracticeBoard *)self)->obj1910, SeasonPracticingPanel_New(arg1));
+    ((void (*)(void *, void *))SeasonPracticeGearPanelHolder_Set)(((SeasonPracticeBoard *)self)->obj191C, SeasonPracticeGearPanel_New(arg1));
     ((V6A5D78 *)((s32 (*)(void *))SeasonPracticeGearPanelHolder_Access)(self + 0x191c))->v10(0);
-    CursorFrameHolder_Set(self + 0x1918, (void *)((s32)CursorFrame_New(ScrollListBase_GetRootNode(self), 1)));
+    CursorFrameHolder_Set(((SeasonPracticeBoard *)self)->obj1918, (void *)((s32)CursorFrame_New(ScrollListBase_GetRootNode(self), 1)));
     Pane_SetRoot(CursorFrameHolder_Access(self + 0x1918), 0);
     ((V6A5D78 *)CursorFrameHolder_Access(self + 0x1918))->v10(0);
     Node_SetChildrenDrawPass(CursorFrameHolder_Access(self + 0x1918), 8);
@@ -1032,7 +1074,7 @@ int SeasonPracticeBoard_FindGroup(void *a0, int arg1) {
     s32 i;
     u8 it[4];
     target = *SeasonPracticeEntryList_GetAt(arg0 + arg1 * 0x18 + 0x9E4, SeasonPracticeScrollList_GetSelected(arg0));
-    p = arg0 + 0xB04;
+    p = ((SeasonPracticeBoard *)arg0)->objB04;
     for (i = 0; i < 0x2C; i++) {
         SeasonPracticeEntryList_GetFirst(it, p);
         if ((unsigned short *)*SeasonPracticeEntryList_GetEntry(it) == target) return i;
@@ -1094,17 +1136,17 @@ extern "C" s32 *SeasonPracticeEntryList_GetEntry(void *arg0) {
 #pragma cplusplus reset
 
 int SeasonPracticeBoard_FindGroup(void *arg0, int arg1);
-void SeasonPracticeBoard_GetSelectedGroup(char *arg0) { SeasonPracticeBoard_FindGroup(arg0, *(int *)(arg0 + 0x1940)); }
+void SeasonPracticeBoard_GetSelectedGroup(char *arg0) { SeasonPracticeBoard_FindGroup(arg0, ((SeasonPracticeBoard *)arg0)->unk1940); }
 
-void SeasonPracticeBoard_SetPlayerCard(char *arg0, int arg1) { *(int *)(arg0 + 0x184c) = arg1; }
+void SeasonPracticeBoard_SetPlayerCard(char *arg0, int arg1) { *(int *)((u8 *)&((SeasonPracticeBoard *)arg0)->unk184C) = arg1; }
 
 extern s32 SeasonPracticeRoster_JoinGroup(void *, s32);
 void SeasonPracticeBoard_FreezeCursor(void *arg0) {
-    CursorFrame_SetStill(CursorFrameHolder_Access((char *)arg0 + 0x1918), 1);
+    CursorFrame_SetStill(CursorFrameHolder_Access(((SeasonPracticeBoard *)arg0)->obj1918), 1);
 }
 
 void SeasonPracticeBoard_ReleaseCursor(void *arg0) {
-    CursorFrame_SetStill(CursorFrameHolder_Access((char *)arg0 + 0x1918), 0);
+    CursorFrame_SetStill(CursorFrameHolder_Access(((SeasonPracticeBoard *)arg0)->obj1918), 0);
 }
 
 void SeasonPracticeBoard_SetKind(u8 *arg0, int arg1, int arg2) {
@@ -1114,7 +1156,7 @@ void SeasonPracticeBoard_SetKind(u8 *arg0, int arg1, int arg2) {
     s32 it;
     s32 end;
     limit = 0x2C;
-    *(int *)(arg0 + 0x1940) = arg1;
+    ((SeasonPracticeBoard *)arg0)->unk1940 = arg1;
     if (arg1 < 0xB) {
         limit = 0x10;
     }
@@ -1150,14 +1192,14 @@ extern s32 SeasonPracticeScrollList_GetPlayerIndex(void *);
 extern void SeasonPracticeRoster_IsGroupPicked(void *, int);
 #pragma cplusplus on
 extern "C" void SeasonPracticeBoard_DisbandSelectedGroup(Obj6A63F4 *arg0) {
-    SeasonPracticeRoster_DisbandGroup((char *)arg0 + 0x9DC, arg0->v25());
+    SeasonPracticeRoster_DisbandGroup((u8 *)&((SeasonPracticeBoard *)arg0)->unk9DC, arg0->v25());
 }
 #pragma cplusplus reset
 void SeasonPracticeBoard_IsSelectedPicked(void *arg0, void *arg1) {
     if (SeasonPracticeScrollList_IsOnHeader(arg0, 1)) {
-        SeasonPracticeRoster_IsGroupPicked((char *)arg0 + 0x9DC, SeasonPracticeBoard_FindGroup(arg0, (int)arg1));
+        SeasonPracticeRoster_IsGroupPicked((u8 *)&((SeasonPracticeBoard *)arg0)->unk9DC, SeasonPracticeBoard_FindGroup(arg0, (int)arg1));
     } else {
-        SeasonPracticeRoster_IsPickedAt((char *)arg0 + 0x9DC, arg1, SeasonPracticeScrollList_GetPlayerIndex(arg0));
+        SeasonPracticeRoster_IsPickedAt((u8 *)&((SeasonPracticeBoard *)arg0)->unk9DC, arg1, SeasonPracticeScrollList_GetPlayerIndex(arg0));
     }
 }
 
@@ -1165,9 +1207,9 @@ extern void SeasonPracticeRoster_PickGroup(void *, int);
 extern void SeasonPracticeRoster_PickAt(void *, void *, int);
 void SeasonPracticeBoard_PickSelected(void *arg0, void *arg1) {
     if (SeasonPracticeScrollList_IsOnHeader(arg0, 1)) {
-        SeasonPracticeRoster_PickGroup((char *)arg0 + 0x9DC, SeasonPracticeBoard_FindGroup(arg0, (int)arg1));
+        SeasonPracticeRoster_PickGroup((u8 *)&((SeasonPracticeBoard *)arg0)->unk9DC, SeasonPracticeBoard_FindGroup(arg0, (int)arg1));
     } else {
-        SeasonPracticeRoster_PickAt((char *)arg0 + 0x9DC, arg1, SeasonPracticeScrollList_GetPlayerIndex(arg0));
+        SeasonPracticeRoster_PickAt((u8 *)&((SeasonPracticeBoard *)arg0)->unk9DC, arg1, SeasonPracticeScrollList_GetPlayerIndex(arg0));
     }
 }
 
@@ -1175,21 +1217,21 @@ extern void SeasonPracticeRoster_UnpickGroup(void *, int);
 extern void SeasonPracticeRoster_UnpickAt(void *, void *, int);
 void SeasonPracticeBoard_UnpickSelected(void *arg0, void *arg1) {
     if (SeasonPracticeScrollList_IsOnHeader(arg0, 1)) {
-        SeasonPracticeRoster_UnpickGroup((char *)arg0 + 0x9DC, SeasonPracticeBoard_FindGroup(arg0, (int)arg1));
+        SeasonPracticeRoster_UnpickGroup((u8 *)&((SeasonPracticeBoard *)arg0)->unk9DC, SeasonPracticeBoard_FindGroup(arg0, (int)arg1));
     } else {
-        SeasonPracticeRoster_UnpickAt((char *)arg0 + 0x9DC, arg1, SeasonPracticeScrollList_GetPlayerIndex(arg0));
+        SeasonPracticeRoster_UnpickAt((u8 *)&((SeasonPracticeBoard *)arg0)->unk9DC, arg1, SeasonPracticeScrollList_GetPlayerIndex(arg0));
     }
 }
 
 void SeasonPracticeBoard_TakePickedFromGroup(u8 *arg0) {
-    SeasonPracticeRoster_LeaveGroup(arg0 + 0x9DC, (s32)SeasonPracticeRoster_GetLastPicked(arg0 + 0x9DC));
+    SeasonPracticeRoster_LeaveGroup((u8 *)&((SeasonPracticeBoard *)arg0)->unk9DC, (s32)SeasonPracticeRoster_GetLastPicked(arg0 + 0x9DC));
 }
 
 s32 SeasonPracticeBoard_JoinSelected(void *arg0) {
     if (SeasonPracticeScrollList_IsOnHeader(arg0, 1)) {
         return 3;
     }
-    return SeasonPracticeRoster_JoinGroup((char *)arg0 + 0x9DC, SeasonPracticeScrollList_GetPlayerIndex(arg0));
+    return SeasonPracticeRoster_JoinGroup((u8 *)&((SeasonPracticeBoard *)arg0)->unk9DC, SeasonPracticeScrollList_GetPlayerIndex(arg0));
 }
 
 #pragma cplusplus on
@@ -1197,16 +1239,16 @@ extern "C" void SeasonPracticeBoard_ShowNewKind(u8 *arg0, u32 arg1, s32 arg2, s3
 extern "C" s32 SeasonPracticeEntryList_GetCount(void *);
 extern "C" void SeasonPracticeBoard_ShowPractice(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 done;
-    SeasonPracticeGearPanel_ShowKind((V6A6918 *)SeasonPracticeGearPanelHolder_Access((s32 *)(arg0 + 0x191C)), arg1);
-    if (SeasonPracticeRoster_HasPicked(arg0 + 0x9DC) != 0) {
+    SeasonPracticeGearPanel_ShowKind((V6A6918 *)SeasonPracticeGearPanelHolder_Access((s32 *)(((SeasonPracticeBoard *)arg0)->obj191C)), arg1);
+    if (SeasonPracticeRoster_HasPicked((u8 *)&((SeasonPracticeBoard *)arg0)->unk9DC) != 0) {
         SeasonPracticeBoard_ShowNewKind(arg0, arg1, arg2, arg3, 0);
     } else if ((u32)arg1 > 11) {
-        ((V6A6918 *)SeasonPracticingPanelHolder_Access(arg0 + 0x1910))->vf10(0);
+        ((V6A6918 *)SeasonPracticingPanelHolder_Access(((SeasonPracticeBoard *)arg0)->obj1910))->vf10(0);
     } else {
-        if (SeasonPracticePlayerCard_IsVisible(*(u8 **)(arg0 + 0x184C)) != 0) {
-            ((void (*)(void *, s32))SeasonPracticingPanel_ResetHeight)(SeasonPracticingPanelHolder_Access(arg0 + 0x1910), 1);
+        if (SeasonPracticePlayerCard_IsVisible(((SeasonPracticeBoard *)arg0)->unk184C) != 0) {
+            ((void (*)(void *, s32))SeasonPracticingPanel_ResetHeight)(SeasonPracticingPanelHolder_Access(((SeasonPracticeBoard *)arg0)->obj1910), 1);
         } else {
-            ((void (*)(void *, s32))SeasonPracticingPanel_ResetHeight)(SeasonPracticingPanelHolder_Access(arg0 + 0x1910), 0);
+            ((void (*)(void *, s32))SeasonPracticingPanel_ResetHeight)(SeasonPracticingPanelHolder_Access(((SeasonPracticeBoard *)arg0)->obj1910), 0);
         }
         ((V6A6918 *)SeasonPracticingPanelHolder_Access(arg0 + 0x1910))->vf10(1);
         SeasonPracticingPanel_ShowPractice(SeasonPracticingPanelHolder_Access(arg0 + 0x1910), arg2, arg3);
@@ -1231,16 +1273,16 @@ extern "C" s32 SeasonPracticeGearPanelHolder_Access(s32 *);
 extern "C" void SeasonPracticeBoard_ShowNewPractice(u8 *, void *);
 extern "C" void SeasonPracticeBoard_ShowNewKind(u8 *arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     if (arg0[0x194C] == 0) {
-        SeasonPracticingPanel_ShowPractice(SeasonPracticingPanelHolder_Access(arg0 + 0x1910), arg2, arg3);
+        SeasonPracticingPanel_ShowPractice(SeasonPracticingPanelHolder_Access(((SeasonPracticeBoard *)arg0)->obj1910), arg2, arg3);
     }
-    SeasonPracticeGearPanel_ShowKind((V6A6918 *)SeasonPracticeGearPanelHolder_Access((s32 *)(arg0 + 0x191C)), arg1);
+    SeasonPracticeGearPanel_ShowKind((V6A6918 *)SeasonPracticeGearPanelHolder_Access((s32 *)(((SeasonPracticeBoard *)arg0)->obj191C)), arg1);
     if (arg1 > 11) {
-        ((V6A6918 *)SeasonPracticingPanelHolder_Access(arg0 + 0x1910))->vf10(0);
+        ((V6A6918 *)SeasonPracticingPanelHolder_Access(((SeasonPracticeBoard *)arg0)->obj1910))->vf10(0);
     } else {
-        if (SeasonPracticePlayerCard_IsVisible(*(u8 **)(arg0 + 0x184C)) != 0) {
-            ((void (*)(void *, s32))SeasonPracticingPanel_ResetHeight)(SeasonPracticingPanelHolder_Access(arg0 + 0x1910), 1);
+        if (SeasonPracticePlayerCard_IsVisible(((SeasonPracticeBoard *)arg0)->unk184C) != 0) {
+            ((void (*)(void *, s32))SeasonPracticingPanel_ResetHeight)(SeasonPracticingPanelHolder_Access(((SeasonPracticeBoard *)arg0)->obj1910), 1);
         } else {
-            ((void (*)(void *, s32))SeasonPracticingPanel_ResetHeight)(SeasonPracticingPanelHolder_Access(arg0 + 0x1910), 0);
+            ((void (*)(void *, s32))SeasonPracticingPanel_ResetHeight)(SeasonPracticingPanelHolder_Access(((SeasonPracticeBoard *)arg0)->obj1910), 0);
         }
         ((V6A6918 *)SeasonPracticingPanelHolder_Access(arg0 + 0x1910))->vf10(1);
         SeasonPracticingPanel_ShowNewKind(SeasonPracticingPanelHolder_Access(arg0 + 0x1910), arg1);
@@ -1253,12 +1295,12 @@ extern "C" void SeasonPracticeBoard_ShowNewKind(u8 *arg0, u32 arg1, s32 arg2, s3
 #pragma cplusplus reset
 
 void SeasonPracticeBoard_ShowNewPractice(u8 *arg0, void *arg1) {
-    SeasonPracticingPanel_ShowNewPractice(SeasonPracticingPanelHolder_Access(arg0 + 0x1910), arg1);
+    SeasonPracticingPanel_ShowNewPractice(SeasonPracticingPanelHolder_Access(((SeasonPracticeBoard *)arg0)->obj1910), arg1);
 }
 
 #pragma cplusplus on
 extern "C" void SeasonPracticeBoard_SetCursorVisible(u8 *arg0, s32 arg1) {
-    ((V6A6918 *)CursorFrameHolder_Access(arg0 + 0x1918))->vf10(arg1);
+    ((V6A6918 *)CursorFrameHolder_Access(((SeasonPracticeBoard *)arg0)->obj1918))->vf10(arg1);
 }
 #pragma cplusplus reset
 
@@ -1266,7 +1308,7 @@ void SeasonPracticeBoard_SetPickedCursorVisible(u8 *arg0, void *arg1) {
     void *it[2];
     s32 b[2];
     s32 *e;
-    SeasonPracticePickList_GetLast(it, arg0 + 0xF24);
+    SeasonPracticePickList_GetLast(it, ((SeasonPracticeBoard *)arg0)->objF24);
     SeasonPracticePickIter_Get(it);
     e = (s32 *)*SeasonPracticePickIter_Get(it);
     SeasonPracticeEntryList_GetFirst(b, arg0 + e[1] * 0x18 + 0x9E4);
@@ -1492,8 +1534,8 @@ u16 SeasonPracticeBoard_GetSelectedPlayer(char *self) {
         return 0;
     }
     idx = SeasonPracticeScrollList_GetPlayerIndex(self);
-    if (idx < (unsigned int)SeasonPracticeEntryList_GetCount(self + *(int *)(self + 0x1944) * 0x18 + 0x9e4)) {
-        return **SeasonPracticeEntryList_GetAt(self + *(int *)(self + 0x1944) * 0x18 + 0x9e4, idx);
+    if (idx < (unsigned int)SeasonPracticeEntryList_GetCount(self + ((SeasonPracticeBoard *)self)->unk1944 * 0x18 + 0x9e4)) {
+        return **SeasonPracticeEntryList_GetAt(self + ((SeasonPracticeBoard *)self)->unk1944 * 0x18 + 0x9e4, idx);
     }
     return 0;
 }
@@ -1582,14 +1624,14 @@ void *SeasonPracticeBoard_ShowSelected(void *self_, s32 b) {
     }
     {
         s32 same = 0;
-        if (*(u16 *)(((u8 *)self_) + 0x9E0) == *rec && cnt == I(0x1844) && (b == 0x72 || I(0x1948) == b)) {
+        if (((SeasonPracticeBoard *)self_)->unk9E0 == *rec && cnt == I(0x1844) && (b == 0x72 || I(0x1948) == b)) {
             same = 1;
         }
         if (same != 0) {
             return rec;
         }
     }
-    *(u16 *)(((u8 *)self_) + 0x9E0) = *rec;
+    ((SeasonPracticeBoard *)self_)->unk9E0 = *rec;
     I(0x1844) = cnt;
     b = (s32)PlayerTable_GetById((void *)(u32)*rec);
     ((void (*)(void *, int, s32))SeasonPracticeScene_ShowPractice)((void *)I(0x1848), SeasonPracticeBoard_GetShownPractice((int)((u8 *)self_), *(s32 *)((u8 *)rec + 8), (int)rec), b);
@@ -1786,7 +1828,7 @@ extern "C" void SeasonPracticeBoard_ShowFriendship(u8 *arg0) {
     u8 *q;
     u8 *p;
     u8 *base;
-    SeasonPracticePlayerCard_ShowFriendship(*(u8 **)(arg0 + 0x184C));
+    SeasonPracticePlayerCard_ShowFriendship(((SeasonPracticeBoard *)arg0)->unk184C);
     base = arg0 + ((VObj6A79E0 *)arg0)->vf64() * 0x18;
     p = base + 0xB04;
     buf[0] = SeasonPracticeEntryList_GetCount(p);
@@ -1805,8 +1847,8 @@ extern "C" void SeasonPracticeBoard_ShowFriendship(u8 *arg0) {
         SeasonPracticeEntryList_MoveNext(&it18);
         q += 8;
     }
-    SeasonFriendshipChart_ShowGroup((u8 *)SeasonPracticePlayerCard_GetFriendshipChart(*(u8 **)(arg0 + 0x184C)), buf);
-    SeasonPracticePlayerCard_ShowFriendship(*(u8 **)(arg0 + 0x184C));
+    SeasonFriendshipChart_ShowGroup((u8 *)SeasonPracticePlayerCard_GetFriendshipChart(((SeasonPracticeBoard *)arg0)->unk184C), buf);
+    SeasonPracticePlayerCard_ShowFriendship(((SeasonPracticeBoard *)arg0)->unk184C);
 }
 #pragma cplusplus reset
 
@@ -1816,12 +1858,12 @@ int SeasonPracticeEntryList_AreSame(void *arg0, void *arg1) {
 }
 
 void SeasonPracticeBoard_ShowPlayer(u8 *arg0, u8 *arg1) {
-    SeasonPracticePlayerCard_SetPlayer(*(void **)(arg0 + 0x184C), *(u16 *)arg1);
-    SeasonPracticePlayerCard_ShowPractice(*(void **)(arg0 + 0x184C), SeasonPracticeBoard_GetShownPractice((int)arg0, *(s32 *)(arg1 + 8), (int)arg1));
+    SeasonPracticePlayerCard_SetPlayer(((void *)((SeasonPracticeBoard *)arg0)->unk184C), *(u16 *)arg1);
+    SeasonPracticePlayerCard_ShowPractice(((void *)((SeasonPracticeBoard *)arg0)->unk184C), SeasonPracticeBoard_GetShownPractice((int)arg0, *(s32 *)(arg1 + 8), (int)arg1));
 }
 
 void SeasonPracticeBoard_Reset(u8 *arg0) {
-    SeasonPracticeRoster_Clear(arg0 + 0x9DC);
+    SeasonPracticeRoster_Clear((u8 *)&((SeasonPracticeBoard *)arg0)->unk9DC);
     SeasonPracticeBoard_ShowKind(arg0, 0xC, 0x72, 0, 1);
 }
 
@@ -1843,7 +1885,7 @@ void *SeasonPracticeBoard_ShowSelected(void *a, s32 b);
 void SeasonPracticeBoard_RefreshSelected(void *arg0) {
     s32 a, b, c;
     void *p;
-    if (*((u8 *)arg0 + 0x194E) != 0) {
+    if (*((u8 *)&((SeasonPracticeBoard *)arg0)->unk194E) != 0) {
         p = SeasonPracticeBoard_ShowSelected(arg0, 0x72);
         a = p ? *(s32 *)((u8 *)p + 4) : 0xC;
         b = p ? *(s32 *)((u8 *)p + 8) : 0x72;
@@ -1853,7 +1895,7 @@ void SeasonPracticeBoard_RefreshSelected(void *arg0) {
 }
 
 void SeasonPracticeBoard_SetRefreshEnabled(u8 *arg0, u8 arg1) {
-    *(u8 *)(arg0 + 0x194E) = arg1;
+    ((SeasonPracticeBoard *)arg0)->unk194E = arg1;
 }
 
 void SeasonPracticeBoard_Update(u8 *arg0) {

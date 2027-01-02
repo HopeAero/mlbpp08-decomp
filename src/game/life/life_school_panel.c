@@ -24,9 +24,12 @@ typedef struct LifeSchoolPanel {
     /* 000 */ void *vtable;
     u8 pad4[0x130];
     /* 134 */ u32 unk134;
-    u8 pad138[0x408];
+    /* 0138 */ u8 pad138[0x8];
+    /* 0140 */ u8 obj140[0x100];
+    /* 0240 */ u8 obj240[0x300];
     /* 540 */ u32 unk540;
-    u8 pad544[0x6C];
+    /* 0544 */ u8 obj544[0x4];
+    /* 0548 */ u8 pad548[0x68];
 } LifeSchoolPanel;
 extern void __construct_array(void *, void *, void *, int, int);
 #pragma cplusplus on
@@ -147,19 +150,19 @@ void *LifeSchoolPanel_Create(void *arg0) {
     LifeInputPanel_Create(arg0);
     ((LifeSchoolPanel *)arg0)->vtable = ((u8 *)lbl_1_data_133248);
     ((LifeSchoolPanel *)arg0)->unk134 = 0;
-    Picture_Create((u8 *)arg0 + 0x140);
-    __construct_array((u8 *)arg0 + 0x240, Picture_Create, Picture_Destroy, 0x100, 3);
+    Picture_Create(((LifeSchoolPanel *)arg0)->obj140);
+    __construct_array(((LifeSchoolPanel *)arg0)->obj240, Picture_Create, Picture_Destroy, 0x100, 3);
     ((LifeSchoolPanel *)arg0)->unk540 = 0;
-    ListCursor_Create((u8 *)arg0 + 0x544);
+    ListCursor_Create(((LifeSchoolPanel *)arg0)->obj544);
     return arg0;
 }
 
 /* Deletes the panel that asks what the new player did before: high school, college or other. */
 void *LifeSchoolPanel_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        ListCursor_Destroy((u8 *)arg0 + 0x544, -1);
-        __destroy_arr((u8 *)arg0 + 0x240, Picture_Destroy, 0x100, 3);
-        Picture_Destroy((u8 *)arg0 + 0x140, -1);
+        ListCursor_Destroy(((LifeSchoolPanel *)arg0)->obj544, -1);
+        __destroy_arr(((LifeSchoolPanel *)arg0)->obj240, Picture_Destroy, 0x100, 3);
+        Picture_Destroy(((LifeSchoolPanel *)arg0)->obj140, -1);
         LifeInputPanel_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -292,10 +295,10 @@ void LifeSchoolPanel_PlaceCursor(void *arg0) {
     SeasonLayout_GetPicturePosition(a, FILE_mylife_myplayer_info_input, (void *)0x40051670);
     SeasonLayout_GetPicturePosition(b, FILE_mylife_myplayer_info_input, (void *)0x40051674);
     Vec_Subtract(d, b, a);
-    y = a[1] + d[1] * (f32)ListCursor_GetIndex((u8 *)arg0 + 0x544);
+    y = a[1] + d[1] * (f32)ListCursor_GetIndex(((LifeSchoolPanel *)arg0)->obj544);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(
-        *(void **)((u8 *)arg0 + 0x540),
-        a[0] + d[0] * (f32)ListCursor_GetIndex((u8 *)arg0 + 0x544),
+        *(void **)((u8 *)&((LifeSchoolPanel *)arg0)->unk540),
+        a[0] + d[0] * (f32)ListCursor_GetIndex(((LifeSchoolPanel *)arg0)->obj544),
         y
     );
 }
@@ -364,12 +367,12 @@ extern "C" void LifeSchoolPanel_Update(char *p) {
         return;
     }
     if (Input_IsLeftPressed(0)) {
-        if (ListCursor_MoveLeft(p + 0x544)) {
+        if (ListCursor_MoveLeft(((LifeSchoolPanel *)p)->obj544)) {
             self->vf64();
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsRightPressed(0)) {
-        if (ListCursor_MoveRight(p + 0x544)) {
+        if (ListCursor_MoveRight(((LifeSchoolPanel *)p)->obj544)) {
             self->vf64();
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
@@ -396,7 +399,7 @@ void fn_1_4093F0(void *arg0) {
 /* Keeps where the new player comes from. */
 void LifeSchoolPanel_KeepChoice(char *arg0) {
     LifeInputPanel_KeepChoice(arg0);
-    ListCursor_GetIndex(arg0 + 0x544);
+    ListCursor_GetIndex(((LifeSchoolPanel *)arg0)->obj544);
     Life_SetSchool();
 }
 

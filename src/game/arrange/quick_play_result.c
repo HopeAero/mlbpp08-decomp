@@ -85,22 +85,29 @@ extern "C" void Pane_Draw(void *);
 extern s32 lbl_1_rodata_38E0[8];
 extern s32 lbl_1_rodata_3900[4];
 
+typedef struct QuickPlayResult {
+    /* 0000 */ u8 pad0[0xF4];
+    /* 00F4 */ void *unkF4;
+    /* 00F8 */ void *unkF8;
+    /* 00FC */ u8 padFC[0x4];
+    /* 0100 */ u8 obj100[0x4];
+} QuickPlayResult;
 extern MenuCallback lbl_1_data_5B48[];
 #pragma cplusplus on
 extern "C" void *QuickPlayResult_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Obj59BB0 *obj = *(Obj59BB0 **)((u8 *)arg0 + 0xF8);
+        Obj59BB0 *obj = ((Obj59BB0 *)((QuickPlayResult *)arg0)->unkF8);
         *(void **)arg0 = lbl_1_data_5B48;
         if (obj != 0) {
             delete obj;
-            *(void **)((u8 *)arg0 + 0xF8) = 0;
+            ((QuickPlayResult *)arg0)->unkF8 = 0;
         }
-        obj = *(Obj59BB0 **)((u8 *)arg0 + 0xF4);
+        obj = ((Obj59BB0 *)((QuickPlayResult *)arg0)->unkF4);
         if (obj != 0) {
             delete obj;
-            *(void **)((u8 *)arg0 + 0xF4) = 0;
+            ((QuickPlayResult *)arg0)->unkF4 = 0;
         }
-        Picture_Destroy((u8 *)arg0 + 0x100, -1);
+        Picture_Destroy(((QuickPlayResult *)arg0)->obj100, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);

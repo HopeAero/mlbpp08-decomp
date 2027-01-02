@@ -41,9 +41,11 @@
 typedef struct LifeTypePanel {
     u8 pad0[0x134];
     /* 134 */ void *unk134;
-    u8 pad138[0x508];
+    /* 0138 */ u8 pad138[0x8];
+    /* 0140 */ u8 obj140[0x100];
+    /* 0240 */ u8 obj240[0x400];
     /* 640 */ void *unk640;
-    u8 pad644[0x6C];
+    /* 0644 */ u8 obj644[0x6C];
     /* 6B0 */ f32 unk6B0;
     /* 6B4 */ f32 unk6B4;
     u8 pad6B8[0x8];
@@ -1020,17 +1022,27 @@ public:
 #pragma cplusplus reset
 #pragma fp_contract off
 
+typedef struct OptionNode {
+    /* 0000 */ u8 pad0[0xE4];
+    /* 00E4 */ void *unkE4;
+    /* 00E8 */ s32 unkE8;
+    /* 00EC */ s32 unkEC;
+    /* 00F0 */ s32 unkF0;
+    /* 00F4 */ s32 unkF4;
+    /* 00F8 */ s32 unkF8;
+    /* 00FC */ s32 unkFC;
+} OptionNode;
 /* Starts one item of the match options list, with its number and the item it leads to in each direction. */
 void *OptionNode_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_1321D0);
-    *(s32 *)((u8 *)arg0 + 0xE8) = arg2;
-    *(s32 *)((u8 *)arg0 + 0xEC) = arg1;
-    *(s32 *)((u8 *)arg0 + 0xF0) = arg3;
-    *(s32 *)((u8 *)arg0 + 0xF4) = arg4;
-    *(s32 *)((u8 *)arg0 + 0xF8) = arg5;
-    *(s32 *)((u8 *)arg0 + 0xFC) = arg6;
-    *(void **)((u8 *)arg0 + 0xE4) = arg0;
+    ((OptionNode *)arg0)->unkE8 = arg2;
+    ((OptionNode *)arg0)->unkEC = arg1;
+    ((OptionNode *)arg0)->unkF0 = arg3;
+    ((OptionNode *)arg0)->unkF4 = arg4;
+    ((OptionNode *)arg0)->unkF8 = arg5;
+    ((OptionNode *)arg0)->unkFC = arg6;
+    ((OptionNode *)arg0)->unkE4 = arg0;
     return arg0;
 }
 
@@ -1039,13 +1051,13 @@ void *OptionNode_Create(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 
 void *OptionNode_CreateFromTable(void *arg0, s32 arg1, s32 *__restrict arg2) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_1321D0);
-    *(s32 *)((u8 *)arg0 + 0xE8) = arg2[0];
-    *(s32 *)((u8 *)arg0 + 0xEC) = arg1;
-    *(s32 *)((u8 *)arg0 + 0xF0) = arg2[1];
-    *(s32 *)((u8 *)arg0 + 0xF4) = arg2[2];
-    *(s32 *)((u8 *)arg0 + 0xF8) = arg2[3];
-    *(s32 *)((u8 *)arg0 + 0xFC) = arg2[4];
-    *(void **)((u8 *)arg0 + 0xE4) = arg0;
+    ((OptionNode *)arg0)->unkE8 = arg2[0];
+    ((OptionNode *)arg0)->unkEC = arg1;
+    ((OptionNode *)arg0)->unkF0 = arg2[1];
+    ((OptionNode *)arg0)->unkF4 = arg2[2];
+    ((OptionNode *)arg0)->unkF8 = arg2[3];
+    ((OptionNode *)arg0)->unkFC = arg2[4];
+    ((OptionNode *)arg0)->unkE4 = arg0;
     return arg0;
 }
 
@@ -1102,18 +1114,24 @@ struct V3FD4FC {
     virtual void v58(); virtual void v5C(); virtual void v60(void *);
 };
 static inline void vcall3FD4FC(void *p, void *a) { ((V3FD4FC *)p)->v60(a); }
+typedef struct KeyboardText {
+    /* 0000 */ u8 pad0[0x100];
+    /* 0100 */ void *unk100;
+    /* 0104 */ void *unk104;
+    /* 0108 */ s32 unk108;
+} KeyboardText;
 /* Deletes the text written with the on-screen keyboard. */
 extern "C" void *KeyboardText_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_132230);
-        if (*(void **)((u8 *)arg0 + 0x104) != 0) {
-            Memory_DeleteArray(*(void **)((u8 *)arg0 + 0x104));
-            *(s32 *)((u8 *)arg0 + 0x104) = 0;
+        if (((KeyboardText *)arg0)->unk104 != 0) {
+            Memory_DeleteArray(((KeyboardText *)arg0)->unk104);
+            *(s32 *)((u8 *)&((KeyboardText *)arg0)->unk104) = 0;
         }
-        Obj3FD0C4 *p = *(Obj3FD0C4 **)((u8 *)arg0 + 0x100);
+        Obj3FD0C4 *p = ((Obj3FD0C4 *)((KeyboardText *)arg0)->unk100);
         if (p != 0) {
             if (p != 0) p->vf08(1);
-            *(s32 *)((u8 *)arg0 + 0x100) = 0;
+            *(s32 *)((u8 *)&((KeyboardText *)arg0)->unk100) = 0;
         }
         if (arg0 != 0) Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -1124,10 +1142,10 @@ extern "C" void *KeyboardText_Destroy(void *arg0, s32 arg1) {
 /* Creates the line where the text typed on the on-screen keyboard is seen. */
 extern "C" void KeyboardText_AddLabel(u8 *arg0, s32 arg1) {
     #pragma peephole off
-    *(void **)(arg0 + 0x100) = Label_Add(arg0, 0x15, (u16)lbl_1_rodata_14CE8);
-    Pane_SetRoot(*(void **)(arg0 + 0x100), 0);
+    ((KeyboardText *)arg0)->unk100 = Label_Add(arg0, 0x15, (u16)lbl_1_rodata_14CE8);
+    Pane_SetRoot(((KeyboardText *)arg0)->unk100, 0);
     if (arg1 == 0) {
-        Label_SetFont(*(void **)(arg0 + 0x100), 2);
+        Label_SetFont(((KeyboardText *)arg0)->unk100, 2);
     }
     #pragma peephole reset
 }
@@ -1184,27 +1202,27 @@ extern "C" void KeyboardText_SetLimit(S3FD1E4 *self, s32 size) {
 #pragma optimize_for_size on
 /* Replaces the typed text with another one. */
 extern "C" void KeyboardText_SetText(u8 *arg0, u16 *arg1) {
-    u16 *dst = *(u16 **)(arg0 + 0x104);
+    u16 *dst = ((u16 *)((KeyboardText *)arg0)->unk104);
     while (*arg1 != 0xFFFF) {
         *dst++ = *arg1++;
     }
     *dst = 0xFFFF;
-    ((VtObj3FD378 *)*(void **)(arg0 + 0x100))->v40(*(void **)(arg0 + 0x104));
+    ((VtObj3FD378 *)((KeyboardText *)arg0)->unk100)->v40(((KeyboardText *)arg0)->unk104);
 }
 #pragma optimize_for_size reset
 #pragma cplusplus reset
 
 /* Changes some letters in the middle of the typed text. */
 extern "C" void KeyboardText_ReplaceChars(void *arg0, s32 arg1, s32 arg2, void *arg3) {
-    memcpy(*(u8 **)((u8 *)arg0 + 0x104) + arg1 * 2, arg3, arg2 * 2);
-    (*(VObj3FD3C4 **)((u8 *)arg0 + 0x100))->v40(*(void **)((u8 *)arg0 + 0x104));
+    memcpy(((u8 *)((KeyboardText *)arg0)->unk104) + arg1 * 2, arg3, arg2 * 2);
+    (((VObj3FD3C4 *)((KeyboardText *)arg0)->unk100))->v40(((KeyboardText *)arg0)->unk104);
 }
 
 #pragma function_align 4
 #pragma cplusplus on
 /* Adds letters at the end of the typed text. */
 extern "C" void KeyboardText_Append(void *arg0, u16 *arg1) {
-    u16 *base = *(u16 **)((u8 *)arg0 + 0x104);
+    u16 *base = ((u16 *)((KeyboardText *)arg0)->unk104);
     s32 n = 0;
     u16 *p = base;
     while (*p != 0xFFFF) {
@@ -1215,7 +1233,7 @@ extern "C" void KeyboardText_Append(void *arg0, u16 *arg1) {
         base[n++] = *arg1++;
     }
     base[n] = 0xFFFF;
-    (*(VObj3FD3C4 **)((u8 *)arg0 + 0x100))->v40(*(void **)((u8 *)arg0 + 0x104));
+    (((VObj3FD3C4 *)((KeyboardText *)arg0)->unk100))->v40(((KeyboardText *)arg0)->unk104);
 }
 #pragma cplusplus reset
 #pragma function_align reset
@@ -1223,12 +1241,12 @@ extern "C" void KeyboardText_Append(void *arg0, u16 *arg1) {
 /* Tells whether the typed text has more letters than allowed. */
 extern "C" s32 KeyboardText_IsOverLimit(void *arg0) {
     s32 n = 0;
-    u16 *p = *(u16 **)((u8 *)arg0 + 0x104);
+    u16 *p = ((u16 *)((KeyboardText *)arg0)->unk104);
     while (*p != 0xFFFF) {
         p++;
         n++;
     }
-    return n > *(s32 *)((u8 *)arg0 + 0x108);
+    return n > ((KeyboardText *)arg0)->unk108;
 }
 #pragma optimize_for_size reset
 
@@ -1237,13 +1255,13 @@ extern "C" s32 KeyboardText_IsOverLimit(void *arg0) {
 void *KeyboardText_GetChars(void *arg0);
 /* Gives the letters of a text line. */
 void *KeyboardText_GetChars(void *arg0) {
-    return M2C_FIELD(arg0, void **, 0x104);
+    return ((KeyboardText *)arg0)->unk104;
 }
 
 #pragma optimize_for_size on
 /* Counts the letters of the typed text. */
 s32 KeyboardText_CountChars(void *arg0) {
-    u16 *p = *(u16 **)((u8 *)arg0 + 0x104);
+    u16 *p = ((u16 *)((KeyboardText *)arg0)->unk104);
     s32 n = 0;
     while (*p != 0xFFFF) {
         p++;
@@ -1281,17 +1299,28 @@ void *KeyboardText_New(void *arg0, void *arg1) {
 #pragma inline_depth(smart)
 #pragma dont_inline reset
 
+typedef struct PictureOption {
+    /* 0000 */ u8 pad0[0x100];
+    /* 0100 */ u8 obj100[0x100];
+    /* 0200 */ void * *unk200;
+    /* 0204 */ s32 unk204;
+    /* 0208 */ s32 unk208;
+    /* 020C */ s32 unk20C;
+    /* 0210 */ u8 unk210;
+    /* 0211 */ u8 pad211[0x3];
+    /* 0214 */ void *unk214;
+} PictureOption;
 /* Starts an option whose value is shown with a different picture for each choice. */
 void *PictureOption_Create(void *arg0, s32 arg1) {
     u8 *p = (u8 *)arg0;
     OptionNode_CreateFromTable(arg0, 3, (s32 *)arg1);
     *(void **)p = ((u8 *)lbl_1_data_132298);
-    Picture_Create(p + 0x100);
-    *(s32 *)(p + 0x200) = 0;
-    *(s32 *)(p + 0x204) = 0;
-    *(s32 *)(p + 0x208) = 0;
-    *(s32 *)(p + 0x20C) = 0;
-    *(u8 *)(p + 0x210) = 1;
+    Picture_Create(((PictureOption *)p)->obj100);
+    *(s32 *)((u8 *)&((PictureOption *)p)->unk200) = 0;
+    ((PictureOption *)p)->unk204 = 0;
+    ((PictureOption *)p)->unk208 = 0;
+    ((PictureOption *)p)->unk20C = 0;
+    ((PictureOption *)p)->unk210 = 1;
     Screen_AttachNode(p + 0x100, (s32)p);
     Pane_SetRoot(p + 0x100, 0);
     return arg0;
@@ -1300,7 +1329,7 @@ void *PictureOption_Create(void *arg0, s32 arg1) {
 /* Deletes an option whose value is shown with a picture. */
 void *PictureOption_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Picture_Destroy((u8 *)arg0 + 0x100, -1);
+        Picture_Destroy(((PictureOption *)arg0)->obj100, -1);
         if (arg0 != 0) {
             Pane_Destroy(arg0, 0);
         }
@@ -1314,42 +1343,42 @@ void *PictureOption_Destroy(void *arg0, s32 arg1) {
 /* Gives an option the pictures of its choices and shows the present one. */
 void PictureOption_SetChoices(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8 *p = (u8 *)arg0;
-    *(s32 *)(p + 0x200) = arg1;
-    *(s32 *)(p + 0x204) = arg2;
-    *(s32 *)(p + 0x214) = arg3;
-    Picture_SetAutoPos(p + 0x100, 0);
-    Picture_SetData(p + 0x100, Picture_ResolveData((s32)(*(void **)(p + 0x214)), (u32)(((void **)*(void ***)(p + 0x200))[*(s32 *)(p + 0x208)])));
+    *(s32 *)((u8 *)&((PictureOption *)p)->unk200) = arg1;
+    ((PictureOption *)p)->unk204 = arg2;
+    *(s32 *)((u8 *)&((PictureOption *)p)->unk214) = arg3;
+    Picture_SetAutoPos(((PictureOption *)p)->obj100, 0);
+    Picture_SetData(p + 0x100, Picture_ResolveData((s32)(((PictureOption *)p)->unk214), (u32)(((void **)((PictureOption *)p)->unk200)[((PictureOption *)p)->unk208])));
 }
 
 /* Goes to the previous choice of an option and changes its picture. */
 void PictureOption_PrevChoice(void *arg0) {
     u8 *p = (u8 *)arg0;
-    if (*(u8 *)(p + 0x210) != 0) {
-        *(s32 *)(p + 0x208) = (*(s32 *)(p + 0x208) - 1) % *(s32 *)(p + 0x204);
-        if (*(s32 *)(p + 0x208) < 0) {
-            *(s32 *)(p + 0x208) += *(s32 *)(p + 0x204);
+    if (((PictureOption *)p)->unk210 != 0) {
+        ((PictureOption *)p)->unk208 = (((PictureOption *)p)->unk208 - 1) % ((PictureOption *)p)->unk204;
+        if (((PictureOption *)p)->unk208 < 0) {
+            ((PictureOption *)p)->unk208 += ((PictureOption *)p)->unk204;
         }
-        Picture_SetAutoPos(p + 0x100, 0);
-        Picture_SetData(p + 0x100, Picture_ResolveData((s32)(*(void **)(p + 0x214)), (u32)(((void **)*(void ***)(p + 0x200))[*(s32 *)(p + 0x208)])));
+        Picture_SetAutoPos(((PictureOption *)p)->obj100, 0);
+        Picture_SetData(p + 0x100, Picture_ResolveData((s32)(((PictureOption *)p)->unk214), (u32)(((void **)((PictureOption *)p)->unk200)[((PictureOption *)p)->unk208])));
     }
 }
 
 /* Goes to the next choice of an option and changes its picture. */
 void PictureOption_NextChoice(void *arg0) {
     u8 *p = (u8 *)arg0;
-    if (*(u8 *)(p + 0x210) != 0) {
-        *(s32 *)(p + 0x208) = (*(s32 *)(p + 0x208) + 1) % *(s32 *)(p + 0x204);
-        Picture_SetAutoPos(p + 0x100, 0);
-        Picture_SetData(p + 0x100, Picture_ResolveData((s32)(*(void **)(p + 0x214)), (u32)(((void **)*(void ***)(p + 0x200))[*(s32 *)(p + 0x208)])));
+    if (((PictureOption *)p)->unk210 != 0) {
+        ((PictureOption *)p)->unk208 = (((PictureOption *)p)->unk208 + 1) % ((PictureOption *)p)->unk204;
+        Picture_SetAutoPos(((PictureOption *)p)->obj100, 0);
+        Picture_SetData(p + 0x100, Picture_ResolveData((s32)(((PictureOption *)p)->unk214), (u32)(((void **)((PictureOption *)p)->unk200)[((PictureOption *)p)->unk208])));
     }
 }
 
 /* Puts an option on a given choice and shows its picture. */
 void PictureOption_SetChoice(void *arg0, s32 arg1) {
     u8 *p = (u8 *)arg0;
-    *(s32 *)(p + 0x208) = arg1;
-    Picture_SetAutoPos(p + 0x100, 0);
-    Picture_SetData(p + 0x100, Picture_ResolveData((s32)(*(void **)(p + 0x214)), (u32)(((void **)*(void ***)(p + 0x200))[*(s32 *)(p + 0x208)])));
+    ((PictureOption *)p)->unk208 = arg1;
+    Picture_SetAutoPos(((PictureOption *)p)->obj100, 0);
+    Picture_SetData(p + 0x100, Picture_ResolveData((s32)(((PictureOption *)p)->unk214), (u32)(((void **)((PictureOption *)p)->unk200)[((PictureOption *)p)->unk208])));
 }
 
 /* Creates an option whose value is shown with a picture and hangs it on the screen. */
@@ -1694,6 +1723,12 @@ List3FECC4 *OptionList_Create(List3FECC4 *arg0) {
     return arg0;
 }
 
+typedef struct OptionList {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ void *unk4;
+    /* 0008 */ u8 pad8[0x8];
+    /* 0010 */ void *unk10;
+} OptionList;
 #pragma cplusplus on
 extern "C" void *lbl_1_data_132320[];
 /* Deletes the list of options of one side with all its items. */
@@ -1701,7 +1736,7 @@ extern "C" void *OptionList_Destroy(void *arg0, s32 arg1) {
     u8 *list = (u8 *)arg0;
     LNode3FF2A8 *node;
     if (arg0 != 0) {
-        node = *(LNode3FF2A8 **)(list + 4);
+        node = ((LNode3FF2A8 *)((OptionList *)list)->unk4);
         *(void **)arg0 = ((u8 *)lbl_1_data_132320);
         if (list + 4 == (u8 *)node) {
             node = 0;
@@ -1786,14 +1821,14 @@ extern "C" void *fn_1_3FEE0C(u8 *arg0) {
 /* Moves the choice to the option above in the match options list. */
 extern "C" s32 OptionList_MoveUp(u8 *arg0) {
     s32 id = -1;
-    Obj3FEE2C *cur = *(Obj3FEE2C **)(arg0 + 0x10);
+    Obj3FEE2C *cur = ((Obj3FEE2C *)((OptionList *)arg0)->unk10);
     if (cur != 0) {
         id = cur->vf50();
         if (id >= 0) {
             Obj3FEE2C *item = Find3FEE2C(arg0, id);
-            cur = *(Obj3FEE2C **)(arg0 + 0x10);
+            cur = ((Obj3FEE2C *)((OptionList *)arg0)->unk10);
             if (cur != 0) cur->vf48();
-            *(Obj3FEE2C **)(arg0 + 0x10) = item;
+            *(Obj3FEE2C **)((u8 *)&((OptionList *)arg0)->unk10) = item;
             item->vf44();
         }
     }
@@ -1803,14 +1838,14 @@ extern "C" s32 OptionList_MoveUp(u8 *arg0) {
 /* Moves the choice to the option below in the match options list. */
 extern "C" s32 OptionList_MoveDown(u8 *arg0) {
     s32 id = -1;
-    Cur3FEF30 *cur = *(Cur3FEF30 **)(arg0 + 0x10);
+    Cur3FEF30 *cur = ((Cur3FEF30 *)((OptionList *)arg0)->unk10);
     if (cur != 0) {
         id = cur->v54();
         if (id >= 0) {
             Obj3FEE2C *item = Find3FEE2C(arg0, id);
-            cur = *(Cur3FEF30 **)(arg0 + 0x10);
+            cur = ((Cur3FEF30 *)((OptionList *)arg0)->unk10);
             if (cur != 0) cur->v48();
-            *(Obj3FEE2C **)(arg0 + 0x10) = item;
+            *(Obj3FEE2C **)((u8 *)&((OptionList *)arg0)->unk10) = item;
             item->vf44();
         }
     }
@@ -1856,14 +1891,14 @@ static inline Obj3FF034 *FindJ3FF034(u8 *base, s32 id) {
 /* Moves the choice to the option on the left in the match options list. */
 extern "C" s32 OptionList_MoveLeft(u8 *arg0) {
     s32 id = -1;
-    Obj3FF034 *cur = *(Obj3FF034 **)(arg0 + 0x10);
+    Obj3FF034 *cur = ((Obj3FF034 *)((OptionList *)arg0)->unk10);
     if (cur != 0) {
         id = cur->vf58();
         if (id >= 0) {
             Obj3FF034 *item = FindJ3FF034(arg0, id);
-            cur = *(Obj3FF034 **)(arg0 + 0x10);
+            cur = ((Obj3FF034 *)((OptionList *)arg0)->unk10);
             if (cur != 0) cur->vf48();
-            *(Obj3FF034 **)(arg0 + 0x10) = item;
+            *(Obj3FF034 **)((u8 *)&((OptionList *)arg0)->unk10) = item;
             item->vf44();
         }
     }
@@ -1873,14 +1908,14 @@ extern "C" s32 OptionList_MoveLeft(u8 *arg0) {
 /* Moves the choice to the option on the right in the match options list. */
 extern "C" s32 OptionList_MoveRight(u8 *arg0) {
     s32 id = -1;
-    Obj3FF034 *cur = *(Obj3FF034 **)(arg0 + 0x10);
+    Obj3FF034 *cur = ((Obj3FF034 *)((OptionList *)arg0)->unk10);
     if (cur != 0) {
         id = cur->vf5C();
         if (id >= 0) {
             Obj3FF034 *item = FindJ3FF034(arg0, id);
-            cur = *(Obj3FF034 **)(arg0 + 0x10);
+            cur = ((Obj3FF034 *)((OptionList *)arg0)->unk10);
             if (cur != 0) cur->vf48();
-            *(Obj3FF034 **)(arg0 + 0x10) = item;
+            *(Obj3FF034 **)((u8 *)&((OptionList *)arg0)->unk10) = item;
             item->vf44();
         }
     }
@@ -1936,7 +1971,7 @@ void OptionList_Add(LList3FF27C *, LNode3FF27C *);
 /* Deletes all the options of a match options list. */
 extern "C" void OptionList_Clear(void *arg0) {
     u8 *list = (u8 *)arg0;
-    LNode3FF2A8 *node = *(LNode3FF2A8 **)(list + 4);
+    LNode3FF2A8 *node = ((LNode3FF2A8 *)((OptionList *)list)->unk4);
     if (list + 4 == (u8 *)node) {
         node = 0;
     }
@@ -1995,7 +2030,7 @@ static inline u8 *LHead3FF_Find(LHead3FF *head, s32 key) {
 u8 *OptionList_Find(u8 *list, void *key_) {
     s32 key = (s32)key_;
     void **end;
-    void **n = *(void ***)(list + 4);
+    void **n = ((void **)((OptionList *)list)->unk4);
     u8 *obj;
     void **n2;
     if ((void **)(list + 4) == n) {
@@ -2026,11 +2061,11 @@ u8 *OptionList_Find(u8 *list, void *key_) {
 /* Makes a given option the chosen one in a match options list. */
 extern "C" void OptionList_Select(LHead3FF *list, s32 key) {
     Obj3FF23C *item = (Obj3FF23C *)LHead3FF_Find(list, key);
-    Obj3FF23C *cur = *(Obj3FF23C **)((u8 *)list + 0x10);
+    Obj3FF23C *cur = ((Obj3FF23C *)((OptionList *)list)->unk10);
     if (cur != 0) {
         cur->v48();
     }
-    *(Obj3FF23C **)((u8 *)list + 0x10) = item;
+    *(Obj3FF23C **)((u8 *)&((OptionList *)list)->unk10) = item;
     item->v44();
 }
 #pragma always_inline reset
@@ -2525,23 +2560,23 @@ extern "C" void *LifeTypePanel_New(void *arg0, void *arg1) {
 void *LifeTypePanel_Create(void *arg0) {
     LifeInputPanel_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_1323B8);
-    *(u32 *)((u8 *)arg0 + 0x134) = 0;
-    Picture_Create((u8 *)arg0 + 0x140);
-    __construct_array((u8 *)arg0 + 0x240, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 4);
-    *(u32 *)((u8 *)arg0 + 0x640) = 0;
-    ListCursor_Create((u8 *)arg0 + 0x644);
-    Math_ClearVec4((u8 *)arg0 + 0x6B0);
-    *(u32 *)((u8 *)arg0 + 0x6C0) = 0;
-    *(u32 *)((u8 *)arg0 + 0x6C4) = 0;
+    *(u32 *)((u8 *)&((LifeTypePanel *)arg0)->unk134) = 0;
+    Picture_Create(((LifeTypePanel *)arg0)->obj140);
+    __construct_array(((LifeTypePanel *)arg0)->obj240, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 4);
+    *(u32 *)((u8 *)&((LifeTypePanel *)arg0)->unk640) = 0;
+    ListCursor_Create(((LifeTypePanel *)arg0)->obj644);
+    Math_ClearVec4((u8 *)&((LifeTypePanel *)arg0)->unk6B0);
+    ((LifeTypePanel *)arg0)->unk6C0 = 0;
+    ((LifeTypePanel *)arg0)->unk6C4 = 0;
     return arg0;
 }
 
 /* Deletes the panel that asks the type of the new player. */
 void *LifeTypePanel_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        ListCursor_Destroy((u8 *)arg0 + 0x644, -1);
-        __destroy_arr((u8 *)arg0 + 0x240, Picture_Destroy, 0x100, 4);
-        Picture_Destroy((u8 *)arg0 + 0x140, -1);
+        ListCursor_Destroy(((LifeTypePanel *)arg0)->obj644, -1);
+        __destroy_arr(((LifeTypePanel *)arg0)->obj240, Picture_Destroy, 0x100, 4);
+        Picture_Destroy(((LifeTypePanel *)arg0)->obj140, -1);
         LifeInputPanel_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -2556,12 +2591,12 @@ class Obj400410B { public: virtual ~Obj400410B(); };
 extern "C" void LifeInputPanel_Release(void *);
 /* Frees the frame and the cursor of the panel of the player's type. */
 extern "C" void LifeTypePanel_Release(void *arg0) {
-    Obj400410A *p = *(Obj400410A **)((u8 *)arg0 + 0x134);
+    Obj400410A *p = ((Obj400410A *)((LifeTypePanel *)arg0)->unk134);
     if (p != 0) {
         delete p;
         ((LifeTypePanel *)arg0)->unk134 = 0;
     }
-    Obj400410B *q = *(Obj400410B **)((u8 *)arg0 + 0x640);
+    Obj400410B *q = ((Obj400410B *)((LifeTypePanel *)arg0)->unk640);
     if (q != 0) {
         delete q;
         ((LifeTypePanel *)arg0)->unk640 = 0;
@@ -2664,7 +2699,7 @@ extern "C" void LifeTypePanel_Build(Obj4004A0 *self) {
 class Obj400748 { public: virtual void v08(); virtual void v0C(); virtual void v10(); };
 /* Shows or hides the cursor of the panel of the player's type. */
 extern "C" void LifeTypePanel_ShowCursor(u8 *arg0) {
-    (*(Obj400748 **)(arg0 + 0x640))->v10();
+    (((Obj400748 *)((LifeTypePanel *)arg0)->unk640))->v10();
 }
 #pragma cplusplus reset
 
@@ -2697,7 +2732,7 @@ void LifeTypePanel_Open(u8 *arg0) {
     LifeInputPanel_Open(arg0);
     LifeTypePanel_ShowChoices(arg0);
     Life_GetNewPlayer();
-    ListCursor_SetIndex(arg0 + 0x644, PackedPlayer_GetMainPosition() == 1 ? Life_GetPitcherType() : Life_GetBatterType());
+    ListCursor_SetIndex(((LifeTypePanel *)arg0)->obj644, PackedPlayer_GetMainPosition() == 1 ? Life_GetPitcherType() : Life_GetBatterType());
     LifeInputPanel_SetState(arg0, 2);
 }
 
@@ -2754,7 +2789,7 @@ void fn_1_4009D4(void)
 /* Puts the cursor on the chosen type of player. */
 void LifeTypePanel_PlaceCursor(u8 *arg0)
 {
-    f32 x = ((LifeTypePanel *)arg0)->unk6B4 + (f32)(((LifeTypePanel *)arg0)->unk6C4 * ListCursor_GetRow(arg0 + 0x644));
+    f32 x = ((LifeTypePanel *)arg0)->unk6B4 + (f32)(((LifeTypePanel *)arg0)->unk6C4 * ListCursor_GetRow(((LifeTypePanel *)arg0)->obj644));
     f32 y = ((LifeTypePanel *)arg0)->unk6B0 + (f32)(((LifeTypePanel *)arg0)->unk6C0 * ListCursor_GetColumn(arg0 + 0x644));
     Pane_SetPosXY(((LifeTypePanel *)arg0)->unk640, y, x);
 }
@@ -2770,10 +2805,10 @@ void LifeTypePanel_SetType(u8 *arg0)
     LifeInputPanel_KeepChoice();
     Life_GetNewPlayer();
     if (PackedPlayer_GetMainPosition() == 1) {
-        ListCursor_GetIndex(arg0 + 0x644);
+        ListCursor_GetIndex(((LifeTypePanel *)arg0)->obj644);
         Life_SetPitcherType();
     } else {
-        ListCursor_GetIndex(arg0 + 0x644);
+        ListCursor_GetIndex(((LifeTypePanel *)arg0)->obj644);
         Life_SetBatterType();
     }
 }

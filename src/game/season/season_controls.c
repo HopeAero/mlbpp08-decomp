@@ -1043,6 +1043,10 @@ extern "C" void StandingsTable_Build(Obj605F00 *arg0, void *arg1) {
 }
 #pragma cplusplus reset
 
+typedef struct StandingsTable {
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ void *unk38;
+} StandingsTable;
 s32 StandingsTable_GetHeading(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0x38);
 }
@@ -1064,11 +1068,11 @@ extern "C" void StandingsTable_FreeRows(u8 *arg0) {
         }
         p++;
     }
-    if (*(VObj606088 **)(arg0 + 0x38) != 0) {
-        if (*(VObj606088 **)(arg0 + 0x38) != 0) {
-            (*(VObj606088 **)(arg0 + 0x38))->vf08(1);
+    if (((VObj606088 *)((StandingsTable *)arg0)->unk38) != 0) {
+        if (((VObj606088 *)((StandingsTable *)arg0)->unk38) != 0) {
+            (((VObj606088 *)((StandingsTable *)arg0)->unk38))->vf08(1);
         }
-        *(VObj606088 **)(arg0 + 0x38) = 0;
+        *(VObj606088 **)((u8 *)&((StandingsTable *)arg0)->unk38) = 0;
     }
 }
 #pragma cplusplus reset

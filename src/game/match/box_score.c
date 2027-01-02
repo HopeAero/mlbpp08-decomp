@@ -287,30 +287,45 @@ void *MatchResult_Create(void *arg0) {
     return arg0;
 }
 
+typedef struct ResultSide {
+    /* 0000 */ u8 pad0[0xE0];
+    /* 00E0 */ s32 unkE0;
+    /* 00E4 */ s32 unkE4;
+    /* 00E8 */ s32 unkE8;
+    /* 00EC */ u8 padEC[0x4];
+    /* 00F0 */ u8 objF0[0x4];
+} ResultSide;
 /* Prepares one side of the final score screen: a place for its logo and two digits. */
 void *ResultSide_Create(void *arg0) {
     Pane_Create(arg0);
-    __construct_array((u8 *)arg0 + 0xF0, Picture_Create, Picture_Destroy, 0x100, 2);
-    *(s32 *)((u8 *)arg0 + 0xE0) = 0;
-    *(s32 *)((u8 *)arg0 + 0xE4) = 0;
-    *(s32 *)((u8 *)arg0 + 0xE8) = 0;
+    __construct_array(((ResultSide *)arg0)->objF0, Picture_Create, Picture_Destroy, 0x100, 2);
+    ((ResultSide *)arg0)->unkE0 = 0;
+    ((ResultSide *)arg0)->unkE4 = 0;
+    ((ResultSide *)arg0)->unkE8 = 0;
     return arg0;
 }
 
+typedef struct ResultNumber {
+    /* 0000 */ u8 pad0[0x10];
+    /* 0010 */ u8 obj10[0xE0];
+    /* 00F0 */ s32 unkF0;
+    /* 00F4 */ s32 unkF4;
+    /* 00F8 */ s32 unkF8;
+} ResultNumber;
 /* Prepares the extra number of the final score screen. */
 void *ResultNumber_Create(void *arg0) {
-    Pane_Create((char *)arg0 + 0x10);
+    Pane_Create(((ResultNumber *)arg0)->obj10);
     *(u8 *)arg0 = 0;
-    *(s32 *)((char *)arg0 + 0xF0) = 0;
-    *(s32 *)((char *)arg0 + 0xF4) = 0;
-    *(s32 *)((char *)arg0 + 0xF8) = 0;
+    ((ResultNumber *)arg0)->unkF0 = 0;
+    ((ResultNumber *)arg0)->unkF4 = 0;
+    ((ResultNumber *)arg0)->unkF8 = 0;
     return arg0;
 }
 
 /* Frees one side of the final score screen. */
 void *ResultSide_Destroy(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        __destroy_arr((u8 *)arg0 + 0xF0, Picture_Destroy, 0x100, 2);
+        __destroy_arr(((ResultSide *)arg0)->objF0, Picture_Destroy, 0x100, 2);
         Pane_Destroy(arg0, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -322,7 +337,7 @@ void *ResultSide_Destroy(void *arg0, s32 arg1) {
 /* Frees the extra number of the final score screen. */
 void *ResultNumber_Destroy(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        Pane_Destroy((char *)arg0 + 0x10, -1);
+        Pane_Destroy(((ResultNumber *)arg0)->obj10, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }

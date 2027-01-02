@@ -546,32 +546,44 @@ void ProfileTable_SetSideSlot(s32, s32);
 int ProfileTable_GetSideRecord(s32);
 extern void *lbl_1_data_1A0A8[];
 
+typedef struct ProfileTable {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ s32 unk4;
+    /* 0008 */ u8 obj8[0x5424];
+    /* 542C */ s32 unk542C;
+    /* 5430 */ s32 unk5430;
+    /* 5434 */ u8 obj5434[0x5424];
+    /* A858 */ s32 unkA858;
+    /* A85C */ s32 unkA85C;
+    /* A860 */ u8 padA860[0x1];
+    /* A861 */ u8 objA861[0x4];
+} ProfileTable;
 /* Initializes the singleton table holding all five player profiles and backups. */
 void *ProfileTable_Create(void *arg0) {
     u8 *p = (u8 *)arg0;
     s32 off;
     s32 i;
     *(void **)p = lbl_1_data_1A0A8;
-    __construct_array(p + 8, (void *)ProfileRecord_Create, (void *)ProfileRecord_Destroy, 0x10D4, 5);
-    __construct_array(p + 0x5434, (void *)ProfileRecord_Create, (void *)ProfileRecord_Destroy, 0x10D4, 5);
+    __construct_array(((ProfileTable *)p)->obj8, (void *)ProfileRecord_Create, (void *)ProfileRecord_Destroy, 0x10D4, 5);
+    __construct_array(((ProfileTable *)p)->obj5434, (void *)ProfileRecord_Create, (void *)ProfileRecord_Destroy, 0x10D4, 5);
     lbl_1_bss_82F8 = NULL;
-    *(s32 *)(p + 0x542C) = 0xFF;
-    *(s32 *)(p + 0x5430) = 0xFF;
-    *(s32 *)(p + 4) = 0;
-    *(p + 0xA861) = 0;
+    ((ProfileTable *)p)->unk542C = 0xFF;
+    ((ProfileTable *)p)->unk5430 = 0xFF;
+    ((ProfileTable *)p)->unk4 = 0;
+    *(((ProfileTable *)p)->objA861) = 0;
     for (i = 0, off = 0; i < 5; i++, off += 0x10D4) {
         ProfileRecord_Clear(p + off + 0x5434);
     }
-    *(s32 *)(p + 0xA858) = 0xFF;
-    *(s32 *)(p + 0xA85C) = 0xFF;
+    ((ProfileTable *)p)->unkA858 = 0xFF;
+    ((ProfileTable *)p)->unkA85C = 0xFF;
     return arg0;
 }
 
 /* Destroys the global player profile table and its ten profile records. */
 void *ProfileTable_Destroy(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        __destroy_arr((u8 *)arg0 + 0x5434, (void *)ProfileRecord_Destroy, 0x10D4, 5);
-        __destroy_arr((u8 *)arg0 + 8, (void *)ProfileRecord_Destroy, 0x10D4, 5);
+        __destroy_arr(((ProfileTable *)arg0)->obj5434, (void *)ProfileRecord_Destroy, 0x10D4, 5);
+        __destroy_arr(((ProfileTable *)arg0)->obj8, (void *)ProfileRecord_Destroy, 0x10D4, 5);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }

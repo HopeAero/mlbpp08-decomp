@@ -1183,10 +1183,10 @@ void *ConfettiPanel_Create(void *arg0, int arg1, int arg2) {
     InsertPanel_Create(p);
     *(void **)p = ((u8 *)lbl_1_data_15DE50);
     *(Words3_15DE38 *)(p + 0x170) = (*(Words3_15DE38 *)lbl_1_data_15DE38);
-    *(s32 *)(p + 0x17C) = 0;
-    *(s32 *)(p + 0x180) = 0;
-    *(s32 *)(p + 0x184) = 0;
-    *(s32 *)(p + 0x188) = 0x3C;
+    *(s32 *)((u8 *)&((ConfettiPanel *)p)->unk17C) = 0;
+    *(s32 *)((u8 *)&((ConfettiPanel *)p)->camera) = 0;
+    *(s32 *)((u8 *)&((ConfettiPanel *)p)->paperEffect) = 0;
+    ((ConfettiPanel *)p)->unk188 = 0x3C;
     return p;
 }
 

@@ -27,7 +27,8 @@
 
 /* Boot Scene: 0x5C bytes. */
 typedef struct BootScene {
-    u8 pad0[0x54];
+    /* 0000 */ u8 pad0[0x48];
+    /* 0048 */ u8 obj48[0xC];
     /* 54 */ void *unk54;
     /* 58 */ void *unk58;
 } BootScene;
@@ -74,7 +75,7 @@ s32 BootScene_Create(s32 a) {
 /* Destroys the first scene of the game. */
 void *BootScene_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        StepState_Destroy((u8 *)arg0 + 0x48, 0);
+        StepState_Destroy(((BootScene *)arg0)->obj48, 0);
         ScreenBase_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -114,7 +115,7 @@ void *Save_ResetUnlockedExtras(void);
 void BootScene_Update(u8 *self) {
     s32 *r;
     u8 *p;
-    switch (((s32 (*)(void *))fn_1_8B374)(self + 0x48)) {
+    switch (((s32 (*)(void *))fn_1_8B374)(((BootScene *)self)->obj48)) {
     case 0:
         if (((s32 (*)(void *))Screen_IsInUse)(Popup_Get()) != 0 && ((s32 (*)(void *))fn_1_B8908)(Popup_Get()) == 0) {
             StepState_Set(self + 0x48, 1);

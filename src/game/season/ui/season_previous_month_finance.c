@@ -1186,12 +1186,18 @@ extern s32 SeasonNoticeRule_IsInHelpTab(void *, s32);
 extern void *FinanceDisplayHolder_Access(void *);
 void SeasonPreviousMonthFinance_SetProfitColor(void *, int);
 
+typedef struct SeasonPreviousMonthFinance {
+    /* 0000 */ u8 pad0[0x19C];
+    /* 019C */ u8 obj19C[0x8];
+    /* 01A4 */ u8 obj1A4[0x4];
+    /* 01A8 */ u8 obj1A8[0x4];
+} SeasonPreviousMonthFinance;
 void *SeasonPreviousMonthFinance_Init(void *arg0, int arg1, int arg2) {
     EventPanel_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_15DDD0);
-    __construct_array((u8 *)arg0 + 0x19C, FinanceDisplayHolder_InitNull, FinanceDisplayHolder_Destroy, 4, 2);
-    WindowHolder_Init((u8 *)arg0 + 0x1A4, 0);
-    NumberTextHolder_Init((u8 *)arg0 + 0x1A8, 0);
+    __construct_array(((SeasonPreviousMonthFinance *)arg0)->obj19C, FinanceDisplayHolder_InitNull, FinanceDisplayHolder_Destroy, 4, 2);
+    WindowHolder_Init(((SeasonPreviousMonthFinance *)arg0)->obj1A4, 0);
+    NumberTextHolder_Init(((SeasonPreviousMonthFinance *)arg0)->obj1A8, 0);
     return arg0;
 }
 
@@ -1204,9 +1210,9 @@ void FinanceDisplayHolder_InitNull(void *arg0) {
 #pragma dont_inline on
 void *SeasonPreviousMonthFinance_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        NumberTextHolder_Destroy((u8 *)arg0 + 0x1A8, -1);
-        WindowHolder_Destroy((u8 *)arg0 + 0x1A4, -1);
-        __destroy_arr((u8 *)arg0 + 0x19C, FinanceDisplayHolder_Destroy, 4, 2);
+        NumberTextHolder_Destroy(((SeasonPreviousMonthFinance *)arg0)->obj1A8, -1);
+        WindowHolder_Destroy(((SeasonPreviousMonthFinance *)arg0)->obj1A4, -1);
+        __destroy_arr(((SeasonPreviousMonthFinance *)arg0)->obj19C, FinanceDisplayHolder_Destroy, 4, 2);
         EventPanel_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1284,23 +1290,23 @@ void SeasonPreviousMonthFinance_FillLedger(u8 *arg0) {
     if (n < 1) {
         n = 12;
     }
-    p = arg0 + 0x19C;
+    p = ((SeasonPreviousMonthFinance *)arg0)->obj19C;
     for (i = 0; i < 2; i++) {
         FinanceDisplay_FillMonthlyLedger(FinanceDisplayHolder_Access(p), Season_GetYearIndex(), (void *)n);
         p += 4;
     }
     v = Finance_CalcMonthProfit((void *)n);
-    NumberText_SetValue(NumberTextHolder_Access(arg0 + 0x1A8), v, 1, 0);
+    NumberText_SetValue(NumberTextHolder_Access(((SeasonPreviousMonthFinance *)arg0)->obj1A8), v, 1, 0);
     SeasonPreviousMonthFinance_SetProfitColor(arg0, v);
 }
 
 void SeasonPreviousMonthFinance_SetProfitColor(void *arg0, int arg1) {
     if (arg1 > 0) {
-        NumberText_SetColor(NumberTextHolder_Access((u8 *)arg0 + 0x1A8), 3);
+        NumberText_SetColor(NumberTextHolder_Access(((SeasonPreviousMonthFinance *)arg0)->obj1A8), 3);
     } else if (arg1 < 0) {
-        NumberText_SetColor(NumberTextHolder_Access((u8 *)arg0 + 0x1A8), 1);
+        NumberText_SetColor(NumberTextHolder_Access(((SeasonPreviousMonthFinance *)arg0)->obj1A8), 1);
     } else {
-        NumberText_SetColor(NumberTextHolder_Access((u8 *)arg0 + 0x1A8), 4);
+        NumberText_SetColor(NumberTextHolder_Access(((SeasonPreviousMonthFinance *)arg0)->obj1A8), 4);
     }
 }
 

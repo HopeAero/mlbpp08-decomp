@@ -756,10 +756,16 @@ void UnlockedExtras_Pack(u8 *arg0, u8 *arg1) {
     dst->val30_c = fn_1_6D5740(arg1);
 }
 
-BOOL UnlockedExtras_WasShopVisited(void *arg0) { return M2C_FIELD(arg0, u8 *, 0x16F) != 0; }
+typedef struct UnlockedExtras {
+    /* 0000 */ u8 pad0[0x16F];
+    /* 016F */ u8 unk16F;
+    /* 0170 */ u8 pad170[0x4];
+    /* 0174 */ s32 unk174;
+} UnlockedExtras;
+BOOL UnlockedExtras_WasShopVisited(void *arg0) { return ((UnlockedExtras *)arg0)->unk16F != 0; }
 
 s32 UnlockedExtras_GetDoubles(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x174);
+    return ((UnlockedExtras *)arg0)->unk174;
 }
 
 BOOL fn_1_6D5740(void *arg0) {
@@ -785,7 +791,7 @@ void UnlockedExtras_Unpack(void *arg0, int arg1_) {
 }
 
 void UnlockedExtras_SetShopVisited(void *arg0, u8 arg1) {
-    M2C_FIELD(arg0, u8 *, 0x16F) = arg1;
+    ((UnlockedExtras *)arg0)->unk16F = arg1;
 }
 
 void UnlockedExtras_SetDoubles(u8 *arg0, s32 arg1) {
@@ -793,7 +799,7 @@ void UnlockedExtras_SetDoubles(u8 *arg0, s32 arg1) {
     if (arg1 <= 9999) {
         v = arg1;
     }
-    *(s32 *)(arg0 + 0x174) = v;
+    ((UnlockedExtras *)arg0)->unk174 = v;
 }
 
 void fn_1_6D5854(u8 *arg0, u8 arg1) {

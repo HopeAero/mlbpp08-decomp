@@ -307,10 +307,20 @@ int Friendship_GetLevel(u16, u16);
 
 #pragma cplusplus on
 
+typedef struct SeasonPracticeArrow {
+    /* 0000 */ u8 pad0[0xE8];
+    /* 00E8 */ void *unkE8;
+    /* 00EC */ u8 padEC[0x4];
+    /* 00F0 */ f32 unkF0;
+    /* 00F4 */ f32 unkF4;
+    /* 00F8 */ f32 unkF8;
+    /* 00FC */ f32 unkFC;
+    /* 0100 */ s32 unk100;
+} SeasonPracticeArrow;
 extern "C" void *SeasonPracticeArrow_Destroy(u8 *arg0, int arg1) {
     if (arg0 != 0) {
         VObjB *o;
-        if ((VObjB **)(arg0 + 0xE8) != 0 && (o = *(VObjB **)(arg0 + 0xE8)) != 0 && o != 0) {
+        if ((VObjB **)(arg0 + 0xE8) != 0 && (o = ((VObjB *)((SeasonPracticeArrow *)arg0)->unkE8)) != 0 && o != 0) {
             o->vf08(1);
         }
         Pane_Destroy(arg0, 0);
@@ -350,18 +360,18 @@ extern "C" void SeasonPracticeArrow_Build(u8 *arg0) {
     VObjB *old;
     Pane_SetRoot(arg0, 0);
     obj = Picture_AddFromFile(arg0, FILE_season_practice, *(u32 *)lbl_1_data_161D48, 0);
-    old = *(VObjB **)(arg0 + 0xE8);
+    old = ((VObjB *)((SeasonPracticeArrow *)arg0)->unkE8);
     if (old != 0 && old != obj && old != 0) {
         old->vf08(1);
     }
-    *(void **)(arg0 + 0xE8) = obj;
+    ((SeasonPracticeArrow *)arg0)->unkE8 = obj;
     Picture_SetLinearFilter(obj, 1);
     {
-        f32 *p = (f32 *)Pane_GetPos(*(void **)(arg0 + 0xE8));
-        *(f32 *)(arg0 + 0xF0) = p[0];
-        *(f32 *)(arg0 + 0xF4) = p[1];
-        *(f32 *)(arg0 + 0xF8) = p[2];
-        *(f32 *)(arg0 + 0xFC) = p[3];
+        f32 *p = (f32 *)Pane_GetPos(((SeasonPracticeArrow *)arg0)->unkE8);
+        ((SeasonPracticeArrow *)arg0)->unkF0 = p[0];
+        ((SeasonPracticeArrow *)arg0)->unkF4 = p[1];
+        ((SeasonPracticeArrow *)arg0)->unkF8 = p[2];
+        ((SeasonPracticeArrow *)arg0)->unkFC = p[3];
     }
     *(Pmf6BE45C *)(arg0 + 0xDC) = lbl_1_data_161D7C;
 }
@@ -384,23 +394,23 @@ extern "C" void SeasonPracticeArrow_StepIdle(void) {
 
 extern "C" void SeasonPracticeArrow_Start(VObjB *arg) {
     u8 *arg0 = (u8 *)arg;
-    Pane_SetY(*(void **)(arg0 + 0xE8), *(f32 *)(arg0 + 0xF4));
-    Pane_SetScaleY(*(void **)(arg0 + 0xE8), 1.0f);
+    Pane_SetY(((SeasonPracticeArrow *)arg0)->unkE8, ((SeasonPracticeArrow *)arg0)->unkF4);
+    Pane_SetScaleY(((SeasonPracticeArrow *)arg0)->unkE8, 1.0f);
     *(Pmf6BE45C *)(arg0 + 0xDC) = lbl_1_data_161D88;
 }
 
 extern "C" void SeasonPracticeArrow_StepShrink(u8 *arg0) {
-    Pane_AddScaleY(*(void **)(arg0 + 0xE8), -lbl_1_data_161D50);
-    if (Pane_GetScaleY(*(void **)(arg0 + 0xE8)) <= lbl_1_data_161D54) {
-        Pane_SetScaleY(*(void **)(arg0 + 0xE8), lbl_1_data_161D54);
-        *(s32 *)(arg0 + 0x100) = 0;
+    Pane_AddScaleY(((SeasonPracticeArrow *)arg0)->unkE8, -lbl_1_data_161D50);
+    if (Pane_GetScaleY(((SeasonPracticeArrow *)arg0)->unkE8) <= lbl_1_data_161D54) {
+        Pane_SetScaleY(((SeasonPracticeArrow *)arg0)->unkE8, lbl_1_data_161D54);
+        ((SeasonPracticeArrow *)arg0)->unk100 = 0;
         *(Pmf6BE45C *)(arg0 + 0xDC) = lbl_1_data_161D94;
     }
 }
 
 extern "C" void SeasonPracticeArrow_StepWait(u8 *arg0) {
-    if (++*(s32 *)(arg0 + 0x100) >= lbl_1_data_161D60) {
-        *(s32 *)(arg0 + 0x100) = 0;
+    if (++((SeasonPracticeArrow *)arg0)->unk100 >= lbl_1_data_161D60) {
+        ((SeasonPracticeArrow *)arg0)->unk100 = 0;
         *(Pmf6BE45C *)(arg0 + 0xDC) = lbl_1_data_161DA0;
     }
 }
@@ -410,16 +420,16 @@ extern "C" f64 sin(f64);
 extern "C" void SeasonPracticeArrow_StepJump(u8 *arg0) {
     f32 y;
 
-    *(s32 *)(arg0 + 0x100) += 1;
-    Pane_AddScaleY(*(void **)(arg0 + 0xE8), lbl_1_data_161D4C);
-    y = -(lbl_1_data_161D58 * (f32)sin(3.1415927f * (f32)*(s32 *)(arg0 + 0x100) / (f32)lbl_1_data_161D5C));
-    y += *(f32 *)(arg0 + 0xF4);
-    Pane_SetY(*(void **)(arg0 + 0xE8), y);
-    if (Pane_GetScaleY(*(void **)(arg0 + 0xE8)) >= 1.0f) {
-        Pane_SetScaleY(*(void **)(arg0 + 0xE8), 1.0f);
+    ((SeasonPracticeArrow *)arg0)->unk100 += 1;
+    Pane_AddScaleY(((SeasonPracticeArrow *)arg0)->unkE8, lbl_1_data_161D4C);
+    y = -(lbl_1_data_161D58 * (f32)sin(3.1415927f * (f32)((SeasonPracticeArrow *)arg0)->unk100 / (f32)lbl_1_data_161D5C));
+    y += ((SeasonPracticeArrow *)arg0)->unkF4;
+    Pane_SetY(((SeasonPracticeArrow *)arg0)->unkE8, y);
+    if (Pane_GetScaleY(((SeasonPracticeArrow *)arg0)->unkE8) >= 1.0f) {
+        Pane_SetScaleY(((SeasonPracticeArrow *)arg0)->unkE8, 1.0f);
     }
-    if (Pane_GetY(*(void **)(arg0 + 0xE8)) >= *(f32 *)(arg0 + 0xF4) || *(s32 *)(arg0 + 0x100) >= lbl_1_data_161D5C * 2) {
-        Pane_SetY(*(void **)(arg0 + 0xE8), *(f32 *)(arg0 + 0xF4));
+    if (Pane_GetY(((SeasonPracticeArrow *)arg0)->unkE8) >= ((SeasonPracticeArrow *)arg0)->unkF4 || ((SeasonPracticeArrow *)arg0)->unk100 >= lbl_1_data_161D5C * 2) {
+        Pane_SetY(((SeasonPracticeArrow *)arg0)->unkE8, ((SeasonPracticeArrow *)arg0)->unkF4);
         *(Pmf6BE45C *)(arg0 + 0xDC) = lbl_1_data_161DAC;
     }
 }

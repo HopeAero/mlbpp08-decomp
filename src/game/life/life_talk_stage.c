@@ -59,9 +59,11 @@
 typedef struct LifeDraftPanel {
     u8 pad0[0x134];
     /* 134 */ void *unk134;
-    u8 pad138[0x608];
+    /* 0138 */ u8 pad138[0x8];
+    /* 0140 */ u8 obj140[0x100];
+    /* 0240 */ u8 obj240[0x500];
     /* 740 */ void *unk740;
-    u8 pad744[0x6C];
+    /* 0744 */ u8 obj744[0x6C];
     /* 7B0 */ f32 unk7B0;
     /* 7B4 */ f32 unk7B4;
     u8 pad7B8[0x8];
@@ -72,9 +74,12 @@ typedef struct LifeDraftPanel {
 
 /* Life Talk Stage: 0x1B0 bytes. */
 typedef struct LifeTalkStage {
-    u8 pad0[0x1A4];
+    /* 0000 */ u8 pad0[0x19C];
+    /* 019C */ u8 obj19C[0x4];
+    /* 01A0 */ u8 obj1A0[0x4];
     /* 1A4 */ s32 unk1A4;
-    u8 pad1A8[0x4];
+    /* 01A8 */ s16 unk1A8;
+    /* 01AA */ s16 unk1AA;
     /* 1AC */ u8 unk1AC;
     /* 1AD */ u8 unk1AD;
     u8 pad1AE[0x2];
@@ -602,14 +607,14 @@ extern "C" MenuCallback lbl_1_data_1391C8[];
 extern "C" void *LifeDraftPanel_Create(void *arg0) {
     LifeInputPanel_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_1391C8);
-    *(u32 *)((u8 *)arg0 + 0x134) = 0;
-    Picture_Create((u8 *)arg0 + 0x140);
-    __construct_array((u8 *)arg0 + 0x240, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 5);
-    *(u32 *)((u8 *)arg0 + 0x740) = 0;
-    ListCursor_Create((u8 *)arg0 + 0x744);
-    Math_ClearVec4((u8 *)arg0 + 0x7B0);
-    *(u32 *)((u8 *)arg0 + 0x7C0) = 0;
-    *(u32 *)((u8 *)arg0 + 0x7C4) = 0;
+    *(u32 *)((u8 *)&((LifeDraftPanel *)arg0)->unk134) = 0;
+    Picture_Create(((LifeDraftPanel *)arg0)->obj140);
+    __construct_array(((LifeDraftPanel *)arg0)->obj240, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 5);
+    *(u32 *)((u8 *)&((LifeDraftPanel *)arg0)->unk740) = 0;
+    ListCursor_Create(((LifeDraftPanel *)arg0)->obj744);
+    Math_ClearVec4((u8 *)&((LifeDraftPanel *)arg0)->unk7B0);
+    ((LifeDraftPanel *)arg0)->unk7C0 = 0;
+    ((LifeDraftPanel *)arg0)->unk7C4 = 0;
     return arg0;
 }
 #pragma cplusplus reset
@@ -629,9 +634,9 @@ extern "C" void *ListCursor_Destroy(void *, s32);
 /* Deletes the panel of the draft round. */
 extern "C" void *LifeDraftPanel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        ListCursor_Destroy((u8 *)arg0 + 0x744, -1);
-        __destroy_arr((u8 *)arg0 + 0x240, (void *)Picture_Destroy, 0x100, 5);
-        Picture_Destroy((u8 *)arg0 + 0x140, -1);
+        ListCursor_Destroy(((LifeDraftPanel *)arg0)->obj744, -1);
+        __destroy_arr(((LifeDraftPanel *)arg0)->obj240, (void *)Picture_Destroy, 0x100, 5);
+        Picture_Destroy(((LifeDraftPanel *)arg0)->obj140, -1);
         LifeInputPanel_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -656,12 +661,12 @@ extern "C" void LifeInputPanel_Release(void *);
 #pragma cplusplus on
 /* Frees what the panel of the draft round made. */
 extern "C" void LifeDraftPanel_Release(void *arg0) {
-    Obj45632C *p = *(Obj45632C **)((u8 *)arg0 + 0x134);
+    Obj45632C *p = ((Obj45632C *)((LifeDraftPanel *)arg0)->unk134);
     if (p != 0) {
         delete p;
         ((LifeDraftPanel *)arg0)->unk134 = 0;
     }
-    p = *(Obj45632C **)((u8 *)arg0 + 0x740);
+    p = ((Obj45632C *)((LifeDraftPanel *)arg0)->unk740);
     if (p != 0) {
         delete p;
         ((LifeDraftPanel *)arg0)->unk740 = 0;
@@ -876,7 +881,7 @@ extern "C" void LifeDraftPanel_Build(Obj4563BC *self) {
 #pragma dont_inline on
 /* Moves the frame over the chosen draft round. */
 extern "C" void LifeDraftPanel_PlaceCursor(char *arg0) {
-    f32 x = ((LifeDraftPanel *)arg0)->unk7B4 + (f32)(((LifeDraftPanel *)arg0)->unk7C4 * ListCursor_GetRow(arg0 + 0x744));
+    f32 x = ((LifeDraftPanel *)arg0)->unk7B4 + (f32)(((LifeDraftPanel *)arg0)->unk7C4 * ListCursor_GetRow(((LifeDraftPanel *)arg0)->obj744));
     f32 y = ((LifeDraftPanel *)arg0)->unk7B0 + (f32)(((LifeDraftPanel *)arg0)->unk7C0 * ListCursor_GetColumn(arg0 + 0x744));
     Pane_SetPosXY(((LifeDraftPanel *)arg0)->unk740, y, x);
 }
@@ -939,9 +944,9 @@ extern "C" void LifeDraftPanel_Open(u8 *arg0) {
     LifeInputPanel_Open(arg0);
     v = Life_GetDraftRound();
     if (v != 7) {
-        ListCursor_SetIndex(arg0 + 0x744, v);
+        ListCursor_SetIndex(((LifeDraftPanel *)arg0)->obj744, v);
     } else {
-        ListCursor_SetIndex(arg0 + 0x744, 0);
+        ListCursor_SetIndex(((LifeDraftPanel *)arg0)->obj744, 0);
     }
     ((VObj456738 *)arg0)->vf64();
     LifeInputPanel_SetState(arg0, 2);
@@ -1008,7 +1013,7 @@ void fn_1_4569AC(void *arg0) {
 /* Keeps the draft round the cursor is on. */
 void LifeDraftPanel_KeepChoice(char *arg0) {
     LifeInputPanel_KeepChoice(arg0);
-    ListCursor_GetIndex(arg0 + 0x744);
+    ListCursor_GetIndex(((LifeDraftPanel *)arg0)->obj744);
     Life_SetDraftRound();
 }
 #pragma scheduling reset
@@ -1084,8 +1089,8 @@ void* LifeTalkInserts_FindRow(void* arg0, void* arg1) {
 void *LifeTalkStage_Create(u8 *arg0, void *arg1, void *arg2) {
     TalkPanel_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_139F48);
-    LifePlacePictureHolder_Init((int *)(arg0 + 0x19C), 0);
-    LifeStoryPictureHolder_Init((s32 *)(arg0 + 0x1A0), 0);
+    LifePlacePictureHolder_Init((int *)(((LifeTalkStage *)arg0)->obj19C), 0);
+    LifeStoryPictureHolder_Init((s32 *)(((LifeTalkStage *)arg0)->obj1A0), 0);
     arg0[0x1AC] = 0;
     arg0[0x1AD] = 0;
     return arg0;
@@ -1095,8 +1100,8 @@ void *LifeTalkStage_Create(u8 *arg0, void *arg1, void *arg2) {
 /* Deletes the picture of the place and the person of an MLB Life talk and what it holds. */
 void *LifeTalkStage_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
-        LifeStoryPictureHolder_Destroy(arg0 + 0x1A0, -1);
-        LifePlacePictureHolder_Destroy(arg0 + 0x19C, -1);
+        LifeStoryPictureHolder_Destroy(((LifeTalkStage *)arg0)->obj1A0, -1);
+        LifePlacePictureHolder_Destroy(((LifeTalkStage *)arg0)->obj19C, -1);
         TalkPanel_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1146,12 +1151,12 @@ void LifeTalkStage_Build(u8 *arg0) {
         id = 0xA;
     }
 
-    LifePlacePictureHolder_Set(arg0 + 0x19C, LifePlacePicture_New(TalkPanel_GetContent(arg0), (void *)id));
+    LifePlacePictureHolder_Set(((LifeTalkStage *)arg0)->obj19C, LifePlacePicture_New(TalkPanel_GetContent(arg0), (void *)id));
 
     pos = (s16 *)Layout_GetPlace(FILE_mylife_disp_event, 0x4000003C);
     Pane_SetPosXY(LifePlacePictureHolder_Access(arg0 + 0x19C), (f32)pos[0], (f32)pos[1]);
 
-    fn_1_71920(arg0 + 0x1A8, (void *)Layout_GetPlace(FILE_mylife_disp_event, 0x40000040));
+    fn_1_71920((u8 *)&((LifeTalkStage *)arg0)->unk1A8, (void *)Layout_GetPlace(FILE_mylife_disp_event, 0x40000040));
 
     if (CharacterViews_Get() != 0) {
         LifeTalkStage_ShowCharacter(arg0);
@@ -1176,7 +1181,7 @@ void LifeTalkStage_Build(u8 *arg0) {
         }
     }
 
-    LifeStoryPictureHolder_Set(arg0 + 0x1A0, LifeStoryPicture_New(TalkPanel_GetContent(arg0), (void *)id));
+    LifeStoryPictureHolder_Set(((LifeTalkStage *)arg0)->obj1A0, LifeStoryPicture_New(TalkPanel_GetContent(arg0), (void *)id));
 
     pos = (s16 *)Layout_GetPlace(FILE_mylife_disp_event, 0x40000040);
     Pane_SetPosXY(LifeStoryPictureHolder_Get(arg0 + 0x1A0), (f32)pos[0], (f32)pos[1]);
@@ -1213,12 +1218,12 @@ void LifeTalkStage_ShowCharacter(void *self_) {
     s32 flag;
     u32 n;
     u16 pl;
-    if (lbl_1_data_139D68[*(s32 *)(self + 0x1a4)] == -1) return;
+    if (lbl_1_data_139D68[((LifeTalkStage *)self)->unk1A4] == -1) return;
     CharacterViews_Get();
     if (CharacterViews_WaitFiles() == 0) self[0x1ac] = 1;
     win = (void *)CharacterViews_GetView(CharacterViews_Get(), 1);
     CharacterView_SetFrameKind(win, 1);
-    CharacterView_SetPlace(win, (f32)*(s16 *)(self + 0x1a8), (f32)*(s16 *)(self + 0x1aa));
+    CharacterView_SetPlace(win, (f32)((LifeTalkStage *)self)->unk1A8, (f32)((LifeTalkStage *)self)->unk1AA);
     Player_Create(&obj);
     ids = (u8 *)LifeSeason_GetTeamState();
     flag = PlayerTable_GetById((u16)((s32 (*)())Life_GetPlayerId)());
@@ -1237,15 +1242,15 @@ void LifeTalkStage_ShowCharacter(void *self_) {
     }
     Player_SetRecordTeam(&obj, (u8)n);
     LifeStatus_ApplyKeptTeam(&obj, ids);
-    if (*(s32 *)(self + 0x1a4) == 0x2b || *(s32 *)(self + 0x1a4) == 0x14) {
+    if (((LifeTalkStage *)self)->unk1A4 == 0x2b || ((LifeTalkStage *)self)->unk1A4 == 0x14) {
         if ((u8)fn_1_16EA4(&obj) == 1) Player_SetSkinColor(&obj, ids[0]);
         else Player_SetSkinColor(&obj, ids[8]);
         Player_SetUniformNumber(&obj, 0);
-    } else if (*(s32 *)(self + 0x1a4) == 0x15 || *(s32 *)(self + 0x1a4) == 0x2c) {
+    } else if (((LifeTalkStage *)self)->unk1A4 == 0x15 || ((LifeTalkStage *)self)->unk1A4 == 0x2c) {
         if ((u8)fn_1_16EA4(&obj) == 1) Player_SetSkinColor(&obj, ids[4]);
         else Player_SetSkinColor(&obj, ids[12]);
         Player_SetUniformNumber(&obj, 0);
-    } else if (*(s32 *)(self + 0x1a4) == 0x2d) {
+    } else if (((LifeTalkStage *)self)->unk1A4 == 0x2d) {
         pl = *(u16 *)(((u8 *)MessageQueue_GetDetails(SeasonMessage_GetQueue())) + 0xae4);
         if (pl == 0) {
             CharacterView_SetVisible(win, 0);
@@ -1260,7 +1265,7 @@ void LifeTalkStage_ShowCharacter(void *self_) {
             }
             Player_SetRecordTeam(&obj, (u8)n);
         }
-    } else if (*(s32 *)(self + 0x1a4) == 0x3a) {
+    } else if (((LifeTalkStage *)self)->unk1A4 == 0x3a) {
         if ((u16)((s32 (*)())LifeSeason_GetOakley)() != 0) {
             Player_Unpack(&obj, PlayerTable_GetById((u16)((s32 (*)())LifeSeason_GetOakley)()));
             flag = Roster_IsPlayerInMajors((u16)((s32 (*)())LifeSeason_GetOakley)());
@@ -1277,7 +1282,7 @@ void LifeTalkStage_ShowCharacter(void *self_) {
     } else {
         CharacterView_SetVisible(win, 0);
     }
-    CharacterView_SetPose(win, lbl_1_data_139D68[*(s32 *)(self + 0x1a4)], &obj);
+    CharacterView_SetPose(win, lbl_1_data_139D68[((LifeTalkStage *)self)->unk1A4], &obj);
     Player_Destroy(&obj, -1);
     self[0x1ac] = 0;
     ((s32 (*)())InsertPanel_SetStepDone)(self, 1);

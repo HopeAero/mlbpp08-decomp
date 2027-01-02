@@ -549,6 +549,11 @@ struct Vec3A02C8 { f32 v[4]; Vec3A02C8() {} } __attribute__((aligned(16)));
 #pragma dont_inline reset
 #pragma cplusplus reset
 
+typedef struct LeagueTableRecordCell {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ u8 obj4[0xDC];
+    /* 00E0 */ void *unkE0;
+} LeagueTableRecordCell;
 #pragma cplusplus on
 extern "C" void MenuScreen_BuildBackground(void *);
 extern "C" void MenuScreen_BuildParts(void *);
@@ -626,27 +631,33 @@ extern "C" void *LeagueStatsTeamButton_New(void *arg0) {
     return obj;
 }
 
+typedef struct LeagueStatsTeamButton {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ void *unkDC;
+    /* 00E0 */ void *unkE0;
+    /* 00E4 */ void *unkE4;
+} LeagueStatsTeamButton;
 extern "C" void LeagueStatsTeamButton_Build(void *arg0) {
     f32 v[4] __attribute__((aligned(16)));
     f32 w[4] __attribute__((aligned(16)));
-    *(void **)((u8 *)arg0 + 0xDC) = Picture_AddFromFile(arg0, FILE_league_record, lbl_1_data_12B708, 0);
-    Pane_SetRoot(*(void **)((u8 *)arg0 + 0xDC), 0);
-    *(void **)((u8 *)arg0 + 0xE0) = SeasonTeamCell_New(arg0, 2, 0);
-    Pane_SetRoot(*(void **)((u8 *)arg0 + 0xE0), 0);
+    ((LeagueStatsTeamButton *)arg0)->unkDC = Picture_AddFromFile(arg0, FILE_league_record, lbl_1_data_12B708, 0);
+    Pane_SetRoot(((LeagueStatsTeamButton *)arg0)->unkDC, 0);
+    ((LeagueStatsTeamButton *)arg0)->unkE0 = SeasonTeamCell_New(arg0, 2, 0);
+    Pane_SetRoot(((LeagueStatsTeamButton *)arg0)->unkE0, 0);
     SeasonLayout_GetPicturePosition(v, FILE_league_record, lbl_1_data_12B70C);
-    Pane_SetPos(*(void **)((u8 *)arg0 + 0xE0), v);
-    *(void **)((u8 *)arg0 + 0xE4) = LeagueTeamNamePlate_New(arg0, 1, 1, 0);
-    Pane_SetRoot(*(void **)((u8 *)arg0 + 0xE4), 0);
+    Pane_SetPos(((LeagueStatsTeamButton *)arg0)->unkE0, v);
+    ((LeagueStatsTeamButton *)arg0)->unkE4 = LeagueTeamNamePlate_New(arg0, 1, 1, 0);
+    Pane_SetRoot(((LeagueStatsTeamButton *)arg0)->unkE4, 0);
     SeasonLayout_GetPicturePosition(w, FILE_league_record, lbl_1_data_12B710);
-    Pane_SetPos(*(void **)((u8 *)arg0 + 0xE4), w);
+    Pane_SetPos(((LeagueStatsTeamButton *)arg0)->unkE4, w);
 }
 
 #pragma cplusplus reset
 
 void LeagueStatsTeamButton_SetTeam(void *arg0, s32 arg1) {
-    SeasonTeamCell_SetTeam(*(void **)((u8 *)arg0 + 0xe0), arg1, 2, 0);
-    LeagueTeamNamePlate_SetTeam(*(void **)((u8 *)arg0 + 0xe4), arg1);
-    LeagueTeamNamePlate_SetBackByIndex(*(void **)((u8 *)arg0 + 0xe4), arg1);
+    SeasonTeamCell_SetTeam(((LeagueStatsTeamButton *)arg0)->unkE0, arg1, 2, 0);
+    LeagueTeamNamePlate_SetTeam(((LeagueStatsTeamButton *)arg0)->unkE4, arg1);
+    LeagueTeamNamePlate_SetBackByIndex(((LeagueStatsTeamButton *)arg0)->unkE4, arg1);
 }
 
 void *LeagueTableMenu_Create(void *arg0) {
@@ -914,12 +925,12 @@ extern "C" void *LeagueTableRecordCell_Destroy(void *arg0, s32 arg1) {
     u8 *self = (u8 *)arg0;
     if (arg0 != 0) {
         *(void **)self = ((u32 *)lbl_1_data_12B900);
-        Obj3979C4 *p = *(Obj3979C4 **)(self + 0xE0);
+        Obj3979C4 *p = ((Obj3979C4 *)((LeagueTableRecordCell *)self)->unkE0);
         if (p != 0) {
             if (p != 0) {
                 p->v08(1);
             }
-            *(void **)(self + 0xE0) = 0;
+            ((LeagueTableRecordCell *)self)->unkE0 = 0;
         }
         for (i = 0, off = 0; i < 2; i++, off += 4) {
             Obj3979C4 *q = *(Obj3979C4 **)(self + off + 0xE4);
@@ -975,7 +986,7 @@ extern "C" void LeagueTableRecordCell_Build(O3A *arg0) {
         SeasonLayout_GetPicturePosition(b, FILE_league_record, *t2);
         Pane_SetPos(o->f_e4, b);
         NumberText_SetAlign(o->f_e4, 2);
-        o = (O3A *)((u8 *)o + 4);
+        o = (O3A *)(((LeagueTableRecordCell *)o)->obj4);
         t2++;
     }
     NumberText_SetColor(arg0->f_e4, 3);

@@ -23,10 +23,16 @@
 
 /* Roster Scroll List: 0xC30 bytes. */
 typedef struct RosterScrollList {
-    u8 pad0[0x960];
+    /* 0000 */ u8 pad0[0x8B0];
+    /* 08B0 */ u8 obj8B0[0xB0];
     /* 960 */ s32 unk960;
     /* 964 */ u32 unk964;
-    u8 pad968[0x2C8];
+    /* 0968 */ u8 obj968[0x4];
+    /* 096C */ u8 obj96C[0xB0];
+    /* 0A1C */ u8 objA1C[0xB0];
+    /* 0ACC */ u8 objACC[0xB0];
+    /* 0B7C */ u8 objB7C[0xB0];
+    /* 0C2C */ u8 objC2C[0x4];
 } RosterScrollList;
 extern void *PlayerTable_GetById(u16);
 
@@ -96,14 +102,14 @@ extern "C" void *RosterScrollList_New(void *arg0, int arg1, void *arg2) {
 void *RosterScrollList_Create(void *arg0, int arg1) {
     ((void *(*)(void *, int))ScrollList_Create)(arg0, 0);
     *(void **)arg0 = ((char *)lbl_1_data_1462D0);
-    *(s32 *)((u8 *)arg0 + 0x960) = 0;
-    *(s32 *)((u8 *)arg0 + 0x964) = arg1;
-    WindowHolder_Init((u8 *)arg0 + 0x968, 0);
-    __construct_array((u8 *)arg0 + 0x96C, NodeHolder_InitNull, Memory_DestroyHolder, 4, 0x2C);
-    __construct_array((u8 *)arg0 + 0xA1C, PlayerRowCellHolder_InitNull, PlayerRowCellHolder_Destroy, 4, 0x2C);
-    __construct_array((u8 *)arg0 + 0xACC, FormIconHolder_InitNull, FormIconHolder_Destroy, 4, 0x2C);
-    __construct_array((u8 *)arg0 + 0xB7C, PictureHolder_InitNull, PictureHolder_Destroy, 4, 0x2C);
-    CursorFrameHolder_Init((u8 *)arg0 + 0xC2C, 0);
+    ((RosterScrollList *)arg0)->unk960 = 0;
+    *(s32 *)((u8 *)&((RosterScrollList *)arg0)->unk964) = arg1;
+    WindowHolder_Init(((RosterScrollList *)arg0)->obj968, 0);
+    __construct_array(((RosterScrollList *)arg0)->obj96C, NodeHolder_InitNull, Memory_DestroyHolder, 4, 0x2C);
+    __construct_array(((RosterScrollList *)arg0)->objA1C, PlayerRowCellHolder_InitNull, PlayerRowCellHolder_Destroy, 4, 0x2C);
+    __construct_array(((RosterScrollList *)arg0)->objACC, FormIconHolder_InitNull, FormIconHolder_Destroy, 4, 0x2C);
+    __construct_array(((RosterScrollList *)arg0)->objB7C, PictureHolder_InitNull, PictureHolder_Destroy, 4, 0x2C);
+    CursorFrameHolder_Init(((RosterScrollList *)arg0)->objC2C, 0);
     return arg0;
 }
 
@@ -139,12 +145,12 @@ void NodeHolder_InitNull(void *arg0) {
 /* Cleans up a roster column and all of its row graphics. */
 void *RosterScrollList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        CursorFrameHolder_Destroy((u8 *)arg0 + 0xC2C, -1);
-        __destroy_arr((u8 *)arg0 + 0xB7C, PictureHolder_Destroy, 4, 0x2C);
-        __destroy_arr((u8 *)arg0 + 0xACC, FormIconHolder_Destroy, 4, 0x2C);
-        __destroy_arr((u8 *)arg0 + 0xA1C, PlayerRowCellHolder_Destroy, 4, 0x2C);
-        __destroy_arr((u8 *)arg0 + 0x96C, Memory_DestroyHolder, 4, 0x2C);
-        WindowHolder_Destroy((u8 *)arg0 + 0x968, -1);
+        CursorFrameHolder_Destroy(((RosterScrollList *)arg0)->objC2C, -1);
+        __destroy_arr(((RosterScrollList *)arg0)->objB7C, PictureHolder_Destroy, 4, 0x2C);
+        __destroy_arr(((RosterScrollList *)arg0)->objACC, FormIconHolder_Destroy, 4, 0x2C);
+        __destroy_arr(((RosterScrollList *)arg0)->objA1C, PlayerRowCellHolder_Destroy, 4, 0x2C);
+        __destroy_arr(((RosterScrollList *)arg0)->obj96C, Memory_DestroyHolder, 4, 0x2C);
+        WindowHolder_Destroy(((RosterScrollList *)arg0)->obj968, -1);
         ScrollList_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -226,7 +232,7 @@ extern "C" void RosterScrollList_Build(u8 *self) {
     s32 val;
 
     ScrollList_Build(self);
-    ((s32 (*)(s32, s32))WindowHolder_Set)((s32)(self + 0x968), (s32)(Window_New((void *)((s32 (*)(s32))ScrollListBase_GetBackNode)((s32)(self)))));
+    ((s32 (*)(s32, s32))WindowHolder_Set)((s32)(((RosterScrollList *)self)->obj968), (s32)(Window_New((void *)((s32 (*)(s32))ScrollListBase_GetBackNode)((s32)(self)))));
     Pane_SetRoot((void *)((s32 (*)(s32))WindowHolder_Access)((s32)(self + 0x968)), 0);
     Window_SetImmediateDraw((void *)((s32 (*)(s32))WindowHolder_Access)((s32)(self + 0x968)), 0);
     if ((s32)((RosterScrollList *)self)->unk964 == 0 || (s32)((RosterScrollList *)self)->unk964 == 2) {
@@ -244,7 +250,7 @@ extern "C" void RosterScrollList_Build(u8 *self) {
     step = ((s32 (*)(s32, s32, s32))SeasonLayout_GetMarkerHeight)((s32)(FILE_season_mlbaaa),
         (s32)(lbl_1_data_1462A0[0]), (s32)(lbl_1_data_1462A0[1]));
     val = SeasonLayout_GetMarkerWidth(FILE_season_mlbaaa, lbl_1_data_1462A0[0], lbl_1_data_1462A8[1]);
-    for (i = 0, ofs = 0, a = self + 0x96C, b = self + 0xA1C, c = self + 0xACC, d = self + 0xB7C; i < 0x2C; i++, ofs += step, a += 4, b += 4, c += 4, d += 4) {
+    for (i = 0, ofs = 0, a = ((RosterScrollList *)self)->obj96C, b = ((RosterScrollList *)self)->objA1C, c = ((RosterScrollList *)self)->objACC, d = ((RosterScrollList *)self)->objB7C; i < 0x2C; i++, ofs += step, a += 4, b += 4, c += 4, d += 4) {
         SeasonLayout_GetPicturePosition(&pos, (void *)FILE_season_mlbaaa, lbl_1_data_1462A0[0]);
         pos.y += (f32)ofs;
         ((s32 (*)(s32, s32))NodeHolder_Set)((s32)(a), (s32)(((s32 (*)(s32))Node_AddChild)((s32)(ScrollListBase_GetContentNode(self)))));
@@ -261,7 +267,7 @@ extern "C" void RosterScrollList_Build(u8 *self) {
         }
         ((s32 (*)(s32, s32, s32))ScrollListBase_AddRowNode)((s32)(self), (s32)(((s32 (*)(s32))NodeHolder_Get)((s32)(a))), (s32)(0));
     }
-    CursorFrameHolder_Set(self + 0xC2C, CursorFrame_New((void *)((s32 (*)(s32))ScrollListBase_GetRootNode)((s32)(self)), 0));
+    CursorFrameHolder_Set(((RosterScrollList *)self)->objC2C, CursorFrame_New((void *)((s32 (*)(s32))ScrollListBase_GetRootNode)((s32)(self)), 0));
     Pane_SetRoot((void *)CursorFrameHolder_Access(self + 0xC2C), 0);
     CursorFrame_SetSizeKind((void *)CursorFrameHolder_Access(self + 0xC2C), 1);
     ScrollList_InitByIds(self, (s32)CursorFrameHolder_Get_38AA84(self + 0xC2C), (void *)FILE_season_mlbaaa,
@@ -301,8 +307,8 @@ int RosterScrollList_FitsOnPage(void *arg0) {
 
 /* Adds one player entry to the column's list of rows. */
 void RosterScrollList_AddEntry(u8 *arg0, void *arg1) {
-    ((void **)(arg0 + 0x8B0))[*(s32 *)(arg0 + 0x960)] = arg1;
-    (*(s32 *)(arg0 + 0x960))++;
+    ((void **)(((RosterScrollList *)arg0)->obj8B0))[((RosterScrollList *)arg0)->unk960] = arg1;
+    (((RosterScrollList *)arg0)->unk960)++;
 }
 
 /* Empties the list of player entries in a roster column. */
@@ -331,7 +337,7 @@ extern "C" VCell540D94 *PictureHolder_Access(void *);
 #pragma pool_data off
 #pragma pool_data off
 extern "C" void RosterScrollList_RefreshRows(u8 *arg0, s32 arg1, u8 arg2) {
-    void **cells = (void **)(arg0 + 0x96C);
+    void **cells = (void **)(((RosterScrollList *)arg0)->obj96C);
     for (int i = 0; i < 25; i++) {
         NodeHolder_Access(&cells[i])->vf10(0);
     }
@@ -371,7 +377,7 @@ extern "C" void RosterScrollList_RefreshRows(u8 *arg0, s32 arg1, u8 arg2) {
         }
     } else {
         NodeHolder_Access(arg0 + 0x96C)->vf10(0);
-        SeasonRosterNameRow_ShowEmptyRow((void *)PlayerRowCellHolder_Access((int *)(arg0 + 0xA1C)));
+        SeasonRosterNameRow_ShowEmptyRow((void *)PlayerRowCellHolder_Access((int *)(((RosterScrollList *)arg0)->objA1C)));
     }
 }
 #pragma pool_data reset

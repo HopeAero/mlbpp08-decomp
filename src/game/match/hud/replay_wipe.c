@@ -497,6 +497,66 @@ extern "C" void *ReplayWipe_New(void *arg0, void *arg1) {
     return p;
 }
 
+typedef struct ReplayWipe {
+    /* 0000 */ u8 pad0[0x40];
+    /* 0040 */ u8 obj40[0x100];
+    /* 0140 */ u8 obj140[0x2C0];
+    /* 0400 */ u8 obj400[0x100];
+    /* 0500 */ s32 unk500;
+    /* 0504 */ u8 pad504[0xC];
+    /* 0510 */ u8 obj510[0x100];
+    /* 0610 */ s32 unk610;
+    /* 0614 */ u8 pad614[0xC];
+    /* 0620 */ u8 obj620[0x100];
+    /* 0720 */ s32 unk720;
+    /* 0724 */ u8 pad724[0xC];
+    /* 0730 */ u8 obj730[0x100];
+    /* 0830 */ u8 obj830[0x1E0];
+    /* 0A10 */ s32 unkA10;
+    /* 0A14 */ s32 unkA14;
+    /* 0A18 */ s32 unkA18;
+    /* 0A1C */ s32 unkA1C;
+    /* 0A20 */ s32 unkA20;
+    /* 0A24 */ s32 unkA24;
+    /* 0A28 */ s32 unkA28;
+    /* 0A2C */ s32 unkA2C;
+    /* 0A30 */ u8 objA30[0x1E0];
+    /* 0C10 */ s32 unkC10;
+    /* 0C14 */ s32 unkC14;
+    /* 0C18 */ s32 unkC18;
+    /* 0C1C */ s32 unkC1C;
+    /* 0C20 */ s32 unkC20;
+    /* 0C24 */ s32 unkC24;
+    /* 0C28 */ s32 unkC28;
+    /* 0C2C */ s32 unkC2C;
+    /* 0C30 */ u8 objC30[0x1E0];
+    /* 0E10 */ s32 unkE10;
+    /* 0E14 */ s32 unkE14;
+    /* 0E18 */ s32 unkE18;
+    /* 0E1C */ s32 unkE1C;
+    /* 0E20 */ s32 unkE20;
+    /* 0E24 */ s32 unkE24;
+    /* 0E28 */ u8 padE28[0x8];
+    /* 0E30 */ u8 objE30[0x1E0];
+    /* 1010 */ s32 unk1010;
+    /* 1014 */ s32 unk1014;
+    /* 1018 */ u8 pad1018[0x8];
+    /* 1020 */ u8 obj1020[0xF0];
+    /* 1110 */ s32 unk1110;
+    /* 1114 */ s32 unk1114;
+    /* 1118 */ s32 unk1118;
+    /* 111C */ s32 unk111C;
+    /* 1120 */ s32 unk1120;
+    /* 1124 */ s32 unk1124;
+    /* 1128 */ s32 unk1128;
+    /* 112C */ s32 unk112C;
+    /* 1130 */ s32 unk1130;
+    /* 1134 */ f32 unk1134;
+    /* 1138 */ s32 unk1138;
+    /* 113C */ u8 unk113C;
+    /* 113D */ u8 unk113D;
+    /* 113E */ u8 unk113E;
+} ReplayWipe;
 extern "C" void *lbl_1_data_F608[];
 /* Prepares the empty curtain of a replay. */
 extern "C" void *ReplayWipe_Create(void *arg0) {
@@ -504,58 +564,58 @@ extern "C" void *ReplayWipe_Create(void *arg0) {
     UpdateTask_Create(arg0);
     p = (u8 *)arg0;
     *(void **)p = ((u8 *)lbl_1_data_F608);
-    Scene_Init(p + 0x40);
-    Camera_Create(p + 0x140);
-    Quad_Create(p + 0x400);
-    *(s32 *)(p + 0x500) = 0;
-    Picture_Create(p + 0x510);
-    *(s32 *)(p + 0x610) = 0;
-    Picture_Create(p + 0x620);
-    *(s32 *)(p + 0x720) = 0;
-    Picture_Create(p + 0x730);
-    __construct_array(p + 0x830, (void *)Node3D_Init, (void *)Node3D_Destroy, 0xF0, 2);
-    __construct_array(p + 0xA30, (void *)Node3D_Init, (void *)Node3D_Destroy, 0xF0, 2);
-    __construct_array(p + 0xC30, (void *)Node3D_Init, (void *)Node3D_Destroy, 0xF0, 2);
-    __construct_array(p + 0xE30, (void *)Node3D_Init, (void *)Node3D_Destroy, 0xF0, 2);
-    Node3D_Init(p + 0x1020);
-    *(f32 *)(p + 0x1134) = 0.0f;
-    *(s32 *)(p + 0x1138) = 1;
-    *(u8 *)(p + 0x113E) = 1;
-    *(u8 *)(p + 0x113C) = 0;
-    *(u8 *)(p + 0x113D) = 0;
-    *(s32 *)(p + 0xA10) = 0;
-    *(s32 *)(p + 0xA20) = 0;
-    *(s32 *)(p + 0xA14) = 0;
-    *(s32 *)(p + 0xA24) = 0;
-    *(s32 *)(p + 0xA18) = 0;
-    *(s32 *)(p + 0xA28) = 0;
-    *(s32 *)(p + 0xA1C) = 0;
-    *(s32 *)(p + 0xA2C) = 0;
-    *(s32 *)(p + 0xC10) = 0;
-    *(s32 *)(p + 0xC20) = 0;
-    *(s32 *)(p + 0xC14) = 0;
-    *(s32 *)(p + 0xC24) = 0;
-    *(s32 *)(p + 0xC18) = 0;
-    *(s32 *)(p + 0xC28) = 0;
-    *(s32 *)(p + 0xC1C) = 0;
-    *(s32 *)(p + 0xC2C) = 0;
-    *(s32 *)(p + 0xE10) = 0;
-    *(s32 *)(p + 0xE1C) = 0;
-    *(s32 *)(p + 0xE14) = 0;
-    *(s32 *)(p + 0xE20) = 0;
-    *(s32 *)(p + 0xE18) = 0;
-    *(s32 *)(p + 0xE24) = 0;
-    *(s32 *)(p + 0x1110) = 0;
-    *(s32 *)(p + 0x1114) = 0;
-    *(s32 *)(p + 0x1118) = 0;
-    *(s32 *)(p + 0x111C) = 0;
-    *(s32 *)(p + 0x1120) = 0;
-    *(s32 *)(p + 0x1124) = 0;
-    *(s32 *)(p + 0x1128) = 0;
-    *(s32 *)(p + 0x112C) = 0;
-    *(s32 *)(p + 0x1130) = 0;
-    *(s32 *)(p + 0x1010) = 0;
-    *(s32 *)(p + 0x1014) = 0;
+    Scene_Init(((ReplayWipe *)p)->obj40);
+    Camera_Create(((ReplayWipe *)p)->obj140);
+    Quad_Create(((ReplayWipe *)p)->obj400);
+    ((ReplayWipe *)p)->unk500 = 0;
+    Picture_Create(((ReplayWipe *)p)->obj510);
+    ((ReplayWipe *)p)->unk610 = 0;
+    Picture_Create(((ReplayWipe *)p)->obj620);
+    ((ReplayWipe *)p)->unk720 = 0;
+    Picture_Create(((ReplayWipe *)p)->obj730);
+    __construct_array(((ReplayWipe *)p)->obj830, (void *)Node3D_Init, (void *)Node3D_Destroy, 0xF0, 2);
+    __construct_array(((ReplayWipe *)p)->objA30, (void *)Node3D_Init, (void *)Node3D_Destroy, 0xF0, 2);
+    __construct_array(((ReplayWipe *)p)->objC30, (void *)Node3D_Init, (void *)Node3D_Destroy, 0xF0, 2);
+    __construct_array(((ReplayWipe *)p)->objE30, (void *)Node3D_Init, (void *)Node3D_Destroy, 0xF0, 2);
+    Node3D_Init(((ReplayWipe *)p)->obj1020);
+    ((ReplayWipe *)p)->unk1134 = 0.0f;
+    ((ReplayWipe *)p)->unk1138 = 1;
+    ((ReplayWipe *)p)->unk113E = 1;
+    ((ReplayWipe *)p)->unk113C = 0;
+    ((ReplayWipe *)p)->unk113D = 0;
+    ((ReplayWipe *)p)->unkA10 = 0;
+    ((ReplayWipe *)p)->unkA20 = 0;
+    ((ReplayWipe *)p)->unkA14 = 0;
+    ((ReplayWipe *)p)->unkA24 = 0;
+    ((ReplayWipe *)p)->unkA18 = 0;
+    ((ReplayWipe *)p)->unkA28 = 0;
+    ((ReplayWipe *)p)->unkA1C = 0;
+    ((ReplayWipe *)p)->unkA2C = 0;
+    ((ReplayWipe *)p)->unkC10 = 0;
+    ((ReplayWipe *)p)->unkC20 = 0;
+    ((ReplayWipe *)p)->unkC14 = 0;
+    ((ReplayWipe *)p)->unkC24 = 0;
+    ((ReplayWipe *)p)->unkC18 = 0;
+    ((ReplayWipe *)p)->unkC28 = 0;
+    ((ReplayWipe *)p)->unkC1C = 0;
+    ((ReplayWipe *)p)->unkC2C = 0;
+    ((ReplayWipe *)p)->unkE10 = 0;
+    ((ReplayWipe *)p)->unkE1C = 0;
+    ((ReplayWipe *)p)->unkE14 = 0;
+    ((ReplayWipe *)p)->unkE20 = 0;
+    ((ReplayWipe *)p)->unkE18 = 0;
+    ((ReplayWipe *)p)->unkE24 = 0;
+    ((ReplayWipe *)p)->unk1110 = 0;
+    ((ReplayWipe *)p)->unk1114 = 0;
+    ((ReplayWipe *)p)->unk1118 = 0;
+    ((ReplayWipe *)p)->unk111C = 0;
+    ((ReplayWipe *)p)->unk1120 = 0;
+    ((ReplayWipe *)p)->unk1124 = 0;
+    ((ReplayWipe *)p)->unk1128 = 0;
+    ((ReplayWipe *)p)->unk112C = 0;
+    ((ReplayWipe *)p)->unk1130 = 0;
+    ((ReplayWipe *)p)->unk1010 = 0;
+    ((ReplayWipe *)p)->unk1014 = 0;
     return arg0;
 }
 /* screen that presents the two teams: the bars of each side, their emblems, the letters and the falling leaves */
@@ -1245,7 +1305,7 @@ f32 ReplayWipe_GetProgress(void *arg0, f32 a, f32 b) {
     if (range < 0.0f) {
         range = 0.0f;
     }
-    pos = *(f32 *)((char *)arg0 + 0x1134) - a;
+    pos = ((ReplayWipe *)arg0)->unk1134 - a;
     if (pos < 0.0f) {
         pos = 0.0f;
     }
@@ -1259,10 +1319,10 @@ f32 ReplayWipe_GetProgress(void *arg0, f32 a, f32 b) {
 /* Starts the curtain of a replay, if it was not moving. */
 extern "C" s32 ReplayWipe_Start(u8 *arg0) {
     if (arg0[0x113E] != 0) {
-        ((VObjB8094Cls *)(arg0 + 0x140))->vf10(1);
+        ((VObjB8094Cls *)(((ReplayWipe *)arg0)->obj140))->vf10(1);
         arg0[0x113D] = 0;
         arg0[0x113E] = 0;
-        *(f32 *)(arg0 + 0x1134) = 0.0f;
+        ((ReplayWipe *)arg0)->unk1134 = 0.0f;
         return 1;
     }
     return 0;
@@ -1271,7 +1331,7 @@ extern "C" s32 ReplayWipe_Start(u8 *arg0) {
 
 /* Tells whether the curtain of a replay already covers the screen. */
 s32 ReplayWipe_IsCovering(u8 *arg0) {
-    return !(*(f32 *)(arg0 + 0x1134) < 80.0f);
+    return !(((ReplayWipe *)arg0)->unk1134 < 80.0f);
 }
 
 void *lbl_1_data_F608[8] = {

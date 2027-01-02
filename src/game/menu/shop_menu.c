@@ -64,7 +64,8 @@ typedef struct ShopMenu {
     /* 294C */ s32 unk294C;
     /* 2950 */ s32 unk2950;
     /* 2954 */ s32 unk2954;
-    u8 pad2958[0x5];
+    /* 2958 */ u8 pad2958[0x4];
+    /* 295C */ u8 unk295C;
     /* 295D */ u8 unk295D;
     /* 295E */ s16 unk295E;
     /* 2960 */ s16 unk2960;
@@ -80,27 +81,48 @@ typedef struct ShopMenu {
     /* 2982 */ s16 unk2982;
     /* 2984 */ f32 unk2984;
     /* 2988 */ s32 unk2988;
-    u8 pad298C[0xA24];
+    /* 298C */ u8 pad298C[0x4];
+    /* 2990 */ u8 obj2990[0x80];
+    /* 2A10 */ u8 obj2A10[0x22C];
+    /* 2C3C */ s32 unk2C3C;
+    /* 2C40 */ u8 pad2C40[0x110];
+    /* 2D50 */ void *unk2D50;
+    /* 2D54 */ u8 pad2D54[0x37C];
+    /* 30D0 */ u8 obj30D0[0xE0];
+    /* 31B0 */ u8 obj31B0[0x100];
+    /* 32B0 */ u8 obj32B0[0x100];
     /* 33B0 */ void *unk33B0;
     u8 pad33B4[0x4];
     /* 33B8 */ void *unk33B8;
     u8 pad33BC[0x8];
     /* 33C4 */ s32 unk33C4;
-    u8 pad33C8[0x2B8];
+    /* 33C8 */ u8 pad33C8[0x18];
+    /* 33E0 */ u8 obj33E0[0x1C0];
+    /* 35A0 */ u8 obj35A0[0xE0];
     /* 3680 */ void *unk3680;
     u8 pad3684[0x4];
     /* 3688 */ s32 unk3688;
-    u8 pad368C[0x204];
+    /* 368C */ u8 pad368C[0x4];
+    /* 3690 */ u8 obj3690[0x200];
     /* 3890 */ void *unk3890;
     u8 pad3894[0x4];
     /* 3898 */ void *unk3898;
     /* 389C */ void *unk389C;
-    u8 pad38A0[0x254];
+    /* 38A0 */ u8 pad38A0[0xC];
+    /* 38AC */ u8 obj38AC[0x120];
+    /* 39CC */ u8 obj39CC[0x120];
+    /* 3AEC */ void *unk3AEC;
+    /* 3AF0 */ void *unk3AF0;
     /* 3AF4 */ void *unk3AF4;
     /* 3AF8 */ void *unk3AF8;
     /* 3AFC */ void *unk3AFC;
     /* 3B00 */ s32 unk3B00;
-    u8 pad3B04[0x6490];
+    /* 3B04 */ s32 unk3B04;
+    /* 3B08 */ u8 pad3B08[0x1E98];
+    /* 59A0 */ u8 obj59A0[0x2290];
+    /* 7C30 */ u8 obj7C30[0x2290];
+    /* 9EC0 */ u8 obj9EC0[0x68];
+    /* 9F28 */ u8 obj9F28[0x6C];
     /* 9F94 */ s32 unk9F94;
     u8 pad9F98[0x8];
     /* 9FA0 */ void *unk9FA0;
@@ -812,7 +834,7 @@ s32 Shop_SetVisited(s32 arg0);
 void ShopMenu_Refresh(u8 *arg0) {
     Sound_PlayMusic(Engine_GetSound(), 0x3C05, 0);
     MenuScreen_Refresh(arg0);
-    TextWindow_SetVisible(*(void **)(arg0 + 0x2D50), 1);
+    TextWindow_SetVisible(((ShopMenu *)arg0)->unk2D50, 1);
     if (((s32 (*)(void))Shop_WasVisited)() == 0) {
         ShopNotices_Queue(ShopNotices_Get(), 0, 0);
         Shop_SetVisited(1);
@@ -1623,10 +1645,10 @@ void ShopMenu_SetCategory(u8 *arg0, u32 arg1) {
     Rod6DD320 buf = lbl_1_rodata_44E40;
     if (arg1 <= 4) {
         ((ShopMenu *)arg0)->unk294C = arg1;
-        Picture_Load(arg0 + 0x31B0, FILE_env_shop, lbl_1_data_164190[arg1]);
+        Picture_Load(((ShopMenu *)arg0)->obj31B0, FILE_env_shop, lbl_1_data_164190[arg1]);
         Panel_SetPalette(((ShopMenu *)arg0)->unk33B0, *(s32 *)((u8 *)&buf + (arg1 << 2)));
         ShopMenu_FillItems(arg0, arg1);
-        ScrollBar_SetCount(*(void **)(arg0 + 0x33C4), ShopRowList_GetCount(arg0 + 0x38AC));
+        ScrollBar_SetCount(*(void **)((u8 *)&((ShopMenu *)arg0)->unk33C4), ShopRowList_GetCount(((ShopMenu *)arg0)->obj38AC));
         if ((u32)ShopRowList_GetCount(arg0 + 0x38AC) > 5) {
             ScrollBar_SetPosition((void *)(((ShopMenu *)arg0)->unk33C4), 0, 0);
         }
@@ -1674,12 +1696,12 @@ extern "C" void ShopMenu_OpenGroup(u8 *arg0, s32 arg1) {
             return;
         }
         ShopMenu_FillSubitems(arg0, arg1);
-        ScrollBar_SetCount(*(void **)(arg0 + 0x3688), ShopRowList_GetCount(arg0 + 0x39CC));
+        ScrollBar_SetCount(*(void **)((u8 *)&((ShopMenu *)arg0)->unk3688), ShopRowList_GetCount(((ShopMenu *)arg0)->obj39CC));
         if ((u32)ShopRowList_GetCount(arg0 + 0x39CC) > 5) {
             ScrollBar_SetPosition((void *)(((ShopMenu *)arg0)->unk3688), 0, 0);
         }
         ((ShopMenu *)arg0)->unk2962 = 0;
-        ((VObj_6D76A8 *)(arg0 + 0x33E0))->vf10(1);
+        ((VObj_6D76A8 *)(((ShopMenu *)arg0)->obj33E0))->vf10(1);
         ShopMenu_RefreshHelpBar(arg0);
     }
 }
@@ -1733,7 +1755,7 @@ extern "C" void ShopMenu_ClearItems(u8 *arg0) {
     s32 end[2];
 
     ShopRowIter_Clear(it);
-    for (ShopRowList_GetBegin(begin, (s32)(arg0 + 0x38AC)), ShopRowIter_Copy(it, begin);
+    for (ShopRowList_GetBegin(begin, (s32)(((ShopMenu *)arg0)->obj38AC)), ShopRowIter_Copy(it, begin);
          ShopRowList_GetEnd(end, arg0 + 0x38AC), ShopRowIter_NotEqual(it, end);
          ShopRowIter_GoNext(next, it, 0)) {
         if (*(fn_1_4071D8_cls **)ShopRowIter_Get(it) != 0) {
@@ -1753,8 +1775,12 @@ int ShopRowIter_NotEqual(void *arg0, void *arg1) {
     return !ShopRowIter_IsEqual(arg0, arg1);
 }
 
+typedef struct ShopRowIter {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ s32 unk4;
+} ShopRowIter;
 int ShopRowIter_IsEqual(void *arg0, void *arg1) {
-    u32 first = *(u32 *)((u8 *)arg0 + 4);
+    u32 first = ((u32)((ShopRowIter *)arg0)->unk4);
     int result = 0;
     if (first == *(u32 *)((u8 *)arg1 + 4) &&
         *(u32 *)arg0 == *(u32 *)arg1) {
@@ -1764,8 +1790,8 @@ int ShopRowIter_IsEqual(void *arg0, void *arg1) {
 }
 
 void ShopRowIter_Clear(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((ShopRowIter *)arg0)->unk0 = 0;
+    ((ShopRowIter *)arg0)->unk4 = 0;
 }
 
 void ShopRowIter_Set(void *arg0, s32 arg1, s32 arg2);
@@ -1776,8 +1802,8 @@ void ShopRowList_GetBegin(void *arg0, s32 arg1) {
 }
 
 void ShopRowIter_Set(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg2;
+    ((ShopRowIter *)arg0)->unk0 = arg1;
+    ((ShopRowIter *)arg0)->unk4 = arg2;
 }
 
 #pragma scheduling off
@@ -1785,7 +1811,7 @@ void ShopRowIter_Copy(void *arg0, void *arg1) { *(D7CF0_Pair *)arg0 = *(D7CF0_Pa
 #pragma scheduling reset
 
 void *ShopRowIter_Get(void *arg0) {
-    return ShopRowList_FindEntry(*(void **)((u8 *)arg0 + 4), *(u32 *)arg0);
+    return ShopRowList_FindEntry(*(void **)((u8 *)&((ShopRowIter *)arg0)->unk4), *(u32 *)arg0);
 }
 
 void ShopRowIter_KeepPlace(void *arg0, void *arg1);
@@ -1847,7 +1873,7 @@ extern "C" void ShopMenu_ClearSubitems(u8 *arg0) {
     s32 next[2];
     s32 end[2];
     ShopRowIter_Clear(it);
-    for (ShopRowList_GetBegin(begin, (s32)(arg0 + 0x39CC)), ShopRowIter_Copy(it, begin);
+    for (ShopRowList_GetBegin(begin, (s32)(((ShopMenu *)arg0)->obj39CC)), ShopRowIter_Copy(it, begin);
          ShopRowList_GetEnd(end, arg0 + 0x39CC), ShopRowIter_NotEqual(it, end);
          ShopRowIter_GoNext(next, it, 0)) {
         if (*(fn_1_4071D8_cls **)ShopRowIter_Get(it) != 0) {
@@ -1921,28 +1947,28 @@ extern "C" void ShopMenu_StartScroll(void *arg0) {
     f32 v;
     f32 y;
     f32 prod;
-    switch (*(s32 *)(p + 0x2948)) {
+    switch (((ShopMenu *)p)->unk2948) {
     case 0:
         return;
     case 1:
-        a = *(s32 *)(p + 0x297C);
-        q = p + 0x30D0;
-        f = *(f32 *)(p + 0x2978);
+        a = ((ShopMenu *)p)->unk297C;
+        q = ((ShopMenu *)p)->obj30D0;
+        f = ((ShopMenu *)p)->unk2978;
         break;
     case 2:
-        a = *(s32 *)(p + 0x2988);
-        q = p + 0x35A0;
-        f = *(f32 *)(p + 0x2984);
+        a = ((ShopMenu *)p)->unk2988;
+        q = ((ShopMenu *)p)->obj35A0;
+        f = ((ShopMenu *)p)->unk2984;
         break;
     }
     y = -Pane_GetY(q);
     prod = (f32)a * f;
     v = y - prod;
     if (v) {
-        ((D9324Obj *)(p + 0x2990))->vf28();
+        ((D9324Obj *)(((ShopMenu *)p)->obj2990))->vf28();
         ((D9324Obj *)(p + 0x2990))->vf10(8, 0.0f, v);
         ((D9324Obj *)(p + 0x2990))->vf18(q);
-        *(u8 *)(p + 0x295C) = 1;
+        ((ShopMenu *)p)->unk295C = 1;
     }
 }
 #pragma cplusplus reset
@@ -1953,9 +1979,9 @@ s32 *ShopRowList_GetAt(void *arg0, u32 arg1);
 #pragma cplusplus on
 extern "C" s32 ShopMenu_GetSelectedItem(u8 *arg0) {
     if (((ShopMenu *)arg0)->unk2948 == 1) {
-        return (*(VObj_6D5BE0 **)ShopRowList_GetAt(arg0 + 0x38AC, ((ShopMenu *)arg0)->unk2960))->vf40();
+        return (*(VObj_6D5BE0 **)ShopRowList_GetAt(((ShopMenu *)arg0)->obj38AC, ((ShopMenu *)arg0)->unk2960))->vf40();
     } else if (((ShopMenu *)arg0)->unk2948 == 2) {
-        return (*(VObj_6D5BE0 **)ShopRowList_GetAt(arg0 + 0x39CC, ((ShopMenu *)arg0)->unk2962))->vf40();
+        return (*(VObj_6D5BE0 **)ShopRowList_GetAt(((ShopMenu *)arg0)->obj39CC, ((ShopMenu *)arg0)->unk2962))->vf40();
     }
     return 0x170;
 }
@@ -1967,10 +1993,10 @@ s32 *ShopRowList_GetAt(void *arg0, u32 arg1) {
 
 void ShopMenu_ResetScroll(u8 *arg0, s32 arg1) {
     ((ShopMenu *)arg0)->unk2988 = 0;
-    Pane_SetY(arg0 + 0x35A0, 0.0f);
+    Pane_SetY(((ShopMenu *)arg0)->obj35A0, 0.0f);
     if (!arg1) {
         ((ShopMenu *)arg0)->unk297C = 0;
-        Pane_SetY(arg0 + 0x30D0, 0.0f);
+        Pane_SetY(((ShopMenu *)arg0)->obj30D0, 0.0f);
     }
 }
 
@@ -1978,10 +2004,10 @@ void ShopCart_SetUnavailable(void);
 void ShopCart_ClearUnavailable(void);
 #pragma dont_inline on
 void ShopMenu_RefreshScrollBars(u8 *arg0) {
-    if ((u32)ShopRowList_GetCount(arg0 + 0x38AC) > 5) {
+    if ((u32)ShopRowList_GetCount(((ShopMenu *)arg0)->obj38AC) > 5) {
         ScrollBar_SetPosition((void *)(((ShopMenu *)arg0)->unk33C4), ((ShopMenu *)arg0)->unk297C + 4, 0);
     }
-    if ((u32)ShopRowList_GetCount(arg0 + 0x39CC) > 5) {
+    if ((u32)ShopRowList_GetCount(((ShopMenu *)arg0)->obj39CC) > 5) {
         ScrollBar_SetPosition((void *)(((ShopMenu *)arg0)->unk3688), ((ShopMenu *)arg0)->unk2988 + 4, 0);
     }
     ScrollBar_Show((void *)(((ShopMenu *)arg0)->unk33C4), (u32)ShopRowList_GetCount(arg0 + 0x38AC) > 5);
@@ -2010,12 +2036,12 @@ extern "C" void ShopMenu_RefreshRows(void *self) {
         ((void (*)(void *, s32))ShopCart_ClearUnavailable)(ShopCart_Get(), 0x2C);
     }
     ShopRowIter_Clear(it);
-    for (ShopRowList_GetBegin(begin, (s32)(arg0 + 0x38AC)), ShopRowIter_Copy(it, begin);
+    for (ShopRowList_GetBegin(begin, (s32)(((ShopMenu *)arg0)->obj38AC)), ShopRowIter_Copy(it, begin);
          ShopRowList_GetEnd(end, arg0 + 0x38AC), ShopRowIter_NotEqual(it, end);
          ShopRowIter_GoNext(next, it, 0)) {
         (*(VObj_6D5BE0 **)ShopRowIter_Get(it))->vf44();
     }
-    for (ShopRowList_GetBegin(begin2, (s32)(arg0 + 0x39CC)), ShopRowIter_Copy(it, begin2);
+    for (ShopRowList_GetBegin(begin2, (s32)(((ShopMenu *)arg0)->obj39CC)), ShopRowIter_Copy(it, begin2);
          ShopRowList_GetEnd(end2, arg0 + 0x39CC), ShopRowIter_NotEqual(it, end2);
          ShopRowIter_GoNext(next2, it, 0)) {
         (*(VObj_6D5BE0 **)ShopRowIter_Get(it))->vf44();
@@ -2153,12 +2179,12 @@ void ShopMenu_ShowVisibleRows(u8 *arg0) {
     s32 next2[2];
     s32 end2[2];
     ShopRowIter_Clear(it);
-    for (ShopRowList_GetBegin(begin, (s32)(arg0 + 0x38AC)), ShopRowIter_Copy(it, begin);
+    for (ShopRowList_GetBegin(begin, (s32)(((ShopMenu *)arg0)->obj38AC)), ShopRowIter_Copy(it, begin);
          ShopRowList_GetEnd(end, arg0 + 0x38AC), ShopRowIter_NotEqual(it, end);
          ShopRowIter_GoNext(next, it, 0)) {
         Pane_ShowIfOnScreen(*(void **)ShopRowIter_Get(it), 0.0f);
     }
-    for (ShopRowList_GetBegin(begin2, (s32)(arg0 + 0x39CC)), ShopRowIter_Copy(it, begin2);
+    for (ShopRowList_GetBegin(begin2, (s32)(((ShopMenu *)arg0)->obj39CC)), ShopRowIter_Copy(it, begin2);
          ShopRowList_GetEnd(end2, arg0 + 0x39CC), ShopRowIter_NotEqual(it, end2);
          ShopRowIter_GoNext(next2, it, 0)) {
         Pane_ShowIfOnScreen(*(void **)ShopRowIter_Get(it), 0.0f);
@@ -2236,7 +2262,7 @@ static inline void first6DE7F4(void *it, void *list) {
 }
 extern "C" void ShopMenu_BuyCart(u8 *self) {
     ShopCart_Buy(ShopCart_Get());
-    ShopCardDraw_Clear(self + 0x2A10);
+    ShopCardDraw_Clear(((ShopMenu *)self)->obj2A10);
     if (ShopCardPool_GetMixedCards((u8 *)ShopCardPool_Get()) > 0 || ShopCardPool_GetFielderCards((u8 *)ShopCardPool_Get()) > 0 || ShopCardPool_GetPitcherCards((u8 *)ShopCardPool_Get()) > 0) {
         ShopCardPool_DrawCards(ShopCardPool_Get(), self + 0x2A10, ShopCardPool_GetMixedCards((u8 *)ShopCardPool_Get()), ShopCardPool_GetFielderCards((u8 *)ShopCardPool_Get()), ShopCardPool_GetPitcherCards((u8 *)ShopCardPool_Get()), Shop_GetDoubles(((void *(*)(void))ShopWallet_Get)()), 100);
         void *list = self + 0x2A10;
@@ -2245,7 +2271,7 @@ extern "C" void ShopMenu_BuyCart(u8 *self) {
             CardAlbum_SetState((void *)CardList_GetEntry(it)[0], (void *)CardList_GetEntry(it)[1], 1);
         }
         s32 total = ShopCardPool_GetMixedCards((u8 *)ShopCardPool_Get()) + ShopCardPool_GetFielderCards((u8 *)ShopCardPool_Get()) + ShopCardPool_GetPitcherCards((u8 *)ShopCardPool_Get());
-        (*(Shown6DE7F4 **)(self + 0x3AF0))->show(total, CardList_GetCount((int *)list) != 0);
+        (((Shown6DE7F4 *)((ShopMenu *)self)->unk3AF0))->show(total, CardList_GetCount((int *)list) != 0);
         ((ShopMenu *)self)->unk295D = 1;
         ShopMenu_RefreshHelpBar(self);
     }
@@ -2317,7 +2343,7 @@ void ShopMenu_RefreshHelpBar(void *arg0) {
     s32 state;
 
     Screen_ClearHelpBar(arg0);
-    if (*((u8 *)arg0 + 0x295D) != 0) {
+    if (*((u8 *)&((ShopMenu *)arg0)->unk295D) != 0) {
         Screen_AddHelpItem(arg0, 2);
     } else {
         state = ((ShopMenu *)arg0)->unk294C;
@@ -2347,7 +2373,7 @@ void ShopMenu_RefreshMainRows(u8 *arg0) {
     if (ShopMenu_HasPurchases(arg0) == 0) {
         SurfBuilder_AddFromFile(((ShopMenu *)arg0)->unk33B8, FILE_env_shop, 0x4000116C);
     }
-    Picture_SetData(arg0 + 0x32B0, SurfBuilder_Build(((ShopMenu *)arg0)->unk33B8, 1));
+    Picture_SetData(((ShopMenu *)arg0)->obj32B0, SurfBuilder_Build(((ShopMenu *)arg0)->unk33B8, 1));
 }
 
 void ShopMenu_RefreshPoints(u8 *arg0) {
@@ -2474,7 +2500,7 @@ extern "C" void ShopMenu_RefreshTalk(Menu6DED84 *self) {
             }
             break;
         case 2:
-            message = ShopItem_GetTalkLine(ShopItem_Get((u32)((*(Row6DED84 **)ShopRowList_GetAt((u8 *)self + 0x38AC, self->cursor[1]))->item())));
+            message = ShopItem_GetTalkLine(ShopItem_Get((u32)((*(Row6DED84 **)ShopRowList_GetAt(((ShopMenu *)self)->obj38AC, self->cursor[1]))->item())));
             if (message >= 0) {
                 GlyphText_SetString(&text, (u16 *)((s32)Shop_GetText(message)));
             }
@@ -2521,20 +2547,20 @@ void ShopMenu_RefreshGroupPicture(u8 *arg0) {
 
     if (idx >= 5 && idx <= 9) {
         if (((ShopMenu *)arg0)->unk9F94 == 0) {
-            Picture_Load(arg0 + 0x3690, FILE_env_shop, lbl_1_data_1641A8[0]);
+            Picture_Load(((ShopMenu *)arg0)->obj3690, FILE_env_shop, lbl_1_data_1641A8[0]);
         } else {
-            Picture_Load(arg0 + 0x3690, FILE_env_shop, lbl_1_data_1641A8[1]);
+            Picture_Load(((ShopMenu *)arg0)->obj3690, FILE_env_shop, lbl_1_data_1641A8[1]);
         }
     } else if (idx >= 10 && idx <= 14) {
         if (((ShopMenu *)arg0)->unk9F94 == 0) {
-            Picture_Load(arg0 + 0x3690, FILE_env_shop, lbl_1_data_1641B0[0]);
+            Picture_Load(((ShopMenu *)arg0)->obj3690, FILE_env_shop, lbl_1_data_1641B0[0]);
         } else {
-            Picture_Load(arg0 + 0x3690, FILE_env_shop, lbl_1_data_1641B0[1]);
+            Picture_Load(((ShopMenu *)arg0)->obj3690, FILE_env_shop, lbl_1_data_1641B0[1]);
         }
     } else {
         u32 n = idx - 15;
         if (n <= 29) {
-            Picture_Load(arg0 + 0x3690, FILE_env_shop, lbl_1_data_1641B8[n]);
+            Picture_Load(((ShopMenu *)arg0)->obj3690, FILE_env_shop, lbl_1_data_1641B8[n]);
             pos = Layout_GetPlace(FILE_env_shop, 0x40000238);
             Pane_SetPosXY(arg0 + 0x3690, pos[0], pos[1]);
         }
@@ -2548,12 +2574,12 @@ void ShopMenu_MoveCursorDown(Lists6DF2CC *self, s32 page) {
     s32 rows;
     s32 old;
     if (self->list == 1) {
-        count = ShopRowList_GetCount((u8 *)self + 0x38AC);
-        top = (s32 *)((u8 *)self + 0x297C);
+        count = ShopRowList_GetCount(((ShopMenu *)self)->obj38AC);
+        top = (s32 *)((u8 *)&((ShopMenu *)self)->unk297C);
         rows = 5;
     } else if (self->list == 2) {
-        count = ShopRowList_GetCount((u8 *)self + 0x39CC);
-        top = (s32 *)((u8 *)self + 0x2988);
+        count = ShopRowList_GetCount(((ShopMenu *)self)->obj39CC);
+        top = (s32 *)((u8 *)&((ShopMenu *)self)->unk2988);
         rows = 5;
     } else {
         return;
@@ -2588,12 +2614,12 @@ void ShopMenu_MoveCursorUp(Lists6DF418 *self, s32 page) {
     s32 rows;
     s32 old;
     if (self->list == 1) {
-        count = ShopRowList_GetCount((u8 *)self + 0x38AC);
-        top = (s32 *)((u8 *)self + 0x297C);
+        count = ShopRowList_GetCount(((ShopMenu *)self)->obj38AC);
+        top = (s32 *)((u8 *)&((ShopMenu *)self)->unk297C);
         rows = 5;
     } else if (self->list == 2) {
-        count = ShopRowList_GetCount((u8 *)self + 0x39CC);
-        top = (s32 *)((u8 *)self + 0x2988);
+        count = ShopRowList_GetCount(((ShopMenu *)self)->obj39CC);
+        top = (s32 *)((u8 *)&((ShopMenu *)self)->unk2988);
         rows = 5;
     } else {
         return;
@@ -2635,13 +2661,13 @@ extern void YesNoWindow_SetText(void *, void *, s32, s32, s32);
 extern void YesNoWindow_Open(void *, s32, s32);
 void ShopMenu_FinishSave(void *arg0) {
     u8 *p = (u8 *)arg0;
-    if (CardList_GetCount((int *)(p + 0x2A10)) != 0) {
-        YesNoWindow_SetText(*(void **)(p + 0x3AEC), (void *)Shop_GetText(0x14), 1, 0, 0x19);
-        YesNoWindow_Open(*(void **)(p + 0x3AEC), 1, 1);
-        *(s32 *)(p + 0x2944) = 3;
+    if (CardList_GetCount((int *)(((ShopMenu *)p)->obj2A10)) != 0) {
+        YesNoWindow_SetText(((ShopMenu *)p)->unk3AEC, (void *)Shop_GetText(0x14), 1, 0, 0x19);
+        YesNoWindow_Open(((ShopMenu *)p)->unk3AEC, 1, 1);
+        ((ShopMenu *)p)->unk2944 = 3;
     } else {
-        *(s32 *)(p + 0x2944) = 4;
-        *(s32 *)(p + 0x2C3C) = 0x28;
+        ((ShopMenu *)p)->unk2944 = 4;
+        ((ShopMenu *)p)->unk2C3C = 0x28;
     }
 }
 
@@ -2674,7 +2700,7 @@ void ShopMenu_ResetPreview(u8 *self) {
         if (step == 3) {
             void *motion;
             ((ShopMenu *)self)->unk9FB4 = 11;
-            Model_SetFieldRole(self + 0x59A0, 11);
+            Model_SetFieldRole(((ShopMenu *)self)->obj59A0, 11);
             motion = fn_1_B9BD0(self + 0x59A0);
             Anim_StartMotion(motion, FILE_PWM_arrange_uniform, 0x40021DA4, 0, 2);
             Anim_UpdateBlend(motion, 1);
@@ -2682,11 +2708,11 @@ void ShopMenu_ResetPreview(u8 *self) {
             *(f32 *)(self + 0x9FA8) = 100.0f;
         } else if (step == 2) {
             ((ShopMenu *)self)->unk9FB4 = 1;
-            Model_SetFieldRole(self + 0x59A0, 1);
+            Model_SetFieldRole(((ShopMenu *)self)->obj59A0, 1);
             Model_SetUniform(self + 0x59A0, Look_GetSpecialUniform(5, 0));
             MenuBatterModel_SetBatType(self + 0x59A0, 0);
             Anim_Clear(fn_1_B9BD0(self + 0x59A0));
-            MenuBatterAnim_SetForm(self + 0x9EC0, (s32)(((ShopMenu *)self)->unk9FA0), 0);
+            MenuBatterAnim_SetForm(((ShopMenu *)self)->obj9EC0, (s32)(((ShopMenu *)self)->unk9FA0), 0);
             MenuBatterAnim_StartDemo(self + 0x9EC0);
             ((ShopMenu *)self)->unk9FB0 = 30.0f;
         } else if (step == 1) {
@@ -2704,7 +2730,7 @@ void ShopMenu_CreateModelMemory(u8 *arg0) {
 }
 
 void ShopMenu_LoadModels(u8 *arg0) {
-    switch (*(s32 *)(arg0 + 0x3B04)) {
+    switch (((ShopMenu *)arg0)->unk3B04) {
     case 0:
         ShopMenu_StartModelLoad(arg0);
         break;
@@ -2719,12 +2745,12 @@ void ShopMenu_LoadModels(u8 *arg0) {
 
 void ShopMenu_StartModelLoad(u8 *arg0) {
     Model_LoadFiles(ModelFiles_Get(arg0), 3);
-    *(s32 *)(arg0 + 0x3B04) = 1;
+    ((ShopMenu *)arg0)->unk3B04 = 1;
 }
 
 void ShopMenu_WaitModelLoad(u8 *arg0) {
     if (ModelFiles_IsListReady(ModelFiles_Get(arg0), 3) != 0) {
-        *(s32 *)(arg0 + 0x3B04) = 2;
+        ((ShopMenu *)arg0)->unk3B04 = 2;
     }
 }
 
@@ -2892,10 +2918,10 @@ extern "C" void ShopMenu_BuildModels(void *menu) {
 #pragma cplusplus reset
 
 void ShopMenu_WaitModels(u8 *arg0) {
-    MenuBatterAnim_Update(arg0 + 0x9EC0);
-    MenuPitcherAnim_Update(arg0 + 0x9F28);
-    if (Model_IsFaceSet(arg0 + 0x59A0) != 0 && Model_IsUniformSet(arg0 + 0x59A0) != 0
-        && Model_IsFaceSet(arg0 + 0x7C30) != 0 && Model_IsUniformSet(arg0 + 0x7C30) != 0
+    MenuBatterAnim_Update(((ShopMenu *)arg0)->obj9EC0);
+    MenuPitcherAnim_Update(((ShopMenu *)arg0)->obj9F28);
+    if (Model_IsFaceSet(((ShopMenu *)arg0)->obj59A0) != 0 && Model_IsUniformSet(arg0 + 0x59A0) != 0
+        && Model_IsFaceSet(((ShopMenu *)arg0)->obj7C30) != 0 && Model_IsUniformSet(arg0 + 0x7C30) != 0
         && MenuBatterAnim_IsLoaded(arg0 + 0x9EC0) != 0 && MenuPitcherAnim_IsLoaded(arg0 + 0x9F28) != 0) {
         ((ShopMenu *)arg0)->unk3B00 = 4;
     }

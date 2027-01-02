@@ -858,25 +858,30 @@ void CatcherAnim_SetModel(void *arg0, void *arg1, void *arg2) {
     M2C_FIELD(arg0, void **, 0x10) = arg2;
     Anim_SetMoverControl(arg0, (s32)((u8 *)arg1 + 0x250));
 }
+typedef struct CatcherAnim {
+    /* 0000 */ u8 pad0[0x14];
+    /* 0014 */ s32 unk14;
+    /* 0018 */ f32 unk18;
+} CatcherAnim;
 #pragma dont_inline reset
 /* Tells the catcher to which of the ten zones to take the glove. */
 void CatcherAnim_SetZone(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x14) = arg1;
+    ((CatcherAnim *)arg0)->unk14 = arg1;
 }
 
 /* Tells to which zone the catcher is taking the glove. */
 s32 CatcherAnim_GetZone(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x14);
+    return ((CatcherAnim *)arg0)->unk14;
 }
 
 /* Sets how far to the side the glove goes inside its zone. */
 void CatcherAnim_SetGloveSide(void *arg0, f32 arg1) {
-    M2C_FIELD(arg0, f32 *, 0x18) = arg1;
+    ((CatcherAnim *)arg0)->unk18 = arg1;
 }
 
 /* Tells how far to the side the glove is inside its zone. */
 f32 CatcherAnim_GetGloveSide(void *arg0) {
-    return M2C_FIELD(arg0, f32 *, 0x18);
+    return ((CatcherAnim *)arg0)->unk18;
 }
 
 /* Sets how high or low the glove goes inside its zone. */

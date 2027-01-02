@@ -23,11 +23,12 @@ typedef struct WeeklyAwardRow {
     u8 pad0[0xDC];
     /* 0DC */ void *unkDC;
     /* 0E0 */ void *unkE0;
-    u8 padE4[0x14];
+    /* 00E4 */ void *unkE4;
+    /* 00E8 */ u8 padE8[0x10];
     /* 0F8 */ void *unkF8;
-    u8 padFC[0x4];
+    /* 00FC */ void *unkFC;
     /* 100 */ void *unk100;
-    u8 pad104[0x4];
+    /* 0104 */ void *unk104;
     /* 108 */ void *unk108;
     u8 pad10C[0x4];
     /* 110 */ f32 unk110;
@@ -469,9 +470,9 @@ extern "C" void *WeeklyAwardRow_Destroy(void *arg0, s32 arg1) {
                 *(VObjDel44E4D4 **)(self + off1 + 0xDC) = none1;
             }
         }
-        if (*(VObjDel44E4D4 **)(self + 0xE4)) {
-            delete *(VObjDel44E4D4 **)(self + 0xE4);
-            *(VObjDel44E4D4 **)(self + 0xE4) = 0;
+        if (((VObjDel44E4D4 *)((WeeklyAwardRow *)self)->unkE4)) {
+            delete ((VObjDel44E4D4 *)((WeeklyAwardRow *)self)->unkE4);
+            *(VObjDel44E4D4 **)((u8 *)&((WeeklyAwardRow *)self)->unkE4) = 0;
         }
         for (i2 = 0, off2 = 0, none2 = 0; i2 < 5; i2++, off2 += 4) {
             if (*(VObjDel44E4D4 **)(self + off2 + 0xF8) != 0) {
@@ -620,12 +621,12 @@ extern "C" void WeeklyAwardRow_ShowWeek(u8 *self, s32 arg1) {
     NumberText_SetValue(((WeeklyAwardRow *)self)->unk108, b, 1, 0);
     c = ((s32 (*)(s32, s32))Season_GetMonthAt)(((s32 (*)(void))Season_GetCalendar)(), out[0]);
     d = ((s32 (*)(s32, s32))Season_GetMonthAt)(((s32 (*)(void))Season_GetCalendar)(), out[1]);
-    (*(C5C1C04 **)(self + 0xfc))->v10(0);
-    (*(C5C1C04 **)(self + 0x104))->v10(0);
+    (((C5C1C04 *)((WeeklyAwardRow *)self)->unkFC))->v10(0);
+    (((C5C1C04 *)((WeeklyAwardRow *)self)->unk104))->v10(0);
     MonthIcon_SetMonth(((WeeklyAwardRow *)self)->unkDC, c);
     MonthIcon_SetMonth(((WeeklyAwardRow *)self)->unkE0, d);
-    (*(C5C1C04 **)(self + 0xdc))->v10(1);
-    (*(C5C1C04 **)(self + 0xe0))->v10(1);
+    (((C5C1C04 *)((WeeklyAwardRow *)self)->unkDC))->v10(1);
+    (((C5C1C04 *)((WeeklyAwardRow *)self)->unkE0))->v10(1);
     if (a >= 10) {
         f32 v[4] __attribute__((aligned(16)));
         SeasonLayout_GetPicturePosition(v, FILE_season_player_stats, widePlaces[2]);
@@ -673,7 +674,7 @@ char *WeeklyAwardRow_GetSize(char *arg0) {
 }
 
 void WeeklyAwardRow_ResetTitlePos(void *arg0) {
-    ((void (*)(void *, f32, f32))Pane_SetPosXY)(*(void **)((u8 *)arg0 + 0xE4), 0.0f, 0.0f);
+    ((void (*)(void *, f32, f32))Pane_SetPosXY)(((WeeklyAwardRow *)arg0)->unkE4, 0.0f, 0.0f);
 }
 
 void WeeklyAwardRow_SetWinnerPos(u8 *arg0, void *arg1, s32 arg2, s32 arg3) {
@@ -681,18 +682,23 @@ void WeeklyAwardRow_SetWinnerPos(u8 *arg0, void *arg1, s32 arg2, s32 arg3) {
 }
 
 s32 WeeklyAwardRow_SetTitlePosXY(void *arg0, f32 arg1, f32 arg2) {
-    return Pane_SetPosXY(M2C_FIELD(arg0, void **, 0xE4));
+    return Pane_SetPosXY(((WeeklyAwardRow *)arg0)->unkE4);
 }
 
+typedef struct WeekdayPicture {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ void *unkDC;
+    /* 00E0 */ s32 unkE0;
+} WeekdayPicture;
 extern void *lbl_1_data_14FE08[];
 #pragma cplusplus on
 extern "C" void *WeekdayPicture_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VCls5B9 *p = *(VCls5B9 **)((u8 *)arg0 + 0xDC);
+        VCls5B9 *p = ((VCls5B9 *)((WeekdayPicture *)arg0)->unkDC);
         *(void **)arg0 = ((u8 *)lbl_1_data_14FE08);
         if (p != 0) {
             if (p != 0) p->vf08(1);
-            *(VCls5B9 **)((u8 *)arg0 + 0xDC) = 0;
+            *(VCls5B9 **)((u8 *)&((WeekdayPicture *)arg0)->unkDC) = 0;
         }
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -718,14 +724,14 @@ extern "C" void *WeekdayPicture_New(void *arg0, s32 arg1) {
 
 extern "C" void WeekdayPicture_Build(u8 *arg0) {
     VCls5BC0 *o = (VCls5BC0 *)Picture_AddEmpty();
-    *(VCls5BC0 **)(arg0 + 0xDC) = o;
+    *(VCls5BC0 **)((u8 *)&((WeekdayPicture *)arg0)->unkDC) = o;
     Picture_SetAutoPos(o, 0);
-    (*(VCls5BC0 **)(arg0 + 0xDC))->vf10(0);
+    (((VCls5BC0 *)((WeekdayPicture *)arg0)->unkDC))->vf10(0);
 }
 
 extern "C" void WeekdayPicture_ShowDay(u8 *arg0, s32 arg1) {
-    Picture_Load(*(void **)(arg0 + 0xDC), FILE_season_common, ((s32 **)gWeekdayPictures)[*(s32 *)(arg0 + 0xE0)][arg1]);
-    (*(VCls5BC0 **)(arg0 + 0xDC))->vf10(1);
+    Picture_Load(((WeekdayPicture *)arg0)->unkDC, FILE_season_common, ((s32 **)gWeekdayPictures)[((WeekdayPicture *)arg0)->unkE0][arg1]);
+    (((VCls5BC0 *)((WeekdayPicture *)arg0)->unkDC))->vf10(1);
 }
 
 extern "C" s32 WeekdayPicture_GetFile(void) {

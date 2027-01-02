@@ -785,6 +785,28 @@ extern "C" void SuccessWindow_SetHelpBox(void *arg0, V1B2C8C *arg1, void *arg2, 
     arg1->vf10(1);
 }
 
+typedef struct SuccessLog {
+    /* 0000 */ u8 pad0[0x58];
+    /* 0058 */ void *unk58;
+    /* 005C */ u8 pad5C[0x1D8];
+    /* 0234 */ V1CE0EC *unk234;
+    /* 0238 */ void *unk238;
+    /* 023C */ u8 pad23C[0x38];
+    /* 0274 */ void *unk274;
+    /* 0278 */ V1CE0EC *unk278;
+    /* 027C */ void *unk27C;
+    /* 0280 */ void *unk280;
+    /* 0284 */ u8 pad284[0x2E1C];
+    /* 30A0 */ s16 unk30A0;
+    /* 30A2 */ s8 unk30A2;
+    /* 30A3 */ s8 unk30A3;
+    /* 30A4 */ s16 unk30A4;
+    /* 30A6 */ s16 unk30A6;
+    /* 30A8 */ s16 unk30A8;
+    /* 30AA */ s16 unk30AA;
+    /* 30AC */ s16 unk30AC;
+    /* 30AE */ s16 unk30AE;
+} SuccessLog;
 extern "C" void SuccessLog_DrawArrows(void *log);
 extern "C" void SuccessLog_DrawBar(void *log);
 #pragma push
@@ -797,24 +819,24 @@ extern "C" void SuccessLog_Build(u8 *arg0) {
     s32 i;
     s32 j;
 
-    *(s16 *)(arg0 + 0x30AC) = 0;
+    ((SuccessLog *)arg0)->unk30AC = 0;
     obj = Memory_NewInHeap(0x100, 1);
     if (obj != 0) {
         obj = Quad_Create(obj);
     }
-    *(void **)(arg0 + 0x234) = obj;
-    SuccessWindow_SetupShade(*(void **)(arg0 + 0x58), obj, 0x200, 0x1C0);
+    *(void **)((u8 *)&((SuccessLog *)arg0)->unk234) = obj;
+    SuccessWindow_SetupShade(((SuccessLog *)arg0)->unk58, obj, 0x200, 0x1C0);
     p = arg0;
     for (i = 0; i < 15; i++) {
-        *(void **)(p + 0x238) = SuccessWindow_CreateText(*(void **)(arg0 + 0x58), 0x3A, 0x3A, 0);
+        ((SuccessLog *)p)->unk238 = SuccessWindow_CreateText(((SuccessLog *)arg0)->unk58, 0x3A, 0x3A, 0);
         p += 4;
     }
-    *(void **)(arg0 + 0x274) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(arg0 + 0x274), FILE_ScsDispBase1, 0x4000C838);
-    *(void **)(arg0 + 0x278) = Picture_AddFromImage(*(void **)(arg0 + 0x58), SurfBuilder_Build(*(void **)(arg0 + 0x274), 1), 0);
+    ((SuccessLog *)arg0)->unk274 = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup(((SuccessLog *)arg0)->unk274, FILE_ScsDispBase1, 0x4000C838);
+    *(void **)((u8 *)&((SuccessLog *)arg0)->unk278) = Picture_AddFromImage(((SuccessLog *)arg0)->unk58, SurfBuilder_Build(((SuccessLog *)arg0)->unk274, 1), 0);
     q = arg0;
     for (j = 0; j < 3; j++) {
-        *(void **)(q + 0x27C) = Picture_AddEmpty(*(void **)(arg0 + 0x58));
+        ((SuccessLog *)q)->unk27C = Picture_AddEmpty(((SuccessLog *)arg0)->unk58);
         q += 4;
     }
     arg0[0x30CC] = 0;
@@ -834,13 +856,13 @@ extern "C" void SuccessLog_DestroyParts(u8 *arg0) {
             *(V1CE0EC **)(arg0 + i * 4 + 0x27C) = 0;
         }
     }
-    if (*(V1CE0EC **)(arg0 + 0x278) != 0) {
-        delete *(V1CE0EC **)(arg0 + 0x278);
-        *(V1CE0EC **)(arg0 + 0x278) = 0;
+    if (((SuccessLog *)arg0)->unk278 != 0) {
+        delete ((SuccessLog *)arg0)->unk278;
+        ((SuccessLog *)arg0)->unk278 = 0;
     }
-    if (*(V1CE0EC **)(arg0 + 0x274) != 0) {
-        delete *(V1CE0EC **)(arg0 + 0x274);
-        *(V1CE0EC **)(arg0 + 0x274) = 0;
+    if (((V1CE0EC *)((SuccessLog *)arg0)->unk274) != 0) {
+        delete ((V1CE0EC *)((SuccessLog *)arg0)->unk274);
+        *(V1CE0EC **)((u8 *)&((SuccessLog *)arg0)->unk274) = 0;
     }
     for (i = 0; i < 15; i++) {
         if (*(V1CE0EC **)(arg0 + i * 4 + 0x238) != 0) {
@@ -848,9 +870,9 @@ extern "C" void SuccessLog_DestroyParts(u8 *arg0) {
             *(V1CE0EC **)(arg0 + i * 4 + 0x238) = 0;
         }
     }
-    if (*(V1CE0EC **)(arg0 + 0x234) != 0) {
-        delete *(V1CE0EC **)(arg0 + 0x234);
-        *(V1CE0EC **)(arg0 + 0x234) = 0;
+    if (((SuccessLog *)arg0)->unk234 != 0) {
+        delete ((SuccessLog *)arg0)->unk234;
+        ((SuccessLog *)arg0)->unk234 = 0;
     }
 }
 
@@ -868,9 +890,9 @@ extern "C" void SuccessLog_Update(u8 *p) {
     typedef struct { u8 a : 1; u8 b : 1; u8 c : 6; } F;
     typedef struct { u8 a[0x234]; void *back; V *w[15]; } S;
     s32 i;
-    if (!((F *)(lbl_1_bss_BA58 + 0x138))->b && ((s32 (*)(s32))SuccessWipe_GetStep)((s32)(p)) == 0 && SuccessMain_Get() != 0 && *(s16 *)(p + 0x30A8) != -1 && Input_IsLogHeld() != 0) {
-        if (*(s8 *)(p + 0x30A3) == 0) {
-            *(s16 *)(p + 0x30A4) = 0;
+    if (!((F *)(lbl_1_bss_BA58 + 0x138))->b && ((s32 (*)(s32))SuccessWipe_GetStep)((s32)(p)) == 0 && SuccessMain_Get() != 0 && ((SuccessLog *)p)->unk30A8 != -1 && Input_IsLogHeld() != 0) {
+        if (((SuccessLog *)p)->unk30A3 == 0) {
+            ((SuccessLog *)p)->unk30A4 = 0;
             p[0x30A3] = 1;
             SuccessLog_Build(p);
         }
@@ -878,28 +900,28 @@ extern "C" void SuccessLog_Update(u8 *p) {
     } else {
         p[0x30A2] = 0;
     }
-    switch (*(s8 *)(p + 0x30A3)) {
+    switch (((SuccessLog *)p)->unk30A3) {
     case 1:
-        *(s16 *)(p + 0x30A4) = ((s32 (*)(f32, s32, void *, s32, s32))SuccessWindow_FadeShade)(0.8f, 0, ((S *)p)->back, 0x100, *(s16 *)(p + 0x30A4));
-        if (*(s16 *)(p + 0x30A4) >= 0xFF) {
+        ((SuccessLog *)p)->unk30A4 = ((s32 (*)(f32, s32, void *, s32, s32))SuccessWindow_FadeShade)(0.8f, 0, ((S *)p)->back, 0x100, ((SuccessLog *)p)->unk30A4);
+        if (((SuccessLog *)p)->unk30A4 >= 0xFF) {
             SuccessLog_Fill(p);
             p[0x30A3]++;
         }
         break;
     case 2:
-        if (*(s8 *)(p + 0x30A2) != 0) {
+        if (((SuccessLog *)p)->unk30A2 != 0) {
             ((s32 (*)(s32))SuccessLog_Scroll)((s32)(p));
         } else {
             for (i = 0; i < 15; i++) {
                 ((S *)p)->w[i]->v10(0);
             }
-            *(s16 *)(p + 0x30A4) = ((s32 (*)(f32, s32, void *, s32, s32))SuccessWindow_FadeShade)(0.8f, 1, ((S *)p)->back, 0x100, *(s16 *)(p + 0x30A4));
+            ((SuccessLog *)p)->unk30A4 = ((s32 (*)(f32, s32, void *, s32, s32))SuccessWindow_FadeShade)(0.8f, 1, ((S *)p)->back, 0x100, ((SuccessLog *)p)->unk30A4);
             p[0x30A3]++;
         }
         break;
     case 3:
-        *(s16 *)(p + 0x30A4) = ((s32 (*)(f32, s32, void *, s32, s32))SuccessWindow_FadeShade)(0.8f, 1, ((S *)p)->back, 0x100, *(s16 *)(p + 0x30A4));
-        if (*(s16 *)(p + 0x30A4) == 0) {
+        ((SuccessLog *)p)->unk30A4 = ((s32 (*)(f32, s32, void *, s32, s32))SuccessWindow_FadeShade)(0.8f, 1, ((S *)p)->back, 0x100, ((SuccessLog *)p)->unk30A4);
+        if (((SuccessLog *)p)->unk30A4 == 0) {
             SuccessLog_DestroyParts(p);
             p[0x30A3] = 0;
         }
@@ -931,11 +953,11 @@ void SuccessLog_Scroll(void *arg0) {
 
     d = 0;
     if (Input_IsHeld(0, 0) != 0) {
-        if (*(s16 *)(self + 0x30AC) <= *(s16 *)(self + 0x30A0) - 0xD) {
+        if (((SuccessLog *)self)->unk30AC <= ((SuccessLog *)self)->unk30A0 - 0xD) {
             d = 8;
         }
     } else if (Input_IsHeld(0, 1) != 0) {
-        if (*(s16 *)(self + 0x30AC) > 0) {
+        if (((SuccessLog *)self)->unk30AC > 0) {
             d = -8;
         }
     }
@@ -944,12 +966,12 @@ void SuccessLog_Scroll(void *arg0) {
         flag = 0;
         if (y >= 0x1D4) {
             y -= 0x1E0;
-            (*(s16 *)(self + 0x30AC))++;
-            if (--*(s16 *)(self + 0x30AA) < 0) {
-                *(s16 *)(self + 0x30AA) += 0x64;
+            (((SuccessLog *)self)->unk30AC)++;
+            if (--((SuccessLog *)self)->unk30AA < 0) {
+                ((SuccessLog *)self)->unk30AA += 0x64;
             }
-            *(s16 *)(self + 0x30AA) %= 0x64;
-            n = *(s16 *)(self + 0x30AA) - 0xE;
+            ((SuccessLog *)self)->unk30AA %= 0x64;
+            n = ((SuccessLog *)self)->unk30AA - 0xE;
             if (n < 0) {
                 n += 0x64;
             }
@@ -958,9 +980,9 @@ void SuccessLog_Scroll(void *arg0) {
         } else if (y <= -0x2C) {
             flag = 1;
             y += 0x1E0;
-            (*(s16 *)(self + 0x30AC))--;
-            *(s16 *)(self + 0x30AA) = (s16)(*(s16 *)(self + 0x30AA) + 1) % 0x64;
-            n = *(s16 *)(self + 0x30AA);
+            (((SuccessLog *)self)->unk30AC)--;
+            ((SuccessLog *)self)->unk30AA = (s16)(((SuccessLog *)self)->unk30AA + 1) % 0x64;
+            n = ((SuccessLog *)self)->unk30AA;
         }
         ((S1CE880 *)self)->row[i] = y;
         if (flag != 0) {
@@ -985,15 +1007,15 @@ void SuccessLog_Fill(u8 *arg0) {
     i = 0;
     p = (s16 *)arg0;
     off = 0;
-    *(s16 *)(arg0 + 0x30AA) = (s16)(*(s16 *)(arg0 + 0x30A8) + 2) % 100;
+    ((SuccessLog *)arg0)->unk30AA = (s16)(((SuccessLog *)arg0)->unk30A8 + 2) % 100;
     for (; i < 15; i++, off += 0x20, p++) {
-        t = *(s16 *)(arg0 + 0x30AA) - i;
+        t = ((SuccessLog *)arg0)->unk30AA - i;
         if (t < 0) {
             t += 100;
         }
         t = t % 100;
         v = 0x1B4 - off;
-        *(s16 *)((u8 *)p + 0x30AE) = v;
+        ((SuccessLog *)p)->unk30AE = v;
         SuccessLog_DrawLine(arg0, i, t, v);
     }
 }
@@ -1041,17 +1063,17 @@ extern "C" void SuccessLog_DrawLine(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 void SuccessLog_DrawArrows(void *);
 /* Tells whether the message log is on the screen. */
 s32 SuccessLog_IsOpen(void *arg0) {
-    return M2C_FIELD(arg0, s8 *, 0x30A3) != 0;
+    return ((SuccessLog *)arg0)->unk30A3 != 0;
 }
 
 #pragma dont_inline on
 /* Leaves an empty line between two scenes. */
 void SuccessLog_AddBlankLine(void *arg0) {
     u16 v;
-    if (M2C_FIELD(arg0, s16 *, 0x30A6) != -1) {
-        if (lbl_1_rodata_14CF4 != *(u16 *)((u8 *)arg0 + M2C_FIELD(arg0, s16 *, 0x30A8) * 0x76 + 0x288)) {
+    if (((SuccessLog *)arg0)->unk30A6 != -1) {
+        if (lbl_1_rodata_14CF4 != *(u16 *)((u8 *)arg0 + ((SuccessLog *)arg0)->unk30A8 * 0x76 + 0x288)) {
             v = lbl_1_rodata_14CF4;
-            SuccessLog_AddLine(arg0, &v, M2C_FIELD(arg0, s16 *, 0x30A6) + 1);
+            SuccessLog_AddLine(arg0, &v, ((SuccessLog *)arg0)->unk30A6 + 1);
         }
     }
 }
@@ -1109,9 +1131,9 @@ extern "C" void SuccessLog_DrawArrows(void *arg0) {
         }
         show = 1;
     }
-    (*(V1B2C8C **)(obj + 0x278))->vf10(show);
+    (((V1B2C8C *)((SuccessLog *)obj)->unk278))->vf10(show);
     for (s32 j = 0; j < 3; j++) {
-        (*(V1B2C8C **)(obj + 0x27C))->vf10(show);
+        (((V1B2C8C *)((SuccessLog *)obj)->unk27C))->vf10(show);
         obj += 4;
     }
 }
@@ -1131,7 +1153,7 @@ extern "C" void SuccessLog_DrawBar(void *arg0) {
         if (width < 0.05f) {
             width = 0.05f;
         }
-        right = (span - (f32)*(s16 *)((u8 *)arg0 + 0x30ac)) / span;
+        right = (span - (f32)((SuccessLog *)arg0)->unk30AC) / span;
         right *= 362.0f;
         left = right - width;
         if (left < 0.0f) {
@@ -1139,7 +1161,7 @@ extern "C" void SuccessLog_DrawBar(void *arg0) {
         }
         firstX = (s32)(41.0f + left);
         lastX = (s32)(41.0f + right);
-        Picture_SetClipSides(*(void **)((u8 *)arg0 + 0x280), -1, firstX, -1, lastX);
+        Picture_SetClipSides(((SuccessLog *)arg0)->unk280, -1, firstX, -1, lastX);
     }
 }
 

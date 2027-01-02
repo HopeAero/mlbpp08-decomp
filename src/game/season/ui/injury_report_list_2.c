@@ -100,17 +100,27 @@ public:
 
 #pragma cplusplus reset
 
+typedef struct InjuryReportList {
+    /* 0000 */ u8 pad0[0xF04];
+    /* 0F04 */ s32 unkF04;
+    /* 0F08 */ void *unkF08;
+    /* 0F0C */ u8 objF0C[0x2C];
+    /* 0F38 */ u8 objF38[0x2C];
+    /* 0F64 */ u8 objF64[0x2C];
+    /* 0F90 */ u8 objF90[0x2C];
+    /* 0FBC */ u8 objFBC[0x4];
+} InjuryReportList;
 /* Prepares the injury report list. */
 void *InjuryReportList_Create(void *arg0) {
     TabbedRowList_Create(arg0);
     *(void **)arg0 = ((unsigned char *)lbl_1_data_14AA8C);
-    M2C_FIELD(arg0, s32 *, 0xF04) = 0;
+    ((InjuryReportList *)arg0)->unkF04 = 0;
     M2C_FIELD(arg0, s32 *, 0xF08) = 0;
-    memset((u8 *)arg0 + 0xF0C, 0, 0x2C);
-    memset((u8 *)arg0 + 0xF38, 0, 0x2C);
-    memset((u8 *)arg0 + 0xFBC, 0, 0x58);
-    memset((u8 *)arg0 + 0xF90, 0, 0x2C);
-    memset((u8 *)arg0 + 0xF64, 0, 0x2C);
+    memset(((InjuryReportList *)arg0)->objF0C, 0, 0x2C);
+    memset(((InjuryReportList *)arg0)->objF38, 0, 0x2C);
+    memset(((InjuryReportList *)arg0)->objFBC, 0, 0x58);
+    memset(((InjuryReportList *)arg0)->objF90, 0, 0x2C);
+    memset(((InjuryReportList *)arg0)->objF64, 0, 0x2C);
     return arg0;
 }
 
@@ -159,9 +169,9 @@ extern "C" void *InjuryReportList_Destroy(void *arg0, s32 arg1) {
                 *(VObj5740D8 **)((u8 *)arg0 + off + 0xF64) = 0;
             }
         }
-        if (*(VObj5740D8 **)((u8 *)arg0 + 0xF08) != 0) {
-            delete *(VObj5740D8 **)((u8 *)arg0 + 0xF08);
-            *(VObj5740D8 **)((u8 *)arg0 + 0xF08) = 0;
+        if (((VObj5740D8 *)((InjuryReportList *)arg0)->unkF08) != 0) {
+            delete ((VObj5740D8 *)((InjuryReportList *)arg0)->unkF08);
+            *(VObj5740D8 **)((u8 *)&((InjuryReportList *)arg0)->unkF08) = 0;
         }
         TabbedRowList_Destroy(arg0, 0);
         if (arg1 > 0) {
@@ -315,19 +325,19 @@ void InjuryReportList_BuildRows(S574280 *self, void *arg1) {
 
 /* Adds a player’s injury report to the list. */
 void InjuryReportList_AppendReportEntry(void *arg0, void *arg1, s32 arg2) {
-    *(void **)((u8 *)arg0 + M2C_FIELD(arg0, s32 *, 0xF04) * 8 + 0xE14) = arg1;
-    *(s32 *)((u8 *)arg0 + M2C_FIELD(arg0, s32 *, 0xF04) * 8 + 0xE18) = arg2;
-    M2C_FIELD(arg0, s32 *, 0xF04)++;
+    *(void **)((u8 *)arg0 + ((InjuryReportList *)arg0)->unkF04 * 8 + 0xE14) = arg1;
+    *(s32 *)((u8 *)arg0 + ((InjuryReportList *)arg0)->unkF04 * 8 + 0xE18) = arg2;
+    ((InjuryReportList *)arg0)->unkF04++;
 }
 
 /* Empties the injury report list. */
 void InjuryReportList_ClearReportEntries(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0xF04) = 0;
+    ((InjuryReportList *)arg0)->unkF04 = 0;
 }
 
 /* Finds the player highlighted in the injury report. */
 u16 InjuryReportList_GetSelectedPlayer(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0xF04) != 0) {
+    if (((InjuryReportList *)arg0)->unkF04 != 0) {
         u8 *p = *(u8 **)((u8 *)arg0 + (s32)ScrollListBase_GetIndex(arg0) * 8 + 0xE14);
         if (p[0x15] == 2) {
             return 0;

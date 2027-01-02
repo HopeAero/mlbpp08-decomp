@@ -171,11 +171,15 @@ extern "C" void *HelpBox_New(void *arg0, void *arg1, void *arg2) {
     return obj;
 }
 
+typedef struct HelpBox {
+    /* 0000 */ u8 pad0[0x158];
+    /* 0158 */ void *unk158;
+} HelpBox;
 /* Initializes a framed help-text box base object. */
 extern "C" void *HelpBox_Create(void *arg0) {
     Panel_Create(arg0, 6);
     *(void **)arg0 = ((u8 *)lbl_1_data_65440);
-    *(s32 *)((u8 *)arg0 + 0x158) = 0;
+    *(s32 *)((u8 *)&((HelpBox *)arg0)->unk158) = 0;
     return arg0;
 }
 
@@ -184,13 +188,13 @@ struct Hdr25ED { char pad0[0x158]; Cls25ED *o158; };
 /* Destroys a framed help-text box and its inner text label. */
 extern "C" void *HelpBox_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        VObj25EC40 *obj = *(VObj25EC40 **)((u8 *)arg0 + 0x158);
+        VObj25EC40 *obj = ((VObj25EC40 *)((HelpBox *)arg0)->unk158);
         *(void **)arg0 = ((u8 *)lbl_1_data_65440);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(void **)((u8 *)arg0 + 0x158) = 0;
+            ((HelpBox *)arg0)->unk158 = 0;
         }
         Panel_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -239,12 +243,12 @@ extern "C" void HelpBox_SetHeight(Cls25ED *self, u32 arg1) {
 
 /* Shifts the vertical position of the text label inside a help-text box. */
 extern "C" void HelpBox_SetTextY(void *arg0, s32 arg1) {
-    Pane_SetY(*(void **)((u8 *)arg0 + 0x158), (f32)arg1);
+    Pane_SetY(((HelpBox *)arg0)->unk158, (f32)arg1);
 }
 
 /* Sets the vertical spacing between lines in a help-text box's text label. */
 extern "C" void HelpBox_SetLineSpacing(void *arg0, s32 arg1) {
-    Text_SetLineSpacing(*(void **)((u8 *)arg0 + 0x158));
+    Text_SetLineSpacing(((HelpBox *)arg0)->unk158);
 }
 
 /* Checks whether a pitch type ID belongs to the fastball and straight-pitch family. */

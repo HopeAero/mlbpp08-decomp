@@ -33,18 +33,61 @@
 
 /* Formation Menu: 0x5CE0 bytes. */
 typedef struct FormationMenu {
-    u8 pad0[0x2954];
+    /* 0000 */ u8 pad0[0x2938];
+    /* 2938 */ u8 obj2938[0xE];
+    /* 2946 */ u8 obj2946[0xE];
     /* 2954 */ u8 unk2954;
     u8 pad2955[0x3];
     /* 2958 */ s32 mainSavePort;
     /* 295C */ s32 unk295C;
     /* 2960 */ s32 unk2960;
-    u8 pad2964[0x2890];
+    /* 2964 */ u8 obj2964[0x6C];
+    /* 29D0 */ u8 obj29D0[0x6C];
+    /* 2A3C */ u8 obj2A3C[0x6C];
+    /* 2AA8 */ u8 obj2AA8[0xE];
+    /* 2AB6 */ u8 obj2AB6[0xE];
+    /* 2AC4 */ s32 unk2AC4;
+    /* 2AC8 */ u8 pad2AC8[0x4];
+    /* 2ACC */ void *unk2ACC;
+    /* 2AD0 */ u8 obj2AD0[0xF0];
+    /* 2BC0 */ u8 obj2BC0[0x100];
+    /* 2CC0 */ u8 obj2CC0[0x100];
+    /* 2DC0 */ u8 obj2DC0[0x110];
+    /* 2ED0 */ u8 obj2ED0[0x100];
+    /* 2FD0 */ u8 obj2FD0[0x100];
+    /* 30D0 */ u8 obj30D0[0x100];
+    /* 31D0 */ u8 obj31D0[0x100];
+    /* 32D0 */ u8 obj32D0[0xE0];
+    /* 33B0 */ void *unk33B0;
+    /* 33B4 */ void *unk33B4;
+    /* 33B8 */ u8 pad33B8[0x8];
+    /* 33C0 */ u8 obj33C0[0x120];
+    /* 34E0 */ u8 obj34E0[0x710];
+    /* 3BF0 */ u8 obj3BF0[0x110];
+    /* 3D00 */ u8 obj3D00[0x100];
+    /* 3E00 */ u8 obj3E00[0x100];
+    /* 3F00 */ u8 obj3F00[0x100];
+    /* 4000 */ u8 obj4000[0x100];
+    /* 4100 */ u8 obj4100[0xE0];
+    /* 41E0 */ u8 obj41E0[0x620];
+    /* 4800 */ u8 obj4800[0x100];
+    /* 4900 */ u8 obj4900[0x100];
+    /* 4A00 */ u8 obj4A00[0x100];
+    /* 4B00 */ u8 obj4B00[0x100];
+    /* 4C00 */ u8 obj4C00[0x100];
+    /* 4D00 */ u8 obj4D00[0x100];
+    /* 4E00 */ u8 obj4E00[0x100];
+    /* 4F00 */ u8 obj4F00[0x2F4];
     /* 51F4 */ f32 unk51F4;
     /* 51F8 */ f32 unk51F8;
     /* 51FC */ f32 unk51FC;
     /* 5200 */ f32 unk5200;
-    u8 pad5204[0x3EC];
+    /* 5204 */ u8 pad5204[0x4];
+    /* 5208 */ u32 *unk5208;
+    /* 520C */ u8 obj520C[0x14];
+    /* 5220 */ u8 obj5220[0xE0];
+    /* 5300 */ u8 obj5300[0x100];
+    /* 5400 */ u8 obj5400[0x1F0];
     /* 55F0 */ void *unk55F0;
     /* 55F4 */ void *unk55F4;
     /* 55F8 */ void *unk55F8;
@@ -53,9 +96,15 @@ typedef struct FormationMenu {
     /* 5704 */ void *unk5704;
     /* 5708 */ void *unk5708;
     /* 570C */ void *unk570C;
-    u8 pad5710[0x530];
+    /* 5710 */ u8 pad5710[0x10];
+    /* 5720 */ u8 obj5720[0x320];
+    /* 5A40 */ u8 obj5A40[0x100];
+    /* 5B40 */ u8 obj5B40[0x100];
     /* 5C40 */ void *unk5C40;
-    u8 pad5C44[0x94];
+    /* 5C44 */ u8 obj5C44[0x1C];
+    /* 5C60 */ u8 obj5C60[0x1C];
+    /* 5C7C */ u8 obj5C7C[0x8];
+    /* 5C84 */ u8 obj5C84[0x54];
     /* 5CD8 */ s8 unk5CD8;
     /* 5CD9 */ s8 unk5CD9;
     u8 pad5CDA[0x6];
@@ -632,29 +681,45 @@ extern "C" void *FormationMenu_Create(void *arg0, s32 online) {
 }
 #pragma cplusplus reset
 
+typedef struct FormationCard {
+    /* 0000 */ u8 pad0[0xE0];
+    /* 00E0 */ s32 unkE0;
+    /* 00E4 */ u8 padE4[0xC];
+    /* 00F0 */ u8 objF0[0x100];
+    /* 01F0 */ s32 unk1F0;
+    /* 01F4 */ s32 unk1F4;
+    /* 01F8 */ s32 unk1F8;
+    /* 01FC */ s32 unk1FC;
+    /* 0200 */ u8 obj200[0x100];
+    /* 0300 */ s32 unk300;
+    /* 0304 */ s32 unk304;
+    /* 0308 */ s32 unk308;
+    /* 030C */ s32 unk30C;
+    /* 0310 */ s32 unk310;
+} FormationCard;
 /* Prepares the empty card of a fielder of the screen of formations. */
 void *FormationCard_Create(u8 *arg0) {
     Pane_Create(arg0);
-    Picture_Create(arg0 + 0xF0);
-    Picture_Create(arg0 + 0x200);
-    *(s32 *)(arg0 + 0xE0) = 0;
-    *(s32 *)(arg0 + 0x1F0) = 0;
-    *(s32 *)(arg0 + 0x1F4) = 0;
-    *(s32 *)(arg0 + 0x1F8) = 0;
-    *(s32 *)(arg0 + 0x1FC) = 0;
-    *(s32 *)(arg0 + 0x300) = 0;
-    *(s32 *)(arg0 + 0x304) = 0;
-    *(s32 *)(arg0 + 0x308) = 0;
-    *(s32 *)(arg0 + 0x30C) = 0;
-    *(s32 *)(arg0 + 0x310) = 0;
+    Picture_Create(((FormationCard *)arg0)->objF0);
+    Picture_Create(((FormationCard *)arg0)->obj200);
+    ((FormationCard *)arg0)->unkE0 = 0;
+    ((FormationCard *)arg0)->unk1F0 = 0;
+    ((FormationCard *)arg0)->unk1F4 = 0;
+    ((FormationCard *)arg0)->unk1F8 = 0;
+    ((FormationCard *)arg0)->unk1FC = 0;
+    ((FormationCard *)arg0)->unk300 = 0;
+    ((FormationCard *)arg0)->unk304 = 0;
+    ((FormationCard *)arg0)->unk308 = 0;
+    ((FormationCard *)arg0)->unk30C = 0;
+    ((FormationCard *)arg0)->unk310 = 0;
     return arg0;
 }
 
 /* Frees the card of a fielder of the screen of formations. */
 void *FormationCard_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Picture_Destroy((u8 *)arg0 + 0x200, -1);
-        Picture_Destroy((u8 *)arg0 + 0xF0, -1);
+        Picture_Destroy(((FormationCard *)arg0)->obj200, -1);
+        Picture_Destroy(((FormationCard *)arg0)->objF0, -1);
         Pane_Destroy(arg0, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -672,13 +737,13 @@ extern "C" void *FormationMenu_Destroy(void *arg0, s32 arg1) {
     s32 i;
     u8 *self = (u8 *)arg0;
     if (arg0 != 0) {
-        VCallObj89274 *header = *(VCallObj89274 **)(self + 0x2ACC);
+        VCallObj89274 *header = ((VCallObj89274 *)((FormationMenu *)self)->unk2ACC);
         *(void **)self = ((u8 *)lbl_1_data_A618);
         if (header != 0) {
             if (header != 0) {
                 header->vf08(1);
             }
-            *(VCallObj89274 **)(self + 0x2ACC) = 0;
+            *(VCallObj89274 **)((u8 *)&((FormationMenu *)self)->unk2ACC) = 0;
         }
         for (i = 0, off = 0; i < 3; i++, off += 0x4) {
             u8 *p = self + off;
@@ -708,19 +773,19 @@ extern "C" void *FormationMenu_Destroy(void *arg0, s32 arg1) {
                 *(VCallObj89274 **)(self + (u32)off + 0x2EC4) = 0;
             }
         }
-        VCallObj89274 *card = *(VCallObj89274 **)(self + 0x33B0);
+        VCallObj89274 *card = ((VCallObj89274 *)((FormationMenu *)self)->unk33B0);
         if (card != 0) {
             if (card != 0) {
                 card->vf08(1);
             }
-            *(VCallObj89274 **)(self + 0x33B0) = 0;
+            *(VCallObj89274 **)((u8 *)&((FormationMenu *)self)->unk33B0) = 0;
         }
-        VCallObj89274 *images = *(VCallObj89274 **)(self + 0x33B4);
+        VCallObj89274 *images = ((VCallObj89274 *)((FormationMenu *)self)->unk33B4);
         if (images != 0) {
             if (images != 0) {
                 images->vf08(1);
             }
-            *(VCallObj89274 **)(self + 0x33B4) = 0;
+            *(VCallObj89274 **)((u8 *)&((FormationMenu *)self)->unk33B4) = 0;
         }
         for (s32 i = 0, off = 0; i < 7; i++, off += 0x4) {
             u8 *p = self + off;
@@ -824,34 +889,34 @@ extern "C" void *FormationMenu_Destroy(void *arg0, s32 arg1) {
                 *(VCallObj89274 **)(self + (u32)off + 0x5710) = 0;
             }
         }
-        VCallObj89274 *help = *(VCallObj89274 **)(self + 0x5C40);
+        VCallObj89274 *help = ((VCallObj89274 *)((FormationMenu *)self)->unk5C40);
         if (help != 0) {
             if (help != 0) {
                 help->vf08(1);
             }
-            *(VCallObj89274 **)(self + 0x5C40) = 0;
+            *(VCallObj89274 **)((u8 *)&((FormationMenu *)self)->unk5C40) = 0;
         }
-        SlideGroup_Destroy(self + 0x5C44, -1);
-        Picture_Destroy(self + 0x5B40, -1);
-        Picture_Destroy(self + 0x5A40, -1);
-        __destroy_arr(self + 0x5400, (void *)FormationCard_Destroy, 0x320, 2);
-        Picture_Destroy(self + 0x5300, -1);
-        Pane_Destroy(self + 0x5220, -1);
-        __destroy_arr(self + 0x4F00, (void *)ListCursor_Destroy, 0x6C, 7);
-        __destroy_arr(self + 0x4800, (void *)Picture_Destroy, 0x100, 7);
-        __destroy_arr(self + 0x41E0, (void *)Pane_Destroy, 0xE0, 7);
-        Pane_Destroy(self + 0x4100, -1);
-        __destroy_arr(self + 0x3D00, (void *)Picture_Destroy, 0x100, 4);
-        Picture_Destroy(self + 0x3BF0, -1);
-        __destroy_arr(self + 0x34E0, (void *)Picture_Destroy, 0x100, 7);
-        Picture_Destroy(self + 0x33C0, -1);
-        Pane_Destroy(self + 0x32D0, -1);
-        __destroy_arr(self + 0x2ED0, (void *)Picture_Destroy, 0x100, 4);
-        __destroy_arr(self + 0x2BC0, (void *)Picture_Destroy, 0x100, 3);
-        Pane_Destroy(self + 0x2AD0, -1);
-        ListCursor_Destroy(self + 0x2A3C, -1);
-        ListCursor_Destroy(self + 0x29D0, -1);
-        ListCursor_Destroy(self + 0x2964, -1);
+        SlideGroup_Destroy(((FormationMenu *)self)->obj5C44, -1);
+        Picture_Destroy(((FormationMenu *)self)->obj5B40, -1);
+        Picture_Destroy(((FormationMenu *)self)->obj5A40, -1);
+        __destroy_arr(((FormationMenu *)self)->obj5400, (void *)FormationCard_Destroy, 0x320, 2);
+        Picture_Destroy(((FormationMenu *)self)->obj5300, -1);
+        Pane_Destroy(((FormationMenu *)self)->obj5220, -1);
+        __destroy_arr(((FormationMenu *)self)->obj4F00, (void *)ListCursor_Destroy, 0x6C, 7);
+        __destroy_arr(((FormationMenu *)self)->obj4800, (void *)Picture_Destroy, 0x100, 7);
+        __destroy_arr(((FormationMenu *)self)->obj41E0, (void *)Pane_Destroy, 0xE0, 7);
+        Pane_Destroy(((FormationMenu *)self)->obj4100, -1);
+        __destroy_arr(((FormationMenu *)self)->obj3D00, (void *)Picture_Destroy, 0x100, 4);
+        Picture_Destroy(((FormationMenu *)self)->obj3BF0, -1);
+        __destroy_arr(((FormationMenu *)self)->obj34E0, (void *)Picture_Destroy, 0x100, 7);
+        Picture_Destroy(((FormationMenu *)self)->obj33C0, -1);
+        Pane_Destroy(((FormationMenu *)self)->obj32D0, -1);
+        __destroy_arr(((FormationMenu *)self)->obj2ED0, (void *)Picture_Destroy, 0x100, 4);
+        __destroy_arr(((FormationMenu *)self)->obj2BC0, (void *)Picture_Destroy, 0x100, 3);
+        Pane_Destroy(((FormationMenu *)self)->obj2AD0, -1);
+        ListCursor_Destroy(((FormationMenu *)self)->obj2A3C, -1);
+        ListCursor_Destroy(((FormationMenu *)self)->obj29D0, -1);
+        ListCursor_Destroy(((FormationMenu *)self)->obj2964, -1);
         MenuScreen_Destroy(self, 0);
         if (arg1 > 0) {
             Memory_Delete(self);
@@ -994,11 +1059,11 @@ s32 SavePort_IsBusy(s32 *arg0) {
 #pragma cplusplus on
 /* Shows the cursor of the screen of formations when it is in. */
 extern "C" void FormationMenu_ShowCursor(u8 *arg0) {
-    (*(VCallObjA3C48 **)(arg0 + 0x5c40))->vf10(1);
+    (((VCallObjA3C48 *)((FormationMenu *)arg0)->unk5C40))->vf10(1);
 }
 /* Hides the cursor of the screen of formations when it leaves. */
 extern "C" void FormationMenu_HideCursor(u8 *arg0) {
-    (*(VCallObjA3C48 **)(arg0 + 0x5c40))->vf10(0);
+    (((VCallObjA3C48 *)((FormationMenu *)arg0)->unk5C40))->vf10(0);
 }
 #pragma cplusplus reset
 void fn_1_981D4(void) {
@@ -1032,7 +1097,7 @@ void FormationMenu_UpdateMain(void *arg0)
     u8 *self = (u8 *)arg0;
     if (((s32 (*)(s32))Input_IsAcceptPressed)((s32)(self[0x2955]))) {
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
-        switch (ListCursor_GetIndex(self + 0x2964)) {
+        switch (ListCursor_GetIndex(((FormationMenu *)self)->obj2964)) {
         case 0:
             Call981D8(self, 0x1A1, 0);
             Screen_SetState(self, 0xF);
@@ -1041,26 +1106,26 @@ void FormationMenu_UpdateMain(void *arg0)
         case 2:
             fn_1_994D0(self);
             FormationMenu_SlideMenuOut((S994D8 *)self);
-            *(s32 *)(self + 0x2960) = 1;
+            ((FormationMenu *)self)->unk2960 = 1;
             FormationMenu_SlideMenuIn((S994D8 *)self);
-            *(s32 *)(self + 0x295C) = 4;
+            ((FormationMenu *)self)->unk295C = 4;
             break;
         case 3:
         case 4:
             fn_1_994D0(self);
             FormationMenu_SlideMenuOut((S994D8 *)self);
-            *(s32 *)(self + 0x2960) = 2;
+            ((FormationMenu *)self)->unk2960 = 2;
             FormationMenu_SlideMenuIn((S994D8 *)self);
-            *(s32 *)(self + 0x295C) = 4;
+            ((FormationMenu *)self)->unk295C = 4;
             break;
         }
         FormationMenu_RefreshCursor(self);
         FormationMenu_RefreshButtons(self);
-        ((s32 (*)(s32, s32))ListCursor_SetIndex)((s32)(self + 0x29D0), (s32)(0));
-        ((s32 (*)(s32, s32))ListCursor_SetIndex)((s32)(self + 0x2A3C), (s32)(0));
+        ((s32 (*)(s32, s32))ListCursor_SetIndex)((s32)(((FormationMenu *)self)->obj29D0), (s32)(0));
+        ((s32 (*)(s32, s32))ListCursor_SetIndex)((s32)(((FormationMenu *)self)->obj2A3C), (s32)(0));
     } else if (((s32 (*)(s32))Input_IsCancelPressed)((s32)(self[0x2955]))) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
-        if (ListCursor_GetIndex(self + 0x2964) == 0) {
+        if (ListCursor_GetIndex(((FormationMenu *)self)->obj2964) == 0) {
             Call981D8(self, 0x1A1, 0);
             Screen_SetState(self, 7);
         } else {
@@ -1070,7 +1135,7 @@ void FormationMenu_UpdateMain(void *arg0)
         }
     } else if (((s32 (*)(s32))Input_IsUpPressed)((s32)(self[0x2955]))) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        ((s32 (*)(s32))ListCursor_MoveUp)((s32)(self + 0x2964));
+        ((s32 (*)(s32))ListCursor_MoveUp)((s32)(((FormationMenu *)self)->obj2964));
         FormationMenu_RefreshHint(self);
         if (ListCursor_GetIndex(self + 0x2964) != 0) {
             FormationMenu_ResetCursors(self);
@@ -1105,7 +1170,7 @@ void FormationMenu_UpdateMain(void *arg0)
         FormationMenu_RefreshNames(self);
     } else if (((s32 (*)(s32))Input_IsDownPressed)((s32)(self[0x2955]))) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        ((s32 (*)(s32))ListCursor_MoveDown)((s32)(self + 0x2964));
+        ((s32 (*)(s32))ListCursor_MoveDown)((s32)(((FormationMenu *)self)->obj2964));
         FormationMenu_RefreshHint(self);
         if (ListCursor_GetIndex(self + 0x2964) != 0) {
             FormationMenu_ResetCursors(self);
@@ -1139,7 +1204,7 @@ void FormationMenu_UpdateMain(void *arg0)
         FormationMenu_DimOthers(self);
         FormationMenu_RefreshNames(self);
     } else if (((s32 (*)(s32))Input_IsNextTabPressed)((s32)(self[0x2955]))) {
-        if (ListCursor_GetIndex(self + 0x2964) == 1 || ListCursor_GetIndex(self + 0x2964) == 2) {
+        if (ListCursor_GetIndex(((FormationMenu *)self)->obj2964) == 1 || ListCursor_GetIndex(self + 0x2964) == 2) {
             self[0x5CD9]++;
             if ((s8)self[0x5CD9] > 5) self[0x5CD9] = 0;
             FormationMenu_DrawOutfield(self, 0);
@@ -1150,7 +1215,7 @@ void FormationMenu_UpdateMain(void *arg0)
         }
         FormationMenu_RefreshNames(self);
     } else if (((s32 (*)(s32))Input_IsPreviousTabPressed)((s32)(self[0x2955]))) {
-        if (ListCursor_GetIndex(self + 0x2964) == 1 || ListCursor_GetIndex(self + 0x2964) == 2) {
+        if (ListCursor_GetIndex(((FormationMenu *)self)->obj2964) == 1 || ListCursor_GetIndex(self + 0x2964) == 2) {
             self[0x5CD9]--;
             if ((s8)self[0x5CD9] < 0) self[0x5CD9] = 5;
             FormationMenu_DrawOutfield(self, 0);
@@ -1189,17 +1254,17 @@ void FormationMenu_UpdateInfield(void * self_) {
     void FormationMenu_RefreshCursor(u8 *arg0);
     u8 * self = (u8 *)self_;
     if (Input_IsAcceptPressed(self[0x2955])) {
-        switch (ListCursor_GetIndex(self + 0x29D0)) {
+        switch (ListCursor_GetIndex(((FormationMenu *)self)->obj29D0)) {
         case 0:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             fn_1_994D0(self);
             FormationMenu_SlideMenuOut((S994D8 *)self);
-            *(s32 *)(self + 0x2960) = 0;
+            ((FormationMenu *)self)->unk2960 = 0;
             FormationMenu_SlideMenuIn((S994D8 *)self);
-            *(s32 *)(self + 0x295C) = 4;
+            ((FormationMenu *)self)->unk295C = 4;
             break;
         case 1:
-            if (Node_IsVisible(self + 0x2ED0)) {
+            if (Node_IsVisible(((FormationMenu *)self)->obj2ED0)) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1003);
             } else {
                 Sound_PlayEffect(Engine_GetSound(), 0x1001);
@@ -1212,12 +1277,12 @@ void FormationMenu_UpdateInfield(void * self_) {
         case 4:
         case 5:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
-            *(s32 *)(self + 0x2AC4) = FormationMenu_GetChosenMan(self);
-            *(s32 *)(self + 0x295C) = 3;
+            ((FormationMenu *)self)->unk2AC4 = FormationMenu_GetChosenMan(self);
+            ((FormationMenu *)self)->unk295C = 3;
             FormationMenu_ResetCursors(self);
             break;
         case 6:
-            if (Node_IsVisible(self + 0x2FD0)) {
+            if (Node_IsVisible(((FormationMenu *)self)->obj2FD0)) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1003);
             } else {
                 Sound_PlayEffect(Engine_GetSound(), 0x1001);
@@ -1230,8 +1295,8 @@ void FormationMenu_UpdateInfield(void * self_) {
         FormationMenu_RefreshCursor(self);
     } else if (Input_IsCancelPressed(self[0x2955])) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
-        if (ListCursor_GetIndex(self + 0x29D0) == 1) {
-            if (Node_IsVisible(self + 0x2ED0)) {
+        if (ListCursor_GetIndex(((FormationMenu *)self)->obj29D0) == 1) {
+            if (Node_IsVisible(((FormationMenu *)self)->obj2ED0)) {
                 ListCursor_SetIndex(self + 0x29D0, 0);
                 FormationMenu_RefreshCursor(self);
             } else {
@@ -1240,12 +1305,12 @@ void FormationMenu_UpdateInfield(void * self_) {
                 FormationMenu_RefreshButtons(self);
             }
         } else if (ListCursor_GetIndex(self + 0x29D0) == 0) {
-            if (Node_IsVisible(self + 0x2ED0)) {
+            if (Node_IsVisible(((FormationMenu *)self)->obj2ED0)) {
                 fn_1_994D0(self);
                 FormationMenu_SlideMenuOut((S994D8 *)self);
-                *(s32 *)(self + 0x2960) = 0;
+                ((FormationMenu *)self)->unk2960 = 0;
                 FormationMenu_SlideMenuIn((S994D8 *)self);
-                *(s32 *)(self + 0x295C) = 4;
+                ((FormationMenu *)self)->unk295C = 4;
                 FormationMenu_DrawInfield(self, 0);
             } else {
                 ListCursor_SetIndex(self + 0x29D0, 1);
@@ -1253,7 +1318,7 @@ void FormationMenu_UpdateInfield(void * self_) {
             }
             FormationMenu_RefreshCursor(self);
         } else {
-            if (Node_IsVisible(self + 0x2ED0)) {
+            if (Node_IsVisible(((FormationMenu *)self)->obj2ED0)) {
                 ListCursor_SetIndex(self + 0x29D0, 0);
             } else {
                 ListCursor_SetIndex(self + 0x29D0, 1);
@@ -1263,12 +1328,12 @@ void FormationMenu_UpdateInfield(void * self_) {
         }
     } else if (Input_IsUpPressed(self[0x2955])) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        ListCursor_MoveUp(self + 0x29D0);
+        ListCursor_MoveUp(((FormationMenu *)self)->obj29D0);
         FormationMenu_RefreshCards(self);
         FormationMenu_RefreshCursor(self);
     } else if (Input_IsDownPressed(self[0x2955])) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        ListCursor_MoveDown(self + 0x29D0);
+        ListCursor_MoveDown(((FormationMenu *)self)->obj29D0);
         FormationMenu_RefreshCards(self);
         FormationMenu_RefreshCursor(self);
     } else if (Input_IsNextTabPressed(self[0x2955])) {
@@ -1311,17 +1376,17 @@ void FormationMenu_UpdateOutfield(void * self_) {
     void FormationMenu_RefreshCursor(u8 *arg0);
     u8 * self = (u8 *)self_;
     if (Input_IsAcceptPressed(self[0x2955])) {
-        switch (ListCursor_GetIndex(self + 0x2A3C)) {
+        switch (ListCursor_GetIndex(((FormationMenu *)self)->obj2A3C)) {
         case 0:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             fn_1_994D0(self);
             FormationMenu_SlideMenuOut((S994D8 *)self);
-            *(s32 *)(self + 0x2960) = 0;
+            ((FormationMenu *)self)->unk2960 = 0;
             FormationMenu_SlideMenuIn((S994D8 *)self);
-            *(s32 *)(self + 0x295C) = 4;
+            ((FormationMenu *)self)->unk295C = 4;
             break;
         case 1:
-            if (Node_IsVisible(self + 0x30D0)) {
+            if (Node_IsVisible(((FormationMenu *)self)->obj30D0)) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1003);
             } else {
                 Sound_PlayEffect(Engine_GetSound(), 0x1001);
@@ -1333,12 +1398,12 @@ void FormationMenu_UpdateOutfield(void * self_) {
         case 3:
         case 4:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
-            *(s32 *)(self + 0x2AC4) = FormationMenu_GetChosenMan(self);
-            *(s32 *)(self + 0x295C) = 3;
+            ((FormationMenu *)self)->unk2AC4 = FormationMenu_GetChosenMan(self);
+            ((FormationMenu *)self)->unk295C = 3;
             FormationMenu_ResetCursors(self);
             break;
         case 0x5:
-            if (Node_IsVisible(self + 0x31D0)) {
+            if (Node_IsVisible(((FormationMenu *)self)->obj31D0)) {
                 Sound_PlayEffect(Engine_GetSound(), 0x1003);
             } else {
                 Sound_PlayEffect(Engine_GetSound(), 0x1001);
@@ -1351,8 +1416,8 @@ void FormationMenu_UpdateOutfield(void * self_) {
         FormationMenu_RefreshCursor(self);
     } else if (Input_IsCancelPressed(self[0x2955])) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
-        if (ListCursor_GetIndex(self + 0x2A3C) == 1) {
-            if (Node_IsVisible(self + 0x30D0)) {
+        if (ListCursor_GetIndex(((FormationMenu *)self)->obj2A3C) == 1) {
+            if (Node_IsVisible(((FormationMenu *)self)->obj30D0)) {
                 ListCursor_SetIndex(self + 0x2A3C, 0);
                 FormationMenu_RefreshCursor(self);
             } else {
@@ -1361,12 +1426,12 @@ void FormationMenu_UpdateOutfield(void * self_) {
                 FormationMenu_RefreshButtons(self);
             }
         } else if (ListCursor_GetIndex(self + 0x2A3C) == 0) {
-            if (Node_IsVisible(self + 0x30D0)) {
+            if (Node_IsVisible(((FormationMenu *)self)->obj30D0)) {
                 fn_1_994D0(self);
                 FormationMenu_SlideMenuOut((S994D8 *)self);
-                *(s32 *)(self + 0x2960) = 0;
+                ((FormationMenu *)self)->unk2960 = 0;
                 FormationMenu_SlideMenuIn((S994D8 *)self);
-                *(s32 *)(self + 0x295C) = 4;
+                ((FormationMenu *)self)->unk295C = 4;
                 FormationMenu_DrawOutfield(self, 0);
             } else {
                 ListCursor_SetIndex(self + 0x2A3C, 1);
@@ -1374,7 +1439,7 @@ void FormationMenu_UpdateOutfield(void * self_) {
             }
             FormationMenu_RefreshCursor(self);
         } else {
-            if (Node_IsVisible(self + 0x30D0)) {
+            if (Node_IsVisible(((FormationMenu *)self)->obj30D0)) {
                 ListCursor_SetIndex(self + 0x2A3C, 0);
             } else {
                 ListCursor_SetIndex(self + 0x2A3C, 1);
@@ -1384,12 +1449,12 @@ void FormationMenu_UpdateOutfield(void * self_) {
         }
     } else if (Input_IsUpPressed(self[0x2955])) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        ListCursor_MoveUp(self + 0x2A3C);
+        ListCursor_MoveUp(((FormationMenu *)self)->obj2A3C);
         FormationMenu_RefreshCards(self);
         FormationMenu_RefreshCursor(self);
     } else if (Input_IsDownPressed(self[0x2955])) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        ListCursor_MoveDown(self + 0x2A3C);
+        ListCursor_MoveDown(((FormationMenu *)self)->obj2A3C);
         FormationMenu_RefreshCards(self);
         FormationMenu_RefreshCursor(self);
     } else if (Input_IsNextTabPressed(self[0x2955])) {
@@ -1532,25 +1597,25 @@ extern "C" void FormationMenu_UpdateMove(void *arg0) {
 /* Waits until the menus have slid and goes on to the one that came in. */
 extern "C" void FormationMenu_UpdateSlide(void *self) {
     u8 *arg0 = (u8 *)self;
-    (*(VObjB8094Cls **)(arg0 + 0x5C40))->vf10(0);
-    SlideGroup_Update(arg0 + 0x5C44);
+    (((VObjB8094Cls *)((FormationMenu *)arg0)->unk5C40))->vf10(0);
+    SlideGroup_Update(((FormationMenu *)arg0)->obj5C44);
     if (SlideGroup_IsOver(arg0 + 0x5C44) != 0) {
-        (*(VObjB8094Cls **)(arg0 + 0x5C40))->vf10(1);
-        if (*(s32 *)(arg0 + 0x2960) == 0) {
-            ((VObjB8094Cls *)(arg0 + 0x2BC0))->vf10(1);
-            ((VObjB8094Cls *)(arg0 + 0x2CC0))->vf10(0);
-            ((VObjB8094Cls *)(arg0 + 0x2DC0))->vf10(0);
-            *(s32 *)(arg0 + 0x295C) = 0;
-        } else if (*(s32 *)(arg0 + 0x2960) == 1) {
-            ((VObjB8094Cls *)(arg0 + 0x2BC0))->vf10(0);
-            ((VObjB8094Cls *)(arg0 + 0x2CC0))->vf10(1);
-            ((VObjB8094Cls *)(arg0 + 0x2DC0))->vf10(0);
-            *(s32 *)(arg0 + 0x295C) = 1;
-        } else if (*(s32 *)(arg0 + 0x2960) == 2) {
-            ((VObjB8094Cls *)(arg0 + 0x2BC0))->vf10(0);
-            ((VObjB8094Cls *)(arg0 + 0x2CC0))->vf10(0);
-            ((VObjB8094Cls *)(arg0 + 0x2DC0))->vf10(1);
-            *(s32 *)(arg0 + 0x295C) = 2;
+        (((VObjB8094Cls *)((FormationMenu *)arg0)->unk5C40))->vf10(1);
+        if (((FormationMenu *)arg0)->unk2960 == 0) {
+            ((VObjB8094Cls *)(((FormationMenu *)arg0)->obj2BC0))->vf10(1);
+            ((VObjB8094Cls *)(((FormationMenu *)arg0)->obj2CC0))->vf10(0);
+            ((VObjB8094Cls *)(((FormationMenu *)arg0)->obj2DC0))->vf10(0);
+            ((FormationMenu *)arg0)->unk295C = 0;
+        } else if (((FormationMenu *)arg0)->unk2960 == 1) {
+            ((VObjB8094Cls *)(((FormationMenu *)arg0)->obj2BC0))->vf10(0);
+            ((VObjB8094Cls *)(((FormationMenu *)arg0)->obj2CC0))->vf10(1);
+            ((VObjB8094Cls *)(((FormationMenu *)arg0)->obj2DC0))->vf10(0);
+            ((FormationMenu *)arg0)->unk295C = 1;
+        } else if (((FormationMenu *)arg0)->unk2960 == 2) {
+            ((VObjB8094Cls *)(((FormationMenu *)arg0)->obj2BC0))->vf10(0);
+            ((VObjB8094Cls *)(((FormationMenu *)arg0)->obj2CC0))->vf10(0);
+            ((VObjB8094Cls *)(((FormationMenu *)arg0)->obj2DC0))->vf10(1);
+            ((FormationMenu *)arg0)->unk295C = 2;
         }
     }
 }
@@ -1561,11 +1626,11 @@ extern void CursorFrame_SetStill(void *, s32);
 void FormationMenu_RefreshCursor(u8 *arg0) {
     s32 r = 0;
     if (((FormationMenu *)arg0)->unk2960 == 0) {
-        r = ListCursor_GetIndex(arg0 + 0x2964);
+        r = ListCursor_GetIndex(((FormationMenu *)arg0)->obj2964);
     } else if (((FormationMenu *)arg0)->unk2960 == 1) {
-        r = ListCursor_GetIndex(arg0 + 0x29D0);
+        r = ListCursor_GetIndex(((FormationMenu *)arg0)->obj29D0);
     } else if (((FormationMenu *)arg0)->unk2960 == 2) {
-        r = ListCursor_GetIndex(arg0 + 0x2A3C);
+        r = ListCursor_GetIndex(((FormationMenu *)arg0)->obj2A3C);
     }
     CursorFrame_FitPictureFromFile(((FormationMenu *)arg0)->unk5C40, FILE_env_defense_shift,
         tabText974AC[((FormationMenu *)arg0)->unk2960][r], 1);
@@ -1946,14 +2011,14 @@ s32 FormationMenu_GetTeamId(void *self) {
 s32 FormationMenu_GetChosenMan(u8 *arg0) {
     s32 mode = ((FormationMenu *)arg0)->unk2960;
     if (mode == 1) {
-        switch (ListCursor_GetIndex(arg0 + 0x29D0)) {
+        switch (ListCursor_GetIndex(((FormationMenu *)arg0)->obj29D0)) {
         case 2: return 0;
         case 3: return 1;
         case 4: return 2;
         case 5: return 3;
         }
     } else if (mode == 2) {
-        switch (ListCursor_GetIndex(arg0 + 0x2A3C)) {
+        switch (ListCursor_GetIndex(((FormationMenu *)arg0)->obj2A3C)) {
         case 2: return 4;
         case 3: return 5;
         case 4: return 6;
@@ -1972,16 +2037,16 @@ void FormationMenu_Undo(u8 *arg0) {
     s32 side;
 
     if (FormationMenu_GetFormation(arg0) == 0) {
-        dst = arg0 + 0x2938;
+        dst = ((FormationMenu *)arg0)->obj2938;
         side = 0;
     } else {
         side = 1;
-        dst = arg0 + 0x2946;
+        dst = ((FormationMenu *)arg0)->obj2946;
     }
     if (side == 0) {
-        src = arg0 + 0x2AA8;
+        src = ((FormationMenu *)arg0)->obj2AA8;
     } else {
-        src = arg0 + 0x2AB6;
+        src = ((FormationMenu *)arg0)->obj2AB6;
     }
     for (i = 0; i < 7; i++) {
         if (ListCursor_GetIndex(arg0 + 0x2964) == 1 || ListCursor_GetIndex(arg0 + 0x2964) == 2) {
@@ -2012,11 +2077,11 @@ void FormationMenu_SetStandard(u8 *arg0) {
     s32 mode;
 
     if (FormationMenu_GetFormation(arg0) == 0) {
-        dst = arg0 + 0x2938;
+        dst = ((FormationMenu *)arg0)->obj2938;
         mode = 4;
     } else {
         mode = 5;
-        dst = arg0 + 0x2946;
+        dst = ((FormationMenu *)arg0)->obj2946;
     }
     src = Defense_GetPresetFormation(gGameState + 0x1AE, mode);
     for (i = 0; i < 7; i++) {
@@ -2096,11 +2161,11 @@ void FormationMenu_KeepMoves(u8 *arg0) {
     u8 *dst;
 
     if (FormationMenu_GetFormation(arg0) == 0) {
-        dst = arg0 + 0x2938;
+        dst = ((FormationMenu *)arg0)->obj2938;
     } else {
-        dst = arg0 + 0x2946;
+        dst = ((FormationMenu *)arg0)->obj2946;
     }
-    src = arg0 + 0x4F00;
+    src = ((FormationMenu *)arg0)->obj4F00;
     for (i = 0; i < 7; i++) {
         if (ListCursor_GetIndex(arg0 + 0x2964) == 1 || ListCursor_GetIndex(arg0 + 0x2964) == 2) {
             if (i >= 4) {
@@ -2182,18 +2247,18 @@ extern "C" void FormationMenu_RefreshHint(u8 *arg0) {
     for (i = 0; i < 4; i++) {
         ((VObjB8094Cls *)(arg0 + 0x3D00 + i * 0x100))->vf10(0);
     }
-    switch (ListCursor_GetIndex(arg0 + 0x2964)) {
+    switch (ListCursor_GetIndex(((FormationMenu *)arg0)->obj2964)) {
     case 1:
-        ((VObjB8094Cls *)(arg0 + 0x3D00))->vf10(1);
+        ((VObjB8094Cls *)(((FormationMenu *)arg0)->obj3D00))->vf10(1);
         break;
     case 2:
-        ((VObjB8094Cls *)(arg0 + 0x3E00))->vf10(1);
+        ((VObjB8094Cls *)(((FormationMenu *)arg0)->obj3E00))->vf10(1);
         break;
     case 3:
-        ((VObjB8094Cls *)(arg0 + 0x3F00))->vf10(1);
+        ((VObjB8094Cls *)(((FormationMenu *)arg0)->obj3F00))->vf10(1);
         break;
     case 4:
-        ((VObjB8094Cls *)(arg0 + 0x4000))->vf10(1);
+        ((VObjB8094Cls *)(((FormationMenu *)arg0)->obj4000))->vf10(1);
         break;
     }
 }
@@ -2202,10 +2267,10 @@ extern "C" int FormationMenu_IsUnchanged(u8 *arg0);
 extern "C" s32 FormationMenu_IsStandard(u8 *arg0);
 /* Turns off undo and standard when they would change nothing. */
 extern "C" void FormationMenu_RefreshButtons(u8 *arg0) {
-    ((VObjB8094Cls *)(arg0 + 0x2ED0))->vf10(1);
-    ((VObjB8094Cls *)(arg0 + 0x2FD0))->vf10(1);
-    ((VObjB8094Cls *)(arg0 + 0x30D0))->vf10(1);
-    ((VObjB8094Cls *)(arg0 + 0x31D0))->vf10(1);
+    ((VObjB8094Cls *)(((FormationMenu *)arg0)->obj2ED0))->vf10(1);
+    ((VObjB8094Cls *)(((FormationMenu *)arg0)->obj2FD0))->vf10(1);
+    ((VObjB8094Cls *)(((FormationMenu *)arg0)->obj30D0))->vf10(1);
+    ((VObjB8094Cls *)(((FormationMenu *)arg0)->obj31D0))->vf10(1);
     if (FormationMenu_IsUnchanged(arg0) == 0) {
         if (((FormationMenu *)arg0)->unk2960 == 1) {
             ((VObjB8094Cls *)(arg0 + 0x2ED0))->vf10(0);
@@ -2226,22 +2291,22 @@ typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V9B0A4;
 #define C9B0A4(r, g, b, a) ((V9B0A4 *(*)(V9B0A4 *, f32, f32, f32, f32))Math_SetFourFloats)
 /* Darkens the fielders of the half of the field that is not being changed. */
 void FormationMenu_DimOthers(u8 *self) {
-    if (ListCursor_GetIndex(self + 0x2964) == 1 || ListCursor_GetIndex(self + 0x2964) == 2) {
-        { V9B0A4 v; Node_SetColor(self + 0x4800, C9B0A4(0,0,0,0)(&v, 1.0f, 1.0f, 1.0f, 1.0f)); }
-        { V9B0A4 v; Node_SetColor(self + 0x4900, C9B0A4(0,0,0,0)(&v, 1.0f, 1.0f, 1.0f, 1.0f)); }
-        { V9B0A4 v; Node_SetColor(self + 0x4A00, C9B0A4(0,0,0,0)(&v, 1.0f, 1.0f, 1.0f, 1.0f)); }
-        { V9B0A4 v; Node_SetColor(self + 0x4B00, C9B0A4(0,0,0,0)(&v, 1.0f, 1.0f, 1.0f, 1.0f)); }
-        { V9B0A4 v; Node_SetColor(self + 0x4C00, C9B0A4(0,0,0,0)(&v, 0.5f, 0.5f, 0.5f, 1.0f)); }
-        { V9B0A4 v; Node_SetColor(self + 0x4D00, C9B0A4(0,0,0,0)(&v, 0.5f, 0.5f, 0.5f, 1.0f)); }
-        { V9B0A4 v; Node_SetColor(self + 0x4E00, C9B0A4(0,0,0,0)(&v, 0.5f, 0.5f, 0.5f, 1.0f)); }
+    if (ListCursor_GetIndex(((FormationMenu *)self)->obj2964) == 1 || ListCursor_GetIndex(self + 0x2964) == 2) {
+        { V9B0A4 v; Node_SetColor(((FormationMenu *)self)->obj4800, C9B0A4(0,0,0,0)(&v, 1.0f, 1.0f, 1.0f, 1.0f)); }
+        { V9B0A4 v; Node_SetColor(((FormationMenu *)self)->obj4900, C9B0A4(0,0,0,0)(&v, 1.0f, 1.0f, 1.0f, 1.0f)); }
+        { V9B0A4 v; Node_SetColor(((FormationMenu *)self)->obj4A00, C9B0A4(0,0,0,0)(&v, 1.0f, 1.0f, 1.0f, 1.0f)); }
+        { V9B0A4 v; Node_SetColor(((FormationMenu *)self)->obj4B00, C9B0A4(0,0,0,0)(&v, 1.0f, 1.0f, 1.0f, 1.0f)); }
+        { V9B0A4 v; Node_SetColor(((FormationMenu *)self)->obj4C00, C9B0A4(0,0,0,0)(&v, 0.5f, 0.5f, 0.5f, 1.0f)); }
+        { V9B0A4 v; Node_SetColor(((FormationMenu *)self)->obj4D00, C9B0A4(0,0,0,0)(&v, 0.5f, 0.5f, 0.5f, 1.0f)); }
+        { V9B0A4 v; Node_SetColor(((FormationMenu *)self)->obj4E00, C9B0A4(0,0,0,0)(&v, 0.5f, 0.5f, 0.5f, 1.0f)); }
     } else if (ListCursor_GetIndex(self + 0x2964) == 3 || ListCursor_GetIndex(self + 0x2964) == 4) {
-        { V9B0A4 v; Node_SetColor(self + 0x4800, C9B0A4(0,0,0,0)(&v, 0.5f, 0.5f, 0.5f, 1.0f)); }
-        { V9B0A4 v; Node_SetColor(self + 0x4900, C9B0A4(0,0,0,0)(&v, 0.5f, 0.5f, 0.5f, 1.0f)); }
-        { V9B0A4 v; Node_SetColor(self + 0x4A00, C9B0A4(0,0,0,0)(&v, 0.5f, 0.5f, 0.5f, 1.0f)); }
-        { V9B0A4 v; Node_SetColor(self + 0x4B00, C9B0A4(0,0,0,0)(&v, 0.5f, 0.5f, 0.5f, 1.0f)); }
-        { V9B0A4 v; Node_SetColor(self + 0x4C00, C9B0A4(0,0,0,0)(&v, 1.0f, 1.0f, 1.0f, 1.0f)); }
-        { V9B0A4 v; Node_SetColor(self + 0x4D00, C9B0A4(0,0,0,0)(&v, 1.0f, 1.0f, 1.0f, 1.0f)); }
-        { V9B0A4 v; Node_SetColor(self + 0x4E00, C9B0A4(0,0,0,0)(&v, 1.0f, 1.0f, 1.0f, 1.0f)); }
+        { V9B0A4 v; Node_SetColor(((FormationMenu *)self)->obj4800, C9B0A4(0,0,0,0)(&v, 0.5f, 0.5f, 0.5f, 1.0f)); }
+        { V9B0A4 v; Node_SetColor(((FormationMenu *)self)->obj4900, C9B0A4(0,0,0,0)(&v, 0.5f, 0.5f, 0.5f, 1.0f)); }
+        { V9B0A4 v; Node_SetColor(((FormationMenu *)self)->obj4A00, C9B0A4(0,0,0,0)(&v, 0.5f, 0.5f, 0.5f, 1.0f)); }
+        { V9B0A4 v; Node_SetColor(((FormationMenu *)self)->obj4B00, C9B0A4(0,0,0,0)(&v, 0.5f, 0.5f, 0.5f, 1.0f)); }
+        { V9B0A4 v; Node_SetColor(((FormationMenu *)self)->obj4C00, C9B0A4(0,0,0,0)(&v, 1.0f, 1.0f, 1.0f, 1.0f)); }
+        { V9B0A4 v; Node_SetColor(((FormationMenu *)self)->obj4D00, C9B0A4(0,0,0,0)(&v, 1.0f, 1.0f, 1.0f, 1.0f)); }
+        { V9B0A4 v; Node_SetColor(((FormationMenu *)self)->obj4E00, C9B0A4(0,0,0,0)(&v, 1.0f, 1.0f, 1.0f, 1.0f)); }
     }
 }
 #pragma inline_depth(8)
@@ -2255,11 +2320,11 @@ int FormationMenu_DrawInfield(u8 *self, s32 arg1) {
     s32 i;
     f32 x;
     f32 y;
-    if (ListCursor_GetIndex(self + 0x2964) == 0) {
-        vis9B338(self + 0x4100, 0);
+    if (ListCursor_GetIndex(((FormationMenu *)self)->obj2964) == 0) {
+        vis9B338(((FormationMenu *)self)->obj4100, 0);
         return;
     }
-    vis9B338(self + 0x4100, 1);
+    vis9B338(((FormationMenu *)self)->obj4100, 1);
     y = x = 0.0f;
     for (i = 0; i <= 3; i++) {
         u8 *o = self + 0x41E0 + i * 0xE0;
@@ -2324,11 +2389,11 @@ int FormationMenu_DrawOutfield(u8 *self, s32 arg1) {
     s32 i;
     f32 x;
     f32 y;
-    if (ListCursor_GetIndex(self + 0x2964) == 0) {
-        vis9B73C(self + 0x4100, 0);
+    if (ListCursor_GetIndex(((FormationMenu *)self)->obj2964) == 0) {
+        vis9B73C(((FormationMenu *)self)->obj4100, 0);
         return;
     }
-    vis9B73C(self + 0x4100, 1);
+    vis9B73C(((FormationMenu *)self)->obj4100, 1);
     y = x = 0.0f;
     for (i = 4; i <= 6; i++) {
         u8 *o = self + 0x41E0 + i * 0xE0;
@@ -2417,10 +2482,10 @@ static inline void V44_9BBF0(void *o, s32 a) { ((V9BBF0 *)o)->v44(a); }
 /* Fills the card with the abilities of the marked fielder. */
 int FormationMenu_RefreshCards(u8 *self) {
     s32 n, i;
-    V10_9BBF0(self + 0x5400, 1);
-    V10_9BBF0(self + 0x5720, 1);
+    V10_9BBF0(((FormationMenu *)self)->obj5400, 1);
+    V10_9BBF0(((FormationMenu *)self)->obj5720, 1);
     if (((FormationMenu *)self)->unk2960 == 0) {
-        if (ListCursor_GetIndex(self + 0x2964) == 0) {
+        if (ListCursor_GetIndex(((FormationMenu *)self)->obj2964) == 0) {
             V10_9BBF0(self + 0x5400, 0);
             V10_9BBF0(self + 0x5720, 0);
             return;
@@ -2428,19 +2493,19 @@ int FormationMenu_RefreshCards(u8 *self) {
         V10_9BBF0(self + 0x5400, 0);
         return;
     } else if (((FormationMenu *)self)->unk2960 == 1) {
-        if (ListCursor_GetIndex(self + 0x29D0) == 0 || ListCursor_GetIndex(self + 0x29D0) == 1 || ListCursor_GetIndex(self + 0x29D0) == 6) {
+        if (ListCursor_GetIndex(((FormationMenu *)self)->obj29D0) == 0 || ListCursor_GetIndex(self + 0x29D0) == 1 || ListCursor_GetIndex(self + 0x29D0) == 6) {
             V10_9BBF0(self + 0x5400, 0);
             return;
         }
     } else if (((FormationMenu *)self)->unk2960 == 2) {
-        if (ListCursor_GetIndex(self + 0x2A3C) == 0 || ListCursor_GetIndex(self + 0x2A3C) == 1 || ListCursor_GetIndex(self + 0x2A3C) == 5) {
+        if (ListCursor_GetIndex(((FormationMenu *)self)->obj2A3C) == 0 || ListCursor_GetIndex(self + 0x2A3C) == 1 || ListCursor_GetIndex(self + 0x2A3C) == 5) {
             V10_9BBF0(self + 0x5400, 0);
             return;
         }
     }
     i = 0;
-    if (ListCursor_GetIndex(self + 0x2964) == 1 || ListCursor_GetIndex(self + 0x2964) == 2) {
-        n = ListCursor_GetIndex(self + 0x29D0);
+    if (ListCursor_GetIndex(((FormationMenu *)self)->obj2964) == 1 || ListCursor_GetIndex(self + 0x2964) == 2) {
+        n = ListCursor_GetIndex(((FormationMenu *)self)->obj29D0);
         if (n == 2) goto a2;
         if (n == 3) goto a3;
         if (n == 4) goto a4;
@@ -2451,7 +2516,7 @@ int FormationMenu_RefreshCards(u8 *self) {
     a4: i = 2; goto done;
     a5: i = 3; goto done;
     } else if (ListCursor_GetIndex(self + 0x2964) == 3 || ListCursor_GetIndex(self + 0x2964) == 4) {
-        n = ListCursor_GetIndex(self + 0x2A3C);
+        n = ListCursor_GetIndex(((FormationMenu *)self)->obj2A3C);
         if (n == 2) goto b2;
         if (n == 3) goto b3;
         if (n == 4) goto b4;
@@ -2463,8 +2528,8 @@ int FormationMenu_RefreshCards(u8 *self) {
 done:
     V44_9BBF0(((FormationMenu *)self)->unk55F0, ((s32 *)(self + 0x5C60))[i]);
     PositionBadge_SetPosition(((FormationMenu *)self)->unk55F8, (u8)((void *)(u32)(self + 0x5C7C)[i]));
-    FormIcon_SetForm(((FormationMenu *)self)->unk55F4, ((s32 *)(self + 0x5C84))[i]);
-    GradeIcon_ShowPlayerValue(((FormationMenu *)self)->unk5700, (void *)(((s32 *)(self + 0x5C60))[i]), 2);
+    FormIcon_SetForm(((FormationMenu *)self)->unk55F4, ((s32 *)(((FormationMenu *)self)->obj5C84))[i]);
+    GradeIcon_ShowPlayerValue(((FormationMenu *)self)->unk5700, (void *)(((s32 *)(((FormationMenu *)self)->obj5C60))[i]), 2);
     GradeIcon_ShowPlayerValue(((FormationMenu *)self)->unk5704, (void *)(((s32 *)(self + 0x5C60))[i]), 3);
     GradeIcon_ShowPlayerValue(((FormationMenu *)self)->unk5708, (void *)(((s32 *)(self + 0x5C60))[i]), 4);
     GradeIcon_ShowPlayerValue(((FormationMenu *)self)->unk570C, (void *)(((s32 *)(self + 0x5C60))[i]), 5);
@@ -2480,23 +2545,23 @@ extern "C" void FormationMenu_UpdateMark(u8 *arg0) {
     s32 show = 0;
 
     if (((FormationMenu *)arg0)->unk2960 == 1) {
-        s32 state = ListCursor_GetIndex(arg0 + 0x29D0);
+        s32 state = ListCursor_GetIndex(((FormationMenu *)arg0)->obj29D0);
         if (state >= 2 && state <= 5) {
             show = 1;
         }
     } else if (((FormationMenu *)arg0)->unk2960 == 2) {
-        s32 state = ListCursor_GetIndex(arg0 + 0x2A3C);
+        s32 state = ListCursor_GetIndex(((FormationMenu *)arg0)->obj2A3C);
         if (state >= 2 && state <= 4) {
             show = 1;
         }
     }
-    ((VObjB8094Cls *)(arg0 + 0x5220))->vf10(show);
-    slot = (arg0 + 0x41E0) + FormationMenu_GetChosenMan(arg0) * 0xE0;
+    ((VObjB8094Cls *)(((FormationMenu *)arg0)->obj5220))->vf10(show);
+    slot = (((FormationMenu *)arg0)->obj41E0) + FormationMenu_GetChosenMan(arg0) * 0xE0;
     Pane_SetPosXY(arg0 + 0x5220, Pane_GetX(slot), Pane_GetY(slot));
     if (show != 0) {
         u32 t = (u32)Engine_GetFrameCount();
         if ((t % 8) == 0) {
-            *(u32 **)(arg0 + 0x5208) = (u32 *)(arg0 + 0x520C) + ((t / 8) % 2);
+            ((FormationMenu *)arg0)->unk5208 = (u32 *)(((FormationMenu *)arg0)->obj520C) + ((t / 8) % 2);
         }
     }
 }
@@ -2513,13 +2578,13 @@ static inline void V44_9BFB4(void *o, s32 a) { ((V9BFB4 *)o)->v44(a); }
 int FormationMenu_RefreshNames(u8 *self)
 {
     s32 n;
-    if (ListCursor_GetIndex(self + 0x2964) == 0) {
-        V10_9BFB4(self + 0x5A40, 0);
-        V10_9BFB4(self + 0x5B40, 0);
+    if (ListCursor_GetIndex(((FormationMenu *)self)->obj2964) == 0) {
+        V10_9BFB4(((FormationMenu *)self)->obj5A40, 0);
+        V10_9BFB4(((FormationMenu *)self)->obj5B40, 0);
         return;
     }
-    V10_9BFB4(self + 0x5A40, 1);
-    V10_9BFB4(self + 0x5B40, 1);
+    V10_9BFB4(((FormationMenu *)self)->obj5A40, 1);
+    V10_9BFB4(((FormationMenu *)self)->obj5B40, 1);
     n = ((FormationMenu *)self)->unk5CD8;
     if (n == 0) goto a0;
     if (n == 1) goto a1;
@@ -2564,16 +2629,16 @@ extern "C" int FormationMenu_IsUnchanged(u8 *arg0) {
     s32 side;
 
     if (FormationMenu_GetFormation(arg0) == 0) {
-        dst = arg0 + 0x2938;
+        dst = ((FormationMenu *)arg0)->obj2938;
         side = 0;
     } else {
         side = 1;
-        dst = arg0 + 0x2946;
+        dst = ((FormationMenu *)arg0)->obj2946;
     }
     if (side == 0) {
-        src = arg0 + 0x2AA8;
+        src = ((FormationMenu *)arg0)->obj2AA8;
     } else {
-        src = arg0 + 0x2AB6;
+        src = ((FormationMenu *)arg0)->obj2AB6;
     }
     for (i = 0; i < 7; i++) {
         if (ListCursor_GetIndex(arg0 + 0x2964) == 1 || ListCursor_GetIndex(arg0 + 0x2964) == 2) {
@@ -2603,11 +2668,11 @@ extern "C" s32 FormationMenu_IsStandard(u8 *arg0) {
     s32 mode;
 
     if (FormationMenu_GetFormation(arg0) == 0) {
-        dst = arg0 + 0x2938;
+        dst = ((FormationMenu *)arg0)->obj2938;
         mode = 4;
     } else {
         mode = 5;
-        dst = arg0 + 0x2946;
+        dst = ((FormationMenu *)arg0)->obj2946;
     }
     src = Defense_GetPresetFormation(gGameState + 0x1AE, mode);
     for (i = 0; i < 7; i++) {
@@ -2635,7 +2700,7 @@ extern "C" s32 FormationMenu_IsStandard(u8 *arg0) {
 /* Tells which of the two own formations is being changed. */
 s32 FormationMenu_GetFormation(u8 *arg0) {
     s32 ret = 0;
-    s32 r = ListCursor_GetIndex(arg0 + 0x2964);
+    s32 r = ListCursor_GetIndex(((FormationMenu *)arg0)->obj2964);
     switch (r) {
     case 0:
     case 1:

@@ -73,6 +73,24 @@ void *PinchHitterMenu_New(void *arg0) {
     return p;
 }
 
+typedef struct PinchHitterMenu {
+    /* 0000 */ u8 pad0[0x3140];
+    /* 3140 */ u8 obj3140[0x100];
+    /* 3240 */ u8 obj3240[0x1C];
+    /* 325C */ u8 obj325C[0x6C];
+    /* 32C8 */ s32 unk32C8;
+    /* 32CC */ u8 pad32CC[0x4];
+    /* 32D0 */ s32 unk32D0;
+    /* 32D4 */ s32 unk32D4;
+    /* 32D8 */ u8 pad32D8[0x168];
+    /* 3440 */ u8 obj3440[0xE0];
+    /* 3520 */ void *unk3520;
+    /* 3524 */ u8 pad3524[0x4];
+    /* 3528 */ s32 unk3528;
+    /* 352C */ u8 obj352C[0x1C];
+    /* 3548 */ void *unk3548;
+    /* 354C */ void *unk354C;
+} PinchHitterMenu;
 /* Initializes the in-match pinch hitter selection screen object. */
 void *PinchHitterMenu_Create(void *arg0) {
     OffenseSubMenu_Create(arg0);
@@ -100,14 +118,14 @@ void PinchHitterMenu_Init(void) {
 /* Frees the current-batter panel and row widget on the pinch hitter screen. */
 extern "C" void PinchHitterMenu_Release(void *arg0) {
     VObj251F60 *p;
-    p = M2C_FIELD(arg0, VObj251F60 **, 0x3548);
+    p = ((VObj251F60 *)((PinchHitterMenu *)arg0)->unk3548);
     if (p != 0) {
         if (p != 0) {
             p->v08(1);
         }
         M2C_FIELD(arg0, VObj251F60 **, 0x3548) = 0;
     }
-    p = M2C_FIELD(arg0, VObj251F60 **, 0x354C);
+    p = ((VObj251F60 *)((PinchHitterMenu *)arg0)->unk354C);
     if (p != 0) {
         if (p != 0) {
             p->v08(1);
@@ -122,15 +140,15 @@ extern "C" void PinchHitterMenu_Release(void *arg0) {
 /* Moves focus from the top tabs to the bottom visible bench player on the pinch hitter screen. */
 extern "C" void PinchHitterMenu_EnterFromBottom(VObj251F60 *arg0) {
     s32 n;
-    if (M2C_FIELD(arg0, s32 *, 0x32D4) > 0) {
-        n = M2C_FIELD(arg0, s32 *, 0x32D4) - 1;
-        M2C_FIELD(arg0, s32 *, 0x32C8) = 1;
-        M2C_FIELD(arg0, s32 *, 0x32D0) = 7;
-        if (M2C_FIELD(arg0, s32 *, 0x32D0) >= n) {
-            M2C_FIELD(arg0, s32 *, 0x32D0) = n;
+    if (((PinchHitterMenu *)arg0)->unk32D4 > 0) {
+        n = ((PinchHitterMenu *)arg0)->unk32D4 - 1;
+        ((PinchHitterMenu *)arg0)->unk32C8 = 1;
+        ((PinchHitterMenu *)arg0)->unk32D0 = 7;
+        if (((PinchHitterMenu *)arg0)->unk32D0 >= n) {
+            ((PinchHitterMenu *)arg0)->unk32D0 = n;
         }
-        if (OffenseSubMenu_CanScrollDown(arg0) != 0 && M2C_FIELD(arg0, s32 *, 0x32D0) >= 7) {
-            M2C_FIELD(arg0, s32 *, 0x32D0) = 6;
+        if (OffenseSubMenu_CanScrollDown(arg0) != 0 && ((PinchHitterMenu *)arg0)->unk32D0 >= 7) {
+            ((PinchHitterMenu *)arg0)->unk32D0 = 6;
         }
         arg0->vF0();
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
@@ -139,11 +157,11 @@ extern "C" void PinchHitterMenu_EnterFromBottom(VObj251F60 *arg0) {
 
 /* Moves focus from the top tabs to the top visible bench player on the pinch hitter screen. */
 extern "C" void PinchHitterMenu_EnterFromTop(VObj251F60 *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x32D4) > 0) {
-        M2C_FIELD(arg0, s32 *, 0x32C8) = 1;
-        M2C_FIELD(arg0, s32 *, 0x32D0) = 0;
+    if (((PinchHitterMenu *)arg0)->unk32D4 > 0) {
+        ((PinchHitterMenu *)arg0)->unk32C8 = 1;
+        ((PinchHitterMenu *)arg0)->unk32D0 = 0;
         if (OffenseSubMenu_CanScrollUp(arg0) != 0) {
-            M2C_FIELD(arg0, s32 *, 0x32D0) = 1;
+            ((PinchHitterMenu *)arg0)->unk32D0 = 1;
         }
         arg0->vF0();
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
@@ -173,15 +191,15 @@ extern "C" void PinchHitterMenu_BuildParts(void *arg0) {
     OffenseSubMenu_BuildParts(arg0);
     Math_ClearVec4(a);
     Layout_LoadPoint(a, FILE_env_time_offense, tbl[0]);
-    *(void **)(self + 0x3548) = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 5), 0);
-    Pane_SetRoot(*(void **)(self + 0x3548), 0);
-    ((VObj252274 *)*(void **)(self + 0x3548))->v3C(499.0f, 68.0f);
-    Pane_SetPosXY(*(void **)(self + 0x3548), a[0], a[1]);
+    ((PinchHitterMenu *)self)->unk3548 = Screen_CreatePanel((void *)Screen_GetLayer(arg0, 5), 0);
+    Pane_SetRoot(((PinchHitterMenu *)self)->unk3548, 0);
+    ((VObj252274 *)((PinchHitterMenu *)self)->unk3548)->v3C(499.0f, 68.0f);
+    Pane_SetPosXY(((PinchHitterMenu *)self)->unk3548, a[0], a[1]);
     Math_ClearVec4(b);
     Layout_LoadPoint(b, FILE_env_time_offense, tbl[1]);
-    *(void **)(self + 0x354C) = OffenseRow_New((void *)Screen_GetLayer(arg0, 0xC), arg0);
-    Pane_SetRoot(*(void **)(self + 0x354C), 0);
-    Pane_SetPosXY(*(void **)(self + 0x354C), b[0], b[1]);
+    ((PinchHitterMenu *)self)->unk354C = OffenseRow_New((void *)Screen_GetLayer(arg0, 0xC), arg0);
+    Pane_SetRoot(((PinchHitterMenu *)self)->unk354C, 0);
+    Pane_SetPosXY(((PinchHitterMenu *)self)->unk354C, b[0], b[1]);
     Screen_AddPicture(arg0, FILE_env_time_offense, tbl[2], 0xC);
     Screen_AddPicture(arg0, FILE_env_time_offense, tbl[3], 0xC);
 }
@@ -241,19 +259,19 @@ extern "C" void PinchHitterMenu_BuildTopButtons(void *arg0) {
             ((VObj2543C8 *)(self + 0x2B40 + i * 0x100))->v10(0);
         }
     }
-    Screen_AttachNode(self + 0x3140, (void *)Screen_GetLayer(arg0, 0xC));
-    Pane_SetRoot(self + 0x3140, 0);
-    Picture_SetData(self + 0x3140, (void *)PauseLineup_GetButtonPicture(0xA));
-    Pane_SetPosXY(self + 0x3140, pos[5][0], pos[5][1]);
+    Screen_AttachNode(((PinchHitterMenu *)self)->obj3140, (void *)Screen_GetLayer(arg0, 0xC));
+    Pane_SetRoot(((PinchHitterMenu *)self)->obj3140, 0);
+    Picture_SetData(((PinchHitterMenu *)self)->obj3140, (void *)PauseLineup_GetButtonPicture(0xA));
+    Pane_SetPosXY(((PinchHitterMenu *)self)->obj3140, pos[5][0], pos[5][1]);
     if (MatchSub_HasPinchHitter() != 0) {
         OffenseSubMenu_SetResetEnabled(arg0, 1);
     } else {
         OffenseSubMenu_SetResetEnabled(arg0, 0);
     }
-    ListCursor_InitLine(self + 0x325C, 6, 1, 0);
+    ListCursor_InitLine(((PinchHitterMenu *)self)->obj325C, 6, 1, 0);
     if (((*(u32 *)Match_GetRules() >> 6) & 1) == 0) {
-        fn_1_82174(self + 0x325C, 0);
-        ListCursor_DisableEntry(self + 0x325C, 4);
+        fn_1_82174(((PinchHitterMenu *)self)->obj325C, 0);
+        ListCursor_DisableEntry(((PinchHitterMenu *)self)->obj325C, 4);
     }
 }
 #pragma cplusplus reset
@@ -274,14 +292,14 @@ extern "C" void PinchHitterMenu_FillLists(void *arg0) {
     u8 *self = (u8 *)arg0;
     s32 i;
     void *p = Match_GetBattingTeam(arg0);
-    OffenseSubMenu_FillRow(arg0, *(s32 *)(self + 0x354C), fn_1_7DAA8(p));
-    ((VObj252698 *)(self + 0x352C))->v1C(0);
-    *(s32 *)(self + 0x32D4) = MatchSub_GetBenchCount();
-    for (i = 0; !(i >= *(s32 *)(self + 0x32D4)); i++) {
+    OffenseSubMenu_FillRow(arg0, *(s32 *)((u8 *)&((PinchHitterMenu *)self)->unk354C), fn_1_7DAA8(p));
+    ((VObj252698 *)(((PinchHitterMenu *)self)->obj352C))->v1C(0);
+    ((PinchHitterMenu *)self)->unk32D4 = MatchSub_GetBenchCount();
+    for (i = 0; !(i >= ((PinchHitterMenu *)self)->unk32D4); i++) {
         u8 b = MatchSub_GetBenchRow(i);
         OffenseSubMenu_FillRow(arg0, ((VObj252698 *)(self + 0x352C))->v14(i), b);
     }
-    ScrollBar_SetCount(*(void **)(self + 0x3520), *(s32 *)(self + 0x32D4));
+    ScrollBar_SetCount(((PinchHitterMenu *)self)->unk3520, ((PinchHitterMenu *)self)->unk32D4);
 }
 #pragma cplusplus reset
 
@@ -291,9 +309,9 @@ void ListCursor_SetIndex(void *, s32);
 /* Undoes a pending pinch-hitter substitution and resets the bench scroll position. */
 extern "C" void PinchHitterMenu_ResetChanges(VObj251F60 *arg0) {
     MatchSub_UndoPinchHitter(arg0);
-    if (M2C_FIELD(arg0, s32 *, 0x3528) > 0) {
-        M2C_FIELD(arg0, s32 *, 0x3528) = 0;
-        Pane_SetY((u8 *)arg0 + 0x3440, 0.0f);
+    if (((PinchHitterMenu *)arg0)->unk3528 > 0) {
+        ((PinchHitterMenu *)arg0)->unk3528 = 0;
+        Pane_SetY(((PinchHitterMenu *)arg0)->obj3440, 0.0f);
     }
     OffenseSubMenu_SetResetEnabled(arg0, 0);
     arg0->vEC();
@@ -314,26 +332,26 @@ extern "C" void PinchHitterMenu_DrawCursor(void *arg0) {
     f32 b[4] __attribute__((aligned(16)));
     s32 i;
     Math_ClearVec4(pos);
-    ((VObj252698 *)(self + 0x3240))->v1C(0);
-    for (i = 0; i < M2C_FIELD(self, s32 *, 0x32D4); i++) {
-        ((VObj2527D4 *)((VObj252698 *)(self + 0x352C))->v14(i))->v40(0);
+    ((VObj252698 *)(((PinchHitterMenu *)self)->obj3240))->v1C(0);
+    for (i = 0; i < ((PinchHitterMenu *)self)->unk32D4; i++) {
+        ((VObj2527D4 *)((VObj252698 *)(((PinchHitterMenu *)self)->obj352C))->v14(i))->v40(0);
     }
-    if (M2C_FIELD(self, s32 *, 0x32C8) == 0) {
-        VObj2543C8 *cursor = (VObj2543C8 *)((VObj252698 *)(self + 0x3240))->v14(0);
+    if (((PinchHitterMenu *)self)->unk32C8 == 0) {
+        VObj2543C8 *cursor = (VObj2543C8 *)((VObj252698 *)(((PinchHitterMenu *)self)->obj3240))->v14(0);
         cursor->v10(1);
         CursorFrame_SetSize(cursor, 62.0f, 45.0f);
-        Pane_GetWorldPos(a, self + 0x2B40 + ListCursor_GetIndex(self + 0x325C) * 0x100);
+        Pane_GetWorldPos(a, self + 0x2B40 + ListCursor_GetIndex(((PinchHitterMenu *)self)->obj325C) * 0x100);
         Math_CopyVec4_F118(pos, a);
         Pane_SetPosXY(cursor, pos[0], pos[1]);
-    } else if (M2C_FIELD(self, s32 *, 0x32C8) == 1) {
-        VObj2527D4 *row = (VObj2527D4 *)((VObj252698 *)(self + 0x352C))->v14(M2C_FIELD(self, s32 *, 0x3528) + M2C_FIELD(self, s32 *, 0x32D0));
+    } else if (((PinchHitterMenu *)self)->unk32C8 == 1) {
+        VObj2527D4 *row = (VObj2527D4 *)((VObj252698 *)(((PinchHitterMenu *)self)->obj352C))->v14(((PinchHitterMenu *)self)->unk3528 + ((PinchHitterMenu *)self)->unk32D0);
         row->v40(1);
         Pane_GetWorldPos(b, row);
         Math_CopyVec4_F118(pos, b);
-        ((VObj2543C8 *)((VObj252698 *)(self + 0x3240))->v14(2))->v10(1);
-        CursorFrame_SetSizeKind((void *)((VObj252698 *)(self + 0x3240))->v14(2), 4);
-        CursorFrame_SetSize((void *)((VObj252698 *)(self + 0x3240))->v14(2), 120.0f, 28.0f);
-        Pane_SetPosXY((void *)((VObj252698 *)(self + 0x3240))->v14(2), pos[0], pos[1]);
+        ((VObj2543C8 *)((VObj252698 *)(((PinchHitterMenu *)self)->obj3240))->v14(2))->v10(1);
+        CursorFrame_SetSizeKind((void *)((VObj252698 *)(((PinchHitterMenu *)self)->obj3240))->v14(2), 4);
+        CursorFrame_SetSize((void *)((VObj252698 *)(((PinchHitterMenu *)self)->obj3240))->v14(2), 120.0f, 28.0f);
+        Pane_SetPosXY((void *)((VObj252698 *)(((PinchHitterMenu *)self)->obj3240))->v14(2), pos[0], pos[1]);
     }
 }
 #pragma cplusplus reset
@@ -343,19 +361,19 @@ extern "C" void PinchHitterMenu_DrawCursor(void *arg0) {
 #pragma cplusplus on
 /* Moves the cursor up through the pinch-hit bench list or back to the top tabs. */
 extern "C" void PinchHitterMenu_MoveUp(VObj251F60 *arg0) {
-    s32 old = M2C_FIELD(arg0, s32 *, 0x32D0);
-    if (OffenseSubMenu_CanScrollUp(arg0) != 0 && M2C_FIELD(arg0, s32 *, 0x32D0) == 1) {
+    s32 old = ((PinchHitterMenu *)arg0)->unk32D0;
+    if (OffenseSubMenu_CanScrollUp(arg0) != 0 && ((PinchHitterMenu *)arg0)->unk32D0 == 1) {
         OffenseSubMenu_ScrollUp(arg0);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
         return;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x32D0) > 0) {
-        M2C_FIELD(arg0, s32 *, 0x32D0) = M2C_FIELD(arg0, s32 *, 0x32D0) - 1;
+    if (((PinchHitterMenu *)arg0)->unk32D0 > 0) {
+        ((PinchHitterMenu *)arg0)->unk32D0 = ((PinchHitterMenu *)arg0)->unk32D0 - 1;
     } else {
-        M2C_FIELD(arg0, s32 *, 0x32C8) = 0;
-        ListCursor_SetIndex((u8 *)arg0 + 0x325C, 0);
+        ((PinchHitterMenu *)arg0)->unk32C8 = 0;
+        ListCursor_SetIndex(((PinchHitterMenu *)arg0)->obj325C, 0);
     }
-    if (old != M2C_FIELD(arg0, s32 *, 0x32D0) || M2C_FIELD(arg0, s32 *, 0x32C8) == 0) {
+    if (old != ((PinchHitterMenu *)arg0)->unk32D0 || ((PinchHitterMenu *)arg0)->unk32C8 == 0) {
         arg0->vF0();
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     }
@@ -363,19 +381,19 @@ extern "C" void PinchHitterMenu_MoveUp(VObj251F60 *arg0) {
 
 /* Moves the cursor down through the pinch-hit bench list or wraps to the top tabs. */
 extern "C" void PinchHitterMenu_MoveDown(VObj251F60 *arg0) {
-    s32 old = M2C_FIELD(arg0, s32 *, 0x32D0);
-    if (OffenseSubMenu_CanScrollDown(arg0) != 0 && M2C_FIELD(arg0, s32 *, 0x32D0) == 6) {
+    s32 old = ((PinchHitterMenu *)arg0)->unk32D0;
+    if (OffenseSubMenu_CanScrollDown(arg0) != 0 && ((PinchHitterMenu *)arg0)->unk32D0 == 6) {
         OffenseSubMenu_ScrollDown(arg0);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
         return;
     }
-    if (M2C_FIELD(arg0, s32 *, 0x32D0) + M2C_FIELD(arg0, s32 *, 0x3528) < M2C_FIELD(arg0, s32 *, 0x32D4) - 1) {
-        M2C_FIELD(arg0, s32 *, 0x32D0) = M2C_FIELD(arg0, s32 *, 0x32D0) + 1;
+    if (((PinchHitterMenu *)arg0)->unk32D0 + ((PinchHitterMenu *)arg0)->unk3528 < ((PinchHitterMenu *)arg0)->unk32D4 - 1) {
+        ((PinchHitterMenu *)arg0)->unk32D0 = ((PinchHitterMenu *)arg0)->unk32D0 + 1;
     } else {
-        M2C_FIELD(arg0, s32 *, 0x32C8) = 0;
-        ListCursor_SetIndex((u8 *)arg0 + 0x325C, 0);
+        ((PinchHitterMenu *)arg0)->unk32C8 = 0;
+        ListCursor_SetIndex(((PinchHitterMenu *)arg0)->obj325C, 0);
     }
-    if (old != M2C_FIELD(arg0, s32 *, 0x32D0) || M2C_FIELD(arg0, s32 *, 0x32C8) == 0) {
+    if (old != ((PinchHitterMenu *)arg0)->unk32D0 || ((PinchHitterMenu *)arg0)->unk32C8 == 0) {
         arg0->vF0();
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     }
@@ -391,8 +409,8 @@ extern "C" void PinchHitterMenu_PressAccept(VObj251F60 *arg0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
         arg0->vEC();
         OffenseSubMenu_SetResetEnabled(arg0, 1);
-        M2C_FIELD(arg0, s32 *, 0x32C8) = 0;
-        ListCursor_SetIndex((u8 *)arg0 + 0x325C, 0);
+        ((PinchHitterMenu *)arg0)->unk32C8 = 0;
+        ListCursor_SetIndex(((PinchHitterMenu *)arg0)->obj325C, 0);
     } else {
         Sound_PlayEffect(Engine_GetSound(), 0x1003);
         return;
@@ -405,8 +423,8 @@ extern "C" void PinchHitterMenu_PressAccept(VObj251F60 *arg0) {
 /* Cancels out of the bench list back to the top tabs on the pinch hitter screen. */
 extern "C" void PinchHitterMenu_PressCancel(VObj251F60 *arg0) {
     Sound_PlayEffect(Engine_GetSound(), 0x1002);
-    M2C_FIELD(arg0, s32 *, 0x32C8) = 0;
-    ListCursor_SetIndex((u8 *)arg0 + 0x325C, 0);
+    ((PinchHitterMenu *)arg0)->unk32C8 = 0;
+    ListCursor_SetIndex(((PinchHitterMenu *)arg0)->obj325C, 0);
     arg0->vF0();
 }
 
@@ -416,7 +434,7 @@ extern "C" void MatchSub_ApplyPinchHitter(u8);
 /* Checks eligibility and substitutes the highlighted bench player as pinch hitter. */
 extern "C" s32 PinchHitterMenu_TrySub(VObj251F60 *arg0) {
     void *p = Match_GetBattingTeam(arg0);
-    u8 b = MatchSub_GetBenchRow(M2C_FIELD(arg0, s32 *, 0x32D0) + M2C_FIELD(arg0, s32 *, 0x3528));
+    u8 b = MatchSub_GetBenchRow(((PinchHitterMenu *)arg0)->unk32D0 + ((PinchHitterMenu *)arg0)->unk3528);
     if (arg0->v120(fn_1_7DAA8(p), b) != 0) {
         MatchSub_ApplyPinchHitter(b);
         return 1;
@@ -444,7 +462,7 @@ void PinchHitterMenu_PrepareSheet(void *arg0) {
     void *p;
     u8 c;
     p = Match_GetBattingTeam(arg0);
-    p = Match_GetRowPlayer(p, MatchSub_GetBenchRow(M2C_FIELD(arg0, s32 *, 0x32D0) + M2C_FIELD(arg0, s32 *, 0x3528)));
+    p = Match_GetRowPlayer(p, MatchSub_GetBenchRow(((PinchHitterMenu *)arg0)->unk32D0 + ((PinchHitterMenu *)arg0)->unk3528));
     c = 0;
     if (Match_GetGameMode() == 1) {
         c = Contract_GetYearsWithTeam((void *)(*(u16 *)p));

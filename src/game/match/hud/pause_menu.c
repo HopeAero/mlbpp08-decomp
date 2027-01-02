@@ -40,15 +40,37 @@ typedef struct PauseMenu {
     /* 038 */ void *layerGroup38;
     /* 03C */ s32 unk3C;
     /* 040 */ u8 unk40;
-    u8 pad41[0x107];
+    /* 0041 */ u8 pad41[0x3];
+    /* 0044 */ u8 obj44[0xC];
+    /* 0050 */ u16 unk50;
+    /* 0052 */ u16 unk52;
+    /* 0054 */ f32 unk54;
+    /* 0058 */ f32 unk58;
+    /* 005C */ f32 unk5C;
+    /* 0060 */ f32 unk60;
+    /* 0064 */ f32 unk64;
+    /* 0068 */ f32 unk68;
+    /* 006C */ f32 unk6C;
+    /* 0070 */ u8 obj70[0x6C];
+    /* 00DC */ u8 objDC[0x6C];
     /* 148 */ void *layerGroup;
-    u8 pad14C[0x114];
+    /* 014C */ s32 unk14C;
+    /* 0150 */ s32 unk150;
+    /* 0154 */ u8 pad154[0xC];
+    /* 0160 */ u8 obj160[0x100];
     /* 260 */ void *unk260;
-    u8 pad264[0x10C];
+    /* 0264 */ s32 unk264;
+    /* 0268 */ u8 pad268[0x8];
+    /* 0270 */ u8 obj270[0x100];
     /* 370 */ void *unk370;
-    u8 pad374[0xF8];
+    /* 0374 */ void *unk374;
+    /* 0378 */ u8 pad378[0x8];
+    /* 0380 */ u8 obj380[0xE0];
+    /* 0460 */ s32 unk460;
+    /* 0464 */ s32 unk464;
+    /* 0468 */ s32 unk468;
     /* 46C */ void *cursorFrame;
-    u8 pad470[0x4];
+    /* 0470 */ void *unk470;
     /* 474 */ s32 unk474;
     u8 pad478[0x8];
 } PauseMenu;
@@ -176,38 +198,38 @@ void* PauseMenu_Create(void* self_, int arg1_) {
     s32 arg1 = (s32)arg1_;
     UpdateTask_Create(self);
     *(void **)self = lbl_1_data_13EE0;
-    *(s32 *)(self + 0x38) = arg1;
-    *(s32 *)(self + 0x3c) = 0xd;
-    *(u8 *)(self + 0x40) = 0;
-    StepState_Create(self + 0x44);
-    *(s16 *)(self + 0x50) = 0;
-    *(s16 *)(self + 0x52) = 0;
-    *(f32 *)(self + 0x54) = 0.0f;
-    *(f32 *)(self + 0x58) = 0.0f;
-    *(f32 *)(self + 0x5c) = 0.0f;
-    *(f32 *)(self + 0x60) = 0.0f;
-    *(f32 *)(self + 0x64) = 0.0f;
-    *(f32 *)(self + 0x68) = 0.0f;
-    *(f32 *)(self + 0x6c) = 0.0f;
-    ListCursor_Create(self + 0x70);
-    ListCursor_Create(self + 0xdc);
-    *(s32 *)(self + 0x148) = 0;
-    *(s32 *)(self + 0x14c) = 0;
-    *(s32 *)(self + 0x150) = 0;
-    Picture_Create(self + 0x160);
-    *(s32 *)(self + 0x260) = 0;
-    *(s32 *)(self + 0x264) = 0;
-    Picture_Create(self + 0x270);
-    *(s32 *)(self + 0x370) = 0;
-    *(s32 *)(self + 0x374) = 0;
-    Pane_Create(self + 0x380);
-    *(s32 *)(self + 0x46c) = 0;
-    *(s32 *)(self + 0x470) = 0;
-    *(s32 *)(self + 0x474) = 0x1a3;
+    *(s32 *)((u8 *)&((PauseMenu *)self)->layerGroup38) = arg1;
+    ((PauseMenu *)self)->unk3C = 0xd;
+    ((PauseMenu *)self)->unk40 = 0;
+    StepState_Create(((PauseMenu *)self)->obj44);
+    *(s16 *)((u8 *)&((PauseMenu *)self)->unk50) = 0;
+    *(s16 *)((u8 *)&((PauseMenu *)self)->unk52) = 0;
+    ((PauseMenu *)self)->unk54 = 0.0f;
+    ((PauseMenu *)self)->unk58 = 0.0f;
+    ((PauseMenu *)self)->unk5C = 0.0f;
+    ((PauseMenu *)self)->unk60 = 0.0f;
+    ((PauseMenu *)self)->unk64 = 0.0f;
+    ((PauseMenu *)self)->unk68 = 0.0f;
+    ((PauseMenu *)self)->unk6C = 0.0f;
+    ListCursor_Create(((PauseMenu *)self)->obj70);
+    ListCursor_Create(((PauseMenu *)self)->objDC);
+    *(s32 *)((u8 *)&((PauseMenu *)self)->layerGroup) = 0;
+    ((PauseMenu *)self)->unk14C = 0;
+    ((PauseMenu *)self)->unk150 = 0;
+    Picture_Create(((PauseMenu *)self)->obj160);
+    *(s32 *)((u8 *)&((PauseMenu *)self)->unk260) = 0;
+    ((PauseMenu *)self)->unk264 = 0;
+    Picture_Create(((PauseMenu *)self)->obj270);
+    *(s32 *)((u8 *)&((PauseMenu *)self)->unk370) = 0;
+    *(s32 *)((u8 *)&((PauseMenu *)self)->unk374) = 0;
+    Pane_Create(((PauseMenu *)self)->obj380);
+    *(s32 *)((u8 *)&((PauseMenu *)self)->cursorFrame) = 0;
+    *(s32 *)((u8 *)&((PauseMenu *)self)->unk470) = 0;
+    ((PauseMenu *)self)->unk474 = 0x1a3;
     ((void (*)())fn_1_7B498)();
-    *(s32 *)(self + 0x460) = 0;
-    *(s32 *)(self + 0x464) = 0;
-    *(s32 *)(self + 0x468) = 0;
+    ((PauseMenu *)self)->unk460 = 0;
+    ((PauseMenu *)self)->unk464 = 0;
+    ((PauseMenu *)self)->unk468 = 0;
     StepState_Set(self + 0x44, 1);
     ((void (*)(s32))Match_SetMenuSide)(gMatch->unk22 - 1);
     ((void (*)(u8))Match_SetPausePad)(Match_GetMenuSide());
@@ -218,52 +240,52 @@ void* PauseMenu_Create(void* self_, int arg1_) {
     switch (((s32 (*)())Match_GetGameMode)()) {
     case 0:
         if (Input_GetControllerType(0) == 0) {
-            *(s32 *)(self + 0x3c) = 3;
+            ((PauseMenu *)self)->unk3C = 3;
             PauseMenu_BuildRemote(self);
         } else if (gGameState[0xe] == 2) {
-            *(s32 *)(self + 0x3c) = 2;
+            ((PauseMenu *)self)->unk3C = 2;
             PauseMenu_BuildWatched(self);
         } else if ((*(u32 *)(gGameState + 0x14c) >> 6) & 1) {
-            *(s32 *)(self + 0x3c) = 1;
+            ((PauseMenu *)self)->unk3C = 1;
             PauseMenu_BuildStamina(self);
         } else {
-            *(s32 *)(self + 0x3c) = 0;
+            ((PauseMenu *)self)->unk3C = 0;
             PauseMenu_BuildExhibition(self);
         }
         break;
     case 1:
-        *(s32 *)(self + 0x3c) = 4;
+        ((PauseMenu *)self)->unk3C = 4;
         PauseMenu_BuildSeason(self);
         break;
     case 2:
         if (gGameState[0xe] == 2) {
-            *(s32 *)(self + 0x3c) = 6;
+            ((PauseMenu *)self)->unk3C = 6;
             PauseMenu_BuildWatchedLeague(self);
         } else {
-            *(s32 *)(self + 0x3c) = 5;
+            ((PauseMenu *)self)->unk3C = 5;
             PauseMenu_BuildLeague(self);
         }
         break;
     case 3:
-        *(s32 *)(self + 0x3c) = 0xb;
+        ((PauseMenu *)self)->unk3C = 0xb;
         PauseMenu_BuildPractice(self);
         break;
     case 8:
-        *(s32 *)(self + 0x3c) = 0xa;
+        ((PauseMenu *)self)->unk3C = 0xa;
         PauseMenu_BuildHomeRun(self);
         break;
     case 4:
         if (((s32 (*)())SuccessMatch_IsSpecialKind)() != 0) {
-            *(s32 *)(self + 0x3c) = 9;
+            ((PauseMenu *)self)->unk3C = 9;
         } else if (((u32 (*)())fn_1_1CBA60)() == 1 || ((u32 (*)())fn_1_1CBA58)() == 1) {
-            *(s32 *)(self + 0x3c) = 7;
+            ((PauseMenu *)self)->unk3C = 7;
         } else if (((s32 (*)())fn_1_1CBA60)() == 0 && ((s32 (*)())fn_1_1CBA58)() == 0) {
-            *(s32 *)(self + 0x3c) = 8;
+            ((PauseMenu *)self)->unk3C = 8;
         }
         PauseMenu_BuildSuccess(self);
         break;
     case 0xb:
-        *(s32 *)(self + 0x3c) = 0xc;
+        ((PauseMenu *)self)->unk3C = 0xc;
         PauseMenu_BuildLife(self);
         break;
     }
@@ -283,45 +305,45 @@ extern "C" void *PauseMenu_Destroy(void *arg0, s32 arg1) {
     s32 i;
     u8 *self = (u8 *)arg0;
     if (arg0 != 0) {
-        DtorC9A9C *obj = *(DtorC9A9C **)(self + 0x148);
+        DtorC9A9C *obj = ((DtorC9A9C *)((PauseMenu *)self)->layerGroup);
         *(void **)self = lbl_1_data_13EE0;
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x148) = 0;
+            ((PauseMenu *)self)->layerGroup = 0;
         }
-        obj = *(DtorC9A9C **)(self + 0x14C);
+        obj = *(DtorC9A9C **)((u8 *)&((PauseMenu *)self)->unk14C);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x14C) = 0;
+            *(void **)((u8 *)&((PauseMenu *)self)->unk14C) = 0;
         }
-        obj = *(DtorC9A9C **)(self + 0x150);
+        obj = *(DtorC9A9C **)((u8 *)&((PauseMenu *)self)->unk150);
         if (obj != 0) {
             if (obj != 0) {
                 if (obj != 0) obj->vf08(1);
-                *(void **)(self + 0x150) = 0;
+                *(void **)((u8 *)&((PauseMenu *)self)->unk150) = 0;
             }
         }
-        obj = *(DtorC9A9C **)(self + 0x260);
+        obj = ((DtorC9A9C *)((PauseMenu *)self)->unk260);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x260) = 0;
+            ((PauseMenu *)self)->unk260 = 0;
         }
-        obj = *(DtorC9A9C **)(self + 0x264);
+        obj = *(DtorC9A9C **)((u8 *)&((PauseMenu *)self)->unk264);
         if (obj != 0) {
             if (obj != 0) {
                 if (obj != 0) obj->vf08(1);
-                *(void **)(self + 0x264) = 0;
+                *(void **)((u8 *)&((PauseMenu *)self)->unk264) = 0;
             }
         }
-        obj = *(DtorC9A9C **)(self + 0x370);
+        obj = ((DtorC9A9C *)((PauseMenu *)self)->unk370);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x370) = 0;
+            ((PauseMenu *)self)->unk370 = 0;
         }
-        obj = *(DtorC9A9C **)(self + 0x374);
+        obj = ((DtorC9A9C *)((PauseMenu *)self)->unk374);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x374) = 0;
+            ((PauseMenu *)self)->unk374 = 0;
         }
         for (i = 0, off = 0; i < 3; i++, off += 4) {
             DtorC9A9C *q = *(DtorC9A9C **)(self + off + 0x460);
@@ -330,22 +352,22 @@ extern "C" void *PauseMenu_Destroy(void *arg0, s32 arg1) {
                 *(void **)(self + off + 0x460) = 0;
             }
         }
-        obj = *(DtorC9A9C **)(self + 0x46C);
+        obj = ((DtorC9A9C *)((PauseMenu *)self)->cursorFrame);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x46C) = 0;
+            ((PauseMenu *)self)->cursorFrame = 0;
         }
-        obj = *(DtorC9A9C **)(self + 0x470);
+        obj = ((DtorC9A9C *)((PauseMenu *)self)->unk470);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x470) = 0;
+            ((PauseMenu *)self)->unk470 = 0;
         }
-        Pane_Destroy(self + 0x380, -1);
-        Picture_Destroy(self + 0x270, -1);
-        Picture_Destroy(self + 0x160, -1);
-        ListCursor_Destroy(self + 0xDC, -1);
-        ListCursor_Destroy(self + 0x70, -1);
-        StepState_Destroy(self + 0x44, -1);
+        Pane_Destroy(((PauseMenu *)self)->obj380, -1);
+        Picture_Destroy(((PauseMenu *)self)->obj270, -1);
+        Picture_Destroy(((PauseMenu *)self)->obj160, -1);
+        ListCursor_Destroy(((PauseMenu *)self)->objDC, -1);
+        ListCursor_Destroy(((PauseMenu *)self)->obj70, -1);
+        StepState_Destroy(((PauseMenu *)self)->obj44, -1);
         UpdateTask_Destroy(self, 0);
         if (arg1 > 0) Memory_Delete(self);
     }
@@ -388,7 +410,7 @@ s32 gPauseMenuOptions[13][2][12] = {
 
 /* Runs the present step of the menu of the pause. */
 void PauseMenu_Update(u8 *arg0) {
-    switch (fn_1_8B374(arg0 + 0x44)) {
+    switch (fn_1_8B374(((PauseMenu *)arg0)->obj44)) {
     case 0: PauseMenu_WaitHidden(arg0); break;
     case 1: PauseMenu_UpdateChoice(arg0); break;
     case 2: PauseMenu_WaitQuestionOpen(arg0); break;
@@ -406,8 +428,8 @@ void PauseMenu_Update(u8 *arg0) {
 /* Keeps the menu of the pause hidden while the numbers of the player are in sight. */
 extern "C" void PauseMenu_WaitHidden(u8 *arg0) {
     if (gMatch->unk25 == 0) {
-        (*(VObjArg **)(arg0 + 0x148))->vf10(1);
-        StepState_Set(arg0 + 0x44, 1);
+        (((VObjArg *)((PauseMenu *)arg0)->layerGroup))->vf10(1);
+        StepState_Set(((PauseMenu *)arg0)->obj44, 1);
     }
 }
 #pragma cplusplus reset
@@ -433,141 +455,141 @@ struct V2C6B40 { virtual void vf08(); virtual void vf0C(); virtual void vf10(); 
 void PauseMenu_UpdateChoice(void * self_) {
     u8 * self = (u8 *)self_;
     if (gMatch->unk25) {
-        (*(V1C6B40 **)(self + 0x148))->vf10(0);
-        StepState_Set(self + 0x44, 0);
+        (((V1C6B40 *)((PauseMenu *)self)->layerGroup))->vf10(0);
+        StepState_Set(((PauseMenu *)self)->obj44, 0);
         return;
     }
     s32 mode;
     s32 team;
     team = Match_GetPausePad();
     if (((s32 (*)(s32))Input_IsUpPressed)(team)) {
-        if (((s32 (*)(void *))ListCursor_MoveUp)(self + 0x70)) Sound_PlayEffect(Engine_GetSound(), 0x1000);
+        if (((s32 (*)(void *))ListCursor_MoveUp)(((PauseMenu *)self)->obj70)) Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (((s32 (*)(s32))Input_IsDownPressed)(team)) {
-        if (((s32 (*)(void *))ListCursor_MoveDown)(self + 0x70)) Sound_PlayEffect(Engine_GetSound(), 0x1000);
+        if (((s32 (*)(void *))ListCursor_MoveDown)(((PauseMenu *)self)->obj70)) Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (((s32 (*)(s32))Input_IsRightPressed)(team)) {
-        if (((s32 (*)(void *))ListCursor_MoveRight)(self + 0x70)) Sound_PlayEffect(Engine_GetSound(), 0x1000);
+        if (((s32 (*)(void *))ListCursor_MoveRight)(((PauseMenu *)self)->obj70)) Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (((s32 (*)(s32))Input_IsLeftPressed)(team)) {
-        if (((s32 (*)(void *))ListCursor_MoveLeft)(self + 0x70)) Sound_PlayEffect(Engine_GetSound(), 0x1000);
+        if (((s32 (*)(void *))ListCursor_MoveLeft)(((PauseMenu *)self)->obj70)) Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (((s32 (*)(s32))Input_IsCancelPressed)(team) || (!((s32 (*)(s32))Input_GetControllerType)(team) && ((V2C6B40 *(*)(void *, s32))PadManager_GetRemote)(((void *(*)(void))Engine_GetPad)(), team)->vf18(5)) || (((s32 (*)(s32))Input_GetControllerType)(team) && ((s32 (*)(s32))Input_IsFinishPressed)(team))) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
         gMatch->pauseChoice = 0;
-        StepState_Set(self + 0x44, 9);
+        StepState_Set(((PauseMenu *)self)->obj44, 9);
     } else if (((s32 (*)(s32))Input_IsAcceptPressed)(team)) {
-        mode = *(s32 *)(self + 0x3c);
-        switch (gPauseMenuOptions[mode][PauseMenu_IsFieldingSide(self)][ListCursor_GetIndex(self + 0x70)]) {
+        mode = ((PauseMenu *)self)->unk3C;
+        switch (gPauseMenuOptions[mode][PauseMenu_IsFieldingSide(self)][ListCursor_GetIndex(((PauseMenu *)self)->obj70)]) {
         case 1:
         case 18:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             gMatch->pauseChoice = 0;
-            *(s32 *)(self + 0x474) = 0x1a3;
-            StepState_Set(self + 0x44, 9);
+            ((PauseMenu *)self)->unk474 = 0x1a3;
+            StepState_Set(((PauseMenu *)self)->obj44, 9);
             break;
         case 20:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             gMatch->pauseChoice = 2;
-            *(s32 *)(self + 0x474) = 0x1a3;
-            StepState_Set(self + 0x44, 9);
+            ((PauseMenu *)self)->unk474 = 0x1a3;
+            StepState_Set(((PauseMenu *)self)->obj44, 9);
             break;
         case 2:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             gMatch->pauseChoice = 2;
-            *(s32 *)(self + 0x474) = 0x1a3;
-            StepState_Set(self + 0x44, 9);
+            ((PauseMenu *)self)->unk474 = 0x1a3;
+            StepState_Set(((PauseMenu *)self)->obj44, 9);
             break;
         case 21:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
-            Window_StartOpening(*(void **)(self + 0x260));
-            *(s32 *)(self + 0x474) = 0x1a3;
-            StepState_Set(self + 0x44, 2);
+            Window_StartOpening(((PauseMenu *)self)->unk260);
+            ((PauseMenu *)self)->unk474 = 0x1a3;
+            StepState_Set(((PauseMenu *)self)->obj44, 2);
             break;
         case 15:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
-            Window_StartOpening(*(void **)(self + 0x370));
-            *(s32 *)(self + 0x474) = 0x1a3;
-            StepState_Set(self + 0x44, 5);
+            Window_StartOpening(((PauseMenu *)self)->unk370);
+            ((PauseMenu *)self)->unk474 = 0x1a3;
+            StepState_Set(((PauseMenu *)self)->obj44, 5);
             break;
         case 3:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             gMatch->pauseChoice = 5;
-            *(s32 *)(self + 0x474) = 0x18;
-            StepState_Set(self + 0x44, 8);
+            ((PauseMenu *)self)->unk474 = 0x18;
+            StepState_Set(((PauseMenu *)self)->obj44, 8);
             break;
         case 4:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             gMatch->pauseChoice = 5;
-            *(s32 *)(self + 0x474) = 0x1a3;
-            StepState_Set(self + 0x44, 8);
+            ((PauseMenu *)self)->unk474 = 0x1a3;
+            StepState_Set(((PauseMenu *)self)->obj44, 8);
             break;
         case 5:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             gMatch->pauseChoice = 5;
-            *(s32 *)(self + 0x474) = 0x19;
-            StepState_Set(self + 0x44, 8);
+            ((PauseMenu *)self)->unk474 = 0x19;
+            StepState_Set(((PauseMenu *)self)->obj44, 8);
             break;
         case 6:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             gMatch->pauseChoice = 5;
-            *(s32 *)(self + 0x474) = 0x1a;
-            StepState_Set(self + 0x44, 8);
+            ((PauseMenu *)self)->unk474 = 0x1a;
+            StepState_Set(((PauseMenu *)self)->obj44, 8);
             break;
         case 7:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             gMatch->pauseChoice = 5;
-            *(s32 *)(self + 0x474) = 0x15;
-            StepState_Set(self + 0x44, 8);
+            ((PauseMenu *)self)->unk474 = 0x15;
+            StepState_Set(((PauseMenu *)self)->obj44, 8);
             break;
         case 8:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             gMatch->pauseChoice = 5;
-            *(s32 *)(self + 0x474) = 0x16;
-            StepState_Set(self + 0x44, 8);
+            ((PauseMenu *)self)->unk474 = 0x16;
+            StepState_Set(((PauseMenu *)self)->obj44, 8);
             break;
         case 9:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             gMatch->pauseChoice = 5;
-            *(s32 *)(self + 0x474) = 0x17;
-            StepState_Set(self + 0x44, 8);
+            ((PauseMenu *)self)->unk474 = 0x17;
+            StepState_Set(((PauseMenu *)self)->obj44, 8);
             break;
         case 23:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             gMatch->pauseChoice = 5;
-            *(s32 *)(self + 0x474) = 0x1b;
-            StepState_Set(self + 0x44, 8);
+            ((PauseMenu *)self)->unk474 = 0x1b;
+            StepState_Set(((PauseMenu *)self)->obj44, 8);
             break;
         case 10:
         case 11:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             gMatch->pauseChoice = 5;
             if (!Input_GetControllerType(0)) {
-                *(s32 *)(self + 0x474) = 0x29;
+                ((PauseMenu *)self)->unk474 = 0x29;
             } else {
-                *(s32 *)(self + 0x474) = 0x27;
+                ((PauseMenu *)self)->unk474 = 0x27;
             }
-            StepState_Set(self + 0x44, 8);
+            StepState_Set(((PauseMenu *)self)->obj44, 8);
             break;
         case 12:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             gMatch->pauseChoice = 5;
-            *(s32 *)(self + 0x474) = 0x26;
-            StepState_Set(self + 0x44, 8);
+            ((PauseMenu *)self)->unk474 = 0x26;
+            StepState_Set(((PauseMenu *)self)->obj44, 8);
             break;
         case 13:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             gMatch->pauseChoice = 5;
-            *(s32 *)(self + 0x474) = 0x2c;
-            StepState_Set(self + 0x44, 8);
+            ((PauseMenu *)self)->unk474 = 0x2c;
+            StepState_Set(((PauseMenu *)self)->obj44, 8);
             break;
         case 14:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             gMatch->pauseChoice = 5;
-            *(s32 *)(self + 0x474) = 0x4d;
-            StepState_Set(self + 0x44, 8);
+            ((PauseMenu *)self)->unk474 = 0x4d;
+            StepState_Set(((PauseMenu *)self)->obj44, 8);
             break;
         case 16:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             gMatch->pauseChoice = 5;
-            *(s32 *)(self + 0x474) = 0x1a3;
-            StepState_Set(self + 0x44, 8);
+            ((PauseMenu *)self)->unk474 = 0x1a3;
+            StepState_Set(((PauseMenu *)self)->obj44, 8);
             break;
         case 17:
             if (Replay_Get()) {
@@ -576,8 +598,8 @@ void PauseMenu_UpdateChoice(void * self_) {
                     s32 k = 4;
                     if (team == 0) k = 3;
                     gMatch->pauseChoice = k;
-                    *(s32 *)(self + 0x474) = 0x1a3;
-                    StepState_Set(self + 0x44, 8);
+                    ((PauseMenu *)self)->unk474 = 0x1a3;
+                    StepState_Set(((PauseMenu *)self)->obj44, 8);
                 } else {
                     Sound_PlayEffect(Engine_GetSound(), 0x1003);
                 }
@@ -589,20 +611,20 @@ void PauseMenu_UpdateChoice(void * self_) {
             if (mode == 0xa) ((void (*)(void))HomeRunMode_Restart)();
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             gMatch->pauseChoice = 5;
-            *(s32 *)(self + 0x474) = 0x1a3;
-            StepState_Set(self + 0x44, 8);
+            ((PauseMenu *)self)->unk474 = 0x1a3;
+            StepState_Set(((PauseMenu *)self)->obj44, 8);
             break;
         case 22:
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             gMatch->pauseChoice = 5;
-            *(s32 *)(self + 0x474) = 0x1a3;
-            StepState_Set(self + 0x44, 8);
+            ((PauseMenu *)self)->unk474 = 0x1a3;
+            StepState_Set(((PauseMenu *)self)->obj44, 8);
             break;
         }
     }
-    s32 v = ListCursor_GetColumn(self + 0x70);
-    Pane_SetX(*(void **)(self + 0x46c), *(f32 *)(self + 0x54) + *(f32 *)(self + 0x5c) * (f32)v);
-    Pane_SetY(*(void **)(self + 0x46c), *(f32 *)(self + 0x58) + *(f32 *)(self + 0x60) * (f32)((s32 (*)(void *))ListCursor_GetRow)(self + 0x70));
+    s32 v = ListCursor_GetColumn(((PauseMenu *)self)->obj70);
+    Pane_SetX(((PauseMenu *)self)->cursorFrame, ((PauseMenu *)self)->unk54 + ((PauseMenu *)self)->unk5C * (f32)v);
+    Pane_SetY(((PauseMenu *)self)->cursorFrame, ((PauseMenu *)self)->unk58 + ((PauseMenu *)self)->unk60 * (f32)((s32 (*)(void *))ListCursor_GetRow)(self + 0x70));
 }
 #pragma fp_contract reset
 #pragma cplusplus reset
@@ -620,17 +642,17 @@ void* Replay_Get(void) { return gReplay[0]; }
 /* Waits until the window that asks whether to leave is open, with the cursor on no. */
 extern "C" void PauseMenu_WaitQuestionOpen(void *self) {
     u8 *arg0 = (u8 *)self;
-    CursorFrame_SetStill(*(void **)(arg0 + 0x46C), 1);
-    (*(VObjArg **)(arg0 + 0x260))->vf10(1);
-    if (Window_IsOpen(*(void **)(arg0 + 0x260)) != 0) {
+    CursorFrame_SetStill(((PauseMenu *)arg0)->cursorFrame, 1);
+    (((VObjArg *)((PauseMenu *)arg0)->unk260))->vf10(1);
+    if (Window_IsOpen(((PauseMenu *)arg0)->unk260) != 0) {
         f32 ofs;
-        (*(VObjArg **)(arg0 + 0x470))->vf10(1);
-        ((VObjArg *)(arg0 + 0x270))->vf10(1);
-        ListCursor_SetIndex(arg0 + 0xDC, 1);
-        ofs = *(f32 *)(arg0 + 0x6C) * ListCursor_GetColumn(arg0 + 0xDC);
-        Pane_SetX(*(void **)(arg0 + 0x470), *(f32 *)(arg0 + 0x64) + ofs);
-        Pane_SetY(*(void **)(arg0 + 0x470), *(f32 *)(arg0 + 0x68));
-        StepState_Set(arg0 + 0x44, 3);
+        (((VObjArg *)((PauseMenu *)arg0)->unk470))->vf10(1);
+        ((VObjArg *)(((PauseMenu *)arg0)->obj270))->vf10(1);
+        ListCursor_SetIndex(((PauseMenu *)arg0)->objDC, 1);
+        ofs = ((PauseMenu *)arg0)->unk6C * ListCursor_GetColumn(arg0 + 0xDC);
+        Pane_SetX(((PauseMenu *)arg0)->unk470, ((PauseMenu *)arg0)->unk64 + ofs);
+        Pane_SetY(((PauseMenu *)arg0)->unk470, ((PauseMenu *)arg0)->unk68);
+        StepState_Set(((PauseMenu *)arg0)->obj44, 3);
     }
 }
 #pragma cplusplus reset
@@ -652,30 +674,30 @@ extern "C" void PauseMenu_UpdateQuestion(void *self) {
     s32 pad = Match_GetPausePad();
     f32 ofs;
     if (Input_IsRightPressed(pad)) {
-        if (ListCursor_MoveRight(arg0 + 0xDC) != 0) {
+        if (ListCursor_MoveRight(((PauseMenu *)arg0)->objDC) != 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsLeftPressed(pad)) {
-        if (ListCursor_MoveLeft(arg0 + 0xDC) != 0) {
+        if (ListCursor_MoveLeft(((PauseMenu *)arg0)->objDC) != 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsAcceptPressed(pad)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
-        if (ListCursor_GetIndex(arg0 + 0xDC) == 1) {
-            Window_StartClosing(*(void **)(arg0 + 0x260));
-            StepState_Set(arg0 + 0x44, 4);
+        if (ListCursor_GetIndex(((PauseMenu *)arg0)->objDC) == 1) {
+            Window_StartClosing(((PauseMenu *)arg0)->unk260);
+            StepState_Set(((PauseMenu *)arg0)->obj44, 4);
         } else {
             gMatch->pauseChoice = 2;
-            StepState_Set(arg0 + 0x44, 9);
+            StepState_Set(((PauseMenu *)arg0)->obj44, 9);
         }
     } else if (Input_IsCancelPressed(pad)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
-        Window_StartClosing(*(void **)(arg0 + 0x260));
-        StepState_Set(arg0 + 0x44, 4);
+        Window_StartClosing(((PauseMenu *)arg0)->unk260);
+        StepState_Set(((PauseMenu *)arg0)->obj44, 4);
     }
-    ofs = *(f32 *)(arg0 + 0x6C) * ListCursor_GetColumn(arg0 + 0xDC);
-    Pane_SetX(*(void **)(arg0 + 0x470), *(f32 *)(arg0 + 0x64) + ofs);
-    Pane_SetY(*(void **)(arg0 + 0x470), *(f32 *)(arg0 + 0x68));
+    ofs = ((PauseMenu *)arg0)->unk6C * ListCursor_GetColumn(((PauseMenu *)arg0)->objDC);
+    Pane_SetX(((PauseMenu *)arg0)->unk470, ((PauseMenu *)arg0)->unk64 + ofs);
+    Pane_SetY(((PauseMenu *)arg0)->unk470, ((PauseMenu *)arg0)->unk68);
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -690,12 +712,12 @@ void Window_StartClosing(void *arg0) {
 /* Waits until the window with the question has closed. */
 extern "C" void PauseMenu_WaitQuestionClose(u8 *arg0) {
     PauseMenu *self = (PauseMenu *)arg0;
-    (*(VObjArg **)((u8 *)self + 0x470))->vf10(0);
-    ((VObjArg *)((u8 *)self + 0x270))->vf10(0);
+    (((VObjArg *)((PauseMenu *)self)->unk470))->vf10(0);
+    ((VObjArg *)(((PauseMenu *)self)->obj270))->vf10(0);
     if (fn_1_20F14(self->unk260) != 0) {
         CursorFrame_SetStill(self->cursorFrame, 0);
-        (*(VObjArg **)((u8 *)self + 0x260))->vf10(0);
-        StepState_Set((u8 *)self + 0x44, 1);
+        (((VObjArg *)((PauseMenu *)self)->unk260))->vf10(0);
+        StepState_Set(((PauseMenu *)self)->obj44, 1);
     }
 }
 
@@ -703,18 +725,18 @@ extern "C" void PauseMenu_WaitQuestionClose(u8 *arg0) {
 /* Waits until the window with the explanation of the practice is open and writes its first page. */
 extern "C" void PauseMenu_WaitGuideOpen(void *self) {
     u8 *arg0 = (u8 *)self;
-    CursorFrame_SetStill(*(void **)(arg0 + 0x46C), 1);
-    (*(VObjArg **)(arg0 + 0x370))->vf10(1);
-    if (Window_IsOpen(*(void **)(arg0 + 0x370)) != 0) {
+    CursorFrame_SetStill(((PauseMenu *)arg0)->cursorFrame, 1);
+    (((VObjArg *)((PauseMenu *)arg0)->unk370))->vf10(1);
+    if (Window_IsOpen(((PauseMenu *)arg0)->unk370) != 0) {
         u16 id = *(u16 *)(Match_GetPracticeSettings() + 6);
-        *(u16 *)(arg0 + 0x50) = 0;
-        *(u16 *)(arg0 + 0x52) = PracticeGuide_GetPageCount(id);
-        (*(VCallObjC4DAC **)(arg0 + 0x374))->vf40((s32)PracticeGuide_GetPicture(id, *(u16 *)(arg0 + 0x50), fn_1_79B98(0)));
-        (*(VObjArg **)(arg0 + 0x374))->vf10(1);
-        NumberText_SetValue((void *)(*(s32 *)(arg0 + 0x460)), *(u16 *)(arg0 + 0x50) + 1, 1, 0);
-        NumberText_SetValue((void *)(*(s32 *)(arg0 + 0x468)), *(u16 *)(arg0 + 0x52), 1, 0);
-        ((VObjArg *)(arg0 + 0x380))->vf10(1);
-        StepState_Set(arg0 + 0x44, 6);
+        ((PauseMenu *)arg0)->unk50 = 0;
+        ((PauseMenu *)arg0)->unk52 = PracticeGuide_GetPageCount(id);
+        (((VCallObjC4DAC *)((PauseMenu *)arg0)->unk374))->vf40((s32)PracticeGuide_GetPicture(id, ((PauseMenu *)arg0)->unk50, fn_1_79B98(0)));
+        (((VObjArg *)((PauseMenu *)arg0)->unk374))->vf10(1);
+        NumberText_SetValue((void *)(((PauseMenu *)arg0)->unk460), ((PauseMenu *)arg0)->unk50 + 1, 1, 0);
+        NumberText_SetValue((void *)(((PauseMenu *)arg0)->unk468), ((PauseMenu *)arg0)->unk52, 1, 0);
+        ((VObjArg *)(((PauseMenu *)arg0)->obj380))->vf10(1);
+        StepState_Set(((PauseMenu *)arg0)->obj44, 6);
     }
 }
 
@@ -726,18 +748,18 @@ extern "C" void PauseMenu_UpdateGuide(void *self) {
     s32 pad = Match_GetPausePad();
     if (Input_IsAcceptPressed(pad)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
-        if (++*(u16 *)(arg0 + 0x50) < *(u16 *)(arg0 + 0x52)) {
+        if (++((PauseMenu *)arg0)->unk50 < ((PauseMenu *)arg0)->unk52) {
             u16 id = *(u16 *)(Match_GetPracticeSettings() + 6);
-            (*(VCallObjC4DAC **)(arg0 + 0x374))->vf40((s32)PracticeGuide_GetPicture(id, *(u16 *)(arg0 + 0x50), fn_1_79B98(0)));
-            NumberText_SetValue((void *)(*(s32 *)(arg0 + 0x460)), *(u16 *)(arg0 + 0x50) + 1, 1, 0);
+            (((VCallObjC4DAC *)((PauseMenu *)arg0)->unk374))->vf40((s32)PracticeGuide_GetPicture(id, ((PauseMenu *)arg0)->unk50, fn_1_79B98(0)));
+            NumberText_SetValue((void *)(((PauseMenu *)arg0)->unk460), ((PauseMenu *)arg0)->unk50 + 1, 1, 0);
         } else {
-            Window_StartClosing(*(void **)(arg0 + 0x370));
-            StepState_Set(arg0 + 0x44, 7);
+            Window_StartClosing(((PauseMenu *)arg0)->unk370);
+            StepState_Set(((PauseMenu *)arg0)->obj44, 7);
         }
     } else if (Input_IsCancelPressed(pad)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
-        Window_StartClosing(*(void **)(arg0 + 0x370));
-        StepState_Set(arg0 + 0x44, 7);
+        Window_StartClosing(((PauseMenu *)arg0)->unk370);
+        StepState_Set(((PauseMenu *)arg0)->obj44, 7);
     }
 }
 #pragma dont_inline reset
@@ -747,12 +769,12 @@ extern "C" void PauseMenu_UpdateGuide(void *self) {
 /* Waits until the window with the explanation has closed. */
 extern "C" void PauseMenu_WaitGuideClose(u8 *arg0) {
     PauseMenu *self = (PauseMenu *)arg0;
-    (*(VObjArg **)((u8 *)self + 0x374))->vf10(0);
-    ((VObjArg *)((u8 *)self + 0x380))->vf10(0);
+    (((VObjArg *)((PauseMenu *)self)->unk374))->vf10(0);
+    ((VObjArg *)(((PauseMenu *)self)->obj380))->vf10(0);
     if (fn_1_20F14(self->unk370) != 0) {
         CursorFrame_SetStill(self->cursorFrame, 0);
-        (*(VObjArg **)((u8 *)self + 0x370))->vf10(0);
-        StepState_Set((u8 *)self + 0x44, 1);
+        (((VObjArg *)((PauseMenu *)self)->unk370))->vf10(0);
+        StepState_Set(((PauseMenu *)self)->obj44, 1);
     }
 }
 #pragma cplusplus reset
@@ -764,9 +786,9 @@ void PauseMenu_OpenScreen(u8 *arg0) {
         return;
     }
     if (self->unk474 != 0x1A3) {
-        Scene_RequestChange(Scene_GetManager(), *(u32 *)((u8 *)self + 0x474));
+        Scene_RequestChange(Scene_GetManager(), ((u32)((PauseMenu *)self)->unk474));
     }
-    StepState_Set((u8 *)self + 0x44, 9);
+    StepState_Set(((PauseMenu *)self)->obj44, 9);
 }
 
 #pragma cplusplus on

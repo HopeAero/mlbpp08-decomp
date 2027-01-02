@@ -125,6 +125,12 @@ int LifeCalendarMenu_IsRetirementDay(void) {
     return ret;
 }
 
+typedef struct LifePlayerNameMenu {
+    /* 0000 */ void *unk0;
+    /* 0004 */ u8 pad4[0x2EFC];
+    /* 2F00 */ u8 obj2F00[0x2];
+    /* 2F02 */ s16 unk2F02;
+} LifePlayerNameMenu;
 extern void *lbl_1_data_138318[];
 extern void *NameKeyboard_Create(void *);
 void* LifePlayerNameMenu_Create(void* arg0) {
@@ -132,7 +138,7 @@ void* LifePlayerNameMenu_Create(void* arg0) {
     register void* result = arg0;
     NameKeyboard_Create(result);
     table = ((u8 *)lbl_1_data_138318);
-    M2C_FIELD(result, void**, 0) = table;
+    ((LifePlayerNameMenu *)result)->unk0 = table;
     return result;
 }
 
@@ -243,8 +249,8 @@ void LifePlayerNameMenu_FillMissing(void *arg0) {
         NameKeyboard_SetText(arg0, 0, (void *)Player_GetFirstName(obj));
         NameKeyboard_SetText(arg0, 1, (void *)Player_GetLastName(obj));
         NameKeyboard_SetText(arg0, 2, (void *)Player_GetSavedName(obj));
-        *(s16 *)((u8 *)arg0 + 0x2f02) = Player_GetVoiceKey(obj);
-        *((u8 *)arg0 + 0x2f00) = 1;
+        ((LifePlayerNameMenu *)arg0)->unk2F02 = Player_GetVoiceKey(obj);
+        *(((LifePlayerNameMenu *)arg0)->obj2F00) = 1;
         Player_Destroy(obj, -1);
     } else if (!NameKeyboard_HasText(arg0, 2) && NameKeyboard_HasText(arg0, 0) && NameKeyboard_HasText(arg0, 1)) {
         NameKeyboard_GetText(arg0, 1, &s8);

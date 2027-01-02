@@ -532,13 +532,21 @@ void WeeklyAwardPanel_RequestFiles(void* arg0) {
 }
 const s32 lbl_1_rodata_3DEA4 = 0xD57;
 
+typedef struct WinterFreeAgents {
+    /* 0000 */ u8 pad0[0x5D24];
+    /* 5D24 */ u8 obj5D24[0x10];
+    /* 5D34 */ u8 obj5D34[0x36D4];
+    /* 9408 */ u8 obj9408[0x80];
+    /* 9488 */ u8 obj9488[0x80];
+    /* 9508 */ u8 obj9508[0x4];
+} WinterFreeAgents;
 void *WinterFreeAgents_Init(void *arg0) {
     u8 *p = (u8 *)arg0;
     FreeAgents_Create(arg0);
     *(void **)p = ((u32 *)lbl_1_data_153E1C);
-    memset(p + 0x9408, 0, 0x80);
-    memset(p + 0x9488, 0, 0x80);
-    memset(p + 0x9508, 0, 0x80);
+    memset(((WinterFreeAgents *)p)->obj9408, 0, 0x80);
+    memset(((WinterFreeAgents *)p)->obj9488, 0, 0x80);
+    memset(((WinterFreeAgents *)p)->obj9508, 0, 0x80);
     return arg0;
 }
 
@@ -629,7 +637,7 @@ void WinterFreeAgents_AnswerOffers(u8 *self) {
         s->c[i] = (u8)Roster_CountPitchers((void *)i);
     }
     RosterIdList_Create(obj);
-    for (FreeAgentMap_Begin(it, self + 0x5D24); FreeAgentMap_End(&end10, self + 0x5D24), FreeAgentMapIter_AreDifferent(it, &end10); FreeAgentMapIter_Next(it)) {
+    for (FreeAgentMap_Begin(it, ((WinterFreeAgents *)self)->obj5D24); FreeAgentMap_End(&end10, self + 0x5D24), FreeAgentMapIter_AreDifferent(it, &end10); FreeAgentMapIter_Next(it)) {
         E5F14F8 *e;
         s32 t;
         if (v14_5F14F8(PlayerFilter_Get(), *(u16 *)FreeAgentMapIter_GetNode((s32 *)it)) == 0) continue;
@@ -674,7 +682,7 @@ void WinterFreeAgents_AnswerOffers(u8 *self) {
             else m->b[0]++;
         }
     }
-    FreeAgentMap_Clear(self + 0x5D34);
+    FreeAgentMap_Clear(((WinterFreeAgents *)self)->obj5D34);
     for (((void (*)(void *, void *))PlayerIdList_GetFirst)(it28, obj); PlayerIdList_GetEnd(it20, obj), ((int (*)(void *, void *))PlayerIdList_AreDifferent)(it28, it20); PlayerIdList_MoveNext(it28)) {
         s32 p;
         s32 q;
@@ -755,8 +763,8 @@ extern "C" void WinterFreeAgents_SignFromRow(VObj5F19A0 *arg0, s32 arg1) {
     OfferRowList_Push(sp68, sp18);
     OfferRowList_Begin(sp10, sp68);
     arg0->vf0C(sp10);
-    FreeAgentMap_Insert(sp8, (u8 *)arg0 + 0x5d34, sp24, sp18);
-    MarketMap_Remove((u8 *)arg0 + 0x5d24, sp24);
+    FreeAgentMap_Insert(sp8, ((WinterFreeAgents *)arg0)->obj5D34, sp24, sp18);
+    MarketMap_Remove(((WinterFreeAgents *)arg0)->obj5D24, sp24);
     WinterFreeAgents_ApplySignings(arg0);
     OfferRowList_Destroy(sp68, -1);
 }
@@ -779,7 +787,7 @@ extern "C" void WinterFreeAgents_RecordSigning(u8 *arg0, void *arg1) {
     u16 id;
     u8 *e;
     s32 team;
-    FreeAgentMap_Find(&it, arg0 + 0x5D24, (u8 *)OfferRowIter_Get(arg1) + 0xC);
+    FreeAgentMap_Find(&it, ((WinterFreeAgents *)arg0)->obj5D24, (u8 *)OfferRowIter_Get(arg1) + 0xC);
     e = (u8 *)FreeAgentMapIter_GetNode((s32 *)&it);
     team = *(s32 *)((u8 *)OfferRowIter_Get(arg1) + 0x14);
     id = *(u16 *)(e + 0x10);
@@ -811,7 +819,7 @@ void WinterFreeAgents_DropFromOtherTeams(u8 *arg0, s32 arg1, u16 arg2) {
 #pragma use_lmw_stmw reset
 s32 WinterFreeAgents_AreFewLeft(u8 *arg0) {
     s32 r = 0;
-    if (FreeAgentMap_GetCount(arg0 + 0x5d24) <= 0x32) {
+    if (FreeAgentMap_GetCount(((WinterFreeAgents *)arg0)->obj5D24) <= 0x32) {
         r = 1;
     }
     return r;
@@ -856,7 +864,7 @@ extern "C" void WinterFreeAgents_ApplySignings(void *self) {
     int end2;
     s32 beg3;
     int end3;
-    for (FreeAgentMap_Begin(&it, arg0 + 0x5D34); FreeAgentMap_End(&end, arg0 + 0x5D34), FreeAgentMapIter_AreDifferent(&it, &end); FreeAgentMapIter_Next(&it)) {
+    for (FreeAgentMap_Begin(&it, ((WinterFreeAgents *)arg0)->obj5D34); FreeAgentMap_End(&end, arg0 + 0x5D34), FreeAgentMapIter_AreDifferent(&it, &end); FreeAgentMapIter_Next(&it)) {
         i = *(u16 *)(FreeAgentMapIter_GetNode((s32 *)&it) + 0x10);
         s32 t = (s32)Player_GetTeam((void *)i);
         PlayerMover_TakeOut(r30, i, (s32)Roster_GetPlayerSlot((void *)i));
@@ -922,7 +930,7 @@ extern "C" void WinterFreeAgents_EndDay(u8 *arg0) {
     }
     n = (s32)Season_GetUserTeam();
     i = 0;
-    for (FreeAgentMap_Begin(&it, arg0 + 0x5D34); FreeAgentMap_End(&end, arg0 + 0x5D34), FreeAgentMapIter_AreDifferent(&it, &end); FreeAgentMapIter_Next(&it)) {
+    for (FreeAgentMap_Begin(&it, ((WinterFreeAgents *)arg0)->obj5D34); FreeAgentMap_End(&end, arg0 + 0x5D34), FreeAgentMapIter_AreDifferent(&it, &end); FreeAgentMapIter_Next(&it)) {
         if (n == *(s32 *)(FreeAgentMapIter_GetNode((s32 *)&it) + 0x18)) {
             i++;
         }
@@ -993,12 +1001,20 @@ void MarketMap_Remove(void *arg0, void *arg1) {
     }
 }
 
+typedef struct PlayerRecordList {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ u8 obj10[0x8];
+    /* 0018 */ void *unk18;
+} PlayerRecordList;
 int PlayerRecordList_Append(void *arg0) {
     void AwardEntry_CopyPlayerEntry(void *);
     int PlayerRecordList_AddBlock(void *);
-    AwardEntry_CopyPlayerEntry(*(char **)((char *)arg0 + 0x18) + *(s32 *)((char *)arg0 + 0xc) * 0x20 + 0xc);
-    *(s32 *)((char *)arg0 + 4) += 1;
-    if (++*(s32 *)((char *)arg0 + 0xc) >= 0x40) {
+    AwardEntry_CopyPlayerEntry(((char *)((PlayerRecordList *)arg0)->unk18) + ((PlayerRecordList *)arg0)->unkC * 0x20 + 0xc);
+    ((PlayerRecordList *)arg0)->unk4 += 1;
+    if (++((PlayerRecordList *)arg0)->unkC >= 0x40) {
         PlayerRecordList_AddBlock(arg0);
     }
     return 1;
@@ -1012,12 +1028,12 @@ int PlayerRecordList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)node + 8) = ((PlayerRecordList *)arg0)->unk18;
+    *(void **)((char *)node + 4) = ((PlayerRecordList *)arg0)->obj10;
+    *(void **)((char *)((PlayerRecordList *)arg0)->unk18 + 4) = node;
+    ((PlayerRecordList *)arg0)->unk18 = node;
+    ((PlayerRecordList *)arg0)->unk8 += 1;
+    ((PlayerRecordList *)arg0)->unkC = 0;
     return 1;
 }
 
@@ -1336,9 +1352,13 @@ s32 *fn_1_5F2BD0(s32 *arg0, s32 *arg1) { *arg0 = *arg1; return arg0; }
 
 void fn_1_5F2BDC(int* arg0, int arg1) { *arg0 = arg1; }
 
+typedef struct SlotTree {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ s32 unk4;
+} SlotTree;
 void SlotTree_Init(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((SlotTree *)arg0)->unk0 = 0;
+    ((SlotTree *)arg0)->unk4 = 0;
 }
 
 extern void SlotTree_Clear(void *);
@@ -1824,22 +1844,35 @@ Unk5F3978 *SeasonState_Init(Unk5F3978 *arg0) {
     return arg0;
 }
 
+typedef struct SeasonUserData {
+    /* 0000 */ u8 pad0[0xD];
+    /* 000D */ u8 objD[0x22];
+    /* 002F */ u8 obj2F[0x1];
+    /* 0030 */ s32 unk30;
+    /* 0034 */ s32 unk34;
+    /* 0038 */ s32 unk38;
+    /* 003C */ u8 pad3C[0x500];
+    /* 053C */ u8 unk53C;
+    /* 053D */ u8 pad53D[0x3];
+    /* 0540 */ u8 obj540[0x3F4];
+    /* 0934 */ u8 obj934[0x4];
+} SeasonUserData;
 void *SeasonUserData_Init(u8 *arg0) {
     u8 *end;
     u8 *p;
     fn_1_4DFC94(arg0);
-    p = arg0 + 0xD;
-    end = arg0 + 0x2F;
+    p = ((SeasonUserData *)arg0)->objD;
+    end = ((SeasonUserData *)arg0)->obj2F;
     do {
         fn_1_5F3A6C(p);
         p += 2;
     } while (p < end);
-    *(s32 *)(arg0 + 0x30) = 0;
-    *(s32 *)(arg0 + 0x34) = 0;
-    *(s32 *)(arg0 + 0x38) = 0;
-    *(u8 *)(arg0 + 0x53C) = 0;
-    Finance_InitLedger(arg0 + 0x540);
-    SeasonPracticeData_Create(arg0 + 0x934);
+    ((SeasonUserData *)arg0)->unk30 = 0;
+    ((SeasonUserData *)arg0)->unk34 = 0;
+    ((SeasonUserData *)arg0)->unk38 = 0;
+    ((SeasonUserData *)arg0)->unk53C = 0;
+    Finance_InitLedger(((SeasonUserData *)arg0)->obj540);
+    SeasonPracticeData_Create(((SeasonUserData *)arg0)->obj934);
     return arg0;
 }
 
@@ -1851,8 +1884,8 @@ void* fn_1_5F3A6C(u8* arg0) {
 
 void *SeasonUserData_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        SeasonPracticeData_Destroy((u8 *)arg0 + 0x934, -1);
-        Finance_DestroyLedger((u8 *)arg0 + 0x540, -1);
+        SeasonPracticeData_Destroy(((SeasonUserData *)arg0)->obj934, -1);
+        Finance_DestroyLedger(((SeasonUserData *)arg0)->obj540, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -2329,6 +2362,10 @@ typedef struct A5F47E4 { u32 p : 4; u32 a : 11; u32 b : 7; u32 c : 7; u32 r : 3;
 typedef struct C5F47E4 { u32 d : 7; u32 e : 7; u32 f : 7; u32 s : 11; } C5F47E4;
 typedef struct B5F47E4 { u32 a : 11; u32 b : 7; u32 c : 7; u32 d : 7; } B5F47E4;
 typedef struct D5F47E4 { u32 e : 7; u32 f : 7; u32 s : 18; } D5F47E4;
+typedef struct SeasonSave {
+    /* 0000 */ u8 pad0[0x44];
+    /* 0044 */ s32 unk44;
+} SeasonSave;
 extern "C" void SeasonSave_CompareThree(void *self, s32 *a, s32 *b, s32 *c);
 /* Finds the newest of the three saved seasons. */
 extern "C" s32 SeasonSave_FindNewest(u8 *self) {
@@ -2339,7 +2376,7 @@ extern "C" s32 SeasonSave_FindNewest(u8 *self) {
     for (i = 0; i < 3; i++) {
         if (self[0x52 + i] == 0) {
             skip[i] = 1;
-        } else if (*(s32 *)(self + 0x44) == 0) {
+        } else if (((SeasonSave *)self)->unk44 == 0) {
             A5F47E4 *q = (A5F47E4 *)(self + 0x88 + i * 0x60);
             v[i][0] = q->a;
             v[i][1] = q->b;
@@ -2347,7 +2384,7 @@ extern "C" s32 SeasonSave_FindNewest(u8 *self) {
             v[i][3] = ((C5F47E4 *)(self + 0x8C + i * 0x60))->d;
             v[i][4] = ((C5F47E4 *)(self + 0x8C + i * 0x60))->e;
             v[i][5] = ((C5F47E4 *)(self + 0x8C + i * 0x60))->f;
-        } else if (*(s32 *)(self + 0x44) == 1) {
+        } else if (((SeasonSave *)self)->unk44 == 1) {
             B5F47E4 *q = (B5F47E4 *)(self + 0x18C + i * 0xBC);
             v[i][0] = q->a;
             v[i][1] = q->b;

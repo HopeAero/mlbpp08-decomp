@@ -1223,7 +1223,7 @@ void *BenchPlayers_Destroy(void *arg0, s32 arg1) {
     s32 i;
     if (arg0 != 0) {
         if (*(void ***)arg0 != 0) {
-            for (i = 0; i < *(s32 *)((u8 *)arg0 + 4); i++) {
+            for (i = 0; i < ((BenchPlayers *)arg0)->unk4; i++) {
                 struct ObjVt31F114 *q = (*(struct ObjVt31F114 ***)arg0)[i];
                 if (q != 0) {
                     if (q != 0) {
@@ -1237,9 +1237,9 @@ void *BenchPlayers_Destroy(void *arg0, s32 arg1) {
             Memory_DeleteArray(*(void ***)arg0);
             *(void ***)arg0 = 0;
         }
-        if (*(void **)((u8 *)arg0 + 8) != 0) {
-            __destroy_new_array(*(void **)((u8 *)arg0 + 8), (void *)Player_Destroy);
-            *(void **)((u8 *)arg0 + 8) = 0;
+        if (*(void **)((u8 *)&((BenchPlayers *)arg0)->unk8) != 0) {
+            __destroy_new_array(*(void **)((u8 *)&((BenchPlayers *)arg0)->unk8), (void *)Player_Destroy);
+            *(void **)((u8 *)&((BenchPlayers *)arg0)->unk8) = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }

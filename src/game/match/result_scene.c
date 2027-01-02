@@ -1420,11 +1420,18 @@ extern "C" void ResultScene_PlaceSingleHero(u8 *arg0) {
 }
 #pragma cplusplus reset
 
+typedef struct HeroModel {
+    /* 0000 */ u8 pad0[0x250];
+    /* 0250 */ u8 obj250[0x19D4];
+    /* 1C24 */ s32 unk1C24;
+    /* 1C28 */ s32 unk1C28;
+    /* 1C2C */ s32 unk1C2C;
+} HeroModel;
 extern void Model_SetExpression(void *, int);
 extern void *lbl_1_data_125C70[];
 extern int lbl_1_data_125C38[];
 void HeroModel_SetKind(u8 *arg0, int arg1) {
-    *(int *)(arg0 + 0x1C2C) = arg1;
+    *(int *)((u8 *)&((HeroModel *)arg0)->unk1C2C) = arg1;
 }
 #pragma cplusplus on
 typedef struct { s32 v[4]; } Poses32D6E8;
@@ -1513,8 +1520,8 @@ int HeroModel_Init(u8 *arg0, int arg1, int arg2) {
     DressedFieldModel_Init(arg0, arg1, arg2);
     Model_SetExpression(arg0, 0);
     v = Random_GetBelow_8005F600(7);
-    *(int *)(arg0 + 0x1C28) = v;
-    *(int *)(arg0 + 0x1C24) = Random_GetBelow_8005F600(lbl_1_data_125C38[v * 2]);
+    *(int *)((u8 *)&((HeroModel *)arg0)->unk1C28) = v;
+    *(int *)((u8 *)&((HeroModel *)arg0)->unk1C24) = Random_GetBelow_8005F600(lbl_1_data_125C38[v * 2]);
     return 1;
 }
 
@@ -1525,12 +1532,12 @@ extern "C" int lbl_1_data_125C38[];
 extern "C" void HeroModel_SetPlayer(u8 *arg0) {
     ((V3303DC *)arg0)->v64();
     Model_SetGloveShape(arg0, 0);
-    if (*(s32 *)(arg0 + 0x1C2C) == 1) {
+    if (((HeroModel *)arg0)->unk1C2C == 1) {
         Model_SetExpression(arg0, 0xB);
-    } else if (*(s32 *)(arg0 + 0x1C2C) == 2 && lbl_1_data_125C38[*(s32 *)(arg0 + 0x1C28) * 2 + 1] == 0xA) {
+    } else if (((HeroModel *)arg0)->unk1C2C == 2 && lbl_1_data_125C38[((HeroModel *)arg0)->unk1C28 * 2 + 1] == 0xA) {
         Model_SetExpression(arg0, 0xC);
     } else {
-        Model_SetExpression(arg0, lbl_1_data_125C38[*(s32 *)(arg0 + 0x1C28) * 2 + 1]);
+        Model_SetExpression(arg0, lbl_1_data_125C38[((HeroModel *)arg0)->unk1C28 * 2 + 1]);
     }
     Model_DressPlayer(arg0);
 }
@@ -1538,20 +1545,20 @@ extern "C" void HeroModel_SetPlayer(u8 *arg0) {
 #pragma cplusplus reset
 void HeroModel_Update(void *a) {
     u8 *arg0 = a;
-    Anim_UpdateBlend(arg0 + 0x250, 0);
-    *(s32 *)(arg0 + 0x1C24) += 1;
-    if (*(s32 *)(arg0 + 0x1C24) > lbl_1_data_125C38[*(s32 *)(arg0 + 0x1C28) * 2]) {
-        *(s32 *)(arg0 + 0x1C28) += 1;
-        *(s32 *)(arg0 + 0x1C24) = 0;
-        if (*(u32 *)(arg0 + 0x1C28) >= 7) {
-            *(s32 *)(arg0 + 0x1C28) = 0;
+    Anim_UpdateBlend(((HeroModel *)arg0)->obj250, 0);
+    ((HeroModel *)arg0)->unk1C24 += 1;
+    if (((HeroModel *)arg0)->unk1C24 > lbl_1_data_125C38[((HeroModel *)arg0)->unk1C28 * 2]) {
+        ((HeroModel *)arg0)->unk1C28 += 1;
+        ((HeroModel *)arg0)->unk1C24 = 0;
+        if (((u32)((HeroModel *)arg0)->unk1C28) >= 7) {
+            ((HeroModel *)arg0)->unk1C28 = 0;
         }
-        if (*(s32 *)(arg0 + 0x1C2C) == 1) {
+        if (((HeroModel *)arg0)->unk1C2C == 1) {
             Model_SetExpression(arg0, 0xC);
-        } else if (*(s32 *)(arg0 + 0x1C2C) == 2 && lbl_1_data_125C38[*(s32 *)(arg0 + 0x1C28) * 2 + 1] == 0xA) {
+        } else if (((HeroModel *)arg0)->unk1C2C == 2 && lbl_1_data_125C38[((HeroModel *)arg0)->unk1C28 * 2 + 1] == 0xA) {
             Model_SetExpression(arg0, 0xB);
         } else {
-            Model_SetExpression(arg0, lbl_1_data_125C38[*(s32 *)(arg0 + 0x1C28) * 2 + 1]);
+            Model_SetExpression(arg0, lbl_1_data_125C38[((HeroModel *)arg0)->unk1C28 * 2 + 1]);
         }
     }
 }

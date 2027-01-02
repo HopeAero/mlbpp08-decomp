@@ -392,6 +392,12 @@ extern "C" void *DemoMatchState_Open(void *arg0, s32 arg1) {
     }
     return p;
 }
+typedef struct DemoMatchState {
+    /* 0000 */ u8 pad0[0x60];
+    /* 0060 */ s32 unk60;
+    /* 0064 */ u8 pad64[0x3A44];
+    /* 3AA8 */ u8 obj3AA8[0x4];
+} DemoMatchState;
 #pragma cplusplus reset
 /* Prepares the demo match. */
 void *DemoMatchState_Create(s32 arg0) {
@@ -401,7 +407,7 @@ void *DemoMatchState_Create(s32 arg0) {
     void fn_1_2FC270(int *, int);
     MatchState_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_121878);
-    DemoMatchState_CreateSteps((s32 *)(arg0 + 0x3AA8));
+    DemoMatchState_CreateSteps((s32 *)((s32)((DemoMatchState *)arg0)->obj3AA8));
     fn_1_2FC270((int *)(arg0 + 0x3AA8), arg0);
     return (void *)arg0;
 }
@@ -410,7 +416,7 @@ void *DemoMatchState_Create(s32 arg0) {
 void *DemoMatchState_Destroy(u8 *arg0, s32 arg1) {
     extern int DemoMatchState_DestroySteps(int, int);
     if (arg0 != 0) {
-        DemoMatchState_DestroySteps((int)(arg0 + 0x3AA8), -1);
+        DemoMatchState_DestroySteps((int)(((DemoMatchState *)arg0)->obj3AA8), -1);
         MatchState_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete((void *)arg0);
     }
@@ -462,7 +468,7 @@ void DemoMatchState_RunStates(void *self) {
         lbl_1_bss_11F68 = 1;
     }
     arg0[0x65] = 0;
-    DemoMatchState_RunLevel(arg0 + 0x3AA8, lbl_1_data_1211B8, 3);
+    DemoMatchState_RunLevel(((DemoMatchState *)arg0)->obj3AA8, lbl_1_data_1211B8, 3);
 }
 #pragma use_lmw_stmw reset
 
@@ -470,8 +476,8 @@ void DemoMatchState_RunStates(void *self) {
 void DemoMatchState_Setup(u8 *arg0) {
     void DemoMatchState_NextStep(void *);
     Match_CopyTeamsToLineups();
-    MatchCrew_Generate(*(s32 *)(arg0 + 0x60));
-    DemoMatchState_NextStep(arg0 + 0x3AA8);
+    MatchCrew_Generate(((DemoMatchState *)arg0)->unk60);
+    DemoMatchState_NextStep(((DemoMatchState *)arg0)->obj3AA8);
 }
 
 #pragma use_lmw_stmw on
@@ -507,7 +513,7 @@ void DemoMatchState_RunField(void *self) {
         lbl_1_bss_11F69 = 1;
     }
     arg0[0x65] = 1;
-    DemoMatchState_RunLevel(arg0 + 0x3AA8, lbl_1_data_121228, 6);
+    DemoMatchState_RunLevel(((DemoMatchState *)arg0)->obj3AA8, lbl_1_data_121228, 6);
 }
 #pragma use_lmw_stmw reset
 #pragma use_lmw_stmw reset
@@ -517,7 +523,7 @@ void DemoMatchState_CreateField(u8 *arg0) {
     MatchState_CreateStadium(arg0);
     MatchState_CreateCommentary(arg0);
     MatchState_ResetForStart(arg0);
-    DemoMatchState_NextStep(arg0 + 0x3AA8);
+    DemoMatchState_NextStep(((DemoMatchState *)arg0)->obj3AA8);
 }
 
 #pragma use_lmw_stmw on
@@ -570,7 +576,7 @@ void DemoMatchState_RunLoad(void *self) {
         lbl_1_data_121300[10].v = lbl_1_data_121428;
         lbl_1_bss_11F6A = 1;
     }
-    DemoMatchState_RunLevel(arg0 + 0x3AA8, lbl_1_data_121300, 11);
+    DemoMatchState_RunLevel(((DemoMatchState *)arg0)->obj3AA8, lbl_1_data_121300, 11);
     if (DemoMatchState_IsInnerOver(arg0 + 0x3AA8, 11) != 0) {
         DemoMatchState_NextStep(arg0 + 0x3AA8);
     }
@@ -583,7 +589,7 @@ void DemoMatchState_RequestBallpark(u8 *arg0)
 {
     void DemoMatchState_NextStep(void *);
     MatchState_RequestBallpark();
-    DemoMatchState_NextStep(arg0 + 0x3AA8);
+    DemoMatchState_NextStep(((DemoMatchState *)arg0)->obj3AA8);
 }
 
 /* Waits until the ballpark is ready (demo). */
@@ -591,7 +597,7 @@ void DemoMatchState_WaitBallpark(u8 *arg0)
 {
     void DemoMatchState_NextStep(void *);
     if (MatchState_IsBallparkLoaded() != 0) {
-        DemoMatchState_NextStep(arg0 + 0x3AA8);
+        DemoMatchState_NextStep(((DemoMatchState *)arg0)->obj3AA8);
     }
 }
 
@@ -601,7 +607,7 @@ void DemoMatchState_RequestMotionFiles(u8 *arg0)
     void DemoMatchState_NextStep(void *);
     MotionFiles_Get();
     MotionFiles_RequestShared();
-    DemoMatchState_NextStep(arg0 + 0x3AA8);
+    DemoMatchState_NextStep(((DemoMatchState *)arg0)->obj3AA8);
 }
 
 /* Waits until the motions of the players are loaded (demo). */
@@ -610,7 +616,7 @@ void DemoMatchState_WaitMotionFiles(u8 *arg0)
     void DemoMatchState_NextStep(void *);
     MotionFiles_Get();
     if (MotionFiles_WaitShared() != 0) {
-        DemoMatchState_NextStep(arg0 + 0x3AA8);
+        DemoMatchState_NextStep(((DemoMatchState *)arg0)->obj3AA8);
     }
 }
 
@@ -620,7 +626,7 @@ void DemoMatchState_NextStep(void *);
 void DemoMatchState_RequestPanels(u8 *arg0)
 {
     Match_RequestHudFiles();
-    DemoMatchState_NextStep(arg0 + 0x3AA8);
+    DemoMatchState_NextStep(((DemoMatchState *)arg0)->obj3AA8);
 }
 
 /* Waits until the files of the panels are loaded (demo). */
@@ -628,7 +634,7 @@ void DemoMatchState_WaitPanels(u8 *arg0)
 {
     Scene_GetManager();
     if (Scene_AreFilesLoaded() != 0) {
-        DemoMatchState_NextStep(arg0 + 0x3AA8);
+        DemoMatchState_NextStep(((DemoMatchState *)arg0)->obj3AA8);
     }
 }
 
@@ -641,7 +647,7 @@ void DemoMatchState_CreateCutIns(u8 *arg0) {
     } else {
         CutIn_New(arg0, 1);
     }
-    DemoMatchState_NextStep(arg0 + 0x3AA8);
+    DemoMatchState_NextStep(((DemoMatchState *)arg0)->obj3AA8);
 }
 
 #pragma dont_inline on
@@ -650,7 +656,7 @@ void DemoMatchState_WaitCutIns(u8 *arg0) {
     extern s32 CutIn_IsLoaded(void *);
     extern void DemoMatchState_NextStep(void *);
     if (MatchState_GetCutIns() != 0 && CutIn_IsLoaded(MatchState_GetCutIns()) != 0) {
-        DemoMatchState_NextStep(arg0 + 0x3AA8);
+        DemoMatchState_NextStep(((DemoMatchState *)arg0)->obj3AA8);
     }
 }
 
@@ -661,7 +667,7 @@ void DemoMatchState_RequestLastFiles(u8 *arg0)
 {
     MatchState_SetFileLists(arg0, ((const u8 *)lbl_1_rodata_25F08), ((const u8 *)lbl_1_rodata_25F10));
     MatchState_EnterLoad(arg0);
-    DemoMatchState_NextStep(arg0 + 0x3AA8);
+    DemoMatchState_NextStep(((DemoMatchState *)arg0)->obj3AA8);
 }
 
 #pragma dont_inline reset
@@ -671,7 +677,7 @@ void DemoMatchState_RequestLastFiles(u8 *arg0)
 void DemoMatchState_WaitLastFiles(u8 *arg0)
 {
     if (MatchState_IsLoadOver() != 0) {
-        DemoMatchState_NextStep(arg0 + 0x3AA8);
+        DemoMatchState_NextStep(((DemoMatchState *)arg0)->obj3AA8);
     }
 }
 
@@ -718,7 +724,7 @@ void DemoMatchState_RunSpareLoad(u8 *arg0) {
         lbl_1_data_121458[8].v = lbl_1_data_121548;
         lbl_1_bss_11F6B = 1;
     }
-    DemoMatchState_RunLevel(arg0 + 0x3AA8, lbl_1_data_121458, 9);
+    DemoMatchState_RunLevel(((DemoMatchState *)arg0)->obj3AA8, lbl_1_data_121458, 9);
     if (DemoMatchState_IsInnerOver(arg0 + 0x3AA8, 9) != 0) {
         DemoMatchState_NextStep(arg0 + 0x3AA8);
     }
@@ -734,7 +740,7 @@ void DemoMatchState_PrepareMatch(u8 *arg0) {
     MatchState_ResetView(arg0);
     Uniform_BuildForMatch();
     DemoOverlay_New(arg0);
-    DemoMatchState_NextStep(arg0 + 0x3AA8);
+    DemoMatchState_NextStep(((DemoMatchState *)arg0)->obj3AA8);
 }
 
 extern s32 DemoMatchState_IsInnerOver(void *, s32);
@@ -762,7 +768,7 @@ void DemoMatchState_RunFaces(u8 *arg0) {
         lbl_1_data_121560[2].v = lbl_1_data_1215A8;
         lbl_1_bss_11F6C = 1;
     }
-    DemoMatchState_RunLevel(arg0 + 0x3AA8, lbl_1_data_121560, 3);
+    DemoMatchState_RunLevel(((DemoMatchState *)arg0)->obj3AA8, lbl_1_data_121560, 3);
     if (DemoMatchState_IsInnerOver(arg0 + 0x3AA8, 3) != 0) {
         MatchState_SetPhase(arg0, 2);
         DemoMatchState_NextStep(arg0 + 0x3AA8);
@@ -775,7 +781,7 @@ void DemoMatchState_StartFaces(u8 *arg0)
 {
     MatchLooks_Get();
     MatchLooks_StartAll();
-    DemoMatchState_NextStep(arg0 + 0x3AA8);
+    DemoMatchState_NextStep(((DemoMatchState *)arg0)->obj3AA8);
 }
 
 /* Waits until the heads are loaded (demo). */
@@ -783,7 +789,7 @@ void DemoMatchState_WaitFaces(u8 *arg0)
 {
     MatchLooks_Get();
     if (MatchLooks_IsAllDone() != 0) {
-        DemoMatchState_NextStep(arg0 + 0x3AA8);
+        DemoMatchState_NextStep(((DemoMatchState *)arg0)->obj3AA8);
     }
 }
 
@@ -813,7 +819,7 @@ void DemoMatchState_RunIntro(u8 *arg0) {
         lbl_1_data_1215C0[2].v = lbl_1_data_121608;
         lbl_1_bss_11F6D = 1;
     }
-    DemoMatchState_RunLevel(arg0 + 0x3AA8, lbl_1_data_1215C0, 3);
+    DemoMatchState_RunLevel(((DemoMatchState *)arg0)->obj3AA8, lbl_1_data_1215C0, 3);
     if (DemoMatchState_IsInnerOver(arg0 + 0x3AA8, 3) != 0) {
         DemoMatchState_NextStep(arg0 + 0x3AA8);
     }
@@ -825,7 +831,7 @@ void DemoMatchState_NextStep(void *);
 void DemoMatchState_StartIntro(u8 *arg0)
 {
     MatchState_EnterIntro();
-    DemoMatchState_NextStep(arg0 + 0x3AA8);
+    DemoMatchState_NextStep(((DemoMatchState *)arg0)->obj3AA8);
 }
 
 /* Waits until the opening scene ends (demo). */
@@ -835,9 +841,9 @@ void DemoMatchState_WaitIntro(u8 *arg0) {
     void DemoMatchState_NextStep(void *);
     if (MatchState_IsIntroOver(arg0) != 0) {
         if (MatchState_GetPhase(arg0) == 3) {
-            DemoMatchState_SetLevelStep((s32 *)(arg0 + 0x3AA8), 0, 2);
+            DemoMatchState_SetLevelStep((s32 *)(((DemoMatchState *)arg0)->obj3AA8), 0, 2);
         } else {
-            DemoMatchState_NextStep(arg0 + 0x3AA8);
+            DemoMatchState_NextStep(((DemoMatchState *)arg0)->obj3AA8);
         }
     }
 }
@@ -918,7 +924,7 @@ void DemoMatchState_RunPlay(u8 *arg0) {
         lbl_1_data_121660[18].v = lbl_1_data_121868;
         lbl_1_bss_11F6E = 1;
     }
-    DemoMatchState_RunLevel(arg0 + 0x3AA8, lbl_1_data_121660, 19);
+    DemoMatchState_RunLevel(((DemoMatchState *)arg0)->obj3AA8, lbl_1_data_121660, 19);
 }
 #pragma use_lmw_stmw reset
 
@@ -933,7 +939,7 @@ void DemoMatchState_StartNewFaces(u8 *arg0)
 {
     MatchLooks_Get();
     MatchLooks_StartAll();
-    DemoMatchState_NextStep(arg0 + 0x3AA8);
+    DemoMatchState_NextStep(((DemoMatchState *)arg0)->obj3AA8);
 }
 
 /* Waits until those heads are loaded (demo). */
@@ -941,7 +947,7 @@ void DemoMatchState_WaitNewFaces(u8 *arg0)
 {
     MatchLooks_Get();
     if (MatchLooks_IsAllDone() != 0) {
-        DemoMatchState_NextStep(arg0 + 0x3AA8);
+        DemoMatchState_NextStep(((DemoMatchState *)arg0)->obj3AA8);
     }
 }
 
@@ -949,7 +955,7 @@ void DemoMatchState_WaitNewFaces(u8 *arg0)
 void DemoMatchState_StartPreparation(u8 *arg0)
 {
     MatchState_EnterPreparation();
-    DemoMatchState_NextStep(arg0 + 0x3AA8);
+    DemoMatchState_NextStep(((DemoMatchState *)arg0)->obj3AA8);
 }
 
 #pragma dont_inline on
@@ -958,10 +964,10 @@ void DemoMatchState_WaitPreparation(u8 *arg0) {
     if (MatchState_IsPreparationOver(arg0) != 0) {
         switch (MatchState_GetResult(arg0)) {
         case 2:
-            DemoMatchState_SetStep((s32 *)(arg0 + 0x3AA8), 5);
+            DemoMatchState_SetStep((s32 *)(((DemoMatchState *)arg0)->obj3AA8), 5);
             break;
         case 3:
-            DemoMatchState_SetStep((s32 *)(arg0 + 0x3AA8), 0xB);
+            DemoMatchState_SetStep((s32 *)(((DemoMatchState *)arg0)->obj3AA8), 0xB);
             break;
         }
     }
@@ -971,7 +977,7 @@ void DemoMatchState_WaitPreparation(u8 *arg0) {
 void DemoMatchState_StartPlay(u8 *arg0)
 {
     MatchState_EnterPlay();
-    DemoMatchState_NextStep(arg0 + 0x3AA8);
+    DemoMatchState_NextStep(((DemoMatchState *)arg0)->obj3AA8);
 }
 
 /* When the game stops, goes to what made it stop: change of sides, end, injury, pause or replay (demo). */
@@ -979,19 +985,19 @@ void DemoMatchState_WaitPlay(u8 *arg0) {
     if (MatchState_IsPlayOver(arg0) != 0) {
         switch (MatchState_GetResult(arg0)) {
         case 4:
-            DemoMatchState_SetStep((s32 *)(arg0 + 0x3AA8), 7);
+            DemoMatchState_SetStep((s32 *)(((DemoMatchState *)arg0)->obj3AA8), 7);
             break;
         case 5:
-            DemoMatchState_SetStep((s32 *)(arg0 + 0x3AA8), 9);
+            DemoMatchState_SetStep((s32 *)(((DemoMatchState *)arg0)->obj3AA8), 9);
             break;
         case 3:
-            DemoMatchState_SetStep((s32 *)(arg0 + 0x3AA8), 0xB);
+            DemoMatchState_SetStep((s32 *)(((DemoMatchState *)arg0)->obj3AA8), 0xB);
             break;
         case 6:
-            DemoMatchState_SetStep((s32 *)(arg0 + 0x3AA8), 0xD);
+            DemoMatchState_SetStep((s32 *)(((DemoMatchState *)arg0)->obj3AA8), 0xD);
             break;
         case 13:
-            DemoMatchState_SetStep((s32 *)(arg0 + 0x3AA8), 0x11);
+            DemoMatchState_SetStep((s32 *)(((DemoMatchState *)arg0)->obj3AA8), 0x11);
             break;
         }
     }
@@ -1001,7 +1007,7 @@ void DemoMatchState_WaitPlay(u8 *arg0) {
 void DemoMatchState_StartSideChange(u8 *arg0)
 {
     MatchState_EnterSideChange();
-    DemoMatchState_NextStep(arg0 + 0x3AA8);
+    DemoMatchState_NextStep(((DemoMatchState *)arg0)->obj3AA8);
 }
 
 /* After the change of sides goes to the at-bat or to a substitution (demo). */
@@ -1009,13 +1015,13 @@ void DemoMatchState_WaitSideChange(u8 *arg0) {
     if (MatchState_IsSideChangeOver(arg0) != 0) {
         switch (MatchState_GetResult(arg0)) {
         case 1:
-            DemoMatchState_SetStep((s32 *)(arg0 + 0x3AA8), 0);
+            DemoMatchState_SetStep((s32 *)(((DemoMatchState *)arg0)->obj3AA8), 0);
             break;
         case 7:
-            DemoMatchState_SetStep((s32 *)(arg0 + 0x3AA8), 0xD);
+            DemoMatchState_SetStep((s32 *)(((DemoMatchState *)arg0)->obj3AA8), 0xD);
             break;
         case 13:
-            DemoMatchState_SetStep((s32 *)(arg0 + 0x3AA8), 0x11);
+            DemoMatchState_SetStep((s32 *)(((DemoMatchState *)arg0)->obj3AA8), 0x11);
             break;
         }
     }
@@ -1027,14 +1033,14 @@ void DemoMatchState_WaitSideChange(u8 *arg0) {
 void DemoMatchState_StartMatchEnd(u8 *arg0)
 {
     MatchState_EnterMatchEnd();
-    DemoMatchState_NextStep(arg0 + 0x3AA8);
+    DemoMatchState_NextStep(((DemoMatchState *)arg0)->obj3AA8);
 }
 
 #pragma dont_inline on
 /* Waits until the end of the demo match is over. */
 void DemoMatchState_WaitMatchEnd(u8 *arg0) {
     if (MatchState_IsMatchEndOver(arg0) != 0) {
-        DemoMatchState_SetLevelStep((s32 *)(arg0 + 0x3AA8), 0, 2);
+        DemoMatchState_SetLevelStep((s32 *)(((DemoMatchState *)arg0)->obj3AA8), 0, 2);
     }
 }
 #pragma dont_inline reset
@@ -1043,7 +1049,7 @@ void DemoMatchState_WaitMatchEnd(u8 *arg0) {
 void DemoMatchState_StartInjury(u8 *arg0)
 {
     MatchState_EnterInjury();
-    DemoMatchState_NextStep(arg0 + 0x3AA8);
+    DemoMatchState_NextStep(((DemoMatchState *)arg0)->obj3AA8);
 }
 
 #pragma dont_inline on
@@ -1052,13 +1058,13 @@ void DemoMatchState_WaitInjury(u8 *arg0) {
     if (MatchState_IsInjuryOver(arg0) != 0) {
         switch (MatchState_GetResult(arg0)) {
         case 1:
-            DemoMatchState_SetStep((s32 *)(arg0 + 0x3AA8), 0);
+            DemoMatchState_SetStep((s32 *)(((DemoMatchState *)arg0)->obj3AA8), 0);
             break;
         case 7:
-            DemoMatchState_SetStep((s32 *)(arg0 + 0x3AA8), 0xD);
+            DemoMatchState_SetStep((s32 *)(((DemoMatchState *)arg0)->obj3AA8), 0xD);
             break;
         case 13:
-            DemoMatchState_SetStep((s32 *)(arg0 + 0x3AA8), 0x11);
+            DemoMatchState_SetStep((s32 *)(((DemoMatchState *)arg0)->obj3AA8), 0x11);
             break;
         }
     }
@@ -1074,24 +1080,24 @@ void DemoMatchState_StartPause(u8 *arg0) {
         MatchState_EnterPause(arg0, 1);
         break;
     }
-    DemoMatchState_NextStep(arg0 + 0x3AA8);
+    DemoMatchState_NextStep(((DemoMatchState *)arg0)->obj3AA8);
 }
 
 /* After the pause goes on, shows a replay or leaves (demo). */
 void DemoMatchState_WaitPause(u8 *arg0) {
     if (MatchState_IsPauseOver(arg0) != 0) {
         if (MatchState_GetPhase(arg0) == 4) {
-            DemoMatchState_SetLevelStep((s32 *)(arg0 + 0x3AA8), 0, 2);
+            DemoMatchState_SetLevelStep((s32 *)(((DemoMatchState *)arg0)->obj3AA8), 0, 2);
         } else {
             switch (MatchState_GetResult(arg0)) {
             case 1:
-                DemoMatchState_SetStep((s32 *)(arg0 + 0x3AA8), 0);
+                DemoMatchState_SetStep((s32 *)(((DemoMatchState *)arg0)->obj3AA8), 0);
                 break;
             case 2:
-                DemoMatchState_SetStep((s32 *)(arg0 + 0x3AA8), 5);
+                DemoMatchState_SetStep((s32 *)(((DemoMatchState *)arg0)->obj3AA8), 5);
                 break;
             case 9:
-                DemoMatchState_SetStep((s32 *)(arg0 + 0x3AA8), 0xF);
+                DemoMatchState_SetStep((s32 *)(((DemoMatchState *)arg0)->obj3AA8), 0xF);
                 break;
             }
         }
@@ -1103,13 +1109,13 @@ void DemoMatchState_WaitPause(u8 *arg0) {
 void DemoMatchState_StartReplay(u8 *arg0)
 {
     MatchState_EnterReplay();
-    DemoMatchState_NextStep(arg0 + 0x3AA8);
+    DemoMatchState_NextStep(((DemoMatchState *)arg0)->obj3AA8);
 }
 
 /* After the replay goes to the change of sides or to the at-bat (demo). */
 void DemoMatchState_WaitReplay(u8 *arg0) {
     if (MatchState_IsReplayOver(arg0) != 0 && MatchState_GetResult(arg0) == 1) {
-        DemoMatchState_SetStep((s32 *)(arg0 + 0x3AA8), 0);
+        DemoMatchState_SetStep((s32 *)(((DemoMatchState *)arg0)->obj3AA8), 0);
     }
 }
 
@@ -1117,13 +1123,13 @@ void DemoMatchState_WaitReplay(u8 *arg0) {
 void DemoMatchState_StartDemoEnd(u8 *arg0)
 {
     MatchState_EnterDemoEnd();
-    DemoMatchState_NextStep(arg0 + 0x3AA8);
+    DemoMatchState_NextStep(((DemoMatchState *)arg0)->obj3AA8);
 }
 
 /* Waits until the demo is closed. */
 void DemoMatchState_WaitDemoEnd(u8 *arg0) {
     if (MatchState_IsDemoEndOver(arg0) != 0) {
-        DemoMatchState_SetLevelStep((s32 *)(arg0 + 0x3AA8), 0, 2);
+        DemoMatchState_SetLevelStep((s32 *)(((DemoMatchState *)arg0)->obj3AA8), 0, 2);
     }
 }
 

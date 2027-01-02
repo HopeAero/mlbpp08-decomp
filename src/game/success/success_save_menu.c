@@ -27,12 +27,20 @@
 
 /* Success Save Menu: 0x2CC0 bytes. */
 typedef struct SuccessSaveMenu {
-    u8 pad0[0x29B4];
+    /* 0000 */ void *unk0;
+    /* 0004 */ u8 pad4[0x2934];
+    /* 2938 */ void *unk2938;
+    /* 293C */ u8 pad293C[0xC];
+    /* 2948 */ u8 obj2948[0x6C];
     /* 29B4 */ u8 unk29B4;
-    u8 pad29B5[0x2EB];
+    /* 29B5 */ u8 pad29B5[0x3];
+    /* 29B8 */ u8 obj29B8[0xE8];
+    /* 2AA0 */ u8 obj2AA0[0x100];
+    /* 2BA0 */ u8 obj2BA0[0x100];
     /* 2CA0 */ void *unk2CA0;
     /* 2CA4 */ void *unk2CA4;
-    u8 pad2CA8[0x8];
+    /* 2CA8 */ void *unk2CA8;
+    /* 2CAC */ void *unk2CAC;
     /* 2CB0 */ void *unk2CB0;
     u8 pad2CB4[0xC];
 } SuccessSaveMenu;
@@ -645,19 +653,19 @@ void *SuccessSaveMenu_Create(void *arg, s32 side) {
 
     MenuScreen_Create(obj);
     StepState_Create(obj + 0x2938);
-    *(void **)(obj + 0x0) = ((u8 *)lbl_1_data_49010);
-    *(void **)(obj + 0x2938) = ((u8 *)lbl_1_data_49010) + 0xDC;
+    ((SuccessSaveMenu *)obj)->unk0 = ((u8 *)lbl_1_data_49010);
+    ((SuccessSaveMenu *)obj)->unk2938 = ((u8 *)lbl_1_data_49010) + 0xDC;
     obj[0x2944] = side;
-    ListCursor_Create(obj + 0x2948);
+    ListCursor_Create(((SuccessSaveMenu *)obj)->obj2948);
     obj[0x29B4] = 0;
-    Player_CreateCopy(obj + 0x29B8, (gMatch + 0x10000) + obj[0x2944] * 0xE4 - 0x1330);
-    Picture_Create(obj + 0x2AA0);
-    Picture_Create(obj + 0x2BA0);
-    *(s32 *)(obj + 0x2CA0) = 0;
-    *(s32 *)(obj + 0x2CA4) = 0;
-    *(s32 *)(obj + 0x2CA8) = 0;
-    *(s32 *)(obj + 0x2CAC) = 0;
-    *(s32 *)(obj + 0x2CB0) = 0;
+    Player_CreateCopy(((SuccessSaveMenu *)obj)->obj29B8, (gMatch + 0x10000) + obj[0x2944] * 0xE4 - 0x1330);
+    Picture_Create(((SuccessSaveMenu *)obj)->obj2AA0);
+    Picture_Create(((SuccessSaveMenu *)obj)->obj2BA0);
+    *(s32 *)((u8 *)&((SuccessSaveMenu *)obj)->unk2CA0) = 0;
+    *(s32 *)((u8 *)&((SuccessSaveMenu *)obj)->unk2CA4) = 0;
+    *(s32 *)((u8 *)&((SuccessSaveMenu *)obj)->unk2CA8) = 0;
+    *(s32 *)((u8 *)&((SuccessSaveMenu *)obj)->unk2CAC) = 0;
+    *(s32 *)((u8 *)&((SuccessSaveMenu *)obj)->unk2CB0) = 0;
     if (0.0f != Fade_GetOpacity()) {
         Fade_SetFrames(30);
         Fade_StartTo(0.0f);
@@ -671,27 +679,27 @@ void *SuccessSaveMenu_Create(void *arg, s32 side) {
 /* Closes the screen to keep the player. */
 extern "C" void *SuccessSaveMenu_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VDel1D704C *a = *(VDel1D704C **)(arg0 + 0x2CA0);
+        VDel1D704C *a = ((VDel1D704C *)((SuccessSaveMenu *)arg0)->unk2CA0);
         *(void **)arg0 = ((u8 *)lbl_1_data_49010);
-        *(void **)(arg0 + 0x2938) = ((u8 *)lbl_1_data_49010) + 0xDC;
+        ((SuccessSaveMenu *)arg0)->unk2938 = ((u8 *)lbl_1_data_49010) + 0xDC;
         if (a != 0) {
             if (a != 0) a->vf08(1);
-            *(VDel1D704C **)(arg0 + 0x2CA0) = 0;
+            *(VDel1D704C **)((u8 *)&((SuccessSaveMenu *)arg0)->unk2CA0) = 0;
         }
-        VDel1D704C *b = *(VDel1D704C **)(arg0 + 0x2CA8);
+        VDel1D704C *b = ((VDel1D704C *)((SuccessSaveMenu *)arg0)->unk2CA8);
         if (b != 0) {
             if (b != 0) b->vf08(1);
-            *(VDel1D704C **)(arg0 + 0x2CA8) = 0;
+            *(VDel1D704C **)((u8 *)&((SuccessSaveMenu *)arg0)->unk2CA8) = 0;
         }
-        VDel1D704C *c = *(VDel1D704C **)(arg0 + 0x2CAC);
+        VDel1D704C *c = ((VDel1D704C *)((SuccessSaveMenu *)arg0)->unk2CAC);
         if (c != 0) {
             if (c != 0) c->vf08(1);
-            *(VDel1D704C **)(arg0 + 0x2CAC) = 0;
+            *(VDel1D704C **)((u8 *)&((SuccessSaveMenu *)arg0)->unk2CAC) = 0;
         }
-        Picture_Destroy(arg0 + 0x2BA0, -1);
-        Picture_Destroy(arg0 + 0x2AA0, -1);
-        Player_Destroy(arg0 + 0x29B8, -1);
-        ListCursor_Destroy(arg0 + 0x2948, -1);
+        Picture_Destroy(((SuccessSaveMenu *)arg0)->obj2BA0, -1);
+        Picture_Destroy(((SuccessSaveMenu *)arg0)->obj2AA0, -1);
+        Player_Destroy(((SuccessSaveMenu *)arg0)->obj29B8, -1);
+        ListCursor_Destroy(((SuccessSaveMenu *)arg0)->obj2948, -1);
         StepState_Destroy(arg0 + 0x2938, 0);
         MenuScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -716,7 +724,7 @@ void SuccessSaveMenu_Build(void *arg0) {
 
 /* Runs the option that is open: the menu, saving, the password or the question before leaving. */
 void SuccessSaveMenu_Update(u8 *arg0) {
-    switch (fn_1_8B374(arg0 + 0x2938)) {
+    switch (fn_1_8B374((u8 *)&((SuccessSaveMenu *)arg0)->unk2938)) {
     case 0:
         SuccessSaveMenu_ReadButtons(arg0);
         break;
@@ -833,7 +841,7 @@ void SuccessSaveMenu_UpdateSaving(void *arg0) {
         }
         CursorFrame_SetStill(((SuccessSaveMenu *)arg0)->unk2CA0, 0);
         PlayerSheet_SetInputLocked(((SuccessSaveMenu *)arg0)->unk2CA4, 0);
-        StepState_Set((char *)arg0 + 0x2938, 0);
+        StepState_Set((u8 *)&((SuccessSaveMenu *)arg0)->unk2938, 0);
     }
 }
 
@@ -851,7 +859,7 @@ int PlayerSaveList_WasSaved(void *arg0) {
 /* Shows the player's password until a button is pressed. */
 extern "C" void SuccessSaveMenu_UpdatePassword(void *arg0) {
     s32 done = 0;
-    (*(fn_1_1C50C8_child **)((u8 *)arg0 + 0x2CA8))->vf10(1);
+    (((fn_1_1C50C8_child *)((SuccessSaveMenu *)arg0)->unk2CA8))->vf10(1);
     if (Input_IsAcceptPressed(0) != 0) {
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
         done = 1;
@@ -865,10 +873,10 @@ extern "C" void SuccessSaveMenu_UpdatePassword(void *arg0) {
         Screen_AddHelpItem(arg0, 1);
         Screen_AddHelpButton(arg0, 0xF, 4);
         Screen_FinishHelpBar(arg0);
-        (*(fn_1_1C50C8_child **)((u8 *)arg0 + 0x2CA8))->vf10(0);
+        (((fn_1_1C50C8_child *)((SuccessSaveMenu *)arg0)->unk2CA8))->vf10(0);
         PlayerSheet_SetInputLocked(((SuccessSaveMenu *)arg0)->unk2CA4, 0);
-        (*(fn_1_1C50C8_child **)((u8 *)arg0 + 0x2CA0))->vf10(1);
-        StepState_Set((u8 *)arg0 + 0x2938, 0);
+        (((fn_1_1C50C8_child *)((SuccessSaveMenu *)arg0)->unk2CA0))->vf10(1);
+        StepState_Set((u8 *)&((SuccessSaveMenu *)arg0)->unk2938, 0);
     }
 }
 
@@ -879,23 +887,23 @@ extern "C" void CursorFrame_SetStill(void *, s32);
 /* Asks if the player really wants to leave without saving. */
 extern "C" void SuccessSaveMenu_UpdateQuestion(void *arg0) {
     u8 *obj = (u8 *)arg0;
-    switch (fn_1_8B58C(obj + 0x2938)) {
+    switch (fn_1_8B58C((u8 *)&((SuccessSaveMenu *)obj)->unk2938)) {
     case 0:
-        (*(V1B2C8C **)(obj + 0x2CAC))->vf10(1);
-        YesNoWindow_Open(*(void **)(obj + 0x2CAC), 1, 1);
+        (((V1B2C8C *)((SuccessSaveMenu *)obj)->unk2CAC))->vf10(1);
+        YesNoWindow_Open(((SuccessSaveMenu *)obj)->unk2CAC, 1, 1);
         StepState_GoToNextPart((s32 *)(obj + 0x2938));
         break;
     case 1:
-        if (YesNoWindow_IsWaiting(*(void **)(obj + 0x2CAC)) == 0) {
-            (*(V1B2C8C **)(obj + 0x2CAC))->vf10(0);
-            if (YesNoWindow_ReadAnswer(*(void **)(obj + 0x2CAC)) != 0) {
+        if (YesNoWindow_IsWaiting(((SuccessSaveMenu *)obj)->unk2CAC) == 0) {
+            (((V1B2C8C *)((SuccessSaveMenu *)obj)->unk2CAC))->vf10(0);
+            if (YesNoWindow_ReadAnswer(((SuccessSaveMenu *)obj)->unk2CAC) != 0) {
                 memset((gMatch + 0x10000) + obj[0x2944] * 0xE4 - 0x1330, 0, 0xE4);
-                PlayerSheet_SetInputLocked(*(void **)(obj + 0x2CA4), 1);
-                (*(V1B2C8C **)(obj + 0x2CA0))->vf10(0);
+                PlayerSheet_SetInputLocked(((SuccessSaveMenu *)obj)->unk2CA4, 1);
+                (((V1B2C8C *)((SuccessSaveMenu *)obj)->unk2CA0))->vf10(0);
                 Screen_SetState(obj, 7);
             } else {
-                PlayerSheet_SetInputLocked(*(void **)(obj + 0x2CA4), 0);
-                CursorFrame_SetStill(*(void **)(obj + 0x2CA0), 0);
+                PlayerSheet_SetInputLocked(((SuccessSaveMenu *)obj)->unk2CA4, 0);
+                CursorFrame_SetStill(((SuccessSaveMenu *)obj)->unk2CA0, 0);
                 StepState_Set(obj + 0x2938, 0);
             }
         }

@@ -19,7 +19,11 @@ typedef struct WrigleyField {
     u8 pad5C8[0xEC];
     /* 6B4 */ u8 *unk6B4;
     /* 6B8 */ u8 *unk6B8;
-    u8 pad6BC[0x274];
+    /* 06BC */ u8 pad6BC[0x14];
+    /* 06D0 */ u8 obj6D0[0x10B];
+    /* 07DB */ u8 obj7DB[0x5D];
+    /* 0838 */ s32 *unk838;
+    /* 083C */ u8 pad83C[0xF4];
 } WrigleyField;
 
 extern u8 *gMatch;
@@ -115,10 +119,10 @@ void WrigleyField_Build(void *arg0) {
     s32 i;
     f32 k;
     Stadium_Build(arg0);
-    StadiumMesh_SetOpenField((u8 *)arg0 + 0x6D0, -580.0f);
+    StadiumMesh_SetOpenField(((WrigleyField *)arg0)->obj6D0, -580.0f);
     if (((WrigleyField *)arg0)->unk5C4 != 7) {
         k = 1000.0f;
-        for (i = 0, off = 0; i < **(s32 **)((u8 *)arg0 + 0x838); off += 0x54, i++) {
+        for (i = 0, off = 0; i < *((WrigleyField *)arg0)->unk838; off += 0x54, i++) {
             s32 t;
             rec = ((WrigleyField *)arg0)->unk6B4 + off;
             t = rec[0x53] - 1;
@@ -266,7 +270,7 @@ void WrigleyField_SetAtBatView(void *arg0) {
         s32 idx = ((s32 *)arg0)[0x83C / 4 + i];
         if (idx != 0) {
             if (*(u8 *)(((WrigleyField *)arg0)->unk6B4 + idx * 0x54 + 0x52) == 8) {
-                (((WrigleyField *)arg0)->unk6B8)[idx] = *((u8 *)arg0 + 0x7DB);
+                (((WrigleyField *)arg0)->unk6B8)[idx] = *(((WrigleyField *)arg0)->obj7DB);
             } else {
                 (((WrigleyField *)arg0)->unk6B8)[idx] = 1;
             }
@@ -283,7 +287,7 @@ void WrigleyField_SetFieldView(void *arg0) {
         s32 idx = ((s32 *)arg0)[0x83C / 4 + i];
         if (idx != 0) {
             if (*(u8 *)(((WrigleyField *)arg0)->unk6B4 + idx * 0x54 + 0x52) == 8) {
-                (((WrigleyField *)arg0)->unk6B8)[idx] = *((u8 *)arg0 + 0x7DB);
+                (((WrigleyField *)arg0)->unk6B8)[idx] = *(((WrigleyField *)arg0)->obj7DB);
             } else {
                 (((WrigleyField *)arg0)->unk6B8)[idx] = 1;
             }

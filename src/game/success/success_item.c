@@ -41,14 +41,27 @@ typedef struct SuccessEquipMenu {
     u8 pad46[0x16];
     /* 5C */ void *unk5C;
     /* 60 */ void *unk60;
-    u8 pad64[0x1];
+    /* 0064 */ u8 obj64[0x1];
     /* 65 */ u8 unk65;
-    u8 pad66[0xA];
+    /* 0066 */ u8 pad66[0x2];
+    /* 0068 */ s32 unk68;
+    /* 006C */ s32 unk6C;
     /* 70 */ void *surfBuilder70;
-    u8 pad74[0xC];
+    /* 0074 */ s32 unk74;
+    /* 0078 */ s32 unk78;
+    /* 007C */ s32 unk7C;
     /* 80 */ s32 unk80;
     /* 84 */ void *unk84;
-    u8 pad88[0x28];
+    /* 0088 */ s32 unk88;
+    /* 008C */ s32 unk8C;
+    /* 0090 */ s32 unk90;
+    /* 0094 */ u8 obj94[0x4];
+    /* 0098 */ s32 unk98;
+    /* 009C */ s32 unk9C;
+    /* 00A0 */ s32 unkA0;
+    /* 00A4 */ s32 unkA4;
+    /* 00A8 */ s32 unkA8;
+    /* 00AC */ s32 unkAC;
 } SuccessEquipMenu;
 
 /* a picture and the place where it is drawn */
@@ -377,11 +390,19 @@ void SuccessMate_SetCondition(void *arg0, u8 arg1) {
     *((u8 *)arg0 + 0xE6) = arg1;
 }
 
+typedef struct ShortBag {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ void *unk4;
+    /* 0008 */ void *unk8;
+    /* 000C */ int unkC;
+    /* 0010 */ u8 pad10[0x4];
+    /* 0014 */ int unk14;
+} ShortBag;
 /* Creates an empty list of small numbers, used to draw things at random. */
 void *ShortBag_Create(void *arg0) {
     *(void **)arg0 = ((unsigned int *)lbl_1_data_50060);
-    ShortBag_CreateEndNode((char *)arg0 + 4);
-    *(int *)((char *)arg0 + 0x14) = 0;
+    ShortBag_CreateEndNode((u8 *)&((ShortBag *)arg0)->unk4);
+    ((ShortBag *)arg0)->unk14 = 0;
     return arg0;
 }
 
@@ -392,8 +413,8 @@ void ShortBag_CreateNodeBase(void *);
 void *ShortBag_CreateEndNode(void *arg0) {
     ShortBag_CreateNodeBase(arg0);
     *(void **)arg0 = ((unsigned char *)lbl_1_data_50070);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    ((ShortBag *)arg0)->unk8 = arg0;
+    ((ShortBag *)arg0)->unk4 = arg0;
     return arg0;
 }
 
@@ -426,9 +447,9 @@ void *ShortBag_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((unsigned int *)lbl_1_data_50060);
         ShortBag_Clear(arg0);
-        *(int *)((char *)arg0 + 8) = 0;
-        *(int *)((char *)arg0 + 0xc) = 0;
-        ShortBag_DestroyNode((char *)arg0 + 4, -1);
+        *(int *)((u8 *)&((ShortBag *)arg0)->unk8) = 0;
+        ((ShortBag *)arg0)->unkC = 0;
+        ShortBag_DestroyNode((u8 *)&((ShortBag *)arg0)->unk4, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -451,7 +472,7 @@ void ShortBag_Clear(void *arg0) {
 /* Takes the last number out of the list and deletes it. */
 extern "C" void ShortBag_RemoveLast(void *arg0) {
     s32 *list = (s32 *)arg0;
-    u8 *sentinel = (u8 *)list + 4;
+    u8 *sentinel = (u8 *)&((ShortBag *)list)->unk4;
     u8 *node = (u8 *)list[2];
     *(u8 **)(*(u8 **)(node + 4) + 8) = sentinel;
     list[2] = *(s32 *)(list[2] + 4);
@@ -484,20 +505,20 @@ void ShortBag_Add(void *arg0, void *arg1) {
     if (node != 0) {
         node = ShortBag_CreateNode(node, *(unsigned short *)arg1);
     }
-    *(void **)((char *)node + 4) = *(void **)((char *)arg0 + 8);
-    *(void **)((char *)node + 8) = (char *)arg0 + 4;
-    *(void **)((char *)*(void **)((char *)arg0 + 8) + 8) = node;
-    *(void **)((char *)arg0 + 8) = node;
-    *(unsigned int *)((char *)arg0 + 0x14) += 1;
+    *(void **)((char *)node + 4) = ((ShortBag *)arg0)->unk8;
+    *(void **)((char *)node + 8) = (u8 *)&((ShortBag *)arg0)->unk4;
+    *(void **)((char *)((ShortBag *)arg0)->unk8 + 8) = node;
+    ((ShortBag *)arg0)->unk8 = node;
+    *(unsigned int *)((u8 *)&((ShortBag *)arg0)->unk14) += 1;
 }
 
 /* Creates one entry of the list with its number. */
 void *ShortBag_CreateNode(void *arg0, int arg1) {
     ShortBag_CreateNodeBase(arg0);
-    *(short *)((char *)arg0 + 0xc) = arg1;
+    *(short *)((u8 *)&((ShortBag *)arg0)->unkC) = arg1;
     *(void **)arg0 = ((unsigned char *)lbl_1_data_50070);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    ((ShortBag *)arg0)->unk8 = arg0;
+    ((ShortBag *)arg0)->unk4 = arg0;
     return arg0;
 }
 
@@ -508,8 +529,8 @@ void *ShortBag_CreateCopy(void *arg0, void *arg1) {
     s32 it;
     s32 end;
     *(void **)arg0 = ((unsigned int *)lbl_1_data_50060);
-    ShortBag_CreateEndNode((char *)arg0 + 4);
-    *(int *)((char *)arg0 + 0x14) = 0;
+    ShortBag_CreateEndNode((u8 *)&((ShortBag *)arg0)->unk4);
+    ((ShortBag *)arg0)->unk14 = 0;
     for (ShortBag_GetFirst(&it, arg1); ShortBag_GetEnd(&end, arg1), ShortBag_IsOtherPlace(&it, &end); ShortBag_MoveNext(&it)) {
         ShortBag_Add(arg0, ShortBag_GetValue(&it));
     }
@@ -552,7 +573,7 @@ int ShortBag_IsEmpty(void *arg0) {
 #pragma dont_inline reset
 /* Tells how many numbers the list has. */
 s32 ShortBag_GetCount(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x14);
+    return ((s32)((ShortBag *)arg0)->unk14);
 }
 #pragma cplusplus on
 #pragma cplusplus on
@@ -620,7 +641,7 @@ s32 ShortBag_GetNextNode(void *arg0) {
 
 /* Gives where the number of an entry is. */
 void *ShortBag_GetNodeValue(void *arg0) {
-    return (char *)arg0 + 0xC;
+    return (u8 *)&((ShortBag *)arg0)->unkC;
 }
 
 #pragma cplusplus on
@@ -1434,10 +1455,10 @@ extern "C" void *SuccessEquipMenu_Create(Obj1EA *obj, void *arg1) {
     extern MenuCallback lbl_1_data_500A0[];
     SuccessWindow_Create(obj);
     *(void **)obj = ((u8 *)lbl_1_data_500A0);
-    *(void **)((u8 *)obj + 0x5C) = arg1;
+    ((SuccessEquipMenu *)obj)->unk5C = arg1;
     SuccessEquipMenu_Init(obj);
     obj->vf1C(0);
-    *((u8 *)obj + 0x64) = 0;
+    *(((SuccessEquipMenu *)obj)->obj64) = 0;
     return obj;
 }
 #pragma cplusplus reset
@@ -1617,7 +1638,7 @@ extern "C" void SuccessEquipMenu_MoveCursor(void *p, int arg1) {
 extern void *SuccessEquipMenu_Create(void *, void *);
 /* Chooses bat, glove or spikes if the player has any. */
 extern "C" int SuccessEquipMenu_SelectKind(void *arg0) {
-    s32 kind = *((u8 *)arg0 + 0x40);
+    s32 kind = *((u8 *)&((SuccessEquipMenu *)arg0)->unk40);
     if (kind == 3 && SuccessEndMenu_Get() != 0) {
         Sound_Post(0x1003);
         return 0;
@@ -1647,26 +1668,26 @@ extern "C" s32 SuccessEquipMenu_UpdateList(SuccessEquipMenu *self) {
 void SuccessEquipMenu_Init(void *p) {
     u8 *arg0 = p;
     extern u8 lbl_1_bss_BA58[];
-    *(s32 *)(arg0 + 0x6C) = 0;
-    *(s32 *)(arg0 + 0x70) = 0;
-    *(s32 *)(arg0 + 0x74) = 0;
-    *(s32 *)(arg0 + 0x78) = 0;
-    *(s32 *)(arg0 + 0x7C) = 0;
-    *(s32 *)(arg0 + 0x80) = 0;
-    *(s32 *)(arg0 + 0x84) = 0;
-    *(s32 *)(arg0 + 0x88) = 0;
-    *(s32 *)(arg0 + 0x8C) = 0;
-    *(s32 *)(arg0 + 0x90) = 0;
-    *(s32 *)(arg0 + 0x98) = 0;
-    *(s32 *)(arg0 + 0x9C) = 0;
-    *(s32 *)(arg0 + 0xA0) = 0;
-    *(s32 *)(arg0 + 0xA4) = 0;
-    *(s32 *)(arg0 + 0xA8) = 0;
-    *(s32 *)(arg0 + 0xAC) = 0;
+    ((SuccessEquipMenu *)arg0)->unk6C = 0;
+    *(s32 *)((u8 *)&((SuccessEquipMenu *)arg0)->surfBuilder70) = 0;
+    ((SuccessEquipMenu *)arg0)->unk74 = 0;
+    ((SuccessEquipMenu *)arg0)->unk78 = 0;
+    ((SuccessEquipMenu *)arg0)->unk7C = 0;
+    ((SuccessEquipMenu *)arg0)->unk80 = 0;
+    *(s32 *)((u8 *)&((SuccessEquipMenu *)arg0)->unk84) = 0;
+    ((SuccessEquipMenu *)arg0)->unk88 = 0;
+    ((SuccessEquipMenu *)arg0)->unk8C = 0;
+    ((SuccessEquipMenu *)arg0)->unk90 = 0;
+    ((SuccessEquipMenu *)arg0)->unk98 = 0;
+    ((SuccessEquipMenu *)arg0)->unk9C = 0;
+    ((SuccessEquipMenu *)arg0)->unkA0 = 0;
+    ((SuccessEquipMenu *)arg0)->unkA4 = 0;
+    ((SuccessEquipMenu *)arg0)->unkA8 = 0;
+    ((SuccessEquipMenu *)arg0)->unkAC = 0;
     if (Player_GetMainPosition(lbl_1_bss_BA58) == 1) {
-        *(s32 *)(arg0 + 0x68) = 1;
+        ((SuccessEquipMenu *)arg0)->unk68 = 1;
     } else {
-        *(s32 *)(arg0 + 0x68) = 0;
+        ((SuccessEquipMenu *)arg0)->unk68 = 0;
     }
     arg0[0x40] = 0;
 }
@@ -1759,23 +1780,23 @@ extern "C" u32 SuccessEquipMenu_Slide(void *arg0, int arg1) {
         }
     }
     r = ((VObj1E9440 *)arg0)->vf34();
-    Pane_SetPosXY(*(void **)((u8 *)arg0 + 0x80), 0.0f, ((SuccessEquipMenu *)arg0)->unk44);
+    Pane_SetPosXY(*(void **)((u8 *)&((SuccessEquipMenu *)arg0)->unk80), 0.0f, ((SuccessEquipMenu *)arg0)->unk44);
     return r != 0;
 }
 
 /* Draws the mark under the kind of gear being pointed at. */
 extern "C" void SuccessEquipMenu_DrawTab(u8 *arg0) {
     SuccessEquipMenu *self = (SuccessEquipMenu *)arg0;
-    Obj1E951 *obj = *(Obj1E951 **)((u8 *)self + 0x70);
+    Obj1E951 *obj = ((Obj1E951 *)((SuccessEquipMenu *)self)->surfBuilder70);
     if (obj != 0) {
         if (obj != 0) {
             obj->vf08(1);
         }
-        *(Obj1E951 **)((u8 *)self + 0x70) = 0;
+        *(Obj1E951 **)((u8 *)&((SuccessEquipMenu *)self)->surfBuilder70) = 0;
     }
     self->surfBuilder70 = SurfBuilder_Create(0x40);
     ((void (*)(void *, s32, s32, s32, s32))SuccessEquipMenu_DrawPicture)((u8 *)self, 1, 2, ((s8)(u8)self->unk40) * 0x58 + 0x24, 0x117);
-    Picture_SetData(self->unk84, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)((u8 *)self + 0x70)), 1)));
+    Picture_SetData(self->unk84, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)((u8 *)&((SuccessEquipMenu *)self)->surfBuilder70)), 1)));
 }
 
 extern "C" void SuccessEquipMenu_DrawSymbol(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4);
@@ -1924,14 +1945,14 @@ extern "C" void SuccessEquipMenu_DrawRow(void *arg0, s32 row, s32 id) {
 
 /* Draws one picture of the common set on a layer of the equipment screen. */
 void SuccessEquipMenu_DrawFramePicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
-    u16 *flags = (u16 *)(arg0 + 0x94);
+    u16 *flags = (u16 *)(((SuccessEquipMenu *)arg0)->obj94);
     SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + 0x6C + arg1 * 4)), FILE_ScsDispBase1, lbl_1_data_50190[arg2], arg3, arg4);
     *flags = *flags | (1 << arg1);
 }
 
 /* Draws one picture of its own set on a layer of the equipment screen. */
 void SuccessEquipMenu_DrawPicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
-    u16 *flags = (u16 *)(arg0 + 0x94);
+    u16 *flags = (u16 *)(((SuccessEquipMenu *)arg0)->obj94);
     SurfBuilder_AddGroupAt((void *)(*(s32 *)(arg0 + 0x6C + arg1 * 4)), FILE_ScsItemEqp, lbl_1_data_50174[arg2], arg3, arg4);
     *flags = *flags | (1 << arg1);
 }
@@ -1939,7 +1960,7 @@ void SuccessEquipMenu_DrawPicture(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 ar
 /* Draws a number or a small sign on a layer of the equipment screen. */
 void SuccessEquipMenu_DrawSymbol(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, s16 arg4) {
     extern s32 lbl_1_data_501B4[];
-    u16 *flags = (u16 *)(arg0 + 0x94);
+    u16 *flags = (u16 *)(((SuccessEquipMenu *)arg0)->obj94);
     SurfBuilder_AddFromFileAt((void *)(*(s32 *)(arg0 + 0x6C + arg1 * 4)), FILE_ScsItemEqp, lbl_1_data_501B4[arg2], arg3, arg4);
     *flags = *flags | (1 << arg1);
 }
@@ -2060,16 +2081,16 @@ void SuccessEquipMenu_DrawBonus(void *arg0, s32 side, u32 kind, s32 n, s32 x, s3
 #pragma cplusplus on
 /* Draws the cursor of the equipment screen. */
 extern "C" void SuccessEquipMenu_DrawCursor(SuccessEquipMenu *self) {
-    Obj1F01B0 *obj = *(Obj1F01B0 **)((u8 *)self + 0x38);
+    Obj1F01B0 *obj = ((Obj1F01B0 *)((SuccessEquipMenu *)self)->surfBuilder38);
     if (obj != 0) {
         delete obj;
-        *(Obj1F01B0 **)((u8 *)self + 0x38) = 0;
+        *(Obj1F01B0 **)((u8 *)&((SuccessEquipMenu *)self)->surfBuilder38) = 0;
     }
     self->surfBuilder38 = SurfBuilder_Create(0x40);
     SurfBuilder_AddGroup(self->surfBuilder38, FILE_ScsItemEqp, lbl_1_data_50174[(s8)self->unk42]);
-    Picture_SetData(self->unk3C, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)((u8 *)self + 0x38)), 1)));
+    Picture_SetData(self->unk3C, (void *)((s32)SurfBuilder_Build((void *)(*(s32 *)((u8 *)&((SuccessEquipMenu *)self)->surfBuilder38)), 1)));
     Pane_SetPosXY(self->unk3C, 28.0f, (f32)((s8)(u8)self->unk40 * 64 + 0x55));
-    (*(Obj1EBD04 **)((u8 *)self + 0x3C))->vf10(1);
+    (((Obj1EBD04 *)((SuccessEquipMenu *)self)->unk3C))->vf10(1);
 }
 #pragma cplusplus reset
 

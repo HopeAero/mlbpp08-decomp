@@ -60,12 +60,24 @@ typedef struct FieldViewTree {
 typedef struct FieldViews {
     u8 pad0[0x4];
     /* 004 */ void *unk4;
-    u8 pad8[0x150];
+    /* 0008 */ u8 obj8[0x10];
+    /* 0018 */ u8 obj18[0x10];
+    /* 0028 */ u8 obj28[0x10];
+    /* 0038 */ u8 obj38[0x4];
+    /* 003C */ u8 pad3C[0x11C];
 } FieldViews;
 
 /* Season Shop List: 0xBC0 bytes. */
 typedef struct SeasonShopList {
-    u8 pad0[0xB54];
+    /* 0000 */ u8 pad0[0x954];
+    /* 0954 */ u8 obj954[0x4];
+    /* 0958 */ u8 obj958[0x4];
+    /* 095C */ u8 obj95C[0x4];
+    /* 0960 */ u8 obj960[0xB4];
+    /* 0A14 */ u8 objA14[0x18];
+    /* 0A2C */ u8 objA2C[0x4];
+    /* 0A30 */ u8 objA30[0x4];
+    /* 0A34 */ u8 objA34[0x120];
     /* B54 */ s32 unkB54;
     u8 padB58[0x5A];
     /* BB2 */ u8 unkBB2;
@@ -338,15 +350,15 @@ void *SeasonShopList_Create(void *arg0) {
     s32 i;
     TabbedScrollList_Create(self);
     *(void **)self = ((u8 *)lbl_1_data_1628B8);
-    CursorFrameHolder_Init(self + 0x954, 0);
-    CursorFrameHolder_Init(self + 0x958, 0);
-    WindowHolder_Init(self + 0x95C, 0);
-    __construct_array(self + 0x960, NodeHolder_InitNull, Memory_DestroyHolder, 4, 0x2D);
-    __construct_array(self + 0xA14, SeasonShopRowHolder_InitNull, SeasonShopRowHolder_Destroy, 4, 6);
-    SeasonOptionsTabHolder_Init((s32 *)(self + 0xA2C), 0);
-    WindowHolder_Init(self + 0xA30, 0);
-    SeasonShopCart_Create(self + 0xA34);
-    *(s32 *)(self + 0xB54) = 0;
+    CursorFrameHolder_Init(((SeasonShopList *)self)->obj954, 0);
+    CursorFrameHolder_Init(((SeasonShopList *)self)->obj958, 0);
+    WindowHolder_Init(((SeasonShopList *)self)->obj95C, 0);
+    __construct_array(((SeasonShopList *)self)->obj960, NodeHolder_InitNull, Memory_DestroyHolder, 4, 0x2D);
+    __construct_array(((SeasonShopList *)self)->objA14, SeasonShopRowHolder_InitNull, SeasonShopRowHolder_Destroy, 4, 6);
+    SeasonOptionsTabHolder_Init((s32 *)(((SeasonShopList *)self)->objA2C), 0);
+    WindowHolder_Init(((SeasonShopList *)self)->objA30, 0);
+    SeasonShopCart_Create(((SeasonShopList *)self)->objA34);
+    ((SeasonShopList *)self)->unkB54 = 0;
     self[0xBB2] = 0;
     for (i = 0; i < 0x2D; i++) {
         self[0xB58 + i] = 0;
@@ -358,9 +370,20 @@ void *SeasonShopList_Create(void *arg0) {
 void SeasonShopRowHolder_InitNull(int *arg0) { SeasonShopRowHolder_Init(arg0, 0); }
 
 void *SeasonShopCart_Init(void *);
+typedef struct SeasonShopCart {
+    /* 0000 */ void *unk0;
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ u8 obj10[0x4];
+    /* 0014 */ struct VDel08 *unk14;
+    /* 0018 */ void *unk18;
+    /* 001C */ u8 pad1C[0x100];
+    /* 011C */ u32 unk11C;
+} SeasonShopCart;
 extern void *lbl_1_data_162928[];
 void *SeasonShopCart_Create(void *arg0) {
-    M2C_FIELD(arg0, u32 *, 0x11C) = (u32)((u8 *)lbl_1_data_162928);
+    ((SeasonShopCart *)arg0)->unk11C = (u32)((u8 *)lbl_1_data_162928);
     SeasonShopCart_Init(arg0);
     return arg0;
 }
@@ -379,14 +402,14 @@ void *SeasonShopCart_Destroy(void *arg0, int arg1) {
 
 void *SeasonShopList_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        SeasonShopCart_Destroy((u8 *)arg0 + 0xA34, -1);
-        WindowHolder_Destroy((u8 *)arg0 + 0xA30, -1);
-        SeasonOptionsTabHolder_Destroy((u8 *)arg0 + 0xA2C, -1);
-        __destroy_arr((u8 *)arg0 + 0xA14, SeasonShopRowHolder_Destroy, 4, 6);
-        __destroy_arr((u8 *)arg0 + 0x960, Memory_DestroyHolder, 4, 0x2D);
-        WindowHolder_Destroy((u8 *)arg0 + 0x95C, -1);
-        CursorFrameHolder_Destroy((u8 *)arg0 + 0x958, -1);
-        CursorFrameHolder_Destroy((u8 *)arg0 + 0x954, -1);
+        SeasonShopCart_Destroy(((SeasonShopList *)arg0)->objA34, -1);
+        WindowHolder_Destroy(((SeasonShopList *)arg0)->objA30, -1);
+        SeasonOptionsTabHolder_Destroy(((SeasonShopList *)arg0)->objA2C, -1);
+        __destroy_arr(((SeasonShopList *)arg0)->objA14, SeasonShopRowHolder_Destroy, 4, 6);
+        __destroy_arr(((SeasonShopList *)arg0)->obj960, Memory_DestroyHolder, 4, 0x2D);
+        WindowHolder_Destroy(((SeasonShopList *)arg0)->obj95C, -1);
+        CursorFrameHolder_Destroy(((SeasonShopList *)arg0)->obj958, -1);
+        CursorFrameHolder_Destroy(((SeasonShopList *)arg0)->obj954, -1);
         TabbedScrollList_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -452,48 +475,48 @@ extern "C" void SeasonShopList_Build(u8 *self) {
     static const s32 r_6C61D4[8] = { 0x40004E3C, 0x40005668, 0x40002C84, 0x40002A9C, 0x40004F40, 0x40005980, 0x40002CCC, 0x40002AE4 };
     s32 i;
     TabbedScrollList_Build(self);
-    SeasonOptionsTabHolder_Replace(self + 0xa2c, TabPanel_New(ScrollListBase_GetBackNode(self), 6, 0));
-    PageArrows_MoveIconsToLayout(SeasonOptionsTabHolder_Get(self + 0xa2c), FILE_season_shop, lbl_1_data_162860);
-    SeasonHelpArrows_SetButtonPositions(SeasonOptionsTabHolder_Get(self + 0xa2c), FILE_season_shop, lbl_1_data_162868);
-    TabPanel_SetAllTabTexts(SeasonOptionsTabHolder_Get(self + 0xa2c), 0x9d8, r_6C61D4, 6);
-    WindowHolder_Set(self + 0xa30, Window_New(ScrollListBase_GetBackNode(self)));
-    Window_AddPanelByPair(WindowHolder_Access(self + 0xa30), FILE_season_shop, lbl_1_data_162870, 1, 0);
-    Window_AddText(WindowHolder_Access(self + 0xa30), FILE_season_shop, (void *)lbl_1_data_162858, 0, 0);
+    SeasonOptionsTabHolder_Replace(((SeasonShopList *)self)->objA2C, TabPanel_New(ScrollListBase_GetBackNode(self), 6, 0));
+    PageArrows_MoveIconsToLayout(SeasonOptionsTabHolder_Get(((SeasonShopList *)self)->objA2C), FILE_season_shop, lbl_1_data_162860);
+    SeasonHelpArrows_SetButtonPositions(SeasonOptionsTabHolder_Get(((SeasonShopList *)self)->objA2C), FILE_season_shop, lbl_1_data_162868);
+    TabPanel_SetAllTabTexts(SeasonOptionsTabHolder_Get(((SeasonShopList *)self)->objA2C), 0x9d8, r_6C61D4, 6);
+    WindowHolder_Set(((SeasonShopList *)self)->objA30, Window_New(ScrollListBase_GetBackNode(self)));
+    Window_AddPanelByPair(WindowHolder_Access(((SeasonShopList *)self)->objA30), FILE_season_shop, lbl_1_data_162870, 1, 0);
+    Window_AddText(WindowHolder_Access(((SeasonShopList *)self)->objA30), FILE_season_shop, (void *)lbl_1_data_162858, 0, 0);
     for (i = 0; i < 6; i++) {
         SeasonShopRowHolder_Set((VObjDel44E4D4 **)(&((S6C61D4 *)self)->m[i]), (VObjDel44E4D4 *)SeasonShopRow_New(ScrollListBase_GetContentNode(self)));
         SeasonShopRow_ShowItem((u8 *)SeasonShopRowHolder_Access((int *)(&((S6C61D4 *)self)->m[i])), i, SeasonTuning_GetTable(5)[i], 2);
     }
-    WindowHolder_Set(self + 0x95c, Window_New(ScrollListBase_GetBackNode(self)));
-    Pane_SetRoot(WindowHolder_Access(self + 0x95c), 0);
-    Window_AddText(WindowHolder_Access(self + 0x95c), FILE_season_shop, (void *)lbl_1_data_16285C, FILE_season_shop,
+    WindowHolder_Set(((SeasonShopList *)self)->obj95C, Window_New(ScrollListBase_GetBackNode(self)));
+    Pane_SetRoot(WindowHolder_Access(((SeasonShopList *)self)->obj95C), 0);
+    Window_AddText(WindowHolder_Access(((SeasonShopList *)self)->obj95C), FILE_season_shop, (void *)lbl_1_data_16285C, FILE_season_shop,
         (void *)lbl_1_data_1628B0);
     V6C61D4 a;
     SeasonLayout_GetPicturePosition(&a, FILE_season_shop, (void *)lbl_1_data_1628A0);
     Pane_SetPos(ScrollListBase_GetContentNode(self), &a);
-    CursorFrameHolder_Set(self + 0x958, CursorFrame_New(ScrollListBase_GetRootNode(self), 6));
-    Pane_SetRoot(CursorFrameHolder_Access(self + 0x958), 0);
+    CursorFrameHolder_Set(((SeasonShopList *)self)->obj958, CursorFrame_New(ScrollListBase_GetRootNode(self), 6));
+    Pane_SetRoot(CursorFrameHolder_Access(((SeasonShopList *)self)->obj958), 0);
     {
         P6C61D4 r;
         P6C61D4 q;
         SeasonLayout_GetPictureSpanByPair(&q, FILE_season_shop, lbl_1_data_162890);
         SeasonLayout_GetPictureSpanByPair(&r, FILE_season_shop, lbl_1_data_162890);
         f32 x = r.x;
-        CursorFrame_SetSize(CursorFrameHolder_Access(self + 0x958), x, q.y);
+        CursorFrame_SetSize(CursorFrameHolder_Access(((SeasonShopList *)self)->obj958), x, q.y);
     }
-    CursorFrameHolder_Set(self + 0x954, CursorFrame_New(ScrollListBase_GetRootNode(self), 6));
-    Pane_SetRoot(CursorFrameHolder_Access(self + 0x954), 0);
+    CursorFrameHolder_Set(((SeasonShopList *)self)->obj954, CursorFrame_New(ScrollListBase_GetRootNode(self), 6));
+    Pane_SetRoot(CursorFrameHolder_Access(((SeasonShopList *)self)->obj954), 0);
     {
         P6C61D4 r;
         P6C61D4 q;
         SeasonLayout_GetPictureSpanByPair(&q, FILE_season_shop, lbl_1_data_162880);
         SeasonLayout_GetPictureSpanByPair(&r, FILE_season_shop, lbl_1_data_162880);
         f32 x = r.x;
-        CursorFrame_SetSize(CursorFrameHolder_Access(self + 0x954), x, q.y);
+        CursorFrame_SetSize(CursorFrameHolder_Access(((SeasonShopList *)self)->obj954), x, q.y);
     }
     ScrollListBase_ShowPageCounter(self, FILE_season_shop, lbl_1_data_1628A4);
-    ScrollList_InitByIds(self, CursorFrameHolder_Get_38AA84(self + 0x958), FILE_season_shop, lbl_1_data_162898, 4, 0x2d, -1);
+    ScrollList_InitByIds(self, CursorFrameHolder_Get_38AA84(((SeasonShopList *)self)->obj958), FILE_season_shop, lbl_1_data_162898, 4, 0x2d, -1);
     ScrollListBase_AddScrollBarByIds(self, FILE_season_shop, lbl_1_data_162878, 1);
-    TabbedScrollList_InitHeaderByIds(self, CursorFrameHolder_Get_38AA84(self + 0x954), FILE_season_shop, lbl_1_data_162888, 2, 1, 0);
+    TabbedScrollList_InitHeaderByIds(self, CursorFrameHolder_Get_38AA84(((SeasonShopList *)self)->obj954), FILE_season_shop, lbl_1_data_162888, 2, 1, 0);
     for (i = 0; i < 0x2d; i++) {
         NodeHolder_Set(((S6C61D4 *)self)->n + i, Node_AddChild(ScrollListBase_GetContentNode(self)));
         ScrollListBase_AddRowNode(self, NodeHolder_Get(((S6C61D4 *)self)->n + i), 1);
@@ -515,7 +538,7 @@ extern "C" void SeasonShopList_Reset(u8 *arg0) {
     }
     SeasonShopList_RefreshRowCount(arg0);
     SeasonShopList_RefreshResetButton(arg0);
-    SeasonShopCart_Clear(arg0 + 0xA34);
+    SeasonShopCart_Clear(((SeasonShopList *)arg0)->objA34);
 }
 
 extern "C" void SeasonShopCart_Clear(void *arg0) {
@@ -524,7 +547,7 @@ extern "C" void SeasonShopCart_Clear(void *arg0) {
 
 #pragma dont_inline on
 extern "C" s32 SeasonShopList_GetItemAt(u8 *arg0, s32 arg1) {
-    return arg1 + gSeasonShopTabs[PageArrows_GetIndex(SeasonOptionsTabHolder_Get(arg0 + 0xA2C)) * 3];
+    return arg1 + gSeasonShopTabs[PageArrows_GetIndex(SeasonOptionsTabHolder_Get(((SeasonShopList *)arg0)->objA2C)) * 3];
 }
 #pragma dont_inline reset
 
@@ -558,7 +581,7 @@ extern "C" void SeasonShopList_DrawVisibleRows(u8 *arg0) {
     s32 tmp[2];
     s32 end[2];
     fn_1_5451E8(arg0);
-    PageArrows_GetIndex(SeasonOptionsTabHolder_Get(arg0 + 0xA2C));
+    PageArrows_GetIndex(SeasonOptionsTabHolder_Get(((SeasonShopList *)arg0)->objA2C));
     u8 &list = *(u8 *)ScrollList_BuildVisibleRange(arg0);
     for (s32 i = 0; i < 6; i++) {
         Screen_DetachNode((void *)(SeasonShopRowHolder_Access((int *)(arg0 + 0xA14) + i)));
@@ -590,7 +613,7 @@ extern "C" void SeasonShopList_DrawVisibleRows(u8 *arg0) {
 #pragma dont_inline on
 void SeasonShopList_RefreshRowCount(void *arg0) {
     ((SeasonShopList *)arg0)->unkBB2 = 1;
-    ScrollList_SetCount(arg0, gSeasonShopTabs[PageArrows_GetIndex(SeasonOptionsTabHolder_Get((u8 *)arg0 + 0xA2C)) * 3 + 2], -1);
+    ScrollList_SetCount(arg0, gSeasonShopTabs[PageArrows_GetIndex(SeasonOptionsTabHolder_Get(((SeasonShopList *)arg0)->objA2C)) * 3 + 2], -1);
 }
 #pragma dont_inline reset
 
@@ -601,13 +624,13 @@ extern "C" s32 Input_IsPreviousTabPressed(s32);
 extern "C" void SeasonShopList_Update(VObj6C689C *arg0) {
     TabbedScrollList_Update(arg0);
     if (arg0->vf34() != 0) {
-        *((u8 *)arg0 + 0xBB2) = 0;
+        *((u8 *)&((SeasonShopList *)arg0)->unkBB2) = 0;
         if (arg0->vf3C() == 0) {
             if (Input_IsNextTabPressed(0) != 0) {
-                ((ObjVt58 *)SeasonOptionsTabHolder_Get((u8 *)arg0 + 0xA2C))->vf48();
+                ((ObjVt58 *)SeasonOptionsTabHolder_Get(((SeasonShopList *)arg0)->objA2C))->vf48();
                 SeasonShopList_RefreshRowCount(arg0);
             } else if (Input_IsPreviousTabPressed(0) != 0) {
-                ((ObjVt58 *)SeasonOptionsTabHolder_Get((u8 *)arg0 + 0xA2C))->vf44();
+                ((ObjVt58 *)SeasonOptionsTabHolder_Get(((SeasonShopList *)arg0)->objA2C))->vf44();
                 SeasonShopList_RefreshRowCount(arg0);
             }
         }
@@ -643,7 +666,7 @@ extern "C" s32 SeasonShopList_BuySelected(u8 *arg0) {
     ((SeasonShopList *)arg0)->unkB54 = diff;
     arg0[off + 0xB58] = 1;
     ((ObjVt58 *)arg0)->vf58();
-    SeasonShopCart_Add(arg0 + 0xA34, &off);
+    SeasonShopCart_Add(((SeasonShopList *)arg0)->objA34, &off);
     return 0;
 }
 #pragma cplusplus reset
@@ -658,7 +681,7 @@ s32 SeasonShopList_GetMoney(u8 *arg0) {
 
 void SeasonShopList_RefreshResetButton(u8 *arg0) {
     s32 r = SeasonShopList_HasPurchases(arg0) == 0;
-    ((struct VObj6C *)WindowHolder_Access(arg0 + 0x95C))->vf10(r);
+    ((struct VObj6C *)WindowHolder_Access(((SeasonShopList *)arg0)->obj95C))->vf10(r);
 }
 
 s32 SeasonShopList_HasPurchases(u8 *arg0) {
@@ -722,7 +745,7 @@ s32 SeasonShopCart_GetCount(void *arg0) {
 }
 
 s32 SeasonShopList_GetEvent(void *arg0) {
-    return *((u8*)arg0 + 0xBB2) != 0 ? 1 : TabbedScrollList_GetEvent(arg0);
+    return *((u8 *)&((SeasonShopList *)arg0)->unkBB2) != 0 ? 1 : TabbedScrollList_GetEvent(arg0);
 }
 
 void SeasonShopCart_InitBlock(void *);
@@ -733,7 +756,7 @@ void *SeasonShopCart_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    SeasonShopCart_InitBlock((char *)arg0 + 0x10);
+    SeasonShopCart_InitBlock(((SeasonShopCart *)arg0)->obj10);
     return arg0;
 }
 
@@ -743,9 +766,9 @@ void *SeasonShopCart_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_16297C);
         SeasonShopCart_FreeBlocks(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        SeasonShopCart_DestroyBlock((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((SeasonShopCart *)arg0)->unk18) + 4) = 0;
+        *(int *)((u8 *)&((SeasonShopCart *)arg0)->unk18) = 0;
+        SeasonShopCart_DestroyBlock(((SeasonShopCart *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -781,17 +804,17 @@ int SeasonShopCart_ReadCount(int* arg0) { return arg0[1]; }
 int SeasonShopCart_FreeBlocks(void *a) {
     u8 *arg0 = a;
     struct VDel08 *p;
-    *(s32 *)(*(u8 **)(arg0 + 0x18) + 4) = 0;
-    *(s32 *)(arg0 + 0x18) = 0;
-    p = *(struct VDel08 **)(arg0 + 0x14);
+    *(s32 *)(((u8 *)((SeasonShopCart *)arg0)->unk18) + 4) = 0;
+    *(s32 *)((u8 *)&((SeasonShopCart *)arg0)->unk18) = 0;
+    p = ((SeasonShopCart *)arg0)->unk14;
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)(arg0 + 0x18) = arg0 + 0x10;
-    *(void **)(arg0 + 0x14) = arg0 + 0x10;
-    *(s32 *)(arg0 + 4) = 0;
-    *(s32 *)(arg0 + 8) = 1;
-    *(s32 *)(arg0 + 0xC) = 0;
+    ((SeasonShopCart *)arg0)->unk18 = ((SeasonShopCart *)arg0)->obj10;
+    *(void **)((u8 *)&((SeasonShopCart *)arg0)->unk14) = ((SeasonShopCart *)arg0)->obj10;
+    ((SeasonShopCart *)arg0)->unk4 = 0;
+    ((SeasonShopCart *)arg0)->unk8 = 1;
+    ((SeasonShopCart *)arg0)->unkC = 0;
     return 1;
 }
 
@@ -803,12 +826,12 @@ int SeasonShopCart_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)node + 8) = ((SeasonShopCart *)arg0)->unk18;
+    *(void **)((char *)node + 4) = ((SeasonShopCart *)arg0)->obj10;
+    *(void **)((char *)((SeasonShopCart *)arg0)->unk18 + 4) = node;
+    ((SeasonShopCart *)arg0)->unk18 = node;
+    ((SeasonShopCart *)arg0)->unk8 += 1;
+    ((SeasonShopCart *)arg0)->unkC = 0;
     return 1;
 }
 
@@ -845,9 +868,9 @@ extern "C" void SeasonShopRowHolder_Set(VObjDel44E4D4 **arg0, VObjDel44E4D4 *arg
 
 extern void *lbl_1_data_162988[];
 void SeasonShopCart_InitBlock(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_162988);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((SeasonShopCart *)arg0)->unk0 = ((u32 *)lbl_1_data_162988);
+    ((SeasonShopCart *)arg0)->unk8 = (s32)arg0;
+    ((SeasonShopCart *)arg0)->unk4 = (s32)arg0;
 }
 
 #pragma cplusplus on
@@ -855,10 +878,10 @@ extern "C" void *SeasonShopCart_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VDel08D *p;
         *(void **)arg0 = ((u32 *)lbl_1_data_162988);
-        p = *(VDel08D **)((char *)arg0 + 4);
+        p = *(VDel08D **)((u8 *)&((SeasonShopCart *)arg0)->unk4);
         if (p != 0) {
             delete p;
-            *(VDel08D **)((char *)arg0 + 4) = 0;
+            *(VDel08D **)((u8 *)&((SeasonShopCart *)arg0)->unk4) = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1327,19 +1350,30 @@ extern "C" void FieldViews_Close(void *arg0) {
 void *FieldViews_Create(void *arg0) {
     s32 self = (s32)arg0;
     *(void **)arg0 = ((u8 *)lbl_1_data_162A70);
-    *(s32 *)(self + 4) = 0;
-    FieldViewMap_Create((void *)(self + 8));
-    AmbientLightMap_Create((void *)(self + 0x18));
-    DirectionalLightMap_Create((void *)(self + 0x28));
-    FieldCameraList_Create((void *)(self + 0x38));
+    *(s32 *)((s32)&((FieldViews *)self)->unk4) = 0;
+    FieldViewMap_Create((void *)((s32)((FieldViews *)self)->obj8));
+    AmbientLightMap_Create((void *)((s32)((FieldViews *)self)->obj18));
+    DirectionalLightMap_Create((void *)((s32)((FieldViews *)self)->obj28));
+    FieldCameraList_Create((void *)((s32)((FieldViews *)self)->obj38));
     FieldViewMap_Clear((void *)(self + 8));
     return arg0;
 }
 
 void *FieldCameraList_Init(void *);
+typedef struct FieldCameraList {
+    /* 0000 */ void *unk0;
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ u8 obj10[0x4];
+    /* 0014 */ void *unk14;
+    /* 0018 */ void *unk18;
+    /* 001C */ u8 pad1C[0x100];
+    /* 011C */ u32 unk11C;
+} FieldCameraList;
 extern void *lbl_1_data_162A7C[];
 void *FieldCameraList_Create(void *arg0) {
-    M2C_FIELD(arg0, u32 *, 0x11C) = (u32)((u8 *)lbl_1_data_162A7C);
+    ((FieldCameraList *)arg0)->unk11C = (u32)((u8 *)lbl_1_data_162A7C);
     FieldCameraList_Init(arg0);
     return arg0;
 }
@@ -1393,25 +1427,25 @@ extern "C" void *FieldViews_Destroy(u8 *arg0, int arg1) {
 
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_162A70);
-        for (FieldCameraList_Begin(it1, (u32)(arg0 + 0x38)); FieldCameraList_End(end1, arg0 + 0x38), FieldCameraListIter_NotEqual(it1, end1); FieldCameraListIter_Next(it1)) {
+        for (FieldCameraList_Begin(it1, (u32)(((FieldViews *)arg0)->obj38)); FieldCameraList_End(end1, arg0 + 0x38), FieldCameraListIter_NotEqual(it1, end1); FieldCameraListIter_Next(it1)) {
             if (*(VDel08D **)FieldCameraListIter_Get(it1) != 0) {
                 delete *(VDel08D **)FieldCameraListIter_Get(it1);
                 *(VDel08D **)FieldCameraListIter_Get(it1) = 0;
             }
         }
-        for (FieldViewMap_Begin(&it2, arg0 + 0x8); FieldViewMap_End(&end2, arg0 + 0x8), FieldViewMapIter_NotEqual(&it2, &end2); FieldViewMapIter_Next(&it2)) {
+        for (FieldViewMap_Begin(&it2, ((FieldViews *)arg0)->obj8); FieldViewMap_End(&end2, arg0 + 0x8), FieldViewMapIter_NotEqual(&it2, &end2); FieldViewMapIter_Next(&it2)) {
             if (((VDel08D **)FieldViewMapIter_Get(&it2))[1] != 0) {
                 delete ((VDel08D **)FieldViewMapIter_Get(&it2))[1];
                 ((VDel08D **)FieldViewMapIter_Get(&it2))[1] = 0;
             }
         }
-        for (AmbientLightMap_Begin(&it3, arg0 + 0x18); AmbientLightMap_End(&end3, arg0 + 0x18), AmbientLightMapIter_NotEqual(&it3, &end3); AmbientLightMapIter_Next(&it3)) {
+        for (AmbientLightMap_Begin(&it3, ((FieldViews *)arg0)->obj18); AmbientLightMap_End(&end3, arg0 + 0x18), AmbientLightMapIter_NotEqual(&it3, &end3); AmbientLightMapIter_Next(&it3)) {
             if (((VDel08D **)AmbientLightMapIter_Get(&it3))[1] != 0) {
                 delete ((VDel08D **)AmbientLightMapIter_Get(&it3))[1];
                 ((VDel08D **)AmbientLightMapIter_Get(&it3))[1] = 0;
             }
         }
-        for (DirectionalLightMap_Begin(&it4, arg0 + 0x28); DirectionalLightMap_End(&end4, arg0 + 0x28), DirectionalLightMapIter_NotEqual(&it4, &end4); DirectionalLightMapIter_Next(&it4)) {
+        for (DirectionalLightMap_Begin(&it4, ((FieldViews *)arg0)->obj28); DirectionalLightMap_End(&end4, arg0 + 0x28), DirectionalLightMapIter_NotEqual(&it4, &end4); DirectionalLightMapIter_Next(&it4)) {
             if (((VDel08D **)DirectionalLightMapIter_Get(&it4))[1] != 0) {
                 delete ((VDel08D **)DirectionalLightMapIter_Get(&it4))[1];
                 ((VDel08D **)DirectionalLightMapIter_Get(&it4))[1] = 0;
@@ -1562,17 +1596,17 @@ void FieldViews_CreateRoot(void *arg0, s32 arg1) {
 
 #pragma cplusplus on
 extern "C" void FieldViews_DestroyRoot(void *arg0) {
-    VDel08D *p = *(VDel08D **)((char *)arg0 + 4);
+    VDel08D *p = ((VDel08D *)((FieldViews *)arg0)->unk4);
     if (p != 0) {
         delete p;
-        *(VDel08D **)((char *)arg0 + 4) = 0;
+        *(VDel08D **)((u8 *)&((FieldViews *)arg0)->unk4) = 0;
     }
 }
 
 #pragma cplusplus on
 extern "C" int FieldViews_StoreView(s32, s32, s32);
 extern "C" void *FieldViews_AddView(void *arg0, s32 arg1) {
-    s32 v = *(s32 *)((u8 *)arg0 + 4);
+    s32 v = *(s32 *)((u8 *)&((FieldViews *)arg0)->unk4);
     if (v == 0) {
         return 0;
     }
@@ -1598,7 +1632,7 @@ u8 *FieldViews_GetView(u32 arg0, s32 arg1) {
     int end;
     s32 key;
     key = arg1;
-    FieldViewMap_Find(&it, (void *)(arg0 + 8), &key);
+    FieldViewMap_Find(&it, (void *)((s32)((FieldViews *)arg0)->obj8), &key);
     FieldViewMap_End(&end, (void *)(arg0 + 8));
     if (FieldViewMapIter_Equal(&it, &end)) {
         return 0;
@@ -1614,7 +1648,7 @@ void FieldViews_CopyCamera(u32 arg0, s32 arg1, s32 arg2) {
     s32 i;
     dst = Scene_GetCamera(FieldViews_GetView(arg0, arg1), 0);
     i = 0;
-    for (FieldViewMap_Begin(&it, (void *)(arg0 + 8));
+    for (FieldViewMap_Begin(&it, (void *)((s32)((FieldViews *)arg0)->obj8));
          FieldViewMap_End(&end, (void *)(arg0 + 8)), FieldViewMapIter_NotEqual(&it, &end);
          FieldViewMapIter_Next(&it), i++) {
         if ((1 << i) & arg2) {
@@ -1649,7 +1683,7 @@ void *FieldViews_GetAmbientLight(void *arg0, u8 arg1) {
     int end;
     u8 key;
     key = arg1;
-    AmbientLightMap_Find(&it, (u8 *)arg0 + 0x18, &key);
+    AmbientLightMap_Find(&it, ((FieldViews *)arg0)->obj18, &key);
     AmbientLightMap_End(&end, (void *)((u32)arg0 + 0x18));
     if (!AmbientLightMapIter_Equal(&it, &end)) {
         return (void *)((int *)AmbientLightMapIter_Get(&it))[1];
@@ -1679,7 +1713,7 @@ void *FieldViews_AddAmbientLight(void *arg0, s32 arg1, u8 arg2, void *arg3) {
         }
         Screen_AttachNode(node, (void *)p);
         Node_SetColor(node, arg3);
-        AmbientLightMap_Insert(&tmp, (char *)arg0 + 0x18, &key, &node);
+        AmbientLightMap_Insert(&tmp, ((FieldViews *)arg0)->obj18, &key, &node);
     }
     return node;
 }
@@ -1721,7 +1755,7 @@ void *FieldViews_AddDirectionalLight(void *arg0, s32 arg1, u8 arg2, void *arg3, 
         Node_SetColor(node, arg4);
         Math_CopyVec4_F118((char *)node + 0x40, arg3);
         Vec_NormalizeSelf((char *)node + 0x40);
-        DirectionalLightMap_Insert(&tmp, (char *)arg0 + 0x28, &key, &node);
+        DirectionalLightMap_Insert(&tmp, ((FieldViews *)arg0)->obj28, &key, &node);
     }
     return node;
 }
@@ -1834,7 +1868,7 @@ int FieldViews_StoreView(s32 arg0, s32 arg1, s32 arg2) {
     s32 a;
     a = arg1;
     b = arg2;
-    FieldViewMap_Insert(&found, (void *)(arg0 + 8), &a, &b);
+    FieldViewMap_Insert(&found, (void *)((s32)((FieldViews *)arg0)->obj8), &a, &b);
     FieldViewMap_End(&end, (void *)(arg0 + 8));
     return !FieldViewMapIter_Equal(&found, &end);
 }
@@ -2035,7 +2069,7 @@ void *FieldCameraList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    FieldCameraList_InitBlock((char *)arg0 + 0x10);
+    FieldCameraList_InitBlock(((FieldCameraList *)arg0)->obj10);
     return arg0;
 }
 
@@ -2045,9 +2079,9 @@ void *FieldCameraList_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_162A88);
         FieldCameraList_FreeBlocks(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        FieldCameraList_DestroyBlock((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((FieldCameraList *)arg0)->unk18) + 4) = 0;
+        *(int *)((u8 *)&((FieldCameraList *)arg0)->unk18) = 0;
+        FieldCameraList_DestroyBlock(((FieldCameraList *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -2056,8 +2090,8 @@ void *FieldCameraList_DestroyBase(void *arg0, int arg1) {
 int FieldCameraList_AddBlock(void *arg0);
 int FieldCameraList_Append(void *arg0, u32 *__restrict arg1) {
     Put6C9D9C(arg0, *arg1);
-    *(s32 *)((char *)arg0 + 4) += 1;
-    if (++*(s32 *)((char *)arg0 + 0xc) >= 0x40) {
+    ((FieldCameraList *)arg0)->unk4 += 1;
+    if (++((FieldCameraList *)arg0)->unkC >= 0x40) {
         FieldCameraList_AddBlock(arg0);
     }
     return 1;
@@ -2083,17 +2117,17 @@ public:
 };
 extern "C" int FieldCameraList_FreeBlocks(void *arg0) {
     VObjE84 *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(VObjE84 **)((char *)arg0 + 0x14);
+    *(s32 *)(((char *)((FieldCameraList *)arg0)->unk18) + 4) = 0;
+    *(s32 *)((u8 *)&((FieldCameraList *)arg0)->unk18) = 0;
+    p = ((VObjE84 *)((FieldCameraList *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((FieldCameraList *)arg0)->unk18 = ((FieldCameraList *)arg0)->obj10;
+    ((FieldCameraList *)arg0)->unk14 = ((FieldCameraList *)arg0)->obj10;
+    ((FieldCameraList *)arg0)->unk4 = 0;
+    ((FieldCameraList *)arg0)->unk8 = 1;
+    ((FieldCameraList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -2106,32 +2140,32 @@ int FieldCameraList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)node + 8) = ((FieldCameraList *)arg0)->unk18;
+    *(void **)((char *)node + 4) = ((FieldCameraList *)arg0)->obj10;
+    *(void **)((char *)((FieldCameraList *)arg0)->unk18 + 4) = node;
+    ((FieldCameraList *)arg0)->unk18 = node;
+    ((FieldCameraList *)arg0)->unk8 += 1;
+    ((FieldCameraList *)arg0)->unkC = 0;
     return 1;
 }
 
 extern void *lbl_1_data_162A94[];
 void FieldCameraList_InitBlock(void *arg0) {
-    M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_162A94);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((FieldCameraList *)arg0)->unk0 = ((u32 *)lbl_1_data_162A94);
+    ((FieldCameraList *)arg0)->unk8 = (s32)arg0;
+    ((FieldCameraList *)arg0)->unk4 = (s32)arg0;
 }
 
 #pragma cplusplus on
 extern "C" void *FieldCameraList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VObjE84 *obj = *(VObjE84 **)((char *)arg0 + 4);
+        VObjE84 *obj = *(VObjE84 **)((u8 *)&((FieldCameraList *)arg0)->unk4);
         *(void **)arg0 = ((u32 *)lbl_1_data_162A94);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(VObjE84 **)((char *)arg0 + 4) = 0;
+            *(VObjE84 **)((u8 *)&((FieldCameraList *)arg0)->unk4) = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }

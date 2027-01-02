@@ -22,14 +22,24 @@
 
 /* Match Load: 0x8F4 bytes. */
 typedef struct MatchLoad {
-    u8 pad0[0x38];
+    /* 0000 */ u8 pad0[0x11];
+    /* 0011 */ u8 obj11[0x2];
+    /* 0013 */ u8 obj13[0x25];
     /* 038 */ u32 unk38;
     /* 03C */ void *unk3C;
-    u8 pad40[0x85C];
+    /* 0040 */ s32 unk40;
+    /* 0044 */ u8 obj44[0x4];
+    /* 0048 */ s32 unk48;
+    /* 004C */ u8 obj4C[0x1E3];
+    /* 022F */ u8 obj22F[0x669];
+    /* 0898 */ s32 unk898;
     /* 89C */ void *node89C;
     /* 8A0 */ void *node8A0;
     /* 8A4 */ void *node8A4;
-    u8 pad8A8[0x4C];
+    /* 08A8 */ void *unk8A8;
+    /* 08AC */ u8 pad8AC[0x10];
+    /* 08BC */ u8 obj8BC[0x4];
+    /* 08C0 */ u8 pad8C0[0x34];
 } MatchLoad;
 #pragma dont_reuse_strings on   /* every empty name of the step tables is its own object */
 
@@ -574,14 +584,14 @@ s32 MatchLoad_Get() { return (s32)gMatchLoad[0]; }
 
 /* Tells whether the match goes on, ended or was abandoned. */
 s32 MatchLoad_GetEnd(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x40);
+    return ((MatchLoad *)arg0)->unk40;
 }
 
 extern int MatchLoad_DestroySteps(int, int);
 extern void MatchLoad_RunStates(u8 *);
 /* Gives the coaches, umpires and bench players made up for the match. */
 void *MatchLoad_GetCrew(void *arg0) {
-    return (u8 *)arg0 + 0x4C;
+    return ((MatchLoad *)arg0)->obj4C;
 }
 
 /* Tells whether the match is being shown in the field. */
@@ -634,9 +644,9 @@ s32 *MatchLoad_Create(s32 *arg0) {
 void *MatchLoad_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         gMatchLoad[0] = 0;
-        MatchLoad_DestroySteps((int)((u8 *)arg0 + 0x8BC), -1);
-        MatchCrew_Destroy((u8 *)arg0 + 0x4C, -1);
-        MatchFiles_Destroy((u8 *)arg0 + 0x44, -1);
+        MatchLoad_DestroySteps((int)(((MatchLoad *)arg0)->obj8BC), -1);
+        MatchCrew_Destroy(((MatchLoad *)arg0)->obj4C, -1);
+        MatchFiles_Destroy(((MatchLoad *)arg0)->obj44, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -663,18 +673,18 @@ extern "C" void MatchLoad_Release(u8 *arg0) {
     }
     Scene_GetManager();
     fn_1_DA874();
-    if (MatchFiles_IsRequested((s32 *)(arg0 + 0x44)) != 0) {
+    if (MatchFiles_IsRequested((s32 *)(((MatchLoad *)arg0)->obj44)) != 0) {
         MatchFiles_Release((s32 *)(arg0 + 0x44));
     }
-    ModelFiles_ReleaseList(ModelFiles_Get(), *(s32 *)(arg0 + 0x48));
+    ModelFiles_ReleaseList(ModelFiles_Get(), ((MatchLoad *)arg0)->unk48);
     MotionFiles_ReleaseForMatchLoad(MotionFiles_Get());
     for (i = 0; i < 5; i++) {
-        ObjVt31F114 *o = *(ObjVt31F114 **)(arg0 + 0x8A8);
+        ObjVt31F114 *o = ((ObjVt31F114 *)((MatchLoad *)arg0)->unk8A8);
         if (o != 0) {
             if (o != 0) {
                 o->vf08(1);
             }
-            *(ObjVt31F114 **)(arg0 + 0x8A8) = 0;
+            *(ObjVt31F114 **)((u8 *)&((MatchLoad *)arg0)->unk8A8) = 0;
         }
         arg0 += 4;
     }
@@ -690,7 +700,7 @@ extern "C" void MatchLoad_Release(u8 *arg0) {
 
 /* Notes the mode of the match and makes the nodes it hangs from. */
 s32 MatchLoad_Init(u8 *arg0, s32 arg1) {
-    *(s32 *)(arg0 + 0x38) = arg1;
+    *(s32 *)((u8 *)&((MatchLoad *)arg0)->unk38) = arg1;
     ((MatchLoad *)arg0)->node89C = MatchLoad_CreateNode(arg0);
     ((MatchLoad *)arg0)->node8A0 = MatchLoad_CreateNode(arg0);
     ((MatchLoad *)arg0)->node8A4 = MatchLoad_CreateNode(arg0);
@@ -711,7 +721,7 @@ void *MatchLoad_CreateNode(void *arg0) {
 
 /* Gives one of the five drawing layers of the match. */
 s32 MatchLoad_GetLayer(u8 *arg0, s32 arg1) {
-    s32 v = ((s32 *)(arg0 + 0x8A8))[arg1];
+    s32 v = ((s32 *)((u8 *)&((MatchLoad *)arg0)->unk8A8))[arg1];
     if (v == 0) {
         v = 0;
     }
@@ -765,7 +775,7 @@ void MatchLoad_RunStates(u8 *arg0) {
         lbl_1_data_1228B8[7].v = firstStep_302040_7;
         lbl_1_bss_11F8C = 1;
     }
-    MatchLoad_RunLevel(arg0 + 0x8BC, lbl_1_data_1228B8, 8);
+    MatchLoad_RunLevel(((MatchLoad *)arg0)->obj8BC, lbl_1_data_1228B8, 8);
 }
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
@@ -781,7 +791,7 @@ void MatchLoad_StartLoading(u8 *arg0) {
     Scene_GetManager();
     fn_1_DA874();
     LoadingSign_Show(1);
-    MatchLoad_NextStep(arg0 + 0x8BC);
+    MatchLoad_NextStep(((MatchLoad *)arg0)->obj8BC);
 }
 
 #pragma cplusplus on
@@ -812,7 +822,7 @@ void MatchLoad_RunSounds(u8 *arg0) {
         lbl_1_data_1229A8[2].v = firstStep_3021B8_2;
         lbl_1_bss_11F8D = 1;
     }
-    MatchLoad_RunLevel(arg0 + 0x8BC, lbl_1_data_1229A8, 3);
+    MatchLoad_RunLevel(((MatchLoad *)arg0)->obj8BC, lbl_1_data_1229A8, 3);
 }
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
@@ -825,14 +835,14 @@ void MatchLoad_RequestMatchSounds(u8 *arg0) {
     if (((MatchLoad *)arg0)->unk38 <= 7) {
         Sound_LoadGroup(Engine_GetSound(), 0);
     }
-    MatchLoad_NextStep(arg0 + 0x8BC);
+    MatchLoad_NextStep(((MatchLoad *)arg0)->obj8BC);
 }
 
 /* Waits until the sounds of the match are loaded. */
 void MatchLoad_WaitMatchSounds(u8 *arg0) {
     extern void MatchLoad_NextStep(void *);
     if (Sound_IsLoading(Engine_GetSound()) == 0) {
-        MatchLoad_NextStep(arg0 + 0x8BC);
+        MatchLoad_NextStep(((MatchLoad *)arg0)->obj8BC);
     }
 }
 
@@ -869,7 +879,7 @@ void MatchLoad_RunSpareState(u8 *arg0) {
         lbl_1_data_122A08[2].v = firstStep_302304_2;
         lbl_1_bss_11F8E = 1;
     }
-    MatchLoad_RunLevel(arg0 + 0x8BC, lbl_1_data_122A08, 3);
+    MatchLoad_RunLevel(((MatchLoad *)arg0)->obj8BC, lbl_1_data_122A08, 3);
     if (MatchLoad_IsInnerOver(arg0 + 0x8BC, 3) != 0) {
         MatchLoad_NextStep(arg0 + 0x8BC);
     }
@@ -929,7 +939,7 @@ void MatchLoad_RunModelFiles(u8 *arg0) {
         lbl_1_data_122A78[5].v = firstStep_3023FC_5;
         lbl_1_bss_11F8F = 1;
     }
-    MatchLoad_RunLevel(arg0 + 0x8BC, lbl_1_data_122A78, 6);
+    MatchLoad_RunLevel(((MatchLoad *)arg0)->obj8BC, lbl_1_data_122A78, 6);
     if (MatchLoad_IsInnerOver(arg0 + 0x8BC, 6) != 0) {
         MatchLoad_NextStep(arg0 + 0x8BC);
     }
@@ -945,9 +955,9 @@ void MatchLoad_RunModelFiles(u8 *arg0) {
 void MatchLoad_RequestModelFiles(u8 *arg0) {
     extern void MatchLoad_NextStep(void *);
     if (Match_IsSuccessMode() != 0) {
-        *(s32 *)(arg0 + 0x48) = 2;
+        ((MatchLoad *)arg0)->unk48 = 2;
     } else {
-        *(s32 *)(arg0 + 0x48) = 1;
+        ((MatchLoad *)arg0)->unk48 = 1;
     }
     Model_LoadFiles(ModelFiles_Get(), *(s32 *)(arg0 + 0x48));
     MatchLoad_NextStep(arg0 + 0x8BC);
@@ -958,8 +968,8 @@ void MatchLoad_WaitModelFiles(u8 *arg0)
 {
     extern int ModelFiles_IsListReady();
     extern void MatchLoad_NextStep(void *);
-    if (ModelFiles_IsListReady(ModelFiles_Get(), *(s32 *)(arg0 + 0x48)) != 0) {
-        MatchLoad_NextStep(arg0 + 0x8BC);
+    if (ModelFiles_IsListReady(ModelFiles_Get(), ((MatchLoad *)arg0)->unk48) != 0) {
+        MatchLoad_NextStep(((MatchLoad *)arg0)->obj8BC);
     }
 }
 
@@ -975,7 +985,7 @@ void MatchLoad_RequestMotionFiles(u8 *arg0)
     extern void MatchLoad_NextStep(void *);
     MotionFiles_Get();
     MotionFiles_RequestForMatchLoad();
-    MatchLoad_NextStep(arg0 + 0x8BC);
+    MatchLoad_NextStep(((MatchLoad *)arg0)->obj8BC);
 }
 
 /* Waits until those files are loaded. */
@@ -985,7 +995,7 @@ void MatchLoad_WaitMotionFiles(u8 *arg0)
     extern void MatchLoad_NextStep(void *);
     MotionFiles_Get();
     if (MotionFiles_WaitForMatchLoad() != 0) {
-        MatchLoad_NextStep(arg0 + 0x8BC);
+        MatchLoad_NextStep(((MatchLoad *)arg0)->obj8BC);
     }
 }
 
@@ -1027,7 +1037,7 @@ void MatchLoad_RunHudFiles(u8 *arg0) {
         lbl_1_data_122B38[4].v = firstStep_302640_4;
         lbl_1_bss_11F90 = 1;
     }
-    MatchLoad_RunLevel(arg0 + 0x8BC, lbl_1_data_122B38, 5);
+    MatchLoad_RunLevel(((MatchLoad *)arg0)->obj8BC, lbl_1_data_122B38, 5);
     if (MatchLoad_IsInnerOver(arg0 + 0x8BC, 5) != 0) {
         MatchLoad_NextStep(arg0 + 0x8BC);
     }
@@ -1044,16 +1054,16 @@ void MatchLoad_RequestEffects(u8 *arg0)
 {
     extern const s32 lbl_1_rodata_25F58[];
     extern void MatchFiles_Request(s32 *, s32);
-    MatchFiles_Request((s32 *)(arg0 + 0x44), (s32)((const u8 *)lbl_1_rodata_25F58));
-    MatchLoad_NextStep(arg0 + 0x8BC);
+    MatchFiles_Request((s32 *)(((MatchLoad *)arg0)->obj44), (s32)((const u8 *)lbl_1_rodata_25F58));
+    MatchLoad_NextStep(((MatchLoad *)arg0)->obj8BC);
 }
 
 /* Waits until the effects are loaded. */
 void MatchLoad_WaitEffects(u8 *arg0) {
     extern s32 MatchFiles_AreLoaded(s32 *);
     extern void MatchLoad_NextStep(void *);
-    if (MatchFiles_AreLoaded((s32 *)(arg0 + 0x44)) != 0) {
-        MatchLoad_NextStep(arg0 + 0x8BC);
+    if (MatchFiles_AreLoaded((s32 *)(((MatchLoad *)arg0)->obj44)) != 0) {
+        MatchLoad_NextStep(((MatchLoad *)arg0)->obj8BC);
     }
 }
 
@@ -1074,7 +1084,7 @@ void MatchLoad_RequestHudFiles(u8 *arg0) {
         }
     }
     FileLoader_RequestList(Engine_GetFiles(), (s32)screenFiles301C);
-    MatchLoad_NextStep(arg0 + 0x8BC);
+    MatchLoad_NextStep(((MatchLoad *)arg0)->obj8BC);
 }
 
 /* Waits until the panels are loaded. */
@@ -1082,7 +1092,7 @@ void MatchLoad_WaitHudFiles(u8 *arg0)
 {
     extern void MatchLoad_NextStep(void *);
     if (FileLoader_AreLoaded(Engine_GetFiles(), (void *)screenFiles301C) != 0) {
-        MatchLoad_NextStep(arg0 + 0x8BC);
+        MatchLoad_NextStep(((MatchLoad *)arg0)->obj8BC);
     }
 }
 
@@ -1136,7 +1146,7 @@ void MatchLoad_RunMatch(u8 *arg0) {
         lbl_1_data_122BF0[9].v = firstStep_3028A8_9;
         lbl_1_bss_11F91 = 1;
     }
-    MatchLoad_RunLevel(arg0 + 0x8BC, lbl_1_data_122BF0, 10);
+    MatchLoad_RunLevel(((MatchLoad *)arg0)->obj8BC, lbl_1_data_122BF0, 10);
 }
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
@@ -1193,8 +1203,8 @@ void MatchLoad_CreateMatch(u8 *self) {
         break;
     }
     if (((MatchLoad *)self)->unk3C != 0) {
-        ((void (*)(void *, void *))fn_1_2F0A2C)(((MatchLoad *)self)->unk3C, self + 0x4c);
-        MatchLoad_SetStep((s32 *)(self + 0x8bc), 1);
+        ((void (*)(void *, void *))fn_1_2F0A2C)(((MatchLoad *)self)->unk3C, ((MatchLoad *)self)->obj4C);
+        MatchLoad_SetStep((s32 *)(((MatchLoad *)self)->obj8BC), 1);
     }
 }
 
@@ -1204,14 +1214,14 @@ void MatchLoad_WaitMatchReady(u8 *arg0) {
     if (MatchState_GetPhase(((MatchLoad *)arg0)->unk3C) != 1) {
         LoadingSign_Show(0);
         switch (((MatchLoad *)arg0)->unk38) {
-        case 0: MatchLoad_SetStep((s32 *)(arg0 + 0x8BC), 2); break;
-        case 1: MatchLoad_SetStep((s32 *)(arg0 + 0x8BC), 3); break;
-        case 2: MatchLoad_SetStep((s32 *)(arg0 + 0x8BC), 4); break;
-        case 3: MatchLoad_SetStep((s32 *)(arg0 + 0x8BC), 5); break;
-        case 4: MatchLoad_SetStep((s32 *)(arg0 + 0x8BC), 6); break;
-        case 5: MatchLoad_SetStep((s32 *)(arg0 + 0x8BC), 7); break;
-        case 6: MatchLoad_SetStep((s32 *)(arg0 + 0x8BC), 8); break;
-        case 7: MatchLoad_SetStep((s32 *)(arg0 + 0x8BC), 9); break;
+        case 0: MatchLoad_SetStep((s32 *)(((MatchLoad *)arg0)->obj8BC), 2); break;
+        case 1: MatchLoad_SetStep((s32 *)(((MatchLoad *)arg0)->obj8BC), 3); break;
+        case 2: MatchLoad_SetStep((s32 *)(((MatchLoad *)arg0)->obj8BC), 4); break;
+        case 3: MatchLoad_SetStep((s32 *)(((MatchLoad *)arg0)->obj8BC), 5); break;
+        case 4: MatchLoad_SetStep((s32 *)(((MatchLoad *)arg0)->obj8BC), 6); break;
+        case 5: MatchLoad_SetStep((s32 *)(((MatchLoad *)arg0)->obj8BC), 7); break;
+        case 6: MatchLoad_SetStep((s32 *)(((MatchLoad *)arg0)->obj8BC), 8); break;
+        case 7: MatchLoad_SetStep((s32 *)(((MatchLoad *)arg0)->obj8BC), 9); break;
         }
     }
 }
@@ -1227,7 +1237,7 @@ void MatchLoad_WatchExhibition(u8 *arg0)
             ((MatchLoad *)arg0)->unk3C = 0;
         }
         LoadingSign_Show(1);
-        MatchLoad_SetLevelStep((s32 *)(arg0 + 0x8BC), 0, 6);
+        MatchLoad_SetLevelStep((s32 *)(((MatchLoad *)arg0)->obj8BC), 0, 6);
         break;
     case 4:
         if (((MatchLoad *)arg0)->unk3C != 0) {
@@ -1235,7 +1245,7 @@ void MatchLoad_WatchExhibition(u8 *arg0)
             ((MatchLoad *)arg0)->unk3C = 0;
         }
         LoadingSign_Show(1);
-        MatchLoad_SetLevelStep((s32 *)(arg0 + 0x8BC), 0, 7);
+        MatchLoad_SetLevelStep((s32 *)(((MatchLoad *)arg0)->obj8BC), 0, 7);
         break;
     }
 }
@@ -1249,7 +1259,7 @@ void MatchLoad_WatchSeason(u8 *arg0)
             Task_Kill(((MatchLoad *)arg0)->unk3C);
             ((MatchLoad *)arg0)->unk3C = 0;
         }
-        MatchLoad_SetLevelStep((s32 *)(arg0 + 0x8BC), 0, 6);
+        MatchLoad_SetLevelStep((s32 *)(((MatchLoad *)arg0)->obj8BC), 0, 6);
     }
 }
 
@@ -1262,7 +1272,7 @@ void MatchLoad_WatchLeague(u8 *arg0)
             Task_Kill(((MatchLoad *)arg0)->unk3C);
             ((MatchLoad *)arg0)->unk3C = 0;
         }
-        MatchLoad_SetLevelStep((s32 *)(arg0 + 0x8BC), 0, 6);
+        MatchLoad_SetLevelStep((s32 *)(((MatchLoad *)arg0)->obj8BC), 0, 6);
     }
 }
 
@@ -1275,7 +1285,7 @@ void MatchLoad_WatchLife(u8 *arg0)
             Task_Kill(((MatchLoad *)arg0)->unk3C);
             ((MatchLoad *)arg0)->unk3C = 0;
         }
-        MatchLoad_SetLevelStep((s32 *)(arg0 + 0x8BC), 0, 6);
+        MatchLoad_SetLevelStep((s32 *)(((MatchLoad *)arg0)->obj8BC), 0, 6);
     }
 }
 
@@ -1288,7 +1298,7 @@ void MatchLoad_WatchSuccess(u8 *arg0)
             Task_Kill(((MatchLoad *)arg0)->unk3C);
             ((MatchLoad *)arg0)->unk3C = 0;
         }
-        MatchLoad_SetLevelStep((s32 *)(arg0 + 0x8BC), 0, 6);
+        MatchLoad_SetLevelStep((s32 *)(((MatchLoad *)arg0)->obj8BC), 0, 6);
     }
 }
 
@@ -1303,7 +1313,7 @@ void MatchLoad_WatchPractice(u8 *arg0)
             ((MatchLoad *)arg0)->unk3C = 0;
         }
         LoadingSign_Show(1);
-        MatchLoad_SetLevelStep((s32 *)(arg0 + 0x8BC), 0, 6);
+        MatchLoad_SetLevelStep((s32 *)(((MatchLoad *)arg0)->obj8BC), 0, 6);
         break;
     case 4:
         if (((MatchLoad *)arg0)->unk3C != 0) {
@@ -1311,7 +1321,7 @@ void MatchLoad_WatchPractice(u8 *arg0)
             ((MatchLoad *)arg0)->unk3C = 0;
         }
         LoadingSign_Show(1);
-        MatchLoad_SetLevelStep((s32 *)(arg0 + 0x8BC), 0, 7);
+        MatchLoad_SetLevelStep((s32 *)(((MatchLoad *)arg0)->obj8BC), 0, 7);
         break;
     }
 }
@@ -1327,7 +1337,7 @@ void MatchLoad_WatchHomeRun(u8 *arg0)
             ((MatchLoad *)arg0)->unk3C = 0;
         }
         LoadingSign_Show(1);
-        MatchLoad_SetLevelStep((s32 *)(arg0 + 0x8BC), 0, 6);
+        MatchLoad_SetLevelStep((s32 *)(((MatchLoad *)arg0)->obj8BC), 0, 6);
         break;
     case 4:
         if (((MatchLoad *)arg0)->unk3C != 0) {
@@ -1335,7 +1345,7 @@ void MatchLoad_WatchHomeRun(u8 *arg0)
             ((MatchLoad *)arg0)->unk3C = 0;
         }
         LoadingSign_Show(1);
-        MatchLoad_SetLevelStep((s32 *)(arg0 + 0x8BC), 0, 7);
+        MatchLoad_SetLevelStep((s32 *)(((MatchLoad *)arg0)->obj8BC), 0, 7);
         break;
     }
 }
@@ -1349,7 +1359,7 @@ void MatchLoad_WatchDemo(u8 *arg0)
             Task_Kill(((MatchLoad *)arg0)->unk3C);
             ((MatchLoad *)arg0)->unk3C = 0;
         }
-        MatchLoad_SetLevelStep((s32 *)(arg0 + 0x8BC), 0, 6);
+        MatchLoad_SetLevelStep((s32 *)(((MatchLoad *)arg0)->obj8BC), 0, 6);
     }
 }
 
@@ -1381,9 +1391,9 @@ void MatchLoad_RunEnd(u8 *arg0) {
         lbl_1_data_122D58[2].v = firstStep_303068_2;
         lbl_1_bss_11F92 = 1;
     }
-    MatchLoad_RunLevel(arg0 + 0x8BC, lbl_1_data_122D58, 3);
+    MatchLoad_RunLevel(((MatchLoad *)arg0)->obj8BC, lbl_1_data_122D58, 3);
     if (MatchLoad_IsInnerOver(arg0 + 0x8BC, 3) != 0) {
-        *(s32 *)(arg0 + 0x40) = 1;
+        ((MatchLoad *)arg0)->unk40 = 1;
     }
 }
 #pragma pool_data reset
@@ -1420,9 +1430,9 @@ void MatchLoad_RunQuit(u8 *arg0) {
         lbl_1_data_122DB8[2].v = firstStep_30314C_2;
         lbl_1_bss_11F93 = 1;
     }
-    MatchLoad_RunLevel(arg0 + 0x8BC, lbl_1_data_122DB8, 3);
+    MatchLoad_RunLevel(((MatchLoad *)arg0)->obj8BC, lbl_1_data_122DB8, 3);
     if (MatchLoad_IsInnerOver(arg0 + 0x8BC, 3) != 0) {
-        *(s32 *)(arg0 + 0x40) = 2;
+        ((MatchLoad *)arg0)->unk40 = 2;
     }
 }
 #pragma pool_data reset
@@ -1439,16 +1449,16 @@ extern "C" void MatchLoad_ReleaseLayers(void *arg0) {
     u8 *p = (u8 *)arg0;
     s32 i;
     for (i = 0; i < 5; i++) {
-        Vt317D4C *o = *(Vt317D4C **)(p + 0x8A8);
+        Vt317D4C *o = ((Vt317D4C *)((MatchLoad *)p)->unk8A8);
         if (o != 0) {
             if (o != 0) {
                 o->vf08(1);
             }
-            *(Vt317D4C **)(p + 0x8A8) = 0;
+            *(Vt317D4C **)((u8 *)&((MatchLoad *)p)->unk8A8) = 0;
         }
         p += 4;
     }
-    MatchLoad_NextStep((u8 *)arg0 + 0x8BC);
+    MatchLoad_NextStep(((MatchLoad *)arg0)->obj8BC);
 }
 
 #pragma cplusplus reset
@@ -1492,7 +1502,7 @@ void MatchLoad_RunClose(void * arg0_) {
         lbl_1_data_122E20[4].v = firstStep_3032BC_4;
         lbl_1_bss_11F94 = 1;
     }
-    MatchLoad_RunLevel(arg0 + 0x8BC, lbl_1_data_122E20, 5);
+    MatchLoad_RunLevel(((MatchLoad *)arg0)->obj8BC, lbl_1_data_122E20, 5);
 }
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
@@ -1505,19 +1515,19 @@ void MatchLoad_RunClose(void * arg0_) {
 void MatchLoad_StartCloseWait(u8 *arg0)
 {
     extern void MatchLoad_NextStep(void *);
-    *(s32 *)(arg0 + 0x898) = 10;
-    MatchLoad_NextStep(arg0 + 0x8BC);
+    ((MatchLoad *)arg0)->unk898 = 10;
+    MatchLoad_NextStep(((MatchLoad *)arg0)->obj8BC);
 }
 
 /* Counts those ten frames. */
 void MatchLoad_WaitClose(u8 *arg0)
 {
     extern void MatchLoad_NextStep(void *);
-    s32 n = *(s32 *)(arg0 + 0x898);
+    s32 n = ((MatchLoad *)arg0)->unk898;
     if (n <= 0) {
-        MatchLoad_NextStep(arg0 + 0x8BC);
+        MatchLoad_NextStep(((MatchLoad *)arg0)->obj8BC);
     } else {
-        *(s32 *)(arg0 + 0x898) = n - 1;
+        ((MatchLoad *)arg0)->unk898 = n - 1;
     }
 }
 
@@ -1526,14 +1536,14 @@ void MatchLoad_RequestMenuSounds(u8 *arg0)
 {
     extern void MatchLoad_NextStep(void *);
     Sound_LoadGroup(Engine_GetSound(), 1);
-    MatchLoad_NextStep(arg0 + 0x8BC);
+    MatchLoad_NextStep(((MatchLoad *)arg0)->obj8BC);
 }
 
 /* Waits until the sounds of the menus are loaded. */
 void MatchLoad_WaitMenuSounds(u8 *arg0) {
     extern void MatchLoad_NextStep(void *);
     if (Sound_IsLoading(Engine_GetSound()) == 0) {
-        MatchLoad_NextStep(arg0 + 0x8BC);
+        MatchLoad_NextStep(((MatchLoad *)arg0)->obj8BC);
     }
 }
 

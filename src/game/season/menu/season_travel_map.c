@@ -187,14 +187,21 @@ void *SeasonTravelMap_New(void *arg0) {
 
 extern MenuCallback lbl_1_data_158FB0[];
 
+typedef struct SeasonTravelMap {
+    /* 0000 */ u8 pad0[0x2B98];
+    /* 2B98 */ s32 unk2B98;
+    /* 2B9C */ void *unk2B9C;
+    /* 2BA0 */ void *unk2BA0;
+    /* 2BA4 */ u8 unk2BA4;
+} SeasonTravelMap;
 /* Prepares the travel map. */
 void *SeasonTravelMap_Create(void *arg0) {
     SeasonScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_158FB0);
-    *(s32 *)((u8 *)arg0 + 0x2B98) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2B9C) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2BA0) = 0;
-    *(u8 *)((u8 *)arg0 + 0x2BA4) = 0;
+    ((SeasonTravelMap *)arg0)->unk2B98 = 0;
+    *(s32 *)((u8 *)&((SeasonTravelMap *)arg0)->unk2B9C) = 0;
+    *(s32 *)((u8 *)&((SeasonTravelMap *)arg0)->unk2BA0) = 0;
+    ((SeasonTravelMap *)arg0)->unk2BA4 = 0;
     return arg0;
 }
 
@@ -222,7 +229,7 @@ extern "C" void SeasonTravelMap_RequestFiles(u8 *arg0) {
     fn_1_230268(arg0);
     Scene_SetFiles(Scene_GetManager(), ((u8 *)lbl_1_rodata_40190), 1);
     p = ((Obj659DF8 *(*)(void *))SeasonTravelDayAdvance_Create)(arg0);
-    *(Obj659DF8 **)(arg0 + 0x2BA0) = p;
+    *(Obj659DF8 **)((u8 *)&((SeasonTravelMap *)arg0)->unk2BA0) = p;
     p->v1C(1, 0);
 }
 #pragma cplusplus reset
@@ -239,10 +246,10 @@ void SeasonTravelMap_Build(void *arg0) {
 
 /* Checks whether the resources are ready for the travel map. */
 int SeasonTravelMap_AreFilesReady(u8 *arg0) {
-    if (DayAdvance_HasBegun(*(void **)(arg0 + 0x2BA0)) == 0) {
+    if (DayAdvance_HasBegun(((SeasonTravelMap *)arg0)->unk2BA0) == 0) {
         return 0;
     }
-    DayAdvance_SetRunning(*(void **)(arg0 + 0x2BA0), 0);
+    DayAdvance_SetRunning(((SeasonTravelMap *)arg0)->unk2BA0, 0);
     return ((int (*)(void *))SeasonScreen_AreFilesReady)(arg0);
 }
 
@@ -261,22 +268,22 @@ void SeasonTravelMap_ShowTodaysTrip(void *arg0) {
     extern void TravelMap_ShowPlace(void *, void *, s32);
     s32 a;
     s32 b;
-    *(void **)((u8 *)arg0 + 0x2B9C) = TravelMap_New(arg0, (void *)Screen_GetLayer(arg0, 8), 1, 1);
-    TravelMap_ShowTurningDigits(*(void **)((u8 *)arg0 + 0x2B9C), 1);
+    ((SeasonTravelMap *)arg0)->unk2B9C = TravelMap_New(arg0, (void *)Screen_GetLayer(arg0, 8), 1, 1);
+    TravelMap_ShowTurningDigits(((SeasonTravelMap *)arg0)->unk2B9C, 1);
     a = 0;
     b = 0;
     if (Travel_GetFromTo(Season_GetUserTeam(), Season_GetToday(), &a, &b) != 0) {
-        TravelMap_ShowTrip(*(void **)((u8 *)arg0 + 0x2B9C), a, b, 0);
-        *(u8 *)((u8 *)arg0 + 0x2BA4) = 1;
+        TravelMap_ShowTrip(((SeasonTravelMap *)arg0)->unk2B9C, a, b, 0);
+        ((SeasonTravelMap *)arg0)->unk2BA4 = 1;
     } else {
-        TravelMap_ShowPlace(*(void **)((u8 *)arg0 + 0x2B9C), (void *)b, 0);
-        *(u8 *)((u8 *)arg0 + 0x2BA4) = 0;
+        TravelMap_ShowPlace(((SeasonTravelMap *)arg0)->unk2B9C, (void *)b, 0);
+        ((SeasonTravelMap *)arg0)->unk2BA4 = 0;
     }
 }
 
 /* Updates the travel map. */
 void SeasonTravelMap_Update(void *arg0) {
-    switch (*(s32 *)((u8 *)arg0 + 0x2B98)) {
+    switch (((SeasonTravelMap *)arg0)->unk2B98) {
     case 0:
         SeasonTravelMap_WaitDayAdvance(arg0);
         break;
@@ -290,17 +297,17 @@ void SeasonTravelMap_Update(void *arg0) {
 }
 
 void SeasonTravelMap_WaitDayAdvance(void *arg0) {
-    if (DayAdvance_IsActive(*(void **)((u8 *)arg0 + 0x2BA0)) == 0) {
-        *(s32 *)((u8 *)arg0 + 0x2B98) = 1;
+    if (DayAdvance_IsActive(((SeasonTravelMap *)arg0)->unk2BA0) == 0) {
+        ((SeasonTravelMap *)arg0)->unk2B98 = 1;
     }
 }
 
 extern void SeasonTravelMap_GoToPlannedScene(void *);
 
 void SeasonTravelMap_WaitTrip(void *arg0) {
-    if (TravelMap_IsMoving(*(void **)((u8 *)arg0 + 0x2B9C)) == 0 || *(u8 *)((u8 *)arg0 + 0x2BA4) == 0) {
-        *(s32 *)((u8 *)arg0 + 0x2B98) = 3;
-        TravelMap_SetViewStep(*(void **)((u8 *)arg0 + 0x2B9C), 2);
+    if (TravelMap_IsMoving(((SeasonTravelMap *)arg0)->unk2B9C) == 0 || ((SeasonTravelMap *)arg0)->unk2BA4 == 0) {
+        ((SeasonTravelMap *)arg0)->unk2B98 = 3;
+        TravelMap_SetViewStep(((SeasonTravelMap *)arg0)->unk2B9C, 2);
     }
 }
 

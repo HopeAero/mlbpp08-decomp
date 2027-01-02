@@ -441,22 +441,22 @@ extern "C" void SeasonIntro_Release(SeasonIntro *self) {
         }
         p++;
     }
-    VObjDel649A74 *o = *(VObjDel649A74 **)((u8 *)self + 0x2BE4);
+    VObjDel649A74 *o = ((VObjDel649A74 *)((SeasonIntro *)self)->unk2BE4);
     if (o != 0) {
         delete o;
         self->unk2BE4 = 0;
     }
-    o = *(VObjDel649A74 **)((u8 *)self + 0x2BE0);
+    o = ((VObjDel649A74 *)((SeasonIntro *)self)->officeStadiumPicture);
     if (o != 0) {
         delete o;
         self->officeStadiumPicture = 0;
     }
-    o = *(VObjDel649A74 **)((u8 *)self + 0x2BBC);
+    o = ((VObjDel649A74 *)((SeasonIntro *)self)->officeHeader);
     if (o != 0) {
         delete o;
         self->officeHeader = 0;
     }
-    o = *(VObjDel649A74 **)((u8 *)self + 0x2BB8);
+    o = ((VObjDel649A74 *)((SeasonIntro *)self)->unk2BB8);
     if (o != 0) {
         delete o;
         self->unk2BB8 = 0;
@@ -545,7 +545,7 @@ void SeasonIntro_StartEnter(u8 *arg0) {
     s32 i;
     TalkScreen_StartEnter(arg0);
     for (i = 0; i < 8; i++) {
-        Node_SetAlphaTree(*(void **)(arg0 + 0x2BC0), 1.0f);
+        Node_SetAlphaTree(*(void **)((u8 *)&((SeasonIntro *)arg0)->unk2BC0), 1.0f);
         arg0 += 4;
     }
 }
@@ -638,11 +638,11 @@ extern "C" int fn_1_64AF60(void);
 
 /* Starts fading the office introduction panel. */
 extern "C" void SeasonIntro_StartIntroFade(SeasonIntro *self) {
-    VObj64AA14 *o = *(VObj64AA14 **)((char *)self + 0x2BB8);
+    VObj64AA14 *o = ((VObj64AA14 *)((SeasonIntro *)self)->unk2BB8);
     o->vf24();
-    o = *(VObj64AA14 **)((char *)self + 0x2BB8);
-    o->vf18(*(s32 *)((char *)self + 0x2BA0));
-    o = *(VObj64AA14 **)((char *)self + 0x2BB8);
+    o = ((VObj64AA14 *)((SeasonIntro *)self)->unk2BB8);
+    o->vf18(*(s32 *)((u8 *)&((SeasonIntro *)self)->seasonMovingCharacter));
+    o = ((VObj64AA14 *)((SeasonIntro *)self)->unk2BB8);
     o->vf0C(5, 0.0f);
     self->unk2BE8 = 2;
 }
@@ -651,8 +651,8 @@ extern "C" void SeasonIntro_StartIntroFade(SeasonIntro *self) {
 #pragma opt_optimizecontrolflow off
 /* Restarts intro input once the fade completes. */
 extern "C" void SeasonIntro_FinishIntroFade(SeasonIntro *self) {
-    if ((*(VT64AA90 **)((u8 *)self + 0x2BB8))->vf1C() != 0) {
-        switch ((*(VT64AA90 **)((u8 *)self + 0x2BB8))->vf28()) {
+    if ((((VT64AA90 *)((SeasonIntro *)self)->unk2BB8))->vf1C() != 0) {
+        switch ((((VT64AA90 *)((SeasonIntro *)self)->unk2BB8))->vf28()) {
         case 0:
             self->unk2BE8 = 0;
             break;
@@ -665,10 +665,10 @@ extern "C" void SeasonIntro_ShowStartingFunds(void *self) {
     u8 *p;
     s32 i;
     u8 *arg0 = (u8 *)self;
-    OfficeBalloon_SetPictureSet(*(void **)(arg0 + 0x2BE4), 3);
-    SpeechBalloon_SetPulseSpeed(*(void **)(arg0 + 0x2BE4), 1);
-    (*(VT64AAFC **)(arg0 + 0x2BE4))->v3C(0);
-    TextWindow_SetSpeed(*(void **)(arg0 + 0x2BA4), 0);
+    OfficeBalloon_SetPictureSet(((SeasonIntro *)arg0)->unk2BE4, 3);
+    SpeechBalloon_SetPulseSpeed(((SeasonIntro *)arg0)->unk2BE4, 1);
+    (((VT64AAFC *)((SeasonIntro *)arg0)->unk2BE4))->v3C(0);
+    TextWindow_SetSpeed(((SeasonIntro *)arg0)->unk2BA4, 0);
     p = arg0;
     for (i = 0; i < 8; i++) {
         (*(VT64AAFC **)(p + 0x2BC0))->v10(0);
@@ -676,7 +676,7 @@ extern "C" void SeasonIntro_ShowStartingFunds(void *self) {
         Node_SetAlphaTree(*(void **)(p + 0x2BC0), 1.0f);
         p += 4;
     }
-    OfficeHeader_SetFunds((u8 *)(*(void **)(arg0 + 0x2BBC)), Finance_GetMoney(), 0);
+    OfficeHeader_SetFunds((u8 *)(((SeasonIntro *)arg0)->officeHeader), Finance_GetMoney(), 0);
 }
 
 /* Restores the standard artwork state for the introduction panel. */
@@ -706,7 +706,7 @@ extern "C" s32 SeasonIntro_AreCharactersMoving(u8 *arg0) {
     s32 ret = 0;
     s32 i;
     for (i = 0; i < 8; i++, p += 4) {
-        s32 r = SeasonMovingCharacter_IsMoving(*(void **)(p + 0x2BC0));
+        s32 r = SeasonMovingCharacter_IsMoving(*(void **)((u8 *)&((SeasonIntro *)p)->unk2BC0));
         if (r) ret = r;
     }
     return ret;
@@ -754,17 +754,17 @@ void SeasonIntro_ResetIntroMessageState(SeasonIntro *self) {
 }
 
 void SeasonIntro_SetCharacterFace(u8 *arg0, s32 arg1, s32 arg2) {
-    SeasonCharacter_SetFace(((void **)(arg0 + 0x2BC0))[arg1], arg2);
+    SeasonCharacter_SetFace(((void **)((u8 *)&((SeasonIntro *)arg0)->unk2BC0))[arg1], arg2);
 }
 
 void SeasonIntro_SetCharacterPlace(u8 *arg0, s32 arg1, s32 arg2) {
-    SeasonCharacter_SetPlace(((void **)(arg0 + 0x2BC0))[arg1], arg2);
+    SeasonCharacter_SetPlace(((void **)((u8 *)&((SeasonIntro *)arg0)->unk2BC0))[arg1], arg2);
 }
 
 #pragma cplusplus on
 /* Shows or hides one office introduction panel. */
 extern "C" void SeasonIntro_SetCharacterVisible(u8 *arg0, s32 arg1, s32 arg2) {
-    VObj659BE4 *obj = ((VObj659BE4 **)(arg0 + 0x2BC0))[arg1];
+    VObj659BE4 *obj = ((VObj659BE4 **)((u8 *)&((SeasonIntro *)arg0)->unk2BC0))[arg1];
     obj->vf10(arg2 != 0);
 }
 #pragma cplusplus reset
@@ -774,12 +774,12 @@ s32 SeasonIntro_SetPayroll(SeasonIntro *self) {
 
 void SeasonMovingCharacter_SlideToPlace(void *, s32);
 void SeasonIntro_SlideCharacter(u8 *arg0, s32 arg1, s32 arg2) {
-    SeasonMovingCharacter_SlideToPlace(((void **)(arg0 + 0x2BC0))[arg1], arg2);
+    SeasonMovingCharacter_SlideToPlace(((void **)((u8 *)&((SeasonIntro *)arg0)->unk2BC0))[arg1], arg2);
 }
 
 void SeasonMovingCharacter_SlideToPlaceFast(void *, s32);
 void SeasonIntro_SlideCharacterFast(u8 *arg0, s32 arg1, s32 arg2) {
-    SeasonMovingCharacter_SlideToPlaceFast(((void **)(arg0 + 0x2BC0))[arg1], arg2);
+    SeasonMovingCharacter_SlideToPlaceFast(((void **)((u8 *)&((SeasonIntro *)arg0)->unk2BC0))[arg1], arg2);
 }
 
 s32 SeasonMovingCharacter_FadeIn(void *arg0);
@@ -796,7 +796,7 @@ s32 SeasonIntro_FadeCharacterOut(u8 *arg0, s32 arg1) {
 
 s32 SeasonCharacter_PlayEffect(void *, s32);
 void SeasonIntro_PlayCharacterEffect(u8 *arg0, s32 arg1, s32 arg2) {
-    SeasonCharacter_PlayEffect(((void **)(arg0 + 0x2BC0))[arg1], arg2);
+    SeasonCharacter_PlayEffect(((void **)((u8 *)&((SeasonIntro *)arg0)->unk2BC0))[arg1], arg2);
 }
 
 /* Checks whether all office introduction panels have stopped moving. */
@@ -813,7 +813,7 @@ void SeasonIntro_StopEffects(u8 *arg0) {
     s32 i;
     TalkScreen_RemoveInsertNow(arg0);
     for (i = 0; i < 8; i++) {
-        SeasonCharacter_StopEffect(*(void **)(arg0 + 0x2BC0));
+        SeasonCharacter_StopEffect(*(void **)((u8 *)&((SeasonIntro *)arg0)->unk2BC0));
         arg0 += 4;
     }
 }

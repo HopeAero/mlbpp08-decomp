@@ -469,8 +469,8 @@ void *LifeDayChangeScreen_Create(u8 *arg0) {
     SeasonScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_136728);
     *(Words3 *)(arg0 + 0x2B98) = (*(Words3 *)lbl_1_data_1366E0);
-    *(s32 *)(arg0 + 0x2BA4) = 0;
-    *(s32 *)(arg0 + 0x2BA8) = 0;
+    *(s32 *)((u8 *)&((LifeDayChangeScreen *)arg0)->lifeDayAdvance) = 0;
+    *(s32 *)((u8 *)&((LifeDayChangeScreen *)arg0)->lifeNightfall) = 0;
     return arg0;
 }
 
@@ -567,7 +567,7 @@ s32 LifeDayChangeScreen_StartNight(u8 *arg0) {
 #pragma cplusplus on
 /* Starts the step to the next day. */
 extern "C" s32 LifeDayChangeScreen_StartNextDay(u8 *arg0) {
-    (*(VObj43AE18 **)(arg0 + 0x2BA4))->v1C(1, 0);
+    (((VObj43AE18 *)((LifeDayChangeScreen *)arg0)->lifeDayAdvance))->v1C(1, 0);
     *(Words3 *)(arg0 + 0x2B98) = (*(Words3 *)lbl_1_data_13671C);
     return 1;
 }

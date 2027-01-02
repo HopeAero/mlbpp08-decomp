@@ -34,16 +34,21 @@
 
 /* Season Advance Button: 0x1CC bytes. */
 typedef struct SeasonAdvanceButton {
-    u8 pad0[0x178];
+    /* 0000 */ u8 pad0[0x170];
+    /* 0170 */ void *unk170;
+    /* 0174 */ void *unk174;
     /* 178 */ void *unk178;
     /* 17C */ void *unk17C;
     /* 180 */ void *unk180;
     /* 184 */ s32 unk184;
-    u8 pad188[0x28];
+    /* 0188 */ u8 pad188[0x8];
+    /* 0190 */ u8 obj190[0x20];
     /* 1B0 */ s32 unk1B0;
     /* 1B4 */ f32 unk1B4;
     /* 1B8 */ f32 unk1B8;
-    u8 pad1BC[0xC];
+    /* 01BC */ u8 unk1BC;
+    /* 01BD */ u8 pad1BD[0x7];
+    /* 01C4 */ s32 unk1C4;
     /* 1C8 */ u16 unk1C8;
     u8 pad1CA[0x2];
 } SeasonAdvanceButton;
@@ -1219,11 +1224,11 @@ void *SeasonAdvanceButton_Create(void *arg0, int arg1, int arg2) {
         Math_ClearRect(p);
         p += 0x10;
     } while ((u32)p < (u32)arg0 + 0x1B0);
-    *(s32 *)((char *)arg0 + 0x1B0) = 0;
-    *(f32 *)((char *)arg0 + 0x1B4) = 0.0f;
-    *(u8 *)((char *)arg0 + 0x1BC) = arg2;
-    *(s32 *)((char *)arg0 + 0x1C4) = 10;
-    *(u16 *)((char *)arg0 + 0x1C8) = 0x3C23;
+    ((SeasonAdvanceButton *)arg0)->unk1B0 = 0;
+    ((SeasonAdvanceButton *)arg0)->unk1B4 = 0.0f;
+    ((SeasonAdvanceButton *)arg0)->unk1BC = arg2;
+    ((SeasonAdvanceButton *)arg0)->unk1C4 = 10;
+    ((SeasonAdvanceButton *)arg0)->unk1C8 = 0x3C23;
     return arg0;
 }
 
@@ -1235,16 +1240,16 @@ extern "C" void *SeasonAdvanceButton_Destroy(void *arg0, s32 arg1) {
     s32 off;
     s32 i;
     if (arg0 != 0) {
-        VObjDel44E4D4 *obj = *(VObjDel44E4D4 **)(self + 0x174);
+        VObjDel44E4D4 *obj = ((VObjDel44E4D4 *)((SeasonAdvanceButton *)self)->unk174);
         *(void **)self = ((u32 *)lbl_1_data_15DD68);
         if (obj != 0) {
             delete obj;
-            *(VObjDel44E4D4 **)(self + 0x174) = 0;
+            *(VObjDel44E4D4 **)((u8 *)&((SeasonAdvanceButton *)self)->unk174) = 0;
         }
-        obj = *(VObjDel44E4D4 **)(self + 0x178);
+        obj = ((VObjDel44E4D4 *)((SeasonAdvanceButton *)self)->unk178);
         if (obj != 0) {
             delete obj;
-            *(VObjDel44E4D4 **)(self + 0x178) = 0;
+            *(VObjDel44E4D4 **)((u8 *)&((SeasonAdvanceButton *)self)->unk178) = 0;
         }
         for (i = 0, off = 0; i < 2; i++, off += 4) {
             obj = *(VObjDel44E4D4 **)(self + off + 0x17C);
@@ -1260,10 +1265,10 @@ extern "C" void *SeasonAdvanceButton_Destroy(void *arg0, s32 arg1) {
                 *(VObjDel44E4D4 **)(self + (u32)off + 0x188) = 0;
             }
         }
-        obj = *(VObjDel44E4D4 **)(self + 0x170);
+        obj = ((VObjDel44E4D4 *)((SeasonAdvanceButton *)self)->unk170);
         if (obj != 0) {
             delete obj;
-            *(VObjDel44E4D4 **)(self + 0x170) = 0;
+            *(VObjDel44E4D4 **)((u8 *)&((SeasonAdvanceButton *)self)->unk170) = 0;
         }
         InsertPanel_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -1571,8 +1576,8 @@ extern "C" void SeasonAdvanceButton_PrepareEntrance(void *arg0) {
 extern "C" void SeasonAdvanceButton_RestoreButtonPlacement(SeasonAdvanceButton *self) {
     Pane_SetPos(self->unk17C, ((void *(*)(void *))Pane_GetPos)(self->unk178));
     Pane_SetPos(self->unk180, ((void *(*)(void *))Pane_GetPos)(self->unk178));
-    (*(Obj66FF00 **)((u8 *)self + 0x17C))->vf10(1);
-    (*(Obj66FF00 **)((u8 *)self + 0x180))->vf10(0);
+    (((Obj66FF00 *)((SeasonAdvanceButton *)self)->unk17C))->vf10(1);
+    (((Obj66FF00 *)((SeasonAdvanceButton *)self)->unk180))->vf10(0);
     self->unk184 = 0x18;
     self->unk1B4 = 0.0f;
     self->unk1B8 = 0.1f;

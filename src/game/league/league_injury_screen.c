@@ -37,23 +37,49 @@ typedef struct LeagueInjuryList {
     /* 0004 */ s32 unk4;
     /* 0008 */ s32 unk8;
     /* 000C */ s32 unkC;
-    u8 pad10[0x4];
+    /* 0010 */ u8 obj10[0x4];
     /* 0014 */ void *unk14;
     /* 0018 */ void *unk18;
     u8 pad1C[0x13F0];
+    /* 140C */ u8 pad140C[0x10];
+    /* 141C */ u32 unk141C;
 } LeagueInjuryList;
 
 /* League Injury Screen: 0x4120 bytes. */
 typedef struct LeagueInjuryScreen {
-    u8 pad0[0x2BB0];
+    /* 0000 */ u8 pad0[0x2BA4];
+    /* 2BA4 */ u32 unk2BA4;
+    /* 2BA8 */ u8 pad2BA8[0x8];
     /* 2BB0 */ s32 unk2BB0;
     /* 2BB4 */ u32 unk2BB4;
-    u8 pad2BB8[0x4];
+    /* 2BB8 */ u32 unk2BB8;
     /* 2BBC */ u32 unk2BBC;
     /* 2BC0 */ s32 unk2BC0;
-    u8 pad2BC4[0x150C];
+    /* 2BC4 */ s32 unk2BC4;
+    /* 2BC8 */ u8 pad2BC8[0xC8];
+    /* 2C90 */ u8 obj2C90[0x1420];
+    /* 40B0 */ u32 unk40B0;
+    /* 40B4 */ u8 obj40B4[0x1C];
     /* 40D0 */ void *unk40D0;
-    u8 pad40D4[0x4C];
+    /* 40D4 */ void *unk40D4;
+    /* 40D8 */ void *unk40D8;
+    /* 40DC */ void *unk40DC;
+    /* 40E0 */ u32 unk40E0;
+    /* 40E4 */ u32 unk40E4;
+    /* 40E8 */ u32 unk40E8;
+    /* 40EC */ u32 unk40EC;
+    /* 40F0 */ u32 unk40F0;
+    /* 40F4 */ u32 unk40F4;
+    /* 40F8 */ u32 unk40F8;
+    /* 40FC */ u32 unk40FC;
+    /* 4100 */ u32 unk4100;
+    /* 4104 */ u32 unk4104;
+    /* 4108 */ u32 unk4108;
+    /* 410C */ u32 unk410C;
+    /* 4110 */ void *unk4110;
+    /* 4114 */ void *unk4114;
+    /* 4118 */ void *unk4118;
+    /* 411C */ u8 pad411C[0x4];
 } LeagueInjuryScreen;
 
 /* The block at +4 of S3AEEF4, copied member by member. */
@@ -194,32 +220,32 @@ void *LeagueInjuryScreen_Create(void *a0) {
     fn_1_CD830(arg0, 1);
     LeagueAutoPress_Create(arg0 + 0x2BA4, 0);
     *(u32 *)arg0 = (u32)((u8 *)lbl_1_data_129CD4);
-    *(u32 *)(arg0 + 0x2BA4) = (u32)(((u8 *)lbl_1_data_129CD4) + 0xF0);
-    *(u32 *)(arg0 + 0x2BB0) = 0;
-    *(u32 *)(arg0 + 0x2BB4) = 0;
-    *(u32 *)(arg0 + 0x2BB8) = 0;
-    *(u32 *)(arg0 + 0x2BBC) = 0;
-    *(u32 *)(arg0 + 0x2BC0) = 0;
-    LeagueInjuryList_Create(arg0 + 0x2C90);
-    *(u32 *)(arg0 + 0x40B0) = 0;
-    SlideGroup_Create(arg0 + 0x40B4);
-    *(u32 *)(arg0 + 0x40D0) = 0;
-    *(u32 *)(arg0 + 0x40D4) = 0;
-    *(u32 *)(arg0 + 0x4110) = 0;
-    *(u32 *)(arg0 + 0x4114) = 0;
-    *(u32 *)(arg0 + 0x4118) = 0;
-    *(u32 *)(arg0 + 0x40E0) = 0;
-    *(u32 *)(arg0 + 0x40F8) = 0;
-    *(u32 *)(arg0 + 0x40E4) = 0;
-    *(u32 *)(arg0 + 0x40FC) = 0;
-    *(u32 *)(arg0 + 0x40E8) = 0;
-    *(u32 *)(arg0 + 0x4100) = 0;
-    *(u32 *)(arg0 + 0x40EC) = 0;
-    *(u32 *)(arg0 + 0x4104) = 0;
-    *(u32 *)(arg0 + 0x40F0) = 0;
-    *(u32 *)(arg0 + 0x4108) = 0;
-    *(u32 *)(arg0 + 0x40F4) = 0;
-    *(u32 *)(arg0 + 0x410C) = 0;
+    ((LeagueInjuryScreen *)arg0)->unk2BA4 = (u32)(((u8 *)lbl_1_data_129CD4) + 0xF0);
+    *(u32 *)((u8 *)&((LeagueInjuryScreen *)arg0)->unk2BB0) = 0;
+    ((LeagueInjuryScreen *)arg0)->unk2BB4 = 0;
+    ((LeagueInjuryScreen *)arg0)->unk2BB8 = 0;
+    ((LeagueInjuryScreen *)arg0)->unk2BBC = 0;
+    *(u32 *)((u8 *)&((LeagueInjuryScreen *)arg0)->unk2BC0) = 0;
+    LeagueInjuryList_Create(((LeagueInjuryScreen *)arg0)->obj2C90);
+    ((LeagueInjuryScreen *)arg0)->unk40B0 = 0;
+    SlideGroup_Create(((LeagueInjuryScreen *)arg0)->obj40B4);
+    *(u32 *)((u8 *)&((LeagueInjuryScreen *)arg0)->unk40D0) = 0;
+    *(u32 *)((u8 *)&((LeagueInjuryScreen *)arg0)->unk40D4) = 0;
+    *(u32 *)((u8 *)&((LeagueInjuryScreen *)arg0)->unk4110) = 0;
+    *(u32 *)((u8 *)&((LeagueInjuryScreen *)arg0)->unk4114) = 0;
+    *(u32 *)((u8 *)&((LeagueInjuryScreen *)arg0)->unk4118) = 0;
+    ((LeagueInjuryScreen *)arg0)->unk40E0 = 0;
+    ((LeagueInjuryScreen *)arg0)->unk40F8 = 0;
+    ((LeagueInjuryScreen *)arg0)->unk40E4 = 0;
+    ((LeagueInjuryScreen *)arg0)->unk40FC = 0;
+    ((LeagueInjuryScreen *)arg0)->unk40E8 = 0;
+    ((LeagueInjuryScreen *)arg0)->unk4100 = 0;
+    ((LeagueInjuryScreen *)arg0)->unk40EC = 0;
+    ((LeagueInjuryScreen *)arg0)->unk4104 = 0;
+    ((LeagueInjuryScreen *)arg0)->unk40F0 = 0;
+    ((LeagueInjuryScreen *)arg0)->unk4108 = 0;
+    ((LeagueInjuryScreen *)arg0)->unk40F4 = 0;
+    ((LeagueInjuryScreen *)arg0)->unk410C = 0;
     LeagueInjuryScreen_SetDay(arg0, (u16)(League_GetDay() + 1));
     LeagueInjuryList_ClearAll(arg0 + 0x2C90);
     LeagueInjuryScreen_FillList(arg0);
@@ -227,12 +253,12 @@ void *LeagueInjuryScreen_Create(void *a0) {
 }
 
 void LeagueInjuryScreen_SetDay(void *arg0, s32 arg1) {
-    *(s32 *)((u8 *)arg0 + 0x2BC4) = arg1;
+    ((LeagueInjuryScreen *)arg0)->unk2BC4 = arg1;
 }
 
 extern void *lbl_1_data_129DD8[];
 void *LeagueInjuryList_Create(void *arg0) {
-    *(u32 *)((u8 *)arg0 + 0x141C) = (u32)((u8 *)lbl_1_data_129DD8);
+    ((LeagueInjuryList *)arg0)->unk141C = (u32)((u8 *)lbl_1_data_129DD8);
     LeagueInjuryList_Init(arg0);
     return arg0;
 }
@@ -262,27 +288,27 @@ extern "C" void *LeagueInjuryScreen_Destroy(void *arg0, s32 arg1) {
         s32 i;
         VObjDel44E4D4 *p;
         *(void **)arg0 = ((u8 *)lbl_1_data_129CD4);
-        *(void **)((u8 *)arg0 + 0x2BA4) = ((u8 *)lbl_1_data_129CD4) + 0xF0;
-        p = *(VObjDel44E4D4 **)((u8 *)arg0 + 0x40D0);
+        *(void **)((u8 *)&((LeagueInjuryScreen *)arg0)->unk2BA4) = ((u8 *)lbl_1_data_129CD4) + 0xF0;
+        p = ((VObjDel44E4D4 *)((LeagueInjuryScreen *)arg0)->unk40D0);
         if (p != 0) {
             delete p;
-            *(VObjDel44E4D4 **)((u8 *)arg0 + 0x40D0) = 0;
+            *(VObjDel44E4D4 **)((u8 *)&((LeagueInjuryScreen *)arg0)->unk40D0) = 0;
         }
-        if (*(VObjDel44E4D4 **)((u8 *)arg0 + 0x40D4) != 0) {
-            delete *(VObjDel44E4D4 **)((u8 *)arg0 + 0x40D4);
-            *(VObjDel44E4D4 **)((u8 *)arg0 + 0x40D4) = 0;
+        if (((VObjDel44E4D4 *)((LeagueInjuryScreen *)arg0)->unk40D4) != 0) {
+            delete ((VObjDel44E4D4 *)((LeagueInjuryScreen *)arg0)->unk40D4);
+            *(VObjDel44E4D4 **)((u8 *)&((LeagueInjuryScreen *)arg0)->unk40D4) = 0;
         }
-        if (*(VObjDel44E4D4 **)((u8 *)arg0 + 0x4110) != 0) {
-            delete *(VObjDel44E4D4 **)((u8 *)arg0 + 0x4110);
-            *(VObjDel44E4D4 **)((u8 *)arg0 + 0x4110) = 0;
+        if (((VObjDel44E4D4 *)((LeagueInjuryScreen *)arg0)->unk4110) != 0) {
+            delete ((VObjDel44E4D4 *)((LeagueInjuryScreen *)arg0)->unk4110);
+            *(VObjDel44E4D4 **)((u8 *)&((LeagueInjuryScreen *)arg0)->unk4110) = 0;
         }
-        if (*(VObjDel44E4D4 **)((u8 *)arg0 + 0x4114) != 0) {
-            delete *(VObjDel44E4D4 **)((u8 *)arg0 + 0x4114);
-            *(VObjDel44E4D4 **)((u8 *)arg0 + 0x4114) = 0;
+        if (((VObjDel44E4D4 *)((LeagueInjuryScreen *)arg0)->unk4114) != 0) {
+            delete ((VObjDel44E4D4 *)((LeagueInjuryScreen *)arg0)->unk4114);
+            *(VObjDel44E4D4 **)((u8 *)&((LeagueInjuryScreen *)arg0)->unk4114) = 0;
         }
-        if (*(VObjDel44E4D4 **)((u8 *)arg0 + 0x4118) != 0) {
-            delete *(VObjDel44E4D4 **)((u8 *)arg0 + 0x4118);
-            *(VObjDel44E4D4 **)((u8 *)arg0 + 0x4118) = 0;
+        if (((VObjDel44E4D4 *)((LeagueInjuryScreen *)arg0)->unk4118) != 0) {
+            delete ((VObjDel44E4D4 *)((LeagueInjuryScreen *)arg0)->unk4118);
+            *(VObjDel44E4D4 **)((u8 *)&((LeagueInjuryScreen *)arg0)->unk4118) = 0;
         }
         for (i = 0, off = 0; i < 6; i++, off += 4) {
             u8 *slot = (u8 *)arg0 + off;
@@ -298,9 +324,9 @@ extern "C" void *LeagueInjuryScreen_Destroy(void *arg0, s32 arg1) {
                 *(VObjDel44E4D4 **)((u8 *)arg0 + off + 0x40F8) = 0;
             }
         }
-        SlideGroup_Destroy((u8 *)arg0 + 0x40B4, -1);
-        LeagueInjuryList_Destroy((u8 *)arg0 + 0x2C90, -1);
-        LeagueAutoPress_Destroy((int)((u8 *)arg0 + 0x2BA4), 0);
+        SlideGroup_Destroy(((LeagueInjuryScreen *)arg0)->obj40B4, -1);
+        LeagueInjuryList_Destroy(((LeagueInjuryScreen *)arg0)->obj2C90, -1);
+        LeagueAutoPress_Destroy((int)((u8 *)&((LeagueInjuryScreen *)arg0)->unk2BA4), 0);
         fn_1_CD87C(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -317,7 +343,7 @@ void LeagueInjuryScreen_Leave(void *);
 s32 LeagueInjuryList_GetCount(void *);
 void LeagueInjuryScreen_LoadFiles(void *arg0) {
     fn_1_230268(arg0);
-    if (LeagueInjuryList_GetCount((u8 *)arg0 + 0x2C90) == 0) {
+    if (LeagueInjuryList_GetCount(((LeagueInjuryScreen *)arg0)->obj2C90) == 0) {
         LeagueInjuryScreen_Leave(arg0);
     } else {
         Scene_SetFiles(Scene_GetManager(), ((u8 *)lbl_1_rodata_27F18), 1);
@@ -341,10 +367,10 @@ void LeagueInjuryScreen_Build(u8 *arg0) {
     LeagueInjuryScreen_ShowTeam(arg0, 0);
     LeagueInjuryScreen_ShowHeading(arg0, 0);
     LeagueInjuryScreen_ShowText(arg0, 0);
-    SlideGroup_Add(arg0 + 0x40B4, ((LeagueInjuryScreen *)arg0)->unk40D0);
+    SlideGroup_Add(((LeagueInjuryScreen *)arg0)->obj40B4, ((LeagueInjuryScreen *)arg0)->unk40D0);
     Sound_PlayEffect(Engine_GetSound(), 0x100F);
     if (League_IsSkipping() != 0) {
-        LeagueAutoPress_Start(arg0 + 0x2BA4);
+        LeagueAutoPress_Start((u8 *)&((LeagueInjuryScreen *)arg0)->unk2BA4);
         LeagueInput_SetWait(LeagueAutoPress_GetPort((int *)(arg0 + 0x2BA4)), 0x1E);
     }
     Screen_SetState(arg0, 5);
@@ -356,7 +382,7 @@ void LeagueInjuryScreen_Update(u8 *arg0) {
     extern void LeagueInjuryScreen_UpdateInput(u8 *);
     extern s32 SlideGroup_IsPieceOver(void *, void *);
     Screen_Update(arg0);
-    if (LeagueAutoPress_IsOn(arg0 + 0x2BA4) != 0) {
+    if (LeagueAutoPress_IsOn((u8 *)&((LeagueInjuryScreen *)arg0)->unk2BA4) != 0) {
         if (LeagueAutoPress_IsCancelled(arg0 + 0x2BA4) != 0) {
             League_StopSkip(LeagueAutoPress_Stop(arg0 + 0x2BA4));
             return;
@@ -368,7 +394,7 @@ void LeagueInjuryScreen_Update(u8 *arg0) {
         LeagueInjuryScreen_UpdateInput(arg0);
         break;
     case 2:
-        SlideGroup_Update(arg0 + 0x40B4);
+        SlideGroup_Update(((LeagueInjuryScreen *)arg0)->obj40B4);
         if (SlideGroup_IsPieceOver(arg0 + 0x40B4, ((LeagueInjuryScreen *)arg0)->unk40D0) != 0) {
             LeagueInjuryScreen_SetStep(arg0, 3);
         }
@@ -379,12 +405,12 @@ void LeagueInjuryScreen_Update(u8 *arg0) {
             LeagueInjuryScreen_ShowTeam(arg0, ((LeagueInjuryScreen *)arg0)->unk2BC0);
             LeagueInjuryScreen_ShowHeading(arg0, ((LeagueInjuryScreen *)arg0)->unk2BC0);
             LeagueInjuryScreen_SetStep(arg0, 1);
-            SlideGroup_Start(arg0 + 0x40B4, ((LeagueInjuryScreen *)arg0)->unk40D0, 1, 2, 0, 8);
+            SlideGroup_Start(((LeagueInjuryScreen *)arg0)->obj40B4, ((LeagueInjuryScreen *)arg0)->unk40D0, 1, 2, 0, 8);
             Sound_PlayEffect(Engine_GetSound(), 0x100F);
         }
         break;
     case 1:
-        SlideGroup_Update(arg0 + 0x40B4);
+        SlideGroup_Update(((LeagueInjuryScreen *)arg0)->obj40B4);
         if (SlideGroup_IsPieceOver(arg0 + 0x40B4, ((LeagueInjuryScreen *)arg0)->unk40D0) != 0) {
             LeagueInjuryScreen_ShowText(arg0, ((LeagueInjuryScreen *)arg0)->unk2BC0);
             LeagueInjuryScreen_SetStep(arg0, 0);
@@ -394,7 +420,7 @@ void LeagueInjuryScreen_Update(u8 *arg0) {
 }
 
 void LeagueInjuryScreen_PressAccept(void *arg0) {
-    LeagueInput_Press(LeagueAutoPress_GetPort((int *)((u8 *)arg0 + 0x2BA4)), 4);
+    LeagueInput_Press(LeagueAutoPress_GetPort((int *)((u8 *)&((LeagueInjuryScreen *)arg0)->unk2BA4)), 4);
 }
 
 void LeagueInjuryScreen_SetStep(u8 *arg0, s32 arg1);
@@ -402,9 +428,9 @@ void LeagueInjuryScreen_UpdateInput(u8 *arg0) {
     s32 v;
     s32 w;
     if (LeagueInput_IsPressed(0, 4) != 0) {
-        *(u32 *)(arg0 + 0x2BC0) = (u32)((LeagueInjuryScreen *)arg0)->unk2BC0 + 1;
+        *(u32 *)((u8 *)&((LeagueInjuryScreen *)arg0)->unk2BC0) = (u32)((LeagueInjuryScreen *)arg0)->unk2BC0 + 1;
         if ((u32)((LeagueInjuryScreen *)arg0)->unk2BC0 < ((LeagueInjuryScreen *)arg0)->unk2BBC) {
-            v = ((s32 *)((void *(*)(void *, s32))LeagueInjuryList_GetAt)(arg0 + 0x2C90, ((LeagueInjuryScreen *)arg0)->unk2BC0))[1];
+            v = ((s32 *)((void *(*)(void *, s32))LeagueInjuryList_GetAt)(((LeagueInjuryScreen *)arg0)->obj2C90, ((LeagueInjuryScreen *)arg0)->unk2BC0))[1];
             w = ((s32 *)((void *(*)(void *, s32))LeagueInjuryList_GetAt)(arg0 + 0x2C90, ((LeagueInjuryScreen *)arg0)->unk2BC0 - 1))[1];
             if (w == v) {
                 LeagueInjuryScreen_ShowTeam(arg0, ((LeagueInjuryScreen *)arg0)->unk2BC0);
@@ -412,7 +438,7 @@ void LeagueInjuryScreen_UpdateInput(u8 *arg0) {
                 LeagueInjuryScreen_ShowText(arg0, ((LeagueInjuryScreen *)arg0)->unk2BC0);
             } else {
                 LeagueInjuryScreen_SetStep(arg0, 2);
-                SlideGroup_Start(arg0 + 0x40B4, ((LeagueInjuryScreen *)arg0)->unk40D0, 2, 2, 0, 8);
+                SlideGroup_Start(((LeagueInjuryScreen *)arg0)->obj40B4, ((LeagueInjuryScreen *)arg0)->unk40D0, 2, 2, 0, 8);
                 Sound_PlayEffect(Engine_GetSound(), 0x1010);
             }
         } else {
@@ -539,7 +565,7 @@ extern "C" void LeagueInjuryScreen_BuildParts(void *arg) {
     Pane_SetPos(P(0x4114), v4);
     NumberText_SetColor(P(0x4114), 3);
     NumberText_SetAlign(P(0x4114), 2);
-    NumberText_SetValue((void *)P(0x4114), *(s32 *)(self + 0x2bc4), 1, 0);
+    NumberText_SetValue((void *)P(0x4114), ((LeagueInjuryScreen *)self)->unk2BC4, 1, 0);
     Pane_SetRoot(P(0x4118) = HelpBox_New(c, 0x100, 0x37), 0);
     f32 v5[4] __attribute__((aligned(16)));
     SeasonLayout_GetPicturePosition(v5, FILE_league_injury, lbl_1_data_129CBC);
@@ -569,15 +595,15 @@ extern "C" void LeagueInjuryScreen_ShowTeam(void *arg0, s32 arg1) {
 extern "C" void LeagueInjuryScreen_ShowHeading(u8 *arg0, s32 arg1) {
     s32 a;
     s32 b;
-    if (((s32 *)LeagueInjuryList_GetAt(arg0 + 0x2C90))[1] == 1) {
+    if (((s32 *)LeagueInjuryList_GetAt(((LeagueInjuryScreen *)arg0)->obj2C90))[1] == 1) {
         a = 0;
         b = 1;
     } else {
         a = 1;
         b = 0;
     }
-    (*(Obj38BA **)(arg0 + 0x40D8))->vf10(a);
-    (*(Obj38BA **)(arg0 + 0x40DC))->vf10(b);
+    (((Obj38BA *)((LeagueInjuryScreen *)arg0)->unk40D8))->vf10(a);
+    (((Obj38BA *)((LeagueInjuryScreen *)arg0)->unk40DC))->vf10(b);
 }
 #pragma dont_inline on
 extern "C" {
@@ -590,7 +616,7 @@ void LeagueInjuryScreen_ShowText(void * self_, s32 idx) {
     u8 w[0x1b4];
     GlyphText_Create(w);
     GlyphText_Clear(w);
-    if (*(s32 *)((u8 *)((void *(*)(void *, s32))LeagueInjuryList_GetAt)(self + 0x2c90, idx) + 4) == 1) {
+    if (*(s32 *)((u8 *)((void *(*)(void *, s32))LeagueInjuryList_GetAt)(((LeagueInjuryScreen *)self)->obj2C90, idx) + 4) == 1) {
         s32 d;
         if (*(s32 *)((u8 *)((void *(*)(void *, s32))LeagueInjuryList_GetAt)(self + 0x2c90, idx) + 0x4c) != 0) {
             d = *(s32 *)((u8 *)((void *(*)(void *, s32))LeagueInjuryList_GetAt)(self + 0x2c90, idx) + 0x4c) - 1;
@@ -618,7 +644,7 @@ void LeagueInjuryScreen_ShowText(void * self_, s32 idx) {
         GlyphText_AppendString(w, Text_GetSeasonText(0x27, lbl_1_rodata_27F38[*(s32 *)((u8 *)((void *(*)(void *, s32))LeagueInjuryList_GetAt)(self + 0x2c90, idx) + 0x48)]));
         GlyphText_AppendString(w, Text_GetSeasonText(0x27, 0x1a));
     }
-    HelpBox_SetText(*(void **)(self + 0x4118), GlyphText_GetString(w));
+    HelpBox_SetText(((LeagueInjuryScreen *)self)->unk4118, GlyphText_GetString(w));
     GlyphText_Destroy(w, -1);
 }
 #pragma dont_inline reset
@@ -664,8 +690,8 @@ extern "C" void LeagueInjuryScreen_FillList(void *arg0) {
     for (i = 0; i < count; i++) {
         ((s32 (*)(void *, void *))LeagueInjuryList_Add)(self + 0x2C90, &list[i]);
     }
-    *(s32 *)(self + 0x2BC0) = 0;
-    *(s32 *)(self + 0x2BBC) = LeagueInjuryList_GetCount(self + 0x2C90);
+    ((LeagueInjuryScreen *)self)->unk2BC0 = 0;
+    *(s32 *)((u8 *)&((LeagueInjuryScreen *)self)->unk2BBC) = LeagueInjuryList_GetCount(((LeagueInjuryScreen *)self)->obj2C90);
     if (list != 0) {
         Memory_DeleteArray(list);
     }
@@ -783,7 +809,7 @@ void *LeagueInjuryList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    LeagueInjuryList_InitBlock((char *)arg0 + 0x10);
+    LeagueInjuryList_InitBlock(((LeagueInjuryList *)arg0)->obj10);
     return arg0;
 }
 
@@ -793,9 +819,9 @@ void *LeagueInjuryList_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_129DE4);
         LeagueInjuryList_Clear(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        LeagueInjuryList_DestroyBlock((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((LeagueInjuryList *)arg0)->unk18) + 4) = 0;
+        *(int *)((u8 *)&((LeagueInjuryList *)arg0)->unk18) = 0;
+        LeagueInjuryList_DestroyBlock(((LeagueInjuryList *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -822,14 +848,14 @@ struct VObj393BDC { virtual void vf08(int); };
 struct VObj393D00 { virtual void vf08(int); };
 extern "C" int LeagueInjuryList_Clear(void *arg0) {
     VObj393BDC *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(VObj393BDC **)((char *)arg0 + 0x14);
+    *(s32 *)(((char *)((LeagueInjuryList *)arg0)->unk18) + 4) = 0;
+    *(s32 *)((u8 *)&((LeagueInjuryList *)arg0)->unk18) = 0;
+    p = ((VObj393BDC *)((LeagueInjuryList *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    ((LeagueInjuryList *)arg0)->unk18 = (char *)arg0 + 0x10;
-    ((LeagueInjuryList *)arg0)->unk14 = (char *)arg0 + 0x10;
+    ((LeagueInjuryList *)arg0)->unk18 = ((LeagueInjuryList *)arg0)->obj10;
+    ((LeagueInjuryList *)arg0)->unk14 = ((LeagueInjuryList *)arg0)->obj10;
     ((LeagueInjuryList *)arg0)->unk4 = 0;
     ((LeagueInjuryList *)arg0)->unk8 = 1;
     ((LeagueInjuryList *)arg0)->unkC = 0;
@@ -846,7 +872,7 @@ s32 LeagueInjuryList_AddBlock(void *arg0) {
         return 0;
     }
     *(void **)((char *)node + 8) = ((LeagueInjuryList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
+    *(void **)((char *)node + 4) = ((LeagueInjuryList *)arg0)->obj10;
     *(void **)((char *)((LeagueInjuryList *)arg0)->unk18 + 4) = node;
     ((LeagueInjuryList *)arg0)->unk18 = node;
     ((LeagueInjuryList *)arg0)->unk8 += 1;
@@ -865,13 +891,13 @@ void *LeagueInjuryList_InitBlock(void *arg0) {
 #pragma cplusplus on
 extern "C" void *LeagueInjuryList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VObj393D00 *obj = *(VObj393D00 **)((char *)arg0 + 4);
+        VObj393D00 *obj = *(VObj393D00 **)((u8 *)&((LeagueInjuryList *)arg0)->unk4);
         *(void **)arg0 = ((u32 *)lbl_1_data_129DF0);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(VObj393D00 **)((char *)arg0 + 4) = 0;
+            *(VObj393D00 **)((u8 *)&((LeagueInjuryList *)arg0)->unk4) = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -893,7 +919,7 @@ void *MatchPlayerRecordList_FindRecord(void *arg0, u32 arg1) {
 void *LeagueInjuryList_FindEntry(void *arg0, u32 arg1) {
     u32 count = arg1 >> 6;
     u32 index = arg1 & 0x3F;
-    void *node = (char *)arg0 + 0x10;
+    void *node = ((LeagueInjuryList *)arg0)->obj10;
     u32 i;
     for (i = 0; i < count; i++) {
         node = *(void **)((char *)node + 4);

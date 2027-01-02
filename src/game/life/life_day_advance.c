@@ -176,9 +176,13 @@ void fn_1_4BDA6C(void) {}
 
 void fn_1_4BDA70(void) {}
 
+typedef struct LifeNightfall {
+    /* 0000 */ u8 pad0[0x44];
+    /* 0044 */ void *unk44;
+} LifeNightfall;
 /* Waits until the tables of the day games are worked out. */
 void LifeNightfall_WaitDayGames(u8 *arg0) {
-    if (DayAdvance_IsActive(*(void **)(arg0 + 0x44)) == 0) {
+    if (DayAdvance_IsActive(((LifeNightfall *)arg0)->unk44) == 0) {
         *(L4BDAC8_Tri *)(arg0 + 0x38) = *(L4BDAC8_Tri *)lbl_1_data_13DD44;
     }
 }
@@ -199,7 +203,7 @@ extern "C" void LifeNightfall_Start(u8 *arg0) {
     if (Schedule_CountGamesByTime(0, -1) == 0) {
         *(L4BDAC8_Tri *)(arg0 + 0x38) = *(L4BDAC8_Tri *)lbl_1_data_13DD5C;
     } else {
-        DayAdvance_StartRecordsOnly(*(void **)(arg0 + 0x44));
+        DayAdvance_StartRecordsOnly(((LifeNightfall *)arg0)->unk44);
         *(L4BDAC8_Tri *)(arg0 + 0x38) = *(L4BDAC8_Tri *)lbl_1_data_13DD68;
     }
 }

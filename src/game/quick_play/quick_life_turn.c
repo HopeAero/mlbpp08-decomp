@@ -34,14 +34,16 @@
 
 /* Quick Life Turn: 0x120 bytes. */
 typedef struct QuickLifeTurn {
-    u8 pad0[0xE0];
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ s32 unkDC;
     /* 0E0 */ void *surfBuilderE0;
     /* 0E4 */ void *surfBuilderE4;
     /* 0E8 */ void *surfBuilderE8;
     /* 0EC */ void *emptyEC;
     /* 0F0 */ void *emptyF0;
     /* 0F4 */ void *emptyF4;
-    u8 padF8[0x24];
+    /* 00F8 */ u8 padF8[0xC];
+    /* 0104 */ u8 obj104[0x18];
     /* 11C */ void *label;
 } QuickLifeTurn;
 
@@ -747,15 +749,15 @@ extern "C" void *QuickLifeTurn_Create(void *arg0) {
     u8 *p = (u8 *)arg0;
     Pane_Create(arg0);
     *(void **)p = ((u8 *)lbl_1_data_1440B0);
-    *(s32 *)(p + 0xDC) = 0;
-    *(s32 *)(p + 0xE0) = 0;
-    *(s32 *)(p + 0xE4) = 0;
-    *(s32 *)(p + 0xE8) = 0;
-    *(s32 *)(p + 0xEC) = 0;
-    *(s32 *)(p + 0xF0) = 0;
-    *(s32 *)(p + 0xF4) = 0;
-    memset(p + 0x104, 0, 0x18);
-    *(s32 *)(p + 0x11C) = 0;
+    ((QuickLifeTurn *)p)->unkDC = 0;
+    *(s32 *)((u8 *)&((QuickLifeTurn *)p)->surfBuilderE0) = 0;
+    *(s32 *)((u8 *)&((QuickLifeTurn *)p)->surfBuilderE4) = 0;
+    *(s32 *)((u8 *)&((QuickLifeTurn *)p)->surfBuilderE8) = 0;
+    *(s32 *)((u8 *)&((QuickLifeTurn *)p)->emptyEC) = 0;
+    *(s32 *)((u8 *)&((QuickLifeTurn *)p)->emptyF0) = 0;
+    *(s32 *)((u8 *)&((QuickLifeTurn *)p)->emptyF4) = 0;
+    memset(((QuickLifeTurn *)p)->obj104, 0, 0x18);
+    *(s32 *)((u8 *)&((QuickLifeTurn *)p)->label) = 0;
     return arg0;
 }
 #pragma opt_strength_reduction off

@@ -18,9 +18,12 @@ typedef struct DistancePanel {
     /* 000 */ void *vtable;
     u8 pad4[0xD8];
     /* 0DC */ s16 unkDC;
-    u8 padDE[0x1E2];
+    /* 00DE */ u8 padDE[0x2];
+    /* 00E0 */ u8 objE0[0xE0];
+    /* 01C0 */ u8 obj1C0[0x100];
     /* 2C0 */ s32 unk2C0;
-    u8 pad2C4[0x128];
+    /* 02C4 */ u8 pad2C4[0xC];
+    /* 02D0 */ u8 obj2D0[0x11C];
     /* 3EC */ s32 unk3EC;
     /* 3F0 */ s32 unk3F0;
     /* 3F4 */ f32 unk3F4;
@@ -404,10 +407,10 @@ void *DistancePanel_Create(DistancePanel *self) {
     Pane_Create(self);
     self->vtable = ((u8 *)lbl_1_data_AA80);
     self->unkDC = 0;
-    Pane_Create((u8 *)self + 0xE0);
-    Picture_Create((u8 *)self + 0x1C0);
+    Pane_Create(((DistancePanel *)self)->objE0);
+    Picture_Create(((DistancePanel *)self)->obj1C0);
     self->unk2C0 = 0;
-    Picture_Create((u8 *)self + 0x2D0);
+    Picture_Create(((DistancePanel *)self)->obj2D0);
     self->unk3EC = 0;
     self->unk3F0 = 0;
     self->unk3F4 = 0.0f;
@@ -420,25 +423,25 @@ extern void *lbl_1_data_AA80[];
 extern "C" void *DistancePanel_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         u8 *p = (u8 *)arg0;
-        VCallObj89274 *a = *(VCallObj89274 **)(p + 0x2C0);
+        VCallObj89274 *a = *(VCallObj89274 **)((u8 *)&((DistancePanel *)p)->unk2C0);
         *(void **)arg0 = ((u8 *)lbl_1_data_AA80);
         if (a != 0) {
             if (a != 0) a->vf08(1);
-            *(void **)(p + 0x2C0) = 0;
+            *(void **)((u8 *)&((DistancePanel *)p)->unk2C0) = 0;
         }
-        VCallObj89274 *b = *(VCallObj89274 **)(p + 0x3EC);
+        VCallObj89274 *b = *(VCallObj89274 **)((u8 *)&((DistancePanel *)p)->unk3EC);
         if (b != 0) {
             if (b != 0) b->vf08(1);
-            *(void **)(p + 0x3EC) = 0;
+            *(void **)((u8 *)&((DistancePanel *)p)->unk3EC) = 0;
         }
-        VCallObj89274 *c = *(VCallObj89274 **)(p + 0x3F0);
+        VCallObj89274 *c = *(VCallObj89274 **)((u8 *)&((DistancePanel *)p)->unk3F0);
         if (c != 0) {
             if (c != 0) c->vf08(1);
-            *(void **)(p + 0x3F0) = 0;
+            *(void **)((u8 *)&((DistancePanel *)p)->unk3F0) = 0;
         }
-        Picture_Destroy(p + 0x2D0, -1);
-        Picture_Destroy(p + 0x1C0, -1);
-        Pane_Destroy(p + 0xE0, -1);
+        Picture_Destroy(((DistancePanel *)p)->obj2D0, -1);
+        Picture_Destroy(((DistancePanel *)p)->obj1C0, -1);
+        Pane_Destroy(((DistancePanel *)p)->objE0, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }

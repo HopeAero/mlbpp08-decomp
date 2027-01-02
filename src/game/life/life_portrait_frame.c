@@ -61,6 +61,17 @@ public:
     virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44();
     virtual void v48(); virtual void v4C(); virtual void v50(void *);
 };
+typedef struct LifePortraitFrame {
+    /* 0000 */ u8 pad0[0xE0];
+    /* 00E0 */ u8 objE0[0x100];
+    /* 01E0 */ void *unk1E0;
+    /* 01E4 */ u8 unk1E4;
+    /* 01E5 */ u8 pad1E5[0x3];
+    /* 01E8 */ void *unk1E8;
+    /* 01EC */ s32 unk1EC;
+    /* 01F0 */ void *unk1F0;
+    /* 01F4 */ s32 unk1F4;
+} LifePortraitFrame;
 extern "C" void *LifeCutIn_Destroy(Obj40999C *arg0, s32 arg1);
 extern "C" void LifeCutIn_Init(Obj40999C *arg0);
 extern "C" void LifePortraitFrame_Build(u8 *arg0, s32 arg1, s32 arg2);
@@ -91,7 +102,7 @@ extern "C" void *LifePortraitFrame_Destroy(VObj4094E4Hold *arg0, s32 arg1) {
         if (&arg0->obj != 0 && (o = arg0->obj) != 0 && o != 0) {
             o->v08(1);
         }
-        Picture_Destroy((u8 *)arg0 + 0xE0, -1);
+        Picture_Destroy(((LifePortraitFrame *)arg0)->objE0, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -107,25 +118,25 @@ extern "C" void LifePortraitFrame_Build(u8 *arg0, s32 arg1, s32 arg2) {
     D6A40_Del *p;
     D6A40_Del *old;
     Pane_SetRoot(arg0, 0);
-    *(s32 *)(arg0 + 0x1F4) = arg1;
+    ((LifePortraitFrame *)arg0)->unk1F4 = arg1;
     p = (D6A40_Del *)SurfBuilder_Create(0x40);
-    old = *(D6A40_Del **)(arg0 + 0x1E0);
+    old = ((D6A40_Del *)((LifePortraitFrame *)arg0)->unk1E0);
     if (old != 0 && old != p) {
         delete old;
     }
-    *(D6A40_Del **)(arg0 + 0x1E0) = p;
-    Screen_AttachNode(arg0 + 0xE0, (void *)arg0);
+    *(D6A40_Del **)((u8 *)&((LifePortraitFrame *)arg0)->unk1E0) = p;
+    Screen_AttachNode(((LifePortraitFrame *)arg0)->objE0, (void *)arg0);
     Pane_SetRoot(arg0 + 0xE0, 0);
-    SurfBuilder_Clear(*(void **)(arg0 + 0x1E0));
-    SurfBuilder_AddFromFile(*(void **)(arg0 + 0x1E0), FILE_mylife_chara_win, lbl_1_data_1332B8[0]);
+    SurfBuilder_Clear(((LifePortraitFrame *)arg0)->unk1E0);
+    SurfBuilder_AddFromFile(((LifePortraitFrame *)arg0)->unk1E0, FILE_mylife_chara_win, lbl_1_data_1332B8[0]);
     if (arg2 != 0) {
-        SurfBuilder_AddFromFile(*(void **)(arg0 + 0x1E0), FILE_mylife_chara_win, lbl_1_data_1332B8[1]);
+        SurfBuilder_AddFromFile(((LifePortraitFrame *)arg0)->unk1E0, FILE_mylife_chara_win, lbl_1_data_1332B8[1]);
     }
-    Picture_SetData(arg0 + 0xE0, SurfBuilder_Build(*(void **)(arg0 + 0x1E0), 1));
-    *(u8 *)(arg0 + 0x1E4) = arg2;
-    *(void **)(arg0 + 0x1E8) = FileData_LoadPalette(FILE_mylife_chara_win, lbl_1_data_1332C0[arg1]);
-    *(s32 *)(arg0 + 0x1EC) = 1;
-    *(void **)(arg0 + 0x1F0) = arg0 + 0x1E8;
+    Picture_SetData(arg0 + 0xE0, SurfBuilder_Build(((LifePortraitFrame *)arg0)->unk1E0, 1));
+    ((LifePortraitFrame *)arg0)->unk1E4 = arg2;
+    ((LifePortraitFrame *)arg0)->unk1E8 = FileData_LoadPalette(FILE_mylife_chara_win, lbl_1_data_1332C0[arg1]);
+    ((LifePortraitFrame *)arg0)->unk1EC = 1;
+    ((LifePortraitFrame *)arg0)->unk1F0 = arg0 + 0x1E8;
     Picture_SetPalettes(arg0 + 0xE0, (s32 *)(arg0 + 0x1EC));
 }
 #pragma cplusplus reset
@@ -209,6 +220,14 @@ extern "C" void LifeCutIn_Start(void *arg0) {
     M2C_FIELD(arg0, u8 *, 0xDE) = 1;
 }
 
+typedef struct LifeCutIn {
+    /* 0000 */ u8 pad0[0xE0];
+    /* 00E0 */ s32 unkE0;
+    /* 00E4 */ s32 unkE4;
+    /* 00E8 */ u8 padE8[0x8];
+    /* 00F0 */ u8 objF0[0x100];
+    /* 01F0 */ void *unk1F0;
+} LifeCutIn;
 /* Adds the drawings of the animated picture one by one. */
 extern "C" void LifeCutIn_Update(u8 *p) {
     s32 i;
@@ -216,23 +235,23 @@ extern "C" void LifeCutIn_Update(u8 *p) {
     s32 *q;
     if (p[0xDE] != 0) {
         p[0xDC] = 0;
-        *(s32 *)(p + 0xE0) = *(s32 *)(p + 0xE0) + 1;
-        if (*(s32 *)(p + 0xE0) >= *(s32 *)(p + 0xE4) * 14) {
+        ((LifeCutIn *)p)->unkE0 = ((LifeCutIn *)p)->unkE0 + 1;
+        if (((LifeCutIn *)p)->unkE0 >= ((LifeCutIn *)p)->unkE4 * 14) {
             p[0xDC] = 1;
             if (p[0xDD] != 0) {
-                *(s32 *)(p + 0xE0) = 0;
+                ((LifeCutIn *)p)->unkE0 = 0;
             } else {
-                *(s32 *)(p + 0xE0) = *(s32 *)(p + 0xE4) * 14 - 1;
+                ((LifeCutIn *)p)->unkE0 = ((LifeCutIn *)p)->unkE4 * 14 - 1;
                 p[0xDE] = 0;
             }
         }
-        n = *(s32 *)(p + 0xE0) / *(s32 *)(p + 0xE4);
-        SurfBuilder_Clear(*(void **)(p + 0x1F0));
+        n = ((LifeCutIn *)p)->unkE0 / ((LifeCutIn *)p)->unkE4;
+        SurfBuilder_Clear(((LifeCutIn *)p)->unk1F0);
         q = lbl_1_data_133318;
         for (i = 0; i <= n; q++, i++) {
-            SurfBuilder_AddFromFile(*(void **)(p + 0x1F0), FILE_mylife_common_circle, *q);
+            SurfBuilder_AddFromFile(((LifeCutIn *)p)->unk1F0, FILE_mylife_common_circle, *q);
         }
-        Picture_SetData(p + 0xF0, SurfBuilder_Build(*(void **)(p + 0x1F0), 1));
+        Picture_SetData(((LifeCutIn *)p)->objF0, SurfBuilder_Build(((LifeCutIn *)p)->unk1F0, 1));
     }
 }
 #pragma cplusplus reset
@@ -244,8 +263,8 @@ u8 LifeCutIn_IsOver(void *arg0) {
 
 /* Says how many frames each drawing of the animated picture lasts. */
 void LifeCutIn_SetSpeed(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0xE0) = 0;
-    M2C_FIELD(arg0, s32 *, 0xE4) = arg1;
+    ((LifeCutIn *)arg0)->unkE0 = 0;
+    ((LifeCutIn *)arg0)->unkE4 = arg1;
 }
 
 /* Gives a name of MLB Life by its group and number: persons, cars, articles. */

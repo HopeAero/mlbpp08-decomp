@@ -34,7 +34,9 @@ typedef struct MatchBattedBallMenu {
     /* 0000 */ void *vtable;
     u8 pad4[0x2B38];
     /* 2B3C */ u8 unk2B3C;
-    u8 pad2B3D[0x1E3];
+    /* 2B3D */ u8 pad2B3D[0x3];
+    /* 2B40 */ u8 obj2B40[0xE0];
+    /* 2C20 */ u8 obj2C20[0x100];
     /* 2D20 */ void *surfBuilder;
     /* 2D24 */ s32 unk2D24;
     /* 2D28 */ s32 unk2D28;
@@ -460,8 +462,8 @@ extern s32 Scene_GetPrevious(void);
 void *MatchBattedBallMenu_Create(MatchBattedBallMenu *self) {
     ResultScreen_Create(self);
     self->vtable = ((u8 *)lbl_1_data_1458B8);
-    Pane_Create((u8 *)self + 0x2B40);
-    Picture_Create((u8 *)self + 0x2C20);
+    Pane_Create(((MatchBattedBallMenu *)self)->obj2B40);
+    Picture_Create(((MatchBattedBallMenu *)self)->obj2C20);
     M2C_FIELD(self, s32 *, 0x2D20) = 0;
     self->unk2D24 = 0;
     self->unk2D28 = 0;
@@ -502,8 +504,8 @@ void *MatchBattedBallMenu_Create(MatchBattedBallMenu *self) {
 
 void *MatchBattedBallMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Picture_Destroy((u8 *)arg0 + 0x2C20, -1);
-        Pane_Destroy((u8 *)arg0 + 0x2B40, -1);
+        Picture_Destroy(((MatchBattedBallMenu *)arg0)->obj2C20, -1);
+        Pane_Destroy(((MatchBattedBallMenu *)arg0)->obj2B40, -1);
         ResultScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -532,7 +534,7 @@ void MatchBattedBallMenu_Init(void *arg0) {
 extern "C" void MatchBattedBallMenu_Release(MatchBattedBallMenu *self) {
     Dtor53F298 *p;
     s32 i;
-    p = *(Dtor53F298 **)((u8 *)self + 0x2D20);
+    p = ((Dtor53F298 *)((MatchBattedBallMenu *)self)->surfBuilder);
     if (p != 0) {
         if (p != 0) p->vf08(1);
         self->surfBuilder = 0;
@@ -572,9 +574,9 @@ extern "C" void MatchBattedBallMenu_Release(MatchBattedBallMenu *self) {
 void MatchBattedBallMenu_StartEnter(MatchBattedBallMenu *self) {
     fn_1_14348(self);
     if (self->unk2B3C != 0) {
-        Screen_AttachNode((char *)self + 0x2B40, (void *)Screen_GetLayer(self, 9));
+        Screen_AttachNode(((MatchBattedBallMenu *)self)->obj2B40, (void *)Screen_GetLayer(self, 9));
     } else {
-        Screen_AttachNode((char *)self + 0x2B40, (void *)Screen_GetLayer(self, 11));
+        Screen_AttachNode(((MatchBattedBallMenu *)self)->obj2B40, (void *)Screen_GetLayer(self, 11));
     }
 }
 
@@ -623,9 +625,9 @@ void MatchBattedBallMenu_Build(u8 *arg0) {
     Screen_AddHelpItem(arg0, 1);
     Screen_AddHelpItem(arg0, 4);
     Screen_AddHelpItem(arg0, 10);
-    Screen_AttachNode(arg0 + 0x2B40, (void *)Screen_GetLayer(arg0, 11));
+    Screen_AttachNode(((MatchBattedBallMenu *)arg0)->obj2B40, (void *)Screen_GetLayer(arg0, 11));
     Pane_SetRoot(arg0 + 0x2B40, 0);
-    Screen_AttachNode(arg0 + 0x2C20, arg0 + 0x2B40);
+    Screen_AttachNode(((MatchBattedBallMenu *)arg0)->obj2C20, arg0 + 0x2B40);
     Pane_SetRoot(arg0 + 0x2C20, 0);
     ((MatchBattedBallMenu *)arg0)->surfBuilder = SurfBuilder_Create(0x40);
     MatchBattedBallMenu_BuildPictures(arg0);
@@ -646,7 +648,7 @@ extern "C" void MatchBattedBallMenu_Refresh(MatchBattedBallMenu *self) {
     u8 *p = (u8 *)self;
     s32 i;
     for (i = 0; i < 2; i++) {
-        (*(Cls539700 **)(p + 0x2D3C))->vf10(1);
+        (((Cls539700 *)((MatchBattedBallMenu *)p)->cursorFrame))->vf10(1);
         p += 4;
     }
     self->unk2B3C = 0;
@@ -658,12 +660,12 @@ void MatchBattedBallMenu_StartLeave(MatchBattedBallMenu *self) {
     s32 i;
     fn_1_17308(self);
     if (self->unk2B3C != 0) {
-        Screen_AttachNode((char *)self + 0x2B40, (void *)Screen_GetLayer(self, 9));
+        Screen_AttachNode(((MatchBattedBallMenu *)self)->obj2B40, (void *)Screen_GetLayer(self, 9));
     } else {
-        Screen_AttachNode((char *)self + 0x2B40, (void *)Screen_GetLayer(self, 11));
+        Screen_AttachNode(((MatchBattedBallMenu *)self)->obj2B40, (void *)Screen_GetLayer(self, 11));
     }
     for (i = 0; i < 2; i++) {
-        CursorFrame_SetStill(*(void **)(p + 0x2D3C), 1);
+        CursorFrame_SetStill(((MatchBattedBallMenu *)p)->cursorFrame, 1);
         p += 4;
     }
 }
@@ -888,7 +890,7 @@ void MatchBattedBallMenu_ShowTabCounts(void *arg0, s32 arg1) {
     u8 *p = arg0;
     s32 i;
     for (i = 0; i < 6; i++) {
-        u8 *e = *(u8 **)(p + 0x2D24);
+        u8 *e = *(u8 **)((u8 *)&((MatchBattedBallMenu *)p)->unk2D24);
         BattedBallTab_SetCount(e, MatchBattedBallMenu_SumFielders(arg0, arg1, i));
         p += 4;
     }
@@ -918,11 +920,11 @@ extern "C" void MatchBattedBallMenu_BuildCursors(u8 *arg0) {
     MatchBattedBallMenu *self = (MatchBattedBallMenu *)arg0;
     Cls53A178 **dst;
     s32 *src;
-    u8 *base = (u8 *)self + 0x2B40;
+    u8 *base = ((MatchBattedBallMenu *)self)->obj2B40;
     Pair53A178b tbl;
     s32 i;
 
-    dst = (Cls53A178 **)((u8 *)self + 0x2D3C);
+    dst = (Cls53A178 **)((u8 *)&((MatchBattedBallMenu *)self)->cursorFrame);
     cp_53A178(&tbl, &lbl_1_rodata_36B20);
     src = (s32 *)&tbl;
     for (i = 0; i < 2; i++) {
@@ -946,7 +948,7 @@ extern "C" void MatchBattedBallMenu_PlaceCursors(void *arg0) {
     u8 *p = (u8 *)arg0;
     s32 i;
     for (i = 0; i < 2; i++) {
-        void *obj = *(void **)(p + 0x2D3C);
+        void *obj = ((MatchBattedBallMenu *)p)->cursorFrame;
         Place53A234 place;
         u32 v;
         Math_ClearVec4(&place);
@@ -992,7 +994,7 @@ extern "C" s32 Layout_LoadPoint(void *, s32, s32);
 extern "C" void NumberText_SetAlign(void *, s32);
 void MatchBattedBallMenu_BuildNumbers(void * self_) {
     u8 * self = (u8 *)self_;
-    u8 *q = self + 0x2B40;
+    u8 *q = ((MatchBattedBallMenu *)self)->obj2B40;
     void *obj;
     s32 i;
     s32 t[18] = { 0x40081360, 0x40081364, 0x40081368, 0x4008136C, 0x40081370, 0x40081374, 0x4008138C, 0x40081388, 0x40081384,
@@ -1072,13 +1074,13 @@ void MatchBattedBallMenu_ShowContactCounts(void *p) {
 }
 
 extern "C" void MatchBattedBallMenu_BuildHandPictures(u8 *arg0) {
-    u8 *base = arg0 + 0x2B40;
+    u8 *base = ((MatchBattedBallMenu *)arg0)->obj2B40;
     void *a = Picture_AddFromFile(base, FILE_env_result_dakyu, 0x400816F8, 0);
     Pane_SetRoot(a, 0);
-    *(void **)(arg0 + 0x2D94) = a;
+    *(void **)((u8 *)&((MatchBattedBallMenu *)arg0)->unk2D94) = a;
     a = Picture_AddFromFile(base, FILE_env_result_dakyu, 0x40081764, 0);
     Pane_SetRoot(a, 0);
-    *(void **)(arg0 + 0x2D98) = a;
+    *(void **)((u8 *)&((MatchBattedBallMenu *)arg0)->unk2D98) = a;
 }
 
 class V53AE3C {
@@ -1226,7 +1228,7 @@ void MatchBattedBallMenu_ShowSwingRates(void * self_) {
     if (Match_IsLifeMode()) {
         flag = 0;
     }
-    obj1 = *(void **)(self + 0x2D88);
+    obj1 = *(void **)((u8 *)&((MatchBattedBallMenu *)self)->unk2D88);
     v1 = 0;
     if (flag) {
         E53AC60 *e = (E53AC60 *)fn_1_7EAD8(((V53AC60 *)self)->vDC(), 0);
@@ -1239,7 +1241,7 @@ void MatchBattedBallMenu_ShowSwingRates(void * self_) {
     } else {
         NumberText_SetValue(obj1, 0, 3, 1);
     }
-    obj2 = *(void **)(self + 0x2D8C);
+    obj2 = *(void **)((u8 *)&((MatchBattedBallMenu *)self)->unk2D8C);
     v2 = 0;
     if (flag) {
         E53AC60 *e = (E53AC60 *)fn_1_7EAD8(((V53AC60 *)self)->vDC(), 1);
@@ -1252,7 +1254,7 @@ void MatchBattedBallMenu_ShowSwingRates(void * self_) {
     } else {
         NumberText_SetValue(obj2, 0, 3, 1);
     }
-    obj3 = *(void **)(self + 0x2D90);
+    obj3 = *(void **)((u8 *)&((MatchBattedBallMenu *)self)->unk2D90);
     v3 = 0;
     if (flag) {
         E53AC60 *e = (E53AC60 *)fn_1_7EABC(((V53AC60 *)self)->vDC());

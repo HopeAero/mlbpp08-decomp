@@ -43,12 +43,28 @@
 
 /* Life Items Menu: 0x49B0 bytes. */
 typedef struct LifeItemsMenu {
-    u8 pad0[0x2F68];
+    /* 0000 */ u8 pad0[0x2BA0];
+    /* 2BA0 */ u8 obj2BA0[0xE0];
+    /* 2C80 */ u8 obj2C80[0xE0];
+    /* 2D60 */ u8 obj2D60[0xE0];
+    /* 2E40 */ u8 obj2E40[0x128];
     /* 2F68 */ void *lifeTextFrame;
-    u8 pad2F6C[0x214];
+    /* 2F6C */ void *unk2F6C;
+    /* 2F70 */ void *unk2F70;
+    /* 2F74 */ u8 pad2F74[0xC];
+    /* 2F80 */ u8 obj2F80[0x100];
+    /* 3080 */ u8 obj3080[0x100];
     /* 3180 */ void *yesNoWindow;
     /* 3184 */ void *messageWindow;
-    u8 pad3188[0x16E8];
+    /* 3188 */ u8 pad3188[0x8];
+    /* 3190 */ u8 obj3190[0x110];
+    /* 32A0 */ u8 obj32A0[0xC0];
+    /* 3360 */ u8 obj3360[0x1D0];
+    /* 3530 */ s32 unk3530;
+    /* 3534 */ u8 pad3534[0xC];
+    /* 3540 */ u8 obj3540[0x1010];
+    /* 4550 */ u8 obj4550[0xE0];
+    /* 4630 */ u8 obj4630[0x240];
     /* 4870 */ u8 unk4870;
     u8 pad4871[0x12F];
     /* 49A0 */ s32 unk49A0;
@@ -301,27 +317,38 @@ extern "C" void Pane_SetPos(void *, void *);
 void *LifeItemsMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_1359E0);
-    Pane_Create((u8 *)arg0 + 0x2BA0);
-    Pane_Create((u8 *)arg0 + 0x2C80);
-    Pane_Create((u8 *)arg0 + 0x2D60);
-    Pane_Create((u8 *)arg0 + 0x2E40);
-    Picture_Create((u8 *)arg0 + 0x2F80);
-    Picture_Create((u8 *)arg0 + 0x3080);
-    LifeGearSlots_Create((u8 *)arg0 + 0x3190);
-    LifeBagSlots_Create((u8 *)arg0 + 0x32A0);
-    LifeHomeItems_Create((u8 *)arg0 + 0x3360);
-    LifeItemActions_Create((u8 *)arg0 + 0x4550);
-    LifeItemButtons_Create((u8 *)arg0 + 0x4630);
-    LifeItemFocus_Create((u8 *)arg0 + 0x4870);
-    *(s32 *)((u8 *)arg0 + 0x49A0) = 0;
-    *(s32 *)((u8 *)arg0 + 0x49A4) = 0;
+    Pane_Create(((LifeItemsMenu *)arg0)->obj2BA0);
+    Pane_Create(((LifeItemsMenu *)arg0)->obj2C80);
+    Pane_Create(((LifeItemsMenu *)arg0)->obj2D60);
+    Pane_Create(((LifeItemsMenu *)arg0)->obj2E40);
+    Picture_Create(((LifeItemsMenu *)arg0)->obj2F80);
+    Picture_Create(((LifeItemsMenu *)arg0)->obj3080);
+    LifeGearSlots_Create(((LifeItemsMenu *)arg0)->obj3190);
+    LifeBagSlots_Create(((LifeItemsMenu *)arg0)->obj32A0);
+    LifeHomeItems_Create(((LifeItemsMenu *)arg0)->obj3360);
+    LifeItemActions_Create(((LifeItemsMenu *)arg0)->obj4550);
+    LifeItemButtons_Create(((LifeItemsMenu *)arg0)->obj4630);
+    LifeItemFocus_Create((u8 *)&((LifeItemsMenu *)arg0)->unk4870);
+    ((LifeItemsMenu *)arg0)->unk49A0 = 0;
+    ((LifeItemsMenu *)arg0)->unk49A4 = 0;
     return arg0;
 }
 
+typedef struct LifeItemActions {
+    /* 0000 */ u8 pad0[0x10];
+    /* 0010 */ u8 obj10[0x30];
+    /* 0040 */ u8 obj40[0x30];
+    /* 0070 */ u8 obj70[0x30];
+    /* 00A0 */ u8 objA0[0x30];
+    /* 00D0 */ u8 *unkD0;
+    /* 00D4 */ u8 *unkD4;
+    /* 00D8 */ u8 *unkD8;
+    /* 00DC */ u8 *unkDC;
+} LifeItemActions;
 /* Starts the four actions: use, put away, throw away and equip. */
 void *LifeItemActions_Create(void *arg0) {
-    u8 *end = (u8 *)arg0 + 0xD0;
-    u8 *p = (u8 *)arg0 + 0x10;
+    u8 *end = (u8 *)&((LifeItemActions *)arg0)->unkD0;
+    u8 *p = ((LifeItemActions *)arg0)->obj10;
     *(u8 *)arg0 = 0;
     do {
         LifeItemSlot_Create(p);
@@ -330,17 +357,34 @@ void *LifeItemActions_Create(void *arg0) {
     return arg0;
 }
 
+typedef struct LifeItemSlot {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ void *unk4;
+    /* 0008 */ u8 pad8[0x8];
+    /* 0010 */ f32 unk10;
+    /* 0014 */ f32 unk14;
+    /* 0018 */ u8 pad18[0x8];
+    /* 0020 */ u16 *unk20;
+    /* 0024 */ u8 obj24[0x1];
+    /* 0025 */ u8 obj25[0x3];
+    /* 0028 */ void *unk28;
+    /* 002C */ void *unk2C;
+} LifeItemSlot;
 /* Starts one place for an item, empty. */
 void *LifeItemSlot_Create(void *arg0) {
-    *(s32 *)((u8 *)arg0 + 0x4) = 0;
-    Math_ClearVec4((u8 *)arg0 + 0x10);
-    *((u8 *)arg0 + 0x24) = 0;
-    *((u8 *)arg0 + 0x25) = 0;
-    *(s32 *)((u8 *)arg0 + 0x28) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2C) = 0;
+    *(s32 *)((u8 *)&((LifeItemSlot *)arg0)->unk4) = 0;
+    Math_ClearVec4((u8 *)&((LifeItemSlot *)arg0)->unk10);
+    *(((LifeItemSlot *)arg0)->obj24) = 0;
+    *(((LifeItemSlot *)arg0)->obj25) = 0;
+    *(s32 *)((u8 *)&((LifeItemSlot *)arg0)->unk28) = 0;
+    *(s32 *)((u8 *)&((LifeItemSlot *)arg0)->unk2C) = 0;
     return arg0;
 }
 
+typedef struct LifeBagSlots {
+    /* 0000 */ u8 pad0[0xC0];
+    /* 00C0 */ u8 objC0[0x4];
+} LifeBagSlots;
 /* Starts the four places of the bag. */
 void *LifeBagSlots_Create(void *arg0) {
     char *end = (char *)arg0 + 0xC0;
@@ -352,54 +396,108 @@ void *LifeBagSlots_Create(void *arg0) {
     return arg0;
 }
 
+typedef struct LifeHomeItems {
+    /* 0000 */ u8 pad0[0xC];
+    /* 000C */ void *unkC;
+    /* 0010 */ u8 obj10[0xE0];
+    /* 00F0 */ u8 objF0[0xE0];
+    /* 01D0 */ u32 unk1D0;
+    /* 01D4 */ u8 pad1D4[0xC];
+    /* 01E0 */ u8 obj1E0[0xF00];
+    /* 10E0 */ void *unk10E0;
+    /* 10E4 */ u8 pad10E4[0xC];
+    /* 10F0 */ u8 obj10F0[0x4];
+} LifeHomeItems;
 /* Starts the places for the things kept at home, up to 80. */
 void *LifeHomeItems_Create(void *arg0) {
     char *end;
     char *p;
-    Pane_Create((char *)arg0 + 0x10);
-    Pane_Create((char *)arg0 + 0xF0);
+    Pane_Create(((LifeHomeItems *)arg0)->obj10);
+    Pane_Create(((LifeHomeItems *)arg0)->objF0);
     p = (char *)arg0 + 0x1E0;
     end = (char *)arg0 + 0x10E0;
     do {
         LifeItemSlot_Create((void *)p);
         p += 0x30;
     } while (p < end);
-    Picture_Create((char *)arg0 + 0x10F0);
+    Picture_Create(((LifeHomeItems *)arg0)->obj10F0);
     return arg0;
 }
 
 /* Deletes the places for the things kept at home. */
 void *LifeHomeItems_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Picture_Destroy((u8 *)arg0 + 0x10F0, -1);
-        Pane_Destroy((u8 *)arg0 + 0xF0, -1);
-        Pane_Destroy((u8 *)arg0 + 0x10, -1);
+        Picture_Destroy(((LifeHomeItems *)arg0)->obj10F0, -1);
+        Pane_Destroy(((LifeHomeItems *)arg0)->objF0, -1);
+        Pane_Destroy(((LifeHomeItems *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
 }
 
+typedef struct LifeItemButtons {
+    /* 0000 */ void *unk0;
+    /* 0004 */ u8 pad4[0xC];
+    /* 0010 */ u8 obj10[0x100];
+    /* 0110 */ void *unk110;
+    /* 0114 */ u8 pad114[0xC];
+    /* 0120 */ u8 obj120[0x100];
+    /* 0220 */ u8 obj220[0x4];
+} LifeItemButtons;
 /* Starts the three buttons above the screen of items. */
 void *LifeItemButtons_Create(void *arg0) {
-    Picture_Create((char *)arg0 + 0x10);
-    Picture_Create((char *)arg0 + 0x120);
+    Picture_Create(((LifeItemButtons *)arg0)->obj10);
+    Picture_Create(((LifeItemButtons *)arg0)->obj120);
     return arg0;
 }
 
 /* Deletes the three buttons above the screen of items. */
 void *LifeItemButtons_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Picture_Destroy((char *)arg0 + 0x120, -1);
-        Picture_Destroy((char *)arg0 + 0x10, -1);
+        Picture_Destroy(((LifeItemButtons *)arg0)->obj120, -1);
+        Picture_Destroy(((LifeItemButtons *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
 }
 
+typedef struct LifeItemFocus {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ void *unk4;
+    /* 0008 */ s32 *unk8;
+    /* 000C */ void *unkC;
+    /* 0010 */ s32 unk10;
+    /* 0014 */ s32 unk14;
+    /* 0018 */ u8 *unk18;
+    /* 001C */ void *unk1C;
+    /* 0020 */ u8 obj20[0x8];
+    /* 0028 */ s32 unk28;
+    /* 002C */ s32 unk2C;
+    /* 0030 */ s32 unk30;
+    /* 0034 */ s32 unk34;
+    /* 0038 */ s32 unk38;
+    /* 003C */ s32 unk3C;
+    /* 0040 */ s32 unk40;
+    /* 0044 */ u16 unk44;
+    /* 0046 */ u16 unk46;
+    /* 0048 */ u16 unk48;
+    /* 004A */ u16 unk4A;
+    /* 004C */ u8 pad4C[0x4];
+    /* 0050 */ u8 obj50[0x10];
+    /* 0060 */ u8 obj60[0x10];
+    /* 0070 */ u16 unk70;
+    /* 0072 */ u8 pad72[0x2];
+    /* 0074 */ void *unk74;
+    /* 0078 */ u8 pad78[0x8];
+    /* 0080 */ u8 obj80[0x10];
+    /* 0090 */ u8 obj90[0x10];
+    /* 00A0 */ u8 objA0[0x80];
+    /* 0120 */ s32 unk120;
+} LifeItemFocus;
 /* Deletes the control of the cursor of the items. */
 void *LifeItemFocus_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Slide_Destroy((char *)arg0 + 0xA0, -1);
+        Slide_Destroy(((LifeItemFocus *)arg0)->objA0, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -411,15 +509,15 @@ void *LifeItemFocus_Destroy(void *arg0, s32 arg1) {
 /* Deletes the screen of the player's equipment, bag and things at home. */
 void *LifeItemsMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        LifeItemFocus_Destroy((char *)arg0 + 0x4870, -1);
-        LifeItemButtons_Destroy((char *)arg0 + 0x4630, -1);
-        LifeHomeItems_Destroy((char *)arg0 + 0x3360, -1);
-        Picture_Destroy((char *)arg0 + 0x3080, -1);
-        Picture_Destroy((char *)arg0 + 0x2F80, -1);
-        Pane_Destroy((char *)arg0 + 0x2E40, -1);
-        Pane_Destroy((char *)arg0 + 0x2D60, -1);
-        Pane_Destroy((char *)arg0 + 0x2C80, -1);
-        Pane_Destroy((char *)arg0 + 0x2BA0, -1);
+        LifeItemFocus_Destroy((u8 *)&((LifeItemsMenu *)arg0)->unk4870, -1);
+        LifeItemButtons_Destroy(((LifeItemsMenu *)arg0)->obj4630, -1);
+        LifeHomeItems_Destroy(((LifeItemsMenu *)arg0)->obj3360, -1);
+        Picture_Destroy(((LifeItemsMenu *)arg0)->obj3080, -1);
+        Picture_Destroy(((LifeItemsMenu *)arg0)->obj2F80, -1);
+        Pane_Destroy(((LifeItemsMenu *)arg0)->obj2E40, -1);
+        Pane_Destroy(((LifeItemsMenu *)arg0)->obj2D60, -1);
+        Pane_Destroy(((LifeItemsMenu *)arg0)->obj2C80, -1);
+        Pane_Destroy(((LifeItemsMenu *)arg0)->obj2BA0, -1);
         SeasonScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -446,25 +544,25 @@ struct H42B918 { u8 p0[0x2F38]; D42B918 *a[12]; u8 p1[0x49A8 - 0x2F68]; D42B918 
 
 /* Frees everything the screen of the player's equipment, bag and things at home built. */
 extern "C" void LifeItemsMenu_Release(u8 *self) {
-    if (*(D42B918 **)(self + 0x2F68)) {
-        delete *(D42B918 **)(self + 0x2F68);
-        *(D42B918 **)(self + 0x2F68) = 0;
+    if (((D42B918 *)((LifeItemsMenu *)self)->lifeTextFrame)) {
+        delete ((D42B918 *)((LifeItemsMenu *)self)->lifeTextFrame);
+        *(D42B918 **)((u8 *)&((LifeItemsMenu *)self)->lifeTextFrame) = 0;
     }
-    if (*(D42B918 **)(self + 0x2F6C)) {
-        delete *(D42B918 **)(self + 0x2F6C);
-        *(D42B918 **)(self + 0x2F6C) = 0;
+    if (((D42B918 *)((LifeItemsMenu *)self)->unk2F6C)) {
+        delete ((D42B918 *)((LifeItemsMenu *)self)->unk2F6C);
+        *(D42B918 **)((u8 *)&((LifeItemsMenu *)self)->unk2F6C) = 0;
     }
-    if (*(D42B918 **)(self + 0x2F70)) {
-        delete *(D42B918 **)(self + 0x2F70);
-        *(D42B918 **)(self + 0x2F70) = 0;
+    if (((D42B918 *)((LifeItemsMenu *)self)->unk2F70)) {
+        delete ((D42B918 *)((LifeItemsMenu *)self)->unk2F70);
+        *(D42B918 **)((u8 *)&((LifeItemsMenu *)self)->unk2F70) = 0;
     }
-    if (*(D42B918 **)(self + 0x3180)) {
-        delete *(D42B918 **)(self + 0x3180);
-        *(D42B918 **)(self + 0x3180) = 0;
+    if (((D42B918 *)((LifeItemsMenu *)self)->yesNoWindow)) {
+        delete ((D42B918 *)((LifeItemsMenu *)self)->yesNoWindow);
+        *(D42B918 **)((u8 *)&((LifeItemsMenu *)self)->yesNoWindow) = 0;
     }
-    if (*(D42B918 **)(self + 0x3184)) {
-        delete *(D42B918 **)(self + 0x3184);
-        *(D42B918 **)(self + 0x3184) = 0;
+    if (((D42B918 *)((LifeItemsMenu *)self)->messageWindow)) {
+        delete ((D42B918 *)((LifeItemsMenu *)self)->messageWindow);
+        *(D42B918 **)((u8 *)&((LifeItemsMenu *)self)->messageWindow) = 0;
     }
     for (u32 i = 0; i < 12; i++) {
         if (((H42B918 *)self)->a[(u8)i]) {
@@ -478,12 +576,12 @@ extern "C" void LifeItemsMenu_Release(u8 *self) {
             ((H42B918 *)self)->b[(u8)j] = 0;
         }
     }
-    LifeItemButtons_Release(self + 0x4630);
-    LifeGearSlots_Release(self + 0x3190);
-    LifeBagSlots_Release(self + 0x32A0);
-    LifeHomeItems_Release(self + 0x3360);
-    LifeItemActions_Release(self + 0x4550);
-    LifeItemFocus_Release(self + 0x4870);
+    LifeItemButtons_Release(((LifeItemsMenu *)self)->obj4630);
+    LifeGearSlots_Release(((LifeItemsMenu *)self)->obj3190);
+    LifeBagSlots_Release(((LifeItemsMenu *)self)->obj32A0);
+    LifeHomeItems_Release(((LifeItemsMenu *)self)->obj3360);
+    LifeItemActions_Release(((LifeItemsMenu *)self)->obj4550);
+    LifeItemFocus_Release((u8 *)&((LifeItemsMenu *)self)->unk4870);
     Life_UpdateLookGear();
     fn_1_E4D1C(self);
 }
@@ -501,25 +599,25 @@ void LifeGearSlots_Release(void *arg0) {
 /* Frees the pictures of a place for an item. */
 extern "C" void LifeItemSlot_Release(u8 *arg0) {
     Obj425D24 *p;
-    p = *(Obj425D24 **)(arg0 + 0x28);
+    p = ((Obj425D24 *)((LifeItemSlot *)arg0)->unk28);
     if (p != 0) {
         if (p != 0) {
             delete p;
-            *(Obj425D24 **)(arg0 + 0x28) = 0;
+            *(Obj425D24 **)((u8 *)&((LifeItemSlot *)arg0)->unk28) = 0;
         }
     }
-    p = *(Obj425D24 **)(arg0 + 0x2C);
+    p = ((Obj425D24 *)((LifeItemSlot *)arg0)->unk2C);
     if (p != 0) {
         if (p != 0) {
             delete p;
-            *(Obj425D24 **)(arg0 + 0x2C) = 0;
+            *(Obj425D24 **)((u8 *)&((LifeItemSlot *)arg0)->unk2C) = 0;
         }
     }
-    p = *(Obj425D24 **)(arg0 + 0x4);
+    p = ((Obj425D24 *)((LifeItemSlot *)arg0)->unk4);
     if (p != 0) {
         if (p != 0) {
             delete p;
-            *(Obj425D24 **)(arg0 + 0x4) = 0;
+            *(Obj425D24 **)((u8 *)&((LifeItemSlot *)arg0)->unk4) = 0;
         }
     }
 }
@@ -548,10 +646,10 @@ extern "C" void LifeHomeItems_Release(u8 *arg0) {
             *(Obj425D24 **)(arg0 + i * 4) = 0;
         }
     }
-    p = *(Obj425D24 **)(arg0 + 0x10E0);
+    p = ((Obj425D24 *)((LifeHomeItems *)arg0)->unk10E0);
     if (p != 0) {
         delete p;
-        *(Obj425D24 **)(arg0 + 0x10E0) = 0;
+        *(Obj425D24 **)((u8 *)&((LifeHomeItems *)arg0)->unk10E0) = 0;
     }
 }
 
@@ -566,15 +664,15 @@ extern "C" void LifeItemActions_Release(void *arg0) {
 /* Frees the two cursors of the items. */
 extern "C" void LifeItemFocus_Release(u8 *arg0) {
     Obj425D24 *p;
-    p = *(Obj425D24 **)(arg0 + 0x4);
+    p = ((Obj425D24 *)((LifeItemFocus *)arg0)->unk4);
     if (p != 0) {
         delete p;
-        *(Obj425D24 **)(arg0 + 0x4) = 0;
+        *(Obj425D24 **)((u8 *)&((LifeItemFocus *)arg0)->unk4) = 0;
     }
-    p = *(Obj425D24 **)(arg0 + 0xC);
+    p = ((Obj425D24 *)((LifeItemFocus *)arg0)->unkC);
     if (p != 0) {
         delete p;
-        *(Obj425D24 **)(arg0 + 0xC) = 0;
+        *(Obj425D24 **)((u8 *)&((LifeItemFocus *)arg0)->unkC) = 0;
     }
 }
 
@@ -602,8 +700,8 @@ extern "C" void LifeItemsMenu_BuildStep(void *arg0) {
     LifeItemsMenu_BuildQuestion(arg0);
     LifeItemsMenu_BuildNotice(arg0);
     LifeItemsMenu_BuildGauges(arg0);
-    LifeItemActions_Refresh((u8 *)arg0 + 0x4550);
-    LifeHomeItems_RefreshShades((u8 *)arg0 + 0x3360);
+    LifeItemActions_Refresh(((LifeItemsMenu *)arg0)->obj4550);
+    LifeHomeItems_RefreshShades(((LifeItemsMenu *)arg0)->obj3360);
     LifeItemsMenu_ShowDescription(arg0);
 }
 
@@ -649,8 +747,8 @@ extern "C" void LifeItemsMenu_Update(u8 *self)
         } else {
             LifeItemsMenu_Accept(self);
             if (((LifeItemsMenu *)self)->unk49A0 == 0) {
-                LifeItemFocus_ShowActions(self + 0x4870);
-                LifeItemActions_Refresh(self + 0x4550);
+                LifeItemFocus_ShowActions((u8 *)&((LifeItemsMenu *)self)->unk4870);
+                LifeItemActions_Refresh(((LifeItemsMenu *)self)->obj4550);
             }
             ((s32 (*)(s32))LifeItemsMenu_ShowDescription)((s32)(self));
         }
@@ -658,8 +756,8 @@ extern "C" void LifeItemsMenu_Update(u8 *self)
         if (!Window_IsMoving(((LifeItemsMenu *)self)->messageWindow)) {
             ((LifeItemsMenu *)self)->unk49A0 = 0;
             ((LifeItemsMenu *)self)->unk49A4 = 0;
-            LifeItemFocus_ShowActions(self + 0x4870);
-            LifeItemActions_Refresh(self + 0x4550);
+            LifeItemFocus_ShowActions((u8 *)&((LifeItemsMenu *)self)->unk4870);
+            LifeItemActions_Refresh(((LifeItemsMenu *)self)->obj4550);
         }
     } else if (((F42BFAC *)(self + 0x4870))->f1) {
         if (((s32 (*)(u8 *))LifeItemFocus_UpdateSlide)(self + 0x4870)) {
@@ -667,12 +765,12 @@ extern "C" void LifeItemsMenu_Update(u8 *self)
             if (((LifeItemsMenu *)self)->unk4870 & 8) LifeItemFocus_PlaceAfterSlide((Flag0 *)(self + 0x4870));
         }
     } else if (Input_IsRightPressed(0) || Input_IsLeftPressed(0) || Input_IsUpPressed(0) || Input_IsDownPressed(0)) {
-        LifeItemFocus_Move(self + 0x4870, 0);
-        LifeItemActions_Refresh(self + 0x4550);
+        LifeItemFocus_Move((u8 *)&((LifeItemsMenu *)self)->unk4870, 0);
+        LifeItemActions_Refresh(((LifeItemsMenu *)self)->obj4550);
         ((s32 (*)(s32))LifeItemsMenu_ShowDescription)((s32)(self));
     } else if (Input_IsCancelPressed(0)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1002);
-        if (LifeItemFocus_Move(self + 0x4870, (u8)((LifeItemsMenu *)self)->unk49A0)) {
+        if (LifeItemFocus_Move((u8 *)&((LifeItemsMenu *)self)->unk4870, (u8)((LifeItemsMenu *)self)->unk49A0)) {
             if (((LifeItemsMenu *)self)->unk49A0 != 0) ((LifeItemsMenu *)self)->unk49A0 = 0;
             ((s32 (*)(s32))LifeItemsMenu_ShowDescription)((s32)(self));
         } else {
@@ -680,12 +778,12 @@ extern "C" void LifeItemsMenu_Update(u8 *self)
             Screen_SetState(self, 7);
         }
     } else if (Input_IsAcceptPressed(0)) {
-        if (LifeItemFocus_GetZone(self + 0x4870) == 5) {
+        if (LifeItemFocus_GetZone((u8 *)&((LifeItemsMenu *)self)->unk4870) == 5) {
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
-            if (LifeItemButtons_GetScene(self + 0x4630) == 0x15c) {
+            if (LifeItemButtons_GetScene(((LifeItemsMenu *)self)->obj4630) == 0x15c) {
                 LifeItemFocus_Move(self + 0x4870, 0);
                 LifeItemFocus_ShowActions(self + 0x4870);
-                LifeItemActions_Refresh(self + 0x4550);
+                LifeItemActions_Refresh(((LifeItemsMenu *)self)->obj4550);
             } else {
                 LifeItemsMenu_OpenButtonScene((Obj427380 *)self);
             }
@@ -693,7 +791,7 @@ extern "C" void LifeItemsMenu_Update(u8 *self)
             LifeItemsMenu_Accept(self);
             if (((LifeItemsMenu *)self)->unk49A0 == 0) {
                 LifeItemFocus_ShowActions(self + 0x4870);
-                LifeItemActions_Refresh(self + 0x4550);
+                LifeItemActions_Refresh(((LifeItemsMenu *)self)->obj4550);
             }
         }
         ((s32 (*)(s32))LifeItemsMenu_ShowDescription)((s32)(self));
@@ -703,7 +801,7 @@ extern "C" void LifeItemsMenu_Update(u8 *self)
 
 /* Tells which part of the items has the cursor: worn, bag, home, actions or buttons above. */
 s32 LifeItemFocus_GetZone(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x38);
+    return ((LifeItemFocus *)arg0)->unk38;
 }
 
 void LifeItemsMenu_AddPicture(s32 arg0, void *arg1, s32 arg2, s32 arg3);
@@ -789,12 +887,12 @@ u8 LifeItemSlot_CalcActions(void * self_, int type_, int flag_, int mask_) {
     s32 mask = (s32)mask_;
     int LifeItem_GetFlags(void *arg0);
     u8 r = 0;
-    u16 h = **(u16 **)(self + 0x20);
+    u16 h = *((LifeItemSlot *)self)->unk20;
     s32 ok;
     if (Life_IsAtHome()) {
         ok = 1;
         if (flag) {
-            u32 x = ((int (*)(u16))LifeItem_GetFlags)(**(u16 **)(self + 0x20));
+            u32 x = ((int (*)(u16))LifeItem_GetFlags)(*((LifeItemSlot *)self)->unk20);
             if (mask) {
                 if (x & mask) ok = 1;
                 else ok = 0;
@@ -1050,7 +1148,7 @@ s32 LifeGearSlots_GetKind(void *arg0, u8 arg1);
 /* Writes what goes in an empty place: bats, glove, spikes, wristbands or the bag. */
 void LifeItemsMenu_WriteSlotText(void *arg0, void *arg1, u8 arg2) {
     u8 buf[8];
-    s32 state = LifeItemFocus_GetZone((u8 *)arg0 + 0x4870);
+    s32 state = LifeItemFocus_GetZone((u8 *)&((LifeItemsMenu *)arg0)->unk4870);
     buf[0] = arg2;
     if (Life_IsAtHome() == 0) {
         LifeItemText_CopyMenuText(0x20, 0x13, arg1, buf);
@@ -1059,8 +1157,8 @@ void LifeItemsMenu_WriteSlotText(void *arg0, void *arg1, u8 arg2) {
     } else if (state == 1) {
         LifeItemText_CopyMenuText(0x20, 9, arg1, buf);
     } else {
-        u16 kind = LifeItemFocus_GetIndex((u8 *)arg0 + 0x4870);
-        s32 flags = LifeGearSlots_GetKind((u8 *)arg0 + 0x3190, kind);
+        u16 kind = LifeItemFocus_GetIndex((u8 *)&((LifeItemsMenu *)arg0)->unk4870);
+        s32 flags = LifeGearSlots_GetKind(((LifeItemsMenu *)arg0)->obj3190, kind);
         if (flags & 0x10) {
             LifeItemText_CopyMenuText(0x20, 4, arg1, buf);
         } else if (flags & 0x20) {
@@ -1082,7 +1180,7 @@ void LifeItemsMenu_WriteSlotText(void *arg0, void *arg1, u8 arg2) {
 #pragma use_lmw_stmw on
 /* Tells which place has the cursor inside its part. */
 u16 LifeItemFocus_GetIndex(void *arg0) {
-    return M2C_FIELD(arg0, u16 *, 0x44);
+    return ((LifeItemFocus *)arg0)->unk44;
 }
 #pragma dont_inline reset
 
@@ -1094,7 +1192,7 @@ s32 LifeGearSlots_GetKind(void *arg0, u8 arg1) {
 /* Writes what the action under the cursor does. */
 void LifeItemsMenu_WriteActionText(void *arg0, void *arg1, u8 arg2) {
     u8 buf[8];
-    u8 kind = LifeItemFocus_GetIndex((u8 *)arg0 + 0x4870);
+    u8 kind = LifeItemFocus_GetIndex((u8 *)&((LifeItemsMenu *)arg0)->unk4870);
     u16 id;
     if (kind == 0) {
         id = 0;
@@ -1122,10 +1220,10 @@ void LifeItemsMenu_ShowDescription(void *arg0) {
     u8 buf[0x100];
     s32 t;
     void *p;
-    LifeItemFocus_GetIndex((u8 *)arg0 + 0x4870);
-    t = LifeItemFocus_GetZone((u8 *)arg0 + 0x4870);
+    LifeItemFocus_GetIndex((u8 *)&((LifeItemsMenu *)arg0)->unk4870);
+    t = LifeItemFocus_GetZone((u8 *)&((LifeItemsMenu *)arg0)->unk4870);
     if ((u32)t <= 2) {
-        p = LifeItemFocus_GetSlot((u8 *)arg0 + 0x4870);
+        p = LifeItemFocus_GetSlot((u8 *)&((LifeItemsMenu *)arg0)->unk4870);
         if (LifeItemSlot_IsEmpty(p) == 0) {
             LifeItemsMenu_WriteItemText(**(u16 **)((u8 *)p + 0x20), buf, 0x80);
         } else {
@@ -1155,11 +1253,11 @@ void LifeItemsMenu_AddRoot(void *arg0, void *arg1, s32 arg2, s32 file, s32 offse
 
 /* Places the four sheets that hold the screen of items. */
 void LifeItemsMenu_BuildRoots(u8 *arg0) {
-    LifeItemsMenu_AddRoot(arg0, arg0 + 0x2BA0, 0xB, FILE_mylife_important_base, 0x40000090);
-    LifeItemsMenu_AddRoot(arg0, arg0 + 0x2C80, 0xB, FILE_mylife_important_base, 0x40000094);
-    Screen_AttachNode(arg0 + 0x2D60, (void *)Screen_GetLayer(arg0, 0xC));
+    LifeItemsMenu_AddRoot(arg0, ((LifeItemsMenu *)arg0)->obj2BA0, 0xB, FILE_mylife_important_base, 0x40000090);
+    LifeItemsMenu_AddRoot(arg0, ((LifeItemsMenu *)arg0)->obj2C80, 0xB, FILE_mylife_important_base, 0x40000094);
+    Screen_AttachNode(((LifeItemsMenu *)arg0)->obj2D60, (void *)Screen_GetLayer(arg0, 0xC));
     Pane_SetRoot(arg0 + 0x2D60, 0);
-    Screen_AttachNode(arg0 + 0x2E40, (void *)Screen_GetLayer(arg0, 0xB));
+    Screen_AttachNode(((LifeItemsMenu *)arg0)->obj2E40, (void *)Screen_GetLayer(arg0, 0xB));
     Pane_SetRoot(arg0 + 0x2E40, 0);
 }
 typedef struct { u32 id; s32 y; s32 z; } S42D290;
@@ -1189,7 +1287,7 @@ void LifeItemsMenu_BuildFrames(u8 *self) {
             ((void (*)(void *, s32))Panel_SetPalette)(((O42D290 *)self)->h[i], 4);
         }
     }
-    ((void (*)(void *, void *, s32, s32, s32, s32, s32))LifeItemsMenu_BuildGearFrames)(self, self + 0x2C80, 1,
+    ((void (*)(void *, void *, s32, s32, s32, s32, s32))LifeItemsMenu_BuildGearFrames)(self, ((LifeItemsMenu *)self)->obj2C80, 1,
         FILE_mylife_important_item_select, 0x400000AC, 0x400000B0, 0x400000B4);
 }
 
@@ -1254,7 +1352,7 @@ extern "C" void LifeItemsMenu_BuildGearFrames(u8 *self, void *a1, void *a2, s32 
 /* Adds the box with the explanation of the items. */
 void LifeItemsMenu_BuildTextBox(u8 *arg0) {
     f32 pos[2] __attribute__((aligned(16)));
-    *(s32 *)(arg0 + 0x2F68) = (s32)LifeTextFrame_New(arg0 + 0x2E40, 0, 0x100, 0x40);
+    *(s32 *)((u8 *)&((LifeItemsMenu *)arg0)->lifeTextFrame) = (s32)LifeTextFrame_New(((LifeItemsMenu *)arg0)->obj2E40, 0, 0x100, 0x40);
     Math_ClearVec4(pos);
     Layout_LoadPoint(pos, lbl_1_rodata_2A4C8[12], lbl_1_rodata_2A4C8[13]);
     Pane_SetRoot(((LifeItemsMenu *)arg0)->lifeTextFrame, 0);
@@ -1293,18 +1391,18 @@ void LifeItemsMenu_DrawItemLabels(void *self) {
     s32 *q;
     u8 i;
     u8 j;
-    *(s32 *)(arg0 + 0x2F6C) = (s32)SurfBuilder_Create(0x40);
+    *(s32 *)((u8 *)&((LifeItemsMenu *)arg0)->unk2F6C) = (s32)SurfBuilder_Create(0x40);
     s = *(struct Rod36 *)lbl_1_rodata_2A6D8;
     t = *(struct Rod12 *)lbl_1_rodata_2A6FC;
     p = s.a;
     for (i = 0; p[i] != 0; i++) {
-        SurfBuilder_AddFromFile((void *)(*(s32 *)(arg0 + 0x2F6C)), FILE_mylife_important_item_select, s.a[i]);
+        SurfBuilder_AddFromFile((void *)(*(s32 *)((u8 *)&((LifeItemsMenu *)arg0)->unk2F6C)), FILE_mylife_important_item_select, s.a[i]);
     }
     q = t.a;
     for (j = 0; q[j] != 0; j++) {
-        SurfBuilder_AddGroup(*(void **)(arg0 + 0x2F6C), FILE_mylife_important_item_select, t.a[j]);
+        SurfBuilder_AddGroup(((LifeItemsMenu *)arg0)->unk2F6C, FILE_mylife_important_item_select, t.a[j]);
     }
-    LifeItemsMenu_ShowComposed(arg0 + 0x2C80, *(s32 *)(arg0 + 0x2F6C), arg0 + 0x2F80);
+    LifeItemsMenu_ShowComposed(((LifeItemsMenu *)arg0)->obj2C80, *(s32 *)((u8 *)&((LifeItemsMenu *)arg0)->unk2F6C), ((LifeItemsMenu *)arg0)->obj2F80);
 }
 
 __declspec(section ".rodata") static s32 lbl_1_rodata_2A708[3] = { 0x4000043c, 0x40000484, 0 };
@@ -1315,19 +1413,19 @@ void LifeItemsMenu_DrawActionLabels(void *self) {
     struct Rod12 { s32 a[3]; };
     struct Rod12 s;
     u8 i;
-    *(s32 *)(arg0 + 0x2F70) = (s32)SurfBuilder_Create(0x40);
+    *(s32 *)((u8 *)&((LifeItemsMenu *)arg0)->unk2F70) = (s32)SurfBuilder_Create(0x40);
     s = *(struct Rod12 *)lbl_1_rodata_2A708;
     i = 0;
     while (s.a[i] != 0) {
-        SurfBuilder_AddFromFile((void *)(*(s32 *)(arg0 + 0x2F70)), FILE_mylife_important_item_action, ((u32 *)&s)[i]);
+        SurfBuilder_AddFromFile((void *)(*(s32 *)((u8 *)&((LifeItemsMenu *)arg0)->unk2F70)), FILE_mylife_important_item_action, ((u32 *)&s)[i]);
         i++;
     }
-    LifeItemsMenu_ShowComposed(arg0 + 0x2BA0, *(s32 *)(arg0 + 0x2F70), arg0 + 0x3080);
+    LifeItemsMenu_ShowComposed(((LifeItemsMenu *)arg0)->obj2BA0, *(s32 *)((u8 *)&((LifeItemsMenu *)arg0)->unk2F70), ((LifeItemsMenu *)arg0)->obj3080);
 }
 
 /* Adds the four actions of the screen of items. */
 void LifeItemsMenu_BuildActions(u8 *arg0) {
-    LifeItemActions_Build(arg0 + 0x4550, arg0 + 0x2BA0);
+    LifeItemActions_Build(((LifeItemsMenu *)arg0)->obj4550, ((LifeItemsMenu *)arg0)->obj2BA0);
     LifeItemActions_InitOrder(arg0 + 0x4550);
 }
 
@@ -1340,31 +1438,31 @@ extern void LifeItemButtons_Build(void *, s32);
 /* Adds the five pieces he wears. */
 void LifeItemsMenu_BuildGear(void *p) {
     u8 *arg0 = p;
-    LifeGearSlots_Build(arg0 + 0x3190, arg0 + 0x2C80);
+    LifeGearSlots_Build(((LifeItemsMenu *)arg0)->obj3190, ((LifeItemsMenu *)arg0)->obj2C80);
 }
 
 /* Adds the four places of the bag. */
 void LifeItemsMenu_BuildBag(void *p) {
     u8 *arg0 = p;
-    LifeBagSlots_Build(arg0 + 0x32A0, arg0 + 0x2C80);
+    LifeBagSlots_Build(((LifeItemsMenu *)arg0)->obj32A0, ((LifeItemsMenu *)arg0)->obj2C80);
 }
 
 /* Adds the things kept at home. */
 void LifeItemsMenu_BuildHomeItems(void *p) {
     u8 *arg0 = p;
-    LifeHomeItems_Build(arg0 + 0x3360, arg0, arg0 + 0x2C80);
+    LifeHomeItems_Build(((LifeItemsMenu *)arg0)->obj3360, arg0, ((LifeItemsMenu *)arg0)->obj2C80);
 }
 
 /* Adds the three buttons above and the title. */
 void LifeItemsMenu_BuildButtons(u8 *arg0) {
-    LifeItemButtons_Build(arg0 + 0x4630, (s32)(arg0 + 0x2D60));
+    LifeItemButtons_Build(((LifeItemsMenu *)arg0)->obj4630, (s32)(((LifeItemsMenu *)arg0)->obj2D60));
     LifeItemsMenu_BuildTitle(arg0);
 }
 
 /* Adds the cursors and joins them to the parts of the screen. */
 void LifeItemsMenu_BuildFocus(u8 *arg0) {
-    LifeItemFocus_BuildCursors(arg0 + 0x4870, arg0 + 0x2E40);
-    LifeItemFocus_Init(arg0 + 0x4870, arg0 + 0x3190, arg0 + 0x32A0, arg0 + 0x3360, arg0 + 0x4550, arg0 + 0x4630, *(s32 *)(arg0 + 0x2F68));
+    LifeItemFocus_BuildCursors((u8 *)&((LifeItemsMenu *)arg0)->unk4870, ((LifeItemsMenu *)arg0)->obj2E40);
+    LifeItemFocus_Init(arg0 + 0x4870, ((LifeItemsMenu *)arg0)->obj3190, ((LifeItemsMenu *)arg0)->obj32A0, ((LifeItemsMenu *)arg0)->obj3360, ((LifeItemsMenu *)arg0)->obj4550, ((LifeItemsMenu *)arg0)->obj4630, *(s32 *)((u8 *)&((LifeItemsMenu *)arg0)->lifeTextFrame));
 }
 
 /* Adds the title of the screen of items. */
@@ -1382,7 +1480,7 @@ void LifeItemsMenu_BuildQuestion(void *arg0) {
 
 /* Adds the notice window of the screen of items. */
 void LifeItemsMenu_BuildNotice(void *arg0) {
-    *(s32 *)((u8 *)arg0 + 0x3184) = (s32)MessageWindow_New((void *)Screen_GetLayer(arg0, 0xD), 1, 5);
+    *(s32 *)((u8 *)&((LifeItemsMenu *)arg0)->messageWindow) = (s32)MessageWindow_New((void *)Screen_GetLayer(arg0, 0xD), 1, 5);
 }
 
 /* Adds the bars of energy and fatigue. */
@@ -1395,7 +1493,7 @@ void LifeItemsMenu_BuildGauges(u8 *arg0) {
     LifeItemsMenu_ReadPlaces(pos[0], 2, 0x1c);
     for (i = 0; i < 2; i++) {
         slot = arg0 + i * 4;
-        *(void **)(slot + 0x49A8) = LifeGauge_New(arg0 + 0x2BA0, (void *)i);
+        *(void **)(slot + 0x49A8) = LifeGauge_New(((LifeItemsMenu *)arg0)->obj2BA0, (void *)i);
         Pane_SetPos(*(void **)(slot + 0x49A8), pos[i]);
     }
     LifeItemsMenu_UpdateGauges(arg0);
@@ -1410,7 +1508,7 @@ void LifeItemsMenu_UpdateGauges(u8 *arg0) {
 #pragma cplusplus on
 /* Opens the screen of the chosen button. */
 extern "C" void LifeItemsMenu_OpenButtonScene(Obj427380 *arg0) {
-    arg0->vfC0(LifeItemButtons_GetScene((u8 *)arg0 + 0x4630), 0);
+    arg0->vfC0(LifeItemButtons_GetScene(((LifeItemsMenu *)arg0)->obj4630), 0);
     Screen_SetState(arg0, 7);
 }
 #pragma cplusplus reset
@@ -1438,7 +1536,7 @@ void LifeItemsMenu_ChooseSlot(void *arg0) {
     u8 buf[0x100];
     u8 c[8];
 
-    if (((s32 (*)(void *))LifeItemFocus_IsSlotEmpty)(self + 0x4870) == 0) {
+    if (((s32 (*)(void *))LifeItemFocus_IsSlotEmpty)((u8 *)&((LifeItemsMenu *)self)->unk4870) == 0) {
         if (LifeItemFocus_GetZone(self + 0x4870) == 2 && Life_IsAtHome() == 0) {
             c[0] = 0x80;
             LifeItemText_CopyMenuText(0x20, 0x14, buf, c);
@@ -1450,7 +1548,7 @@ void LifeItemsMenu_ChooseSlot(void *arg0) {
             LifeItemFocus_GoToActions(self + 0x4870);
         }
     } else {
-        if (*(s32 *)(self + 0x3530) == 0 || Life_IsAtHome() == 0) {
+        if (((LifeItemsMenu *)self)->unk3530 == 0 || Life_IsAtHome() == 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1003);
             return;
         }
@@ -1458,7 +1556,7 @@ void LifeItemsMenu_ChooseSlot(void *arg0) {
         LifeItemFocus_GoToHomeToFill(self + 0x4870);
         self[0x4870] |= 4;
     }
-    *(s32 *)(self + 0x49A0) = 1;
+    ((LifeItemsMenu *)self)->unk49A0 = 1;
 }
 
 extern void LifeItemsMenu_DoAction(void *);
@@ -1482,7 +1580,7 @@ extern void LifeItemsMenu_FillSlot(u8 *);
 /* Does the chosen action or puts the chosen thing in the empty place. */
 void LifeItemsMenu_FinishChoice(void *arg0) {
     u8 *p = (u8 *)arg0;
-    if (LifeItemFocus_GetZone(p + 0x4870) == 3) {
+    if (LifeItemFocus_GetZone((u8 *)&((LifeItemsMenu *)p)->unk4870) == 3) {
         LifeItemsMenu_DoAction(arg0);
     } else {
         if (LifeItemSlot_IsEnabled(LifeItemFocus_GetSlot(p + 0x4870)) == 0) {
@@ -1493,12 +1591,12 @@ void LifeItemsMenu_FinishChoice(void *arg0) {
         LifeItemsMenu_FillSlot(arg0);
         p[0x4870] &= ~4;
         LifeItemFocus_GoToZone(p + 0x4870, 6);
-        LifeHomeItems_SetEnabled(p + 0x3360, 0, 0);
+        LifeHomeItems_SetEnabled(((LifeItemsMenu *)p)->obj3360, 0, 0);
         LifeHomeItems_RefreshShades(p + 0x3360);
         LifeHomeItems_CalcActions(p + 0x3360, 0, 0);
     }
-    if (*(s32 *)(p + 0x49A4) == 0) {
-        *(s32 *)(p + 0x49A0) = 0;
+    if (((LifeItemsMenu *)p)->unk49A4 == 0) {
+        ((LifeItemsMenu *)p)->unk49A0 = 0;
     }
 }
 
@@ -1516,7 +1614,7 @@ void LifeItemsMenu_ReadPlaces(void *, s32, s32);
 
 /* Puts the chosen thing of the house in the place that was empty. */
 void LifeItemsMenu_FillSlot(u8 *arg0) {
-    void *p = LifeItemFocus_GetSlot(arg0 + 0x4870);
+    void *p = LifeItemFocus_GetSlot((u8 *)&((LifeItemsMenu *)arg0)->unk4870);
     s32 st;
     LifeItem_GetFlags((void *)**(u16 **)((u8 *)p + 0x20));
     st = LifeItemFocus_GetChosenZone(arg0 + 0x4870);
@@ -1531,12 +1629,12 @@ void LifeItemsMenu_FillSlot(u8 *arg0) {
 
 /* Tells which part the item being handled is in. */
 s32 LifeItemFocus_GetChosenZone(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x40);
+    return ((LifeItemFocus *)arg0)->unk40;
 }
 
 /* Tells which place the item being handled is in. */
 u16 LifeItemFocus_GetChosenIndex(u8 *arg0) {
-    return *(u16 *)(arg0 + 0x70);
+    return ((LifeItemFocus *)arg0)->unk70;
 }
 
 /* Does the chosen action: use, put away, throw away after asking, or equip. */
@@ -1546,14 +1644,14 @@ void LifeItemsMenu_DoAction(void *arg0) {
     u8 buf2[0x100];
     u8 c[8];
 
-    switch (((s32 (*)(void *))LifeItemFocus_GetAction)(self + 0x4870)) {
+    switch (((s32 (*)(void *))LifeItemFocus_GetAction)((u8 *)&((LifeItemsMenu *)self)->unk4870)) {
     case 0:
         LifeItemFocus_GoToZone(self + 0x4870, 6);
         LifeItemsMenu_UseItem((struct Obj427380 *)arg0);
         break;
     case 1:
         LifeItemFocus_GoToZone(self + 0x4870, 6);
-        if (LifeHomeItems_IsFull(self + 0x3360) != 0) {
+        if (LifeHomeItems_IsFull(((LifeItemsMenu *)self)->obj3360) != 0) {
             c[0] = 0x80;
             LifeItemText_CopyMenuText(0x20, 0xB, buf, c);
             c[0] = 0x80;
@@ -1565,13 +1663,13 @@ void LifeItemsMenu_DoAction(void *arg0) {
         }
         break;
     case 2:
-        if (*(s32 *)(self + 0x49A4) == 0) {
+        if (((LifeItemsMenu *)self)->unk49A4 == 0) {
             LifeItemsMenu_WriteThrowQuestion(buf2, 0x80);
             LifeItemsMenu_OpenQuestion(self, 1, (s32)buf2);
         } else {
             LifeItemFocus_GoToZone(self + 0x4870, 6);
             LifeItemsMenu_RemoveChosen(arg0);
-            *(s32 *)(self + 0x49A4) = 0;
+            ((LifeItemsMenu *)self)->unk49A4 = 0;
         }
         break;
     case 3:
@@ -1586,16 +1684,16 @@ void LifeItemsMenu_DoAction(void *arg0) {
 #pragma opt_common_subs off
 /* Takes the item under the cursor out of its place. */
 void LifeItemsMenu_RemoveChosen(void *arg0) {
-    s32 state = LifeItemFocus_GetZone((u8 *)arg0 + 0x4870);
+    s32 state = LifeItemFocus_GetZone((u8 *)&((LifeItemsMenu *)arg0)->unk4870);
     if (state != 2) {
-        LifeItemSlot_Empty(LifeItemFocus_GetSlot((u8 *)arg0 + 0x4870), state);
+        LifeItemSlot_Empty(LifeItemFocus_GetSlot((u8 *)&((LifeItemsMenu *)arg0)->unk4870), state);
         if (Life_IsAtHome() != 0) {
-            LifeItemFocus_UpdateFillHint((u8 *)arg0 + 0x4870);
+            LifeItemFocus_UpdateFillHint((u8 *)&((LifeItemsMenu *)arg0)->unk4870);
         }
-        Life_ClearEquippedItem(LifeItemFocus_GetEquipIndex((u8 *)arg0 + 0x4870));
+        Life_ClearEquippedItem(LifeItemFocus_GetEquipIndex((u8 *)&((LifeItemsMenu *)arg0)->unk4870));
     } else {
-        LifeHomeItems_Remove((u8 *)arg0 + 0x3360, LifeItemFocus_GetIndex((u8 *)arg0 + 0x4870));
-        LifeItemFocus_FixAfterRemoval((u8 *)arg0 + 0x4870);
+        LifeHomeItems_Remove(((LifeItemsMenu *)arg0)->obj3360, LifeItemFocus_GetIndex((u8 *)&((LifeItemsMenu *)arg0)->unk4870));
+        LifeItemFocus_FixAfterRemoval((u8 *)&((LifeItemsMenu *)arg0)->unk4870);
     }
 }
 typedef struct { s32 v[12]; } E42E11C;
@@ -1648,8 +1746,8 @@ void LifeItemsMenu_SwapWithHome(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
         arg3 = n;
         LifeItemEntry_Copy(tmp, *(s32 *)(arg0 + o + 0x32C0));
     }
-    q = (u8 *)&((S42E1BC *)(arg0 + 0x3540))[arg2];
-    Life_SetEquippedItem((u8)arg3, ((S42E1BC *)(arg0 + 0x3540))[arg2].x20);
+    q = (u8 *)&((S42E1BC *)(((LifeItemsMenu *)arg0)->obj3540))[arg2];
+    Life_SetEquippedItem((u8)arg3, ((S42E1BC *)(((LifeItemsMenu *)arg0)->obj3540))[arg2].x20);
     LifeItemSlot_Refresh(p, arg1);
     Life_SetHomeItem(arg2, tmp);
     LifeItemSlot_Refresh(q, 2);
@@ -1689,7 +1787,7 @@ extern "C" void LifeItemsMenu_UseItem(Obj427380 *arg0) {
     void *p;
     void *q;
     u8 *data;
-    p = LifeItemFocus_GetChosenSlot(self + 0x4870);
+    p = LifeItemFocus_GetChosenSlot((u8 *)&((LifeItemsMenu *)self)->unk4870);
     q = LifeItem_TakeMedicine(*(void **)((u8 *)p + 0x20));
     data = *(u8 **)((u8 *)p + 0x20);
     id = *(u16 *)data;
@@ -1722,13 +1820,13 @@ void LifeItemsMenu_EquipFromHome(u8 *arg0) {
     void *LifeBagSlots_FindEmpty(void *arg0, u8 *arg1);
     s32 LifeGearSlots_FindKind(u8 *arg0, u32 arg1);
     s32 LifeItem_GetGearKind(void *arg0, void *arg1);
-    void *p = LifeItemFocus_GetSlot(arg0 + 0x4870);
-    u16 k = LifeItemFocus_GetIndex(arg0 + 0x4870);
+    void *p = LifeItemFocus_GetSlot((u8 *)&((LifeItemsMenu *)arg0)->unk4870);
+    u16 k = LifeItemFocus_GetIndex((u8 *)&((LifeItemsMenu *)arg0)->unk4870);
     s32 r = LifeItem_GetGearKind(arg0, (void *)**(u16 **)((u8 *)p + 0x20));
     u8 buf[1];
     s32 idx;
     if (r != 0) {
-        idx = LifeGearSlots_FindKind(arg0 + 0x3190, r);
+        idx = LifeGearSlots_FindKind(((LifeItemsMenu *)arg0)->obj3190, r);
         if ((u8)idx == 3 && !LifeItemSlot_IsEmpty((s32 *)(arg0 + (u8)idx * 0x30 + 0x3190)) && LifeItemSlot_IsEmpty((s32 *)(arg0 + ((u8)idx + 1) * 0x30 + 0x3190))) {
             idx = (u8)((u8)idx + 1);
         }
@@ -1738,7 +1836,7 @@ void LifeItemsMenu_EquipFromHome(u8 *arg0) {
             LifeItemsMenu_EquipInSlot(arg0, 0, (u8)idx, k, 1);
         }
     } else {
-        if (!LifeBagSlots_FindEmpty(arg0 + 0x32A0, buf)) {
+        if (!LifeBagSlots_FindEmpty(((LifeItemsMenu *)arg0)->obj32A0, buf)) {
             LifeItemsMenu_SwapWithHome(arg0, 1, k, 0);
         } else {
             LifeItemsMenu_EquipInSlot(arg0, 1, buf[0], k, 1);
@@ -1753,8 +1851,8 @@ void LifeHomeItems_Add(void *, void *);
 /* Takes off the chosen piece and keeps it at home. */
 void LifeItemsMenu_PutAway(u8 *arg0)
 {
-    void *p = LifeItemFocus_GetSlot(arg0 + 0x4870);
-    LifeHomeItems_Add(arg0 + 0x3360, p);
+    void *p = LifeItemFocus_GetSlot((u8 *)&((LifeItemsMenu *)arg0)->unk4870);
+    LifeHomeItems_Add(((LifeItemsMenu *)arg0)->obj3360, p);
     Life_ClearEquippedItem(LifeItemFocus_GetEquipIndex(arg0 + 0x4870));
     LifeItemSlot_Empty(p, LifeItemFocus_GetZone(arg0 + 0x4870));
 }
@@ -1794,15 +1892,15 @@ void LifeItemsMenu_OpenNotice(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 /* Adds the dark cover of an action that cannot be chosen. */
 void LifeItemSlot_BuildShade(u8 *arg0, s32 arg1, s32 file, s32 offset, void *arg4) {
-    *(s32 *)(arg0 + 0x28) = Picture_AddFromFile(arg1, file, offset, 0);
-    Pane_SetPos(*(void **)(arg0 + 0x28), arg4);
+    *(s32 *)((u8 *)&((LifeItemSlot *)arg0)->unk28) = Picture_AddFromFile(arg1, file, offset, 0);
+    Pane_SetPos(((LifeItemSlot *)arg0)->unk28, arg4);
 }
 
 /* Adds the icon of a place for an item. */
 void LifeItemSlot_BuildIcon(u8 *arg0, s32 arg1) {
-    *(s32 *)(arg0 + 0x2C) = LifeItemIcon_New(arg1);
-    Pane_SetRoot(*(void **)(arg0 + 0x2C), 0);
-    Pane_SetPosXY(*(void **)(arg0 + 0x2C), *(f32 *)(arg0 + 0x10), *(f32 *)(arg0 + 0x14));
+    *(s32 *)((u8 *)&((LifeItemSlot *)arg0)->unk2C) = LifeItemIcon_New(arg1);
+    Pane_SetRoot(((LifeItemSlot *)arg0)->unk2C, 0);
+    Pane_SetPosXY(((LifeItemSlot *)arg0)->unk2C, ((LifeItemSlot *)arg0)->unk10, ((LifeItemSlot *)arg0)->unk14);
 }
 
 /* Says whether the item of a place can be chosen. */
@@ -1820,12 +1918,12 @@ extern u8 LifeItemSlot_CalcActions(void *, int, int, int);
 /* Empties a place and hides its icon. */
 extern "C" void LifeItemSlot_Empty(void *arg0, s32 arg1) {
     ((void (*)(void *, s32))LifeItemSlot_SetEnabled)(arg0, 0);
-    (*(Obj425D84 **)((u8 *)arg0 + 0x2C))->vf10(0);
-    if (((int (*)(void *))LifeItemIcon_IsShaded)(*(void **)((u8 *)arg0 + 0x2C)) != 0) {
-        LifeItemIcon_SetFrameVisible(*(void **)((u8 *)arg0 + 0x2C), 0);
+    (((Obj425D84 *)((LifeItemSlot *)arg0)->unk2C))->vf10(0);
+    if (((int (*)(void *))LifeItemIcon_IsShaded)(((LifeItemSlot *)arg0)->unk2C) != 0) {
+        LifeItemIcon_SetFrameVisible(((LifeItemSlot *)arg0)->unk2C, 0);
     }
-    if (*(void **)((u8 *)arg0 + 0x28) != 0 && ((int (*)(void *))Node_IsVisible)(*(void **)((u8 *)arg0 + 0x28)) != 0) {
-        (*(Obj425D84 **)((u8 *)arg0 + 0x28))->vf10(0);
+    if (((LifeItemSlot *)arg0)->unk28 != 0 && ((int (*)(void *))Node_IsVisible)(((LifeItemSlot *)arg0)->unk28) != 0) {
+        (((Obj425D84 *)((LifeItemSlot *)arg0)->unk28))->vf10(0);
     }
     *(s32 *)arg0 = 0;
     if (arg1 != 2) {
@@ -1848,13 +1946,13 @@ extern void LifeItemSlot_SetEnabled(u8 *, s32);
 /* Draws again a place by the item it has. */
 extern "C" void LifeItemSlot_Refresh(void *arg0, s32 arg1) {
     u8 *p = (u8 *)arg0;
-    if (**(u16 **)(p + 0x20) == 0) {
+    if (*((LifeItemSlot *)p)->unk20 == 0) {
         ((void (*)(void *, s32))LifeItemSlot_Empty)(arg0, arg1);
     } else {
-        *(s32 *)p = (s32)LifeItem_GetPicture(**(u16 **)(p + 0x20));
-        LifeItemIcon_SetOwnItem(*(void **)(p + 0x2C), *(void **)(p + 0x20));
-        if (((int (*)(void *))Node_IsVisible)(*(void **)(p + 0x2C)) == 0) {
-            (*(Obj425D84 **)(p + 0x2C))->vf10(1);
+        *(s32 *)p = (s32)LifeItem_GetPicture(*((LifeItemSlot *)p)->unk20);
+        LifeItemIcon_SetOwnItem(((LifeItemSlot *)p)->unk2C, ((void *)((LifeItemSlot *)p)->unk20));
+        if (((int (*)(void *))Node_IsVisible)(((LifeItemSlot *)p)->unk2C) == 0) {
+            (((Obj425D84 *)((LifeItemSlot *)p)->unk2C))->vf10(1);
         }
         p[0x24] = LifeItemSlot_CalcActions(arg0, arg1, 0, 0);
         if (Life_IsAtHome() != 0 || arg1 != 2) {
@@ -1917,10 +2015,10 @@ extern void LifeItemActions_ShowDefault(void *);
 /* Puts the order of the four actions. */
 void LifeItemActions_InitOrder(void *arg0) {
     LifeItemActions_ShowDefault(arg0);
-    *(u8 **)((u8 *)arg0 + 0xD0) = (u8 *)arg0 + 0x10;
-    *(u8 **)((u8 *)arg0 + 0xD4) = (u8 *)arg0 + 0x40;
-    *(u8 **)((u8 *)arg0 + 0xD8) = (u8 *)arg0 + 0xA0;
-    *(u8 **)((u8 *)arg0 + 0xDC) = (u8 *)arg0 + 0x70;
+    ((LifeItemActions *)arg0)->unkD0 = ((LifeItemActions *)arg0)->obj10;
+    ((LifeItemActions *)arg0)->unkD4 = ((LifeItemActions *)arg0)->obj40;
+    ((LifeItemActions *)arg0)->unkD8 = ((LifeItemActions *)arg0)->objA0;
+    ((LifeItemActions *)arg0)->unkDC = ((LifeItemActions *)arg0)->obj70;
 }
 
 u8 LifeItemActions_IsLocked(u8 *arg0);
@@ -2203,7 +2301,7 @@ void LifeHomeItems_Remove(void *arg0, u16 arg1) {
 
 /* Draws again the things of the house after one is taken out. */
 void LifeHomeItems_CloseGap(void *arg0, u16 arg1) {
-    s32 *p = (s32 *)((u8 *)arg0 + 0x1D0);
+    s32 *p = (s32 *)((u8 *)&((LifeHomeItems *)arg0)->unk1D0);
     LifeHomeItems_RefreshRange(arg0, arg1, (u16)(*p - 1));
     *p = *p - 1;
     LifeHomeItems_RefreshCount(arg0);
@@ -2212,8 +2310,8 @@ void LifeHomeItems_CloseGap(void *arg0, u16 arg1) {
 #pragma dont_inline on
 /* Writes how many things there are at home and adjusts the scroll bar. */
 void LifeHomeItems_RefreshCount(void *arg0) {
-    NumberText_SetValue(*(void **)arg0, *(s32 *)((u8 *)arg0 + 0x1D0), 1, 0);
-    ScrollBar_SetCount(*(void **)((u8 *)arg0 + 0xC), LifeHomeItems_CountRows(arg0));
+    NumberText_SetValue(*(void **)arg0, ((s32)((LifeHomeItems *)arg0)->unk1D0), 1, 0);
+    ScrollBar_SetCount(((LifeHomeItems *)arg0)->unkC, LifeHomeItems_CountRows(arg0));
 }
 #pragma dont_inline reset
 
@@ -2239,7 +2337,7 @@ void LifeHomeItems_Add(void *arg0, void *arg1) {
     s32 n;
     Life_AddHomeItem(*(void **)((u8 *)arg1 + 0x20));
     n = Life_CountHomeItems();
-    *(s32 *)((u8 *)arg0 + 0x1D0) = n;
+    *(s32 *)((u8 *)&((LifeHomeItems *)arg0)->unk1D0) = n;
     LifeItemSlot_Refresh((u8 *)arg0 + (n - 1) * 0x30 + 0x1E0, 2);
     LifeHomeItems_RefreshCount(arg0);
 }
@@ -2258,9 +2356,9 @@ void LifeHomeItems_Build(void *arg0, void *arg1, void *arg2) {
     Math_ClearVec4(b);
     LifeItemsMenu_ReadPlaces(a, 2, 0x18);
     LifeHomeItems_BuildWindow((s32)arg0, (s32)arg2, a, b);
-    ((void (*)(void *, void *))LifeHomeItems_BuildSheet)(arg0, (u8 *)arg0 + 0x10);
-    LifeHomeItems_BuildCells(arg0, (u8 *)arg0 + 0xF0, a, b);
-    LifeHomeItems_BuildIcons(arg0, (u8 *)arg0 + 0xF0, a, b);
+    ((void (*)(void *, void *))LifeHomeItems_BuildSheet)(arg0, ((LifeHomeItems *)arg0)->obj10);
+    LifeHomeItems_BuildCells(arg0, ((LifeHomeItems *)arg0)->objF0, a, b);
+    LifeHomeItems_BuildIcons(arg0, ((LifeHomeItems *)arg0)->objF0, a, b);
     LifeHomeItems_BuildScrollBar(arg0, arg1, arg2);
 }
 
@@ -2274,7 +2372,7 @@ void LifeHomeItems_BuildCells(void *arg0, void *arg1, void *arg2, void * __restr
     s32 id;
     u16 i;
     u16 n;
-    *(s32 *)((u8 *)arg0 + 0x10E0) = (s32)SurfBuilder_Create(0x40);
+    *(s32 *)((u8 *)&((LifeHomeItems *)arg0)->unk10E0) = (s32)SurfBuilder_Create(0x40);
 //PERM
     id = 0x40000B00;
     k = 46.0f;
@@ -2287,9 +2385,9 @@ void LifeHomeItems_BuildCells(void *arg0, void *arg1, void *arg2, void * __restr
     for (; i < n; i++) {
         Math_ClearVec4(pos);
         LifeItemsMenu_NextPlace(arg2, 6, k, d, pos, &a, &b);
-        SurfBuilder_AddGroupAt(*(void **)((u8 *)arg0 + 0x10E0), FILE_mylife_important_item_select, id, (s16)pos[0], (s16)pos[1]);
+        SurfBuilder_AddGroupAt(((LifeHomeItems *)arg0)->unk10E0, FILE_mylife_important_item_select, id, (s16)pos[0], (s16)pos[1]);
     }
-    LifeItemsMenu_ShowComposed(arg1, *(s32 *)((u8 *)arg0 + 0x10E0), (u8 *)arg0 + 0x10F0);
+    LifeItemsMenu_ShowComposed(arg1, *(s32 *)((u8 *)&((LifeHomeItems *)arg0)->unk10E0), ((LifeHomeItems *)arg0)->obj10F0);
 }
 
 typedef struct { s32 a, b, c; } T42F90C;
@@ -2319,7 +2417,7 @@ void LifeHomeItems_BuildCount(void *arg0, void *arg1) {
         }
         if (((s32 (*)(void *, u8))LifeHomeItems_GetNumberPlace)(arg0, i) == 0x10) {
             s32 id = Life_CountHomeItems();
-            *(s32 *)((u8 *)arg0 + 0x1D0) = id;
+            *(s32 *)((u8 *)&((LifeHomeItems *)arg0)->unk1D0) = id;
             NumberText_SetValue(*(void **)((u8 *)arg0 + off), id, 1, 0);
         } else if (((s32 (*)(void *, u8))LifeHomeItems_GetNumberPlace)(arg0, i) == 0x11) {
             NumberText_SetSymbol(*(void **)((u8 *)arg0 + off), 0xD);
@@ -2346,7 +2444,7 @@ void LifeHomeItems_SetEnabled(void *self_, s32 mode, s32 mask) {
     s32 i;
     switch (mode) {
     case 0:
-        for (i = 0; (u16)i < *(u32 *)(arg0 + 0x1d0); i++) {
+        for (i = 0; (u16)i < ((LifeHomeItems *)arg0)->unk1D0; i++) {
             if (Life_IsAtHome()) {
                 F42E7AC(arg0 + (u16)i * 0x30 + 0x1e0, 1);
             } else {
@@ -2355,7 +2453,7 @@ void LifeHomeItems_SetEnabled(void *self_, s32 mode, s32 mask) {
         }
         break;
     case 1:
-        for (j = 0; j < *(u32 *)(arg0 + 0x1d0); j++) {
+        for (j = 0; j < ((LifeHomeItems *)arg0)->unk1D0; j++) {
             i = j * 0x30;
             e = arg0 + i;
             v = LifeItem_GetFlags((void *)**(u16 **)(e + 0x200));
@@ -2419,7 +2517,7 @@ void LifeHomeItems_RefreshShades(u8 *arg0) {
 
 /* Tells how many rows of six the things of the house take. */
 u8 LifeHomeItems_CountRows(void *arg0) {
-    u32 n = M2C_FIELD(arg0, u32 *, 0x1D0);
+    u32 n = ((LifeHomeItems *)arg0)->unk1D0;
     u8 q;
     if (n <= 6) {
         return 1;
@@ -2439,7 +2537,7 @@ void Pane_SetRect(void *, void *);
 void LifeHomeItems_BuildWindow(s32 arg0, s32 arg1, f32 *__restrict arg2, f32 *__restrict arg3) {
     f32 vec[4];
     Math_SetRect(vec, arg2[0], arg2[1], arg2[0] + arg2[0] * 6.0f, 46.0f + arg3[1]);
-    Screen_AttachNode((void *)(arg0 + 0x10), (void *)arg1);
+    Screen_AttachNode((void *)((s32)((LifeHomeItems *)arg0)->obj10), (void *)arg1);
     Pane_SetRoot((void *)(arg0 + 0x10), 0);
     Pane_SetRect((void *)(arg0 + 0x10), vec);
     Pane_SetRectTransformed((void *)(arg0 + 0x10), 1);
@@ -2521,14 +2619,14 @@ void LifeHomeItems_BuildScrollBar(void *arg0, void *arg1, void *arg2) {
     Math_ClearVec4(a);
     Math_ClearVec4(b);
     LifeItemsMenu_ReadTwoPlaces(a, 2, 0x1A);
-    M2C_FIELD(arg0, void **, 0xC) = ScrollBar_Add(arg1, arg2, ((s32 (*)(void *))LifeHomeItems_CountRows)(arg0), 2, 2, (s32)(b[1] - a[1]), 0, 0, 0.125f);
-    Pane_SetRoot(fn_1_10D1C(M2C_FIELD(arg0, void **, 0xC)), 0);
-    ScrollBar_SetPos(M2C_FIELD(arg0, void **, 0xC), a[0], a[1]);
+    ((LifeHomeItems *)arg0)->unkC = ScrollBar_Add(arg1, arg2, ((s32 (*)(void *))LifeHomeItems_CountRows)(arg0), 2, 2, (s32)(b[1] - a[1]), 0, 0, 0.125f);
+    Pane_SetRoot(fn_1_10D1C(((LifeHomeItems *)arg0)->unkC), 0);
+    ScrollBar_SetPos(((LifeHomeItems *)arg0)->unkC, a[0], a[1]);
 }
 
 /* Tells whether no more things fit in the house. */
 int LifeHomeItems_IsFull(u8 *arg0) {
-    return ((u16 (*)(u8 *))LifeHomeItems_GetCapacity)(arg0) == *(s32 *)(arg0 + 0x1D0);
+    return ((u16 (*)(u8 *))LifeHomeItems_GetCapacity)(arg0) == ((s32)((LifeHomeItems *)arg0)->unk1D0);
 }
 
 void LifeItemButtons_BuildSheet(Unk42A184 *p, s32 arg1);
@@ -2546,12 +2644,12 @@ void LifeItemButtons_Build(void *arg0, s32 arg1) {
 #pragma cplusplus on
 /* Frees the pictures and the cursor of the three buttons. */
 extern "C" void LifeItemButtons_Release(u8 *arg0) {
-    if (*(Obj425D24 **)(arg0 + 0x110) != 0) {
-        delete *(Obj425D24 **)(arg0 + 0x110);
-        *(Obj425D24 **)(arg0 + 0x110) = 0;
+    if (((Obj425D24 *)((LifeItemButtons *)arg0)->unk110) != 0) {
+        delete ((Obj425D24 *)((LifeItemButtons *)arg0)->unk110);
+        *(Obj425D24 **)((u8 *)&((LifeItemButtons *)arg0)->unk110) = 0;
     }
-    if (*(Obj425D24 **)(arg0 + 0x0) != 0) {
-        delete *(Obj425D24 **)(arg0 + 0x0);
+    if (((Obj425D24 *)((LifeItemButtons *)arg0)->unk0) != 0) {
+        delete ((Obj425D24 *)((LifeItemButtons *)arg0)->unk0);
         *(Obj425D24 **)(arg0 + 0x0) = 0;
     }
 }
@@ -2582,7 +2680,7 @@ void LifeItemButtons_DrawAll(void *arg0) {
         e = &((Unk2A378 *)lbl_1_rodata_2A630)[(u8)i];
         q = (s32 *)e->unk4;
         Layout_LoadPoint(pos, q[0], q[1]);
-        SurfBuilder_AddGroup(*(void **)((u8 *)arg0 + 0x110), FILE_mylife_important_base, e->unk0);
+        SurfBuilder_AddGroup(((LifeItemButtons *)arg0)->unk110, FILE_mylife_important_base, e->unk0);
         i++;
     } while (i < 3);
 }
@@ -2591,12 +2689,12 @@ void LifeItemsMenu_AddPictureAt(s32, void *, s32, s32, s32);
 
 /* Adds the mark of the button of the screen of items. */
 void LifeItemButtons_BuildMark(u8 *arg0, s32 arg1) {
-    LifeItemsMenu_AddPictureAt(arg1, arg0 + 0x10, FILE_mylife_important_base, 0x40000500, 0x40000084);
+    LifeItemsMenu_AddPictureAt(arg1, ((LifeItemButtons *)arg0)->obj10, FILE_mylife_important_base, 0x40000500, 0x40000084);
 }
 
 /* Adds the cursor of the three buttons, on the first. */
 void LifeItemButtons_BuildCursor(u8 *arg0, s32 arg1) {
-    void *p = Pane_GetPos(arg0 + 0x10);
+    void *p = Pane_GetPos(((LifeItemButtons *)arg0)->obj10);
     *(void **)arg0 = LifeItemsMenu_NewCursor(arg1, FILE_mylife_important_base, 0x40000428, p);
     arg0[0x220] = 0;
 }
@@ -2632,42 +2730,46 @@ void *LifeItemFocus_Create(void *arg0) {
     u8 *end;
     u8 *p;
     *(u8 *)arg0 = 0;
-    LifeItemTextLink_Create((u8 *)arg0 + 0x20);
-    *(s32 *)((u8 *)arg0 + 0x38) = 4;
-    *(u16 *)((u8 *)arg0 + 0x4A) = 0;
-    Math_ClearVec4((u8 *)arg0 + 0x50);
-    Math_ClearVec4((u8 *)arg0 + 0x60);
-    p = (u8 *)arg0 + 0x80;
-    end = (u8 *)arg0 + 0xA0;
+    LifeItemTextLink_Create(((LifeItemFocus *)arg0)->obj20);
+    ((LifeItemFocus *)arg0)->unk38 = 4;
+    ((LifeItemFocus *)arg0)->unk4A = 0;
+    Math_ClearVec4(((LifeItemFocus *)arg0)->obj50);
+    Math_ClearVec4(((LifeItemFocus *)arg0)->obj60);
+    p = ((LifeItemFocus *)arg0)->obj80;
+    end = ((LifeItemFocus *)arg0)->objA0;
     do {
         Math_ClearVec4(p);
         p += 0x10;
     } while (p < end);
     Slide_Create(end);
-    *(s32 *)((u8 *)arg0 + 0x120) = 0;
+    ((LifeItemFocus *)arg0)->unk120 = 0;
     return arg0;
 }
 
+typedef struct LifeItemTextLink {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ u8 unk4;
+} LifeItemTextLink;
 /* Starts empty the link of the cursor with the text box. */
 void LifeItemTextLink_Create(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, u8 *, 4) = 0;
+    ((LifeItemTextLink *)arg0)->unk0 = 0;
+    ((LifeItemTextLink *)arg0)->unk4 = 0;
 }
 
 extern void LifeItemActions_Set(void *, u8);
 
 /* Shows the actions of the item under the cursor. */
 void LifeItemFocus_ShowActions(u8 *arg0) {
-    u8 *base = *(u8 **)(arg0 + 0x28 + *(s32 *)(arg0 + 0x38) * 4);
-    LifeItemActions_Set(*(void **)(arg0 + 0x1C), (base + *(u16 *)(arg0 + 0x44) * 0x30)[0x24]);
+    u8 *base = *(u8 **)(arg0 + 0x28 + ((LifeItemFocus *)arg0)->unk38 * 4);
+    LifeItemActions_Set(((LifeItemFocus *)arg0)->unk1C, (base + ((LifeItemFocus *)arg0)->unk44 * 0x30)[0x24]);
 }
 
 /* Tells whether the cursor is on the second of the two rows seen. */
 s32 LifeItemFocus_IsOnSecondRow(void *arg0) {
     f32 buf[4] __attribute__((aligned(16)));
-    Math_CopyPoint(buf, Pane_GetPos(*(void **)((u8 *)arg0 + 4)));
-    Vec_SubtractSelf(buf, (u8 *)arg0 + 0x90);
-    if (buf[1] == ((f32 *)((void **)((u8 *)arg0 + 0x28))[*(s32 *)((u8 *)arg0 + 0x38)])[5]) {
+    Math_CopyPoint(buf, Pane_GetPos(((LifeItemFocus *)arg0)->unk4));
+    Vec_SubtractSelf(buf, ((LifeItemFocus *)arg0)->obj90);
+    if (buf[1] == ((f32 *)((void **)((u8 *)&((LifeItemFocus *)arg0)->unk28))[((LifeItemFocus *)arg0)->unk38])[5]) {
         return 0;
     }
     return 1;
@@ -2675,8 +2777,8 @@ s32 LifeItemFocus_IsOnSecondRow(void *arg0) {
 
 /* Adds the cursor and the mark of the item being handled. */
 void LifeItemFocus_BuildCursors(void *arg0, void *arg1) {
-    *(void **)((u8 *)arg0 + 4) = LifeItemsMenu_NewCursor((s32)arg1, 0, 0, 0);
-    *(void **)((u8 *)arg0 + 0xC) = LifeItemsMenu_NewCursor((s32)arg1, 0, 0, 0);
+    ((LifeItemFocus *)arg0)->unk4 = LifeItemsMenu_NewCursor((s32)arg1, 0, 0, 0);
+    ((LifeItemFocus *)arg0)->unkC = LifeItemsMenu_NewCursor((s32)arg1, 0, 0, 0);
 }
 #pragma cplusplus on
 extern "C" void LifeItemTextLink_Init(void *, s32);
@@ -2687,26 +2789,26 @@ extern "C" void LifeItemFocus_Init(void *arg0, void *arg1, void *arg2, void *arg
     u8 *self = (u8 *)arg0;
     f32 v[2][4] __attribute__((aligned(16)));
 
-    *(s32 *)(self + 0x10) = (s32)arg1;
-    *(s32 *)(self + 0x14) = (s32)arg2;
-    *(s32 *)(self + 0x18) = (s32)arg3;
-    *(s32 *)(self + 0x1C) = (s32)arg4;
-    *(s32 *)(self + 8) = (s32)arg5;
-    LifeItemTextLink_Init(self + 0x20, arg6);
-    *(s32 *)(self + 0x28) = *(s32 *)(self + 0x10);
-    *(s32 *)(self + 0x2C) = *(s32 *)(self + 0x14);
-    *(s32 *)(self + 0x30) = *(s32 *)(self + 0x18) + 0x1E0;
-    *(s32 *)(self + 0x34) = *(s32 *)(self + 0x1C) + 0x10;
-    LifeItemsMenu_ReadPlaces(self + 0x80, 2, 5);
+    ((LifeItemFocus *)self)->unk10 = (s32)arg1;
+    ((LifeItemFocus *)self)->unk14 = (s32)arg2;
+    *(s32 *)((u8 *)&((LifeItemFocus *)self)->unk18) = (s32)arg3;
+    *(s32 *)((u8 *)&((LifeItemFocus *)self)->unk1C) = (s32)arg4;
+    *(s32 *)((u8 *)&((LifeItemFocus *)self)->unk8) = (s32)arg5;
+    LifeItemTextLink_Init(((LifeItemFocus *)self)->obj20, arg6);
+    ((LifeItemFocus *)self)->unk28 = ((LifeItemFocus *)self)->unk10;
+    ((LifeItemFocus *)self)->unk2C = ((LifeItemFocus *)self)->unk14;
+    ((LifeItemFocus *)self)->unk30 = *(s32 *)((u8 *)&((LifeItemFocus *)self)->unk18) + 0x1E0;
+    ((LifeItemFocus *)self)->unk34 = *(s32 *)((u8 *)&((LifeItemFocus *)self)->unk1C) + 0x10;
+    LifeItemsMenu_ReadPlaces(((LifeItemFocus *)self)->obj80, 2, 5);
     Math_ClearVec4(v[0]);
     Math_ClearVec4(v[1]);
     LifeItemsMenu_ReadPlaces(v, 2, 0x18);
     self[0x124] = (u8)(v[1][1] - v[0][1]);
-    *(s32 *)(self + 0x74) = (s32)LifeItem_GetPicture(1);
-    (*(Obj425D84 **)(self + 0xC))->vf10(0);
-    CursorFrame_FitPictureFromFile(*(void **)(self + 0xC), FILE_mylife_item, (s32)(*(void **)(self + 0x74)), 1);
-    CursorFrame_SetStill((void *)(*(s32 *)(self + 0xC)), 1);
-    ScrollBar_SetPosition(*(void **)(*(u8 **)(self + 0x18) + 0xC), 0, 0);
+    *(s32 *)((u8 *)&((LifeItemFocus *)self)->unk74) = (s32)LifeItem_GetPicture(1);
+    (((Obj425D84 *)((LifeItemFocus *)self)->unkC))->vf10(0);
+    CursorFrame_FitPictureFromFile(((LifeItemFocus *)self)->unkC, FILE_mylife_item, (s32)(((LifeItemFocus *)self)->unk74), 1);
+    CursorFrame_SetStill((void *)(*(s32 *)((u8 *)&((LifeItemFocus *)self)->unkC)), 1);
+    ScrollBar_SetPosition(*(void **)(((LifeItemFocus *)self)->unk18 + 0xC), 0, 0);
     LifeItemFocus_Start(self);
 }
 #pragma cplusplus reset
@@ -2718,7 +2820,7 @@ void LifeItemFocus_SetIndex(void *arg0, u16 arg1);
 /* Puts the cursor on what he wears, or on the buttons when coming from a sister screen. */
 void LifeItemFocus_Start(u8 *arg0) {
     if (LifeItemFocus_IsFromSisterScreen() == 0) {
-        CursorFrame_FitPictureFromFile(*(void **)(arg0 + 4), FILE_mylife_item, (s32)(*(void **)(arg0 + 0x74)), 1);
+        CursorFrame_FitPictureFromFile(((LifeItemFocus *)arg0)->unk4, FILE_mylife_item, (s32)(((LifeItemFocus *)arg0)->unk74), 1);
         LifeItemFocus_SetZone(arg0, 0);
         LifeItemFocus_SetIndex(arg0, 0);
         LifeItemFocus_GoToZone(arg0, 5);
@@ -2749,40 +2851,40 @@ extern "C" void LifeItemFocus_GoToZone(void *self_, s32 state_) {
     state = state_;
     s32 cur;
     flag = 0;
-    cur = *(s32 *)(self + 0x38);
+    cur = ((LifeItemFocus *)self)->unk38;
     if (cur == 4) {
-        CursorFrame_FitPictureFromFile(*(void **)(self + 4), FILE_mylife_item, (s32)(*(void **)(self + 0x74)), 1);
+        CursorFrame_FitPictureFromFile(((LifeItemFocus *)self)->unk4, FILE_mylife_item, (s32)(((LifeItemFocus *)self)->unk74), 1);
     } else if (state == 3) {
         if ((u32)cur <= 2) {
             flag = 1;
-            *(u16 *)(self + 0x48) = *(u16 *)(self + 0x44);
+            ((LifeItemFocus *)self)->unk48 = ((LifeItemFocus *)self)->unk44;
         }
     } else if (state == 5 || state == 2) {
-        *(u16 *)(self + 0x48) = *(u16 *)(self + 0x44);
+        ((LifeItemFocus *)self)->unk48 = ((LifeItemFocus *)self)->unk44;
     } else if (state == 6) {
         if (cur == 3) {
-            CursorFrame_FitPictureFromFile(*(void **)(self + 4), FILE_mylife_item, (s32)(*(void **)(self + 0x74)), 1);
+            CursorFrame_FitPictureFromFile(((LifeItemFocus *)self)->unk4, FILE_mylife_item, (s32)(((LifeItemFocus *)self)->unk74), 1);
         } else if (cur == 2) {
-            if (*(s32 *)(*(u8 **)(self + 0x18) + 0x1d0) != 0) {
-                ((void (*)(void *, void *, void *))LifeItemFocus_KeepHomePlace)(self, self + 0x4a, self + 0x60);
+            if (*(s32 *)(((LifeItemFocus *)self)->unk18 + 0x1d0) != 0) {
+                ((void (*)(void *, void *, void *))LifeItemFocus_KeepHomePlace)(self, (u8 *)&((LifeItemFocus *)self)->unk4A, ((LifeItemFocus *)self)->obj60);
             }
         }
     }
-    cur = *(s32 *)(self + 0x38);
+    cur = ((LifeItemFocus *)self)->unk38;
     if ((cur == 2 && state == 5) || (cur == 2 && state == 3)) {
-        Math_CopyVec4_F118(self + 0x50, Pane_GetPos(*(void **)(self + 4)));
+        Math_CopyVec4_F118(((LifeItemFocus *)self)->obj50, Pane_GetPos(((LifeItemFocus *)self)->unk4));
     }
     pos = 0;
     if (state == 6) {
-        if (((s32 (*)(void *))Node_IsVisible)(*(void **)(self + 0xc))) {
-            (*(V430808 **)(self + 0xc))->vf10(0);
+        if (((s32 (*)(void *))Node_IsVisible)(((LifeItemFocus *)self)->unkC)) {
+            (((V430808 *)((LifeItemFocus *)self)->unkC))->vf10(0);
         }
-        v = *(const s32 *)(self + 0x3c);
-        LifeItemFocus_SetZone(self, *(s32 *)(self + 0x3c));
-        LifeItemFocus_SetIndex(self, *(u16 *)(self + 0x48));
-        if (v == 2) pos = self + 0x50;
+        v = *(const s32 *)((u8 *)&((LifeItemFocus *)self)->unk3C);
+        LifeItemFocus_SetZone(self, ((LifeItemFocus *)self)->unk3C);
+        LifeItemFocus_SetIndex(self, ((LifeItemFocus *)self)->unk48);
+        if (v == 2) pos = ((LifeItemFocus *)self)->obj50;
     } else if (state == 3) {
-        v = ((s32 (*)(u8 *))LifeItemActions_FindFirst)(*(u8 **)(self + 0x1c));
+        v = ((s32 (*)(u8 *))LifeItemActions_FindFirst)(((u8 *)((LifeItemFocus *)self)->unk1C));
         LifeItemFocus_SetZone(self, state);
         LifeItemFocus_SetIndex(self, (u8)v);
     } else {
@@ -2796,15 +2898,15 @@ extern "C" void LifeItemFocus_GoToZone(void *self_, s32 state_) {
 
 /* Changes the part that has the cursor and remembers the last one. */
 void LifeItemFocus_SetZone(u8 *arg0, s32 arg1) {
-    *(s32 *)(arg0 + 0x3C) = *(s32 *)(arg0 + 0x38);
-    *(s32 *)(arg0 + 0x38) = arg1;
+    ((LifeItemFocus *)arg0)->unk3C = ((LifeItemFocus *)arg0)->unk38;
+    ((LifeItemFocus *)arg0)->unk38 = arg1;
 }
 
 #pragma dont_inline on
 /* Changes the place that has the cursor and remembers the last one. */
 void LifeItemFocus_SetIndex(void *arg0, u16 arg1) {
-    *(u16 *)((u8 *)arg0 + 0x46) = *(u16 *)((u8 *)arg0 + 0x44);
-    *(u16 *)((u8 *)arg0 + 0x44) = arg1;
+    ((LifeItemFocus *)arg0)->unk46 = ((LifeItemFocus *)arg0)->unk44;
+    ((LifeItemFocus *)arg0)->unk44 = arg1;
 }
 #pragma cplusplus on
 extern "C" void LifeItemTextLink_Show(void *, u8);
@@ -2813,23 +2915,23 @@ extern "C" u8 LifeItemTextLink_IsShown(void *);
 /* Shows the cursor of the present part and stops the others. */
 extern "C" void LifeItemFocus_Refresh(void *arg0, s32 arg1, s32 arg2) {
     u8 *self = (u8 *)arg0;
-    if (*(s32 *)(self + 0x38) == 5) {
-        (*(Obj425D84 **)(self + 4))->vf10(0);
-        ((Obj425D84 *)(*(u8 **)(self + 8) + 0x10))->vf10(0);
-        CursorFrame_SetStill((void *)(**(s32 **)(self + 8)), 0);
-        LifeItemActions_ShowDefault(*(void **)(self + 0x1C));
-        LifeItemActions_Refresh(*(void **)(self + 0x1C));
-        LifeItemTextLink_Show(self + 0x20, 0);
+    if (((LifeItemFocus *)self)->unk38 == 5) {
+        (((Obj425D84 *)((LifeItemFocus *)self)->unk4))->vf10(0);
+        ((Obj425D84 *)(((u8 *)((LifeItemFocus *)self)->unk8) + 0x10))->vf10(0);
+        CursorFrame_SetStill((void *)(*((LifeItemFocus *)self)->unk8), 0);
+        LifeItemActions_ShowDefault(((LifeItemFocus *)self)->unk1C);
+        LifeItemActions_Refresh(((LifeItemFocus *)self)->unk1C);
+        LifeItemTextLink_Show(((LifeItemFocus *)self)->obj20, 0);
     } else {
-        if (((s32 (*)(void *))LifeItemTextLink_IsShown)(self + 0x20) == 0) {
+        if (((s32 (*)(void *))LifeItemTextLink_IsShown)(((LifeItemFocus *)self)->obj20) == 0) {
             LifeItemTextLink_Show(self + 0x20, 1);
         }
-        if (CursorFrame_IsBlinking((u8 *)(**(s32 **)(self + 8))) != 0) {
-            CursorFrame_SetStill((void *)(**(s32 **)(self + 8)), 1);
-            ((Obj425D84 *)(*(u8 **)(self + 8) + 0x10))->vf10(1);
+        if (CursorFrame_IsBlinking((u8 *)(*((LifeItemFocus *)self)->unk8)) != 0) {
+            CursorFrame_SetStill((void *)(*((LifeItemFocus *)self)->unk8), 1);
+            ((Obj425D84 *)(((u8 *)((LifeItemFocus *)self)->unk8) + 0x10))->vf10(1);
         }
-        if (((s32 (*)(void *))Node_IsVisible)(*(void **)(self + 4)) == 0) {
-            (*(Obj425D84 **)(self + 4))->vf10(1);
+        if (((s32 (*)(void *))Node_IsVisible)(((LifeItemFocus *)self)->unk4) == 0) {
+            (((Obj425D84 *)((LifeItemFocus *)self)->unk4))->vf10(1);
         }
         LifeItemFocus_PlaceCursor(arg0, arg1, (void *)arg2);
     }
@@ -2849,30 +2951,30 @@ void LifeItemFocus_PlaceCursor(void *arg0, s32 arg1, void *arg2)
     if (arg2 != 0) {
         Math_CopyVec4_F118(pos, arg2);
     } else {
-        Math_CopyVec4_F118(pos, ((u8 **)(self + 0x28))[*(s32 *)(self + 0x38)] + *(u16 *)(self + 0x44) * 0x30 + 0x10);
+        Math_CopyVec4_F118(pos, ((u8 **)((u8 *)&((LifeItemFocus *)self)->unk28))[((LifeItemFocus *)self)->unk38] + ((LifeItemFocus *)self)->unk44 * 0x30 + 0x10);
     }
-    if (*(s32 *)(self + 0x38) == 3) {
+    if (((LifeItemFocus *)self)->unk38 == 3) {
         if (arg1 != 0) {
             id = FILE_mylife_important_item_action;
         }
         if (arg2 == 0) {
-            Vec_AddSelf(pos, self + 0x80);
+            Vec_AddSelf(pos, ((LifeItemFocus *)self)->obj80);
         }
     } else {
         if (arg1 != 0) {
             id = FILE_mylife_item;
         }
         if (arg2 == 0) {
-            Vec_AddSelf(pos, self + 0x90);
+            Vec_AddSelf(pos, ((LifeItemFocus *)self)->obj90);
         }
     }
     value = 0;
     if (arg1 != 0) {
-        value = *(s32 *)(((u8 **)(self + 0x28))[*(s32 *)(self + 0x38)] + *(u16 *)(self + 0x44) * 0x30);
+        value = *(s32 *)(((u8 **)((u8 *)&((LifeItemFocus *)self)->unk28))[((LifeItemFocus *)self)->unk38] + ((LifeItemFocus *)self)->unk44 * 0x30);
     }
-    LifeItemsMenu_FitCursor(*(void **)(self + 4), pos, id, value);
-    if (*(s32 *)(self + 0x38) != 3) {
-        if (*(s32 *)(self + 0x38) != 2 && Life_IsAtHome() != 0) {
+    LifeItemsMenu_FitCursor(((LifeItemFocus *)self)->unk4, pos, id, value);
+    if (((LifeItemFocus *)self)->unk38 != 3) {
+        if (((LifeItemFocus *)self)->unk38 != 2 && Life_IsAtHome() != 0) {
             LifeItemFocus_UpdateFillHint(self);
         }
         LifeItemFocus_ShowActions(self);
@@ -2942,7 +3044,7 @@ s32 LifeItemFocus_CalcSideMove(u8 *self, s32 dir) {
     u16 start = 0;
     u16 pos;
     s32 ret = 3;
-    if (*(s32 *)(self + 0x38) == 0) {
+    if (((LifeItemFocus *)self)->unk38 == 0) {
         if (self[0] & 0x20) {
             u32 k = (u8)((u16(*)(void *))LifeItemFocus_GetIndex)(self);
             if ((Input_IsRightPressed(0) && k == 4) || (Input_IsLeftPressed(0) && k == 3)) {
@@ -2950,10 +3052,10 @@ s32 LifeItemFocus_CalcSideMove(u8 *self, s32 dir) {
             }
         }
         count = 5;
-    } else if (*(s32 *)(self + 0x38) == 1) {
+    } else if (((LifeItemFocus *)self)->unk38 == 1) {
         count = 4;
     } else {
-        u16 n = *(s32 *)(*(u8 **)(self + 0x18) + 0x1d0);
+        u16 n = *(s32 *)(((LifeItemFocus *)self)->unk18 + 0x1d0);
         if ((s32)n < 6) {
             start = 0;
             count = n;
@@ -2961,8 +3063,8 @@ s32 LifeItemFocus_CalcSideMove(u8 *self, s32 dir) {
                 return 0;
             }
         } else {
-            if (*(u16 *)(self + 0x44) / 6 != n / 6) {
-                int x = *(u16 *)(self + 0x44) + 1;
+            if (((LifeItemFocus *)self)->unk44 / 6 != n / 6) {
+                int x = ((LifeItemFocus *)self)->unk44 + 1;
                 u8 m = x % 6;
                 count = x + (m ? 6 - m : 0);
                 start = count - 6;
@@ -2978,7 +3080,7 @@ s32 LifeItemFocus_CalcSideMove(u8 *self, s32 dir) {
             }
         }
     }
-    pos = *(u16 *)(self + 0x44);
+    pos = ((LifeItemFocus *)self)->unk44;
     if (dir == 2 || Input_IsLeftPressed(0)) {
         if (pos == start) {
             pos = count - 1;
@@ -2992,7 +3094,7 @@ s32 LifeItemFocus_CalcSideMove(u8 *self, s32 dir) {
         }
     }
     LifeItemFocus_SetIndex(self, pos);
-    if (*(s32 *)(self + 0x38) == 2) {
+    if (((LifeItemFocus *)self)->unk38 == 2) {
         ret = 2;
         LifeItemFocus_PlaceOnRow(self, LifeItemFocus_IsOnSecondRow(self));
     }
@@ -3009,11 +3111,11 @@ void LifeItemFocus_PlaceOnRow(void *self, s32 arg1) {
         k = 6;
     }
     Math_ClearVec4(a);
-    base = *(u8 **)(arg0 + 0x28 + *(s32 *)(arg0 + 0x38) * 4);
-    a[0] = *(f32 *)(base + *(u16 *)(arg0 + 0x44) * 0x30 + 0x10);
+    base = *(u8 **)(arg0 + 0x28 + ((LifeItemFocus *)arg0)->unk38 * 4);
+    a[0] = *(f32 *)(base + ((LifeItemFocus *)arg0)->unk44 * 0x30 + 0x10);
     a[1] = *(f32 *)(base + k * 0x30 + 0x14);
-    Vec_AddSelf(a, arg0 + 0x90);
-    LifeItemsMenu_FitCursor(*(void **)(arg0 + 4), a, 0, 0);
+    Vec_AddSelf(a, ((LifeItemFocus *)arg0)->obj90);
+    LifeItemsMenu_FitCursor(((LifeItemFocus *)arg0)->unk4, a, 0, 0);
     LifeItemFocus_ShowActions(arg0);
 }
 s32 LifeItemFocus_IsOnSecondRow(void *arg0);
@@ -3032,50 +3134,50 @@ s32 LifeItemFocus_CalcVerticalMove(u8 *self, s32 a1_431140)
 {
     s32 ret = 3;
 
-    if (Input_IsUpPressed(0) != 0 && *(s32 *)(self + 0x38) == 0) return 1;
-    if (Input_IsDownPressed(0) != 0 && *(s32 *)(self + 0x38) == 0) {
+    if (Input_IsUpPressed(0) != 0 && ((LifeItemFocus *)self)->unk38 == 0) return 1;
+    if (Input_IsDownPressed(0) != 0 && ((LifeItemFocus *)self)->unk38 == 0) {
         if (self[0] & 0x20) return 1;
-        if (*(u16 *)(self + 0x44) > 3) LifeItemFocus_SetIndex(self, 3);
-        LifeItemFocus_SetZone(self, *(s32 *)(self + 0x38) + 1);
-    } else if (Input_IsUpPressed(0) != 0 && *(s32 *)(self + 0x38) == 1) {
+        if (((LifeItemFocus *)self)->unk44 > 3) LifeItemFocus_SetIndex(self, 3);
+        LifeItemFocus_SetZone(self, ((LifeItemFocus *)self)->unk38 + 1);
+    } else if (Input_IsUpPressed(0) != 0 && ((LifeItemFocus *)self)->unk38 == 1) {
         if (self[0] & 0x10) return 1;
-        if (*(u16 *)(self + 0x44) + 1 > 5) LifeItemFocus_SetIndex(self, 4);
-        LifeItemFocus_SetZone(self, *(s32 *)(self + 0x38) - 1);
-    } else if (Input_IsDownPressed(0) != 0 && *(s32 *)(self + 0x38) == 1) {
-        u32 n = *(u32 *)(*(u8 **)(self + 0x18) + 0x1D0);
+        if (((LifeItemFocus *)self)->unk44 + 1 > 5) LifeItemFocus_SetIndex(self, 4);
+        LifeItemFocus_SetZone(self, ((LifeItemFocus *)self)->unk38 - 1);
+    } else if (Input_IsDownPressed(0) != 0 && ((LifeItemFocus *)self)->unk38 == 1) {
+        u32 n = *(u32 *)(((LifeItemFocus *)self)->unk18 + 0x1D0);
         if (n == 0 || (self[0] & 0x10)) return 1;
-        if (n < 6 && *(u16 *)(self + 0x44) + 1 > n) {
+        if (n < 6 && ((LifeItemFocus *)self)->unk44 + 1 > n) {
             LifeItemFocus_SetIndex(self, n - 1);
-        } else if (*(u16 *)(self + 0x4A) != 0) {
-            LifeItemFocus_ReturnToHomePlace(self, *(u16 *)(self + 0x44));
+        } else if (((LifeItemFocus *)self)->unk4A != 0) {
+            LifeItemFocus_ReturnToHomePlace(self, ((LifeItemFocus *)self)->unk44);
             return 2;
         }
-        LifeItemFocus_SetZone(self, *(s32 *)(self + 0x38) + 1);
-    } else if (a1_431140 == 1 || (Input_IsUpPressed(0) != 0 && *(s32 *)(self + 0x38) == 2)) {
+        LifeItemFocus_SetZone(self, ((LifeItemFocus *)self)->unk38 + 1);
+    } else if (a1_431140 == 1 || (Input_IsUpPressed(0) != 0 && ((LifeItemFocus *)self)->unk38 == 2)) {
         if (LifeItemFocus_GetRow(self) == 1) {
             if (self[0] & 4) return 1;
-            LifeItemFocus_SetZone(self, *(s32 *)(self + 0x38) - 1);
-            if (*(u16 *)(self + 0x44) > 3) LifeItemFocus_SetIndex(self, 3);
+            LifeItemFocus_SetZone(self, ((LifeItemFocus *)self)->unk38 - 1);
+            if (((LifeItemFocus *)self)->unk44 > 3) LifeItemFocus_SetIndex(self, 3);
             return 3;
         }
         if (LifeItemFocus_IsOnSecondRow(self) == 0) {
             LifeItemFocus_SlideUp(self, 0);
             return 2;
         }
-        LifeItemFocus_SetIndex(self, *(u16 *)(self + 0x44) - 6);
+        LifeItemFocus_SetIndex(self, ((LifeItemFocus *)self)->unk44 - 6);
         LifeItemFocus_PlaceOnRow(self, 0);
         return 2;
-    } else if (Input_IsDownPressed(0) != 0 && *(s32 *)(self + 0x38) == 2) {
-        if (*(u32 *)(*(u8 **)(self + 0x18) + 0x1D0) <= 6) return 1;
+    } else if (Input_IsDownPressed(0) != 0 && ((LifeItemFocus *)self)->unk38 == 2) {
+        if (*(u32 *)(((LifeItemFocus *)self)->unk18 + 0x1D0) <= 6) return 1;
         if (LifeItemFocus_IsOnSecondRow(self) == 0) {
-            u32 n = *(u32 *)(*(u8 **)(self + 0x18) + 0x1D0);
-            if (*(u16 *)(self + 0x44) + 6 >= n) LifeItemFocus_SetIndex(self, n - 1);
-            else LifeItemFocus_SetIndex(self, *(u16 *)(self + 0x44) + 6);
+            u32 n = *(u32 *)(((LifeItemFocus *)self)->unk18 + 0x1D0);
+            if (((LifeItemFocus *)self)->unk44 + 6 >= n) LifeItemFocus_SetIndex(self, n - 1);
+            else LifeItemFocus_SetIndex(self, ((LifeItemFocus *)self)->unk44 + 6);
             LifeItemFocus_PlaceOnRow(self, 1);
             return 2;
         } else {
-            if (LifeItemFocus_GetRow(self) == LifeHomeItems_CountRows(*(void **)(self + 0x18))) {
-                if (LifeHomeItems_CountRows(*(void **)(self + 0x18)) == 2) return 0;
+            if (LifeItemFocus_GetRow(self) == LifeHomeItems_CountRows(((void *)((LifeItemFocus *)self)->unk18))) {
+                if (LifeHomeItems_CountRows(((void *)((LifeItemFocus *)self)->unk18)) == 2) return 0;
                 LifeItemFocus_SlideUp(self, 1);
                 self[0] |= 8;
                 return 4;
@@ -3087,12 +3189,12 @@ s32 LifeItemFocus_CalcVerticalMove(u8 *self, s32 a1_431140)
             }
             return 2;
         }
-    } else if (Input_IsUpPressed(0) != 0 && *(s32 *)(self + 0x38) == 3) {
-        s32 v = ((s32 (*)(u8 *, u32))LifeItemActions_FindAbove)(*(u8 **)(self + 0x1C), (u8)*(u16 *)(self + 0x44));
+    } else if (Input_IsUpPressed(0) != 0 && ((LifeItemFocus *)self)->unk38 == 3) {
+        s32 v = ((s32 (*)(u8 *, u32))LifeItemActions_FindAbove)(((u8 *)((LifeItemFocus *)self)->unk1C), (u8)((LifeItemFocus *)self)->unk44);
         if ((u8)v == LifeItemFocus_GetIndex(self)) ret = 1;
         else LifeItemFocus_SetIndex(self, (u8)v);
-    } else if (Input_IsDownPressed(0) != 0 && *(s32 *)(self + 0x38) == 3) {
-        s32 v = ((s32 (*)(u8 *, u32))LifeItemActions_FindBelow)(*(u8 **)(self + 0x1C), (u8)*(u16 *)(self + 0x44));
+    } else if (Input_IsDownPressed(0) != 0 && ((LifeItemFocus *)self)->unk38 == 3) {
+        s32 v = ((s32 (*)(u8 *, u32))LifeItemActions_FindBelow)(((u8 *)((LifeItemFocus *)self)->unk1C), (u8)((LifeItemFocus *)self)->unk44);
         if ((u8)v == LifeItemFocus_GetIndex(self)) ret = 1;
         else LifeItemFocus_SetIndex(self, (u8)v);
     }
@@ -3101,21 +3203,21 @@ s32 LifeItemFocus_CalcVerticalMove(u8 *self, s32 a1_431140)
 
 /* Tells in which row of the house the cursor is. */
 u16 LifeItemFocus_GetRow(u8 *arg0) {
-    u16 q = *(u16 *)(arg0 + 0x44) / 6;
+    u16 q = ((LifeItemFocus *)arg0)->unk44 / 6;
     return q + 1;
 }
 
 /* Passes the cursor to the row below in the house. */
 u16 LifeItemFocus_GoRowDown(u8 *arg0) {
-    s32 a = LifeHomeItems_CountRows(*(void **)(arg0 + 0x18));
+    s32 a = LifeHomeItems_CountRows(((void *)((LifeItemFocus *)arg0)->unk18));
     u16 n;
     u16 b = LifeItemFocus_GetRow(arg0);
     if (b == a) {
         return 0;
     }
-    n = *(u16 *)(arg0 + 0x44) + 6;
-    if (n >= *(u32 *)(*(u8 **)(arg0 + 0x18) + 0x1D0)) {
-        n = *(u32 *)(*(u8 **)(arg0 + 0x18) + 0x1D0) - 1;
+    n = ((LifeItemFocus *)arg0)->unk44 + 6;
+    if (n >= *(u32 *)(((LifeItemFocus *)arg0)->unk18 + 0x1D0)) {
+        n = *(u32 *)(((LifeItemFocus *)arg0)->unk18 + 0x1D0) - 1;
         arg0[0] |= 2;
     }
     LifeItemFocus_SetIndex(arg0, n);
@@ -3130,11 +3232,11 @@ u16 LifeItemFocus_GoRowUp(u8 *arg0, int arg1) {
     if (arg1 == 1) {
         x = LifeItemFocus_GetRow(arg0) - 1;
     }
-    if (*(u16 *)(arg0 + 0x44) + 1 <= 6) {
-        return LifeHomeItems_CountRows(*(void **)(arg0 + 0x18));
+    if (((LifeItemFocus *)arg0)->unk44 + 1 <= 6) {
+        return LifeHomeItems_CountRows(((void *)((LifeItemFocus *)arg0)->unk18));
     }
     m = x * 6;
-    v = *(u16 *)(arg0 + 0x44) - m;
+    v = ((LifeItemFocus *)arg0)->unk44 - m;
     LifeItemFocus_SetIndex(arg0, v);
     return v / m;
 }
@@ -3147,12 +3249,12 @@ extern "C" void LifeItemFocus_SlideUp(u8 *arg0, int arg1) {
     if (arg1 == 1) {
         x = LifeItemFocus_GetRow(arg0) - 2;
     }
-    ((VSub431808 *)(arg0 + 0xA0))->vf28();
+    ((VSub431808 *)(((LifeItemFocus *)arg0)->objA0))->vf28();
     ((VSub431808 *)(arg0 + 0xA0))->vf10(8, 0.0f, (s32)(arg0[0x124] * x));
-    ((VSub431808 *)(arg0 + 0xA0))->vf18(*(s32 *)(arg0 + 0x18) + 0xF0);
+    ((VSub431808 *)(arg0 + 0xA0))->vf18(*(s32 *)((u8 *)&((LifeItemFocus *)arg0)->unk18) + 0xF0);
     n = LifeItemFocus_GoRowUp(arg0, arg1);
-    if (n != LifeHomeItems_CountRows(*(void **)(arg0 + 0x18))) {
-        ScrollBar_SetPosition(*(void **)(*(u8 **)(arg0 + 0x18) + 0xC), n, 0);
+    if (n != LifeHomeItems_CountRows(((void *)((LifeItemFocus *)arg0)->unk18))) {
+        ScrollBar_SetPosition(*(void **)(((LifeItemFocus *)arg0)->unk18 + 0xC), n, 0);
         arg0[0] |= 1;
     }
 }
@@ -3160,12 +3262,12 @@ extern "C" void LifeItemFocus_SlideUp(u8 *arg0, int arg1) {
 /* Slides the things of the house one row down. */
 extern "C" void LifeItemFocus_SlideDown(u8 *arg0) {
     u16 n;
-    ((VSub431808 *)(arg0 + 0xA0))->vf28();
+    ((VSub431808 *)(((LifeItemFocus *)arg0)->objA0))->vf28();
     ((VSub431808 *)(arg0 + 0xA0))->vf10(8, 0.0f, -(s32)arg0[0x124]);
-    ((VSub431808 *)(arg0 + 0xA0))->vf18(*(s32 *)(arg0 + 0x18) + 0xF0);
+    ((VSub431808 *)(arg0 + 0xA0))->vf18(*(s32 *)((u8 *)&((LifeItemFocus *)arg0)->unk18) + 0xF0);
     n = LifeItemFocus_GoRowDown(arg0);
     if (n != 0) {
-        ScrollBar_SetPosition(*(void **)(*(u8 **)(arg0 + 0x18) + 0xC), n, 0);
+        ScrollBar_SetPosition(*(void **)(((LifeItemFocus *)arg0)->unk18 + 0xC), n, 0);
         arg0[0] |= 1;
     }
 }
@@ -3176,19 +3278,19 @@ void LifeItemFocus_MarkChosen(u8 *arg0, void *arg1);
 #pragma cplusplus on
 /* Runs one frame of the slide of the things of the house. */
 extern "C" void LifeItemFocus_UpdateSlide(u8 *arg0) {
-    ((Obj427380 *)(arg0 + 0xA0))->vf1C();
+    ((Obj427380 *)(((LifeItemFocus *)arg0)->objA0))->vf1C();
 }
 #pragma cplusplus reset
 
 /* Tells whether the place under the cursor is empty. */
 void LifeItemFocus_IsSlotEmpty(u8 *arg0) {
-    u8 *base = *(u8 **)(arg0 + 0x28 + *(s32 *)(arg0 + 0x38) * 4);
-    LifeItemSlot_IsEmpty((s32 *)(base + *(u16 *)(arg0 + 0x44) * 0x30));
+    u8 *base = *(u8 **)(arg0 + 0x28 + ((LifeItemFocus *)arg0)->unk38 * 4);
+    LifeItemSlot_IsEmpty((s32 *)(base + ((LifeItemFocus *)arg0)->unk44 * 0x30));
 }
 
 /* Marks the chosen item and takes the cursor to the actions. */
 void LifeItemFocus_GoToActions(void *arg0) {
-    LifeItemFocus_MarkChosen(arg0, Pane_GetPos(*(void **)((u8 *)arg0 + 4)));
+    LifeItemFocus_MarkChosen(arg0, Pane_GetPos(((LifeItemFocus *)arg0)->unk4));
     LifeItemFocus_GoToZone(arg0, 3);
 }
 
@@ -3199,21 +3301,21 @@ extern void LifeItemFocus_ReturnToHomePlace(void *, s32);
 /* Marks the empty place and takes the cursor to the things of the house that fit there. */
 void LifeItemFocus_GoToHomeToFill(u8 *arg0) {
     s32 v = 0;
-    if (*(s32 *)(arg0 + 0x38) == 0) {
-        v = *(s32 *)(*(u8 **)(arg0 + 0x10) + *(u16 *)(arg0 + 0x44) * 4 + 0xF0);
+    if (((LifeItemFocus *)arg0)->unk38 == 0) {
+        v = *(s32 *)(*(u8 **)((u8 *)&((LifeItemFocus *)arg0)->unk10) + ((LifeItemFocus *)arg0)->unk44 * 4 + 0xF0);
     }
     {
-        LifeHomeItems_SetEnabled(*(void **)(arg0 + 0x18), 1, v);
-        LifeHomeItems_RefreshShades(*(void **)(arg0 + 0x18));
-        LifeHomeItems_CalcActions(*(void **)(arg0 + 0x18), 1, v);
-        LifeItemFocus_MarkChosen(arg0, Pane_GetPos(*(void **)(arg0 + 4)));
-        if (*(u16 *)(arg0 + 0x4A) == 0) {
+        LifeHomeItems_SetEnabled(((void *)((LifeItemFocus *)arg0)->unk18), 1, v);
+        LifeHomeItems_RefreshShades(((void *)((LifeItemFocus *)arg0)->unk18));
+        LifeHomeItems_CalcActions(((void *)((LifeItemFocus *)arg0)->unk18), 1, v);
+        LifeItemFocus_MarkChosen(arg0, Pane_GetPos(((LifeItemFocus *)arg0)->unk4));
+        if (((LifeItemFocus *)arg0)->unk4A == 0) {
             LifeItemFocus_GoToZone(arg0, 2);
         } else {
             LifeItemFocus_ReturnToHomePlace(arg0, 0);
         }
         LifeItemFocus_ShowActions(arg0);
-        LifeItemActions_Refresh(*(void **)(arg0 + 0x1C));
+        LifeItemActions_Refresh(((LifeItemFocus *)arg0)->unk1C);
     }
 }
 #pragma opt_common_subs reset
@@ -3221,29 +3323,29 @@ void LifeItemFocus_GoToHomeToFill(u8 *arg0) {
 #pragma cplusplus on
 /* Leaves a mark on the chosen item while it is handled. */
 extern "C" void LifeItemFocus_MarkChosen(u8 *arg0, void *arg1) {
-    *(s32 *)(arg0 + 0x40) = *(s32 *)(arg0 + 0x38);
-    *(u16 *)(arg0 + 0x70) = *(u16 *)(arg0 + 0x44);
-    (*(Obj425D84 **)(arg0 + 0xC))->vf10(1);
-    Pane_SetPos(*(void **)(arg0 + 0xC), arg1);
+    ((LifeItemFocus *)arg0)->unk40 = ((LifeItemFocus *)arg0)->unk38;
+    ((LifeItemFocus *)arg0)->unk70 = ((LifeItemFocus *)arg0)->unk44;
+    (((Obj425D84 *)((LifeItemFocus *)arg0)->unkC))->vf10(1);
+    Pane_SetPos(((LifeItemFocus *)arg0)->unkC, arg1);
 }
 #pragma cplusplus reset
 u16 LifeItemFocus_GetAction(void *);
 
 /* Tells which action is chosen. */
 u16 LifeItemFocus_GetAction(void *arg0) {
-    return M2C_FIELD(arg0, u16 *, 0x44);
+    return ((LifeItemFocus *)arg0)->unk44;
 }
 
 /* Gives the place under the cursor. */
 void *LifeItemFocus_GetSlot(void *arg0) {
     u8 *p = (u8 *)arg0;
-    return *(u8 **)(p + 0x28 + *(s32 *)(p + 0x38) * 4) + *(u16 *)(p + 0x44) * 0x30;
+    return *(u8 **)(p + 0x28 + ((LifeItemFocus *)p)->unk38 * 4) + ((LifeItemFocus *)p)->unk44 * 0x30;
 }
 
 /* Gives the place of the item being handled. */
 void *LifeItemFocus_GetChosenSlot(void *arg0) {
     u8 *p = (u8 *)arg0;
-    return *(u8 **)(p + 0x28 + *(s32 *)(p + 0x40) * 4) + *(u16 *)(p + 0x70) * 0x30;
+    return *(u8 **)(p + 0x28 + ((LifeItemFocus *)p)->unk40 * 4) + ((LifeItemFocus *)p)->unk70 * 0x30;
 }
 
 /* Moves the cursor when the thing under it is gone. */
@@ -3251,11 +3353,11 @@ void LifeItemFocus_FixAfterRemoval(void * obj_) {
     void LifeItemFocus_MoveVertically(void *arg0, s32 arg1);
     void LifeItemFocus_MoveSideways(void *arg0, s32 arg1);
     u8 * obj = (u8 *)obj_;
-    s32 n = (u16)*(s32 *)(*(u8 **)(obj + 0x18) + 0x1D0);
-    if (*(s32 *)(obj + 0x38) == 2) {
-        if (n == 0 || *(u16 *)(obj + 0x44) >= (u32)n || n % 6 == 0) {
-            if (*(u16 *)(obj + 0x44) == (u32)n) {
-                if (*(u16 *)(obj + 0x44) % 6 == 0) {
+    s32 n = (u16)*(s32 *)(((LifeItemFocus *)obj)->unk18 + 0x1D0);
+    if (((LifeItemFocus *)obj)->unk38 == 2) {
+        if (n == 0 || ((LifeItemFocus *)obj)->unk44 >= (u32)n || n % 6 == 0) {
+            if (((LifeItemFocus *)obj)->unk44 == (u32)n) {
+                if (((LifeItemFocus *)obj)->unk44 % 6 == 0) {
                     if (LifeItemFocus_GetRow(obj) <= 2) {
                         LifeItemFocus_MoveVertically(obj, 1);
                     } else {
@@ -3265,7 +3367,7 @@ void LifeItemFocus_FixAfterRemoval(void * obj_) {
                     LifeItemFocus_MoveSideways(obj, 2);
                 }
             } else if (LifeItemFocus_IsOnSecondRow(obj) == 0) {
-                if (n - *(u16 *)(obj + 0x44) <= 6 && n % 6 == 0) {
+                if (n - ((LifeItemFocus *)obj)->unk44 <= 6 && n % 6 == 0) {
                     LifeItemFocus_SlideUp(obj, 0);
                 }
             }
@@ -3306,19 +3408,19 @@ void LifeItemFocus_MoveVertically(void *arg0, s32 arg1) {
 /* Gives the number of the place under the cursor among what he wears and carries. */
 u16 LifeItemFocus_GetEquipIndex(void *arg0) {
     s32 add = 0;
-    if (*(s32 *)((char *)arg0 + 0x38) == 1) {
+    if (((LifeItemFocus *)arg0)->unk38 == 1) {
         add = 5;
     }
-    return add + *(u16 *)((char *)arg0 + 0x44);
+    return add + ((LifeItemFocus *)arg0)->unk44;
 }
 
 /* Gives the number of the place being handled among what he wears and carries. */
 u16 LifeItemFocus_GetChosenEquipIndex(void *arg0) {
     s32 add = 0;
-    if (*(s32 *)((char *)arg0 + 0x40) == 1) {
+    if (((LifeItemFocus *)arg0)->unk40 == 1) {
         add = 5;
     }
-    return add + *(u16 *)((char *)arg0 + 0x70);
+    return add + ((LifeItemFocus *)arg0)->unk70;
 }
 #pragma cplusplus on
 typedef struct { f32 x, y, z, w; } __attribute__((aligned(16))) V431D3C;
@@ -3330,21 +3432,21 @@ extern "C" void LifeItemsMenu_ReadPlaces(void *, s32, s32);
 extern "C" void LifeItemFocus_KeepHomePlace(u8 *self, u16 *out, void *pos) {
     V431D3C b, a, v;
     u16 idx;
-    Math_CopyPoint(&v, Pane_GetPos(*(void **)(self + 4)));
+    Math_CopyPoint(&v, Pane_GetPos(((LifeItemFocus *)self)->unk4));
     if (!LifeItemFocus_IsOnSecondRow(self)) {
-        if (*(u16 *)(self + 0x44) < 6) {
+        if (((LifeItemFocus *)self)->unk44 < 6) {
             *out = 0;
             return;
         }
         idx = (LifeItemFocus_GetRow(self) - 1) * 6;
-        v.x -= (f32)((*(u16 *)(self + 0x44) - idx) * 46);
+        v.x -= (f32)((((LifeItemFocus *)self)->unk44 - idx) * 46);
     } else {
         idx = (LifeItemFocus_GetRow(self) - 2) * 6;
         Math_ClearVec4(&a);
         Math_ClearVec4(&b);
         LifeItemsMenu_ReadPlaces(&a, 2, 0x18);
         v.y -= b.y - a.y;
-        v.x -= (f32)((*(u16 *)(self + 0x44) % 6) * 46);
+        v.x -= (f32)((((LifeItemFocus *)self)->unk44 % 6) * 46);
     }
     *out = idx;
     Math_CopyVec4_F118(pos, &v);
@@ -3354,11 +3456,11 @@ extern "C" void LifeItemFocus_KeepHomePlace(u8 *self, u16 *out, void *pos) {
 /* Goes back to the row of the house that was seen before. */
 void LifeItemFocus_ReturnToHomePlace(void *arg0, s32 arg1) {
     f32 pos[2] __attribute__((aligned(16)));
-    u16 v = *(u16 *)((u8 *)arg0 + 0x4A) + arg1;
-    *(u16 *)((u8 *)arg0 + 0x4A) = 0;
-    Math_CopyPoint(pos, (u8 *)arg0 + 0x60);
+    u16 v = ((LifeItemFocus *)arg0)->unk4A + arg1;
+    ((LifeItemFocus *)arg0)->unk4A = 0;
+    Math_CopyPoint(pos, ((LifeItemFocus *)arg0)->obj60);
     pos[0] += (f32)(arg1 * 0x2E);
-    *(u16 *)((u8 *)arg0 + 0x48) = *(u16 *)((u8 *)arg0 + 0x44);
+    ((LifeItemFocus *)arg0)->unk48 = ((LifeItemFocus *)arg0)->unk44;
     LifeItemFocus_SetIndex(arg0, v);
     LifeItemFocus_SetZone(arg0, 2);
     LifeItemFocus_PlaceCursor(arg0, 0, pos);
@@ -3370,7 +3472,7 @@ extern void LifeItemActions_Refresh(void *);
 void LifeItemFocus_EndSlide(u8 *arg0) {
     arg0[0] &= 0xFE;
     LifeItemFocus_ShowActions(arg0);
-    LifeItemActions_Refresh(*(void **)(arg0 + 0x1C));
+    LifeItemActions_Refresh(((LifeItemFocus *)arg0)->unk1C);
 }
 
 extern s32 Input_IsRightPressed(s32);
@@ -3387,8 +3489,8 @@ s32 LifeItemFocus_CanGoRound(u8 *arg0, u32 arg1, u32 arg2) {
     if ((s32)(arg2 - arg1) >= 2) {
         return 1;
     }
-    if ((Input_IsLeftPressed(0) != 0 && *(u16 *)(arg0 + 0x44) == arg1) ||
-        (Input_IsRightPressed(0) != 0 && *(u16 *)(arg0 + 0x44) == arg2)) {
+    if ((Input_IsLeftPressed(0) != 0 && ((LifeItemFocus *)arg0)->unk44 == arg1) ||
+        (Input_IsRightPressed(0) != 0 && ((LifeItemFocus *)arg0)->unk44 == arg2)) {
         return 0;
     }
     return 1;
@@ -3400,10 +3502,10 @@ s32 LifeItemFocus_GoToFullRow(u8 *arg0) {
     extern s32 LifeItemFocus_IsOnSecondRow(void *);
     extern void LifeItemFocus_SetIndex(void *, u16);
     extern void LifeItemFocus_PlaceOnRow(void *, s32);
-    if (Input_IsRightPressed(0) == 0 || *(u16 *)(arg0 + 0x44) != *(u32 *)(*(u8 **)(arg0 + 0x18) + 0x1D0) - 1 || LifeItemFocus_IsOnSecondRow(arg0) == 0) {
+    if (Input_IsRightPressed(0) == 0 || ((LifeItemFocus *)arg0)->unk44 != *(u32 *)(((LifeItemFocus *)arg0)->unk18 + 0x1D0) - 1 || LifeItemFocus_IsOnSecondRow(arg0) == 0) {
         return 1;
     }
-    LifeItemFocus_SetIndex(arg0, *(u16 *)(arg0 + 0x44) - 5);
+    LifeItemFocus_SetIndex(arg0, ((LifeItemFocus *)arg0)->unk44 - 5);
     LifeItemFocus_PlaceOnRow(arg0, 0);
     return 0;
 }
@@ -3413,9 +3515,9 @@ void LifeItemFocus_UpdateFillHint(void *arg0) {
     extern s32 LifeItemSlot_CanBeFilled(Flag24 *arg0);
     extern void LifeItemSlot_SetCanBeFilled(Flag24 *arg0, s32 arg1);
     void *p = LifeItemFocus_GetSlot(arg0);
-    if (LifeItemSlot_IsEmpty(p) != 0 && *(s32 *)(*(u8 **)((u8 *)arg0 + 0x18) + 0x1D0) != 0 && LifeItemSlot_CanBeFilled(p) == 0) {
+    if (LifeItemSlot_IsEmpty(p) != 0 && *(s32 *)(((LifeItemFocus *)arg0)->unk18 + 0x1D0) != 0 && LifeItemSlot_CanBeFilled(p) == 0) {
         LifeItemSlot_SetCanBeFilled(p, 1);
-    } else if (LifeItemSlot_IsEmpty(p) != 0 && *(s32 *)(*(u8 **)((u8 *)arg0 + 0x18) + 0x1D0) == 0 && LifeItemSlot_CanBeFilled(p) != 0) {
+    } else if (LifeItemSlot_IsEmpty(p) != 0 && *(s32 *)(((LifeItemFocus *)arg0)->unk18 + 0x1D0) == 0 && LifeItemSlot_CanBeFilled(p) != 0) {
         LifeItemSlot_SetCanBeFilled(p, 0);
     }
 }
@@ -3442,8 +3544,8 @@ void LifeItemSlot_SetCanBeFilled(Flag24 *arg0, s32 arg1) {
 
 /* Joins the cursor with the text box. */
 void LifeItemTextLink_Init(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, u8 *, 4) = 1;
+    ((LifeItemTextLink *)arg0)->unk0 = arg1;
+    ((LifeItemTextLink *)arg0)->unk4 = 1;
 }
 
 /* Shows or hides the text box of the items. */

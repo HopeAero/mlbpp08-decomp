@@ -108,44 +108,88 @@ void *ProfileRemoteMenu_New(void *arg0) {
     return p;
 }
 
+typedef struct ProfileRemoteMenu {
+    /* 0000 */ u8 pad0[0x2938];
+    /* 2938 */ void *unk2938;
+    /* 293C */ void *unk293C;
+    /* 2940 */ s32 unk2940;
+    /* 2944 */ s32 unk2944;
+    /* 2948 */ s32 unk2948;
+    /* 294C */ s32 unk294C;
+    /* 2950 */ s32 unk2950;
+    /* 2954 */ s32 unk2954;
+    /* 2958 */ u8 pad2958[0x8];
+    /* 2960 */ u8 obj2960[0x500];
+    /* 2E60 */ s32 unk2E60;
+    /* 2E64 */ s32 unk2E64;
+    /* 2E68 */ s32 unk2E68;
+    /* 2E6C */ s32 unk2E6C;
+    /* 2E70 */ s32 unk2E70;
+    /* 2E74 */ s32 unk2E74;
+    /* 2E78 */ s32 unk2E78;
+    /* 2E7C */ s32 unk2E7C;
+    /* 2E80 */ s32 unk2E80;
+    /* 2E84 */ s32 unk2E84;
+    /* 2E88 */ u8 pad2E88[0x8];
+    /* 2E90 */ u8 obj2E90[0x500];
+    /* 3390 */ u8 obj3390[0x6C];
+    /* 33FC */ u8 obj33FC[0x7C];
+    /* 3478 */ s32 unk3478;
+    /* 347C */ u8 pad347C[0x8];
+    /* 3484 */ u8 obj3484[0x10D4];
+    /* 4558 */ void *unk4558;
+    /* 455C */ void *unk455C;
+    /* 4560 */ u8 obj4560[0x1C];
+    /* 457C */ u8 obj457C[0xD60];
+    /* 52DC */ s32 unk52DC;
+} ProfileRemoteMenu;
 void *ProfileRemoteMenu_Create(void *arg0) {
     MenuScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_145030);
-    *(s32 *)((u8 *)arg0 + 0x2938) = 0;
-    *(s32 *)((u8 *)arg0 + 0x293C) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2940) = 0;
-    __construct_array((u8 *)arg0 + 0x2960, Picture_Create, Picture_Destroy, 0x100, 5);
-    __construct_array((u8 *)arg0 + 0x2E90, Picture_Create, Picture_Destroy, 0x100, 5);
-    ListCursor_Create((u8 *)arg0 + 0x3390);
-    ListCursor_Create((u8 *)arg0 + 0x33FC);
-    *(s32 *)((u8 *)arg0 + 0x3478) = 0;
-    ProfileRecord_Create((u8 *)arg0 + 0x3484);
-    ProfileStepList_CreateItems((u8 *)arg0 + 0x4560);
-    __construct_array((u8 *)arg0 + 0x457C, Player_Create, Player_Destroy, 0xE4, 0xF);
-    *(s32 *)((u8 *)arg0 + 0x52DC) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2944) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2E60) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2E74) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2948) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2E64) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2E78) = 0;
-    *(s32 *)((u8 *)arg0 + 0x294C) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2E68) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2E7C) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2950) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2E6C) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2E80) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2954) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2E70) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2E84) = 0;
+    *(s32 *)((u8 *)&((ProfileRemoteMenu *)arg0)->unk2938) = 0;
+    *(s32 *)((u8 *)&((ProfileRemoteMenu *)arg0)->unk293C) = 0;
+    ((ProfileRemoteMenu *)arg0)->unk2940 = 0;
+    __construct_array(((ProfileRemoteMenu *)arg0)->obj2960, Picture_Create, Picture_Destroy, 0x100, 5);
+    __construct_array(((ProfileRemoteMenu *)arg0)->obj2E90, Picture_Create, Picture_Destroy, 0x100, 5);
+    ListCursor_Create(((ProfileRemoteMenu *)arg0)->obj3390);
+    ListCursor_Create(((ProfileRemoteMenu *)arg0)->obj33FC);
+    ((ProfileRemoteMenu *)arg0)->unk3478 = 0;
+    ProfileRecord_Create(((ProfileRemoteMenu *)arg0)->obj3484);
+    ProfileStepList_CreateItems(((ProfileRemoteMenu *)arg0)->obj4560);
+    __construct_array(((ProfileRemoteMenu *)arg0)->obj457C, Player_Create, Player_Destroy, 0xE4, 0xF);
+    ((ProfileRemoteMenu *)arg0)->unk52DC = 0;
+    ((ProfileRemoteMenu *)arg0)->unk2944 = 0;
+    ((ProfileRemoteMenu *)arg0)->unk2E60 = 0;
+    ((ProfileRemoteMenu *)arg0)->unk2E74 = 0;
+    ((ProfileRemoteMenu *)arg0)->unk2948 = 0;
+    ((ProfileRemoteMenu *)arg0)->unk2E64 = 0;
+    ((ProfileRemoteMenu *)arg0)->unk2E78 = 0;
+    ((ProfileRemoteMenu *)arg0)->unk294C = 0;
+    ((ProfileRemoteMenu *)arg0)->unk2E68 = 0;
+    ((ProfileRemoteMenu *)arg0)->unk2E7C = 0;
+    ((ProfileRemoteMenu *)arg0)->unk2950 = 0;
+    ((ProfileRemoteMenu *)arg0)->unk2E6C = 0;
+    ((ProfileRemoteMenu *)arg0)->unk2E80 = 0;
+    ((ProfileRemoteMenu *)arg0)->unk2954 = 0;
+    ((ProfileRemoteMenu *)arg0)->unk2E70 = 0;
+    ((ProfileRemoteMenu *)arg0)->unk2E84 = 0;
     return arg0;
 }
 
 void *ProfileStepList_CreateEnd(void *);
+typedef struct ProfileStepList {
+    /* 0000 */ u8 pad0[0x1];
+    /* 0001 */ u8 obj1[0x3];
+    /* 0004 */ void *unk4;
+    /* 0008 */ void *unk8;
+    /* 000C */ void *unkC;
+    /* 0010 */ u8 pad10[0x4];
+    /* 0014 */ u32 unk14;
+} ProfileStepList;
 void *ProfileStepList_CreateItems(void *arg0) {
     *(void **)arg0 = ((unsigned int *)lbl_1_data_145128);
-    ProfileStepList_CreateEnd((char *)arg0 + 4);
-    *(int *)((char *)arg0 + 0x14) = 0;
+    ProfileStepList_CreateEnd((u8 *)&((ProfileStepList *)arg0)->unk4);
+    *(int *)((u8 *)&((ProfileStepList *)arg0)->unk14) = 0;
     return arg0;
 }
 
@@ -155,8 +199,8 @@ void ProfileStepList_InitLink(void *);
 void *ProfileStepList_CreateEnd(void *arg0) {
     ProfileStepList_InitLink(arg0);
     *(void **)arg0 = ((unsigned char *)lbl_1_data_145138);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    ((ProfileStepList *)arg0)->unk8 = arg0;
+    ((ProfileStepList *)arg0)->unk4 = arg0;
     return arg0;
 }
 
@@ -182,9 +226,9 @@ void *ProfileStepList_DestroyItems(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((unsigned int *)lbl_1_data_145128);
         ProfileStepList_ClearLinks(arg0);
-        *(int *)((char *)arg0 + 8) = 0;
-        *(int *)((char *)arg0 + 0xc) = 0;
-        ProfileStepList_DestroyEnd((s32)((char *)arg0 + 4), -1);
+        *(int *)((u8 *)&((ProfileStepList *)arg0)->unk8) = 0;
+        *(int *)((u8 *)&((ProfileStepList *)arg0)->unkC) = 0;
+        ProfileStepList_DestroyEnd((s32)((u8 *)&((ProfileStepList *)arg0)->unk4), -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -242,35 +286,35 @@ extern "C" void *ProfileRemoteMenu_Destroy(void *arg0, s32 arg1) {
     u8 *self = (u8 *)arg0;
 
     if (arg0 != 0) {
-        V52373C *obj = *(V52373C **)(self + 0x52DC);
+        V52373C *obj = *(V52373C **)((u8 *)&((ProfileRemoteMenu *)self)->unk52DC);
         *(void **)self = ((u8 *)lbl_1_data_145030);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x52DC) = 0;
+            *(void **)((u8 *)&((ProfileRemoteMenu *)self)->unk52DC) = 0;
         }
-        obj = *(V52373C **)(self + 0x2938);
+        obj = ((V52373C *)((ProfileRemoteMenu *)self)->unk2938);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x2938) = 0;
+            ((ProfileRemoteMenu *)self)->unk2938 = 0;
         }
-        obj = *(V52373C **)(self + 0x293C);
+        obj = ((V52373C *)((ProfileRemoteMenu *)self)->unk293C);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x293C) = 0;
+            ((ProfileRemoteMenu *)self)->unk293C = 0;
         }
-        obj = *(V52373C **)(self + 0x2940);
+        obj = *(V52373C **)((u8 *)&((ProfileRemoteMenu *)self)->unk2940);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x2940) = 0;
+            *(void **)((u8 *)&((ProfileRemoteMenu *)self)->unk2940) = 0;
         }
-        obj = *(V52373C **)(self + 0x455C);
+        obj = ((V52373C *)((ProfileRemoteMenu *)self)->unk455C);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x455C) = 0;
+            ((ProfileRemoteMenu *)self)->unk455C = 0;
         }
-        if (*(void **)(self + 0x4558) != 0) {
-            Memory_Delete(*(void **)(self + 0x4558));
-            *(void **)(self + 0x4558) = 0;
+        if (((ProfileRemoteMenu *)self)->unk4558 != 0) {
+            Memory_Delete(((ProfileRemoteMenu *)self)->unk4558);
+            ((ProfileRemoteMenu *)self)->unk4558 = 0;
         }
         for (i = 0, off = 0; i < 5; i++, off += 4) {
             u8 *slot = self + off;
@@ -296,13 +340,13 @@ extern "C" void *ProfileRemoteMenu_Destroy(void *arg0, s32 arg1) {
         for (i = 0; helpTexts_5225FC[i] != 0; i++) {
             fn_1_DA87C(Scene_GetManager(), helpTexts_5225FC[i]);
         }
-        __destroy_arr(self + 0x457C, (void *)Player_Destroy, 0xE4, 0xF);
-        ProfileStepList_DestroyItems(self + 0x4560, -1);
-        ProfileRecord_Destroy(self + 0x3484, -1);
-        ListCursor_Destroy(self + 0x33FC, -1);
-        ListCursor_Destroy(self + 0x3390, -1);
-        __destroy_arr(self + 0x2E90, (void *)Picture_Destroy, 0x100, 5);
-        __destroy_arr(self + 0x2960, (void *)Picture_Destroy, 0x100, 5);
+        __destroy_arr(((ProfileRemoteMenu *)self)->obj457C, (void *)Player_Destroy, 0xE4, 0xF);
+        ProfileStepList_DestroyItems(((ProfileRemoteMenu *)self)->obj4560, -1);
+        ProfileRecord_Destroy(((ProfileRemoteMenu *)self)->obj3484, -1);
+        ListCursor_Destroy(((ProfileRemoteMenu *)self)->obj33FC, -1);
+        ListCursor_Destroy(((ProfileRemoteMenu *)self)->obj3390, -1);
+        __destroy_arr(((ProfileRemoteMenu *)self)->obj2E90, (void *)Picture_Destroy, 0x100, 5);
+        __destroy_arr(((ProfileRemoteMenu *)self)->obj2960, (void *)Picture_Destroy, 0x100, 5);
         MenuScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -479,16 +523,16 @@ struct V522E30B { V5(a) V5(b) V5(c) V5(d) V5(e) V5(f) V5(g) V5(h) V5(i) V5(j) V5
 extern "C" void ProfileRemoteMenu_SetCursors(u8 *arg0, s32 arg1) {
     switch (arg1) {
     case 0:
-        StretchFrame_SetStill(*(void **)(arg0 + 0x2938), 0);
-        (*(V522D78 **)(arg0 + 0x293C))->vf10(0);
+        StretchFrame_SetStill(((ProfileRemoteMenu *)arg0)->unk2938, 0);
+        (((V522D78 *)((ProfileRemoteMenu *)arg0)->unk293C))->vf10(0);
         break;
     case 1:
-        StretchFrame_SetStill(*(void **)(arg0 + 0x2938), 1);
-        (*(V522D78 **)(arg0 + 0x293C))->vf10(1);
+        StretchFrame_SetStill(((ProfileRemoteMenu *)arg0)->unk2938, 1);
+        (((V522D78 *)((ProfileRemoteMenu *)arg0)->unk293C))->vf10(1);
         break;
     case 2:
-        StretchFrame_SetStill(*(void **)(arg0 + 0x2938), 1);
-        (*(V522D78 **)(arg0 + 0x293C))->vf10(0);
+        StretchFrame_SetStill(((ProfileRemoteMenu *)arg0)->unk2938, 1);
+        (((V522D78 *)((ProfileRemoteMenu *)arg0)->unk293C))->vf10(0);
         break;
     }
 }
@@ -515,14 +559,14 @@ extern "C" void ProfileRemoteMenu_ShowEmptySlots(u8 *arg0, s32 arg1) {
     u32 i;
     V522EF0 *p;
     if (arg1 != 0) {
-        p = (V522EF0 *)(arg0 + 0x2E90);
+        p = (V522EF0 *)(((ProfileRemoteMenu *)arg0)->obj2E90);
         for (i = 0; i < 5; i++) {
             ProfileTable_GetRecord(i);
             p->vf10(ProfileRecord_IsUsed() == 0);
             p++;
         }
     } else {
-        p = (V522EF0 *)(arg0 + 0x2E90);
+        p = (V522EF0 *)(((ProfileRemoteMenu *)arg0)->obj2E90);
         for (i = 0; i < 5; i++) {
             p->vf10(0);
             p++;
@@ -688,20 +732,20 @@ void ProfileStepList_AddLast(void *arg0, void *arg1) {
     if (node != 0) {
         node = ProfileStepList_CreateLink(node, *(void **)arg1);
     }
-    *(void **)((char *)node + 4) = *(void **)((char *)arg0 + 8);
-    *(void **)((char *)node + 8) = (char *)arg0 + 4;
-    *(void **)((char *)*(void **)((char *)arg0 + 8) + 8) = node;
-    *(void **)((char *)arg0 + 8) = node;
-    *(unsigned int *)((char *)arg0 + 0x14) += 1;
+    *(void **)((char *)node + 4) = ((ProfileStepList *)arg0)->unk8;
+    *(void **)((char *)node + 8) = (u8 *)&((ProfileStepList *)arg0)->unk4;
+    *(void **)((char *)((ProfileStepList *)arg0)->unk8 + 8) = node;
+    ((ProfileStepList *)arg0)->unk8 = node;
+    *(unsigned int *)((u8 *)&((ProfileStepList *)arg0)->unk14) += 1;
 }
 
 #pragma dont_inline on
 void *ProfileStepList_CreateLink(void *arg0, void *arg1) {
     ProfileStepList_InitLink(arg0);
-    *(void **)((char *)arg0 + 0xc) = arg1;
+    ((ProfileStepList *)arg0)->unkC = arg1;
     *(void **)arg0 = (void *)((unsigned char *)lbl_1_data_145138);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    ((ProfileStepList *)arg0)->unk8 = arg0;
+    ((ProfileStepList *)arg0)->unk4 = arg0;
     return arg0;
 }
 #pragma dont_inline reset
@@ -715,7 +759,7 @@ s32 ProfileStepList_GetAt(void *arg0, u32 arg1) {
     s32 *ProfileStepList_MovePrev(s32 *);
     void ProfileStepList_SetPlace(s32 *, s32 *);
     ProfileStepList_GetFirst(&it, arg0);
-    if (arg1 <= M2C_FIELD(arg0, u32 *, 0x14) >> 1) {
+    if (arg1 <= ((ProfileStepList *)arg0)->unk14 >> 1) {
         for (i = 0; i < arg1; i++) {
             ProfileStepList_MoveNext(&it);
         }
@@ -723,7 +767,7 @@ s32 ProfileStepList_GetAt(void *arg0, u32 arg1) {
     }
     ProfileStepList_GetEnd(&last, arg0);
     ProfileStepList_SetPlace(&it, &last);
-    for (i = M2C_FIELD(arg0, u32 *, 0x14); i > arg1; i--) {
+    for (i = ((ProfileStepList *)arg0)->unk14; i > arg1; i--) {
         ProfileStepList_MovePrev(&it);
     }
     return ProfileStepList_GetEntry(&it);
@@ -758,7 +802,7 @@ extern "C" s32 *ProfileStepList_MovePrev(s32 *arg0) {
 #pragma cplusplus on
 extern "C" void ProfileStepList_RemoveFirst(void *arg0) {
     s32 *list = (s32 *)arg0;
-    u8 *sentinel = (u8 *)list + 4;
+    u8 *sentinel = (u8 *)&((ProfileStepList *)list)->unk4;
     u8 *node = (u8 *)list[3];
     *(u8 **)(*(u8 **)(node + 8) + 4) = sentinel;
     list[3] = *(s32 *)(list[3] + 8);
@@ -1224,11 +1268,11 @@ void ProfileStepList_AddFirst(void *arg0, void *arg1) {
     if (node != 0) {
         node = ProfileStepList_CreateLink(node, *(void **)arg1);
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0xC);
-    *(void **)((char *)node + 4) = (char *)arg0 + 4;
-    *(void **)((char *)*(void **)((char *)arg0 + 0xC) + 4) = node;
-    *(void **)((char *)arg0 + 0xC) = node;
-    *(unsigned int *)((char *)arg0 + 0x14) += 1;
+    *(void **)((char *)node + 8) = ((ProfileStepList *)arg0)->unkC;
+    *(void **)((char *)node + 4) = (u8 *)&((ProfileStepList *)arg0)->unk4;
+    *(void **)((char *)((ProfileStepList *)arg0)->unkC + 4) = node;
+    ((ProfileStepList *)arg0)->unkC = node;
+    *(unsigned int *)((u8 *)&((ProfileStepList *)arg0)->unk14) += 1;
 }
 #pragma cplusplus on
 #pragma function_align 4
@@ -1272,7 +1316,7 @@ s32 ProfileStepList_GetNextLink(void *arg0) {
 }
 
 void *ProfileStepList_GetLinkValue(void *arg0) {
-    return (char *)arg0 + 0xC;
+    return (u8 *)&((ProfileStepList *)arg0)->unkC;
 }
 
 void *ProfileStepList_DestroyLink(void *arg0, int arg1) {

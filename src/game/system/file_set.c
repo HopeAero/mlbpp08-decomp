@@ -713,11 +713,19 @@ extern "C" void *FileList_GetEntry(void *arg0) {
 extern void *lbl_1_data_14CCC[];
 void *FileList_Create(void *);
 void *FileList_CreateEnd(void *);
+typedef struct FileList {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ void *unk4;
+    /* 0008 */ void *unk8;
+    /* 000C */ int unkC;
+    /* 0010 */ u8 pad10[0x8];
+    /* 0018 */ int unk18;
+} FileList;
 /* Prepares an empty list of file entries. */
 void *FileList_Create(void *arg0) {
     *(void **)arg0 = ((unsigned int *)lbl_1_data_14CCC);
-    FileList_CreateEnd((char *)arg0 + 4);
-    *(int *)((char *)arg0 + 0x18) = 0;
+    FileList_CreateEnd((u8 *)&((FileList *)arg0)->unk4);
+    ((FileList *)arg0)->unk18 = 0;
     return arg0;
 }
 
@@ -728,9 +736,9 @@ void *FileList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((unsigned int *)lbl_1_data_14CCC);
         FileList_Clear(arg0);
-        *(int *)((char *)arg0 + 8) = 0;
-        *(int *)((char *)arg0 + 0xc) = 0;
-        FileList_DestroyEnd((char *)arg0 + 4, -1);
+        *(int *)((u8 *)&((FileList *)arg0)->unk8) = 0;
+        ((FileList *)arg0)->unkC = 0;
+        FileList_DestroyEnd((u8 *)&((FileList *)arg0)->unk4, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -745,12 +753,12 @@ void FileList_Add(int arg0, const Unk5E30Entry *arg1) {
     if (value != 0) {
         value = FileList_CreateLink(value, *arg1);
     }
-    *(void **)((char *)value + 4) = *(void **)(arg0 + 8);
-    *(void **)((char *)value + 8) = (void *)(arg0 + 4);
-    *(void **)((char *)*(void **)(arg0 + 8) + 8) = value;
-    n = *(unsigned int *)(arg0 + 0x18);
-    *(void **)(arg0 + 8) = value;
-    *(unsigned int *)(arg0 + 0x18) = n + 1;
+    *(void **)((char *)value + 4) = ((FileList *)arg0)->unk8;
+    *(void **)((char *)value + 8) = (void *)((s32)&((FileList *)arg0)->unk4);
+    *(void **)((char *)((FileList *)arg0)->unk8 + 8) = value;
+    n = *(unsigned int *)((s32)&((FileList *)arg0)->unk18);
+    ((FileList *)arg0)->unk8 = value;
+    *(unsigned int *)((s32)&((FileList *)arg0)->unk18) = n + 1;
 }
 
 void FileList_RemoveLast(void *);
@@ -777,7 +785,7 @@ void fn_1_D7BF8(int* arg0, int arg1) { *arg0 = arg1; }
 /* Takes the last entry out of a list of files. */
 extern "C" void FileList_RemoveLast(void *arg0) {
     s32 *list = (s32 *)arg0;
-    u8 *sentinel = (u8 *)list + 4;
+    u8 *sentinel = (u8 *)&((FileList *)list)->unk4;
     u8 *node = (u8 *)list[2];
     *(u8 **)(*(u8 **)(node + 4) + 8) = sentinel;
     list[2] = *(s32 *)(list[2] + 4);
@@ -795,7 +803,7 @@ void FileList_InitLink(void *);
 void *FileList_CreateLink(void *, void *);
 void FileList_CopyPair(void *, void *);
 /* Prepares a link of a list of files with its entry. */
-void *FileList_CreateLink(void *arg0, void *arg1) { FileList_InitLink(arg0); *(void **)arg0 = (void *)((unsigned int *)lbl_1_data_14CD8); FileList_CopyPair((char *)arg0 + 0xc, arg1); *(void **)((char *)arg0 + 8) = arg0; *(void **)((char *)arg0 + 4) = arg0; return arg0; }
+void *FileList_CreateLink(void *arg0, void *arg1) { FileList_InitLink(arg0); *(void **)arg0 = (void *)((unsigned int *)lbl_1_data_14CD8); FileList_CopyPair((u8 *)&((FileList *)arg0)->unkC, arg1); ((FileList *)arg0)->unk8 = arg0; ((FileList *)arg0)->unk4 = arg0; return arg0; }
 
 /* Base step of a link of a list of files. */
 void FileList_InitLink(void *arg0) {
@@ -812,15 +820,15 @@ void *FileList_CreateEnd(void *arg0) {
     void FileList_ClearPair(void *);
     FileList_InitLink(arg0);
     *(void **)arg0 = (void *)((unsigned int *)lbl_1_data_14CD8);
-    FileList_ClearPair((char *)arg0 + 0xc);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    FileList_ClearPair((u8 *)&((FileList *)arg0)->unkC);
+    ((FileList *)arg0)->unk8 = arg0;
+    ((FileList *)arg0)->unk4 = arg0;
     return arg0;
 }
 
 /* Empties an entry of a list of files. */
 void FileList_ClearPair(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
+    ((FileList *)arg0)->unk0 = 0;
     M2C_FIELD(arg0, s32 *, 4) = 0;
 }
 

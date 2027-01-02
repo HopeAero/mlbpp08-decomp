@@ -408,16 +408,16 @@ void *StandingsHeading_Create(void *arg0) {
 /* Puts away the heading of the standings. */
 extern "C" void *StandingsHeading_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        V6071A4 *obj = *(V6071A4 **)((char *)arg0 + 0x168);
+        V6071A4 *obj = ((V6071A4 *)((StandingsHeading *)arg0)->unk168);
         *(void **)arg0 = ((u8 *)lbl_1_data_154C98);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((char *)arg0 + 0x168) = 0;
+            ((StandingsHeading *)arg0)->unk168 = 0;
         }
-        obj = *(V6071A4 **)((char *)arg0 + 0x164);
+        obj = ((V6071A4 *)((StandingsHeading *)arg0)->unk164);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((char *)arg0 + 0x164) = 0;
+            ((StandingsHeading *)arg0)->unk164 = 0;
         }
         StandingsHelpPrompt_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -488,9 +488,9 @@ extern "C" void StandingsHeading_SetDivision(StandingsHeading *self, s32 arg1, s
         Picture_Load(self->unk164, FILE_season_team_stats_order, *(u32 *)((u8 *)lbl_1_data_154C50 + off));
         Layout_LoadPoint((char *)pos, FILE_season_team_stats_order, *(u32 *)((u8 *)lbl_1_data_154C78 + off));
         Pane_SetPos(self->unk164, pos);
-        (*(VObj606088 **)((u8 *)self + 0x164))->vf10(1);
+        (((VObj606088 *)((StandingsHeading *)self)->unk164))->vf10(1);
     } else {
-        (*(VObj606088 **)((u8 *)self + 0x164))->vf10(0);
+        (((VObj606088 *)((StandingsHeading *)self)->unk164))->vf10(0);
     }
     off = arg2 * 4;
     cells = (u8 *)lbl_1_data_154C20;

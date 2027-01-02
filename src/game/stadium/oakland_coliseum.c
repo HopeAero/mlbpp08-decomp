@@ -300,6 +300,13 @@ s32 OaklandColiseum_Open(s32 arg0, s32 arg1, s32 arg2) {
     return result;
 }
 
+typedef struct OaklandColiseum {
+    /* 0000 */ u8 pad0[0x1E0];
+    /* 01E0 */ f32 unk1E0;
+    /* 01E4 */ f32 unk1E4;
+    /* 01E8 */ f32 unk1E8;
+    /* 01EC */ f32 unk1EC;
+} OaklandColiseum;
 /* Prepares the Oakland Coliseum once its files are loaded: a camera place of its own and a slightly lower bounce. */
 void OaklandColiseum_Build(void *arg0) {
     f32 v[4] __attribute__((aligned(16)));
@@ -307,10 +314,10 @@ void OaklandColiseum_Build(void *arg0) {
     v[1] = 13.0f;
     v[2] = 5.0f;
     v[3] = 1.0f;
-    M2C_FIELD(arg0, f32 *, 0x1E0) = v[0];
-    M2C_FIELD(arg0, f32 *, 0x1E4) = v[1];
-    M2C_FIELD(arg0, f32 *, 0x1E8) = v[2];
-    M2C_FIELD(arg0, f32 *, 0x1EC) = v[3];
+    ((OaklandColiseum *)arg0)->unk1E0 = v[0];
+    ((OaklandColiseum *)arg0)->unk1E4 = v[1];
+    ((OaklandColiseum *)arg0)->unk1E8 = v[2];
+    ((OaklandColiseum *)arg0)->unk1EC = v[3];
     Stadium_Build(arg0);
     Ball_SetBounceScale(0.98f, 1.0f);
 }

@@ -201,6 +201,18 @@ extern void fn_1_D8974(int *, int);
 extern MenuCallback lbl_1_data_1587BC[];
 extern void *lbl_1_data_15877C[];
 
+typedef struct SeasonGrowthReviewMenu {
+    /* 0000 */ u8 pad0[0x2B98];
+    /* 2B98 */ void *unk2B98;
+    /* 2B9C */ void *unk2B9C;
+    /* 2BA0 */ u8 pad2BA0[0xC];
+    /* 2BAC */ u8 obj2BAC[0x10];
+    /* 2BBC */ void *unk2BBC;
+    /* 2BC0 */ u8 obj2BC0[0x4];
+    /* 2BC4 */ u8 obj2BC4[0x4];
+    /* 2BC8 */ u8 obj2BC8[0x4];
+    /* 2BCC */ u8 obj2BCC[0x4];
+} SeasonGrowthReviewMenu;
 /* Prepares the Season progress review. */
 #pragma dont_inline on
 #pragma use_lmw_stmw on
@@ -208,12 +220,12 @@ void *SeasonGrowthReviewMenu_Create(void *arg0) {
     SeasonGrowthMenu_Create(arg0);
     *(u32 *)arg0 = (u32)((u8 *)lbl_1_data_1587BC);
     *(Unk54CB10 *)((u8 *)arg0 + 0x2BA0) = (*(Unk54CB10 *)lbl_1_data_15877C);
-    GrowthReviewMap_Create((u8 *)arg0 + 0x2BAC);
-    *(int *)((u8 *)arg0 + 0x2BBC) = 0;
-    GrowthReviewQuadHolder_Init((int *)((u8 *)arg0 + 0x2BC0), 0);
-    NodeHolder_Init((int *)((u8 *)arg0 + 0x2BC4), 0);
-    GrowthReviewTeamPanelHolder_Init((int *)((u8 *)arg0 + 0x2BC8), 0);
-    fn_1_D8974((int *)((u8 *)arg0 + 0x2BCC), 0);
+    GrowthReviewMap_Create(((SeasonGrowthReviewMenu *)arg0)->obj2BAC);
+    *(int *)((u8 *)&((SeasonGrowthReviewMenu *)arg0)->unk2BBC) = 0;
+    GrowthReviewQuadHolder_Init((int *)(((SeasonGrowthReviewMenu *)arg0)->obj2BC0), 0);
+    NodeHolder_Init((int *)(((SeasonGrowthReviewMenu *)arg0)->obj2BC4), 0);
+    GrowthReviewTeamPanelHolder_Init((int *)(((SeasonGrowthReviewMenu *)arg0)->obj2BC8), 0);
+    fn_1_D8974((int *)(((SeasonGrowthReviewMenu *)arg0)->obj2BCC), 0);
     return arg0;
 }
 
@@ -225,11 +237,11 @@ extern void *GrowthReviewMap_Destroy(void *, int);
 /* Cleans up the Season progress review. */
 void *SeasonGrowthReviewMenu_Destroy(u8 *arg0, int arg1) {
     if (arg0 != 0) {
-        fn_1_D89B4(arg0 + 0x2BCC, -1);
-        GrowthReviewTeamPanelHolder_Destroy(arg0 + 0x2BC8, -1);
-        Memory_DestroyHolder(arg0 + 0x2BC4, -1);
-        GrowthReviewQuadHolder_Destroy(arg0 + 0x2BC0, -1);
-        GrowthReviewMap_Destroy(arg0 + 0x2BAC, -1);
+        fn_1_D89B4(((SeasonGrowthReviewMenu *)arg0)->obj2BCC, -1);
+        GrowthReviewTeamPanelHolder_Destroy(((SeasonGrowthReviewMenu *)arg0)->obj2BC8, -1);
+        Memory_DestroyHolder(((SeasonGrowthReviewMenu *)arg0)->obj2BC4, -1);
+        GrowthReviewQuadHolder_Destroy(((SeasonGrowthReviewMenu *)arg0)->obj2BC0, -1);
+        GrowthReviewMap_Destroy(((SeasonGrowthReviewMenu *)arg0)->obj2BAC, -1);
         SeasonGrowthMenu_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -343,7 +355,7 @@ extern "C" void SeasonGrowthReviewMenu_Build(void *self) {
     Screen_AddTitle(arg0, lbl_1_data_158770, 0x400009EC);
     void *p = Memory_New(0x100);
     if (p) p = Quad_Create(p);
-    ((void (*)(void *, void *))GrowthReviewQuadHolder_Replace)(arg0 + 0x2BC0, p);
+    ((void (*)(void *, void *))GrowthReviewQuadHolder_Replace)(((SeasonGrowthReviewMenu *)arg0)->obj2BC0, p);
     Screen_AttachNode(GrowthReviewQuadHolder_Get(arg0 + 0x2BC0), (void *)Screen_GetLayer(arg0, 0xB));
     ((VA653128 *)GrowthReviewQuadHolder_Get(arg0 + 0x2BC0))->vf10(0);
     for (s32 i = 0; i < 4; i++) {
@@ -360,20 +372,20 @@ extern "C" void SeasonGrowthReviewMenu_Build(void *self) {
     }
     Node_SetAlpha(GrowthReviewQuadHolder_Get(arg0 + 0x2BC0), lbl_1_rodata_3FFF0[0]);
     ((VA653128 *)GrowthReviewQuadHolder_Get(arg0 + 0x2BC0))->vf10(0);
-    NodeHolder_Set(arg0 + 0x2BC4, Node_AddChild((void *)Screen_GetLayer(arg0, 0xB)));
+    NodeHolder_Set(((SeasonGrowthReviewMenu *)arg0)->obj2BC4, Node_AddChild((void *)Screen_GetLayer(arg0, 0xB)));
     Pane_SetY(NodeHolder_Access(arg0 + 0x2BC4), (f32)Layout_GetHeight());
     ((VA653128 *)NodeHolder_Access(arg0 + 0x2BC4))->vf10(0);
     VObj653 *win = (VObj653 *)GrowthReviewPage_New(arg0, NodeHolder_Get(arg0 + 0x2BC4));
-    *(VObj653 **)(arg0 + 0x2BBC) = win;
+    *(VObj653 **)((u8 *)&((SeasonGrowthReviewMenu *)arg0)->unk2BBC) = win;
     win->vf50(0, 1);
-    ((void (*)(void *, void *))GrowthReviewTeamPanelHolder_Replace)(arg0 + 0x2BC8, SeasonPicturePanel_New(NodeHolder_Get(arg0 + 0x2BC4)));
+    ((void (*)(void *, void *))GrowthReviewTeamPanelHolder_Replace)(((SeasonGrowthReviewMenu *)arg0)->obj2BC8, SeasonPicturePanel_New(NodeHolder_Get(arg0 + 0x2BC4)));
     Pane_SetRoot((void *)GrowthReviewTeamPanelHolder_Get((s32 *)(arg0 + 0x2BC8)), 0);
     SeasonPicturePanel_SetKind((u8 *)(GrowthReviewTeamPanelHolder_Get((s32 *)(arg0 + 0x2BC8))), 0xF);
     SeasonPictureFigure_SetTeam((void *)(GrowthReviewTeamPanelHolder_Get((s32 *)(arg0 + 0x2BC8))), Season_GetUserTeam());
     P653128 pr;
     SeasonLayout_GetPicturePosition(&pr, lbl_1_data_158770, lbl_1_data_158774);
     Pane_SetPos((void *)GrowthReviewTeamPanelHolder_Get((s32 *)(arg0 + 0x2BC8)), &pr);
-    fn_1_D8AA4(arg0 + 0x2BCC, Slide_New());
+    fn_1_D8AA4(((SeasonGrowthReviewMenu *)arg0)->obj2BCC, Slide_New());
     SeasonGrowthReviewMenu_FillProgressDetails(arg0);
 }
 extern "C" void PlayerIdList_GetFirst(void *, u32);
@@ -393,11 +405,11 @@ extern "C" void SeasonGrowthReviewMenu_BuildPlayerProgressPanel(void *self) {
     u8 res[8];
     u8 *arg0 = (u8 *)self;
     Screen_GetLayer(arg0, 9);
-    *(void **)(arg0 + 0x2B98) = GrowthDetailPanel_New();
-    s32 k = TeamPlayerScrollList_GetSelectedPlayer(*(u8 **)(arg0 + 0x2B9C));
-    VObj64C0 *o = *(VObj64C0 **)(arg0 + 0x2B98);
+    ((SeasonGrowthReviewMenu *)arg0)->unk2B98 = GrowthDetailPanel_New();
+    s32 k = TeamPlayerScrollList_GetSelectedPlayer(((u8 *)((SeasonGrowthReviewMenu *)arg0)->unk2B9C));
+    VObj64C0 *o = ((VObj64C0 *)((SeasonGrowthReviewMenu *)arg0)->unk2B98);
     o->vf58((u16)k);
-    key = TeamPlayerScrollList_GetIdList(*(void **)(arg0 + 0x2B9C));
+    key = TeamPlayerScrollList_GetIdList(((SeasonGrowthReviewMenu *)arg0)->unk2B9C);
     for (PlayerIdList_GetFirst(it, (u32)key); PlayerIdList_GetEnd(end, key), PlayerIdList_AreDifferent(it, end); PlayerIdList_MoveNext((s32 *)it)) {
         GrowthReviewMap_InsertRecord(res, arg0 + 0x2BAC, PlayerIdList_GetEntry(it), ((u8 *)lbl_1_data_158788));
     }
@@ -451,17 +463,17 @@ extern "C" void SeasonGrowthReviewMenu_Update(Unk6534D0 *arg0) {
 
 /* Starts opening the highlighted player’s detail panel. */
 extern "C" void SeasonGrowthReviewMenu_StartDetailSlide(u8 *arg0) {
-    if ((*(VObj65350CWin **)(arg0 + 0x2B9C))->vf3C() == 0) {
+    if ((((VObj65350CWin *)((SeasonGrowthReviewMenu *)arg0)->unk2B9C))->vf3C() == 0) {
         if (Input_IsDeletePressed(0) != 0) {
-            ((VObj65350CAnim *)fn_1_D8A78(arg0 + 0x2BCC))->vf28();
-            void *target = NodeHolder_Get(arg0 + 0x2BC4);
+            ((VObj65350CAnim *)fn_1_D8A78(((SeasonGrowthReviewMenu *)arg0)->obj2BCC))->vf28();
+            void *target = NodeHolder_Get(((SeasonGrowthReviewMenu *)arg0)->obj2BC4);
             ((VObj65350CAnim *)fn_1_D8A78(arg0 + 0x2BCC))->vf18(target);
             f32 f = (*(f32 *)lbl_1_rodata_40000) * (f32)Layout_GetHeight();
             ((VObj65350CAnim *)fn_1_D8A78(arg0 + 0x2BCC))->vf10(8, lbl_1_rodata_3FFF0[0], f);
             ((VObj6538 *)NodeHolder_Access(arg0 + 0x2BC4))->vf10(1);
-            ((VObj6538 *)GrowthReviewQuadHolder_Get(arg0 + 0x2BC0))->vf10(1);
-            ScrollList_SetCursorStill(*(void **)(arg0 + 0x2B9C), 1);
-            (*(VObj653 **)(arg0 + 0x2B98))->vf64();
+            ((VObj6538 *)GrowthReviewQuadHolder_Get(((SeasonGrowthReviewMenu *)arg0)->obj2BC0))->vf10(1);
+            ScrollList_SetCursorStill(((SeasonGrowthReviewMenu *)arg0)->unk2B9C, 1);
+            (((VObj653 *)((SeasonGrowthReviewMenu *)arg0)->unk2B98))->vf64();
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
             *(Unk54CB10 *)(arg0 + 0x2BA0) = (*(Unk54CB10 *)lbl_1_data_15878C);
         } else if (Input_IsHelpPressed() != 0) {
@@ -478,12 +490,12 @@ extern "C" void *lbl_1_data_1587B0[];
 extern "C" void SeasonGrowthReviewMenu_UpdateDetailEntrance(void *self) {
     u8 *arg0 = (u8 *)self;
     f32 f;
-    if (fn_1_D8A78(arg0 + 0x2BCC)->vf1C()) {
-        (*(VObj653 **)(arg0 + 0x2BBC))->vf50(1, 1);
+    if (fn_1_D8A78(((SeasonGrowthReviewMenu *)arg0)->obj2BCC)->vf1C()) {
+        (((VObj653 *)((SeasonGrowthReviewMenu *)arg0)->unk2BBC))->vf50(1, 1);
         *(Unk54CB10 *)(arg0 + 0x2BA0) = (*(Unk54CB10 *)lbl_1_data_158798);
     }
     f = lbl_1_data_158778 * Slide_GetProgress(fn_1_D8A78(arg0 + 0x2BCC));
-    Node_SetAlpha(GrowthReviewQuadHolder_Get(arg0 + 0x2BC0), f);
+    Node_SetAlpha(GrowthReviewQuadHolder_Get(((SeasonGrowthReviewMenu *)arg0)->obj2BC0), f);
 }
 extern "C" s32 Input_IsDeletePressed(s32);
 extern "C" s32 Input_IsAcceptPressed(s32);
@@ -493,7 +505,7 @@ extern "C" void *lbl_1_data_1587A4[];
 
 /* Processes the buttons while the progress detail panel is open. */
 extern "C" void SeasonGrowthReviewMenu_HandleDetailInput(u8 *arg0) {
-    if ((*(VObj65350CWin **)(arg0 + 0x2BBC))->vf3C() == 0) {
+    if ((((VObj65350CWin *)((SeasonGrowthReviewMenu *)arg0)->unk2BBC))->vf3C() == 0) {
         s32 pressed = 0;
         if (Input_IsDeletePressed(0) != 0 || Input_IsAcceptPressed(0) != 0) {
             pressed = 1;
@@ -503,12 +515,12 @@ extern "C" void SeasonGrowthReviewMenu_HandleDetailInput(u8 *arg0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1002);
         }
         if (pressed) {
-            ((VObj65350CAnim *)fn_1_D8A78(arg0 + 0x2BCC))->vf28();
-            void *target = NodeHolder_Get(arg0 + 0x2BC4);
+            ((VObj65350CAnim *)fn_1_D8A78(((SeasonGrowthReviewMenu *)arg0)->obj2BCC))->vf28();
+            void *target = NodeHolder_Get(((SeasonGrowthReviewMenu *)arg0)->obj2BC4);
             ((VObj65350CAnim *)fn_1_D8A78(arg0 + 0x2BCC))->vf18(target);
             f32 f = (f32)Layout_GetHeight();
             ((VObj65350CAnim *)fn_1_D8A78(arg0 + 0x2BCC))->vf10(8, lbl_1_rodata_3FFF0[0], f);
-            (*(VObj653 **)(arg0 + 0x2BBC))->vf50(0, 1);
+            (((VObj653 *)((SeasonGrowthReviewMenu *)arg0)->unk2BBC))->vf50(0, 1);
             *(Unk54CB10 *)(arg0 + 0x2BA0) = (*(Unk54CB10 *)lbl_1_data_1587A4);
         }
     }
@@ -520,15 +532,15 @@ extern "C" void *NodeHolder_Access(void *);
 extern "C" void SeasonGrowthReviewMenu_UpdateDetailExit(void *self) {
     u8 *arg0 = (u8 *)self;
     f32 f;
-    if (fn_1_D8A78(arg0 + 0x2BCC)->vf1C()) {
-        ((VObj6538 *)NodeHolder_Access(arg0 + 0x2BC4))->vf10(0);
-        ((VObj6538 *)GrowthReviewQuadHolder_Get(arg0 + 0x2BC0))->vf10(0);
-        ScrollList_SetCursorStill(*(void **)(arg0 + 0x2B9C), 0);
-        (*(VObj653 **)(arg0 + 0x2B98))->vf68();
+    if (fn_1_D8A78(((SeasonGrowthReviewMenu *)arg0)->obj2BCC)->vf1C()) {
+        ((VObj6538 *)NodeHolder_Access(((SeasonGrowthReviewMenu *)arg0)->obj2BC4))->vf10(0);
+        ((VObj6538 *)GrowthReviewQuadHolder_Get(((SeasonGrowthReviewMenu *)arg0)->obj2BC0))->vf10(0);
+        ScrollList_SetCursorStill(((SeasonGrowthReviewMenu *)arg0)->unk2B9C, 0);
+        (((VObj653 *)((SeasonGrowthReviewMenu *)arg0)->unk2B98))->vf68();
         *(Unk54CB10 *)(arg0 + 0x2BA0) = (*(Unk54CB10 *)lbl_1_data_1587B0);
     }
     f = lbl_1_data_158778 * (lbl_1_rodata_3FFF4[0] - Slide_GetProgress(fn_1_D8A78(arg0 + 0x2BCC)));
-    Node_SetAlpha(GrowthReviewQuadHolder_Get(arg0 + 0x2BC0), f);
+    Node_SetAlpha(GrowthReviewQuadHolder_Get(((SeasonGrowthReviewMenu *)arg0)->obj2BC0), f);
 }
 #pragma cplusplus reset
 
@@ -539,7 +551,7 @@ extern void SeasonScreen_FinishWithSound(void *, s32, s32);
 
 /* Leaves the progress review when its display has finished. */
 s32 SeasonGrowthReviewMenu_FinishReview(void *arg0) {
-    if (Node_IsVisible(NodeHolder_Access((char *)arg0 + 0x2BC4))) {
+    if (Node_IsVisible(NodeHolder_Access(((SeasonGrowthReviewMenu *)arg0)->obj2BC4))) {
         return 0;
     }
     if (Input_IsAcceptPressed(0)) {
@@ -560,14 +572,14 @@ extern "C" void SeasonGrowthReviewMenu_RefreshHighlightedPlayer(void *self) {
     u16 key;
     int it;
     int end;
-    key = TeamPlayerScrollList_GetSelectedPlayer(*(u8 **)(arg0 + 0x2B9C));
-    GrowthReviewMap_GetLookupEnd(&end, arg0 + 0x2BAC);
+    key = TeamPlayerScrollList_GetSelectedPlayer(((u8 *)((SeasonGrowthReviewMenu *)arg0)->unk2B9C));
+    GrowthReviewMap_GetLookupEnd(&end, ((SeasonGrowthReviewMenu *)arg0)->obj2BAC);
     GrowthReviewMap_FindPlayerPosition(&it, arg0 + 0x2BAC, &key);
     if (GrowthReviewMap_ArePlayerPositionsEqual(&it, &end)) {
-        (*(VObj653 **)(arg0 + 0x2B98))->vf60();
+        (((VObj653 *)((SeasonGrowthReviewMenu *)arg0)->unk2B98))->vf60();
     } else {
         GrowthReviewMap_RemovePlayerRecord(arg0 + 0x2BAC, &key);
-        (*(VObj653 **)(arg0 + 0x2B98))->vf5C();
+        (((VObj653 *)((SeasonGrowthReviewMenu *)arg0)->unk2B98))->vf5C();
     }
 }
 #pragma cplusplus reset
@@ -636,7 +648,7 @@ void SeasonGrowthReviewMenu_FillProgressDetails(u8 *arg0) {
                 Iter jend;
                 void *s;
                 GrowthResultList_GetFirstPosition(&j, *(s32 *)(GrowthReviewMap_GetRecordAtPosition(&it) + 4));
-                s = GrowthReviewPage_NewGroup(*(void **)(arg0 + 0x2BBC));
+                s = GrowthReviewPage_NewGroup(((SeasonGrowthReviewMenu *)arg0)->unk2BBC);
                 GrowthRowGroup_SetPlayer(s, PlayerTable_GetById(*(u16 *)GrowthReviewMap_GetRecordAtPosition(&it)));
                 for (; GrowthResultList_GetEndPosition(&jend, (int *)*(s32 *)(GrowthReviewMap_GetRecordAtPosition(&it) + 4)),
                        GrowthResultList_ArePositionsDifferent(&j, &jend);
@@ -655,12 +667,12 @@ void SeasonGrowthReviewMenu_FillProgressDetails(u8 *arg0) {
                         GrowthRowGroup_AddPracticeRow(s, type, e->unk18, e->value);
                     }
                 }
-                GrowthReviewPage_AddGroup(*(void **)(arg0 + 0x2BBC), s);
+                GrowthReviewPage_AddGroup(((SeasonGrowthReviewMenu *)arg0)->unk2BBC, s);
             }
         }
     }
-    if (GrowthReviewPage_GetGroupCount(*(void **)(arg0 + 0x2BBC)) > 0) {
-        GrowthReviewPage_AddRows(*(void **)(arg0 + 0x2BBC));
+    if (GrowthReviewPage_GetGroupCount(((SeasonGrowthReviewMenu *)arg0)->unk2BBC) > 0) {
+        GrowthReviewPage_AddRows(((SeasonGrowthReviewMenu *)arg0)->unk2BBC);
     }
 }
 
@@ -759,7 +771,7 @@ extern "C" void GrowthReviewPage_AddGroup(void *, void *);
 /* Fills two preview entries using the user's roster and fixed kinds of progress. */
 extern "C" void SeasonGrowthReviewMenu_PopulateSampleProgress(u8 *arg0) {
     u32 id = fn_1_107A00(Season_GetUserTeam(), 1, 0x2C);
-    void *s = GrowthReviewPage_NewGroup(*(void **)(arg0 + 0x2BBC));
+    void *s = GrowthReviewPage_NewGroup(((SeasonGrowthReviewMenu *)arg0)->unk2BBC);
 
     GrowthRowGroup_SetPlayer(s, PlayerTable_GetById((u16)id));
     for (s32 i = 1; i < 9; i++) {
@@ -777,11 +789,11 @@ extern "C" void SeasonGrowthReviewMenu_PopulateSampleProgress(u8 *arg0) {
     for (s32 i = 1; i <= 12; i++) {
         fn_1_68E37C(s, 11, (u8)i, i % 2 != 0);
     }
-    GrowthReviewPage_AddGroup(*(void **)(arg0 + 0x2BBC), s);
-    void *s2 = GrowthReviewPage_NewGroup(*(void **)(arg0 + 0x2BBC));
+    GrowthReviewPage_AddGroup(((SeasonGrowthReviewMenu *)arg0)->unk2BBC, s);
+    void *s2 = GrowthReviewPage_NewGroup(((SeasonGrowthReviewMenu *)arg0)->unk2BBC);
     GrowthRowGroup_SetPlayer(s2, PlayerTable_GetById((u16)id));
     fn_1_68E37C(s2, 10, 1, 1);
-    GrowthReviewPage_AddGroup(*(void **)(arg0 + 0x2BBC), s2);
+    GrowthReviewPage_AddGroup(((SeasonGrowthReviewMenu *)arg0)->unk2BBC, s2);
 }
 #pragma cplusplus reset
 
@@ -802,10 +814,14 @@ void GrowthReviewMap_GetEndPosition(int *arg0) {
     GrowthReviewMap_SetDisplayPosition(arg0, 0);
 }
 
+typedef struct GrowthReviewMap {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ s32 unk4;
+} GrowthReviewMap;
 /* Prepares an empty collection. */
 void *GrowthReviewMap_Create(void *arg0) {
     *(void **)arg0 = ((u8 *)lbl_1_data_1588B8);
-    GrowthReviewMap_InitTree((char *)arg0 + 4);
+    GrowthReviewMap_InitTree((u8 *)&((GrowthReviewMap *)arg0)->unk4);
     return arg0;
 }
 
@@ -823,7 +839,7 @@ void *GrowthReviewMap_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_1588B8);
         GrowthReviewMap_ClearRecords(arg0);
-        GrowthReviewMap_DestroyTree((s32)((char *)arg0 + 4), -1);
+        GrowthReviewMap_DestroyTree((s32)((u8 *)&((GrowthReviewMap *)arg0)->unk4), -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -851,7 +867,7 @@ void GrowthReviewMap_RemovePlayerRecord(void *arg0, void *arg1) {
 
 /* Removes all records from the collection. */
 void GrowthReviewMap_ClearRecords(void *arg0) {
-    GrowthReviewMap_ClearTree((char *)arg0 + 4);
+    GrowthReviewMap_ClearTree((u8 *)&((GrowthReviewMap *)arg0)->unk4);
 }
 
 /* Supplies the end position for comparing a search result. */
@@ -983,8 +999,8 @@ D8008_Node *GrowthReviewMap_FindFirstTreeEntry(D8008_Tree *tree)
 
 /* Initializes the empty ordered collection. */
 void GrowthReviewMap_InitTree(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+    ((GrowthReviewMap *)arg0)->unk0 = 0;
+    ((GrowthReviewMap *)arg0)->unk4 = 0;
 }
 
 extern void GrowthReviewMap_ClearTree(void *);
@@ -1185,7 +1201,7 @@ void GrowthReviewMap_RemoveTreeEntry(void *, int);
 /* Removes the entry at a confirmed lookup position. */
 void GrowthReviewMap_RemoveEntryAtPosition(u8 *arg0, int *arg1)
 {
-    GrowthReviewMap_RemoveTreeEntry(arg0 + 4, GrowthReviewMap_GetLookupNode(arg1));
+    GrowthReviewMap_RemoveTreeEntry((u8 *)&((GrowthReviewMap *)arg0)->unk4, GrowthReviewMap_GetLookupNode(arg1));
 }
 
 void GrowthReviewMap_CopyKeyedValue(u8 *, u16 *, u8 *);

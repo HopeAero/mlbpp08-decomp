@@ -90,15 +90,28 @@ void *SpeedPanel_New(void *arg0) {
     return p;
 }
 
+typedef struct SpeedPanel {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ void *unk4;
+    /* 0008 */ u8 pad8[0x8];
+    /* 0010 */ u8 obj10[0xE0];
+    /* 00F0 */ void *unkF0;
+    /* 00F4 */ u8 padF4[0xC];
+    /* 0100 */ u8 obj100[0x100];
+    /* 0200 */ void *unk200;
+    /* 0204 */ u8 pad204[0xC];
+    /* 0210 */ u8 obj210[0x100];
+    /* 0310 */ u8 obj310[0x4];
+} SpeedPanel;
 /* Prepares the empty sign of the speed. */
 void *SpeedPanel_Create(void *arg0, void *arg1) {
     u8 *self = (u8 *)arg0;
-    *(void **)(self + 4) = arg1;
+    ((SpeedPanel *)self)->unk4 = arg1;
     *(void **)self = ((u8 *)lbl_1_data_10B54);
-    Pane_Create(self + 0x10);
-    Picture_Create(self + 0x100);
-    Picture_Create(self + 0x210);
-    Picture_Create(self + 0x310);
+    Pane_Create(((SpeedPanel *)self)->obj10);
+    Picture_Create(((SpeedPanel *)self)->obj100);
+    Picture_Create(((SpeedPanel *)self)->obj210);
+    Picture_Create(((SpeedPanel *)self)->obj310);
     return arg0;
 }
 
@@ -106,21 +119,21 @@ void *SpeedPanel_Create(void *arg0, void *arg1) {
 /* Frees the sign of the speed. */
 extern "C" void *SpeedPanel_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        DtorC1370 *obj = *(DtorC1370 **)((char *)arg0 + 0xF0);
+        DtorC1370 *obj = ((DtorC1370 *)((SpeedPanel *)arg0)->unkF0);
         *(void **)arg0 = ((u8 *)lbl_1_data_10B54);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((char *)arg0 + 0xF0) = 0;
+            ((SpeedPanel *)arg0)->unkF0 = 0;
         }
-        obj = *(DtorC1370 **)((char *)arg0 + 0x200);
+        obj = ((DtorC1370 *)((SpeedPanel *)arg0)->unk200);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((char *)arg0 + 0x200) = 0;
+            ((SpeedPanel *)arg0)->unk200 = 0;
         }
-        Picture_Destroy((u8 *)arg0 + 0x310, -1);
-        Picture_Destroy((u8 *)arg0 + 0x210, -1);
-        Picture_Destroy((u8 *)arg0 + 0x100, -1);
-        Pane_Destroy((u8 *)arg0 + 0x10, -1);
+        Picture_Destroy(((SpeedPanel *)arg0)->obj310, -1);
+        Picture_Destroy(((SpeedPanel *)arg0)->obj210, -1);
+        Picture_Destroy(((SpeedPanel *)arg0)->obj100, -1);
+        Pane_Destroy(((SpeedPanel *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -130,10 +143,10 @@ extern "C" void *SpeedPanel_Destroy(void *arg0, s32 arg1) {
 /* Shows the speed asked for, with its picture and its row of marks. */
 void SpeedPanel_Refresh(u8 *arg0) {
     u16 *p;
-    if (Node_IsVisible(arg0 + 0x10) != 0) {
+    if (Node_IsVisible(((SpeedPanel *)arg0)->obj10) != 0) {
         QuickPlay_GetSpeed();
-        Picture_Load(arg0 + 0x310, FILE_env_fast, lbl_1_data_10B38[(u8)QuickPlay_GetAskedSpeed()]);
-        p = Picture_GetData(arg0 + 0x210);
+        Picture_Load(((SpeedPanel *)arg0)->obj310, FILE_env_fast, lbl_1_data_10B38[(u8)QuickPlay_GetAskedSpeed()]);
+        p = Picture_GetData(((SpeedPanel *)arg0)->obj210);
         p[0xB] = 6 - ((u8)QuickPlay_GetAskedSpeed() - 1);
     }
 }
@@ -151,35 +164,35 @@ int QuickPlay_GetAskedSpeed(void) {
 /* Shows or hides the sign of the speed; never in Success. */
 extern "C" void SpeedPanel_SetVisible(u8 *arg0, s32 arg1) {
     if (Match_IsSuccessMode() != 0) {
-        ((VObjC14E0 *)(arg0 + 0x10))->vf10(0);
+        ((VObjC14E0 *)(((SpeedPanel *)arg0)->obj10))->vf10(0);
     } else {
-        ((VObjC14E0 *)(arg0 + 0x10))->vf10(arg1);
+        ((VObjC14E0 *)(((SpeedPanel *)arg0)->obj10))->vf10(arg1);
     }
 }
 
 /* Creates the pictures of the sign of the speed, with the buttons of the controller in use. */
 extern "C" void SpeedPanel_Build(void *arg0) {
     u8 *self = (u8 *)arg0;
-    Screen_AttachNode(self + 0x10, (void *)(*(s32 *)(self + 4)));
-    *(void **)(self + 0xF0) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(self + 0xF0), FILE_env_fast, 0x4005303C);
-    SurfBuilder_AddGroup(*(void **)(self + 0xF0), FILE_env_fast, 0x400530A8);
+    Screen_AttachNode(((SpeedPanel *)self)->obj10, (void *)(*(s32 *)((u8 *)&((SpeedPanel *)self)->unk4)));
+    ((SpeedPanel *)self)->unkF0 = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup(((SpeedPanel *)self)->unkF0, FILE_env_fast, 0x4005303C);
+    SurfBuilder_AddGroup(((SpeedPanel *)self)->unkF0, FILE_env_fast, 0x400530A8);
     if (Input_GetControllerType(0) == 3) {
-        SurfBuilder_AddGroup(*(void **)(self + 0xF0), FILE_env_fast, 0x400532D0);
+        SurfBuilder_AddGroup(((SpeedPanel *)self)->unkF0, FILE_env_fast, 0x400532D0);
     } else if (Input_GetControllerType(0) == 2) {
-        SurfBuilder_AddGroup(*(void **)(self + 0xF0), FILE_env_fast, 0x40053388);
+        SurfBuilder_AddGroup(((SpeedPanel *)self)->unkF0, FILE_env_fast, 0x40053388);
     } else {
-        SurfBuilder_AddGroup(*(void **)(self + 0xF0), FILE_env_fast, 0x40053218);
+        SurfBuilder_AddGroup(((SpeedPanel *)self)->unkF0, FILE_env_fast, 0x40053218);
     }
-    Screen_AttachNode(self + 0x100, (void *)((self + 0x10)));
-    Picture_SetData(self + 0x100, SurfBuilder_Build(*(void **)(self + 0xF0), 1));
+    Screen_AttachNode(((SpeedPanel *)self)->obj100, (void *)((self + 0x10)));
+    Picture_SetData(self + 0x100, SurfBuilder_Build(((SpeedPanel *)self)->unkF0, 1));
     Pane_SetPosXY(self + 0x100, 370.0f, 16.0f);
-    *(void **)(self + 0x200) = SurfBuilder_Create(0x40);
-    SurfBuilder_AddGroup(*(void **)(self + 0x200), FILE_env_fast, 0x40053758);
-    Screen_AttachNode(self + 0x210, (void *)((self + 0x100)));
+    ((SpeedPanel *)self)->unk200 = SurfBuilder_Create(0x40);
+    SurfBuilder_AddGroup(((SpeedPanel *)self)->unk200, FILE_env_fast, 0x40053758);
+    Screen_AttachNode(((SpeedPanel *)self)->obj210, (void *)((self + 0x100)));
     Pane_SetRoot(self + 0x210, 0);
-    Picture_SetData(self + 0x210, SurfBuilder_Build(*(void **)(self + 0x200), 1));
-    Screen_AttachNode(self + 0x310, (void *)((self + 0x100)));
+    Picture_SetData(self + 0x210, SurfBuilder_Build(((SpeedPanel *)self)->unk200, 1));
+    Screen_AttachNode(((SpeedPanel *)self)->obj310, (void *)((self + 0x100)));
     Pane_SetRoot(self + 0x310, 0);
     Picture_Load(self + 0x310, FILE_env_fast, lbl_1_data_10B38[(u8)QuickPlay_GetAskedSpeed()]);
 }

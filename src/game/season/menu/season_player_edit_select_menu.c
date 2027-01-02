@@ -26,14 +26,19 @@
 
 /* Season Player Edit Select Menu: 0x2CE0 bytes. */
 typedef struct SeasonPlayerEditSelectMenu {
-    u8 pad0[0x2BA4];
+    /* 0000 */ u8 pad0[0x2B98];
+    /* 2B98 */ u8 obj2B98[0xC];
     /* 2BA4 */ u16 unk2BA4;
-    u8 pad2BA6[0x5E];
+    /* 2BA6 */ u8 pad2BA6[0x2];
+    /* 2BA8 */ u32 unk2BA8;
+    /* 2BAC */ u8 obj2BAC[0x58];
     /* 2C04 */ s32 unk2C04;
     /* 2C08 */ s32 unk2C08;
     /* 2C0C */ void *tabbedScrollList;
     /* 2C10 */ void *tabPanel;
-    u8 pad2C14[0xB8];
+    /* 2C14 */ void *unk2C14;
+    /* 2C18 */ u8 pad2C18[0xB0];
+    /* 2CC8 */ void *unk2CC8;
     /* 2CCC */ s32 unk2CCC;
     /* 2CD0 */ s32 unk2CD0;
     u8 pad2CD4[0xC];
@@ -465,20 +470,20 @@ void *SeasonPlayerEditSelectMenu_New(void *arg0) {
 u8 *SeasonPlayerEditSelectMenu_Create(u8 *arg0) {
     SeasonScreen_Create(arg0);
     *(u32 **)arg0 = ((u32 *)lbl_1_data_146720);
-    *(u32 *)(arg0 + 0x2ba8) = 0;
-    *(u32 *)(arg0 + 0x2c04) = 0;
-    *(u32 *)(arg0 + 0x2c08) = 0;
-    *(u32 *)(arg0 + 0x2c0c) = 0;
-    *(u32 *)(arg0 + 0x2c10) = 0;
-    memset(arg0 + 0x2bac, 0, 0x58);
-    memset(arg0 + 0x2ccc, 0, 8);
-    memset(arg0 + 0x2c14, 0, 0xb0);
+    ((SeasonPlayerEditSelectMenu *)arg0)->unk2BA8 = 0;
+    *(u32 *)((u8 *)&((SeasonPlayerEditSelectMenu *)arg0)->unk2C04) = 0;
+    *(u32 *)((u8 *)&((SeasonPlayerEditSelectMenu *)arg0)->unk2C08) = 0;
+    *(u32 *)((u8 *)&((SeasonPlayerEditSelectMenu *)arg0)->tabbedScrollList) = 0;
+    *(u32 *)((u8 *)&((SeasonPlayerEditSelectMenu *)arg0)->tabPanel) = 0;
+    memset(((SeasonPlayerEditSelectMenu *)arg0)->obj2BAC, 0, 0x58);
+    memset((u8 *)&((SeasonPlayerEditSelectMenu *)arg0)->unk2CCC, 0, 8);
+    memset((u8 *)&((SeasonPlayerEditSelectMenu *)arg0)->unk2C14, 0, 0xb0);
     if (SeasonPlayerEdit_GetSession() == 0) {
         SeasonPlayerEdit_New();
         SeasonPlayerEdit_GetSession();
         SeasonPlayerEdit_SnapshotRoster();
     }
-    *(u16 *)(arg0 + 0x2ba4) = SeasonPlayerEdit_GetSelectedPlayer((u8 *)SeasonPlayerEdit_GetSession());
+    ((SeasonPlayerEditSelectMenu *)arg0)->unk2BA4 = SeasonPlayerEdit_GetSelectedPlayer((u8 *)SeasonPlayerEdit_GetSession());
     return arg0;
 }
 
@@ -515,9 +520,9 @@ extern "C" void SeasonPlayerEditSelectMenu_Release(u8 *arg0) {
             *(VObjDel44E4D4 **)(arg0 + i * 4 + 0x2CC4) = 0;
         }
     }
-    if (*(VObjDel44E4D4 **)(arg0 + 0x2C10) != 0) {
-        delete *(VObjDel44E4D4 **)(arg0 + 0x2C10);
-        *(VObjDel44E4D4 **)(arg0 + 0x2C10) = 0;
+    if (((VObjDel44E4D4 *)((SeasonPlayerEditSelectMenu *)arg0)->tabPanel) != 0) {
+        delete ((VObjDel44E4D4 *)((SeasonPlayerEditSelectMenu *)arg0)->tabPanel);
+        *(VObjDel44E4D4 **)((u8 *)&((SeasonPlayerEditSelectMenu *)arg0)->tabPanel) = 0;
     }
 }
 #pragma cplusplus reset
@@ -545,8 +550,8 @@ void SeasonPlayerEditSelectMenu_Refresh(void *arg0) {
 /* Starts leaving player selection and freezes the selection frame. */
 extern "C" void SeasonPlayerEditSelectMenu_StartLeave(void *arg0) {
     fn_1_17308();
-    (*(VtObj_1_548394 **)((u8 *)arg0 + 0x2CCC))->vf10(0);
-    ((void (*)(void *, int))CursorFrame_SetStill)(*(void **)((u8 *)arg0 + 0x2CD0), 1);
+    (*(VtObj_1_548394 **)((u8 *)&((SeasonPlayerEditSelectMenu *)arg0)->unk2CCC))->vf10(0);
+    ((void (*)(void *, int))CursorFrame_SetStill)(*(void **)((u8 *)&((SeasonPlayerEditSelectMenu *)arg0)->unk2CD0), 1);
 }
 #pragma cplusplus reset
 static const struct { s32 file; s32 kind; } screenFiles54B[1] = { { FILE_season_namechange, 0 } };
@@ -595,16 +600,16 @@ __declspec(section ".rodata") static Method54B9DC stateMethods54B[1] = { { 0, -1
 /* Changes how the player selection screen handles input. */
 void SeasonPlayerEditSelectMenu_SetRosterStep(void *arg0, s32 arg1) {
     Method54B9DC tbl[1];
-    *(s32 *)((u8 *)arg0 + 0x2BA8) = arg1;
+    *(s32 *)((u8 *)&((SeasonPlayerEditSelectMenu *)arg0)->unk2BA8) = arg1;
     tbl[0] = stateMethods54B[0];
     ((void (*)(void *, Method54B9DC))SeasonPlayerEditSelectMenu_InstallRosterStepMethod)(arg0, tbl[arg1]);
 }
 
 /* Installs the behavior for the chosen player selection step. */
 void SeasonPlayerEditSelectMenu_InstallRosterStepMethod(void *__restrict arg0, void *__restrict arg1) {
-    ((Unk54CB10 *)((u8 *)arg0 + 0x2B98))->v[0] = ((Unk54CB10 *)arg1)->v[0];
-    ((Unk54CB10 *)((u8 *)arg0 + 0x2B98))->v[1] = ((Unk54CB10 *)arg1)->v[1];
-    ((Unk54CB10 *)((u8 *)arg0 + 0x2B98))->v[2] = ((Unk54CB10 *)arg1)->v[2];
+    ((Unk54CB10 *)(((SeasonPlayerEditSelectMenu *)arg0)->obj2B98))->v[0] = ((Unk54CB10 *)arg1)->v[0];
+    ((Unk54CB10 *)(((SeasonPlayerEditSelectMenu *)arg0)->obj2B98))->v[1] = ((Unk54CB10 *)arg1)->v[1];
+    ((Unk54CB10 *)(((SeasonPlayerEditSelectMenu *)arg0)->obj2B98))->v[2] = ((Unk54CB10 *)arg1)->v[2];
 }
 #pragma cplusplus on
 extern "C" void SeasonPlayerEditSelectMenu_ResetEdits(u8 *arg0);
@@ -764,14 +769,14 @@ extern void SeasonPlayerEditSelectMenu_RefreshRoster(void *);
 extern int SeasonPlayerEdit_AreEditsUnchanged(void *);
 /* Enables the reset button when there are changes to undo. */
 void SeasonPlayerEditSelectMenu_RefreshResetButton(u8 *arg0) {
-    Menu_SetButtonDisabled(*(void **)(arg0 + 0x2CC8), SeasonPlayerEdit_AreEditsUnchanged((void *)SeasonPlayerEdit_GetSession()));
+    Menu_SetButtonDisabled(((SeasonPlayerEditSelectMenu *)arg0)->unk2CC8, SeasonPlayerEdit_AreEditsUnchanged((void *)SeasonPlayerEdit_GetSession()));
 }
 
 /* Restores the original player details and refreshes the roster. */
 void SeasonPlayerEditSelectMenu_ResetEdits(u8 *arg0) {
     SeasonPlayerEdit_RestoreOriginals((void *)SeasonPlayerEdit_GetSession());
     SeasonPlayerEditSelectMenu_RefreshRoster(arg0);
-    Menu_SetButtonDisabled(*(void **)(arg0 + 0x2CC8), 1);
+    Menu_SetButtonDisabled(((SeasonPlayerEditSelectMenu *)arg0)->unk2CC8, 1);
 }
 
 #pragma cplusplus on
@@ -783,12 +788,12 @@ extern "C" void SeasonPlayerEditSelectMenu_RefreshRoster(void *self) {
     s32 b;
     s32 i;
     u8 *arg0 = (u8 *)self;
-    if (PageArrows_GetIndex(*(void **)(arg0 + 0x2c10)) == 0) {
-        a = *(s32 *)(arg0 + 0x2c04);
+    if (PageArrows_GetIndex(((SeasonPlayerEditSelectMenu *)arg0)->tabPanel) == 0) {
+        a = ((SeasonPlayerEditSelectMenu *)arg0)->unk2C04;
         b = 0;
     } else {
-        a = *(s32 *)(arg0 + 0x2c08);
-        b = *(s32 *)(arg0 + 0x2c04);
+        a = ((SeasonPlayerEditSelectMenu *)arg0)->unk2C08;
+        b = ((SeasonPlayerEditSelectMenu *)arg0)->unk2C04;
     }
     p = (u16 *)(arg0 + b * 2);
     q = (void **)arg0;
@@ -798,12 +803,12 @@ extern "C" void SeasonPlayerEditSelectMenu_RefreshRoster(void *self) {
         q++;
     }
     if (a == 0) {
-        SeasonRosterNameRow_ShowEmptyRow(*(void **)(arg0 + 0x2c14));
+        SeasonRosterNameRow_ShowEmptyRow(((SeasonPlayerEditSelectMenu *)arg0)->unk2C14);
         a = 1;
     }
-    ScrollList_SetCount(*(u8 **)(arg0 + 0x2c0c), a, 4);
-    if (((VObj54BD74B *)*(void **)(arg0 + 0x2c0c))->vf38() != 0) {
-        *(u16 *)(arg0 + 0x2ba4) = *(u16 *)(arg0 + (b + (s32)ScrollListBase_GetIndex(*(void **)(arg0 + 0x2c0c))) * 2 + 0x2bac);
+    ScrollList_SetCount(((u8 *)((SeasonPlayerEditSelectMenu *)arg0)->tabbedScrollList), a, 4);
+    if (((VObj54BD74B *)((SeasonPlayerEditSelectMenu *)arg0)->tabbedScrollList)->vf38() != 0) {
+        ((SeasonPlayerEditSelectMenu *)arg0)->unk2BA4 = *(u16 *)(arg0 + (b + (s32)ScrollListBase_GetIndex(((SeasonPlayerEditSelectMenu *)arg0)->tabbedScrollList)) * 2 + 0x2bac);
     }
 }
 #pragma cplusplus reset
@@ -930,7 +935,7 @@ extern "C" void SeasonPlayerEditSelectMenu_RestoreRosterCursor(u8 *self) {
         if (Roster_GetSlotLevel(p) == 1) (((SeasonPlayerEditSelectMenu *)self)->unk2C04)++;
         else if (Roster_GetSlotLevel(p) == 2) (((SeasonPlayerEditSelectMenu *)self)->unk2C08)++;
     }
-    RosterSort_SortIdsByLevel((u16 *)(self + 0x2bac), n, obj);
+    RosterSort_SortIdsByLevel((u16 *)(((SeasonPlayerEditSelectMenu *)self)->obj2BAC), n, obj);
     if (((SeasonPlayerEditSelectMenu *)self)->unk2BA4 != 0) {
         s32 k = 0;
         s32 t = Roster_GetSlotLevel(((void *(*)(u16))Roster_GetPlayerSlot)(((SeasonPlayerEditSelectMenu *)self)->unk2BA4));
@@ -938,7 +943,7 @@ extern "C" void SeasonPlayerEditSelectMenu_RestoreRosterCursor(u8 *self) {
         for (j = 0; j < n; j++) {
             if (t == Roster_GetSlotLevel(((void *(*)(u16))Roster_GetPlayerSlot)(((S54C374 *)self)->id[j]))) {
                 if (((SeasonPlayerEditSelectMenu *)self)->unk2BA4 == ((S54C374 *)self)->id[j]) {
-                    (*(W54C374 **)(self + 0x2c10))->m(t - 1);
+                    (((W54C374 *)((SeasonPlayerEditSelectMenu *)self)->tabPanel))->m(t - 1);
                     ScrollList_SetIndex(((SeasonPlayerEditSelectMenu *)self)->tabbedScrollList, k, 0, 1);
                     break;
                 }

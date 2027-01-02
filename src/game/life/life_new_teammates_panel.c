@@ -191,41 +191,76 @@ extern void TalkPanel_TurnPage(void *);
 #pragma dont_inline reset
 #pragma opt_optimizecontrolflow reset
 
+typedef struct LifeNewTeammatesPanel {
+    /* 0000 */ u8 pad0[0x19C];
+    /* 019C */ f32 unk19C;
+    /* 01A0 */ f32 unk1A0;
+    /* 01A4 */ u8 unk1A4;
+    /* 01A5 */ u8 pad1A5[0x3];
+    /* 01A8 */ u8 obj1A8[0x78];
+    /* 0220 */ u8 obj220[0x100];
+    /* 0320 */ u8 obj320[0xE0];
+    /* 0400 */ u8 obj400[0xE0];
+    /* 04E0 */ u8 obj4E0[0x4];
+    /* 04E4 */ u8 obj4E4[0x4];
+    /* 04E8 */ u8 obj4E8[0x4];
+    /* 04EC */ void *unk4EC;
+    /* 04F0 */ void *unk4F0;
+    /* 04F4 */ u8 obj4F4[0x1C];
+    /* 0510 */ s16 unk510;
+    /* 0512 */ s16 unk512;
+    /* 0514 */ s32 unk514;
+    /* 0518 */ u8 obj518[0x4];
+} LifeNewTeammatesPanel;
 /* Gives the panel with the players who came to the team this year its starting values. */
 void *LifeNewTeammatesPanel_Create(void *p, void *arg1, void *arg2) {
     u8 *arg0 = (u8 *)p;
     TalkPanel_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_13AC00);
-    ListCursor_Create(arg0 + 0x1A8);
-    Picture_Create(arg0 + 0x220);
-    Pane_Create(arg0 + 0x320);
-    Pane_Create(arg0 + 0x400);
-    PanelHolder_Init(arg0 + 0x4E0, 0);
-    PanelHolder_Init(arg0 + 0x4E4, 0);
-    CursorFrameHolder_Init(arg0 + 0x4E8, 0);
-    NodeGroup_Create(arg0 + 0x4F4);
-    LifeTeammateList_Create(arg0 + 0x518);
-    *(arg0 + 0x1A4) = 0;
-    *(f32 *)(arg0 + 0x19C) = 0.0f;
-    *(f32 *)(arg0 + 0x1A0) = 0.0f;
+    ListCursor_Create(((LifeNewTeammatesPanel *)arg0)->obj1A8);
+    Picture_Create(((LifeNewTeammatesPanel *)arg0)->obj220);
+    Pane_Create(((LifeNewTeammatesPanel *)arg0)->obj320);
+    Pane_Create(((LifeNewTeammatesPanel *)arg0)->obj400);
+    PanelHolder_Init(((LifeNewTeammatesPanel *)arg0)->obj4E0, 0);
+    PanelHolder_Init(((LifeNewTeammatesPanel *)arg0)->obj4E4, 0);
+    CursorFrameHolder_Init(((LifeNewTeammatesPanel *)arg0)->obj4E8, 0);
+    NodeGroup_Create(((LifeNewTeammatesPanel *)arg0)->obj4F4);
+    LifeTeammateList_Create(((LifeNewTeammatesPanel *)arg0)->obj518);
+    *((u8 *)&((LifeNewTeammatesPanel *)arg0)->unk1A4) = 0;
+    ((LifeNewTeammatesPanel *)arg0)->unk19C = 0.0f;
+    ((LifeNewTeammatesPanel *)arg0)->unk1A0 = 0.0f;
     return arg0;
 }
 
+typedef struct LifeTeammateList {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ u8 obj4[0x4];
+    /* 0008 */ void *unk8;
+    /* 000C */ int unkC;
+    /* 0010 */ u8 pad10[0xE4];
+    /* 00F4 */ s32 unkF4;
+} LifeTeammateList;
 /* Prepares the list of new teammates, still empty. */
 void *LifeTeammateList_Create(void *arg0) {
     *(void **)arg0 = ((unsigned int *)lbl_1_data_13AC60);
-    LifeTeammateListNode_InitSentinel((char *)arg0 + 4);
-    *(int *)((char *)arg0 + 0xf4) = 0;
+    LifeTeammateListNode_InitSentinel(((LifeTeammateList *)arg0)->obj4);
+    *(int *)((u8 *)&((LifeTeammateList *)arg0)->unkF4) = 0;
     return arg0;
 }
 
+typedef struct LifeTeammateListNode {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ void *unk4;
+    /* 0008 */ void *unk8;
+    /* 000C */ u8 objC[0x4];
+} LifeTeammateListNode;
 /* Prepares the mark that closes the list of new teammates. */
 void *LifeTeammateListNode_InitSentinel(void *arg0) {
     LifeTeammateListNode_InitBase(arg0);
     *(void **)arg0 = (void *)((unsigned int *)lbl_1_data_13AC70);
-    Player_Create((char *)arg0 + 0xc);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    Player_Create(((LifeTeammateListNode *)arg0)->objC);
+    ((LifeTeammateListNode *)arg0)->unk8 = arg0;
+    ((LifeTeammateListNode *)arg0)->unk4 = arg0;
     return arg0;
 }
 
@@ -239,7 +274,7 @@ void LifeTeammateListNode_InitBase(void *arg0) {
 /* Deletes one entry of the list of new teammates. */
 int LifeTeammateListNode_Destroy(int arg0, int arg1) {
     if (arg0 != 0) {
-        Player_Destroy((char *)arg0 + 0xc, -1);
+        Player_Destroy(((LifeTeammateListNode *)arg0)->objC, -1);
         LifeTeammateListNode_DestroyBase(arg0, 0);
         if (arg1 > 0) {
             LifeTeammateListNode_Free((void *)arg0);
@@ -259,9 +294,9 @@ void *LifeTeammateList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((unsigned int *)lbl_1_data_13AC60);
         LifeTeammateList_Clear(arg0);
-        *(int *)((char *)arg0 + 8) = 0;
-        *(int *)((char *)arg0 + 0xc) = 0;
-        LifeTeammateListNode_Destroy((s32)((char *)arg0 + 4), -1);
+        *(int *)((u8 *)&((LifeTeammateList *)arg0)->unk8) = 0;
+        ((LifeTeammateList *)arg0)->unkC = 0;
+        LifeTeammateListNode_Destroy((s32)(((LifeTeammateList *)arg0)->obj4), -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -315,15 +350,15 @@ extern void *PanelHolder_Destroy(void *, s32);
 /* Deletes the panel with the players who came to the team this year and what it holds. */
 void *LifeNewTeammatesPanel_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        LifeTeammateList_Destroy((u8 *)arg0 + 0x518, -1);
-        NodeGroup_Destroy((u8 *)arg0 + 0x4F4, -1);
-        CursorFrameHolder_Destroy((u8 *)arg0 + 0x4E8, -1);
-        PanelHolder_Destroy((u8 *)arg0 + 0x4E4, -1);
-        PanelHolder_Destroy((u8 *)arg0 + 0x4E0, -1);
-        Pane_Destroy((u8 *)arg0 + 0x400, -1);
-        Pane_Destroy((u8 *)arg0 + 0x320, -1);
-        Picture_Destroy((u8 *)arg0 + 0x220, -1);
-        ListCursor_Destroy((u8 *)arg0 + 0x1A8, -1);
+        LifeTeammateList_Destroy(((LifeNewTeammatesPanel *)arg0)->obj518, -1);
+        NodeGroup_Destroy(((LifeNewTeammatesPanel *)arg0)->obj4F4, -1);
+        CursorFrameHolder_Destroy(((LifeNewTeammatesPanel *)arg0)->obj4E8, -1);
+        PanelHolder_Destroy(((LifeNewTeammatesPanel *)arg0)->obj4E4, -1);
+        PanelHolder_Destroy(((LifeNewTeammatesPanel *)arg0)->obj4E0, -1);
+        Pane_Destroy(((LifeNewTeammatesPanel *)arg0)->obj400, -1);
+        Pane_Destroy(((LifeNewTeammatesPanel *)arg0)->obj320, -1);
+        Picture_Destroy(((LifeNewTeammatesPanel *)arg0)->obj220, -1);
+        ListCursor_Destroy(((LifeNewTeammatesPanel *)arg0)->obj1A8, -1);
         TalkPanel_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -417,13 +452,13 @@ extern "C" void LifeNewTeammatesPanel_Build(u8 *self) {
             }
         }
     }
-    ListCursor_SetOrientation(self + 0x1A8, 1);
-    ListCursor_SetCount(self + 0x1A8, LifeTeammateList_GetCount(self + 0x518));
+    ListCursor_SetOrientation(((LifeNewTeammatesPanel *)self)->obj1A8, 1);
+    ListCursor_SetCount(self + 0x1A8, LifeTeammateList_GetCount(((LifeNewTeammatesPanel *)self)->obj518));
     ListCursor_SetColumns(self + 0x1A8, 1);
     if ((u32)LifeTeammateList_GetCount(self + 0x518) < 5) ListCursor_SetVisibleRows(self + 0x1A8, LifeTeammateList_GetCount(self + 0x518));
     else ListCursor_SetVisibleRows(self + 0x1A8, 5);
     ListCursor_SetScrollByLine(self + 0x1A8, 1);
-    PanelHolder_Set(self + 0x4E0, ((void *(*)(void *, s32))Screen_CreatePanel)(TalkPanel_GetContent(self), 0));
+    PanelHolder_Set(((LifeNewTeammatesPanel *)self)->obj4E0, ((void *(*)(void *, s32))Screen_CreatePanel)(TalkPanel_GetContent(self), 0));
     Pane_SetRoot(PanelHolder_Access(self + 0x4E0), 0);
     p = Layout_GetPlace(FILE_mylife_event_player_select, 0x40000044);
     x = p[0];
@@ -434,7 +469,7 @@ extern "C" void LifeNewTeammatesPanel_Build(u8 *self) {
     q = Layout_GetPlace(FILE_mylife_disp_event, 0x40000038);
     ((O463880 *)PanelHolder_Access(self + 0x4E0))->vf3C(x, y);
     Pane_SetPosXY(PanelHolder_Access(self + 0x4E0), q[0], q[1]);
-    PanelHolder_Set(self + 0x4E4, ((void *(*)(void *, s32))Screen_CreatePanel)((void *)PanelHolder_Get((s32 *)(self + 0x4E0)), 1));
+    PanelHolder_Set(((LifeNewTeammatesPanel *)self)->obj4E4, ((void *(*)(void *, s32))Screen_CreatePanel)((void *)PanelHolder_Get((s32 *)(self + 0x4E0)), 1));
     Pane_SetRoot(PanelHolder_Access(self + 0x4E4), 0);
     p = Layout_GetPlace(FILE_mylife_event_player_select, 0x4000004C);
     x2 = p[0];
@@ -444,23 +479,23 @@ extern "C" void LifeNewTeammatesPanel_Build(u8 *self) {
     y2 -= q[1];
     ((O463880 *)PanelHolder_Access(self + 0x4E4))->vf3C(x2, y2);
     Pane_SetPosXY(PanelHolder_Access(self + 0x4E4), q[0], q[1]);
-    Screen_AttachNode(self + 0x220, (void *)PanelHolder_Get((s32 *)(self + 0x4E0)));
+    Screen_AttachNode(((LifeNewTeammatesPanel *)self)->obj220, (void *)PanelHolder_Get((s32 *)(self + 0x4E0)));
     Pane_SetRoot(self + 0x220, 0);
     Picture_Load(self + 0x220, FILE_mylife_event_player_select, 0x40000108);
-    Screen_AttachNode(self + 0x320, (void *)PanelHolder_Get((s32 *)(self + 0x4E0)));
+    Screen_AttachNode(((LifeNewTeammatesPanel *)self)->obj320, (void *)PanelHolder_Get((s32 *)(self + 0x4E0)));
     Pane_SetRoot(self + 0x320, 0);
     {
         B463880 rc;
         Math_ClearRect(&rc);
         p = Layout_GetPlace(FILE_mylife_event_player_select, 0x40000058);
-        *(s32 *)(self + 0x514) = p[1];
+        ((LifeNewTeammatesPanel *)self)->unk514 = p[1];
         corner = Layout_GetPlace(FILE_mylife_event_player_select, 0x40000054);
-        *(s32 *)(self + 0x514) -= corner[1];
+        ((LifeNewTeammatesPanel *)self)->unk514 -= corner[1];
         fn_1_71920(self + 0x510, corner);
         rc.a = corner[0];
         rc.b = corner[1];
         rc.c = corner[0] + PlayerPlate_GetWidth();
-        rc.d = corner[1] + *(s32 *)(self + 0x514) * 5;
+        rc.d = corner[1] + ((LifeNewTeammatesPanel *)self)->unk514 * 5;
         Pane_SetRectTransformed(self + 0x320, 1);
         Pane_SetRect(self + 0x320, &rc);
     }
@@ -471,28 +506,28 @@ extern "C" void LifeNewTeammatesPanel_Build(u8 *self) {
         O463880 *o = (O463880 *)PlayerPlate_New(self + 0x400, 1);
         Pane_SetRoot(o, 0);
         o->vf44(LifeTeammateList_GetAt(self + 0x518, jj));
-        Pane_SetPosXY(o, *(s16 *)(self + 0x510), *(s16 *)(self + 0x512) + *(s32 *)(self + 0x514) * jj);
+        Pane_SetPosXY(o, ((LifeNewTeammatesPanel *)self)->unk510, ((LifeNewTeammatesPanel *)self)->unk512 + ((LifeNewTeammatesPanel *)self)->unk514 * jj);
         ((O463880 *)(self + 0x4F4))->vf10(o);
     }
     ((O463880 *)(self + 0x4F4))->vf1C(1);
     {
-        *(void **)(self + 0x4EC) = ScrollBar_Add(self, (void *)PanelHolder_Get((s32 *)(self + 0x4E0)), (void *)LifeTeammateList_GetCount(self + 0x518), 0.125f, 5, 0, *(s32 *)(self + 0x514) * 5, 0, 1);
+        ((LifeNewTeammatesPanel *)self)->unk4EC = ScrollBar_Add(self, (void *)PanelHolder_Get((s32 *)(self + 0x4E0)), (void *)LifeTeammateList_GetCount(self + 0x518), 0.125f, 5, 0, ((LifeNewTeammatesPanel *)self)->unk514 * 5, 0, 1);
     }
     Pane_SetRoot(fn_1_10D1C(), 0);
     p = Layout_GetPlace(FILE_mylife_event_player_select, 0x4000005C);
-    ScrollBar_SetPos(*(void **)(self + 0x4EC), p[0], p[1]);
+    ScrollBar_SetPos(((LifeNewTeammatesPanel *)self)->unk4EC, p[0], p[1]);
     if ((u32)LifeTeammateList_GetCount(self + 0x518) > 5) {
         s32 h = ListCursor_GetVisibleRows(self + 0x1A8);
         s32 last = ListCursor_GetFirstRow(self + 0x1A8);
         last += h - 1;
-        ScrollBar_SetPosition(*(void **)(self + 0x4EC), (s32)last, 0);
+        ScrollBar_SetPosition(((LifeNewTeammatesPanel *)self)->unk4EC, (s32)last, 0);
     }
-    *(void **)(self + 0x4F0) = PlayerCard_CreateIn(self, (void *)PanelHolder_Get((s32 *)(self + 0x4E0)), 0, 0, 0);
+    ((LifeNewTeammatesPanel *)self)->unk4F0 = PlayerCard_CreateIn(self, (void *)PanelHolder_Get((s32 *)(self + 0x4E0)), 0, 0, 0);
     Pane_SetRoot(PlayerCard_GetNode(), 0);
-    PlayerCard_SetPlayer(*(void **)(self + 0x4F0), LifeTeammateList_GetAt(self + 0x518, ListCursor_GetIndex(self + 0x1A8)));
-    PlayerCard_SetSideByPosition(*(void **)(self + 0x4F0));
+    PlayerCard_SetPlayer(((LifeNewTeammatesPanel *)self)->unk4F0, LifeTeammateList_GetAt(self + 0x518, ListCursor_GetIndex(self + 0x1A8)));
+    PlayerCard_SetSideByPosition(((LifeNewTeammatesPanel *)self)->unk4F0);
     p = Layout_GetPlace(FILE_mylife_event_player_select, 0x40000050);
-    PlayerCard_SetPos(*(void **)(self + 0x4F0), p[0], p[1]);
+    PlayerCard_SetPos(((LifeNewTeammatesPanel *)self)->unk4F0, p[0], p[1]);
     CursorFrameHolder_Set(self + 0x4E8, CursorFrame_New((void *)PanelHolder_Get((s32 *)(self + 0x4E0)), 1));
     Pane_SetRoot(CursorFrameHolder_Access(self + 0x4E8), 0);
     LifeNewTeammatesPanel_ShowChosen((char *)self);
@@ -522,20 +557,20 @@ void LifeTeammateList_PushBack(void *list, void *arg) {
     if (built != 0) {
         Player_Destroy(tmp, -1);
     }
-    *(void **)((char *)node + 4) = *(void **)((char *)list + 8);
-    *(void **)((char *)node + 8) = (char *)list + 4;
-    *(void **)((char *)*(void **)((char *)list + 8) + 8) = node;
-    *(void **)((char *)list + 8) = node;
-    *(s32 *)((char *)list + 0xF4) += 1;
+    *(void **)((char *)node + 4) = ((LifeTeammateList *)list)->unk8;
+    *(void **)((char *)node + 8) = ((LifeTeammateList *)list)->obj4;
+    *(void **)((char *)((LifeTeammateList *)list)->unk8 + 8) = node;
+    ((LifeTeammateList *)list)->unk8 = node;
+    ((LifeTeammateList *)list)->unkF4 += 1;
 }
 
 void *LifeTeammateListNode_Create(void *, void *);
 /* Makes one entry of the list of new teammates with its value. */
-void *LifeTeammateListNode_Create(void *arg0, void *arg1) { LifeTeammateListNode_InitBase(arg0); *(void **)arg0 = (void *)((unsigned int *)lbl_1_data_13AC70); Player_CreateCopy((char *)arg0 + 0xc, arg1); *(void **)((char *)arg0 + 8) = arg0; *(void **)((char *)arg0 + 4) = arg0; return arg0; }
+void *LifeTeammateListNode_Create(void *arg0, void *arg1) { LifeTeammateListNode_InitBase(arg0); *(void **)arg0 = (void *)((unsigned int *)lbl_1_data_13AC70); Player_CreateCopy(((LifeTeammateListNode *)arg0)->objC, arg1); ((LifeTeammateListNode *)arg0)->unk8 = arg0; ((LifeTeammateListNode *)arg0)->unk4 = arg0; return arg0; }
 
 /* Tells how many entries the list of new teammates has. */
 s32 LifeTeammateList_GetCount(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xF4);
+    return ((LifeTeammateList *)arg0)->unkF4;
 }
 
 extern void *LifeTeammateList_FindEntry(void *, unsigned int);
@@ -554,7 +589,7 @@ void *LifeTeammateList_FindEntry(void *arg0, unsigned int arg1) {
     s32 last;
     u32 i;
     LifeTeammateList_GetBegin(&it, arg0);
-    if (arg1 <= (*(u32 *)((u8 *)arg0 + 0xF4) >> 1)) {
+    if (arg1 <= (((u32)((LifeTeammateList *)arg0)->unkF4) >> 1)) {
         for (i = 0; i < arg1; i++) {
             LifeTeammateListIter_Next(&it);
         }
@@ -562,7 +597,7 @@ void *LifeTeammateList_FindEntry(void *arg0, unsigned int arg1) {
     }
     LifeTeammateList_GetEnd(&last, arg0);
     LifeTeammateListIter_Copy(&it, &last);
-    for (i = *(u32 *)((u8 *)arg0 + 0xF4); i > arg1; i--) {
+    for (i = ((u32)((LifeTeammateList *)arg0)->unkF4); i > arg1; i--) {
         LifeTeammateListIter_Previous(&it);
     }
     return LifeTeammateListIter_GetValue(&it);
@@ -625,12 +660,12 @@ void LifeNewTeammatesPanel_UpdateOpen(u8 *arg0) {
         return;
     }
     if (TalkLog_Get() != NULL && TalkLog_IsVisible(TalkLog_Get()) != 0) {
-        PlayerCard_SetInputLocked(*(void **)(arg0 + 0x4F0), 1);
+        PlayerCard_SetInputLocked(((LifeNewTeammatesPanel *)arg0)->unk4F0, 1);
         return;
     }
-    PlayerCard_SetInputLocked(*(void **)(arg0 + 0x4F0), 0);
+    PlayerCard_SetInputLocked(((LifeNewTeammatesPanel *)arg0)->unk4F0, 0);
     if (Input_IsUpPressed(0) != 0) {
-        ListCursor_MoveUp(arg0 + 0x1A8);
+        ListCursor_MoveUp(((LifeNewTeammatesPanel *)arg0)->obj1A8);
         if (ListCursor_DidMove(arg0 + 0x1A8) == 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         } else if (ListCursor_DidWrap(arg0 + 0x1A8) != 0) {
@@ -638,7 +673,7 @@ void LifeNewTeammatesPanel_UpdateOpen(u8 *arg0) {
         }
         LifeNewTeammatesPanel_StartScroll((char *)arg0);
     } else if (Input_IsDownPressed(0) != 0) {
-        ListCursor_MoveDown(arg0 + 0x1A8);
+        ListCursor_MoveDown(((LifeNewTeammatesPanel *)arg0)->obj1A8);
         if (ListCursor_DidMove(arg0 + 0x1A8) == 0) {
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         } else if (ListCursor_DidWrap(arg0 + 0x1A8) != 0) {
@@ -646,7 +681,7 @@ void LifeNewTeammatesPanel_UpdateOpen(u8 *arg0) {
         }
         LifeNewTeammatesPanel_StartScroll((char *)arg0);
     } else if (Input_IsAcceptPressed(0) != 0) {
-        LifeTalk_GreetTeammate(Player_GetId(LifeTeammateList_GetAt(arg0 + 0x518, ListCursor_GetIndex(arg0 + 0x1A8))));
+        LifeTalk_GreetTeammate(Player_GetId(LifeTeammateList_GetAt(((LifeNewTeammatesPanel *)arg0)->obj518, ListCursor_GetIndex(((LifeNewTeammatesPanel *)arg0)->obj1A8))));
         Sound_PlayEffect(Engine_GetSound(), 0x1001);
         InsertPanel_SetStepDone(arg0, 1);
     }
@@ -657,25 +692,25 @@ void LifeNewTeammatesPanel_UpdateOpen(u8 *arg0) {
 void LifeNewTeammatesPanel_UpdateScroll(u8 *arg0) {
     f32 speed;
     f32 cur;
-    if (*(u8 *)(arg0 + 0x1A4) != 0) {
-        if (Pane_GetY(arg0 + 0x400) != *(f32 *)(arg0 + 0x19C)) {
-            Pane_AddY(arg0 + 0x400, *(f32 *)(arg0 + 0x1A0));
-            speed = *(f32 *)(arg0 + 0x1A0);
+    if (((LifeNewTeammatesPanel *)arg0)->unk1A4 != 0) {
+        if (Pane_GetY(((LifeNewTeammatesPanel *)arg0)->obj400) != ((LifeNewTeammatesPanel *)arg0)->unk19C) {
+            Pane_AddY(arg0 + 0x400, ((LifeNewTeammatesPanel *)arg0)->unk1A0);
+            speed = ((LifeNewTeammatesPanel *)arg0)->unk1A0;
             if (speed > 0.0f) {
                 cur = Pane_GetY(arg0 + 0x400);
-                if (cur >= *(f32 *)(arg0 + 0x19C)) {
-                    Pane_SetY(arg0 + 0x400, *(f32 *)(arg0 + 0x19C));
-                    *(u8 *)(arg0 + 0x1A4) = 0;
+                if (cur >= ((LifeNewTeammatesPanel *)arg0)->unk19C) {
+                    Pane_SetY(arg0 + 0x400, ((LifeNewTeammatesPanel *)arg0)->unk19C);
+                    ((LifeNewTeammatesPanel *)arg0)->unk1A4 = 0;
                 }
             } else if (speed < 0.0f) {
                 cur = Pane_GetY(arg0 + 0x400);
-                if (cur <= *(f32 *)(arg0 + 0x19C)) {
-                    Pane_SetY(arg0 + 0x400, *(f32 *)(arg0 + 0x19C));
-                    *(u8 *)(arg0 + 0x1A4) = 0;
+                if (cur <= ((LifeNewTeammatesPanel *)arg0)->unk19C) {
+                    Pane_SetY(arg0 + 0x400, ((LifeNewTeammatesPanel *)arg0)->unk19C);
+                    ((LifeNewTeammatesPanel *)arg0)->unk1A4 = 0;
                 }
             }
         } else {
-            *(u8 *)(arg0 + 0x1A4) = 0;
+            ((LifeNewTeammatesPanel *)arg0)->unk1A4 = 0;
         }
     }
 }
@@ -685,10 +720,10 @@ extern void PlayerCard_SetPlayer(void *, void *);
 extern void PlayerCard_SetSideByPosition(void *);
 /* Puts the frame over the chosen teammate and shows his card. */
 void LifeNewTeammatesPanel_ShowChosen(char *arg0) {
-    f32 a = (f32)(*(s16 *)(arg0 + 0x512) + *(s32 *)(arg0 + 0x514) * fn_1_83590(arg0 + 0x1A8));
-    Pane_SetPosXY(CursorFrameHolder_Access(arg0 + 0x4E8), (f32)*(s16 *)(arg0 + 0x510), a);
-    PlayerCard_SetPlayer(*(void **)(arg0 + 0x4F0), LifeTeammateList_GetAt(arg0 + 0x518, ListCursor_GetIndex(arg0 + 0x1A8)));
-    PlayerCard_SetSideByPosition(*(void **)(arg0 + 0x4F0));
+    f32 a = (f32)(((LifeNewTeammatesPanel *)arg0)->unk512 + ((LifeNewTeammatesPanel *)arg0)->unk514 * fn_1_83590(((LifeNewTeammatesPanel *)arg0)->obj1A8));
+    Pane_SetPosXY(CursorFrameHolder_Access(((LifeNewTeammatesPanel *)arg0)->obj4E8), (f32)((LifeNewTeammatesPanel *)arg0)->unk510, a);
+    PlayerCard_SetPlayer(((LifeNewTeammatesPanel *)arg0)->unk4F0, LifeTeammateList_GetAt(((LifeNewTeammatesPanel *)arg0)->obj518, ListCursor_GetIndex(arg0 + 0x1A8)));
+    PlayerCard_SetSideByPosition(((LifeNewTeammatesPanel *)arg0)->unk4F0);
 }
 
 /* Starts moving the list of new teammates towards the cursor. */
@@ -696,10 +731,10 @@ void LifeNewTeammatesPanel_StartScroll(char *arg0) {
     f32 f;
     f32 v;
     arg0[0x1A4] = 1;
-    f = Pane_GetY(arg0 + 0x400);
-    v = (f32)(-(*(s32 *)(arg0 + 0x514) * ListCursor_GetFirstRow(arg0 + 0x1A8)));
-    *(f32 *)(arg0 + 0x19C) = v;
-    *(f32 *)(arg0 + 0x1A0) = (v - f) / 8.0f;
+    f = Pane_GetY(((LifeNewTeammatesPanel *)arg0)->obj400);
+    v = (f32)(-(((LifeNewTeammatesPanel *)arg0)->unk514 * ListCursor_GetFirstRow(((LifeNewTeammatesPanel *)arg0)->obj1A8)));
+    ((LifeNewTeammatesPanel *)arg0)->unk19C = v;
+    ((LifeNewTeammatesPanel *)arg0)->unk1A0 = (v - f) / 8.0f;
 }
 
 /* Gives the entry before this one in the list of new teammates. */
@@ -712,7 +747,7 @@ s32 LifeTeammateListNode_GetNext(void *arg0) {
 
 /* Gives what one entry of the list of new teammates keeps. */
 void *LifeTeammateListNode_GetValue(void *arg0) {
-    return (char *)arg0 + 0xC;
+    return ((LifeTeammateListNode *)arg0)->objC;
 }
 
 /* Deletes the common part of an entry of the list of new teammates. */

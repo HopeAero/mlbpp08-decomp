@@ -326,20 +326,26 @@ extern "C" void *LifeTextFrame_New(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
 
+typedef struct LifeTextFrame {
+    /* 0000 */ u8 pad0[0x158];
+    /* 0158 */ void *unk158;
+    /* 015C */ void *unk15C;
+    /* 0160 */ s32 unk160;
+} LifeTextFrame;
 #pragma cplusplus on
 /* Deletes the frame that explains things at the foot of a screen. */
 extern "C" void *LifeTextFrame_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VObj4E4030 *obj = *(VObj4E4030 **)((char *)arg0 + 0x158);
+        VObj4E4030 *obj = ((VObj4E4030 *)((LifeTextFrame *)arg0)->unk158);
         *(void **)arg0 = ((u8 *)lbl_1_data_141138);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((char *)arg0 + 0x158) = 0;
+            ((LifeTextFrame *)arg0)->unk158 = 0;
         }
-        obj = *(VObj4E4030 **)((char *)arg0 + 0x15C);
+        obj = ((VObj4E4030 *)((LifeTextFrame *)arg0)->unk15C);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((char *)arg0 + 0x15C) = 0;
+            ((LifeTextFrame *)arg0)->unk15C = 0;
         }
         Panel_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -403,15 +409,15 @@ void fn_1_4DCB78(void) {
 #pragma cplusplus on
 /* Writes one of the two lines of the frame. */
 extern "C" void LifeTextFrame_SetLine(u8 *arg0, void *arg1, s32 arg2) {
-    LifeTextFrame_SetLineCount(arg0, *(s32 *)(arg0 + 0x160));
+    LifeTextFrame_SetLineCount(arg0, ((LifeTextFrame *)arg0)->unk160);
     switch (arg2) {
     case 0:
-        (*(VChild4E23E0 **)(arg0 + 0x158))->vf40(arg1);
-        Pane_AddX(*(void **)(arg0 + 0x15C), (f32)-*(u16 *)(*(u8 **)(arg0 + 0x15C) + 0x188));
+        (((VChild4E23E0 *)((LifeTextFrame *)arg0)->unk158))->vf40(arg1);
+        Pane_AddX(((LifeTextFrame *)arg0)->unk15C, (f32)-*(u16 *)(((u8 *)((LifeTextFrame *)arg0)->unk15C) + 0x188));
         break;
     case 1:
-        (*(VChild4E23E0 **)(arg0 + 0x15C))->vf40(arg1);
-        Pane_AddX(*(void **)(arg0 + 0x15C), (f32)-*(u16 *)(*(u8 **)(arg0 + 0x15C) + 0x188));
+        (((VChild4E23E0 *)((LifeTextFrame *)arg0)->unk15C))->vf40(arg1);
+        Pane_AddX(((LifeTextFrame *)arg0)->unk15C, (f32)-*(u16 *)(((u8 *)((LifeTextFrame *)arg0)->unk15C) + 0x188));
         break;
     }
 }
@@ -454,10 +460,10 @@ void LifeTextFrame_SetLineCount(void * self_, s32 n) {
 void LifeTextFrame_SetLineY(u8 *arg0, s32 arg1, s32 arg2) {
     switch (arg2) {
     case 0:
-        Pane_SetY(*(void **)(arg0 + 0x158), (f32)arg1);
+        Pane_SetY(((LifeTextFrame *)arg0)->unk158, (f32)arg1);
         break;
     case 1:
-        Pane_SetY(*(void **)(arg0 + 0x15C), (f32)arg1);
+        Pane_SetY(((LifeTextFrame *)arg0)->unk15C, (f32)arg1);
         break;
     }
 }
@@ -466,10 +472,10 @@ void LifeTextFrame_SetLineY(u8 *arg0, s32 arg1, s32 arg2) {
 void LifeTextFrame_SetLineSpacing(u8 *arg0, s32 arg1, s32 arg2) {
     switch (arg2) {
     case 0:
-        Text_SetLineSpacing(*(void **)(arg0 + 0x158), arg1);
+        Text_SetLineSpacing(((LifeTextFrame *)arg0)->unk158, arg1);
         break;
     case 1:
-        Text_SetLineSpacing(*(void **)(arg0 + 0x15C), arg1);
+        Text_SetLineSpacing(((LifeTextFrame *)arg0)->unk15C, arg1);
         break;
     }
 }

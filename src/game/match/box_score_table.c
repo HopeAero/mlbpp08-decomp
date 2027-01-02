@@ -92,14 +92,31 @@ public:
     u8 pad37D8[0x54];
     Obj1ACE70Sub m382C;
 };
+typedef struct BoxScoreTable {
+    /* 0000 */ u8 pad0[0x2C20];
+    /* 2C20 */ void *unk2C20;
+    /* 2C24 */ void *unk2C24;
+    /* 2C28 */ u8 pad2C28[0x8];
+    /* 2C30 */ u8 obj2C30[0xC0];
+    /* 2CF0 */ s32 unk2CF0;
+    /* 2CF4 */ s32 unk2CF4;
+    /* 2CF8 */ u8 pad2CF8[0x4];
+    /* 2CFC */ s32 unk2CFC;
+    /* 2D00 */ u8 pad2D00[0xA80];
+    /* 3780 */ u8 obj3780[0x1C];
+    /* 379C */ u8 obj379C[0x1C];
+    /* 37B8 */ u8 obj37B8[0x1C];
+    /* 37D4 */ u8 obj37D4[0x58];
+    /* 382C */ u8 obj382C[0x4];
+} BoxScoreTable;
 #pragma cplusplus reset
 void *BoxScoreTable_Create(void *arg0) {
     BoxScore_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_40550);
-    NodeGroup_Create((char *)arg0 + 0x3780);
-    TableRowList_Create((char *)arg0 + 0x379C);
-    TableRowList_Create((char *)arg0 + 0x37B8);
-    __construct_array((char *)arg0 + 0x37D4, Fader_Create, Fader_Destroy, 0x58, 2);
+    NodeGroup_Create(((BoxScoreTable *)arg0)->obj3780);
+    TableRowList_Create(((BoxScoreTable *)arg0)->obj379C);
+    TableRowList_Create(((BoxScoreTable *)arg0)->obj37B8);
+    __construct_array(((BoxScoreTable *)arg0)->obj37D4, Fader_Create, Fader_Destroy, 0x58, 2);
     return arg0;
 }
 
@@ -242,10 +259,10 @@ void TableRowList_CopyPlace(s32 *arg0, s32 *arg1) { *arg0 = *arg1; }
 
 void *BoxScoreTable_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        __destroy_arr((char *)arg0 + 0x37D4, Fader_Destroy, 0x58, 2);
-        TableRowList_Destroy((char *)arg0 + 0x37B8, -1);
-        TableRowList_Destroy((char *)arg0 + 0x379C, -1);
-        NodeGroup_Destroy((char *)arg0 + 0x3780, -1);
+        __destroy_arr(((BoxScoreTable *)arg0)->obj37D4, Fader_Destroy, 0x58, 2);
+        TableRowList_Destroy(((BoxScoreTable *)arg0)->obj37B8, -1);
+        TableRowList_Destroy(((BoxScoreTable *)arg0)->obj379C, -1);
+        NodeGroup_Destroy(((BoxScoreTable *)arg0)->obj3780, -1);
         BoxScore_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -278,10 +295,10 @@ void BoxScoreTable_LoadFiles(void *arg0) {
 extern "C" void BoxScoreTable_PlaceTable(Obj1ACAC8 *arg0) {
     s32 n;
     BoxScore_PlaceTable(arg0);
-    if (M2C_FIELD(arg0, s32 *, 0x2CFC) >= arg0->vf118()) {
+    if (((BoxScoreTable *)arg0)->unk2CFC >= arg0->vf118()) {
         n = arg0->vf118() - 1;
-        Node_SetAlphaTree(((Obj1ACAC8Sub *)((u8 *)arg0 + 0x379C))->vf14(n), 0.5f);
-        Node_SetAlphaTree(((Obj1ACAC8Sub *)((u8 *)arg0 + 0x3780))->vf14(n), 0.5f);
+        Node_SetAlphaTree(((Obj1ACAC8Sub *)(((BoxScoreTable *)arg0)->obj379C))->vf14(n), 0.5f);
+        Node_SetAlphaTree(((Obj1ACAC8Sub *)(((BoxScoreTable *)arg0)->obj3780))->vf14(n), 0.5f);
     }
 }
 #pragma cplusplus reset
@@ -340,14 +357,14 @@ extern "C" void BoxScoreTable_BuildFrame(void *arg0) {
     Math_ClearVec4(b);
     Layout_LoadPoint(a, FILE_env_result_pitcher_batter, 0x4000006C);
     Layout_LoadPoint(b, FILE_env_result_pitcher_batter, 0x40000070);
-    M2C_FIELD(arg0, void **, 0x2C20) = ScrollBar_Add(arg0, Screen_GetLayer(arg0, 0xD), 0xB, 9, 8, (s32)(b[1] - a[1]), 0, 0, 0.125f);
-    Pane_SetRoot(fn_1_10D1C(M2C_FIELD(arg0, void **, 0x2C20)), 0);
-    ScrollBar_SetPos(M2C_FIELD(arg0, void **, 0x2C20), a[0], a[1]);
+    ((BoxScoreTable *)arg0)->unk2C20 = ScrollBar_Add(arg0, Screen_GetLayer(arg0, 0xD), 0xB, 9, 8, (s32)(b[1] - a[1]), 0, 0, 0.125f);
+    Pane_SetRoot(fn_1_10D1C(((BoxScoreTable *)arg0)->unk2C20), 0);
+    ScrollBar_SetPos(((BoxScoreTable *)arg0)->unk2C20, a[0], a[1]);
     Layout_LoadPoint(a, FILE_env_result_pitcher_batter, 0x40000074);
     Layout_LoadPoint(b, FILE_env_result_pitcher_batter, 0x40000078);
-    M2C_FIELD(arg0, void **, 0x2C24) = ScrollBar_Add(arg0, Screen_GetLayer(arg0, 0xD), 0xB, 9, 8, (s32)(b[0] - a[0]), 1, 0, 0.125f);
-    Pane_SetRoot(fn_1_10D1C(M2C_FIELD(arg0, void **, 0x2C24)), 0);
-    ScrollBar_SetPos(M2C_FIELD(arg0, void **, 0x2C24), a[0], a[1]);
+    ((BoxScoreTable *)arg0)->unk2C24 = ScrollBar_Add(arg0, Screen_GetLayer(arg0, 0xD), 0xB, 9, 8, (s32)(b[0] - a[0]), 1, 0, 0.125f);
+    Pane_SetRoot(fn_1_10D1C(((BoxScoreTable *)arg0)->unk2C24), 0);
+    ScrollBar_SetPos(((BoxScoreTable *)arg0)->unk2C24, a[0], a[1]);
 }
 /* Sets a point to zero. */
 extern "C" inline void Math_ClearVec4(f32 *arg0) {
@@ -360,9 +377,9 @@ extern "C" inline void Math_ClearVec4(f32 *arg0) {
 
 #pragma cplusplus on
 extern "C" void BoxScoreTable_UpdateScroll(u8 *arg0) {
-    ((Obj1ACE18Sub *)(arg0 + 0x37D4))->vf1C();
-    ((Obj1ACE18Sub *)(arg0 + 0x382C))->vf1C();
-    TableSlide_Update(arg0 + 0x2C30);
+    ((Obj1ACE18Sub *)(((BoxScoreTable *)arg0)->obj37D4))->vf1C();
+    ((Obj1ACE18Sub *)(((BoxScoreTable *)arg0)->obj382C))->vf1C();
+    TableSlide_Update(((BoxScoreTable *)arg0)->obj2C30);
 }
 
 extern s32 lbl_1_bss_9348;
@@ -372,12 +389,12 @@ extern "C" void BoxScoreTable_SetRowsOpacity(u8 *, f32);
 extern "C" void BoxScoreTable_ScrollUp(Obj1ACAC8 *arg0) {
     Obj1ACE70 *self = (Obj1ACE70 *)arg0;
     s32 n;
-    if (M2C_FIELD(arg0, s32 *, 0x2CF4) > 0) {
-        TableSlide_ScrollDown((u8 *)arg0 + 0x2C30, (f32)lbl_1_bss_9348, 8.0f);
-        M2C_FIELD(arg0, s32 *, 0x2CF4)--;
-        ScrollBar_SetPosition(M2C_FIELD(arg0, void **, 0x2C20), M2C_FIELD(arg0, s32 *, 0x2CF4) + arg0->vf118() - 1, 0);
+    if (((BoxScoreTable *)arg0)->unk2CF4 > 0) {
+        TableSlide_ScrollDown(((BoxScoreTable *)arg0)->obj2C30, (f32)lbl_1_bss_9348, 8.0f);
+        ((BoxScoreTable *)arg0)->unk2CF4--;
+        ScrollBar_SetPosition(((BoxScoreTable *)arg0)->unk2C20, ((BoxScoreTable *)arg0)->unk2CF4 + arg0->vf118() - 1, 0);
         BoxScoreTable_SetRowsOpacity((u8 *)arg0, 1.0f);
-        n = M2C_FIELD(arg0, s32 *, 0x2CF4) + arg0->vf118() - 1;
+        n = ((BoxScoreTable *)arg0)->unk2CF4 + arg0->vf118() - 1;
         self->m37D4.vf24();
         self->m37D4.vf18(self->m379C.vf14(n));
         self->m37D4.vf18(self->m3780.vf14(n));
@@ -394,12 +411,12 @@ extern "C" void BoxScoreTable_ScrollUp(Obj1ACAC8 *arg0) {
 extern "C" void BoxScoreTable_ScrollDown(Obj1ACAC8 *arg0) {
     Obj1ACE70 *self = (Obj1ACE70 *)arg0;
     s32 n;
-    if (M2C_FIELD(arg0, s32 *, 0x2CFC) - M2C_FIELD(arg0, s32 *, 0x2CF4) > arg0->vf118()) {
-        TableSlide_ScrollDown((u8 *)arg0 + 0x2C30, (f32)-lbl_1_bss_9348, 8.0f);
-        M2C_FIELD(arg0, s32 *, 0x2CF4)++;
-        ScrollBar_SetPosition(M2C_FIELD(arg0, void **, 0x2C20), M2C_FIELD(arg0, s32 *, 0x2CF4) + arg0->vf118() - 1, 0);
+    if (((BoxScoreTable *)arg0)->unk2CFC - ((BoxScoreTable *)arg0)->unk2CF4 > arg0->vf118()) {
+        TableSlide_ScrollDown(((BoxScoreTable *)arg0)->obj2C30, (f32)-lbl_1_bss_9348, 8.0f);
+        ((BoxScoreTable *)arg0)->unk2CF4++;
+        ScrollBar_SetPosition(((BoxScoreTable *)arg0)->unk2C20, ((BoxScoreTable *)arg0)->unk2CF4 + arg0->vf118() - 1, 0);
         BoxScoreTable_SetRowsOpacity((u8 *)arg0, 1.0f);
-        n = M2C_FIELD(arg0, s32 *, 0x2CF4) + arg0->vf118() - 1;
+        n = ((BoxScoreTable *)arg0)->unk2CF4 + arg0->vf118() - 1;
         self->m37D4.vf24();
         self->m37D4.vf18(self->m379C.vf14(n));
         self->m37D4.vf18(self->m3780.vf14(n));
@@ -421,10 +438,10 @@ extern "C" void BoxScoreTable_ScrollDown(Obj1ACAC8 *arg0) {
 #pragma cplusplus on
 extern "C" void BoxScoreTable_ScrollRight(Obj1ACAC8 *arg0) {
     if (arg0->vf11C()) {
-        Item1AD3C4 *item = arg0->vf110(M2C_FIELD(arg0, s32 *, 0x2CF0));
-        TableSlide_ScrollAcross((u8 *)arg0 + 0x2C30, -item->unk4, 8.0f);
-        M2C_FIELD(arg0, s32 *, 0x2CF0)++;
-        ScrollBar_SetPosition(M2C_FIELD(arg0, void **, 0x2C24), M2C_FIELD(arg0, s32 *, 0x2CF0) + arg0->vf114() - 1, 0);
+        Item1AD3C4 *item = arg0->vf110(((BoxScoreTable *)arg0)->unk2CF0);
+        TableSlide_ScrollAcross(((BoxScoreTable *)arg0)->obj2C30, -item->unk4, 8.0f);
+        ((BoxScoreTable *)arg0)->unk2CF0++;
+        ScrollBar_SetPosition(((BoxScoreTable *)arg0)->unk2C24, ((BoxScoreTable *)arg0)->unk2CF0 + arg0->vf114() - 1, 0);
     }
 }
 #pragma cplusplus reset
@@ -440,10 +457,10 @@ void NumberText_SetValue(void *, s32, s32, s32);
 void NumberText_SetSymbol(void *, s32);
 #pragma cplusplus on
 extern "C" void BoxScoreTable_ScrollLeft(Obj1ACAC8 *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x2CF0) > 0) {
-        TableSlide_ScrollAcross((u8 *)arg0 + 0x2C30, arg0->vf110(M2C_FIELD(arg0, s32 *, 0x2CF0) - 1)->unk4, 8.0f);
-        M2C_FIELD(arg0, s32 *, 0x2CF0)--;
-        ScrollBar_SetPosition(M2C_FIELD(arg0, void **, 0x2C24), M2C_FIELD(arg0, s32 *, 0x2CF0) + arg0->vf114() - 1, 0);
+    if (((BoxScoreTable *)arg0)->unk2CF0 > 0) {
+        TableSlide_ScrollAcross(((BoxScoreTable *)arg0)->obj2C30, arg0->vf110(((BoxScoreTable *)arg0)->unk2CF0 - 1)->unk4, 8.0f);
+        ((BoxScoreTable *)arg0)->unk2CF0--;
+        ScrollBar_SetPosition(((BoxScoreTable *)arg0)->unk2C24, ((BoxScoreTable *)arg0)->unk2CF0 + arg0->vf114() - 1, 0);
     }
 }
 
@@ -451,7 +468,7 @@ extern "C" void BoxScoreTable_SetRowsOpacity(u8 *arg0, f32 x) {
     s32 i;
     s32 n;
 
-    n = ((Obj1ACAC8Sub *)(arg0 + 0x379C))->vf0C();
+    n = ((Obj1ACAC8Sub *)(((BoxScoreTable *)arg0)->obj379C))->vf0C();
     for (i = 0; i < n; i++) {
         Node_SetAlphaTree(((Obj1ACAC8Sub *)(arg0 + 0x379C))->vf14(i), x);
         Node_SetAlphaTree(((Obj1ACAC8Sub *)(arg0 + 0x3780))->vf14(i), x);

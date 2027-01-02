@@ -264,23 +264,31 @@ extern "C" void *TeamCell_Init(Fn23C1CCObj *obj, s32 arg1, s32 arg2, s32 arg3) {
     return obj;
 }
 
+typedef struct TeamCell {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ VObjDel44E4D4 *unkDC;
+    /* 00E0 */ VObjDel44E4D4 *unkE0;
+    /* 00E4 */ void *unkE4;
+    /* 00E8 */ s32 unkE8;
+    /* 00EC */ s32 unkEC;
+} TeamCell;
 #pragma cplusplus on
 /* Frees the cell of a team with its logo. */
 extern "C" void *TeamCell_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        VObjDel44E4D4 *a = *(VObjDel44E4D4 **)((u8 *)arg0 + 0xE4);
+        VObjDel44E4D4 *a = ((VObjDel44E4D4 *)((TeamCell *)arg0)->unkE4);
         *(void **)arg0 = ((u8 *)lbl_1_data_617E0);
         if (a != 0) {
             delete a;
-            *(void **)((u8 *)arg0 + 0xE4) = 0;
+            ((TeamCell *)arg0)->unkE4 = 0;
         }
-        if (*(VObjDel44E4D4 **)((u8 *)arg0 + 0xDC) != 0) {
-            delete *(VObjDel44E4D4 **)((u8 *)arg0 + 0xDC);
-            *(void **)((u8 *)arg0 + 0xDC) = 0;
+        if (((TeamCell *)arg0)->unkDC != 0) {
+            delete ((TeamCell *)arg0)->unkDC;
+            *(void **)((u8 *)&((TeamCell *)arg0)->unkDC) = 0;
         }
-        if (*(VObjDel44E4D4 **)((u8 *)arg0 + 0xE0) != 0) {
-            delete *(VObjDel44E4D4 **)((u8 *)arg0 + 0xE0);
-            *(void **)((u8 *)arg0 + 0xE0) = 0;
+        if (((TeamCell *)arg0)->unkE0 != 0) {
+            delete ((TeamCell *)arg0)->unkE0;
+            *(void **)((u8 *)&((TeamCell *)arg0)->unkE0) = 0;
         }
         if (arg0 != 0) {
             Pane_Destroy(arg0, 0);
@@ -429,8 +437,8 @@ struct VObj23C4F0 {
 };
 /* Puts a team in a cell with a given colour. */
 extern "C" void TeamCell_SetTeamAndColor(void *arg0, s32 arg1, s32 arg2) {
-    TeamLogo_SetTeam(M2C_FIELD(arg0, void **, 0xE4), arg1);
-    M2C_FIELD(arg0, s32 *, 0xEC) = arg1;
+    TeamLogo_SetTeam(((TeamCell *)arg0)->unkE4, arg1);
+    ((TeamCell *)arg0)->unkEC = arg1;
     ((VObj23C4F0 *)arg0)->vf64(arg2);
 }
 #pragma cplusplus reset
@@ -438,7 +446,7 @@ extern "C" void TeamCell_SetTeamAndColor(void *arg0, s32 arg1, s32 arg2) {
 /* Gives a cell the background of a league: American, National or none. */
 void TeamCell_SetColor(void *arg0, s32 arg1) {
     extern s32 * const lbl_1_rodata_1FF30[];
-    s32 *tbl = lbl_1_rodata_1FF30[M2C_FIELD(arg0, s32 *, 0xE8)];
+    s32 *tbl = lbl_1_rodata_1FF30[((TeamCell *)arg0)->unkE8];
     s32 v;
     if (arg1 == 0) {
         v = tbl[1];
@@ -447,18 +455,18 @@ void TeamCell_SetColor(void *arg0, s32 arg1) {
     } else {
         v = tbl[2];
     }
-    Picture_Load(M2C_FIELD(arg0, void **, 0xDC), FILE_env_team_logo_bg, v);
+    Picture_Load(((void *)((TeamCell *)arg0)->unkDC), FILE_env_team_logo_bg, v);
 }
 
 #pragma cplusplus on
 /* Shows or hides the mark over the cell of a team. */
 extern "C" void TeamCell_ShowMark(void *arg0, s32 arg1) {
-    (*(V2443C0 **)((u8 *)arg0 + 0xE0))->vf10(arg1);
+    (((V2443C0 *)((TeamCell *)arg0)->unkE0))->vf10(arg1);
 }
 #pragma cplusplus reset
 /* Tells whether the mark over the cell of a team is shown. */
 u32 TeamCell_IsMarked(void *arg0) {
-    return (M2C_FIELD(M2C_FIELD(arg0, void **, 0xE0), u8 *, 0x24) >> 6) & 1;
+    return (M2C_FIELD(((void *)((TeamCell *)arg0)->unkE0), u8 *, 0x24) >> 6) & 1;
 }
 
 #pragma cplusplus on
@@ -515,17 +523,26 @@ extern "C" void *LogoText_CreateIn(void *arg0, void *arg1, void *arg2) {
     }
     return p;
 }
+typedef struct LogoText {
+    /* 0000 */ void *unk0;
+    /* 0004 */ u8 pad4[0x12C];
+    /* 0130 */ u8 *unk130;
+    /* 0134 */ u8 pad134[0x44];
+    /* 0178 */ void *unk178;
+    /* 017C */ u8 pad17C[0x2];
+    /* 017E */ u16 unk17E;
+} LogoText;
 #pragma cplusplus reset
 /* Frees the letters of a written logo. */
 void *LogoText_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         void *p;
-        M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_61848);
-        p = M2C_FIELD(arg0, void **, 0x178);
+        ((LogoText *)arg0)->unk0 = ((u8 *)lbl_1_data_61848);
+        p = ((LogoText *)arg0)->unk178;
         if (p != 0) {
             if (p != 0) {
                 Memory_DeleteArray(p);
-                M2C_FIELD(arg0, void **, 0x178) = 0;
+                ((LogoText *)arg0)->unk178 = 0;
             }
         }
         TextBase_Destroy(arg0, 0);
@@ -764,9 +781,9 @@ struct Fn23CDBCObj {
 #pragma cplusplus reset
 /* Moves one letter of a written logo up or down. */
 void LogoText_SetLetterY(void *arg0, u8 arg1, s32 arg2) {
-    s16 *e = (s16 *)(M2C_FIELD(arg0, u8 **, 0x130) + arg1 * 0x1C);
+    s16 *e = (s16 *)(((LogoText *)arg0)->unk130 + arg1 * 0x1C);
     e[3] = arg2;
-    e[5] = e[3] + M2C_FIELD(arg0, u16 *, 0x17E);
+    e[5] = e[3] + ((LogoText *)arg0)->unk17E;
 }
 
 #pragma cplusplus on

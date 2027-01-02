@@ -676,40 +676,76 @@ static inline void clr_11353C(List11353C *l) { s32 i; l->n = 0; for (i = 0; i < 
 
 extern void *lbl_1_data_1A5F8[];
 
+typedef struct CharacterViewAnim {
+    /* 0000 */ void *unk0;
+    /* 0004 */ void *unk4;
+    /* 0008 */ u8 pad8[0x4];
+    /* 000C */ s32 unkC;
+    /* 0010 */ s32 unk10;
+    /* 0014 */ s32 unk14;
+    /* 0018 */ s32 unk18;
+    /* 001C */ s32 unk1C;
+    /* 0020 */ u8 unk20;
+    /* 0021 */ u8 unk21;
+    /* 0022 */ u8 pad22[0x2];
+    /* 0024 */ s32 unk24;
+    /* 0028 */ s32 unk28;
+    /* 002C */ u8 unk2C;
+    /* 002D */ u8 unk2D;
+    /* 002E */ u8 pad2E[0x2];
+    /* 0030 */ s32 unk30;
+    /* 0034 */ s32 unk34;
+    /* 0038 */ u8 unk38;
+    /* 0039 */ u8 pad39[0x3];
+    /* 003C */ void *unk3C;
+    /* 0040 */ s32 unk40;
+    /* 0044 */ s32 unk44;
+    /* 0048 */ s32 unk48;
+    /* 004C */ s32 unk4C;
+    /* 0050 */ s32 unk50;
+    /* 0054 */ s32 unk54;
+    /* 0058 */ s32 unk58;
+    /* 005C */ s32 unk5C;
+    /* 0060 */ s32 unk60;
+    /* 0064 */ s32 unk64;
+    /* 0068 */ s32 unk68;
+    /* 006C */ s32 unk6C;
+    /* 0070 */ s32 unk70;
+} CharacterViewAnim;
 /* Creates the part that moves the character shown alone in a menu, waiting in no pose. */
 void *CharacterViewAnim_Create(void *arg0) {
     s32 zero = 0;
     s32 neg = -1;
     Anim_CreateMover(arg0);
-    M2C_FIELD(arg0, void **, 0x0) = ((u8 *)lbl_1_data_1A5F8);
-    M2C_FIELD(arg0, s32 *, 0xC) = zero;
-    M2C_FIELD(arg0, s32 *, 0x10) = neg;
-    M2C_FIELD(arg0, s32 *, 0x14) = zero;
-    M2C_FIELD(arg0, s32 *, 0x18) = zero;
-    M2C_FIELD(arg0, s32 *, 0x1C) = zero;
-    M2C_FIELD(arg0, u8 *, 0x20) = zero;
-    M2C_FIELD(arg0, u8 *, 0x21) = zero;
-    M2C_FIELD(arg0, s32 *, 0x24) = zero;
-    M2C_FIELD(arg0, s32 *, 0x28) = zero;
-    M2C_FIELD(arg0, u8 *, 0x2C) = zero;
-    M2C_FIELD(arg0, u8 *, 0x2D) = zero;
-    M2C_FIELD(arg0, s32 *, 0x30) = zero;
-    M2C_FIELD(arg0, s32 *, 0x34) = zero;
-    M2C_FIELD(arg0, u8 *, 0x38) = zero;
-    M2C_FIELD(arg0, s32 *, 0x4C) = neg;
-    M2C_FIELD(arg0, s32 *, 0x50) = neg;
-    M2C_FIELD(arg0, s32 *, 0x5C) = zero;
-    M2C_FIELD(arg0, s32 *, 0x68) = neg;
-    M2C_FIELD(arg0, s32 *, 0x54) = neg;
-    M2C_FIELD(arg0, s32 *, 0x60) = zero;
-    M2C_FIELD(arg0, s32 *, 0x6C) = neg;
-    M2C_FIELD(arg0, s32 *, 0x58) = neg;
-    M2C_FIELD(arg0, s32 *, 0x64) = zero;
-    M2C_FIELD(arg0, s32 *, 0x70) = neg;
-    M2C_FIELD(arg0, void **, 0x3C) = arg0;
-    M2C_FIELD(arg0, s32 *, 0x40) = 1;
-    M2C_FIELD(arg0, s32 *, 0x44) = zero;
-    M2C_FIELD(arg0, s32 *, 0x48) = zero;
+    ((CharacterViewAnim *)arg0)->unk0 = ((u8 *)lbl_1_data_1A5F8);
+    ((CharacterViewAnim *)arg0)->unkC = zero;
+    ((CharacterViewAnim *)arg0)->unk10 = neg;
+    ((CharacterViewAnim *)arg0)->unk14 = zero;
+    ((CharacterViewAnim *)arg0)->unk18 = zero;
+    ((CharacterViewAnim *)arg0)->unk1C = zero;
+    ((CharacterViewAnim *)arg0)->unk20 = zero;
+    ((CharacterViewAnim *)arg0)->unk21 = zero;
+    ((CharacterViewAnim *)arg0)->unk24 = zero;
+    ((CharacterViewAnim *)arg0)->unk28 = zero;
+    ((CharacterViewAnim *)arg0)->unk2C = zero;
+    ((CharacterViewAnim *)arg0)->unk2D = zero;
+    ((CharacterViewAnim *)arg0)->unk30 = zero;
+    ((CharacterViewAnim *)arg0)->unk34 = zero;
+    ((CharacterViewAnim *)arg0)->unk38 = zero;
+    ((CharacterViewAnim *)arg0)->unk4C = neg;
+    ((CharacterViewAnim *)arg0)->unk50 = neg;
+    ((CharacterViewAnim *)arg0)->unk5C = zero;
+    ((CharacterViewAnim *)arg0)->unk68 = neg;
+    ((CharacterViewAnim *)arg0)->unk54 = neg;
+    ((CharacterViewAnim *)arg0)->unk60 = zero;
+    ((CharacterViewAnim *)arg0)->unk6C = neg;
+    ((CharacterViewAnim *)arg0)->unk58 = neg;
+    ((CharacterViewAnim *)arg0)->unk64 = zero;
+    ((CharacterViewAnim *)arg0)->unk70 = neg;
+    ((CharacterViewAnim *)arg0)->unk3C = arg0;
+    ((CharacterViewAnim *)arg0)->unk40 = 1;
+    ((CharacterViewAnim *)arg0)->unk44 = zero;
+    ((CharacterViewAnim *)arg0)->unk48 = zero;
     return arg0;
 }
 
@@ -771,71 +807,71 @@ void CharacterViewAnim_SetModel(void *arg0, void *arg1) {
 
 /* Chooses which of the 42 poses of the menus the character takes. */
 void CharacterViewAnim_SetPose(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, u8 *, 0x38) = 0;
+    ((CharacterViewAnim *)arg0)->unk38 = 0;
     M2C_FIELD(arg0, void **, 0x10) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x14) = (s32)CharacterView_GetPoseRow(arg1);
-    M2C_FIELD(arg0, s32 *, 0x44) = 0;
-    M2C_FIELD(arg0, s32 *, 0x48) = 0;
+    ((CharacterViewAnim *)arg0)->unk14 = (s32)CharacterView_GetPoseRow(arg1);
+    ((CharacterViewAnim *)arg0)->unk44 = 0;
+    ((CharacterViewAnim *)arg0)->unk48 = 0;
 }
 
 /* Asks for the motions of a batting form to show it in a menu. */
 void CharacterViewAnim_SetBattingForm(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, u8 *, 0x38) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1C) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x18) = (s32)MotionFiles_GetBattingForm(MotionFiles_Get(), M2C_FIELD(arg0, s32 *, 0x1C));
-    M2C_FIELD(arg0, u8 *, 0x20) = 0;
-    MotionFiles_LoadBattingForm(MotionFiles_Get(), arg1, M2C_FIELD(arg0, s32 *, 0x1C));
-    M2C_FIELD(arg0, s32 *, 0x44) = 0;
-    M2C_FIELD(arg0, s32 *, 0x48) = 0;
+    ((CharacterViewAnim *)arg0)->unk38 = 0;
+    ((CharacterViewAnim *)arg0)->unk1C = arg2;
+    ((CharacterViewAnim *)arg0)->unk18 = (s32)MotionFiles_GetBattingForm(MotionFiles_Get(), ((CharacterViewAnim *)arg0)->unk1C);
+    ((CharacterViewAnim *)arg0)->unk20 = 0;
+    MotionFiles_LoadBattingForm(MotionFiles_Get(), arg1, ((CharacterViewAnim *)arg0)->unk1C);
+    ((CharacterViewAnim *)arg0)->unk44 = 0;
+    ((CharacterViewAnim *)arg0)->unk48 = 0;
 }
 
 /* Asks for the motions of a pitching form to show it in a menu. */
 void CharacterViewAnim_SetPitchingForm(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, u8 *, 0x38) = 0;
-    M2C_FIELD(arg0, s32 *, 0x28) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x24) = (s32)MotionFiles_GetPitchingForm(MotionFiles_Get(), M2C_FIELD(arg0, s32 *, 0x28));
-    M2C_FIELD(arg0, u8 *, 0x2C) = 0;
-    MotionFiles_LoadPitchingForm(MotionFiles_Get(), arg1, M2C_FIELD(arg0, s32 *, 0x28));
-    M2C_FIELD(arg0, s32 *, 0x44) = 0;
-    M2C_FIELD(arg0, s32 *, 0x48) = 0;
+    ((CharacterViewAnim *)arg0)->unk38 = 0;
+    ((CharacterViewAnim *)arg0)->unk28 = arg2;
+    ((CharacterViewAnim *)arg0)->unk24 = (s32)MotionFiles_GetPitchingForm(MotionFiles_Get(), ((CharacterViewAnim *)arg0)->unk28);
+    ((CharacterViewAnim *)arg0)->unk2C = 0;
+    MotionFiles_LoadPitchingForm(MotionFiles_Get(), arg1, ((CharacterViewAnim *)arg0)->unk28);
+    ((CharacterViewAnim *)arg0)->unk44 = 0;
+    ((CharacterViewAnim *)arg0)->unk48 = 0;
 }
 
 /* Starts the motion of the pose chosen: a common one, one of the two with counted turns, batting or pitching. */
 void CharacterViewAnim_StartPose(void *arg0) {
-    M2C_FIELD(arg0, u8 *, 0x38) = 0;
-    switch (M2C_FIELD(arg0, s32 *, 0x10)) {
+    ((CharacterViewAnim *)arg0)->unk38 = 0;
+    switch (((CharacterViewAnim *)arg0)->unk10) {
     case 10:
-        M2C_FIELD(arg0, s32 *, 0x44) = 2;
-        M2C_FIELD(arg0, s32 *, 0x48) = 0;
+        ((CharacterViewAnim *)arg0)->unk44 = 2;
+        ((CharacterViewAnim *)arg0)->unk48 = 0;
         break;
     case 11:
-        M2C_FIELD(arg0, s32 *, 0x44) = 3;
-        M2C_FIELD(arg0, s32 *, 0x48) = 0;
+        ((CharacterViewAnim *)arg0)->unk44 = 3;
+        ((CharacterViewAnim *)arg0)->unk48 = 0;
         break;
     case 18:
-        M2C_FIELD(arg0, s32 *, 0x44) = 4;
-        M2C_FIELD(arg0, s32 *, 0x48) = 0;
+        ((CharacterViewAnim *)arg0)->unk44 = 4;
+        ((CharacterViewAnim *)arg0)->unk48 = 0;
         break;
     case 19:
-        M2C_FIELD(arg0, s32 *, 0x44) = 5;
-        M2C_FIELD(arg0, s32 *, 0x48) = 0;
+        ((CharacterViewAnim *)arg0)->unk44 = 5;
+        ((CharacterViewAnim *)arg0)->unk48 = 0;
         break;
     default:
-        M2C_FIELD(arg0, s32 *, 0x44) = 1;
-        M2C_FIELD(arg0, s32 *, 0x48) = 0;
+        ((CharacterViewAnim *)arg0)->unk44 = 1;
+        ((CharacterViewAnim *)arg0)->unk48 = 0;
         break;
     }
 }
 
 #pragma dont_inline on
 /* Tells whether the character of the menu already has a motion on. */
-s32 CharacterViewAnim_IsMoving(void *arg0) { return M2C_FIELD(arg0, u8 *, 0x38); }
+s32 CharacterViewAnim_IsMoving(void *arg0) { return ((CharacterViewAnim *)arg0)->unk38; }
 #pragma dont_inline reset
 
 /* Tells whether the character of the menu is letting go of what he throws at this moment. */
 s32 CharacterViewAnim_IsReleaseFrame(u8 *arg0) {
-    if (*(s32 *)(arg0 + 0x40) == 1 && *(s32 *)(arg0 + 0x44) == 5 && *(s32 *)(arg0 + 0x48) == 4) {
-        PitchingForm_GetNumber(*(void **)(arg0 + 0x24));
+    if (((CharacterViewAnim *)arg0)->unk40 == 1 && ((CharacterViewAnim *)arg0)->unk44 == 5 && ((CharacterViewAnim *)arg0)->unk48 == 4) {
+        PitchingForm_GetNumber(*(void **)((u8 *)&((CharacterViewAnim *)arg0)->unk24));
         PitchingForm_GetReleaseFrame();
         if (((s32 (*)(void *))Anim_IsOnFrame)(arg0) != 0) {
             return 1;
@@ -1082,7 +1118,7 @@ extern "C" void CharacterViewAnim_StartPoseOutro(S115E10 *arg0) {
         S115E10_inc(arg0);
         S115E10_inc(arg0);
         s32 count = arg0->count[*(const s32 *)((const u8 *)arg0 + 0x4C)];
-        S115E10Ent *e = (S115E10Ent *)arg0->ptr[*(u32 *)((u8 *)arg0 + 0x4C)] + count;
+        S115E10Ent *e = (S115E10Ent *)arg0->ptr[((u32)((CharacterViewAnim *)arg0)->unk4C)] + count;
         (((S115E10Obj *)arg0->owner)->*(e->fn))();
     }
 }
@@ -1585,16 +1621,16 @@ extern "C" void CharacterViewAnim_WaitSettle(SeqHost1189B0 *arg0) {
 /* Keeps the long gesture for three seconds and then starts its end. */
 extern "C" void CharacterViewAnim_LoopSettleGesture(u8 *arg0) {
     s32 i;
-    Anim_Advance(*(void **)(arg0 + 4), 1, 0, 2, 1.0f);
-    if (*(s32 *)(arg0 + 0x34) <= 0) {
-        s32 a = BattingForm_GetMotion(*(void **)(arg0 + 0x18), 2);
-        Anim_StartMotion(*(void **)(arg0 + 4), BattingForm_GetFile(*(void **)(arg0 + 0x18)), a, 0, 2);
-        *(s32 *)(arg0 + *(s32 *)(arg0 + 0x4C) * 4 + 0x40) = 5;
-        for (i = *(s32 *)(arg0 + 0x4C) + 1; i < 3; i += 1) {
+    Anim_Advance(((CharacterViewAnim *)arg0)->unk4, 1, 0, 2, 1.0f);
+    if (((CharacterViewAnim *)arg0)->unk34 <= 0) {
+        s32 a = BattingForm_GetMotion(*(void **)((u8 *)&((CharacterViewAnim *)arg0)->unk18), 2);
+        Anim_StartMotion(((CharacterViewAnim *)arg0)->unk4, BattingForm_GetFile(*(void **)((u8 *)&((CharacterViewAnim *)arg0)->unk18)), a, 0, 2);
+        *(s32 *)(arg0 + ((CharacterViewAnim *)arg0)->unk4C * 4 + 0x40) = 5;
+        for (i = ((CharacterViewAnim *)arg0)->unk4C + 1; i < 3; i += 1) {
             *(s32 *)(arg0 + i * 4 + 0x40) = 0;
         }
     } else {
-        *(s32 *)(arg0 + 0x34) -= 1;
+        ((CharacterViewAnim *)arg0)->unk34 -= 1;
     }
 }
 

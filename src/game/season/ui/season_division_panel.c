@@ -47,7 +47,9 @@
 
 /* Day Advance Fade: 0x18C bytes. */
 typedef struct DayAdvanceFade {
-    u8 pad0[0x184];
+    /* 0000 */ u8 pad0[0x17C];
+    /* 017C */ u8 obj17C[0x4];
+    /* 0180 */ u8 obj180[0x4];
     /* 184 */ s32 unk184;
     u8 pad188[0x4];
 } DayAdvanceFade;
@@ -1741,6 +1743,13 @@ int SeasonTravelNoticeCodes_Append(s32 *__restrict arg0, s32 *__restrict arg1) {
     return 1;
 }
 
+typedef struct SeasonTravelNoticeCodes {
+    /* 0000 */ u8 pad0[0x8];
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ u8 obj10[0x8];
+    /* 0018 */ void *unk18;
+} SeasonTravelNoticeCodes;
 /* Allocates and links the next block of travel notice codes. */
 int SeasonTravelNoticeCodes_AddBlock(void *arg0) {
     void *node = Memory_NewInHeap(0x10c, 1);
@@ -1750,12 +1759,12 @@ int SeasonTravelNoticeCodes_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    M2C_FIELD(node, void **, 8) = M2C_FIELD(arg0, void **, 0x18);
-    M2C_FIELD(node, void **, 4) = (char *)arg0 + 0x10;
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0x18), void **, 4) = node;
-    M2C_FIELD(arg0, void **, 0x18) = node;
-    M2C_FIELD(arg0, s32 *, 8) += 1;
-    M2C_FIELD(arg0, s32 *, 0xc) = 0;
+    M2C_FIELD(node, void **, 8) = ((SeasonTravelNoticeCodes *)arg0)->unk18;
+    M2C_FIELD(node, void **, 4) = ((SeasonTravelNoticeCodes *)arg0)->obj10;
+    M2C_FIELD(((SeasonTravelNoticeCodes *)arg0)->unk18, void **, 4) = node;
+    ((SeasonTravelNoticeCodes *)arg0)->unk18 = node;
+    ((SeasonTravelNoticeCodes *)arg0)->unk8 += 1;
+    ((SeasonTravelNoticeCodes *)arg0)->unkC = 0;
     return 1;
 }
 
@@ -1824,9 +1833,9 @@ void *DayAdvanceFade_Create(void *arg0, int arg1, int arg2) {
     InsertPanel_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_15DCB8);
     *(struct Rod12 *)((u8 *)arg0 + 0x170) = (*(struct Rod12 *)lbl_1_data_15DC88);
-    FaderHolder_Init((int *)((u8 *)arg0 + 0x17C), 0);
-    WindowHolder_Init((u8 *)arg0 + 0x180, 0);
-    *(int *)((u8 *)arg0 + 0x184) = arg2;
+    FaderHolder_Init((int *)(((DayAdvanceFade *)arg0)->obj17C), 0);
+    WindowHolder_Init(((DayAdvanceFade *)arg0)->obj180, 0);
+    *(int *)((u8 *)&((DayAdvanceFade *)arg0)->unk184) = arg2;
     return arg0;
 }
 #pragma dont_inline reset
@@ -1837,8 +1846,8 @@ extern void FaderHolder_Set(void *, void *);
 /* Cleans up the day-advance fade and its pictures. */
 void *DayAdvanceFade_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        WindowHolder_Destroy((u8 *)arg0 + 0x180, -1);
-        FaderHolder_Destroy((u8 *)arg0 + 0x17C, -1);
+        WindowHolder_Destroy(((DayAdvanceFade *)arg0)->obj180, -1);
+        FaderHolder_Destroy(((DayAdvanceFade *)arg0)->obj17C, -1);
         InsertPanel_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1865,14 +1874,14 @@ void DayAdvanceFade_Build(u8 *arg0) {
     void *p;
     struct Rod8_67D s = lbl_1_rodata_40D70;
     ((void (*)(void *))InsertPanel_GetParent)(arg0);
-    WindowHolder_Set(arg0 + 0x180, Window_New());
+    WindowHolder_Set(((DayAdvanceFade *)arg0)->obj180, Window_New());
     Pane_SetRoot(WindowHolder_Access(arg0 + 0x180), 0);
     Window_AddText(WindowHolder_Access(arg0 + 0x180), FILE_season_game_finish, ((u32 *)&s)[((DayAdvanceFade *)arg0)->unk184], 0, 0);
     p = Memory_New(0x58);
     if (p != 0) {
         p = Fader_Create(p);
     }
-    FaderHolder_Set(arg0 + 0x17C, p);
+    FaderHolder_Set(((DayAdvanceFade *)arg0)->obj17C, p);
 }
 
 #pragma cplusplus on
@@ -1889,7 +1898,7 @@ void DayAdvanceFade_UpdateIdle(void) {
 #pragma opt_optimizecontrolflow off
 /* Advances the day-advance sequence when the current fade is complete. */
 void DayAdvanceFade_FinishFadeStep(u8 *arg0) {
-    if (FaderHolder_Get(arg0 + 0x17C)->vf1C() != 0) {
+    if (FaderHolder_Get(((DayAdvanceFade *)arg0)->obj17C)->vf1C() != 0) {
         switch (FaderHolder_Get(arg0 + 0x17C)->vf28()) {
         case 0:
             InsertPanel_SetStepDone(arg0, 1);
@@ -1908,8 +1917,8 @@ void DayAdvanceFade_RequestFiles(void *arg0) {
 /* Starts fading the day-advance picture into view. */
 void DayAdvanceFade_StartFadeIn(u8 *arg0) {
     s32 v;
-    ((struct VObj67DB *)FaderHolder_Get(arg0 + 0x17C))->vf24();
-    Node_SetAlphaTree(WindowHolder_Access(arg0 + 0x180), 0.0f);
+    ((struct VObj67DB *)FaderHolder_Get(((DayAdvanceFade *)arg0)->obj17C))->vf24();
+    Node_SetAlphaTree(WindowHolder_Access(((DayAdvanceFade *)arg0)->obj180), 0.0f);
     v = WindowHolder_Get(arg0 + 0x180);
     ((struct VObj67DB *)FaderHolder_Get(arg0 + 0x17C))->vf18(v);
     ((struct VObj67DB *)FaderHolder_Get(arg0 + 0x17C))->vf0C(5, 1.0f);
@@ -1921,8 +1930,8 @@ extern void *lbl_1_data_15DCAC[];
 /* Starts fading the day-advance picture out of view. */
 void DayAdvanceFade_StartFadeOut(u8 *arg0) {
     s32 v;
-    ((struct VObj67DB *)FaderHolder_Get(arg0 + 0x17C))->vf24();
-    Node_SetAlphaTree(WindowHolder_Access(arg0 + 0x180), 1.0f);
+    ((struct VObj67DB *)FaderHolder_Get(((DayAdvanceFade *)arg0)->obj17C))->vf24();
+    Node_SetAlphaTree(WindowHolder_Access(((DayAdvanceFade *)arg0)->obj180), 1.0f);
     v = WindowHolder_Get(arg0 + 0x180);
     ((struct VObj67DB *)FaderHolder_Get(arg0 + 0x17C))->vf18(v);
     ((struct VObj67DB *)FaderHolder_Get(arg0 + 0x17C))->vf0C(5, 0.0f);

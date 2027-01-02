@@ -23,7 +23,8 @@
 
 /* Season Growth Menu: 0x2BA0 bytes. */
 typedef struct SeasonGrowthMenu {
-    u8 pad0[0x2B9C];
+    /* 0000 */ u8 pad0[0x2B98];
+    /* 2B98 */ void *unk2B98;
     /* 2B9C */ void *unk2B9C;
 } SeasonGrowthMenu;
 
@@ -212,8 +213,8 @@ typedef void (Obj64A8B8::*Obj64A8B8Fn)();
 void *SeasonGrowthMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_157CB0);
-    *(s32 *)((u8 *)arg0 + 0x2B9C) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2B98) = 0;
+    *(s32 *)((u8 *)&((SeasonGrowthMenu *)arg0)->unk2B9C) = 0;
+    *(s32 *)((u8 *)&((SeasonGrowthMenu *)arg0)->unk2B98) = 0;
     return arg0;
 }
 
@@ -240,10 +241,10 @@ void *SeasonGrowthMenu_New(void *arg0) {
 #pragma cplusplus on
 extern "C" void SeasonGrowthMenu_Release(void *self) {
     u8 *arg0 = (u8 *)self;
-    VObj64D0 *o = *(VObj64D0 **)(arg0 + 0x2B98);
+    VObj64D0 *o = ((VObj64D0 *)((SeasonGrowthMenu *)arg0)->unk2B98);
     if (o != 0) {
         delete o;
-        *(s32 *)(arg0 + 0x2B98) = 0;
+        *(s32 *)((u8 *)&((SeasonGrowthMenu *)arg0)->unk2B98) = 0;
     }
     fn_1_E4D1C(arg0);
 }
@@ -312,18 +313,18 @@ extern "C" void SeasonGrowthMenu_BuildPlayerPanel(void *self) {
     u8 *arg0 = (u8 *)self;
     s32 k;
     Screen_GetLayer(arg0, 9);
-    *(void **)(arg0 + 0x2B98) = GrowthPanel_New();
-    k = TeamPlayerScrollList_GetSelectedPlayer(*(u8 **)(arg0 + 0x2B9C));
-    (*(VObj64C0 **)(arg0 + 0x2B98))->vf58(k);
+    ((SeasonGrowthMenu *)arg0)->unk2B98 = GrowthPanel_New();
+    k = TeamPlayerScrollList_GetSelectedPlayer(((u8 *)((SeasonGrowthMenu *)arg0)->unk2B9C));
+    (((VObj64C0 *)((SeasonGrowthMenu *)arg0)->unk2B98))->vf58(k);
 }
 
 extern "C" void SeasonGrowthMenu_Update(void *self) {
     VObj64C404 *arg0 = (VObj64C404 *)self;
     Screen_Update(arg0);
-    if ((*(VObj64C404 **)((u8 *)arg0 + 0x2B9C))->vf54(1) != 0) {
+    if ((((VObj64C404 *)((SeasonGrowthMenu *)arg0)->unk2B9C))->vf54(1) != 0) {
         arg0->vfF8(0);
     }
-    if (GrowthPanel_IsSliding(*(void **)((u8 *)arg0 + 0x2B98)) == 0 && arg0->vfF4() == 0 && SeasonGrowthMenu_HandleCardInput(arg0) == 0 && SeasonGrowthMenu_HandlePageInput((u8 *)arg0) == 0 && Input_IsHelpPressed() != 0) {
+    if (GrowthPanel_IsSliding(((SeasonGrowthMenu *)arg0)->unk2B98) == 0 && arg0->vfF4() == 0 && SeasonGrowthMenu_HandleCardInput(arg0) == 0 && SeasonGrowthMenu_HandlePageInput((u8 *)arg0) == 0 && Input_IsHelpPressed() != 0) {
         SeasonScreen_OpenHelpOverlay(arg0);
     }
 }
@@ -332,7 +333,7 @@ extern "C" s32 SeasonGrowthMenu_HandleCardInput(void *self) {
     u8 *arg0 = (u8 *)self;
     s32 k;
     if (Input_IsDataPressed(0) != 0) {
-        k = TeamPlayerScrollList_GetSelectedPlayer(*(u8 **)(arg0 + 0x2B9C));
+        k = TeamPlayerScrollList_GetSelectedPlayer(((u8 *)((SeasonGrowthMenu *)arg0)->unk2B9C));
         return PlayerCard_ShowById(arg0, k);
     }
     return 0;
@@ -355,11 +356,11 @@ s32 SeasonGrowthMenu_HandleExitInput(void *arg0) {
 extern s32 Input_IsRepeating(void *, s32);
 s32 SeasonGrowthMenu_HandlePageInput(u8 *arg0) {
     if (Input_IsRepeating(0, 3) != 0) {
-        GrowthPanel_MoveLeft(*(void **)(arg0 + 0x2B98));
+        GrowthPanel_MoveLeft(((SeasonGrowthMenu *)arg0)->unk2B98);
         return 1;
     }
     if (Input_IsRepeating(0, 2) != 0) {
-        GrowthPanel_MoveRight(*(void **)(arg0 + 0x2B98));
+        GrowthPanel_MoveRight(((SeasonGrowthMenu *)arg0)->unk2B98);
         return 1;
     }
     return 0;
@@ -369,8 +370,8 @@ s32 SeasonGrowthMenu_HandlePageInput(u8 *arg0) {
 
 extern "C" void SeasonGrowthMenu_ShowSelectedPlayer(void *self, s32 arg1) {
     u8 *arg0 = (u8 *)self;
-    s32 k = TeamPlayerScrollList_GetSelectedPlayer(*(u8 **)(arg0 + 0x2B9C));
-    (*(VObj64C0 **)(arg0 + 0x2B98))->vf58(k);
+    s32 k = TeamPlayerScrollList_GetSelectedPlayer(((u8 *)((SeasonGrowthMenu *)arg0)->unk2B9C));
+    (((VObj64C0 *)((SeasonGrowthMenu *)arg0)->unk2B98))->vf58(k);
 }
 #pragma cplusplus reset
 

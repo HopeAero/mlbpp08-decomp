@@ -91,6 +91,35 @@ int fn_1_88310(int *);
 /* A form of the list: its name and its number in the shop. */
 typedef struct FormEntry { void *name; u32 id; } FormEntry;
 
+typedef struct FormMenu {
+    /* 0000 */ u8 pad0[0x2938];
+    /* 2938 */ u8 obj2938[0xE4];
+    /* 2A1C */ char *unk2A1C;
+    /* 2A20 */ char *unk2A20;
+    /* 2A24 */ u8 obj2A24[0xA0];
+    /* 2AC4 */ s32 unk2AC4;
+    /* 2AC8 */ s32 unk2AC8;
+    /* 2ACC */ s16 unk2ACC;
+    /* 2ACE */ u8 pad2ACE[0x2];
+    /* 2AD0 */ s32 unk2AD0;
+    /* 2AD4 */ u8 pad2AD4[0xC];
+    /* 2AE0 */ u8 obj2AE0[0x6C10];
+    /* 96F0 */ u8 obj96F0[0x200];
+    /* 98F0 */ u8 obj98F0[0x100];
+    /* 99F0 */ u8 obj99F0[0x900];
+    /* A2F0 */ u8 objA2F0[0x200];
+    /* A4F0 */ u8 objA4F0[0x2700];
+    /* CBF0 */ u8 objCBF0[0x300];
+    /* CEF0 */ void *unkCEF0;
+    /* CEF4 */ void *unkCEF4;
+    /* CEF8 */ void *unkCEF8;
+    /* CEFC */ void *unkCEFC;
+    /* CF00 */ void *unkCF00;
+    /* CF04 */ u8 padCF04[0x10];
+    /* CF14 */ s32 unkCF14;
+    /* CF18 */ s32 unkCF18;
+    /* CF1C */ s32 unkCF1C;
+} FormMenu;
 /* Prepares the list where a batting stance or a pitching form is chosen, with a player who shows it. */
 void *FormMenu_Create(void *arg0) {
     extern void *LookPreview_Create(void *);
@@ -100,25 +129,25 @@ void *FormMenu_Create(void *arg0) {
     u8 *p = (u8 *)arg0;
     MenuScreen_Create(arg0);
     *(void **)p = ((u8 *)lbl_1_data_90CC);
-    Player_Create(p + 0x2938);
-    IdList_Create(p + 0x2A24);
-    LookPreview_Create(p + 0x2AE0);
-    __construct_array(p + 0x96F0, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 2);
-    Picture_Create(p + 0x98F0);
-    __construct_array(p + 0x99F0, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 9);
-    __construct_array(p + 0xA2F0, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 2);
-    __construct_array(p + 0xA4F0, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 0x27);
-    __construct_array(p + 0xCBF0, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 3);
-    *(void **)(p + 0x2A1C) = lbl_1_bss_7548;
-    *(void **)(p + 0x2A20) = lbl_1_bss_75B0;
+    Player_Create(((FormMenu *)p)->obj2938);
+    IdList_Create(((FormMenu *)p)->obj2A24);
+    LookPreview_Create(((FormMenu *)p)->obj2AE0);
+    __construct_array(((FormMenu *)p)->obj96F0, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 2);
+    Picture_Create(((FormMenu *)p)->obj98F0);
+    __construct_array(((FormMenu *)p)->obj99F0, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 9);
+    __construct_array(((FormMenu *)p)->objA2F0, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 2);
+    __construct_array(((FormMenu *)p)->objA4F0, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 0x27);
+    __construct_array(((FormMenu *)p)->objCBF0, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 3);
+    *(void **)((u8 *)&((FormMenu *)p)->unk2A1C) = lbl_1_bss_7548;
+    *(void **)((u8 *)&((FormMenu *)p)->unk2A20) = lbl_1_bss_75B0;
     fn_1_86644(p + 0x2A24);
-    *(s32 *)(p + 0x2AC8) = 0;
-    *(s32 *)(p + 0x2AD0) = -1;
-    *(s32 *)(p + 0x2AC4) = 0;
-    *(s32 *)(p + 0xCF14) = 0;
-    *(s32 *)(p + 0xCF18) = 0;
-    *(s32 *)(p + 0xCF1C) = 1;
-    *(s16 *)(p + 0x2ACC) = 0;
+    ((FormMenu *)p)->unk2AC8 = 0;
+    ((FormMenu *)p)->unk2AD0 = -1;
+    ((FormMenu *)p)->unk2AC4 = 0;
+    ((FormMenu *)p)->unkCF14 = 0;
+    ((FormMenu *)p)->unkCF18 = 0;
+    ((FormMenu *)p)->unkCF1C = 1;
+    ((FormMenu *)p)->unk2ACC = 0;
     return arg0;
 }
 
@@ -151,36 +180,36 @@ extern "C" void *FormMenu_Destroy(u8 *arg0, s32 arg1) {
     extern void *lbl_1_data_90CC[];
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_90CC);
-        fn_1_86644(arg0 + 0x2A24);
-        if (*(VDel86648 **)(arg0 + 0xCF00) != 0) {
-            delete *(VDel86648 **)(arg0 + 0xCF00);
+        fn_1_86644(((FormMenu *)arg0)->obj2A24);
+        if (((VDel86648 *)((FormMenu *)arg0)->unkCF00) != 0) {
+            delete ((VDel86648 *)((FormMenu *)arg0)->unkCF00);
             *(VDel86648 **)(arg0 + 0xCF00) = 0;
         }
-        if (*(VDel86648 **)(arg0 + 0xCEFC) != 0) {
-            delete *(VDel86648 **)(arg0 + 0xCEFC);
+        if (((VDel86648 *)((FormMenu *)arg0)->unkCEFC) != 0) {
+            delete ((VDel86648 *)((FormMenu *)arg0)->unkCEFC);
             *(VDel86648 **)(arg0 + 0xCEFC) = 0;
         }
-        if (*(VDel86648 **)(arg0 + 0xCEF8) != 0) {
-            delete *(VDel86648 **)(arg0 + 0xCEF8);
+        if (((VDel86648 *)((FormMenu *)arg0)->unkCEF8) != 0) {
+            delete ((VDel86648 *)((FormMenu *)arg0)->unkCEF8);
             *(VDel86648 **)(arg0 + 0xCEF8) = 0;
         }
-        if (*(VDel86648 **)(arg0 + 0xCEF4) != 0) {
-            delete *(VDel86648 **)(arg0 + 0xCEF4);
+        if (((VDel86648 *)((FormMenu *)arg0)->unkCEF4) != 0) {
+            delete ((VDel86648 *)((FormMenu *)arg0)->unkCEF4);
             *(VDel86648 **)(arg0 + 0xCEF4) = 0;
         }
-        if (*(VDel86648 **)(arg0 + 0xCEF0) != 0) {
-            delete *(VDel86648 **)(arg0 + 0xCEF0);
+        if (((VDel86648 *)((FormMenu *)arg0)->unkCEF0) != 0) {
+            delete ((VDel86648 *)((FormMenu *)arg0)->unkCEF0);
             *(VDel86648 **)(arg0 + 0xCEF0) = 0;
         }
-        __destroy_arr(arg0 + 0xCBF0, (void *)Picture_Destroy, 0x100, 3);
-        __destroy_arr(arg0 + 0xA4F0, (void *)Picture_Destroy, 0x100, 0x27);
-        __destroy_arr(arg0 + 0xA2F0, (void *)Picture_Destroy, 0x100, 2);
-        __destroy_arr(arg0 + 0x99F0, (void *)Picture_Destroy, 0x100, 9);
-        Picture_Destroy(arg0 + 0x98F0, -1);
-        __destroy_arr(arg0 + 0x96F0, (void *)Picture_Destroy, 0x100, 2);
-        LookPreview_Destroy(arg0 + 0x2AE0, -1);
+        __destroy_arr(((FormMenu *)arg0)->objCBF0, (void *)Picture_Destroy, 0x100, 3);
+        __destroy_arr(((FormMenu *)arg0)->objA4F0, (void *)Picture_Destroy, 0x100, 0x27);
+        __destroy_arr(((FormMenu *)arg0)->objA2F0, (void *)Picture_Destroy, 0x100, 2);
+        __destroy_arr(((FormMenu *)arg0)->obj99F0, (void *)Picture_Destroy, 0x100, 9);
+        Picture_Destroy(((FormMenu *)arg0)->obj98F0, -1);
+        __destroy_arr(((FormMenu *)arg0)->obj96F0, (void *)Picture_Destroy, 0x100, 2);
+        LookPreview_Destroy(((FormMenu *)arg0)->obj2AE0, -1);
         IdList_Destroy(arg0 + 0x2A24, -1);
-        Player_Destroy(arg0 + 0x2938, -1);
+        Player_Destroy(((FormMenu *)arg0)->obj2938, -1);
         MenuScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -434,11 +463,11 @@ int fn_1_873A4(int *arg0) {
 #pragma cplusplus on
 /* Shows the player who tries the forms. */
 extern "C" void FormMenu_ShowPlayer(void *arg0) {
-    ((VCallObjA3C48 *)((char *)arg0 + 0x2ae0))->vf10(1);
+    ((VCallObjA3C48 *)(((FormMenu *)arg0)->obj2AE0))->vf10(1);
 }
 /* Hides the player who tries the forms. */
 extern "C" void FormMenu_HidePlayer(void *arg0) {
-    ((VCallObjA3C48 *)((char *)arg0 + 0x2ae0))->vf10(0);
+    ((VCallObjA3C48 *)(((FormMenu *)arg0)->obj2AE0))->vf10(0);
 }
 #pragma cplusplus reset
 #pragma cplusplus on
@@ -626,7 +655,7 @@ void *fn_1_87ED4(void *arg0, u32 arg1) { return IdList_Get(arg0, arg1); }
 extern void LookPreview_Update(void *);
 /* Waits until the player has his face and uniform before the list of forms comes in. */
 void FormMenu_UpdateEnter(u8 *arg0) {
-    LookPreview_Update(arg0 + 0x2ae0);
+    LookPreview_Update(((FormMenu *)arg0)->obj2AE0);
     if (fn_1_1430C(arg0 + 0x2ae0) != 0) {
         Screen_UpdateEnter(arg0);
     }
@@ -642,18 +671,18 @@ void FormMenu_TryForm(void *arg0, u32 arg1) {
     char *base = (char *)arg0;
     u16 *entry;
     u16 v;
-    if (arg1 < (u32)fn_1_873A4((int *)(base + 0x2a24))) {
+    if (arg1 < (u32)fn_1_873A4((int *)(((FormMenu *)base)->obj2A24))) {
         entry = (u16 *)fn_1_87FE8(base + 0x2a24, arg1);
         v = *entry;
         if (v & 0x8000) {
-            *(s32 *)(base + 0x2ad0) = *(s32 *)(*(char **)(base + 0x2a20) + 4) + (v & 0x7FFF);
+            ((FormMenu *)base)->unk2AD0 = *(s32 *)(((FormMenu *)base)->unk2A20 + 4) + (v & 0x7FFF);
         } else {
-            *(s32 *)(base + 0x2ad0) = *(s32 *)(*(char **)(base + 0x2a1c) + (v << 3) + 4);
+            ((FormMenu *)base)->unk2AD0 = *(s32 *)(((FormMenu *)base)->unk2A1C + (v << 3) + 4);
         }
-        if (*(s32 *)(base + 0x2ac4) == 2) {
-            LookPreview_ShowPitchingForm(base + 0x2ae0, (u16)ShopItem_GetPitchingForm((s32)(*(void **)(base + 0x2ad0))));
+        if (((FormMenu *)base)->unk2AC4 == 2) {
+            LookPreview_ShowPitchingForm(((FormMenu *)base)->obj2AE0, (u16)ShopItem_GetPitchingForm((s32)(*(void **)(base + 0x2ad0))));
         } else {
-            LookPreview_ShowBattingForm(base + 0x2ae0, ShopItem_GetBattingForm(*(void **)(base + 0x2ad0)));
+            LookPreview_ShowBattingForm(((FormMenu *)base)->obj2AE0, ShopItem_GetBattingForm(*(void **)(base + 0x2ad0)));
         }
     }
 }
@@ -699,15 +728,15 @@ int FormMenu_IsPresentForm(void *arg0, int arg1)
     u32 actual;
     u32 id;
 
-    if ((u32)arg1 < (u32)fn_1_873A4((int *)(base + 0x2A24))) {
+    if ((u32)arg1 < (u32)fn_1_873A4((int *)(((FormMenu *)base)->obj2A24))) {
         entry = (u16 *)fn_1_87FE8(base + 0x2A24, arg1);
         v = *entry;
         if (v & 0x8000) {
-            *(s32 *)(base + 0x2AD0) = *(s32 *)(*(char **)(base + 0x2A20) + 4) + (v & 0x7FFF);
+            ((FormMenu *)base)->unk2AD0 = *(s32 *)(((FormMenu *)base)->unk2A20 + 4) + (v & 0x7FFF);
         } else {
-            *(s32 *)(base + 0x2AD0) = *(s32 *)(*(char **)(base + 0x2A1C) + (v << 3) + 4);
+            ((FormMenu *)base)->unk2AD0 = *(s32 *)(((FormMenu *)base)->unk2A1C + (v << 3) + 4);
         }
-        if (*(s32 *)(base + 0x2AC4) == 2) {
+        if (((FormMenu *)base)->unk2AC4 == 2) {
             id = (u16)ShopItem_GetPitchingForm((s32)(*(void **)(base + 0x2AD0)));
             actual = Player_GetPitchingForm((u8 *)EditSession_Get() + 0x24);
             if (actual == id) {

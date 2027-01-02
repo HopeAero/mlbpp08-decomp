@@ -46,19 +46,22 @@ typedef struct LifeRetirementScene {
     /* 0048 */ s32 unk48;
     u8 pad4C[0x8];
     /* 0054 */ void *scene;
-    u8 pad58[0x19AC];
+    /* 0058 */ u8 pad58[0x18];
+    /* 0070 */ u8 obj70[0x1994];
     /* 1A04 */ void *fileList;
-    u8 pad1A08[0x44];
+    /* 1A08 */ u8 pad1A08[0x8];
+    /* 1A10 */ u8 obj1A10[0x3C];
     /* 1A4C */ u8 unk1A4C;
     u8 pad1A4D[0x43];
     /* 1A90 */ void *sceneMan;
     /* 1A94 */ s32 unk1A94;
-    u8 pad1A98[0x4];
+    /* 1A98 */ s32 unk1A98;
     /* 1A9C */ s32 unk1A9C;
-    u8 pad1AA0[0x100];
+    /* 1AA0 */ u8 obj1AA0[0x100];
     /* 1BA0 */ s32 unk1BA0;
     /* 1BA4 */ s32 unk1BA4;
-    u8 pad1BA8[0x8];
+    /* 1BA8 */ u8 pad1BA8[0x4];
+    /* 1BAC */ s32 unk1BAC;
     /* 1BB0 */ u8 unk1BB0;
     u8 pad1BB1[0xF];
 } LifeRetirementScene;
@@ -201,16 +204,27 @@ void *LifeStatsTitle_New(void *arg0, int arg1) {
     return p;
 }
 
+typedef struct LifeStatsTitle {
+    /* 0000 */ u8 pad0[0xE0];
+    /* 00E0 */ u8 objE0[0x100];
+    /* 01E0 */ u8 obj1E0[0x100];
+    /* 02E0 */ void *unk2E0;
+    /* 02E4 */ u8 pad2E4[0xC];
+    /* 02F0 */ u8 obj2F0[0x100];
+    /* 03F0 */ u8 obj3F0[0x208];
+    /* 05F8 */ u32 unk5F8;
+    /* 05FC */ u32 unk5FC;
+} LifeStatsTitle;
 void *LifeStatsTitle_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_13EA88);
-    Picture_Create((u8 *)arg0 + 0xE0);
-    Picture_Create((u8 *)arg0 + 0x1E0);
-    *(u32 *)((u8 *)arg0 + 0x2E0) = 0;
-    Picture_Create((u8 *)arg0 + 0x2F0);
-    __construct_array((u8 *)arg0 + 0x3F0, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 2);
-    *(u32 *)((u8 *)arg0 + 0x5F8) = 0;
-    *(u32 *)((u8 *)arg0 + 0x5FC) = 0;
+    Picture_Create(((LifeStatsTitle *)arg0)->objE0);
+    Picture_Create(((LifeStatsTitle *)arg0)->obj1E0);
+    *(u32 *)((u8 *)&((LifeStatsTitle *)arg0)->unk2E0) = 0;
+    Picture_Create(((LifeStatsTitle *)arg0)->obj2F0);
+    __construct_array(((LifeStatsTitle *)arg0)->obj3F0, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 2);
+    ((LifeStatsTitle *)arg0)->unk5F8 = 0;
+    ((LifeStatsTitle *)arg0)->unk5FC = 0;
     return arg0;
 }
 
@@ -218,16 +232,16 @@ void *LifeStatsTitle_Create(void *arg0) {
 extern "C" void __destroy_arr(void *, void *, s32, s32);
 extern "C" void *LifeStatsTitle_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VObj4D7978 *obj = *(VObj4D7978 **)((char *)arg0 + 0x2E0);
+        VObj4D7978 *obj = ((VObj4D7978 *)((LifeStatsTitle *)arg0)->unk2E0);
         *(void **)arg0 = ((u8 *)lbl_1_data_13EA88);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(VObj4D7978 **)((char *)arg0 + 0x2E0) = 0;
+            *(VObj4D7978 **)((u8 *)&((LifeStatsTitle *)arg0)->unk2E0) = 0;
         }
-        __destroy_arr((char *)arg0 + 0x3F0, (void *)Picture_Destroy, 0x100, 2);
-        Picture_Destroy((char *)arg0 + 0x2F0, -1);
-        Picture_Destroy((char *)arg0 + 0x1E0, -1);
-        Picture_Destroy((char *)arg0 + 0xE0, -1);
+        __destroy_arr(((LifeStatsTitle *)arg0)->obj3F0, (void *)Picture_Destroy, 0x100, 2);
+        Picture_Destroy(((LifeStatsTitle *)arg0)->obj2F0, -1);
+        Picture_Destroy(((LifeStatsTitle *)arg0)->obj1E0, -1);
+        Picture_Destroy(((LifeStatsTitle *)arg0)->objE0, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -354,7 +368,7 @@ extern "C" void Life_BuildYearLabel(void *arg0)
 #pragma cplusplus reset
 
 void LifeStatsTitle_SetKind(void *arg0, int arg1) {
-    *(int *)((char *)arg0 + 0x5FC) = arg1;
+    *(int *)((u8 *)&((LifeStatsTitle *)arg0)->unk5FC) = arg1;
 }
 
 void *fn_1_4C322C(void *arg0) {
@@ -826,17 +840,17 @@ void *LifeRetirementScene_Create(void *a, void *b) {
     u8 *arg0 = (u8 *)a;
     FieldScene_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_13EB10);
-    RecordedCamera_Create(arg0 + 0x1A10);
-    *(s32 *)(arg0 + 0x1A90) = 0;
-    *(s32 *)(arg0 + 0x1A9C) = 0;
-    Scene_Init(arg0 + 0x1AA0);
-    *(s32 *)(arg0 + 0x1BA0) = 0;
-    *(s32 *)(arg0 + 0x1BA4) = 0;
-    *(s32 *)(arg0 + 0x1BAC) = 0;
-    *(u8 *)(arg0 + 0x1BB0) = 0;
-    *(s32 *)(arg0 + 0x38) = 1;
-    *(s32 *)(arg0 + 0x1A94) = 0;
-    *(s32 *)(arg0 + 0x1A98) = 0;
+    RecordedCamera_Create(((LifeRetirementScene *)arg0)->obj1A10);
+    *(s32 *)((u8 *)&((LifeRetirementScene *)arg0)->sceneMan) = 0;
+    ((LifeRetirementScene *)arg0)->unk1A9C = 0;
+    Scene_Init(((LifeRetirementScene *)arg0)->obj1AA0);
+    ((LifeRetirementScene *)arg0)->unk1BA0 = 0;
+    ((LifeRetirementScene *)arg0)->unk1BA4 = 0;
+    ((LifeRetirementScene *)arg0)->unk1BAC = 0;
+    ((LifeRetirementScene *)arg0)->unk1BB0 = 0;
+    ((LifeRetirementScene *)arg0)->unk38 = 1;
+    ((LifeRetirementScene *)arg0)->unk1A94 = 0;
+    ((LifeRetirementScene *)arg0)->unk1A98 = 0;
     return a;
 }
 
@@ -846,7 +860,7 @@ void LifeRetirementScene_Destroy(LifeRetirementScene *self) {
     FieldScene_Release((u8 *)self);
     if (self->sceneMan != 0) {
         SceneMan_Destroy(self->sceneMan, 1);
-        *(s32 *)((u8 *)self + 0x1A90) = 0;
+        *(s32 *)((u8 *)&((LifeRetirementScene *)self)->sceneMan) = 0;
     }
     gLifeRetirementScene[0] = 0;
 }
@@ -854,9 +868,9 @@ void LifeRetirementScene_Destroy(LifeRetirementScene *self) {
 /* Asks for the files of the retirement scene. */
 void LifeRetirementScene_RequestFiles(u8 *arg0) {
     FieldScene_RequestFiles(arg0);
-    FileList_AddFile(*(void **)(arg0 + 0x1A04), FILE_demo_myliferetire);
-    FileList_AddFile(*(void **)(arg0 + 0x1A04), FILE_env_paper_effect);
-    FileList_SetLoading(*(void **)(arg0 + 0x1A04), 1);
+    FileList_AddFile(((LifeRetirementScene *)arg0)->fileList, FILE_demo_myliferetire);
+    FileList_AddFile(((LifeRetirementScene *)arg0)->fileList, FILE_env_paper_effect);
+    FileList_SetLoading(((LifeRetirementScene *)arg0)->fileList, 1);
 }
 
 extern u8 *gMatch;
@@ -888,7 +902,7 @@ void LifeRetirementScene_WaitFiles(LifeRetirementScene *self) {
             } else {
                 self->unk1A94 = *(s32 *)(gMatch + 0x20000 - 0x6078);
             }
-            MatchLooks_StartForScene(MatchLooks_Get(), (u8 *)self + 0x1A94, (u8 *)s, 0, 0);
+            MatchLooks_StartForScene(MatchLooks_Get(), (u8 *)&((LifeRetirementScene *)self)->unk1A94, (u8 *)s, 0, 0);
         }
         if (FileList_IsLoading(self->fileList) == 0) {
             self->unk38 = 3;
@@ -941,8 +955,8 @@ void LifeRetirementScene_Start(u8 *self) {
     Stadium_SetCrowdLevel(Ballpark_GetStadium(), 0);
     Ballpark_SetFieldView(gStadium, 0);
     Stadium_ShowOutside(Ballpark_GetStadium());
-    RecordedCamera_Load(self + 0x1A10, FILE_demo_myliferetire, 0x40011324);
-    ModelSet_Init(self + 0x70, ((LifeRetirementScene *)self)->unk48, 0);
+    RecordedCamera_Load(((LifeRetirementScene *)self)->obj1A10, FILE_demo_myliferetire, 0x40011324);
+    ModelSet_Init(((LifeRetirementScene *)self)->obj70, ((LifeRetirementScene *)self)->unk48, 0);
     p = Memory_New(0x70);
     if (p != 0) p = SceneMan_Create(p);
     ((LifeRetirementScene *)self)->sceneMan = p;
@@ -994,7 +1008,7 @@ void LifeRetirementScene_Update(u8 *self)
     }
     done = 0;
     FieldScene_Update(self);
-    if (RecordedCamera_Advance(self + 0x1A10) == 0) {
+    if (RecordedCamera_Advance(((LifeRetirementScene *)self)->obj1A10) == 0) {
         if (((LifeRetirementScene *)self)->unk1BA0 >= 6) {
             done = 1;
         } else {

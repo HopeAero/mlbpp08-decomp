@@ -101,17 +101,29 @@ extern "C" {
 extern void *lbl_1_data_42F8[];
 #pragma cplusplus on
 
+typedef struct LogoLetters {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ void *unkDC;
+    /* 00E0 */ u8 objE0[0x110];
+    /* 01F0 */ u8 obj1F0[0xC];
+    /* 01FC */ s32 unk1FC;
+    /* 0200 */ u8 pad200[0xC];
+    /* 020C */ s32 unk20C;
+    /* 0210 */ u8 obj210[0xE0];
+    /* 02F0 */ s32 unk2F0;
+    /* 02F4 */ u8 unk2F4;
+} LogoLetters;
 /* Destroys the drawing of the letters of a logo. */
 extern "C" void *LogoLetters_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VObjDel41418 *obj = M2C_FIELD(arg0, VObjDel41418 **, 0xDC);
+        VObjDel41418 *obj = ((VObjDel41418 *)((LogoLetters *)arg0)->unkDC);
         *(void **)arg0 = lbl_1_data_42F8;
         if (obj != 0) {
             if (obj != 0) obj->v08(1);
             M2C_FIELD(arg0, VObjDel41418 **, 0xDC) = 0;
         }
-        Pane_Destroy((u8 *)arg0 + 0x210, -1);
-        Sprite_Destroy((u8 *)arg0 + 0xE0, -1);
+        Pane_Destroy(((LogoLetters *)arg0)->obj210, -1);
+        Sprite_Destroy(((LogoLetters *)arg0)->objE0, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -146,23 +158,23 @@ extern "C" void LogoLetters_Build(void *arg0) {
     Vec44970 v;
     v.x = v.y = v.z = 0.0f;
     v.w = 1.0f;
-    Screen_AttachNode(self + 0x210, self);
+    Screen_AttachNode(((LogoLetters *)self)->obj210, self);
     Pane_SetRoot(self + 0x210, 0);
-    *(s32 *)(self + 0x20C) = 1;
+    ((LogoLetters *)self)->unk20C = 1;
     Pane_SetPosXY(self + 0x210, -79.0f, -43.0f);
     Layout_LoadPoint(&v, FILE_env_arrange_teamlogo, platePos44[self[0x2F4]]);
     static Rec44970 info = { 0x53505244, 0x1C, 0x40000020, 0x400080A0, 0, 0, plateUv44[self[0x2F4]][0], plateUv44[self[0x2F4]][1], plateSize44[self[0x2F4]][0], plateSize44[self[0x2F4]][1] };
-    ((Rec44970 *)(self + 0x1F0))->Set(info);
-    Screen_AttachNode(self + 0xE0, self + 0x210);
+    ((Rec44970 *)(((LogoLetters *)self)->obj1F0))->Set(info);
+    Screen_AttachNode(((LogoLetters *)self)->objE0, self + 0x210);
     Pane_SetRoot(self + 0xE0, 0);
     Pane_SetPosXY(self + 0xE0, v.x, v.y);
     Sprite_LoadImage(self + 0xE0, FILE_env_arrange_teamlogo, self + 0x1F0);
     Layout_LoadPoint(&v, FILE_env_arrange_teamlogo, 0x40008390);
-    *(void **)(self + 0xDC) = LogoText_CreateIn(self + 0x210, 7, lbl_1_rodata_14CE8);
-    Pane_SetRoot(*(void **)(self + 0xDC), 0);
-    Pane_SetPosXY(*(void **)(self + 0xDC), v.x, v.y);
-    (*(u8 **)(self + 0xDC))[0x190] = 1;
-    Text_SetLetterSpacing(*(void **)(self + 0xDC), -4);
+    ((LogoLetters *)self)->unkDC = LogoText_CreateIn(self + 0x210, 7, lbl_1_rodata_14CE8);
+    Pane_SetRoot(((LogoLetters *)self)->unkDC, 0);
+    Pane_SetPosXY(((LogoLetters *)self)->unkDC, v.x, v.y);
+    (((u8 *)((LogoLetters *)self)->unkDC))[0x190] = 1;
+    Text_SetLetterSpacing(((LogoLetters *)self)->unkDC, -4);
 }
 #pragma inline_depth(smart)
 #pragma dont_inline reset
@@ -184,12 +196,12 @@ extern "C" void LogoLetters_SetText(void *self, const u16 *s) {
         if (s[i] == 0xFFFF) { found = 1; break; }
     }
     if (found) {
-        (*(Obj44B70 **)((u8 *)self + 0xDC))->Set(s);
+        (((Obj44B70 *)((LogoLetters *)self)->unkDC))->Set(s);
     } else {
         buf[0] = 0; buf[1] = 0; buf[2] = 0; buf[3] = 0;
         memcpy(buf, s, 0xE);
         ((u16 *)buf)[7] = 0xFFFF;
-        (*(Obj44B70 **)((u8 *)self + 0xDC))->Set((const u16 *)buf);
+        (((Obj44B70 *)((LogoLetters *)self)->unkDC))->Set((const u16 *)buf);
     }
     LogoLetters_Arrange(self);
 }
@@ -208,12 +220,12 @@ void LogoLetters_SetLetters(void *arg0, const u8 *arg1)
         }
     }
     if (terminated) {
-        LogoText_SetLetters(*(void **)((u8 *)arg0 + 0xDC), (void *)arg1);
+        LogoText_SetLetters(((LogoLetters *)arg0)->unkDC, (void *)arg1);
     } else {
         u8 buf[8] = { 0 };
         memcpy(buf, arg1, 7);
         buf[7] = 0xFF;
-        LogoText_SetLetters(*(void **)((u8 *)arg0 + 0xDC), buf);
+        LogoText_SetLetters(((LogoLetters *)arg0)->unkDC, buf);
     }
     LogoLetters_Arrange(arg0);
 }
@@ -221,21 +233,21 @@ void LogoLetters_SetLetters(void *arg0, const u8 *arg1)
 /* Shows the logo of a team from its look: underline, letters and colour. */
 void LogoLetters_ShowRecord(void *arg0, const u8 *arg1) {
     s32 length;
-    M2C_FIELD(arg0, u8 *, 0x2F4) = arg1[0x14];
+    ((LogoLetters *)arg0)->unk2F4 = arg1[0x14];
     LogoLetters_SetLetters(arg0, arg1 + 0x30);
     length = arg1[0x19];
-    M2C_FIELD(arg0, s32 *, 0x2F0) = length;
-    LogoText_SetColor(M2C_FIELD(arg0, void **, 0xDC), length);
-    M2C_FIELD(arg0, s32 *, 0x1FC) = plateTex44[length];
-    Sprite_LoadImage((u8 *)arg0 + 0xE0, FILE_env_arrange_teamlogo, (u8 *)arg0 + 0x1F0);
+    ((LogoLetters *)arg0)->unk2F0 = length;
+    LogoText_SetColor(((LogoLetters *)arg0)->unkDC, length);
+    ((LogoLetters *)arg0)->unk1FC = plateTex44[length];
+    Sprite_LoadImage(((LogoLetters *)arg0)->objE0, FILE_env_arrange_teamlogo, ((LogoLetters *)arg0)->obj1F0);
 }
 
 /* Changes the colour of a written logo. */
 void LogoLetters_SetColor(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x2F0) = arg1;
-    LogoText_SetColor(M2C_FIELD(arg0, void **, 0xDC), arg1);
-    M2C_FIELD(arg0, s32 *, 0x1FC) = plateTex44[arg1];
-    Sprite_LoadImage((u8 *)arg0 + 0xE0, FILE_env_arrange_teamlogo, (u8 *)arg0 + 0x1F0);
+    ((LogoLetters *)arg0)->unk2F0 = arg1;
+    LogoText_SetColor(((LogoLetters *)arg0)->unkDC, arg1);
+    ((LogoLetters *)arg0)->unk1FC = plateTex44[arg1];
+    Sprite_LoadImage(((LogoLetters *)arg0)->objE0, FILE_env_arrange_teamlogo, ((LogoLetters *)arg0)->obj1F0);
 }
 #pragma opt_propagation off
 #pragma ppc_iro_level 0
@@ -256,7 +268,7 @@ void LogoLetters_Arrange(void *arg0) {
     self->s208 = plateSize44[self->v][0];
     self->s20A = plateSize44[self->v][1];
     Layout_LoadPoint(&v, FILE_env_arrange_teamlogo, platePos44[self->v]);
-    Pane_SetPosXY((u8 *)self + 0xE0, v.x, v.y);
+    Pane_SetPosXY(((LogoLetters *)self)->objE0, v.x, v.y);
     n = *(u16 *)(self->dc + 0x10A);
     m = n - 1;
     for (i = 0; i < n; i++) {
@@ -268,11 +280,11 @@ void LogoLetters_Arrange(void *arg0) {
 
 /* Places the word of the team logo for the plain or the framed view. */
 void LogoLetters_SetMode(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x20C) = arg1;
+    ((LogoLetters *)arg0)->unk20C = arg1;
     if (arg1 == 0) {
-        Pane_SetPosXY((u8 *)arg0 + 0x210, 0.0f, 0.0f);
+        Pane_SetPosXY(((LogoLetters *)arg0)->obj210, 0.0f, 0.0f);
     } else if (arg1 == 1) {
-        Pane_SetPosXY((u8 *)arg0 + 0x210, -79.0f, -43.0f);
+        Pane_SetPosXY(((LogoLetters *)arg0)->obj210, -79.0f, -43.0f);
     }
 }
 

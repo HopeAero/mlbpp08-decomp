@@ -16,7 +16,16 @@
 typedef struct OfficeBalloon {
     u8 pad0[0xDC];
     /* 0DC */ s32 unkDC;
-    u8 padE0[0x2C0];
+    /* 00E0 */ u8 padE0[0x30];
+    /* 0110 */ u8 obj110[0x220];
+    /* 0330 */ void *unk330;
+    /* 0334 */ u8 pad334[0x8];
+    /* 033C */ void *unk33C;
+    /* 0340 */ u8 pad340[0x8];
+    /* 0348 */ void *unk348;
+    /* 034C */ u8 pad34C[0x44];
+    /* 0390 */ s32 unk390;
+    /* 0394 */ u8 pad394[0xC];
 } OfficeBalloon;
 extern void *lbl_1_data_14E00C[];
 #pragma cplusplus on
@@ -403,7 +412,7 @@ extern "C" void *OfficeBalloon_Destroy(u8 *arg0, s32 arg1) {
                 *(VObjDel44E4D4 **)(arg0 + off + 0x330) = 0;
             }
         }
-        o = (O5A8A04 *)(arg0 + 0x110);
+        o = (O5A8A04 *)(((OfficeBalloon *)arg0)->obj110);
         if (o != 0) {
             if (o != 0) {
                 o->vtbl = ((u8 *)lbl_1_data_14E00C);
@@ -464,10 +473,10 @@ extern "C" void OfficeBalloon_Build(void *arg0) {
     SpeechBalloon_Build((Obj5A7008 *)arg0);
     p = (u8 *)arg0;
     for (i = 0; i < 3; i++) {
-        *(void **)(p + 0x330) = Node_AddChild(arg0);
-        *(void **)(p + 0x33C) = Node_AddChild();
+        ((OfficeBalloon *)p)->unk330 = Node_AddChild(arg0);
+        ((OfficeBalloon *)p)->unk33C = Node_AddChild();
         obj = (V5A7008 *)Picture_AddEmpty();
-        *(V5A7008 **)(p + 0x348) = obj;
+        *(V5A7008 **)((u8 *)&((OfficeBalloon *)p)->unk348) = obj;
         obj->vf10(0);
         p += 4;
     }
@@ -621,7 +630,7 @@ extern "C" void OfficeBalloon_ResetPictures(void *arg0) {
 #pragma cplusplus reset
 
 s32 OfficeBalloon_IsBusy(void *arg0) {
-    return *(s32 *)((char *)arg0 + 0x390) == 1;
+    return ((OfficeBalloon *)arg0)->unk390 == 1;
 }
 
 #pragma cplusplus on

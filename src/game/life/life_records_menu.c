@@ -29,7 +29,16 @@
 typedef struct LifeRecordsMenu {
     u8 pad0[0x2B98];
     /* 2B98 */ s32 unk2B98;
-    u8 pad2B9C[0xF8];
+    /* 2B9C */ s32 unk2B9C;
+    /* 2BA0 */ s32 unk2BA0;
+    /* 2BA4 */ void *unk2BA4;
+    /* 2BA8 */ u8 obj2BA8[0x6C];
+    /* 2C14 */ u8 obj2C14[0x6C];
+    /* 2C80 */ f32 unk2C80;
+    /* 2C84 */ f32 unk2C84;
+    /* 2C88 */ u8 pad2C88[0x8];
+    /* 2C90 */ s16 unk2C90;
+    /* 2C92 */ s16 unk2C92;
     /* 2C94 */ void *unk2C94;
     /* 2C98 */ void *unk2C98;
     u8 pad2C9C[0x4];
@@ -241,22 +250,22 @@ extern "C" __attribute__((never_inline)) inline void Math_ClearVec4(void *arg) {
 void *LifeRecordsMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_137B80);
-    *(s32 *)((u8 *)arg0 + 0x2B98) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2BA4) = 0;
-    __construct_array((u8 *)arg0 + 0x2BA8, ListCursor_Create, ListCursor_Destroy, 0x6C, 2);
-    Math_ClearVec4((u8 *)arg0 + 0x2C80);
-    *(s16 *)((u8 *)arg0 + 0x2C90) = 0;
-    *(s16 *)((u8 *)arg0 + 0x2C92) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2B9C) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2BA0) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2C94) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2C98) = 0;
+    ((LifeRecordsMenu *)arg0)->unk2B98 = 0;
+    *(s32 *)((u8 *)&((LifeRecordsMenu *)arg0)->unk2BA4) = 0;
+    __construct_array(((LifeRecordsMenu *)arg0)->obj2BA8, ListCursor_Create, ListCursor_Destroy, 0x6C, 2);
+    Math_ClearVec4((u8 *)&((LifeRecordsMenu *)arg0)->unk2C80);
+    ((LifeRecordsMenu *)arg0)->unk2C90 = 0;
+    ((LifeRecordsMenu *)arg0)->unk2C92 = 0;
+    ((LifeRecordsMenu *)arg0)->unk2B9C = 0;
+    ((LifeRecordsMenu *)arg0)->unk2BA0 = 0;
+    *(s32 *)((u8 *)&((LifeRecordsMenu *)arg0)->unk2C94) = 0;
+    *(s32 *)((u8 *)&((LifeRecordsMenu *)arg0)->unk2C98) = 0;
     return arg0;
 }
 
 void *LifeRecordsMenu_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        __destroy_arr((u8 *)arg0 + 0x2BA8, ListCursor_Destroy, 0x6C, 2);
+        __destroy_arr(((LifeRecordsMenu *)arg0)->obj2BA8, ListCursor_Destroy, 0x6C, 2);
         SeasonScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -280,13 +289,13 @@ extern "C" void LifeRecordsMenu_Release(u8 *arg0) {
             p[0xB25 + i] = 0;
         }
     }
-    if (*(VDel438544 **)(arg0 + 0x2BA4) != 0) {
-        delete *(VDel438544 **)(arg0 + 0x2BA4);
-        *(VDel438544 **)(arg0 + 0x2BA4) = 0;
+    if (((VDel438544 *)((LifeRecordsMenu *)arg0)->unk2BA4) != 0) {
+        delete ((VDel438544 *)((LifeRecordsMenu *)arg0)->unk2BA4);
+        *(VDel438544 **)((u8 *)&((LifeRecordsMenu *)arg0)->unk2BA4) = 0;
     }
-    if (*(VDel438544 **)(arg0 + 0x2B98) != 0) {
-        delete *(VDel438544 **)(arg0 + 0x2B98);
-        *(VDel438544 **)(arg0 + 0x2B98) = 0;
+    if (*(VDel438544 **)((u8 *)&((LifeRecordsMenu *)arg0)->unk2B98) != 0) {
+        delete *(VDel438544 **)((u8 *)&((LifeRecordsMenu *)arg0)->unk2B98);
+        *(VDel438544 **)((u8 *)&((LifeRecordsMenu *)arg0)->unk2B98) = 0;
     }
     fn_1_E4D1C(arg0);
 }
@@ -297,12 +306,12 @@ extern "C" s32 Season_GetLastSeasonYear(void);
 extern "C" void NumberText_SetValue(void *, s32, s32, s32);
 extern "C" void LifeRecordsMenu_EndEnter(u8 *arg0) {
     SeasonScreen_Refresh(arg0);
-    (*(VBase658 **)(arg0 + 0x2BA4))->vf10(1);
+    (((VBase658 *)((LifeRecordsMenu *)arg0)->unk2BA4))->vf10(1);
 }
 
 extern "C" void LifeRecordsMenu_OnLeave(u8 *arg0) {
     fn_1_17308(arg0);
-    (*(VBase658 **)(arg0 + 0x2BA4))->vf10(0);
+    (((VBase658 *)((LifeRecordsMenu *)arg0)->unk2BA4))->vf10(0);
 }
 #pragma cplusplus reset
 
@@ -350,16 +359,16 @@ extern "C" void LifeRecordsMenu_BuildStep(u8 *arg0) {
     SeasonScreen_Build(arg0);
     LifeRecordsMenu_Build(arg0);
     LifeRecordsMenu_ShowYears(arg0);
-    ListCursor_InitGrid(arg0 + 0x2BA8, 0xC, 3, 1, 0);
+    ListCursor_InitGrid(((LifeRecordsMenu *)arg0)->obj2BA8, 0xC, 3, 1, 0);
     fn_1_82174(arg0 + 0x2BA8, 1);
     ListCursor_DisableEntry(arg0 + 0x2BA8, 5);
     ListCursor_DisableEntry(arg0 + 0x2BA8, 0xB);
     ListCursor_SetIndex(arg0 + 0x2BA8, gLifeRecordsCursors[0]);
-    ListCursor_InitGrid(arg0 + 0x2C14, 8, 2, 1, 0);
+    ListCursor_InitGrid(((LifeRecordsMenu *)arg0)->obj2C14, 8, 2, 1, 0);
     fn_1_82174(arg0 + 0x2C14, 1);
     ListCursor_DisableEntry(arg0 + 0x2C14, 5);
     ListCursor_SetIndex(arg0 + 0x2C14, gLifeRecordsCursors[1]);
-    (*(V442940 **)(arg0 + 0x2B98))->vf40(gLifeRecordsTab);
+    (*(V442940 **)((u8 *)&((LifeRecordsMenu *)arg0)->unk2B98))->vf40(gLifeRecordsTab);
     LifeRecordsMenu_UpdateTab(arg0);
     LifeRecordsMenu_PlaceCursor(arg0);
     Screen_SetState(arg0, 5);
@@ -424,9 +433,9 @@ extern "C" void LifeRecordsMenu_Update(u8 *arg0) {
 
 void LifeRecordsMenu_PlaceCursor(void *p) {
     u8 *arg0 = p;
-    f32 x = *(f32 *)(arg0 + 0x2C84) + (f32)(*(u16 *)(arg0 + 0x2C92) * ListCursor_GetRow(arg0 + gLifeRecordsTab * 0x6C + 0x2BA8));
-    f32 y = *(f32 *)(arg0 + 0x2C80) + (f32)(*(u16 *)(arg0 + 0x2C90) * ListCursor_GetColumn(arg0 + gLifeRecordsTab * 0x6C + 0x2BA8));
-    Pane_SetPosXY(*(void **)(arg0 + 0x2BA4), y, x);
+    f32 x = ((LifeRecordsMenu *)arg0)->unk2C84 + (f32)(*(u16 *)((u8 *)&((LifeRecordsMenu *)arg0)->unk2C92) * ListCursor_GetRow(arg0 + gLifeRecordsTab * 0x6C + 0x2BA8));
+    f32 y = ((LifeRecordsMenu *)arg0)->unk2C80 + (f32)(*(u16 *)((u8 *)&((LifeRecordsMenu *)arg0)->unk2C90) * ListCursor_GetColumn(arg0 + gLifeRecordsTab * 0x6C + 0x2BA8));
+    Pane_SetPosXY(((LifeRecordsMenu *)arg0)->unk2BA4, y, x);
 }
 
 #pragma cplusplus on
@@ -434,20 +443,20 @@ extern "C" void LifeRecordsMenu_UpdateTab(void *arg) {
     u8 *arg0 = (u8 *)arg;
 
     if (Input_IsNextTabPressed(0) != 0) {
-        (*(V442A54 **)(arg0 + 0x2B98))->vf48();
-        gLifeRecordsTab = (u8)PageArrows_GetIndex((void *)(*(s32 *)(arg0 + 0x2B98)));
+        (*(V442A54 **)((u8 *)&((LifeRecordsMenu *)arg0)->unk2B98))->vf48();
+        gLifeRecordsTab = (u8)PageArrows_GetIndex((void *)(((LifeRecordsMenu *)arg0)->unk2B98));
         ListCursor_SetIndex(arg0 + gLifeRecordsTab * 0x6C + 0x2BA8, 0);
     } else if (Input_IsPreviousTabPressed(0) != 0) {
-        (*(V442A54 **)(arg0 + 0x2B98))->vf44();
-        gLifeRecordsTab = (u8)PageArrows_GetIndex((void *)(*(s32 *)(arg0 + 0x2B98)));
+        (*(V442A54 **)((u8 *)&((LifeRecordsMenu *)arg0)->unk2B98))->vf44();
+        gLifeRecordsTab = (u8)PageArrows_GetIndex((void *)(((LifeRecordsMenu *)arg0)->unk2B98));
         ListCursor_SetIndex(arg0 + gLifeRecordsTab * 0x6C + 0x2BA8, 0);
     }
     if (gLifeRecordsTab == 0) {
-        (*(VBase658 **)(arg0 + 0x2C94))->vf10(0);
-        (*(VBase658 **)(arg0 + 0x2C98))->vf10(1);
+        (((VBase658 *)((LifeRecordsMenu *)arg0)->unk2C94))->vf10(0);
+        (((VBase658 *)((LifeRecordsMenu *)arg0)->unk2C98))->vf10(1);
     } else {
-        (*(VBase658 **)(arg0 + 0x2C94))->vf10(1);
-        (*(VBase658 **)(arg0 + 0x2C98))->vf10(0);
+        (((VBase658 *)((LifeRecordsMenu *)arg0)->unk2C94))->vf10(1);
+        (((VBase658 *)((LifeRecordsMenu *)arg0)->unk2C98))->vf10(0);
     }
 }
 #pragma cplusplus reset

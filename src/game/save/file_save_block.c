@@ -570,13 +570,26 @@ extern void *lbl_1_bss_7330[];
 #pragma function_align reset
 #pragma cplusplus reset
 
+typedef struct FileSaveBlock {
+    /* 0000 */ s32 unk0;
+    /* 0004 */ u8 pad4[0x8];
+    /* 000C */ u8 unkC;
+    /* 000D */ u8 padD[0x2B];
+    /* 0038 */ void *unk38;
+    /* 003C */ s32 unk3C;
+    /* 0040 */ s32 unk40;
+    /* 0044 */ u8 pad44[0x3C];
+    /* 0080 */ u8 obj80[0x88];
+    /* 0108 */ s32 unk108;
+    /* 010C */ u8 unk10C;
+} FileSaveBlock;
 void *FileSaveBlock_Create(void *arg0) {
     SaveBlock_Create(arg0);
-    M2C_FIELD(arg0, void **, 0x38) = lbl_1_data_6C40;
-    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x40) = 0;
-    M2C_FIELD(arg0, s32 *, 0x108) = 0;
-    M2C_FIELD(arg0, u8 *, 0x10C) = 0;
+    ((FileSaveBlock *)arg0)->unk38 = lbl_1_data_6C40;
+    ((FileSaveBlock *)arg0)->unk3C = 0;
+    ((FileSaveBlock *)arg0)->unk40 = 0;
+    ((FileSaveBlock *)arg0)->unk108 = 0;
+    ((FileSaveBlock *)arg0)->unk10C = 0;
     lbl_1_bss_7330[0] = arg0;
     return arg0;
 }
@@ -584,12 +597,12 @@ void *FileSaveBlock_Create(void *arg0) {
 #pragma cplusplus on
 extern "C" void *FileSaveBlock_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        M2C_FIELD(arg0, void **, 0x38) = lbl_1_data_6C40;
+        ((FileSaveBlock *)arg0)->unk38 = lbl_1_data_6C40;
         lbl_1_bss_7330[0] = 0;
         L63688_Obj *p = M2C_FIELD(arg0, L63688_Obj **, 0x3C);
         if (p != 0) {
             if (p != 0) p->vf08(1);
-            M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+            ((FileSaveBlock *)arg0)->unk3C = 0;
         }
         SaveBlock_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -643,7 +656,7 @@ extern "C" int FileSaveBlock_IsHeaderGood(V63794_Obj *obj) {
 #pragma cplusplus reset
 
 s32 FileSaveBlock_GetFileLayout(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x40);
+    return ((FileSaveBlock *)arg0)->unk40;
 }
 #pragma cplusplus on
 extern "C" void *memcpy(void *, const void *, u32);
@@ -704,11 +717,11 @@ extern "C" int FileSaveBlock_NextFile(L63734_Obj *arg0) {
     if (idx >= count) {
         for (k = k + 1; (u32)k < 3; k++) {
             s32 mask = 1 << k;
-            if (M2C_FIELD(arg0, s32 *, 0x108) & mask) {
+            if (((FileSaveBlock *)arg0)->unk108 & mask) {
                 L63C9C_Item *item = M2C_FIELD(arg0, L63C9C_Item **, 0x3C);
                 if (item != 0) {
                     delete item;
-                    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+                    ((FileSaveBlock *)arg0)->unk3C = 0;
                 }
                 switch (k) {
                 case 0: {
@@ -740,11 +753,11 @@ extern "C" int FileSaveBlock_NextFile(L63734_Obj *arg0) {
                     return 0;
                 }
                 SaveLayout_SetFile(M2C_FIELD(arg0, int **, 0x3C), 0);
-                FileSaveBlock_SetLayout(arg0, M2C_FIELD(arg0, s32 *, 0x3C));
+                FileSaveBlock_SetLayout(arg0, ((FileSaveBlock *)arg0)->unk3C);
                 return 1;
             }
         }
-        M2C_FIELD(arg0, s32 *, 0x108) = 0;
+        ((FileSaveBlock *)arg0)->unk108 = 0;
         SaveLayout_SetFile((int *)arg0->vf5C(), (arg0->vf64()));
         arg0->vf58();
         return 0;
@@ -758,8 +771,8 @@ extern "C" int FileSaveBlock_NextFile(L63734_Obj *arg0) {
 #pragma opt_propagation reset
 
 void FileSaveBlock_SetFailed(void *arg0, u8 arg1) {
-    M2C_FIELD(arg0, s32 *, 0) = 2;
-    M2C_FIELD(arg0, u8 *, 0xC) = arg1;
+    ((FileSaveBlock *)arg0)->unk0 = 2;
+    ((FileSaveBlock *)arg0)->unkC = arg1;
 }
 
 void SaveLayout_SetFile(int* arg0, int arg1) { *arg0 = arg1; }
@@ -786,26 +799,26 @@ extern "C" void FileSaveBlock_Reset(L63734_Obj *arg0) {
 
 #pragma cplusplus on
 extern "C" void FileSaveBlock_StartKinds(L63734_Obj *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x108) = arg1;
+    ((FileSaveBlock *)arg0)->unk108 = arg1;
     if (arg1 & 7) {
         L63C9C_Item *item = M2C_FIELD(arg0, L63C9C_Item **, 0x3C);
         if (item != 0) {
             delete item;
-            M2C_FIELD(arg0, s32 *, 0x3C) = 0;
+            ((FileSaveBlock *)arg0)->unk3C = 0;
         }
-        if (M2C_FIELD(arg0, s32 *, 0x108) & 1) {
+        if (((FileSaveBlock *)arg0)->unk108 & 1) {
             void *p = Memory_NewInHeap(0x208, 1);
             if (p != 0) {
                 p = MainSaveLayout_Create(p);
             }
             M2C_FIELD(arg0, void **, 0x3C) = p;
-        } else if (M2C_FIELD(arg0, s32 *, 0x108) & 2) {
+        } else if (((FileSaveBlock *)arg0)->unk108 & 2) {
             void *p = Memory_NewInHeap(0x208, 1);
             if (p != 0) {
                 p = SeasonSaveLayout_Create(p);
             }
             M2C_FIELD(arg0, void **, 0x3C) = p;
-        } else if (M2C_FIELD(arg0, s32 *, 0x108) & 4) {
+        } else if (((FileSaveBlock *)arg0)->unk108 & 4) {
             void *p = Memory_NewInHeap(0x208, 1);
             if (p != 0) {
                 p = LifeSaveLayout_Create(p);
@@ -813,11 +826,11 @@ extern "C" void FileSaveBlock_StartKinds(L63734_Obj *arg0, s32 arg1) {
             M2C_FIELD(arg0, void **, 0x3C) = p;
         } else {
             FileSaveBlock_SetFailed(arg0, 0);
-            M2C_FIELD(arg0, s32 *, 0x108) = 0;
+            ((FileSaveBlock *)arg0)->unk108 = 0;
             return;
         }
         SaveLayout_SetFile(M2C_FIELD(arg0, int **, 0x3C), 0);
-        FileSaveBlock_SetLayout(arg0, M2C_FIELD(arg0, s32 *, 0x3C));
+        FileSaveBlock_SetLayout(arg0, ((FileSaveBlock *)arg0)->unk3C);
     } else {
         s32 r = arg0->vf64();
         SaveLayout_SetFile((int *)arg0->vf5C(), r);
@@ -829,14 +842,14 @@ extern "C" void FileSaveBlock_StartKinds(L63734_Obj *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 void FileSaveBlock_SetLayout(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x40) = arg1;
+    ((FileSaveBlock *)arg0)->unk40 = arg1;
 }
 
 void *FileSaveBlock_GetHeader(void *arg0) {
-    return (u8 *)arg0 + 0x80;
+    return ((FileSaveBlock *)arg0)->obj80;
 }
 
 s32 FileSaveBlock_GetLayout(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x40);
+    return ((FileSaveBlock *)arg0)->unk40;
 }
 void * lbl_1_bss_7330[2];

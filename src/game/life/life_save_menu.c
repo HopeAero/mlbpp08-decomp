@@ -372,69 +372,127 @@ static s32 namePos443[1] = { 0x40000084 };
 static s32 cursorArea443[2] = { 0x40000094, 0x40000098 };
 static s32 cursorPos443[3] = { 0x40000094, 0x4000009C, 0x400000A0 };
 s32 facePos443[3] = { 0x40000088, 0x4000008C, 0x40000090 };
+typedef struct LifeTitlesMenu {
+    /* 0000 */ void *unk0;
+    /* 0004 */ u8 pad4[0x2B94];
+    /* 2B98 */ void *unk2B98;
+    /* 2B9C */ void *unk2B9C;
+    /* 2BA0 */ s32 unk2BA0;
+    /* 2BA4 */ void *unk2BA4;
+    /* 2BA8 */ s32 unk2BA8;
+    /* 2BAC */ void *unk2BAC;
+    /* 2BB0 */ void *unk2BB0;
+    /* 2BB4 */ void *unk2BB4;
+    /* 2BB8 */ u8 obj2BB8[0x6C];
+    /* 2C24 */ void *unk2C24;
+    /* 2C28 */ s32 unk2C28;
+    /* 2C2C */ s32 unk2C2C;
+    /* 2C30 */ s32 unk2C30;
+    /* 2C34 */ s32 unk2C34;
+    /* 2C38 */ s32 unk2C38;
+    /* 2C3C */ s32 unk2C3C;
+    /* 2C40 */ s32 unk2C40;
+    /* 2C44 */ s32 unk2C44;
+    /* 2C48 */ s32 unk2C48;
+    /* 2C4C */ s32 unk2C4C;
+    /* 2C50 */ s32 unk2C50;
+    /* 2C54 */ s32 unk2C54;
+    /* 2C58 */ s32 unk2C58;
+    /* 2C5C */ s32 unk2C5C;
+    /* 2C60 */ s32 unk2C60;
+    /* 2C64 */ s32 unk2C64;
+    /* 2C68 */ s32 unk2C68;
+    /* 2C6C */ s32 unk2C6C;
+    /* 2C70 */ s32 unk2C70;
+    /* 2C74 */ s32 unk2C74;
+    /* 2C78 */ s32 unk2C78;
+    /* 2C7C */ s32 unk2C7C;
+    /* 2C80 */ s32 unk2C80;
+    /* 2C84 */ s32 unk2C84;
+    /* 2C88 */ s32 unk2C88;
+    /* 2C8C */ s32 unk2C8C;
+    /* 2C90 */ s32 unk2C90;
+    /* 2C94 */ s32 unk2C94;
+    /* 2C98 */ s32 unk2C98;
+    /* 2C9C */ s32 unk2C9C;
+    /* 2CA0 */ s32 unk2CA0;
+    /* 2CA4 */ s32 unk2CA4;
+    /* 2CA8 */ s32 unk2CA8;
+    /* 2CAC */ s32 unk2CAC;
+    /* 2CB0 */ s32 unk2CB0;
+    /* 2CB4 */ s32 unk2CB4;
+    /* 2CB8 */ s32 unk2CB8;
+    /* 2CBC */ s32 unk2CBC;
+    /* 2CC0 */ s32 unk2CC0;
+    /* 2CC4 */ s32 unk2CC4;
+    /* 2CC8 */ s32 unk2CC8;
+    /* 2CCC */ s32 unk2CCC;
+    /* 2CD0 */ s32 unk2CD0;
+    /* 2CD4 */ s32 unk2CD4;
+} LifeTitlesMenu;
 /* Starts the album with the titles and prizes the player won. */
 void *LifeTitlesMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_137E70);
+    ((LifeTitlesMenu *)arg0)->unk0 = ((u8 *)lbl_1_data_137E70);
     M2C_FIELD(arg0, s32 *, 0x2B98) = 0;
     M2C_FIELD(arg0, s32 *, 0x2B9C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BA0) = 0;
+    ((LifeTitlesMenu *)arg0)->unk2BA0 = 0;
     M2C_FIELD(arg0, s32 *, 0x2BB0) = 0;
     M2C_FIELD(arg0, s32 *, 0x2BB4) = 0;
-    ListCursor_Create((u8 *)arg0 + 0x2BB8);
+    ListCursor_Create(((LifeTitlesMenu *)arg0)->obj2BB8);
     M2C_FIELD(arg0, s32 *, 0x2C24) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2CC8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2CD4) = 0;
+    ((LifeTitlesMenu *)arg0)->unk2CC8 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2CD4 = 0;
     M2C_FIELD(arg0, s32 *, 0x2BA4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2BA8) = 0;
+    ((LifeTitlesMenu *)arg0)->unk2BA8 = 0;
     M2C_FIELD(arg0, s32 *, 0x2BAC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C28) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C2C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C30) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C34) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C38) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C3C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C40) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C44) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C48) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C4C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C50) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C54) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C58) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C5C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C60) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C64) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C68) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C6C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C70) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C74) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C78) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C7C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C80) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C84) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C88) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C8C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C90) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C94) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C98) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C9C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2CA0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2CA4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2CA8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2CAC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2CB0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2CB4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2CB8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2CBC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2CC0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2CC4) = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C28 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C2C = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C30 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C34 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C38 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C3C = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C40 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C44 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C48 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C4C = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C50 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C54 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C58 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C5C = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C60 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C64 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C68 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C6C = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C70 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C74 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C78 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C7C = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C80 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C84 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C88 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C8C = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C90 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C94 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C98 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C9C = 0;
+    ((LifeTitlesMenu *)arg0)->unk2CA0 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2CA4 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2CA8 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2CAC = 0;
+    ((LifeTitlesMenu *)arg0)->unk2CB0 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2CB4 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2CB8 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2CBC = 0;
+    ((LifeTitlesMenu *)arg0)->unk2CC0 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2CC4 = 0;
     return arg0;
 }
 
 /* Deletes the album with the titles and prizes the player won. */
 void *LifeTitlesMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        ListCursor_Destroy((u8 *)arg0 + 0x2BB8, -1);
+        ListCursor_Destroy(((LifeTitlesMenu *)arg0)->obj2BB8, -1);
         SeasonScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -454,34 +512,34 @@ extern "C" void LifeTitlesMenu_Release(u8 *arg0) {
     s32 i;
 
     fn_1_E4D1C(arg0);
-    if (*(VDel438544 **)(arg0 + 0x2B98) != 0) {
-        delete *(VDel438544 **)(arg0 + 0x2B98);
-        *(VDel438544 **)(arg0 + 0x2B98) = 0;
+    if (((VDel438544 *)((LifeTitlesMenu *)arg0)->unk2B98) != 0) {
+        delete ((VDel438544 *)((LifeTitlesMenu *)arg0)->unk2B98);
+        *(VDel438544 **)((u8 *)&((LifeTitlesMenu *)arg0)->unk2B98) = 0;
     }
-    if (*(VDel438544 **)(arg0 + 0x2B9C) != 0) {
-        delete *(VDel438544 **)(arg0 + 0x2B9C);
-        *(VDel438544 **)(arg0 + 0x2B9C) = 0;
+    if (((VDel438544 *)((LifeTitlesMenu *)arg0)->unk2B9C) != 0) {
+        delete ((VDel438544 *)((LifeTitlesMenu *)arg0)->unk2B9C);
+        *(VDel438544 **)((u8 *)&((LifeTitlesMenu *)arg0)->unk2B9C) = 0;
     }
-    if (*(VDel438544 **)(arg0 + 0x2BA0) != 0) {
-        delete *(VDel438544 **)(arg0 + 0x2BA0);
-        *(VDel438544 **)(arg0 + 0x2BA0) = 0;
+    if (*(VDel438544 **)((u8 *)&((LifeTitlesMenu *)arg0)->unk2BA0) != 0) {
+        delete *(VDel438544 **)((u8 *)&((LifeTitlesMenu *)arg0)->unk2BA0);
+        *(VDel438544 **)((u8 *)&((LifeTitlesMenu *)arg0)->unk2BA0) = 0;
     }
-    if (*(VDel438544 **)(arg0 + 0x2BB0) != 0) {
-        delete *(VDel438544 **)(arg0 + 0x2BB0);
-        *(VDel438544 **)(arg0 + 0x2BB0) = 0;
+    if (((VDel438544 *)((LifeTitlesMenu *)arg0)->unk2BB0) != 0) {
+        delete ((VDel438544 *)((LifeTitlesMenu *)arg0)->unk2BB0);
+        *(VDel438544 **)((u8 *)&((LifeTitlesMenu *)arg0)->unk2BB0) = 0;
     }
-    if (*(VDel438544 **)(arg0 + 0x2BB4) != 0) {
-        delete *(VDel438544 **)(arg0 + 0x2BB4);
-        *(VDel438544 **)(arg0 + 0x2BB4) = 0;
+    if (((VDel438544 *)((LifeTitlesMenu *)arg0)->unk2BB4) != 0) {
+        delete ((VDel438544 *)((LifeTitlesMenu *)arg0)->unk2BB4);
+        *(VDel438544 **)((u8 *)&((LifeTitlesMenu *)arg0)->unk2BB4) = 0;
     }
-    if (*(VDel438544 **)(arg0 + 0x2C24) != 0) {
-        delete *(VDel438544 **)(arg0 + 0x2C24);
-        *(VDel438544 **)(arg0 + 0x2C24) = 0;
+    if (((VDel438544 *)((LifeTitlesMenu *)arg0)->unk2C24) != 0) {
+        delete ((VDel438544 *)((LifeTitlesMenu *)arg0)->unk2C24);
+        *(VDel438544 **)((u8 *)&((LifeTitlesMenu *)arg0)->unk2C24) = 0;
     }
     for (i = 0; i < 3; i++, arg0 += 4) {
-        if (*(VDel438544 **)(arg0 + 0x2BA4) != 0) {
-            delete *(VDel438544 **)(arg0 + 0x2BA4);
-            *(VDel438544 **)(arg0 + 0x2BA4) = 0;
+        if (((VDel438544 *)((LifeTitlesMenu *)arg0)->unk2BA4) != 0) {
+            delete ((VDel438544 *)((LifeTitlesMenu *)arg0)->unk2BA4);
+            *(VDel438544 **)((u8 *)&((LifeTitlesMenu *)arg0)->unk2BA4) = 0;
         }
     }
 }
@@ -591,39 +649,39 @@ extern "C" void LifeTitlesMenu_Update(u8 *self) {
     Screen_Update(self);
     if (((s32 (*)(s32))Input_IsRightPressed)(0)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        ((s32 (*)(void *))ListCursor_MoveRight)(self + 0x2BB8);
+        ((s32 (*)(void *))ListCursor_MoveRight)(((LifeTitlesMenu *)self)->obj2BB8);
     } else if (((s32 (*)(s32))Input_IsLeftPressed)(0)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        ((s32 (*)(void *))ListCursor_MoveLeft)(self + 0x2BB8);
+        ((s32 (*)(void *))ListCursor_MoveLeft)(((LifeTitlesMenu *)self)->obj2BB8);
     }
     if (((s32 (*)(s32))Input_IsUpPressed)(0)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        ((s32 (*)(void *))ListCursor_MoveUp)(self + 0x2BB8);
+        ((s32 (*)(void *))ListCursor_MoveUp)(((LifeTitlesMenu *)self)->obj2BB8);
     } else if (((s32 (*)(s32))Input_IsDownPressed)(0)) {
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
-        ((s32 (*)(void *))ListCursor_MoveDown)(self + 0x2BB8);
+        ((s32 (*)(void *))ListCursor_MoveDown)(((LifeTitlesMenu *)self)->obj2BB8);
     }
-    v = ((s32 (*)(void *))ListCursor_GetIndex)(self + 0x2BB8);
+    v = ((s32 (*)(void *))ListCursor_GetIndex)(((LifeTitlesMenu *)self)->obj2BB8);
     SeasonLayout_GetGridCellPosition(buf, FILE_mylife_memorial, cursorPos443, v, 0xA);
-    Pane_SetPos(*(void **)(self + 0x2BB4), buf);
+    Pane_SetPos(((LifeTitlesMenu *)self)->unk2BB4, buf);
     LifeTitlesMenu_ShowText(self, v);
-    if (((s32 (*)(s32))Input_IsPreviousTabPressed)(0) && *(s32 *)(self + 0x2CC8) == 0 && *(s32 *)(self + 0x2CD0) > 1) {
-        (*(A4439E8 **)(self + 0x2BA0))->vf44();
-        *(s32 *)(self + 0x2CC8) += 1;
-    } else if (((s32 (*)(s32))Input_IsNextTabPressed)(0) && *(s32 *)(self + 0x2CC8) == 0 && *(s32 *)(self + 0x2CD0) > 1) {
-        (*(A4439E8 **)(self + 0x2BA0))->vf48();
-        *(s32 *)(self + 0x2CC8) += 1;
+    if (((s32 (*)(s32))Input_IsPreviousTabPressed)(0) && ((LifeTitlesMenu *)self)->unk2CC8 == 0 && ((LifeTitlesMenu *)self)->unk2CD0 > 1) {
+        (*(A4439E8 **)((u8 *)&((LifeTitlesMenu *)self)->unk2BA0))->vf44();
+        ((LifeTitlesMenu *)self)->unk2CC8 += 1;
+    } else if (((s32 (*)(s32))Input_IsNextTabPressed)(0) && ((LifeTitlesMenu *)self)->unk2CC8 == 0 && ((LifeTitlesMenu *)self)->unk2CD0 > 1) {
+        (*(A4439E8 **)((u8 *)&((LifeTitlesMenu *)self)->unk2BA0))->vf48();
+        ((LifeTitlesMenu *)self)->unk2CC8 += 1;
     }
-    if (*(s32 *)(self + 0x2CC8) > 0) {
+    if (((LifeTitlesMenu *)self)->unk2CC8 > 0) {
         LifeTitlesMenu_UpdatePageFade(self);
-        if (*(s32 *)(self + 0x2CC8) < 30) {
-            *(s32 *)(self + 0x2CC8) += 1;
-            (*(A4439E8 **)(self + 0x2BB4))->vf10(0);
-            ListCursor_SetIndex(self + 0x2BB8, 0);
+        if (((LifeTitlesMenu *)self)->unk2CC8 < 30) {
+            ((LifeTitlesMenu *)self)->unk2CC8 += 1;
+            (((A4439E8 *)((LifeTitlesMenu *)self)->unk2BB4))->vf10(0);
+            ListCursor_SetIndex(((LifeTitlesMenu *)self)->obj2BB8, 0);
         } else {
-            *(s32 *)(self + 0x2CC8) = 0;
-            Node_SetAlphaTree(*(void **)(self + 0x2C24), 1.0f);
-            (*(A4439E8 **)(self + 0x2BB4))->vf10(1);
+            ((LifeTitlesMenu *)self)->unk2CC8 = 0;
+            Node_SetAlphaTree(((LifeTitlesMenu *)self)->unk2C24, 1.0f);
+            (((A4439E8 *)((LifeTitlesMenu *)self)->unk2BB4))->vf10(1);
         }
     }
     if (((s32 (*)(s32))Input_IsAcceptPressed)(0)) {
@@ -644,7 +702,7 @@ extern "C" void LifeTitlesMenu_Update(u8 *self) {
 /* Hides the cursor while the album with the titles and prizes the player won comes in. */
 extern "C" void LifeTitlesMenu_OnEnter(u8 *arg0) {
     fn_1_14348(arg0);
-    (*(VBase658 **)(arg0 + 0x2BB4))->vf10(0);
+    (((VBase658 *)((LifeTitlesMenu *)arg0)->unk2BB4))->vf10(0);
 }
 
 #pragma cplusplus on
@@ -652,13 +710,13 @@ extern "C" void *Life_GetTitleEntry(s32);
 /* Shows the cursor when the album with the titles and prizes the player won is in. */
 extern "C" void LifeTitlesMenu_EndEnter(u8 *arg0) {
     SeasonScreen_Refresh(arg0);
-    (*(VBase658 **)(arg0 + 0x2BB4))->vf10(1);
+    (((VBase658 *)((LifeTitlesMenu *)arg0)->unk2BB4))->vf10(1);
 }
 
 /* Hides the cursor when the album with the titles and prizes the player won leaves. */
 extern "C" void LifeTitlesMenu_OnLeave(u8 *arg0) {
     fn_1_17308(arg0);
-    (*(VBase658 **)(arg0 + 0x2BB4))->vf10(0);
+    (((VBase658 *)((LifeTitlesMenu *)arg0)->unk2BB4))->vf10(0);
 }
 #pragma dont_inline off
 class V443D6C {
@@ -685,15 +743,15 @@ extern "C" void LifeTitlesMenu_Build(void *self_) {
     s32 i;
     u8 *self = (u8 *)self_;
     n = Life_GetTitleCount(self);
-    *(s32 *)(self + 0x2ccc) = n;
-    *(s32 *)(self + 0x2cd0) = n == 0 ? 1 : (n - 1) / 40 + 1;
-    *(void **)(self + 0x2b98) = Picture_AddFromFile((void *)Screen_GetLayer(self, 0xb), FILE_mylife_memorial, leftTex443, 0);
-    *(void **)(self + 0x2b9c) = Picture_AddFromFile((void *)Screen_GetLayer(self, 0xc), FILE_mylife_memorial, rightTex443, 0);
-    *(V443D6C **)(self + 0x2ba0) = ((V443D6C *(*)(void *))SeasonHelpArrows_New)((void *)Screen_GetLayer(self, 0xc));
-    (*(V443D6C **)(self + 0x2ba0))->v3C(*(s32 *)(self + 0x2cd0));
-    PageArrows_MoveIconsToLayout(*(void **)(self + 0x2ba0), FILE_mylife_memorial, arrowPos443);
-    SeasonHelpArrows_SetButtonPositions(*(void **)(self + 0x2ba0), FILE_mylife_memorial, barPos443);
-    SeasonHelpArrows_SetButtonPair(*(void **)(self + 0x2ba0), 0);
+    ((LifeTitlesMenu *)self)->unk2CCC = n;
+    ((LifeTitlesMenu *)self)->unk2CD0 = n == 0 ? 1 : (n - 1) / 40 + 1;
+    ((LifeTitlesMenu *)self)->unk2B98 = Picture_AddFromFile((void *)Screen_GetLayer(self, 0xb), FILE_mylife_memorial, leftTex443, 0);
+    ((LifeTitlesMenu *)self)->unk2B9C = Picture_AddFromFile((void *)Screen_GetLayer(self, 0xc), FILE_mylife_memorial, rightTex443, 0);
+    *(V443D6C **)((u8 *)&((LifeTitlesMenu *)self)->unk2BA0) = ((V443D6C *(*)(void *))SeasonHelpArrows_New)((void *)Screen_GetLayer(self, 0xc));
+    (*(V443D6C **)((u8 *)&((LifeTitlesMenu *)self)->unk2BA0))->v3C(((LifeTitlesMenu *)self)->unk2CD0);
+    PageArrows_MoveIconsToLayout(*(void **)((u8 *)&((LifeTitlesMenu *)self)->unk2BA0), FILE_mylife_memorial, arrowPos443);
+    SeasonHelpArrows_SetButtonPositions(*(void **)((u8 *)&((LifeTitlesMenu *)self)->unk2BA0), FILE_mylife_memorial, barPos443);
+    SeasonHelpArrows_SetButtonPair(*(void **)((u8 *)&((LifeTitlesMenu *)self)->unk2BA0), 0);
     for (i = 0, slot = self, ids = pagePos443; i < 3; i++, slot += 4, ids++) {
         *(void **)(slot + 0x2ba4) = NumberText_Create((void *)Screen_GetLayer(self, 0xc), 0, 0x10);
         Pane_SetRoot(*(void **)(slot + 0x2ba4), 0);
@@ -701,30 +759,30 @@ extern "C" void LifeTitlesMenu_Build(void *self_) {
         Pane_SetPos(*(void **)(slot + 0x2ba4), &v);
         NumberText_SetAlign(*(void **)(slot + 0x2ba4), 1);
     }
-    NumberText_SetValue(*(void **)(self + 0x2ba4), PageArrows_GetIndex((void *)(*(s32 *)(self + 0x2ba0))) + 1, 1, 0);
-    NumberText_SetSymbol(*(void **)(self + 0x2ba8), 0xd);
-    NumberText_SetValue(*(void **)(self + 0x2bac), *(s32 *)(self + 0x2cd0), 1, 0);
-    if (*(s32 *)(self + 0x2cd0) > 9) {
-        NumberText_GetDigitSize(*(void **)(self + 0x2bac), &a, &b);
-        Pane_AddX(*(void **)(self + 0x2bac), (f32)a);
+    NumberText_SetValue(((LifeTitlesMenu *)self)->unk2BA4, PageArrows_GetIndex((void *)(((LifeTitlesMenu *)self)->unk2BA0)) + 1, 1, 0);
+    NumberText_SetSymbol(*(void **)((u8 *)&((LifeTitlesMenu *)self)->unk2BA8), 0xd);
+    NumberText_SetValue(((LifeTitlesMenu *)self)->unk2BAC, ((LifeTitlesMenu *)self)->unk2CD0, 1, 0);
+    if (((LifeTitlesMenu *)self)->unk2CD0 > 9) {
+        NumberText_GetDigitSize(((LifeTitlesMenu *)self)->unk2BAC, &a, &b);
+        Pane_AddX(((LifeTitlesMenu *)self)->unk2BAC, (f32)a);
     }
-    *(void **)(self + 0x2bb0) = LifeTextFrame_New((void *)Screen_GetLayer(self, 4), 0, 0x100, 0x40);
-    Pane_SetRoot(*(void **)(self + 0x2bb0), 0);
+    ((LifeTitlesMenu *)self)->unk2BB0 = LifeTextFrame_New((void *)Screen_GetLayer(self, 4), 0, 0x100, 0x40);
+    Pane_SetRoot(((LifeTitlesMenu *)self)->unk2BB0, 0);
     SeasonLayout_GetPicturePosition(&w, FILE_mylife_memorial, namePos443[0]);
-    Pane_SetPos(*(void **)(self + 0x2bb0), &w);
-    LifeTextFrame_SetLineCount(*(void **)(self + 0x2bb0), 2);
-    LifeTextFrame_SetLineY(*(void **)(self + 0x2bb0), 8, 0);
-    LifeTextFrame_SetLineSpacing(*(void **)(self + 0x2bb0), -4, 0);
-    *(void **)(self + 0x2bb4) = CursorFrame_New((void *)Screen_GetLayer(self, 0xb), 0);
-    Pane_SetRoot(*(void **)(self + 0x2bb4), 0);
+    Pane_SetPos(((LifeTitlesMenu *)self)->unk2BB0, &w);
+    LifeTextFrame_SetLineCount(((LifeTitlesMenu *)self)->unk2BB0, 2);
+    LifeTextFrame_SetLineY(((LifeTitlesMenu *)self)->unk2BB0, 8, 0);
+    LifeTextFrame_SetLineSpacing(((LifeTitlesMenu *)self)->unk2BB0, -4, 0);
+    ((LifeTitlesMenu *)self)->unk2BB4 = CursorFrame_New((void *)Screen_GetLayer(self, 0xb), 0);
+    Pane_SetRoot(((LifeTitlesMenu *)self)->unk2BB4, 0);
     SeasonLayout_GetPictureSpanByPair(&d, FILE_mylife_memorial, cursorArea443);
     c = d;
-    CursorFrame_SetSizeVector(*(void **)(self + 0x2bb4), &c);
-    (*(V443D6C **)(self + 0x2bb4))->v10(0);
+    CursorFrame_SetSizeVector(((LifeTitlesMenu *)self)->unk2BB4, &c);
+    (((V443D6C *)((LifeTitlesMenu *)self)->unk2BB4))->v10(0);
     SeasonLayout_GetPicturePosition(&e, FILE_mylife_memorial, cursorPos443[0]);
-    Pane_SetPos(*(void **)(self + 0x2bb4), &e);
-    ListCursor_InitGrid(self + 0x2bb8, 0x28, 0xa, 1, 0);
-    *(void **)(self + 0x2c24) = Window_New((void *)Screen_GetLayer(self, 0xb));
+    Pane_SetPos(((LifeTitlesMenu *)self)->unk2BB4, &e);
+    ListCursor_InitGrid(((LifeTitlesMenu *)self)->obj2BB8, 0x28, 0xa, 1, 0);
+    ((LifeTitlesMenu *)self)->unk2C24 = Window_New((void *)Screen_GetLayer(self, 0xb));
     LifeTitlesMenu_ShowPage(self);
 }
 #pragma dont_inline reset
@@ -740,21 +798,21 @@ extern "C" void LifeTitlesMenu_ShowPage(u8 *arg0) {
     s32 sel;
     s32 i;
 
-    if (*(s32 *)(arg0 + 0x2CCC) != 0) {
-        sel = PageArrows_GetIndex((void *)(*(s32 *)(arg0 + 0x2BA0)));
+    if (((LifeTitlesMenu *)arg0)->unk2CCC != 0) {
+        sel = PageArrows_GetIndex((void *)(((LifeTitlesMenu *)arg0)->unk2BA0));
         LifeTitlesMenu_ReadPage(arg0, sel);
-        NumberText_SetValue(*(void **)(arg0 + 0x2BA4), sel + 1, 1, 0);
-        Window_ClearDrawLists(*(void **)(arg0 + 0x2C24));
-        Window_SetImmediateDraw(*(void **)(arg0 + 0x2C24), 0);
-        for (i = 0; i < *(s32 *)(arg0 + 0x2CD4); i++) {
-            if (((u16 **)(arg0 + 0x2C28))[i] != 0) {
+        NumberText_SetValue(((LifeTitlesMenu *)arg0)->unk2BA4, sel + 1, 1, 0);
+        Window_ClearDrawLists(((LifeTitlesMenu *)arg0)->unk2C24);
+        Window_SetImmediateDraw(((LifeTitlesMenu *)arg0)->unk2C24, 0);
+        for (i = 0; i < ((LifeTitlesMenu *)arg0)->unk2CD4; i++) {
+            if (((u16 **)((u8 *)&((LifeTitlesMenu *)arg0)->unk2C28))[i] != 0) {
                 SeasonLayout_GetGridCellPosition(pos, FILE_mylife_memorial, facePos443, i, 0xA);
-                Window_AddPictureAtXY(*(void **)(arg0 + 0x2C24), FILE_season_commemoration_room,
-                            lbl_1_data_137CC0[((u16 **)(arg0 + 0x2C28))[i][2]],
+                Window_AddPictureAtXY(((LifeTitlesMenu *)arg0)->unk2C24, FILE_season_commemoration_room,
+                            lbl_1_data_137CC0[((u16 **)((u8 *)&((LifeTitlesMenu *)arg0)->unk2C28))[i][2]],
                             (s16)pos[0], (s16)pos[1]);
             }
         }
-        Window_FlushBatch(*(void **)(arg0 + 0x2C24));
+        Window_FlushBatch(((LifeTitlesMenu *)arg0)->unk2C24);
     }
 }
 #pragma cplusplus reset
@@ -762,7 +820,7 @@ extern "C" void LifeTitlesMenu_ShowPage(u8 *arg0) {
 /* Fades the medals out, changes the page in the middle and fades them in. */
 void LifeTitlesMenu_UpdatePageFade(void *arg0) {
     u8 *self = (u8 *)arg0;
-    s32 n = *(s32 *)(self + 0x2cc8);
+    s32 n = ((LifeTitlesMenu *)self)->unk2CC8;
     f32 t = 0.0f;
     if (n < 15) {
         t = 1.0f - (f32)n / 15.0f;
@@ -772,7 +830,7 @@ void LifeTitlesMenu_UpdatePageFade(void *arg0) {
     } else {
         t = (f32)(n - 15) / 15.0f;
     }
-    Node_SetAlphaTree(*(void **)(self + 0x2c24), t);
+    Node_SetAlphaTree(((LifeTitlesMenu *)self)->unk2C24, t);
 }
 
 /* Takes the titles that go in a page. */
@@ -780,54 +838,54 @@ extern "C" void LifeTitlesMenu_ReadPage(void *arg0, s32 arg1) {
     s32 *slot = (s32 *)arg0;
     s32 idx = arg1 * 0x28;
     s32 i;
-    M2C_FIELD(arg0, s32 *, 0x2C28) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C2C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C30) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C34) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C38) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C3C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C40) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C44) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C48) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C4C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C50) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C54) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C58) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C5C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C60) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C64) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C68) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C6C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C70) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C74) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C78) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C7C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C80) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C84) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C88) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C8C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C90) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C94) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C98) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C9C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2CA0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2CA4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2CA8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2CAC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2CB0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2CB4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2CB8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2CBC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2CC0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2CC4) = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C28 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C2C = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C30 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C34 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C38 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C3C = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C40 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C44 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C48 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C4C = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C50 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C54 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C58 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C5C = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C60 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C64 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C68 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C6C = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C70 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C74 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C78 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C7C = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C80 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C84 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C88 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C8C = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C90 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C94 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C98 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2C9C = 0;
+    ((LifeTitlesMenu *)arg0)->unk2CA0 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2CA4 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2CA8 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2CAC = 0;
+    ((LifeTitlesMenu *)arg0)->unk2CB0 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2CB4 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2CB8 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2CBC = 0;
+    ((LifeTitlesMenu *)arg0)->unk2CC0 = 0;
+    ((LifeTitlesMenu *)arg0)->unk2CC4 = 0;
     i = 0;
-    while (idx < M2C_FIELD(arg0, s32 *, 0x2CCC) && i < 0x28) {
+    while (idx < ((LifeTitlesMenu *)arg0)->unk2CCC && i < 0x28) {
         M2C_FIELD(slot, void **, 0x2C28) = Life_GetTitleEntry(idx);
         idx++;
         slot++;
         i++;
     }
-    M2C_FIELD(arg0, s32 *, 0x2CD4) = i;
+    ((LifeTitlesMenu *)arg0)->unk2CD4 = i;
 }
 
 extern "C" const u16 lbl_1_rodata_14CF2;
@@ -843,7 +901,7 @@ extern "C" void LifeTitlesMenu_ShowText(u8 *arg0, s32 arg1) {
     u8 *slot = arg0 + arg1 * 4;
     if (M2C_FIELD(slot, DatedEntry4443C0 **, 0x2C28) != 0) {
         id = M2C_FIELD(slot, DatedEntry4443C0 **, 0x2C28)->id;
-        LifeTextFrame_ShowLine(M2C_FIELD(arg0, void **, 0x2BB0), 1, 0);
+        LifeTextFrame_ShowLine(((LifeTitlesMenu *)arg0)->unk2BB0, 1, 0);
         memset(buf, 0xFFFF, 0x60);
         Text_Copy(buf, LifeText_Get(0x2B, id));
         sep[1] = lbl_1_rodata_2AE10[1];
@@ -857,9 +915,9 @@ extern "C" void LifeTitlesMenu_ShowText(u8 *arg0, s32 arg1) {
         Text_Append((u16 *)buf, (u16 *)Text_FormatNumber(day));
         Text_Append((u16 *)buf, (u16 *)LifeText_Get(0x2C, 2));
         Text_Append((u16 *)buf, (u16 *)Text_FormatNumber(year));
-        LifeTextFrame_SetLine(M2C_FIELD(arg0, void **, 0x2BB0), buf, 0);
+        LifeTextFrame_SetLine(((LifeTitlesMenu *)arg0)->unk2BB0, buf, 0);
     } else {
-        LifeTextFrame_ShowLine(M2C_FIELD(arg0, void **, 0x2BB0), 0, 0);
+        LifeTextFrame_ShowLine(((LifeTitlesMenu *)arg0)->unk2BB0, 0, 0);
     }
 }
 
@@ -931,32 +989,49 @@ extern u8 lbl_1_data_138118[240];
 void *LifeSaveMenu_Create(void *);
 void LifeSaveCardHolder_InitNull(s32 *);
 void *LifeSaveCardHolder_Destroy(void *, s32);
+typedef struct LifeSaveMenu {
+    /* 0000 */ void *unk0;
+    /* 0004 */ u8 pad4[0x2B94];
+    /* 2B98 */ u8 obj2B98[0x18];
+    /* 2BB0 */ u8 obj2BB0[0x30];
+    /* 2BE0 */ u8 obj2BE0[0x4];
+    /* 2BE4 */ s32 unk2BE4;
+    /* 2BE8 */ u8 obj2BE8[0x6C];
+    /* 2C54 */ void *unk2C54;
+    /* 2C58 */ void *unk2C58;
+    /* 2C5C */ void *unk2C5C;
+    /* 2C60 */ void *unk2C60;
+    /* 2C64 */ void *unk2C64;
+    /* 2C68 */ u8 obj2C68[0x4];
+    /* 2C6C */ u8 obj2C6C[0x4];
+    /* 2C70 */ u8 obj2C70[0x4];
+} LifeSaveMenu;
 /* Starts the screen that saves the MLB Life game. */
 void *LifeSaveMenu_Create(void *arg0) {
     void __construct_array(void *, void *, void *, s32, s32);
     u8 *p;
     SeasonScreen_Create(arg0);
-    M2C_FIELD(arg0, void **, 0) = lbl_1_data_138118;
-    p = (u8 *)arg0 + 0x2BB0;
+    ((LifeSaveMenu *)arg0)->unk0 = lbl_1_data_138118;
+    p = ((LifeSaveMenu *)arg0)->obj2BB0;
     do {
         Math_ClearVec4(p);
         p += 0x10;
-    } while (p < (u8 *)arg0 + 0x2BE0);
-    ListCursor_Create((u8 *)arg0 + 0x2BE8);
+    } while (p < ((LifeSaveMenu *)arg0)->obj2BE0);
+    ListCursor_Create(((LifeSaveMenu *)arg0)->obj2BE8);
     M2C_FIELD(arg0, s32 *, 0x2C54) = 0;
     M2C_FIELD(arg0, s32 *, 0x2C58) = 0;
     M2C_FIELD(arg0, s32 *, 0x2C5C) = 0;
     M2C_FIELD(arg0, s32 *, 0x2C60) = 0;
     M2C_FIELD(arg0, s32 *, 0x2C64) = 0;
-    __construct_array((u8 *)arg0 + 0x2C68, LifeSaveCardHolder_InitNull, LifeSaveCardHolder_Destroy, 4, 3);
+    __construct_array(((LifeSaveMenu *)arg0)->obj2C68, LifeSaveCardHolder_InitNull, LifeSaveCardHolder_Destroy, 4, 3);
     return arg0;
 }
 
 /* Deletes the screen that saves the MLB Life game. */
 void *LifeSaveMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        __destroy_arr((u8 *)arg0 + 0x2C68, LifeSaveCardHolder_Destroy, 4, 3);
-        ListCursor_Destroy((u8 *)arg0 + 0x2BE8, -1);
+        __destroy_arr(((LifeSaveMenu *)arg0)->obj2C68, LifeSaveCardHolder_Destroy, 4, 3);
+        ListCursor_Destroy(((LifeSaveMenu *)arg0)->obj2BE8, -1);
         SeasonScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -974,24 +1049,24 @@ void LifeSaveMenu_Init(u8 *arg0) {
 #pragma cplusplus on
 /* Frees everything the screen that saves the MLB Life game built. */
 extern "C" void LifeSaveMenu_Release(void *arg0) {
-    if (M2C_FIELD(arg0, VDel444870 **, 0x2C54) != 0) {
-        delete M2C_FIELD(arg0, VDel444870 **, 0x2C54);
+    if (((VDel444870 *)((LifeSaveMenu *)arg0)->unk2C54) != 0) {
+        delete ((VDel444870 *)((LifeSaveMenu *)arg0)->unk2C54);
         M2C_FIELD(arg0, VDel444870 **, 0x2C54) = 0;
     }
-    if (M2C_FIELD(arg0, VDel444870 **, 0x2C58) != 0) {
-        delete M2C_FIELD(arg0, VDel444870 **, 0x2C58);
+    if (((VDel444870 *)((LifeSaveMenu *)arg0)->unk2C58) != 0) {
+        delete ((VDel444870 *)((LifeSaveMenu *)arg0)->unk2C58);
         M2C_FIELD(arg0, VDel444870 **, 0x2C58) = 0;
     }
-    if (M2C_FIELD(arg0, VDel444870 **, 0x2C5C) != 0) {
-        delete M2C_FIELD(arg0, VDel444870 **, 0x2C5C);
+    if (((VDel444870 *)((LifeSaveMenu *)arg0)->unk2C5C) != 0) {
+        delete ((VDel444870 *)((LifeSaveMenu *)arg0)->unk2C5C);
         M2C_FIELD(arg0, VDel444870 **, 0x2C5C) = 0;
     }
-    if (M2C_FIELD(arg0, VDel444870 **, 0x2C60) != 0) {
-        delete M2C_FIELD(arg0, VDel444870 **, 0x2C60);
+    if (((VDel444870 *)((LifeSaveMenu *)arg0)->unk2C60) != 0) {
+        delete ((VDel444870 *)((LifeSaveMenu *)arg0)->unk2C60);
         M2C_FIELD(arg0, VDel444870 **, 0x2C60) = 0;
     }
-    if (M2C_FIELD(arg0, VDel444870 **, 0x2C64) != 0) {
-        delete M2C_FIELD(arg0, VDel444870 **, 0x2C64);
+    if (((VDel444870 *)((LifeSaveMenu *)arg0)->unk2C64) != 0) {
+        delete ((VDel444870 *)((LifeSaveMenu *)arg0)->unk2C64);
         M2C_FIELD(arg0, VDel444870 **, 0x2C64) = 0;
     }
     SeasonSaveReader_Forget();
@@ -1003,14 +1078,14 @@ extern "C" void LifeSaveMenu_Release(void *arg0) {
 /* Hides the cursor while the screen that saves the MLB Life game comes in. */
 extern "C" void LifeSaveMenu_OnEnter(void *arg0) {
     fn_1_14348(arg0);
-    M2C_FIELD(arg0, VObj44522C **, 0x2C54)->v10(0);
+    ((VObj44522C *)((LifeSaveMenu *)arg0)->unk2C54)->v10(0);
 }
 
 #pragma cplusplus on
 /* Shows the cursor when the screen that saves the MLB Life game is in. */
 extern "C" void LifeSaveMenu_EndEnter(void *arg0) {
     SeasonScreen_Refresh(arg0);
-    M2C_FIELD(arg0, VObj44522C **, 0x2C54)->v10(1);
+    ((VObj44522C *)((LifeSaveMenu *)arg0)->unk2C54)->v10(1);
     SeasonSaveReader_StartCheck(SeasonSaveReader_Get(), 1);
 }
 #pragma cplusplus reset
@@ -1021,7 +1096,7 @@ extern void fn_1_17308(void *);
 /* Hides the cursor when the screen that saves the MLB Life game leaves. */
 extern "C" void LifeSaveMenu_OnLeave(void *arg0) {
     fn_1_17308(arg0);
-    M2C_FIELD(arg0, VObj44522C **, 0x2C54)->v10(0);
+    ((VObj44522C *)((LifeSaveMenu *)arg0)->unk2C54)->v10(0);
 }
 #pragma cplusplus reset
 extern u8 idList1380CC[68];
@@ -1062,7 +1137,7 @@ extern "C" s32 LifeSaveMenu_GoBack(Obj444B30 *arg0) {
 void LifeSaveMenu_SetState(void *arg0, s32 arg1) {
     struct TT555A84 tbl;
     struct T555A84 sel;
-    M2C_FIELD(arg0, s32 *, 0x2BE4) = arg1;
+    ((LifeSaveMenu *)arg0)->unk2BE4 = arg1;
     tbl = lbl_1_rodata_2AE28;
     sel = tbl.t[arg1];
     LifeSaveMenu_SetHandler(arg0, &sel);
@@ -1073,7 +1148,7 @@ extern "C" void LifeSaveMenu_WaitExitAnswer(Obj444B30 *arg0);
 /* Keeps the function that runs each frame in the screen that saves the game. */
 extern "C" void LifeSaveMenu_SetHandler(void *__restrict arg0, struct T555A84 *__restrict arg1) {
     s32 *__restrict src = (s32 *)arg1;
-    s32 *__restrict dst = (s32 *)((u8 *)arg0 + 0x2B98);
+    s32 *__restrict dst = (s32 *)(((LifeSaveMenu *)arg0)->obj2B98);
     dst[0] = src[0];
     dst[1] = src[1];
     dst[2] = src[2];
@@ -1094,19 +1169,19 @@ extern "C" void LifeSaveMenu_WaitRead(void *self) {
     s32 b1, a1;
     if (SeasonSaveReader_IsOpen() != 0) {
         if (SeasonSaveReader_IsDone(SeasonSaveReader_Get()) != 0) {
-            CursorFrame_SetStill(*(void **)(arg0 + 0x2C54), 0);
+            CursorFrame_SetStill(((LifeSaveMenu *)arg0)->unk2C54, 0);
             p = SeasonSaveReader_Get();
             if (SeasonSaveReader_HasSucceeded(p) != 0) {
                 a0 = SeasonSaveReader_IsSlotUsable(p, 0);
                 b0 = (s32)SeasonSaveReader_GetLifeSummary(p, 0);
-                LifeSaveCard_SetSave(LifeSaveCardHolder_Get(arg0 + 0x2C68), 0, (void *)b0, a0);
+                LifeSaveCard_SetSave(LifeSaveCardHolder_Get(((LifeSaveMenu *)arg0)->obj2C68), 0, (void *)b0, a0);
                 a1 = SeasonSaveReader_IsSlotUsable(p, 1);
                 b1 = (s32)SeasonSaveReader_GetLifeSummary(p, 1);
-                LifeSaveCard_SetSave(LifeSaveCardHolder_Get(arg0 + 0x2C6C), 1, (void *)b1, a1);
-                LifeSaveCard_SetSave(LifeSaveCardHolder_Get(arg0 + 0x2C70), 2, (void *)SeasonSaveReader_GetLifeSummary(p, 2), SeasonSaveReader_IsSlotUsable(p, 2));
+                LifeSaveCard_SetSave(LifeSaveCardHolder_Get(((LifeSaveMenu *)arg0)->obj2C6C), 1, (void *)b1, a1);
+                LifeSaveCard_SetSave(LifeSaveCardHolder_Get(((LifeSaveMenu *)arg0)->obj2C70), 2, (void *)SeasonSaveReader_GetLifeSummary(p, 2), SeasonSaveReader_IsSlotUsable(p, 2));
                 v = (s32)SeasonSaveReader_GetLastSlot(p);
                 if (v != -1) {
-                    ListCursor_SetIndex(arg0 + 0x2BE8, v);
+                    ListCursor_SetIndex(((LifeSaveMenu *)arg0)->obj2BE8, v);
                 }
                 LifeSaveMenu_PlaceCursor(self);
             }
@@ -1175,17 +1250,17 @@ virtual void vfbc();
 extern "C" void LifeSaveMenu_UpdateChoice(u8 *self) {
     ((void (*)(void *))Scene_GetPrevious)(((void *(*)(void))Scene_GetManager)());
     if (((s32 (*)(void *))SeasonSaveReader_MustReload)(((void *(*)(void))SeasonSaveReader_Get)())) {
-        ((void (*)(void *, s32, s32, s32))LifeSaveCard_SetSave)(LifeSaveCardHolder_Get(self + 0x2C68), 0, 0, 1);
-        ((void (*)(void *, s32, s32, s32))LifeSaveCard_SetSave)(LifeSaveCardHolder_Get(self + 0x2C6C), 1, 0, 1);
-        ((void (*)(void *, s32, s32, s32))LifeSaveCard_SetSave)(LifeSaveCardHolder_Get(self + 0x2C70), 2, 0, 1);
-        CursorFrame_SetStill(*(void **)(self + 0x2C54), 1);
+        ((void (*)(void *, s32, s32, s32))LifeSaveCard_SetSave)(LifeSaveCardHolder_Get(((LifeSaveMenu *)self)->obj2C68), 0, 0, 1);
+        ((void (*)(void *, s32, s32, s32))LifeSaveCard_SetSave)(LifeSaveCardHolder_Get(((LifeSaveMenu *)self)->obj2C6C), 1, 0, 1);
+        ((void (*)(void *, s32, s32, s32))LifeSaveCard_SetSave)(LifeSaveCardHolder_Get(((LifeSaveMenu *)self)->obj2C70), 2, 0, 1);
+        CursorFrame_SetStill(((LifeSaveMenu *)self)->unk2C54, 1);
         LifeSaveMenu_SetState(self, 0);
     } else if (((s32 (*)(s32))Input_IsUpPressed)(0)) {
         if (self[0x2BE0]) {
             self[0x2BE0] = 0;
-            ListCursor_SetIndex(self + 0x2BE8, 2);
+            ListCursor_SetIndex(((LifeSaveMenu *)self)->obj2BE8, 2);
         } else {
-            ((void (*)(void *))ListCursor_MoveUp)(self + 0x2BE8);
+            ((void (*)(void *))ListCursor_MoveUp)(((LifeSaveMenu *)self)->obj2BE8);
             if (!((s32 (*)(void *))ListCursor_GetPreviousIndex)(self + 0x2BE8)) {
                 self[0x2BE0] = 1;
             }
@@ -1195,9 +1270,9 @@ extern "C" void LifeSaveMenu_UpdateChoice(u8 *self) {
     } else if (((s32 (*)(s32))Input_IsDownPressed)(0)) {
         if (self[0x2BE0]) {
             self[0x2BE0] = 0;
-            ListCursor_SetIndex(self + 0x2BE8, 0);
+            ListCursor_SetIndex(((LifeSaveMenu *)self)->obj2BE8, 0);
         } else {
-            ((void (*)(void *))ListCursor_MoveDown)(self + 0x2BE8);
+            ((void (*)(void *))ListCursor_MoveDown)(((LifeSaveMenu *)self)->obj2BE8);
             if (((s32 (*)(void *))ListCursor_GetPreviousIndex)(self + 0x2BE8) == 2) {
                 self[0x2BE0] = 1;
             }
@@ -1206,14 +1281,14 @@ extern "C" void LifeSaveMenu_UpdateChoice(u8 *self) {
         ((void (*)(void *, s32))Sound_PlayEffect)(((void *(*)(void))Engine_GetSound)(), 0x1000);
     } else if (((s32 (*)(s32))Input_IsAcceptPressed)(0)) {
         if (!self[0x2BE0]) {
-            ((void (*)(void *, s32))SeasonSaveReader_StartSave)(((void *(*)(void))SeasonSaveReader_Get)(), ((s32 (*)(void *))ListCursor_GetIndex)(self + 0x2BE8));
-            CursorFrame_SetStill(*(void **)(self + 0x2C54), 1);
+            ((void (*)(void *, s32))SeasonSaveReader_StartSave)(((void *(*)(void))SeasonSaveReader_Get)(), ((s32 (*)(void *))ListCursor_GetIndex)(((LifeSaveMenu *)self)->obj2BE8));
+            CursorFrame_SetStill(((LifeSaveMenu *)self)->unk2C54, 1);
             ((void (*)(void *, s32))Sound_PlayEffect)(((void *(*)(void))Engine_GetSound)(), 0x1001);
             LifeSaveMenu_SetState(self, 2);
         } else {
-            ((void (*)(void *, void *, s32, s32, s32))YesNoWindow_SetText)(*(void **)(self + 0x2C64),
+            ((void (*)(void *, void *, s32, s32, s32))YesNoWindow_SetText)(((LifeSaveMenu *)self)->unk2C64,
                 ((void *(*)(s32, s32))LifeText_Get)(0x1D, 0), 1, 0, 0x19);
-            ((void (*)(void *, s32, s32))YesNoWindow_Open)(*(void **)(self + 0x2C64), 1, 1);
+            ((void (*)(void *, s32, s32))YesNoWindow_Open)(((LifeSaveMenu *)self)->unk2C64, 1, 1);
             ((void (*)(void *, s32))SeasonSaveReader_StartCheck)(((void *(*)(void))SeasonSaveReader_Get)(), 0);
             ((void (*)(void *, s32))Sound_PlayEffect)(((void *(*)(void))Engine_GetSound)(), 0x1001);
             LifeSaveMenu_SetState(self, 3);
@@ -1238,7 +1313,7 @@ extern "C" void LifeSaveMenu_WaitSave(Obj445038 *arg0) {
     if (SeasonSaveReader_IsOpen() != 0) {
         if (SeasonSaveReader_IsDone(SeasonSaveReader_Get()) != 0) {
             if (SeasonSaveReader_HasSucceeded(SeasonSaveReader_Get()) != 0) {
-                LifeSaveCard_SetSave(LifeSaveCardHolder_Get(p + 0x2C68 + ListCursor_GetIndex(p + 0x2BE8) * 4),
+                LifeSaveCard_SetSave(LifeSaveCardHolder_Get(p + 0x2C68 + ListCursor_GetIndex(((LifeSaveMenu *)p)->obj2BE8) * 4),
                               (u16)ListCursor_GetIndex(p + 0x2BE8), (void *)((s32)SeasonSaveReader_GetLifeBlock(SeasonSaveReader_Get())), 1);
                 if (mode == 0x14F) {
                     arg0->vfC0(5, 0);
@@ -1246,12 +1321,12 @@ extern "C" void LifeSaveMenu_WaitSave(Obj445038 *arg0) {
                 }
             } else {
                 if (SeasonSaveReader_WasRefused(SeasonSaveReader_Get()) == 0) {
-                    LifeSaveCard_SetSave(LifeSaveCardHolder_Get(p + 0x2C68), 0, 0, 1);
-                    LifeSaveCard_SetSave(LifeSaveCardHolder_Get(p + 0x2C6C), 1, 0, 1);
-                    LifeSaveCard_SetSave(LifeSaveCardHolder_Get(p + 0x2C70), 2, 0, 1);
+                    LifeSaveCard_SetSave(LifeSaveCardHolder_Get(((LifeSaveMenu *)p)->obj2C68), 0, 0, 1);
+                    LifeSaveCard_SetSave(LifeSaveCardHolder_Get(((LifeSaveMenu *)p)->obj2C6C), 1, 0, 1);
+                    LifeSaveCard_SetSave(LifeSaveCardHolder_Get(((LifeSaveMenu *)p)->obj2C70), 2, 0, 1);
                 }
             }
-            CursorFrame_SetStill(*(void **)(p + 0x2C54), 0);
+            CursorFrame_SetStill(((LifeSaveMenu *)p)->unk2C54, 0);
             LifeSaveMenu_SetState(arg0, 1);
         }
     }
@@ -1261,13 +1336,13 @@ extern "C" void LifeSaveMenu_WaitSave(Obj445038 *arg0) {
 #pragma use_lmw_stmw reset
 /* Waits for the answer to leaving without saving. */
 extern "C" void LifeSaveMenu_WaitExitAnswer(Obj444B30 *arg0) {
-    CursorFrame_SetStill(M2C_FIELD(arg0, void **, 0x2C58), 1);
-    if (YesNoWindow_IsWaiting(M2C_FIELD(arg0, void **, 0x2C64)) == 0) {
-        if (YesNoWindow_ReadAnswer(M2C_FIELD(arg0, void **, 0x2C64)) != 0) {
+    CursorFrame_SetStill(((LifeSaveMenu *)arg0)->unk2C58, 1);
+    if (YesNoWindow_IsWaiting(((LifeSaveMenu *)arg0)->unk2C64) == 0) {
+        if (YesNoWindow_ReadAnswer(((LifeSaveMenu *)arg0)->unk2C64) != 0) {
             arg0->vfC0(5, 0);
             Screen_SetState(arg0, 7);
         } else {
-            CursorFrame_SetStill(M2C_FIELD(arg0, void **, 0x2C58), 0);
+            CursorFrame_SetStill(((LifeSaveMenu *)arg0)->unk2C58, 0);
             LifeSaveMenu_SetState(arg0, 1);
         }
     }
@@ -1275,20 +1350,20 @@ extern "C" void LifeSaveMenu_WaitExitAnswer(Obj444B30 *arg0) {
 
 /* Puts the cursor of the screen that saves the MLB Life game on the chosen option. */
 extern "C" void LifeSaveMenu_PlaceCursor(void *arg0) {
-    if (*((u8 *)arg0 + 0x2BE0) == 0) {
-        Pane_SetPos(M2C_FIELD(arg0, void **, 0x2C54), (u8 *)arg0 + ListCursor_GetIndex((u8 *)arg0 + 0x2BE8) * 16 + 0x2BB0);
-        M2C_FIELD(arg0, VObj44522C **, 0x2C54)->v10(1);
-        M2C_FIELD(arg0, VObj44522C **, 0x2C58)->v10(0);
+    if (*(((LifeSaveMenu *)arg0)->obj2BE0) == 0) {
+        Pane_SetPos(((LifeSaveMenu *)arg0)->unk2C54, (u8 *)arg0 + ListCursor_GetIndex(((LifeSaveMenu *)arg0)->obj2BE8) * 16 + 0x2BB0);
+        ((VObj44522C *)((LifeSaveMenu *)arg0)->unk2C54)->v10(1);
+        ((VObj44522C *)((LifeSaveMenu *)arg0)->unk2C58)->v10(0);
     } else {
-        M2C_FIELD(arg0, VObj44522C **, 0x2C54)->v10(0);
-        M2C_FIELD(arg0, VObj44522C **, 0x2C58)->v10(1);
+        ((VObj44522C *)((LifeSaveMenu *)arg0)->unk2C54)->v10(0);
+        ((VObj44522C *)((LifeSaveMenu *)arg0)->unk2C58)->v10(1);
     }
 }
 
 /* Prepares the choice among the three places to save. */
 extern "C" void LifeSaveMenu_InitCursor(void *arg0) {
     u8 *p = (u8 *)arg0;
-    ListCursor_SetOrientation(p + 0x2BE8, 0);
+    ListCursor_SetOrientation(((LifeSaveMenu *)p)->obj2BE8, 0);
     fn_1_C7D24(p + 0x2BE8, 0);
     fn_1_C7D2C(p + 0x2BE8, 0);
     ListCursor_SetCount(p + 0x2BE8, 3);
@@ -1344,7 +1419,7 @@ extern "C" void LifeSaveMenu_BuildTitle(void *arg0) {
     obj = (VObj445428 *)Picture_AddEmpty((void *)Screen_GetLayer(arg0, 0xC));
     M2C_FIELD(arg0, VObj445428 **, 0x2C5C) = obj;
     Picture_Load(obj, (s32)lbl_1_data_1380A8[0], (s32)lbl_1_data_138100);
-    M2C_FIELD(arg0, VObj445428 **, 0x2C5C)->v10(1);
+    ((VObj445428 *)((LifeSaveMenu *)arg0)->unk2C5C)->v10(1);
 }
 
 #pragma cplusplus on
@@ -1358,8 +1433,8 @@ extern "C" void LifeSaveMenu_BuildExitButton(void *arg0) {
     obj = (VObj445428 *)Picture_AddEmpty((void *)Screen_GetLayer(arg0, 0xC));
     M2C_FIELD(arg0, VObj445428 **, 0x2C60) = obj;
     Picture_Load(obj, (s32)tbl[6], (s32)tbl[23]);
-    Pane_SetPos(M2C_FIELD(arg0, VObj445428 **, 0x2C60), buf);
-    M2C_FIELD(arg0, VObj445428 **, 0x2C60)->v10(1);
+    Pane_SetPos(((VObj445428 *)((LifeSaveMenu *)arg0)->unk2C60), buf);
+    ((VObj445428 *)((LifeSaveMenu *)arg0)->unk2C60)->v10(1);
 }
 
 #pragma cplusplus on
@@ -1367,7 +1442,7 @@ extern "C" void LifeSaveMenu_BuildExitButton(void *arg0) {
 extern "C" void LifeSaveMenu_BuildQuestion(void *arg0) {
     void *obj;
     obj = YesNoWindow_Add((void *)Screen_GetLayer(arg0, 0xD), 1, 5, 0, 0);
-    M2C_FIELD(arg0, void **, 0x2C64) = obj;
+    ((LifeSaveMenu *)arg0)->unk2C64 = obj;
     fn_1_4C488(obj, 0);
 }
 
@@ -1393,17 +1468,17 @@ extern "C" void LifeSaveMenu_BuildCursors(void *arg0) {
     obj = (VObj44522C *)CursorFrame_New((void *)Screen_GetLayer(arg0, 0xD), 0);
     M2C_FIELD(arg0, VObj44522C **, 0x2C54) = obj;
     Pane_SetRoot(obj, 0);
-    Pane_SetPos(M2C_FIELD(arg0, VObj44522C **, 0x2C54), (u8 *)arg0 + ListCursor_GetIndex((u8 *)arg0 + 0x2BE8) * 16 + 0x2BB0);
-    CursorFrame_SetSize(M2C_FIELD(arg0, VObj44522C **, 0x2C54), k[15], k[16]);
-    CursorFrame_SetStill(M2C_FIELD(arg0, VObj44522C **, 0x2C54), 1);
-    M2C_FIELD(arg0, VObj44522C **, 0x2C54)->v10(1);
+    Pane_SetPos(((VObj44522C *)((LifeSaveMenu *)arg0)->unk2C54), (u8 *)arg0 + ListCursor_GetIndex(((LifeSaveMenu *)arg0)->obj2BE8) * 16 + 0x2BB0);
+    CursorFrame_SetSize(((VObj44522C *)((LifeSaveMenu *)arg0)->unk2C54), k[15], k[16]);
+    CursorFrame_SetStill(((VObj44522C *)((LifeSaveMenu *)arg0)->unk2C54), 1);
+    ((VObj44522C *)((LifeSaveMenu *)arg0)->unk2C54)->v10(1);
     Layout_LoadPoint(buf, (s32)lbl_1_data_1380A8[0], (s32)lbl_1_data_138108);
     obj = (VObj44522C *)CursorFrame_New((void *)Screen_GetLayer(arg0, 0xD), 0);
     M2C_FIELD(arg0, VObj44522C **, 0x2C58) = obj;
     Pane_SetRoot(obj, 0);
-    Pane_SetPos(M2C_FIELD(arg0, VObj44522C **, 0x2C58), buf);
-    CursorFrame_SetSize(M2C_FIELD(arg0, VObj44522C **, 0x2C58), k[17], k[18]);
-    M2C_FIELD(arg0, VObj44522C **, 0x2C58)->v10(0);
+    Pane_SetPos(((VObj44522C *)((LifeSaveMenu *)arg0)->unk2C58), buf);
+    CursorFrame_SetSize(((VObj44522C *)((LifeSaveMenu *)arg0)->unk2C58), k[17], k[18]);
+    ((VObj44522C *)((LifeSaveMenu *)arg0)->unk2C58)->v10(0);
 }
 
 #pragma cplusplus reset

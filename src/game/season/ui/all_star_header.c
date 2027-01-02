@@ -434,15 +434,19 @@ extern "C" void Window_AddText(void *, s32, s32, s32, s32);
 extern "C" void Window_AddPicture(void *, s32, s32, s32, s32);
 extern "C" void Window_FlushBatch(void *);
 
+typedef struct AllStarHeading {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ void *unkDC;
+} AllStarHeading;
 extern "C" void AllStarHeading_Build(void *arg0) {
     VClsE0 *new_obj = (VClsE0 *)Window_New();
-    VClsE0 *old = *(VClsE0 **)((char *)arg0 + 0xDC);
+    VClsE0 *old = ((VClsE0 *)((AllStarHeading *)arg0)->unkDC);
     if (old != 0 && old != new_obj && old != 0) {
         old->vf08(1);
     }
-    *(VClsE0 **)((char *)arg0 + 0xDC) = new_obj;
+    *(VClsE0 **)((u8 *)&((AllStarHeading *)arg0)->unkDC) = new_obj;
     Pane_SetRoot(new_obj, 0);
-    Window_SetImmediateDraw(*(void **)((char *)arg0 + 0xDC), 0);
+    Window_SetImmediateDraw(((AllStarHeading *)arg0)->unkDC, 0);
 }
 /* Message ids of the menu in AllStarHeading_SetPosition, in .data from 0x1501E8. */
 s32 menuTitleIds_1501E8[10][2] = {
@@ -460,23 +464,29 @@ static s32 menuChoiceIds[3] = { 0x40081ED0, 0x40081F18, 0x40081F60 };
 
 extern "C" void AllStarHeading_SetPosition(void *arg0, s32 arg1) {
     u8 *menu = (u8 *)arg0;
-    Window_Clear(*(void **)(menu + 0xDC));
-    Window_AddTextArray(*(void **)(menu + 0xDC), FILE_season_stats_all_star, menuHeaderIds, 2, 0, 0);
+    Window_Clear(((AllStarHeading *)menu)->unkDC);
+    Window_AddTextArray(((AllStarHeading *)menu)->unkDC, FILE_season_stats_all_star, menuHeaderIds, 2, 0, 0);
     if (arg1 == 8) {
-        Window_AddText(*(void **)(menu + 0xDC), FILE_season_stats_all_star, menuBodyId8, 0, 0);
+        Window_AddText(((AllStarHeading *)menu)->unkDC, FILE_season_stats_all_star, menuBodyId8, 0, 0);
     } else if (arg1 == 9) {
-        Window_AddText(*(void **)(menu + 0xDC), FILE_season_stats_all_star, menuBodyId9, 0, 0);
+        Window_AddText(((AllStarHeading *)menu)->unkDC, FILE_season_stats_all_star, menuBodyId9, 0, 0);
     } else {
-        Window_AddPictureArray(*(void **)(menu + 0xDC), FILE_season_stats_all_star, menuBodyIds, 2, 0, 0);
+        Window_AddPictureArray(((AllStarHeading *)menu)->unkDC, FILE_season_stats_all_star, menuBodyIds, 2, 0, 0);
     }
-    void *text = *(void **)(menu + 0xDC);
+    void *text = ((AllStarHeading *)menu)->unkDC;
     Window_AddPicture(text, FILE_season_stats_all_star, menuTitleIds_1501E8[arg1][fn_1_605760()], 0, 0);
     if (arg1 < 7) {
-        Window_AddPictureArray(*(void **)(menu + 0xDC), FILE_season_stats_all_star, menuChoiceIds, 3, 0, 0);
+        Window_AddPictureArray(((AllStarHeading *)menu)->unkDC, FILE_season_stats_all_star, menuChoiceIds, 3, 0, 0);
     }
-    Window_FlushBatch(*(void **)(menu + 0xDC));
+    Window_FlushBatch(((AllStarHeading *)menu)->unkDC);
 }
 
+typedef struct AllStarHeader {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ VClsE0 *unkDC;
+    /* 00E0 */ u8 padE0[0x4];
+    /* 00E4 */ void *unkE4;
+} AllStarHeader;
 extern void *lbl_1_data_150348[16];
 extern "C" void Pane_Draw(void *);
 extern "C" void *AllStarHeader_Destroy(VObjE4 *arg0, s32 arg1) {
@@ -485,7 +495,7 @@ extern "C" void *AllStarHeader_Destroy(VObjE4 *arg0, s32 arg1) {
         if (&arg0->obj != 0 && (o = arg0->obj) != 0 && o != 0) {
             o->vf08(1);
         }
-        __destroy_arr((u8 *)arg0 + 0xDC, (void *)PictureHolder_Destroy, 4, 2);
+        __destroy_arr((u8 *)&((AllStarHeader *)arg0)->unkDC, (void *)PictureHolder_Destroy, 4, 2);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -517,24 +527,24 @@ extern "C" void *AllStarHeader_New(void *arg0) {
 #pragma use_lmw_stmw on
 extern "C" void AllStarHeader_Build(u8 *arg0) {
     VClsE0 *newObj = (VClsE0 *)Window_New();
-    VClsE0 *oldObj = *(VClsE0 **)(arg0 + 0xE4);
+    VClsE0 *oldObj = ((VClsE0 *)((AllStarHeader *)arg0)->unkE4);
     if (oldObj != 0 && oldObj != newObj && oldObj != 0) {
         oldObj->vf08(1);
     }
-    *(VClsE0 **)(arg0 + 0xE4) = newObj;
+    *(VClsE0 **)((u8 *)&((AllStarHeader *)arg0)->unkE4) = newObj;
     Pane_SetRoot(newObj, 0);
-    Window_SetImmediateDraw(*(void **)(arg0 + 0xE4), 0);
+    Window_SetImmediateDraw(((AllStarHeader *)arg0)->unkE4, 0);
 
     VCls5BC0 *newEntry;
     const u32 *entry = lbl_1_data_150338;
     u8 *slot = arg0;
     for (s32 i = 0; i < 2; i++, entry++, slot += 4) {
         newEntry = (VCls5BC0 *)Picture_AddFromFile(arg0, FILE_season_stats_all_star, *entry, lbl_1_data_150340[0]);
-        VClsE0 *oldEntry = *(VClsE0 **)(slot + 0xDC);
+        VClsE0 *oldEntry = ((AllStarHeader *)slot)->unkDC;
         if (oldEntry != 0 && (void *)oldEntry != newEntry && oldEntry != 0) {
             oldEntry->vf08(1);
         }
-        *(VCls5BC0 **)(slot + 0xDC) = newEntry;
+        *(VCls5BC0 **)((u8 *)&((AllStarHeader *)slot)->unkDC) = newEntry;
         newEntry->vf10(0);
     }
 }
@@ -547,21 +557,21 @@ extern "C" void Window_FlushBatch(void *);
 extern s32 lbl_1_data_1502F0[9][2];
 extern "C" void AllStarHeader_ShowVoteStage(u8 *arg0, s32 arg1) {
     if (arg1 == 9) {
-        (*(VCls5BC0 **)(arg0 + 0xE4))->vf10(0);
+        (((VCls5BC0 *)((AllStarHeader *)arg0)->unkE4))->vf10(0);
         return;
     }
-    (*(VCls5BC0 **)(arg0 + 0xE4))->vf10(1);
-    Window_ClearDrawLists(*(void **)(arg0 + 0xE4));
+    (((VCls5BC0 *)((AllStarHeader *)arg0)->unkE4))->vf10(1);
+    Window_ClearDrawLists(((AllStarHeader *)arg0)->unkE4);
     if (lbl_1_data_1502F0[arg1][1] != 0) {
-        Window_AddPicture(*(void **)(arg0 + 0xE4), FILE_season_stats_all_star, lbl_1_data_1502F0[arg1][0],
+        Window_AddPicture(((AllStarHeader *)arg0)->unkE4, FILE_season_stats_all_star, lbl_1_data_1502F0[arg1][0],
             FILE_season_stats_all_star, lbl_1_data_1502F0[arg1][1]);
     } else {
-        Window_AddPicture(*(void **)(arg0 + 0xE4), FILE_season_stats_all_star, lbl_1_data_1502F0[arg1][0], 0, 0);
+        Window_AddPicture(((AllStarHeader *)arg0)->unkE4, FILE_season_stats_all_star, lbl_1_data_1502F0[arg1][0], 0, 0);
     }
     if ((u32)arg1 <= 4) {
-        Window_AddPicture(*(void **)(arg0 + 0xE4), FILE_season_stats_all_star, 0x400007E0, FILE_season_stats_all_star, 0x40000088);
+        Window_AddPicture(((AllStarHeader *)arg0)->unkE4, FILE_season_stats_all_star, 0x400007E0, FILE_season_stats_all_star, 0x40000088);
     }
-    Window_FlushBatch(*(void **)(arg0 + 0xE4));
+    Window_FlushBatch(((AllStarHeader *)arg0)->unkE4);
 }
 
 #pragma cplusplus on

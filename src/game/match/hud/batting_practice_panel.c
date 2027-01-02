@@ -186,22 +186,39 @@ void BattingPracticePanel_Build(void *);
 #pragma cplusplus reset
 #pragma function_align reset
 
+typedef struct BattingPracticePanel {
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ s32 unk38;
+    /* 003C */ s32 unk3C;
+    /* 0040 */ s32 unk40;
+    /* 0044 */ u8 pad44[0xC];
+    /* 0050 */ u8 obj50[0x100];
+    /* 0150 */ void *unk150;
+    /* 0154 */ s32 unk154;
+    /* 0158 */ void *unk158;
+    /* 015C */ s32 unk15C;
+    /* 0160 */ void *unk160;
+    /* 0164 */ u8 pad164[0xC];
+    /* 0170 */ u8 obj170[0x100];
+    /* 0270 */ u8 obj270[0x100];
+    /* 0370 */ u8 obj370[0x4];
+} BattingPracticePanel;
 /* Prepares the empty panel of batting practice. */
 void *BattingPracticePanel_Create(void *arg0, s32 arg1, s32 arg2) {
     UpdateTask_Create(arg0);
     *(void **)arg0 = ((char *)lbl_1_data_99E8);
-    *(s32 *)((u8 *)arg0 + 0x38) = arg1;
-    *(s32 *)((u8 *)arg0 + 0x3c) = arg2;
-    *(s32 *)((u8 *)arg0 + 0x40) = 0;
-    Picture_Create((u8 *)arg0 + 0x50);
-    *(s32 *)((u8 *)arg0 + 0x150) = 0;
-    *(s32 *)((u8 *)arg0 + 0x160) = 0;
-    Picture_Create((u8 *)arg0 + 0x170);
-    Picture_Create((u8 *)arg0 + 0x270);
-    Picture_Create((u8 *)arg0 + 0x370);
-    *(s32 *)((u8 *)arg0 + 0x154) = 0;
-    *(s32 *)((u8 *)arg0 + 0x158) = 0;
-    *(s32 *)((u8 *)arg0 + 0x15c) = 0;
+    ((BattingPracticePanel *)arg0)->unk38 = arg1;
+    ((BattingPracticePanel *)arg0)->unk3C = arg2;
+    ((BattingPracticePanel *)arg0)->unk40 = 0;
+    Picture_Create(((BattingPracticePanel *)arg0)->obj50);
+    *(s32 *)((u8 *)&((BattingPracticePanel *)arg0)->unk150) = 0;
+    *(s32 *)((u8 *)&((BattingPracticePanel *)arg0)->unk160) = 0;
+    Picture_Create(((BattingPracticePanel *)arg0)->obj170);
+    Picture_Create(((BattingPracticePanel *)arg0)->obj270);
+    Picture_Create(((BattingPracticePanel *)arg0)->obj370);
+    ((BattingPracticePanel *)arg0)->unk154 = 0;
+    *(s32 *)((u8 *)&((BattingPracticePanel *)arg0)->unk158) = 0;
+    ((BattingPracticePanel *)arg0)->unk15C = 0;
     BattingPracticePanel_Build(arg0);
     return arg0;
 }
@@ -211,10 +228,10 @@ void *BattingPracticePanel_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((char *)lbl_1_data_99E8);
         BattingPracticePanel_FreeParts(arg0);
-        Picture_Destroy((u8 *)arg0 + 0x370, -1);
-        Picture_Destroy((u8 *)arg0 + 0x270, -1);
-        Picture_Destroy((u8 *)arg0 + 0x170, -1);
-        Picture_Destroy((u8 *)arg0 + 0x50, -1);
+        Picture_Destroy(((BattingPracticePanel *)arg0)->obj370, -1);
+        Picture_Destroy(((BattingPracticePanel *)arg0)->obj270, -1);
+        Picture_Destroy(((BattingPracticePanel *)arg0)->obj170, -1);
+        Picture_Destroy(((BattingPracticePanel *)arg0)->obj50, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -348,15 +365,15 @@ extern "C" void BattingPracticePanel_FreeParts(void *self) {
     char *q;
     s32 i;
     char *arg0 = (char *)self;
-    p = *(VCallObj96324 **)(arg0 + 0x40);
+    p = *(VCallObj96324 **)((u8 *)&((BattingPracticePanel *)arg0)->unk40);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        *(void **)(arg0 + 0x40) = 0;
+        *(void **)((u8 *)&((BattingPracticePanel *)arg0)->unk40) = 0;
     }
-    p = *(VCallObj96324 **)(arg0 + 0x150);
+    p = ((VCallObj96324 *)((BattingPracticePanel *)arg0)->unk150);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        *(void **)(arg0 + 0x150) = 0;
+        ((BattingPracticePanel *)arg0)->unk150 = 0;
     }
     q = arg0;
     for (i = 0; i < 3; i++) {
@@ -367,10 +384,10 @@ extern "C" void BattingPracticePanel_FreeParts(void *self) {
         }
         q += 4;
     }
-    p = *(VCallObj96324 **)(arg0 + 0x160);
+    p = ((VCallObj96324 *)((BattingPracticePanel *)arg0)->unk160);
     if (p != 0) {
         if (p != 0) p->vf08(1);
-        *(void **)(arg0 + 0x160) = 0;
+        ((BattingPracticePanel *)arg0)->unk160 = 0;
     }
 }
 
@@ -384,9 +401,9 @@ extern "C" void BattingPracticePanel_Refresh(u8 *arg0) {
         } else {
             v = gAtBat[0x379A9] > 99 ? 99 : gAtBat[0x379A9];
         }
-        NumberText_SetValue(*(void **)(arg0 + 0x154), v, 1, 0);
+        NumberText_SetValue(*(void **)((u8 *)&((BattingPracticePanel *)arg0)->unk154), v, 1, 0);
         BattingPracticePanel_RefreshPoints(arg0);
-        NumberText_SetValue(*(void **)(arg0 + 0x15C), (u16)(gAtBat[0x37998] > 99 ? 99 : gAtBat[0x37998]), 1, 0);
+        NumberText_SetValue(*(void **)((u8 *)&((BattingPracticePanel *)arg0)->unk15C), (u16)(gAtBat[0x37998] > 99 ? 99 : gAtBat[0x37998]), 1, 0);
     }
     fn_1_92CA0(arg0);
     if (SuccessMatch_IsChallenge() == 0 && SuccessMatch_IsTraining() == 0) {
@@ -415,7 +432,7 @@ extern "C" void BattingPracticePanel_RefreshPoints(u8 *arg0) {
         s16 n = *(s16 *)(p + 0x379A6);
         v = n > 0 ? (u16)n : 0;
     }
-    NumberText_SetValue(*(void **)(arg0 + 0x158), (u16)(v > 99 ? 99 : v), 1, 0);
+    NumberText_SetValue(((BattingPracticePanel *)arg0)->unk158, (u16)(v > 99 ? 99 : v), 1, 0);
     (*(VCallObjA9020 **)(arg0 + 0x158))->vf10(1);
     if (flag == 1 && (gAtBat[0x3756A] & 8)) {
         (*(VCallObjA9020 **)(arg0 + 0x158))->vf10(0);
@@ -456,14 +473,14 @@ void BattingPracticePanel_RefreshTiming(u8 *arg0) {
     } else if (n > 0xF) {
         f = 15.0f;
     }
-    Pane_SetY(arg0 + 0x170, 13.0f + 8.066667f * f);
+    Pane_SetY(((BattingPracticePanel *)arg0)->obj170, 13.0f + 8.066667f * f);
     mode = gAtBat[0x37568];
     if (mode <= 1) {
-        vis92CA4(arg0 + 0x270, 0);
+        vis92CA4(((BattingPracticePanel *)arg0)->obj270, 0);
     } else if (mode == 7) {
         if (gAtBat[0x3756A] > 0x18 || *(f32 *)(gAtBat + 0x375F0) > 25.0f ||
             gAtBat[0x37652] == 1) {
-            vis92CA4(arg0 + 0x270, 1);
+            vis92CA4(((BattingPracticePanel *)arg0)->obj270, 1);
             if (n < 3) {
                 Picture_Load(arg0 + 0x270, FILE_env_camp_batting, 0x400018D4);
             } else if (n < 7) {
@@ -493,9 +510,9 @@ void BattingPracticePanel_RefreshSeconds(u8 *arg0) {
         v = -0x270F;
     }
     if (p[0x37568] > 3) {
-        NumberText_SetValue(*(void **)(arg0 + 0x160), v, 4, 0);
+        NumberText_SetValue(((BattingPracticePanel *)arg0)->unk160, v, 4, 0);
     } else {
-        NumberText_SetValue(*(void **)(arg0 + 0x160), 0, 4, 0);
+        NumberText_SetValue(((BattingPracticePanel *)arg0)->unk160, 0, 4, 0);
     }
 }
 
@@ -505,10 +522,10 @@ extern "C" void BattingPracticePanel_RefreshContact(u8 *arg0) {
     u8 *p = gAtBat;
     u8 flags;
     if (p[0x37568] != 0xB) {
-        ((VCallObjA9020 *)(arg0 + 0x370))->vf10(0);
+        ((VCallObjA9020 *)(((BattingPracticePanel *)arg0)->obj370))->vf10(0);
     } else {
         flags = p[0x375D3] & 7;
-        ((VCallObjA9020 *)(arg0 + 0x370))->vf10(1);
+        ((VCallObjA9020 *)(((BattingPracticePanel *)arg0)->obj370))->vf10(1);
         if (flags & 1) {
             Picture_Load(arg0 + 0x370, FILE_env_camp_batting, 0x4000176C);
         } else if (flags & 2) {
@@ -526,13 +543,13 @@ void BattingPracticePanel_RefreshDistance(u8 *arg0) {
     u8 mode;
     u16 a;
     u16 v;
-    NumberText_SetValue(*(void **)(arg0 + 0x150), 0, 1, 0);
+    NumberText_SetValue(((BattingPracticePanel *)arg0)->unk150, 0, 1, 0);
     p = gAtBat;
     mode = p[0x37568];
     if (mode == 1 || mode == 0xB) {
         a = *(f32 *)(p + 0x375A8) > 999.0f ? 999 : (u16)*(f32 *)(p + 0x375A8);
         v = 3.2808f * a;
-        NumberText_SetValue(*(void **)(arg0 + 0x150), (u16)(v > 999 ? 999 : v), 1, 0);
+        NumberText_SetValue(((BattingPracticePanel *)arg0)->unk150, (u16)(v > 999 ? 999 : v), 1, 0);
     }
 }
 

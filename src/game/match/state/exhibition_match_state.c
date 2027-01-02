@@ -609,6 +609,12 @@ extern void Input_DecodeFielding(void *);
 #pragma use_lmw_stmw reset
 #pragma optimize_for_size reset
 
+typedef struct ExhibitionMatchState {
+    /* 0000 */ u8 pad0[0x60];
+    /* 0060 */ s32 unk60;
+    /* 0064 */ u8 pad64[0x3A44];
+    /* 3AA8 */ u8 obj3AA8[0x4];
+} ExhibitionMatchState;
 /* Prepares an exhibition match. */
 void *ExhibitionMatchState_Create(s32 arg0) {
     extern void *lbl_1_data_1252D0[];
@@ -617,7 +623,7 @@ void *ExhibitionMatchState_Create(s32 arg0) {
     void fn_1_30D4EC(int *, int);
     MatchState_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_1252D0);
-    ExhibitionMatchState_CreateSteps((s32 *)(arg0 + 0x3AA8));
+    ExhibitionMatchState_CreateSteps((s32 *)((s32)((ExhibitionMatchState *)arg0)->obj3AA8));
     fn_1_30D4EC((int *)(arg0 + 0x3AA8), arg0);
     return (void *)arg0;
 }
@@ -626,7 +632,7 @@ void *ExhibitionMatchState_Create(s32 arg0) {
 void *ExhibitionMatchState_Destroy(u8 *arg0, s32 arg1) {
     extern int ExhibitionMatchState_DestroySteps(int, int);
     if (arg0 != 0) {
-        ExhibitionMatchState_DestroySteps((int)(arg0 + 0x3AA8), -1);
+        ExhibitionMatchState_DestroySteps((int)(((ExhibitionMatchState *)arg0)->obj3AA8), -1);
         MatchState_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete((void *)arg0);
     }
@@ -682,7 +688,7 @@ void ExhibitionMatchState_RunScreen(void *p) {
         lbl_1_bss_11FC8 = 1;
     }
     arg0[0x65] = 0;
-    ExhibitionMatchState_RunScreenLevel(arg0 + 0x3AA8, d30C108, 3);
+    ExhibitionMatchState_RunScreenLevel(((ExhibitionMatchState *)arg0)->obj3AA8, d30C108, 3);
 }
 #pragma pop
 #pragma cplusplus reset
@@ -692,8 +698,8 @@ void ExhibitionMatchState_Setup(u8 *arg0) {
     void MatchCrew_Generate(s32);
     void ExhibitionMatchState_NextStep(void *);
     Match_CopyTeamsToLineups();
-    MatchCrew_Generate(*(s32 *)(arg0 + 0x60));
-    ExhibitionMatchState_NextStep(arg0 + 0x3AA8);
+    MatchCrew_Generate(((ExhibitionMatchState *)arg0)->unk60);
+    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
 }
 
 extern s8 lbl_1_bss_11FC9;
@@ -737,7 +743,7 @@ extern "C" void ExhibitionMatchState_RunField(u8 *arg0) {
         lbl_1_bss_11FC9 = 1;
     }
     arg0[0x65] = 1;
-    ExhibitionMatchState_RunScreenLevel(arg0 + 0x3AA8, d30C208, 6);
+    ExhibitionMatchState_RunScreenLevel(((ExhibitionMatchState *)arg0)->obj3AA8, d30C208, 6);
 }
 #pragma pop
 #pragma pop
@@ -748,7 +754,7 @@ void ExhibitionMatchState_CreateField(u8 *arg0) {
     MatchState_CreateCommentary(arg0);
     MatchState_ResetForStart(arg0);
     Defense_PrepareFormations();
-    ExhibitionMatchState_NextStep(arg0 + 0x3AA8);
+    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
 }
 #pragma cplusplus on
 extern "C" void ExhibitionMatchState_RequestBallpark(u8 *arg0);
@@ -796,7 +802,7 @@ extern "C" void ExhibitionMatchState_RunLoad(u8 *arg0) {
         d30C358[10].v = s10_30C358;
         lbl_1_bss_11FCA = 1;
     }
-    ExhibitionMatchState_RunScreenLevel(arg0 + 0x3AA8, d30C358, 11);
+    ExhibitionMatchState_RunScreenLevel(((ExhibitionMatchState *)arg0)->obj3AA8, d30C358, 11);
     if (ExhibitionMatchState_IsInnerOver(arg0 + 0x3AA8, 11) != 0) {
         ExhibitionMatchState_NextStep(arg0 + 0x3AA8);
     }
@@ -809,14 +815,14 @@ void ExhibitionMatchState_NextStep(void *);
 void ExhibitionMatchState_RequestBallpark(u8 *arg0)
 {
     MatchState_RequestBallpark();
-    ExhibitionMatchState_NextStep(arg0 + 0x3AA8);
+    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
 }
 
 /* Waits until the ballpark is ready (exhibition). */
 void ExhibitionMatchState_WaitBallpark(u8 *arg0)
 {
     if (MatchState_IsBallparkLoaded() != 0) {
-        ExhibitionMatchState_NextStep(arg0 + 0x3AA8);
+        ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
     }
 }
 
@@ -825,7 +831,7 @@ void ExhibitionMatchState_RequestMotionFiles(u8 *arg0)
 {
     MotionFiles_Get();
     MotionFiles_RequestShared();
-    ExhibitionMatchState_NextStep(arg0 + 0x3AA8);
+    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
 }
 
 /* Waits until the motions of the players are loaded (exhibition). */
@@ -833,7 +839,7 @@ void ExhibitionMatchState_WaitMotionFiles(u8 *arg0)
 {
     MotionFiles_Get();
     if (MotionFiles_WaitShared() != 0) {
-        ExhibitionMatchState_NextStep(arg0 + 0x3AA8);
+        ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
     }
 }
 
@@ -842,7 +848,7 @@ void ExhibitionMatchState_NextStep(void *);
 void ExhibitionMatchState_RequestPanels(u8 *arg0)
 {
     Match_RequestHudFiles();
-    ExhibitionMatchState_NextStep(arg0 + 0x3AA8);
+    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
 }
 
 /* Waits until the files of the panels are loaded (exhibition). */
@@ -850,7 +856,7 @@ void ExhibitionMatchState_WaitPanels(u8 *arg0)
 {
     Scene_GetManager();
     if (Scene_AreFilesLoaded() != 0) {
-        ExhibitionMatchState_NextStep(arg0 + 0x3AA8);
+        ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
     }
 }
 
@@ -863,7 +869,7 @@ void ExhibitionMatchState_CreateCutIns(u8 *arg0) {
     } else {
         CutIn_New(arg0, 1);
     }
-    ExhibitionMatchState_NextStep(arg0 + 0x3AA8);
+    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
 }
 
 /* Waits until the cut-in pictures are ready (exhibition). */
@@ -871,7 +877,7 @@ void ExhibitionMatchState_WaitCutIns(u8 *arg0) {
     extern s32 CutIn_IsLoaded(void *);
     extern void ExhibitionMatchState_NextStep(void *);
     if (MatchState_GetCutIns() != 0 && CutIn_IsLoaded(MatchState_GetCutIns()) != 0) {
-        ExhibitionMatchState_NextStep(arg0 + 0x3AA8);
+        ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
     }
 }
 
@@ -882,14 +888,14 @@ void ExhibitionMatchState_RequestLastFiles(u8 *arg0)
 {
     MatchState_SetFileLists(arg0, ((const u8 *)lbl_1_rodata_25FB0), ((const u8 *)lbl_1_rodata_25FB8));
     MatchState_EnterLoad(arg0);
-    ExhibitionMatchState_NextStep(arg0 + 0x3AA8);
+    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
 }
 
 /* Waits until the last files of an exhibition match are loaded. */
 void ExhibitionMatchState_WaitLastFiles(u8 *arg0)
 {
     if (MatchState_IsLoadOver() != 0) {
-        ExhibitionMatchState_NextStep(arg0 + 0x3AA8);
+        ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
     }
 }
 
@@ -930,7 +936,7 @@ extern "C" void ExhibitionMatchState_RunSpareLoad(u8 *arg0) {
         d30C7E8[6].v = s6_30C7E8;
         lbl_1_bss_11FCB = 1;
     }
-    ExhibitionMatchState_RunScreenLevel(arg0 + 0x3AA8, d30C7E8, 7);
+    ExhibitionMatchState_RunScreenLevel(((ExhibitionMatchState *)arg0)->obj3AA8, d30C7E8, 7);
     if (ExhibitionMatchState_IsInnerOver(arg0 + 0x3AA8, 7) != 0) {
         ExhibitionMatchState_NextStep(arg0 + 0x3AA8);
     }
@@ -950,7 +956,7 @@ void ExhibitionMatchState_PrepareMatch(u8 *arg0) {
     MatchState_SetBallparkTime();
     MatchState_ResetView(arg0);
     Uniform_BuildForMatch();
-    ExhibitionMatchState_NextStep(arg0 + 0x3AA8);
+    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
 }
 
 #pragma pool_data on
@@ -975,7 +981,7 @@ void ExhibitionMatchState_RunFaces(u8 *arg0) {
         d30C964[2].v = s2_30C964;
         lbl_1_bss_11FCC = 1;
     }
-    ExhibitionMatchState_RunScreenLevel(arg0 + 0x3AA8, d30C964, 3);
+    ExhibitionMatchState_RunScreenLevel(((ExhibitionMatchState *)arg0)->obj3AA8, d30C964, 3);
     if (ExhibitionMatchState_IsInnerOver(arg0 + 0x3AA8, 3) != 0) {
         MatchState_SetPhase(arg0, 2);
         ExhibitionMatchState_NextStep(arg0 + 0x3AA8);
@@ -989,7 +995,7 @@ void ExhibitionMatchState_StartFaces(u8 *arg0)
 {
     MatchLooks_Get();
     MatchLooks_StartAll();
-    ExhibitionMatchState_NextStep(arg0 + 0x3AA8);
+    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
 }
 
 /* Waits until the heads are loaded (exhibition). */
@@ -997,7 +1003,7 @@ void ExhibitionMatchState_WaitFaces(u8 *arg0)
 {
     MatchLooks_Get();
     if (MatchLooks_IsAllDone() != 0) {
-        ExhibitionMatchState_NextStep(arg0 + 0x3AA8);
+        ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
     }
 }
 
@@ -1036,7 +1042,7 @@ extern "C" void ExhibitionMatchState_RunIntro(u8 *arg0) {
         s_30CAD0_dst[2].v = s_30CAD0_src2;
         lbl_1_bss_11FCD = 1;
     }
-    ExhibitionMatchState_RunScreenLevel(arg0 + 0x3AA8, s_30CAD0_dst, 3);
+    ExhibitionMatchState_RunScreenLevel(((ExhibitionMatchState *)arg0)->obj3AA8, s_30CAD0_dst, 3);
     if (ExhibitionMatchState_IsInnerOver(arg0 + 0x3AA8, 3) != 0) {
         ExhibitionMatchState_NextStep(arg0 + 0x3AA8);
     }
@@ -1049,14 +1055,14 @@ extern "C" void ExhibitionMatchState_RunIntro(u8 *arg0) {
 void ExhibitionMatchState_StartIntro(u8 *arg0)
 {
     MatchState_EnterIntro();
-    ExhibitionMatchState_NextStep(arg0 + 0x3AA8);
+    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
 }
 
 /* Waits until the opening scene ends (exhibition). */
 void ExhibitionMatchState_WaitIntro(u8 *arg0)
 {
     if (MatchState_IsIntroOver() != 0) {
-        ExhibitionMatchState_NextStep(arg0 + 0x3AA8);
+        ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
     }
 }
 
@@ -1151,7 +1157,7 @@ extern "C" void ExhibitionMatchState_RunPlay(u8 *arg0) {
         s_30CC28_dst[16].v = s_30CC28_src16;
         lbl_1_bss_11FCE = 1;
     }
-    ((void (*)(void *, void *, s32))ExhibitionMatchState_RunScreenLevel)(arg0 + 0x3AA8, s_30CC28_dst, 0x11);
+    ((void (*)(void *, void *, s32))ExhibitionMatchState_RunScreenLevel)(((ExhibitionMatchState *)arg0)->obj3AA8, s_30CC28_dst, 0x11);
 }
 #pragma pop
 #pragma cplusplus reset
@@ -1165,7 +1171,7 @@ void ExhibitionMatchState_StartNewFaces(u8 *arg0)
 {
     MatchLooks_Get();
     MatchLooks_StartAll();
-    ExhibitionMatchState_NextStep(arg0 + 0x3AA8);
+    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
 }
 
 /* Waits until those heads are loaded (exhibition). */
@@ -1173,7 +1179,7 @@ void ExhibitionMatchState_WaitNewFaces(u8 *arg0)
 {
     MatchLooks_Get();
     if (MatchLooks_IsAllDone() != 0) {
-        ExhibitionMatchState_NextStep(arg0 + 0x3AA8);
+        ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
     }
 }
 
@@ -1181,7 +1187,7 @@ void ExhibitionMatchState_WaitNewFaces(u8 *arg0)
 void ExhibitionMatchState_StartPreparation(u8 *arg0)
 {
     MatchState_EnterPreparation();
-    ExhibitionMatchState_NextStep(arg0 + 0x3AA8);
+    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
 }
 
 /* With the at-bat ready starts the game, or goes where it is needed (exhibition). */
@@ -1189,10 +1195,10 @@ void ExhibitionMatchState_WaitPreparation(u8 *arg0) {
     if (MatchState_IsPreparationOver(arg0) != 0) {
         switch (MatchState_GetResult(arg0)) {
         case 2:
-            ExhibitionMatchState_SetStep((s32 *)(arg0 + 0x3AA8), 5);
+            ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->obj3AA8), 5);
             break;
         case 3:
-            ExhibitionMatchState_SetStep((s32 *)(arg0 + 0x3AA8), 0xB);
+            ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->obj3AA8), 0xB);
             break;
         }
     }
@@ -1202,7 +1208,7 @@ void ExhibitionMatchState_WaitPreparation(u8 *arg0) {
 void ExhibitionMatchState_StartPlay(u8 *arg0)
 {
     MatchState_EnterPlay();
-    ExhibitionMatchState_NextStep(arg0 + 0x3AA8);
+    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
 }
 
 /* When the game stops, goes to what made it stop: change of sides, end, injury, pause or replay (exhibition). */
@@ -1210,19 +1216,19 @@ void ExhibitionMatchState_WaitPlay(u8 *arg0) {
     if (MatchState_IsPlayOver(arg0) != 0) {
         switch (MatchState_GetResult(arg0)) {
         case 4:
-            ExhibitionMatchState_SetStep((s32 *)(arg0 + 0x3AA8), 7);
+            ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->obj3AA8), 7);
             break;
         case 5:
-            ExhibitionMatchState_SetStep((s32 *)(arg0 + 0x3AA8), 9);
+            ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->obj3AA8), 9);
             break;
         case 3:
-            ExhibitionMatchState_SetStep((s32 *)(arg0 + 0x3AA8), 0xB);
+            ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->obj3AA8), 0xB);
             break;
         case 6:
-            ExhibitionMatchState_SetStep((s32 *)(arg0 + 0x3AA8), 0xD);
+            ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->obj3AA8), 0xD);
             break;
         case 10:
-            ExhibitionMatchState_SetStep((s32 *)(arg0 + 0x3AA8), 0xF);
+            ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->obj3AA8), 0xF);
             break;
         }
     }
@@ -1232,7 +1238,7 @@ void ExhibitionMatchState_WaitPlay(u8 *arg0) {
 void ExhibitionMatchState_StartSideChange(u8 *arg0)
 {
     MatchState_EnterSideChange();
-    ExhibitionMatchState_NextStep(arg0 + 0x3AA8);
+    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
 }
 
 /* After the change of sides goes to the at-bat or to a substitution (exhibition). */
@@ -1240,13 +1246,13 @@ void ExhibitionMatchState_WaitSideChange(u8 *arg0) {
     if (MatchState_IsSideChangeOver(arg0) != 0) {
         switch (MatchState_GetResult(arg0)) {
         case 1:
-            ExhibitionMatchState_SetStep((s32 *)(arg0 + 0x3AA8), 0);
+            ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->obj3AA8), 0);
             break;
         case 7:
-            ExhibitionMatchState_SetStep((s32 *)(arg0 + 0x3AA8), 0xD);
+            ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->obj3AA8), 0xD);
             break;
         case 6:
-            ExhibitionMatchState_SetStep((s32 *)(arg0 + 0x3AA8), 0xD);
+            ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->obj3AA8), 0xD);
             break;
         }
     }
@@ -1256,13 +1262,13 @@ void ExhibitionMatchState_WaitSideChange(u8 *arg0) {
 void ExhibitionMatchState_StartMatchEnd(u8 *arg0)
 {
     MatchState_EnterMatchEnd();
-    ExhibitionMatchState_NextStep(arg0 + 0x3AA8);
+    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
 }
 
 /* Waits until the end of an exhibition match is over. */
 void ExhibitionMatchState_WaitMatchEnd(u8 *arg0) {
     if (MatchState_IsMatchEndOver(arg0) != 0) {
-        ExhibitionMatchState_SetLevelStep((s32 *)(arg0 + 0x3AA8), 0, 2);
+        ExhibitionMatchState_SetLevelStep((s32 *)(((ExhibitionMatchState *)arg0)->obj3AA8), 0, 2);
     }
 }
 
@@ -1270,7 +1276,7 @@ void ExhibitionMatchState_WaitMatchEnd(u8 *arg0) {
 void ExhibitionMatchState_StartInjury(u8 *arg0)
 {
     MatchState_EnterInjury();
-    ExhibitionMatchState_NextStep(arg0 + 0x3AA8);
+    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
 }
 
 /* After the injury goes to the change of the player or to the at-bat (exhibition). */
@@ -1278,13 +1284,13 @@ void ExhibitionMatchState_WaitInjury(u8 *arg0) {
     if (MatchState_IsInjuryOver(arg0) != 0) {
         switch (MatchState_GetResult(arg0)) {
         case 1:
-            ExhibitionMatchState_SetStep((s32 *)(arg0 + 0x3AA8), 0);
+            ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->obj3AA8), 0);
             break;
         case 7:
-            ExhibitionMatchState_SetStep((s32 *)(arg0 + 0x3AA8), 0xD);
+            ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->obj3AA8), 0xD);
             break;
         case 6:
-            ExhibitionMatchState_SetStep((s32 *)(arg0 + 0x3AA8), 0xD);
+            ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->obj3AA8), 0xD);
             break;
         }
     }
@@ -1300,24 +1306,24 @@ void ExhibitionMatchState_StartPause(u8 *arg0) {
         MatchState_EnterPause(arg0, 1);
         break;
     }
-    ExhibitionMatchState_NextStep(arg0 + 0x3AA8);
+    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
 }
 
 /* After the pause goes on, shows a replay or leaves (exhibition). */
 void ExhibitionMatchState_WaitPause(u8 *arg0) {
     if (MatchState_IsPauseOver(arg0) != 0) {
         if (MatchState_GetPhase(arg0) == 4) {
-            ExhibitionMatchState_SetLevelStep((s32 *)(arg0 + 0x3AA8), 0, 2);
+            ExhibitionMatchState_SetLevelStep((s32 *)(((ExhibitionMatchState *)arg0)->obj3AA8), 0, 2);
         } else {
             switch (MatchState_GetResult(arg0)) {
             case 1:
-                ExhibitionMatchState_SetStep((s32 *)(arg0 + 0x3AA8), 0);
+                ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->obj3AA8), 0);
                 break;
             case 2:
-                ExhibitionMatchState_SetStep((s32 *)(arg0 + 0x3AA8), 5);
+                ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->obj3AA8), 5);
                 break;
             case 9:
-                ExhibitionMatchState_SetStep((s32 *)(arg0 + 0x3AA8), 0xF);
+                ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->obj3AA8), 0xF);
                 break;
             }
         }
@@ -1328,7 +1334,7 @@ void ExhibitionMatchState_WaitPause(u8 *arg0) {
 void ExhibitionMatchState_StartReplay(u8 *arg0)
 {
     MatchState_EnterReplay();
-    ExhibitionMatchState_NextStep(arg0 + 0x3AA8);
+    ExhibitionMatchState_NextStep(((ExhibitionMatchState *)arg0)->obj3AA8);
 }
 
 /* After the replay goes to the change of sides or to the at-bat (exhibition). */
@@ -1336,10 +1342,10 @@ void ExhibitionMatchState_WaitReplay(u8 *arg0) {
     if (MatchState_IsReplayOver(arg0) != 0) {
         switch (MatchState_GetResult(arg0)) {
         case 4:
-            ExhibitionMatchState_SetStep((s32 *)(arg0 + 0x3AA8), 7);
+            ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->obj3AA8), 7);
             break;
         case 1:
-            ExhibitionMatchState_SetStep((s32 *)(arg0 + 0x3AA8), 0);
+            ExhibitionMatchState_SetStep((s32 *)(((ExhibitionMatchState *)arg0)->obj3AA8), 0);
             break;
         }
     }

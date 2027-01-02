@@ -83,18 +83,29 @@ int SearchedPlayers_Destroy(void *arg0_, int arg1) {
 }
 
 void *TeamStrength_Create(void *arg0);
+typedef struct TeamStrength {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ u32 unk4;
+    /* 0008 */ u8 pad8[0x4];
+    /* 000C */ s32 unkC;
+    /* 0010 */ s32 unk10;
+    /* 0014 */ s32 unk14;
+    /* 0018 */ s32 unk18;
+    /* 001C */ s32 unk1C;
+    /* 0020 */ u8 obj20[0x4];
+} TeamStrength;
 #pragma cplusplus on
 /* Prepares the empty strength values of a team. */
 extern "C" void *TeamStrength_Create(void *arg0) {
     *(void **)arg0 = ((u8 *)lbl_1_data_39A8);
-    *(s32 *)((u8 *)arg0 + 0x4) = 0;
-    *(s32 *)((u8 *)arg0 + 0xC) = 0;
-    *(s32 *)((u8 *)arg0 + 0x10) = 0;
-    *(s32 *)((u8 *)arg0 + 0x14) = 0;
-    *(s32 *)((u8 *)arg0 + 0x18) = 0;
-    *(s32 *)((u8 *)arg0 + 0x1C) = 0;
+    *(s32 *)((u8 *)&((TeamStrength *)arg0)->unk4) = 0;
+    ((TeamStrength *)arg0)->unkC = 0;
+    ((TeamStrength *)arg0)->unk10 = 0;
+    ((TeamStrength *)arg0)->unk14 = 0;
+    ((TeamStrength *)arg0)->unk18 = 0;
+    ((TeamStrength *)arg0)->unk1C = 0;
     for (s32 i = 0; i < 20; i++) {
-        ((f32 *)((u8 *)arg0 + 0x20))[i] = 0.0f;
+        ((f32 *)(((TeamStrength *)arg0)->obj20))[i] = 0.0f;
     }
     return arg0;
 }
@@ -168,15 +179,15 @@ extern "C" void TeamStrength_CalcClub(u8 *self)
     u32 w2[10] = {0};
     s32 n1 = 0;
     s32 n2 = 0;
-    s32 n = Roster_CountTeamPlayers((u8)*(u32 *)(self + 4));
+    s32 n = Roster_CountTeamPlayers((u8)((TeamStrength *)self)->unk4);
     s32 i = 0;
     s32 m;
     if (n > 0) {
         for (; i < n; i++) {
             Rec3ACFC rec;
             Player_ClearAbilities(&rec.sub);
-            void *a = PlayerTable_GetById(Roster_GetTeamPlayerIdAt((u8)*(u32 *)(self + 4), i));
-            void *b = Roster_GetTeamSlot((u8)*(u32 *)(self + 4), i);
+            void *a = PlayerTable_GetById(Roster_GetTeamPlayerIdAt((u8)((TeamStrength *)self)->unk4, i));
+            void *b = Roster_GetTeamSlot((u8)((TeamStrength *)self)->unk4, i);
             Player_Unpack(&rec, a);
             Player_ReadRosterEntry(&rec, b);
             Add3ACFC(&list, rec);
@@ -186,7 +197,7 @@ extern "C" void TeamStrength_CalcClub(u8 *self)
             Traits_Destroy(&rec.sub, -1);
         }
     }
-    Slot3ACFC *p = (Slot3ACFC *)Lineup_GetTeamOrders((u8)*(u32 *)(self + 4), 0);
+    Slot3ACFC *p = (Slot3ACFC *)Lineup_GetTeamOrders((u8)((TeamStrength *)self)->unk4, 0);
     for (s32 i = 0; i < 9; i++) {
         Slot3ACFC *e = &p[(u16)i];
         if (e->id != 0 && e->kind != 1) {
@@ -259,7 +270,7 @@ extern "C" void TeamStrength_CalcArrange(u8 *self)
 {
     List3ACFC list;
     EditTeam_Create(&list);
-    Team3B500 *t = (Team3B500 *)Arrange_GetTeam(*(void **)(self + 4));
+    Team3B500 *t = (Team3B500 *)Arrange_GetTeam(*(void **)((u8 *)&((TeamStrength *)self)->unk4));
     s32 n1;
     s32 n2;
     s32 i;
@@ -502,7 +513,7 @@ __declspec(section ".rodata") static Table3C640_1 lbl_1_rodata_2A18 = { {
 /* Turns one of the averages into a score from 0 to 100, for the bars. */
 extern "C" int TeamStrength_GetScore(u8 *arg0, int arg1) {
     Table3C640_1 table = lbl_1_rodata_2A18;
-    f32 value = ((f32 *)(arg0 + 0x20))[arg1];
+    f32 value = ((f32 *)(((TeamStrength *)arg0)->obj20))[arg1];
     f32 *row = table.v[arg1];
     f32 delta = value - row[2];
     int result;
@@ -523,17 +534,29 @@ extern "C" int TeamStrength_GetScore(u8 *arg0, int arg1) {
 }
 #pragma cplusplus reset
 
+typedef struct StrengthTable {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ void *unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ s32 unk10;
+    /* 0014 */ u8 obj14[0x4];
+    /* 0018 */ void *unk18;
+    /* 001C */ void *unk1C;
+    /* 0020 */ u8 pad20[0x1C00];
+    /* 1C20 */ void *unk1C20;
+} StrengthTable;
 #pragma dont_inline on
 /* Prepares an empty table with the strengths of all the teams. */
 void *StrengthTable_Create(void *arg0) {
     u8 *p;
     *(void **)arg0 = ((u8 *)lbl_1_data_3990);
-    *(void **)((u8 *)arg0 + 0x1C20) = ((u8 *)lbl_1_data_399C);
-    *(void **)((u8 *)arg0 + 0x4) = ((u8 *)lbl_1_data_39B4);
-    *(s32 *)((u8 *)arg0 + 0x8) = 0;
-    *(s32 *)((u8 *)arg0 + 0xC) = 1;
-    *(s32 *)((u8 *)arg0 + 0x10) = 0;
-    p = (u8 *)arg0 + 0x14;
+    ((StrengthTable *)arg0)->unk1C20 = ((u8 *)lbl_1_data_399C);
+    ((StrengthTable *)arg0)->unk4 = ((u8 *)lbl_1_data_39B4);
+    ((StrengthTable *)arg0)->unk8 = 0;
+    ((StrengthTable *)arg0)->unkC = 1;
+    ((StrengthTable *)arg0)->unk10 = 0;
+    p = ((StrengthTable *)arg0)->obj14;
     *(void **)p = ((u8 *)lbl_1_data_39C0);
     __construct_array(p + 0xC, TeamStrength_Create, TeamStrength_Destroy, 0x70, 0x40);
     *(void **)(p + 0x8) = p;
@@ -583,17 +606,17 @@ extern "C" void *StrengthTable_Destroy(void *arg0, s32 arg1) {
         H3C7DC *h;
         O3C7DC *o;
         *(void **)arg0 = ((u8 *)lbl_1_data_3990);
-        (*(L3C7DC **)((u8 *)arg0 + 0x1C))->next = 0;
-        *(L3C7DC **)((u8 *)arg0 + 0x1C) = 0;
-        if (*(VCls3D3DC **)((u8 *)arg0 + 0x18) != 0) {
-            (*(VCls3D3DC **)((u8 *)arg0 + 0x18))->vf08(1);
+        (((L3C7DC *)((StrengthTable *)arg0)->unk1C))->next = 0;
+        *(L3C7DC **)((u8 *)&((StrengthTable *)arg0)->unk1C) = 0;
+        if (((VCls3D3DC *)((StrengthTable *)arg0)->unk18) != 0) {
+            (((VCls3D3DC *)((StrengthTable *)arg0)->unk18))->vf08(1);
         }
-        *(void **)((u8 *)arg0 + 0x1C) = (u8 *)arg0 + 0x14;
-        *(void **)((u8 *)arg0 + 0x18) = (u8 *)arg0 + 0x14;
-        *(s32 *)((u8 *)arg0 + 0x8) = 0;
-        *(s32 *)((u8 *)arg0 + 0xC) = 1;
-        *(s32 *)((u8 *)arg0 + 0x10) = 0;
-        o = (O3C7DC *)((u8 *)arg0 + 0x4);
+        ((StrengthTable *)arg0)->unk1C = ((StrengthTable *)arg0)->obj14;
+        ((StrengthTable *)arg0)->unk18 = ((StrengthTable *)arg0)->obj14;
+        ((StrengthTable *)arg0)->unk8 = 0;
+        ((StrengthTable *)arg0)->unkC = 1;
+        ((StrengthTable *)arg0)->unk10 = 0;
+        o = (O3C7DC *)((u8 *)&((StrengthTable *)arg0)->unk4);
         if (o != 0) {
             if (o != 0) {
                 o->vtbl = ((u8 *)lbl_1_data_39B4);
@@ -705,7 +728,7 @@ extern "C" void StrengthTable_Fill(List3CA60 *self) {
 #pragma function_align 4
 /* Finds the strength of a team in the table. */
 extern "C" u8 *StrengthTable_FindTeam(u8 *arg0, s32 arg1) {
-    s32 n = *(s32 *)(arg0 + 8);
+    s32 n = ((StrengthTable *)arg0)->unk8;
     s32 i;
     for (i = 0; i < n; i++) {
         if (arg1 == *(s32 *)(ChunkList_70_Get(arg0, i) + 0x10)) {
@@ -818,15 +841,15 @@ extern "C" O3C7DC *StrengthTable_DestroyBase(O3C7DC *arg0, s32 arg1) {
 /* Frees a block of 64 teams of the table and the ones after it. */
 extern "C" void *StrengthTable_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VCls3D3DC *obj = *(VCls3D3DC **)((u8 *)arg0 + 4);
+        VCls3D3DC *obj = ((VCls3D3DC *)((StrengthTable *)arg0)->unk4);
         *(void **)arg0 = ((u8 *)lbl_1_data_39C0);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(void **)((u8 *)arg0 + 4) = 0;
+            ((StrengthTable *)arg0)->unk4 = 0;
         }
-        __destroy_arr((u8 *)arg0 + 0xC, (void *)TeamStrength_Destroy, 0x70, 0x40);
+        __destroy_arr((u8 *)&((StrengthTable *)arg0)->unkC, (void *)TeamStrength_Destroy, 0x70, 0x40);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;

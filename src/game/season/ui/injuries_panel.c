@@ -186,20 +186,26 @@ void InjuriesPanel_New(void *arg0, int arg1, int arg2) {
     }
 }
 
+typedef struct InjuriesPanel {
+    /* 0000 */ u8 pad0[0x19C];
+    /* 019C */ u8 obj19C[0x18];
+    /* 01B4 */ u8 obj1B4[0x18];
+    /* 01CC */ u8 obj1CC[0x4];
+} InjuriesPanel;
 void *InjuriesPanel_Create(void *arg0, int arg1, int arg2) {
     EventPanel_Create(arg0);
     *(void **)arg0 = ((u32 *)lbl_1_data_152BA8);
-    __construct_array((u8 *)arg0 + 0x19C, PlayerRowHolder_InitNull, PlayerRowHolder_Destroy, 4, 6);
-    __construct_array((u8 *)arg0 + 0x1B4, WindowHolder_InitNull, WindowHolder_Destroy, 4, 6);
-    __construct_array((u8 *)arg0 + 0x1CC, LabelHolder_InitNull, LabelHolder_Destroy, 4, 6);
+    __construct_array(((InjuriesPanel *)arg0)->obj19C, PlayerRowHolder_InitNull, PlayerRowHolder_Destroy, 4, 6);
+    __construct_array(((InjuriesPanel *)arg0)->obj1B4, WindowHolder_InitNull, WindowHolder_Destroy, 4, 6);
+    __construct_array(((InjuriesPanel *)arg0)->obj1CC, LabelHolder_InitNull, LabelHolder_Destroy, 4, 6);
     return arg0;
 }
 
 void *InjuriesPanel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        __destroy_arr((u8 *)arg0 + 0x1CC, LabelHolder_Destroy, 4, 6);
-        __destroy_arr((u8 *)arg0 + 0x1B4, WindowHolder_Destroy, 4, 6);
-        __destroy_arr((u8 *)arg0 + 0x19C, PlayerRowHolder_Destroy, 4, 6);
+        __destroy_arr(((InjuriesPanel *)arg0)->obj1CC, LabelHolder_Destroy, 4, 6);
+        __destroy_arr(((InjuriesPanel *)arg0)->obj1B4, WindowHolder_Destroy, 4, 6);
+        __destroy_arr(((InjuriesPanel *)arg0)->obj19C, PlayerRowHolder_Destroy, 4, 6);
         EventPanel_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }

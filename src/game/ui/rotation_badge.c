@@ -24,7 +24,8 @@
 typedef struct RotationBadge {
     u8 pad0[0xF4];
     /* 0F4 */ void *unkF4;
-    u8 padF8[0x2];
+    /* 00F8 */ u8 objF8[0x1];
+    /* 00F9 */ u8 objF9[0x1];
     /* 0FA */ u8 unkFA;
     u8 padFB[0x5];
 } RotationBadge;
@@ -65,23 +66,23 @@ extern void *lbl_1_data_19A58[];
 extern "C" void *RotationBadge_Create(void *arg0) {
     Picture_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_19A58);
-    *(void **)((char *)arg0 + 0xF4) = 0;
-    *((u8 *)arg0 + 0xF8) = 0;
-    *((u8 *)arg0 + 0xF9) = 0;
-    *((u8 *)arg0 + 0xFA) = 0;
+    ((RotationBadge *)arg0)->unkF4 = 0;
+    *(((RotationBadge *)arg0)->objF8) = 0;
+    *(((RotationBadge *)arg0)->objF9) = 0;
+    *((u8 *)&((RotationBadge *)arg0)->unkFA) = 0;
     return arg0;
 }
 #pragma dont_inline reset
 
 extern "C" void *RotationBadge_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VObjFDA2C *obj = *(VObjFDA2C **)((char *)arg0 + 0xF4);
+        VObjFDA2C *obj = ((VObjFDA2C *)((RotationBadge *)arg0)->unkF4);
         *(void **)arg0 = ((u8 *)lbl_1_data_19A58);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(VObjFDA2C **)((char *)arg0 + 0xF4) = 0;
+            *(VObjFDA2C **)((u8 *)&((RotationBadge *)arg0)->unkF4) = 0;
         }
         Picture_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -91,11 +92,11 @@ extern "C" void *RotationBadge_Destroy(void *arg0, s32 arg1) {
 
 extern "C" void RotationBadge_Draw(void *arg0) {
     if ((u32)Engine_GetFrameCount() % 5 == 0) {
-        (*((u8 *)arg0 + 0xF8))++;
-        if (*((u8 *)arg0 + 0xF8) > 9) {
-            *((u8 *)arg0 + 0xF8) = 0;
+        (*(((RotationBadge *)arg0)->objF8))++;
+        if (*(((RotationBadge *)arg0)->objF8) > 9) {
+            *(((RotationBadge *)arg0)->objF8) = 0;
         }
-        Picture_SetPaletteOffset(arg0, *((u8 *)arg0 + 0xF9) + *((u8 *)arg0 + 0xF8));
+        Picture_SetPaletteOffset(arg0, *(((RotationBadge *)arg0)->objF9) + *(((RotationBadge *)arg0)->objF8));
     }
     Pane_Draw(arg0);
 }
@@ -147,19 +148,30 @@ extern "C" void *RotationBadge_New(void *arg0) {
     return p;
 }
 
+typedef struct SkipMessageWindow {
+    /* 0000 */ u8 pad0[0x158];
+    /* 0158 */ s32 unk158;
+    /* 015C */ u8 pad15C[0x34];
+    /* 0190 */ f32 unk190;
+    /* 0194 */ f32 unk194;
+    /* 0198 */ u8 pad198[0xC];
+    /* 01A4 */ VObj108114 *unk1A4;
+    /* 01A8 */ VObj108114 *unk1A8;
+    /* 01AC */ void *unk1AC;
+} SkipMessageWindow;
 #pragma inline_depth(reset)
 extern "C" void *SkipMessageWindow_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VObj108114 *obj = *(VObj108114 **)((char *)arg0 + 0x1A4);
+        VObj108114 *obj = ((SkipMessageWindow *)arg0)->unk1A4;
         *(void **)arg0 = lbl_1_data_19AB8;
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(VObj108114 **)((char *)arg0 + 0x1A4) = 0;
+            ((SkipMessageWindow *)arg0)->unk1A4 = 0;
         }
-        obj = *(VObj108114 **)((char *)arg0 + 0x1A8);
+        obj = ((SkipMessageWindow *)arg0)->unk1A8;
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(VObj108114 **)((char *)arg0 + 0x1A8) = 0;
+            ((SkipMessageWindow *)arg0)->unk1A8 = 0;
         }
         WindowBox_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -733,12 +745,12 @@ extern void *Text_GetSeasonText(s32, s32);
 
 extern "C" void SkipMessageWindow_SetText(u8 *arg0, s32 arg1) {
     f32 size;
-    (*(VObj105D18 **)(arg0 + 0x1A8))->vf40(Text_GetSeasonText(0x20, arg1));
-    const Rect105D18 &r = (*(VObj105D18 **)(arg0 + 0x1A8))->vf38();
+    (((VObj105D18 *)((SkipMessageWindow *)arg0)->unk1A8))->vf40(Text_GetSeasonText(0x20, arg1));
+    const Rect105D18 &r = (((VObj105D18 *)((SkipMessageWindow *)arg0)->unk1A8))->vf38();
     size = r.width();
-    Pane_SetX(*(void **)(arg0 + 0x1A8), *(f32 *)(arg0 + 0x190) * lbl_1_rodata_EECC - size * lbl_1_rodata_EECC);
+    Pane_SetX(((void *)((SkipMessageWindow *)arg0)->unk1A8), ((SkipMessageWindow *)arg0)->unk190 * lbl_1_rodata_EECC - size * lbl_1_rodata_EECC);
     size = r.height();
-    Pane_SetY(*(void **)(arg0 + 0x1A8), *(f32 *)(arg0 + 0x194) * lbl_1_rodata_EECC - size * lbl_1_rodata_EECC);
+    Pane_SetY(((void *)((SkipMessageWindow *)arg0)->unk1A8), ((SkipMessageWindow *)arg0)->unk194 * lbl_1_rodata_EECC - size * lbl_1_rodata_EECC);
 }
 #pragma fp_contract reset
 #pragma cplusplus reset
@@ -747,12 +759,12 @@ extern "C" void SkipMessageWindow_SetText(u8 *arg0, s32 arg1) {
 
 extern "C" s32 SkipMessageWindow_ShowOpenedContents(u8 *arg0) {
     s32 r = 0;
-    if (*(s32 *)(arg0 + 0x158) == 2 && arg0[0x17D] == 0) {
+    if (((SkipMessageWindow *)arg0)->unk158 == 2 && arg0[0x17D] == 0) {
         r = 1;
     }
     if (r != 0) {
-        (*(VObj105DE4 **)(arg0 + 0x1A8))->vf08(1);
-        AcceptPrompt_SetVisible(*(void **)(arg0 + 0x1AC), 1);
+        (((VObj105DE4 *)((SkipMessageWindow *)arg0)->unk1A8))->vf08(1);
+        AcceptPrompt_SetVisible(((SkipMessageWindow *)arg0)->unk1AC, 1);
         return 1;
     }
     return 0;
@@ -762,8 +774,8 @@ extern "C" void SkipMessageWindow_StartClosing(u8 *arg0) {
     f32 v = 1.0f;
     arg0[0x17D] = 1;
     WindowBox_SetScale(arg0, v, v);
-    (*(VObj105DE4 **)(arg0 + 0x1A8))->vf08(0);
-    AcceptPrompt_SetVisible(*(void **)(arg0 + 0x1AC), 0);
+    (((VObj105DE4 *)((SkipMessageWindow *)arg0)->unk1A8))->vf08(0);
+    AcceptPrompt_SetVisible(((SkipMessageWindow *)arg0)->unk1AC, 0);
 }
 
 extern "C" void WindowBox_SetInnerHeight(u8 *arg0, f32 arg1) {

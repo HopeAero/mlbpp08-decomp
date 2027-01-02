@@ -95,17 +95,34 @@ extern "C" void *SearchResultRow_New(void *arg0) {
 }
 #pragma cplusplus reset
 
+typedef struct SearchResultRow {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ u8 objDC[0x8C];
+    /* 0168 */ u8 obj168[0x8C];
+    /* 01F4 */ u8 obj1F4[0x4];
+} SearchResultRow;
 void *SearchResultRow_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_14DCC8);
-    SearchRowPictureList_Create((char *)arg0 + 0xDC);
-    SearchRowNumberList_Create((char *)arg0 + 0x168);
-    SearchRowGradeList_Create((char *)arg0 + 0x1F4);
+    SearchRowPictureList_Create(((SearchResultRow *)arg0)->objDC);
+    SearchRowNumberList_Create(((SearchResultRow *)arg0)->obj168);
+    SearchRowGradeList_Create(((SearchResultRow *)arg0)->obj1F4);
     return arg0;
 }
 
+typedef struct SearchRowPictureList {
+    /* 0000 */ u32 unk0;
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ u8 obj10[0x4];
+    /* 0014 */ void *unk14;
+    /* 0018 */ void *unk18;
+    /* 001C */ u8 pad1C[0x6C];
+    /* 0088 */ void *unk88;
+} SearchRowPictureList;
 void *SearchRowPictureList_Create(void *arg0) {
-    M2C_FIELD(arg0, void **, 0x88) = ((u8 *)lbl_1_data_14DD08);
+    ((SearchRowPictureList *)arg0)->unk88 = ((u8 *)lbl_1_data_14DD08);
     SearchRowPictureList_Init(arg0);
     return arg0;
 }
@@ -121,8 +138,19 @@ void *SearchRowPictureList_Destroy(register void *arg0, register int arg1) {
     return arg0;
 }
 
+typedef struct SearchRowNumberList {
+    /* 0000 */ u32 unk0;
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ u8 obj10[0x4];
+    /* 0014 */ void *unk14;
+    /* 0018 */ void *unk18;
+    /* 001C */ u8 pad1C[0x6C];
+    /* 0088 */ void *unk88;
+} SearchRowNumberList;
 void *SearchRowNumberList_Create(void *arg0) {
-    M2C_FIELD(arg0, void **, 0x88) = ((u8 *)lbl_1_data_14DD14);
+    ((SearchRowNumberList *)arg0)->unk88 = ((u8 *)lbl_1_data_14DD14);
     SearchRowNumberList_Init(arg0);
     return arg0;
 }
@@ -138,8 +166,19 @@ void *SearchRowNumberList_Destroy(register void *arg0, register int arg1) {
     return arg0;
 }
 
+typedef struct SearchRowGradeList {
+    /* 0000 */ u32 unk0;
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ u8 obj10[0x4];
+    /* 0014 */ void *unk14;
+    /* 0018 */ void *unk18;
+    /* 001C */ u8 pad1C[0x6C];
+    /* 0088 */ void *unk88;
+} SearchRowGradeList;
 void *SearchRowGradeList_Create(void *arg0) {
-    M2C_FIELD(arg0, void **, 0x88) = ((u8 *)lbl_1_data_14DD20);
+    ((SearchRowGradeList *)arg0)->unk88 = ((u8 *)lbl_1_data_14DD20);
     SearchRowGradeList_Init(arg0);
     return arg0;
 }
@@ -450,10 +489,10 @@ extern "C" void SearchResultRow_ShowPlayer(u8 *self, s32 arg1) {
         (*(C5A0E38 **)SearchRowNumberList_Get(self + 0x168, (void *)i))->vf10(0);
     }
     p = ((void *(*)(s32))PlayerTable_GetById)(arg1);
-    Picture_Load(*(void **)SearchRowPictureList_Get(self + 0xdc, (void *)0), FILE_season_search_result,
+    Picture_Load(*(void **)SearchRowPictureList_Get(((SearchResultRow *)self)->objDC, (void *)0), FILE_season_search_result,
         firstPictures5A0E38[fn_1_2B5F14(p)]);
     Picture_Load(*(void **)SearchRowPictureList_Get(self + 0xdc, (void *)2), FILE_season_search_result, labelPictures5A0E38[1]);
-    NumberText_SetValue(*(void **)SearchRowNumberList_Get(self + 0x168, (void *)2), Season_GetPlayerAge(arg1), 1, 0);
+    NumberText_SetValue(*(void **)SearchRowNumberList_Get(((SearchResultRow *)self)->obj168, (void *)2), Season_GetPlayerAge(arg1), 1, 0);
     Picture_Load(*(void **)SearchRowPictureList_Get(self + 0xdc, (void *)3), FILE_season_search_result,
         handPictures5A0E38[TeamPlayerStatsMenu_IsRosterPlayerRookie(arg1)]);
     NumberText_SetValue(*(void **)SearchRowNumberList_Get(self + 0x168, (void *)4), Contract_GetSalary(arg1), 1, 0);
@@ -465,7 +504,7 @@ extern "C" void SearchResultRow_ShowPlayer(u8 *self, s32 arg1) {
         yesNoPictures5A0E38[PlayerTable_GetThrowingHand(arg1)]);
     Picture_Load(*(void **)SearchRowPictureList_Get(self + 0xdc, (void *)8), FILE_season_search_result, labelPictures5A0E38[3]);
     NumberText_SetValue(*(void **)SearchRowNumberList_Get(self + 0x168, (void *)8), Pitch_KmhToMph(PlayerTable_GetPitchSpeed((void *)arg1)), 1, 0);
-    GradeIcon_SetPicture(*(void **)SearchRowGradeList_Get(self + 0x1f4, (void *)9), rankIcons5A0E38[Ability_GetLetter(3, PlayerTable_GetControl((void *)arg1))]);
+    GradeIcon_SetPicture(*(void **)SearchRowGradeList_Get(((SearchResultRow *)self)->obj1F4, (void *)9), rankIcons5A0E38[Ability_GetLetter(3, PlayerTable_GetControl((void *)arg1))]);
     NumberText_SetValue(*(void **)SearchRowNumberList_Get(self + 0x168, (void *)9), PlayerTable_GetControl((void *)arg1), 1, 0);
     GradeIcon_SetPicture(*(void **)SearchRowGradeList_Get(self + 0x1f4, (void *)10), rankIcons5A0E38[Ability_GetLetter(4, PlayerTable_GetStamina((void *)arg1))]);
     NumberText_SetValue(*(void **)SearchRowNumberList_Get(self + 0x168, (void *)10), PlayerTable_GetStamina((void *)arg1), 1, 0);
@@ -544,7 +583,7 @@ void *SearchRowNumberList_Get(void *arg0, void *arg1) {
 }
 
 void *SearchRowGradeList_CreateCopy(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, void **, 0x88) = ((u8 *)lbl_1_data_14DD20);
+    ((SearchRowGradeList *)arg0)->unk88 = ((u8 *)lbl_1_data_14DD20);
     SearchRowGradeList_InitCopy(arg0, arg1);
     return arg0;
 }
@@ -588,13 +627,13 @@ void SearchResultRow_PlaceColumns(u8 *p) {
     u8 t0x120[0x8c];
     u8 t0x94[0x8c];
     u8 t0x8[0x8c];
-    SearchRowPictureList_CreateCopy(t0x10fc, p + 0xdc);
+    SearchRowPictureList_CreateCopy(t0x10fc, ((SearchResultRow *)p)->objDC);
     SearchResultRow_PlacePicture(p, (void *)0x0, 0x0, t0x10fc, T[0]);
     SearchRowPictureList_Destroy(t0x10fc, -1);
     SearchRowPictureList_CreateCopy(t0x1070, p + 0xdc);
     SearchResultRow_PlacePicture(p, (void *)0x2, 0x2, t0x1070, T[2]);
     SearchRowPictureList_Destroy(t0x1070, -1);
-    SearchRowNumberList_CreateCopy(t0xfe4, p + 0x168);
+    SearchRowNumberList_CreateCopy(t0xfe4, ((SearchResultRow *)p)->obj168);
     SearchResultRow_PlaceNumber(p, (void *)0x2, 0x2, t0xfe4, 0x40020484);
     SearchRowNumberList_Destroy(t0xfe4, -1);
     SearchRowPictureList_CreateCopy(t0xf58, p + 0xdc);
@@ -624,7 +663,7 @@ void SearchResultRow_PlaceColumns(u8 *p) {
     SearchRowNumberList_CreateCopy(t0xaf8, p + 0x168);
     SearchResultRow_PlaceNumber(p, (void *)0x8, 0x8, t0xaf8, 0x40020480);
     SearchRowNumberList_Destroy(t0xaf8, -1);
-    SearchRowGradeList_CreateCopy(t0xa6c, p + 0x1f4);
+    SearchRowGradeList_CreateCopy(t0xa6c, ((SearchResultRow *)p)->obj1F4);
     SearchResultRow_PlaceGradeIcon(p, (void *)0x9, 0x9, t0xa6c, T[9]);
     SearchRowGradeList_Destroy(t0xa6c, -1);
     SearchRowNumberList_CreateCopy(t0x9e0, p + 0x168);
@@ -689,7 +728,7 @@ void SearchResultRow_PlaceColumns(u8 *p) {
 #pragma dont_inline reset
 
 void *SearchRowPictureList_CreateCopy(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, void **, 0x88) = ((u8 *)lbl_1_data_14DD08);
+    ((SearchRowPictureList *)arg0)->unk88 = ((u8 *)lbl_1_data_14DD08);
     SearchRowPictureList_InitCopy(arg0, arg1);
     return arg0;
 }
@@ -704,7 +743,7 @@ public:
 #pragma cplusplus reset
 
 void *SearchRowNumberList_CreateCopy(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, void **, 0x88) = ((u8 *)lbl_1_data_14DD14);
+    ((SearchRowNumberList *)arg0)->unk88 = ((u8 *)lbl_1_data_14DD14);
     SearchRowNumberList_InitCopy(arg0, arg1);
     return arg0;
 }
@@ -717,21 +756,21 @@ extern "C" void SearchResultRow_ShowColumns(u8 *arg0, s32 arg1, s32 arg2) {
     s32 i;
     s32 n;
     for (i = 0; i < 27; i++) {
-        (*(Obj5A1F68 **)SearchRowPictureList_Get(arg0 + 0xDC, (void *)i))->vf10(0);
-        (*(Obj5A1F68 **)SearchRowGradeList_Get(arg0 + 0x1F4, (void *)i))->vf10(0);
-        (*(Obj5A1F68 **)SearchRowNumberList_Get(arg0 + 0x168, (void *)i))->vf10(0);
+        (*(Obj5A1F68 **)SearchRowPictureList_Get(((SearchResultRow *)arg0)->objDC, (void *)i))->vf10(0);
+        (*(Obj5A1F68 **)SearchRowGradeList_Get(((SearchResultRow *)arg0)->obj1F4, (void *)i))->vf10(0);
+        (*(Obj5A1F68 **)SearchRowNumberList_Get(((SearchResultRow *)arg0)->obj168, (void *)i))->vf10(0);
     }
     for (n = arg1; n <= arg2; n++) {
         i = n;
         if (n >= 11) {
             i = n + 2;
         }
-        (*(Obj5A1F68 **)SearchRowPictureList_Get(arg0 + 0xDC, (void *)i))->vf10(1);
-        (*(Obj5A1F68 **)SearchRowGradeList_Get(arg0 + 0x1F4, (void *)i))->vf10(1);
-        (*(Obj5A1F68 **)SearchRowNumberList_Get(arg0 + 0x168, (void *)i))->vf10(1);
+        (*(Obj5A1F68 **)SearchRowPictureList_Get(((SearchResultRow *)arg0)->objDC, (void *)i))->vf10(1);
+        (*(Obj5A1F68 **)SearchRowGradeList_Get(((SearchResultRow *)arg0)->obj1F4, (void *)i))->vf10(1);
+        (*(Obj5A1F68 **)SearchRowNumberList_Get(((SearchResultRow *)arg0)->obj168, (void *)i))->vf10(1);
     }
     if (arg1 <= 1 && arg2 >= 1) {
-        (*(Obj5A1F68 **)SearchRowGradeList_Get(arg0 + 0x1F4, (void *)0))->vf10(arg0[0x280]);
+        (*(Obj5A1F68 **)SearchRowGradeList_Get(((SearchResultRow *)arg0)->obj1F4, (void *)0))->vf10(arg0[0x280]);
         (*(Obj5A1F68 **)SearchRowGradeList_Get(arg0 + 0x1F4, (void *)2))->vf10(arg0[0x281]);
     }
 }
@@ -751,17 +790,17 @@ extern "C" void SearchResultRow_Build(void *arg0) {
     for (i = 0; i < 27; i++) {
         Obj5A1F68 *a = (Obj5A1F68 *)Picture_AddEmpty(arg0);
         a->vf10(0);
-        SearchRowPictureList_Add((u8 *)arg0 + 0xDC, &a);
+        SearchRowPictureList_Add(((SearchResultRow *)arg0)->objDC, &a);
         Obj5A1F68 *b = (Obj5A1F68 *)GradeIcon_CreateIn(arg0);
         Pane_SetRoot(b, 0);
         b->vf10(0);
-        SearchRowGradeList_Add((u8 *)arg0 + 0x1F4, &b);
+        SearchRowGradeList_Add(((SearchResultRow *)arg0)->obj1F4, &b);
         Obj5A1F68 *c = (Obj5A1F68 *)NumberText_Create(arg0, 0, 0x10);
         c->vf10(0);
         Pane_SetRoot(c, 0);
         NumberText_SetAlign(c, 1);
         NumberText_SetColor(c, 3);
-        SearchRowNumberList_Add((u8 *)arg0 + 0x168, &c);
+        SearchRowNumberList_Add(((SearchResultRow *)arg0)->obj168, &c);
     }
 }
 #pragma opt_loop_invariants reset
@@ -789,15 +828,15 @@ void *SearchRowPictureList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    SearchRowPictureList_InitBlock((char *)arg0 + 0x10);
+    SearchRowPictureList_InitBlock(((SearchRowPictureList *)arg0)->obj10);
     return arg0;
 }
 
 void *SearchRowPictureList_InitCopy(void *arg0, void *arg1);
 void *SearchRowPictureList_CopyFrom(void *arg0, void *arg1);
 void *SearchRowPictureList_InitCopy(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, u32 *, 0) = (u32)((u8 *)lbl_1_data_14DD2C);
-    SearchRowPictureList_InitBlock((u8 *)arg0 + 0x10);
+    ((SearchRowPictureList *)arg0)->unk0 = (u32)((u8 *)lbl_1_data_14DD2C);
+    SearchRowPictureList_InitBlock(((SearchRowPictureList *)arg0)->obj10);
     SearchRowPictureList_CopyFrom(arg0, arg1);
     return arg0;
 }
@@ -808,9 +847,9 @@ void *SearchRowPictureList_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_14DD2C);
         SearchRowPictureList_Clear(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        SearchRowPictureList_DestroyBlock((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((SearchRowPictureList *)arg0)->unk18) + 4) = 0;
+        *(int *)((u8 *)&((SearchRowPictureList *)arg0)->unk18) = 0;
+        SearchRowPictureList_DestroyBlock(((SearchRowPictureList *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -861,17 +900,17 @@ int SearchRowPictureList_GetCount(int* arg0) { return arg0[1]; }
 #pragma cplusplus on
 extern "C" int SearchRowPictureList_Clear(void *arg0) {
     fn_1_4071D8_cls *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(fn_1_4071D8_cls **)((char *)arg0 + 0x14);
+    *(s32 *)(((char *)((SearchRowPictureList *)arg0)->unk18) + 4) = 0;
+    *(s32 *)((u8 *)&((SearchRowPictureList *)arg0)->unk18) = 0;
+    p = ((fn_1_4071D8_cls *)((SearchRowPictureList *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((SearchRowPictureList *)arg0)->unk18 = ((SearchRowPictureList *)arg0)->obj10;
+    ((SearchRowPictureList *)arg0)->unk14 = ((SearchRowPictureList *)arg0)->obj10;
+    ((SearchRowPictureList *)arg0)->unk4 = 0;
+    ((SearchRowPictureList *)arg0)->unk8 = 1;
+    ((SearchRowPictureList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -884,12 +923,12 @@ int SearchRowPictureList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)node + 8) = ((SearchRowPictureList *)arg0)->unk18;
+    *(void **)((char *)node + 4) = ((SearchRowPictureList *)arg0)->obj10;
+    *(void **)((char *)((SearchRowPictureList *)arg0)->unk18 + 4) = node;
+    ((SearchRowPictureList *)arg0)->unk18 = node;
+    ((SearchRowPictureList *)arg0)->unk8 += 1;
+    ((SearchRowPictureList *)arg0)->unkC = 0;
     return 1;
 }
 
@@ -902,15 +941,15 @@ void *SearchRowNumberList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    SearchRowNumberList_InitBlock((char *)arg0 + 0x10);
+    SearchRowNumberList_InitBlock(((SearchRowNumberList *)arg0)->obj10);
     return arg0;
 }
 
 void *SearchRowNumberList_InitCopy(void *arg0, void *arg1);
 void *SearchRowNumberList_CopyFrom(void *arg0, void *arg1);
 void *SearchRowNumberList_InitCopy(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, u32 *, 0) = (u32)((u8 *)lbl_1_data_14DD44);
-    SearchRowNumberList_InitBlock((u8 *)arg0 + 0x10);
+    ((SearchRowNumberList *)arg0)->unk0 = (u32)((u8 *)lbl_1_data_14DD44);
+    SearchRowNumberList_InitBlock(((SearchRowNumberList *)arg0)->obj10);
     SearchRowNumberList_CopyFrom(arg0, arg1);
     return arg0;
 }
@@ -921,9 +960,9 @@ void *SearchRowNumberList_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_14DD44);
         SearchRowNumberList_Clear(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        SearchRowNumberList_DestroyBlock((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((SearchRowNumberList *)arg0)->unk18) + 4) = 0;
+        *(int *)((u8 *)&((SearchRowNumberList *)arg0)->unk18) = 0;
+        SearchRowNumberList_DestroyBlock(((SearchRowNumberList *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -971,17 +1010,17 @@ int SearchRowNumberList_GetCount(int* arg0) { return arg0[1]; }
 #pragma cplusplus on
 extern "C" int SearchRowNumberList_Clear(void *arg0) {
     fn_1_4071D8_cls *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(fn_1_4071D8_cls **)((char *)arg0 + 0x14);
+    *(s32 *)(((char *)((SearchRowNumberList *)arg0)->unk18) + 4) = 0;
+    *(s32 *)((u8 *)&((SearchRowNumberList *)arg0)->unk18) = 0;
+    p = ((fn_1_4071D8_cls *)((SearchRowNumberList *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((SearchRowNumberList *)arg0)->unk18 = ((SearchRowNumberList *)arg0)->obj10;
+    ((SearchRowNumberList *)arg0)->unk14 = ((SearchRowNumberList *)arg0)->obj10;
+    ((SearchRowNumberList *)arg0)->unk4 = 0;
+    ((SearchRowNumberList *)arg0)->unk8 = 1;
+    ((SearchRowNumberList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -995,12 +1034,12 @@ int SearchRowNumberList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)node + 8) = ((SearchRowNumberList *)arg0)->unk18;
+    *(void **)((char *)node + 4) = ((SearchRowNumberList *)arg0)->obj10;
+    *(void **)((char *)((SearchRowNumberList *)arg0)->unk18 + 4) = node;
+    ((SearchRowNumberList *)arg0)->unk18 = node;
+    ((SearchRowNumberList *)arg0)->unk8 += 1;
+    ((SearchRowNumberList *)arg0)->unkC = 0;
     return 1;
 }
 
@@ -1013,15 +1052,15 @@ void *SearchRowGradeList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    SearchRowGradeList_InitBlock((char *)arg0 + 0x10);
+    SearchRowGradeList_InitBlock(((SearchRowGradeList *)arg0)->obj10);
     return arg0;
 }
 
 void *SearchRowGradeList_InitCopy(void *arg0, void *arg1);
 void *SearchRowGradeList_CopyFrom(void *arg0, void *arg1);
 void *SearchRowGradeList_InitCopy(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, u32 *, 0) = (u32)((u8 *)lbl_1_data_14DD5C);
-    SearchRowGradeList_InitBlock((u8 *)arg0 + 0x10);
+    ((SearchRowGradeList *)arg0)->unk0 = (u32)((u8 *)lbl_1_data_14DD5C);
+    SearchRowGradeList_InitBlock(((SearchRowGradeList *)arg0)->obj10);
     SearchRowGradeList_CopyFrom(arg0, arg1);
     return arg0;
 }
@@ -1032,9 +1071,9 @@ void *SearchRowGradeList_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_14DD5C);
         SearchRowGradeList_Clear(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        SearchRowGradeList_DestroyBlock((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((SearchRowGradeList *)arg0)->unk18) + 4) = 0;
+        *(int *)((u8 *)&((SearchRowGradeList *)arg0)->unk18) = 0;
+        SearchRowGradeList_DestroyBlock(((SearchRowGradeList *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -1082,17 +1121,17 @@ int SearchRowGradeList_GetCount(int* arg0) { return arg0[1]; }
 #pragma cplusplus on
 extern "C" int SearchRowGradeList_Clear(void *arg0) {
     fn_1_4071D8_cls *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(fn_1_4071D8_cls **)((char *)arg0 + 0x14);
+    *(s32 *)(((char *)((SearchRowGradeList *)arg0)->unk18) + 4) = 0;
+    *(s32 *)((u8 *)&((SearchRowGradeList *)arg0)->unk18) = 0;
+    p = ((fn_1_4071D8_cls *)((SearchRowGradeList *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((SearchRowGradeList *)arg0)->unk18 = ((SearchRowGradeList *)arg0)->obj10;
+    ((SearchRowGradeList *)arg0)->unk14 = ((SearchRowGradeList *)arg0)->obj10;
+    ((SearchRowGradeList *)arg0)->unk4 = 0;
+    ((SearchRowGradeList *)arg0)->unk8 = 1;
+    ((SearchRowGradeList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -1106,12 +1145,12 @@ int SearchRowGradeList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)node + 8) = ((SearchRowGradeList *)arg0)->unk18;
+    *(void **)((char *)node + 4) = ((SearchRowGradeList *)arg0)->obj10;
+    *(void **)((char *)((SearchRowGradeList *)arg0)->unk18 + 4) = node;
+    ((SearchRowGradeList *)arg0)->unk18 = node;
+    ((SearchRowGradeList *)arg0)->unk8 += 1;
+    ((SearchRowGradeList *)arg0)->unkC = 0;
     return 1;
 }
 
@@ -1169,8 +1208,8 @@ extern "C" void SearchResultRow_PlaceGradeIcon(void *arg0, void *arg1, s32 arg2,
 extern void *lbl_1_data_14DD68[];
 void SearchRowGradeList_InitBlock(void *arg0) {
     M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_14DD68);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((SearchRowGradeList *)arg0)->unk8 = (s32)arg0;
+    ((SearchRowGradeList *)arg0)->unk4 = (s32)arg0;
 }
 
 #pragma cplusplus on
@@ -1178,10 +1217,10 @@ extern "C" void *SearchRowGradeList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         fn_1_4072EC_cls *p;
         *(void **)arg0 = ((u32 *)lbl_1_data_14DD68);
-        p = *(fn_1_4072EC_cls **)((char *)arg0 + 4);
+        p = *(fn_1_4072EC_cls **)((u8 *)&((SearchRowGradeList *)arg0)->unk4);
         if (p != 0) {
             delete p;
-            *(fn_1_4072EC_cls **)((char *)arg0 + 4) = 0;
+            *(fn_1_4072EC_cls **)((u8 *)&((SearchRowGradeList *)arg0)->unk4) = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1192,8 +1231,8 @@ extern "C" void *SearchRowGradeList_DestroyBlock(void *arg0, s32 arg1) {
 extern void *lbl_1_data_14DD50[];
 void SearchRowNumberList_InitBlock(void *arg0) {
     M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_14DD50);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((SearchRowNumberList *)arg0)->unk8 = (s32)arg0;
+    ((SearchRowNumberList *)arg0)->unk4 = (s32)arg0;
 }
 
 #pragma cplusplus on
@@ -1201,10 +1240,10 @@ extern "C" void *SearchRowNumberList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         fn_1_4072EC_cls *p;
         *(void **)arg0 = ((u32 *)lbl_1_data_14DD50);
-        p = *(fn_1_4072EC_cls **)((char *)arg0 + 4);
+        p = *(fn_1_4072EC_cls **)((u8 *)&((SearchRowNumberList *)arg0)->unk4);
         if (p != 0) {
             delete p;
-            *(fn_1_4072EC_cls **)((char *)arg0 + 4) = 0;
+            *(fn_1_4072EC_cls **)((u8 *)&((SearchRowNumberList *)arg0)->unk4) = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1215,8 +1254,8 @@ extern "C" void *SearchRowNumberList_DestroyBlock(void *arg0, s32 arg1) {
 extern void *lbl_1_data_14DD38[];
 void SearchRowPictureList_InitBlock(void *arg0) {
     M2C_FIELD(arg0, void **, 0) = ((u32 *)lbl_1_data_14DD38);
-    M2C_FIELD(arg0, s32 *, 8) = (s32)arg0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32)arg0;
+    ((SearchRowPictureList *)arg0)->unk8 = (s32)arg0;
+    ((SearchRowPictureList *)arg0)->unk4 = (s32)arg0;
 }
 
 #pragma cplusplus on
@@ -1224,10 +1263,10 @@ extern "C" void *SearchRowPictureList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         fn_1_4072EC_cls *p;
         *(void **)arg0 = ((u32 *)lbl_1_data_14DD38);
-        p = *(fn_1_4072EC_cls **)((char *)arg0 + 4);
+        p = *(fn_1_4072EC_cls **)((u8 *)&((SearchRowPictureList *)arg0)->unk4);
         if (p != 0) {
             delete p;
-            *(fn_1_4072EC_cls **)((char *)arg0 + 4) = 0;
+            *(fn_1_4072EC_cls **)((u8 *)&((SearchRowPictureList *)arg0)->unk4) = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1275,22 +1314,90 @@ void* SearchSession_Get(void) { return gSearchSession[0]; }
 
 extern void *lbl_1_data_14DD78[];
 void *memset(void *, int, unsigned long);
+typedef struct SearchSession {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ u8 obj4[0x5DC];
+    /* 05E0 */ s32 unk5E0;
+    /* 05E4 */ u8 pad5E4[0x4];
+    /* 05E8 */ s32 unk5E8;
+    /* 05EC */ u8 pad5EC[0x4];
+    /* 05F0 */ s32 unk5F0;
+    /* 05F4 */ s32 unk5F4;
+    /* 05F8 */ s32 unk5F8;
+    /* 05FC */ u8 pad5FC[0x4];
+    /* 0600 */ s32 unk600;
+    /* 0604 */ s32 unk604;
+    /* 0608 */ s32 unk608;
+    /* 060C */ s32 unk60C;
+    /* 0610 */ s32 unk610;
+    /* 0614 */ s32 unk614;
+    /* 0618 */ s32 unk618;
+    /* 061C */ u8 pad61C[0x4];
+    /* 0620 */ s32 unk620;
+    /* 0624 */ s32 unk624;
+    /* 0628 */ s32 unk628;
+    /* 062C */ s32 unk62C;
+    /* 0630 */ s32 unk630;
+    /* 0634 */ s32 unk634;
+    /* 0638 */ s32 unk638;
+    /* 063C */ u8 pad63C[0x4];
+    /* 0640 */ s32 unk640;
+    /* 0644 */ u8 pad644[0x4];
+    /* 0648 */ s32 unk648;
+    /* 064C */ u8 pad64C[0x4];
+    /* 0650 */ s32 unk650;
+    /* 0654 */ u8 pad654[0x4];
+    /* 0658 */ s32 unk658;
+    /* 065C */ s32 unk65C;
+    /* 0660 */ s32 unk660;
+    /* 0664 */ s32 unk664;
+    /* 0668 */ s32 unk668;
+    /* 066C */ s32 unk66C;
+    /* 0670 */ s32 unk670;
+    /* 0674 */ s32 unk674;
+    /* 0678 */ s32 unk678;
+    /* 067C */ s32 unk67C;
+    /* 0680 */ s32 unk680;
+    /* 0684 */ s32 unk684;
+    /* 0688 */ s32 unk688;
+    /* 068C */ s32 unk68C;
+    /* 0690 */ s32 unk690;
+    /* 0694 */ u8 pad694[0x4];
+    /* 0698 */ s32 unk698;
+    /* 069C */ u8 pad69C[0x4];
+    /* 06A0 */ s32 unk6A0;
+    /* 06A4 */ u8 pad6A4[0x4];
+    /* 06A8 */ s32 unk6A8;
+    /* 06AC */ u8 pad6AC[0x4];
+    /* 06B0 */ s32 unk6B0;
+    /* 06B4 */ u8 pad6B4[0x4];
+    /* 06B8 */ u8 obj6B8[0x1C];
+    /* 06D4 */ u8 obj6D4[0x1C];
+    /* 06F0 */ u8 obj6F0[0x14];
+    /* 0704 */ s32 unk704;
+    /* 0708 */ s16 unk708;
+    /* 070A */ u8 pad70A[0x3E6];
+    /* 0AF0 */ s16 unkAF0;
+    /* 0AF2 */ u8 padAF2[0x2];
+    /* 0AF4 */ s32 unkAF4;
+    /* 0AF8 */ u8 objAF8[0x4];
+} SearchSession;
 void *SearchSession_Create(void *arg0) {
     u8 *self = arg0;
     u8 *p;
     *(void **)self = ((u8 *)lbl_1_data_14DD78);
-    p = self + 0x5E0;
+    p = (u8 *)&((SearchSession *)self)->unk5E0;
     do {
         PlayerSearch_ClearCriterion(p);
         p += 8;
-    } while (p < self + 0x6B8);
-    *(s32 *)(self + 0x704) = 0;
-    *(s16 *)(self + 0xAF0) = 0;
-    *(s32 *)(self + 0xAF4) = -1;
-    PlayerRanking_Create(self + 0xAF8);
-    memset(self + 4, 0, 0x5DC);
+    } while (p < ((SearchSession *)self)->obj6B8);
+    ((SearchSession *)self)->unk704 = 0;
+    ((SearchSession *)self)->unkAF0 = 0;
+    ((SearchSession *)self)->unkAF4 = -1;
+    PlayerRanking_Create(((SearchSession *)self)->objAF8);
+    memset(((SearchSession *)self)->obj4, 0, 0x5DC);
     memset(self + 0x5E0, 0, 0xD8);
-    memset(self + 0x708, 0, 0x3E8);
+    memset((u8 *)&((SearchSession *)self)->unk708, 0, 0x3E8);
     return arg0;
 }
 
@@ -1298,21 +1405,21 @@ void SearchSession_Reset(u8 *arg0) {
     extern void *PlayerSearch_ResetAbilityFilterTable(void *);
     extern void SearchSession_ClearNames(u8 *);
     s32 i;
-    *(s32 *)(arg0 + 0x704) = 0;
-    *(s16 *)(arg0 + 0xAF0) = 0;
-    memset(arg0 + 0x708, 0, 0x3E8);
+    ((SearchSession *)arg0)->unk704 = 0;
+    ((SearchSession *)arg0)->unkAF0 = 0;
+    memset((u8 *)&((SearchSession *)arg0)->unk708, 0, 0x3E8);
     SearchSession_ClearNames(arg0);
     for (i = 0; i < 27; i++) {
         *(s32 *)(arg0 + 0x5E0 + i * 8) = -1;
         *(s32 *)(arg0 + 0x5E4 + i * 8) = -1;
     }
-    PlayerSearch_ResetAbilityFilterTable(arg0 + 4);
+    PlayerSearch_ResetAbilityFilterTable(((SearchSession *)arg0)->obj4);
 }
 
 void SearchSession_Reset(u8 *);
 void *SearchSession_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        PlayerRanking_Destroy((u8 *)arg0 + 0xAF8, -1);
+        PlayerRanking_Destroy(((SearchSession *)arg0)->objAF8, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -1321,42 +1428,42 @@ void *SearchSession_Destroy(void *arg0, s32 arg1) {
 void *memcpy(void *, const void *, unsigned long);
 #pragma dont_inline on
 void SearchSession_SetMode(u8 *arg0, s32 arg1) {
-    *(s32 *)(arg0 + 0xAF4) = arg1;
+    ((SearchSession *)arg0)->unkAF4 = arg1;
     SearchSession_Reset(arg0);
 }
 #pragma dont_inline reset
 
 void SearchSession_SetAbilityFilterOn(u8 *arg0, s32 arg1) {
-    *(s32 *)(arg0 + 0x690) = -!arg1;
+    ((SearchSession *)arg0)->unk690 = -!arg1;
 }
 
 void *PlayerSearch_ResetAbilityFilterTable(void *);
-void *SearchSession_ClearAbilityFilters(void *arg0) { extern void *PlayerSearch_ResetAbilityFilterTable(void *); return PlayerSearch_ResetAbilityFilterTable((char *)arg0 + 4); }
+void *SearchSession_ClearAbilityFilters(void *arg0) { extern void *PlayerSearch_ResetAbilityFilterTable(void *); return PlayerSearch_ResetAbilityFilterTable(((SearchSession *)arg0)->obj4); }
 
 void SearchSession_SetNameFilterOn(u8 *arg0, s32 arg1) {
-    *(s32 *)(arg0 + 0x698) = -!arg1;
+    ((SearchSession *)arg0)->unk698 = -!arg1;
 }
 
 void SearchSession_SetNames(u8 *arg0, void *arg1, void *arg2, void *arg3) {
-    memcpy(arg0 + 0x6B8, arg1, 0x1C);
-    memcpy(arg0 + 0x6D4, arg2, 0x1C);
-    memcpy(arg0 + 0x6F0, arg3, 0x14);
+    memcpy(((SearchSession *)arg0)->obj6B8, arg1, 0x1C);
+    memcpy(((SearchSession *)arg0)->obj6D4, arg2, 0x1C);
+    memcpy(((SearchSession *)arg0)->obj6F0, arg3, 0x14);
 }
 
 void SearchSession_ClearNames(u8 *arg0) {
-    memset(arg0 + 0x6B8, 0, 0x1C);
-    memset(arg0 + 0x6D4, 0, 0x1C);
-    memset(arg0 + 0x6F0, 0, 0x14);
+    memset(((SearchSession *)arg0)->obj6B8, 0, 0x1C);
+    memset(((SearchSession *)arg0)->obj6D4, 0, 0x1C);
+    memset(((SearchSession *)arg0)->obj6F0, 0, 0x14);
 }
 
 void SearchSession_GetNames(u8 *arg0, void *arg1, void *arg2, void *arg3) {
-    memcpy(arg1, arg0 + 0x6B8, 0x1C);
-    memcpy(arg2, arg0 + 0x6D4, 0x1C);
-    memcpy(arg3, arg0 + 0x6F0, 0x14);
+    memcpy(arg1, ((SearchSession *)arg0)->obj6B8, 0x1C);
+    memcpy(arg2, ((SearchSession *)arg0)->obj6D4, 0x1C);
+    memcpy(arg3, ((SearchSession *)arg0)->obj6F0, 0x14);
 }
 
 void SearchSession_SetChosenPlayer(u8 *arg0, u16 arg1) {
-    *(s16 *)(arg0 + 0xAF0) = arg1;
+    ((SearchSession *)arg0)->unkAF0 = arg1;
 }
 #pragma cplusplus on
 extern "C" s32 PlayerList_FillFromTeam(...);
@@ -1365,14 +1472,14 @@ extern "C" void SearchSession_Run(u8 *self) {
     s32 x;
     s32 y;
     s32 z;
-    ((V5A34EC *)(self + 0xaf8))->m1();
+    ((V5A34EC *)(((SearchSession *)self)->objAF8))->m1();
     PlayerRanking_SetTieBreakByPosition(self + 0xaf8, 1);
-    if (*(s32 *)(self + 0x6b0) == -1) {
+    if (((SearchSession *)self)->unk6B0 == -1) {
         x = 0;
     } else {
-        x = *(s32 *)(self + 0x6b0) == 0 ? 3 : 6;
+        x = ((SearchSession *)self)->unk6B0 == 0 ? 3 : 6;
     }
-    if (*(s32 *)(self + 0xaf4) == 1) {
+    if (((SearchSession *)self)->unkAF4 == 1) {
         y = 0;
         z = 0;
     } else {
@@ -1382,15 +1489,15 @@ extern "C" void SearchSession_Run(u8 *self) {
     if (*(s32 *)(self + 0x6a8) != -1) {
         s32 p = 2;
         s32 q = 3;
-        if (*(s32 *)(self + 0x6a0) != -1) {
-            p = *(s32 *)(self + 0x6a0);
+        if (((SearchSession *)self)->unk6A0 != -1) {
+            p = ((SearchSession *)self)->unk6A0;
         }
         if (*(s32 *)(self + 0x6a8) != -1) {
             q = *(s32 *)(self + 0x6a8);
         }
         ((void (*)(void *, s32, s32, s32, s32, s32, s32))PlayerSearch_FillFromDivision)(self + 0xaf8, p, q, x, y, z, 1);
-    } else if (*(s32 *)(self + 0x6a0) != -1) {
-        ((void (*)(void *, s32, s32, s32, s32, s32))PlayerList_FillFromTeam)(self + 0xaf8, *(s32 *)(self + 0x6a0), x, y, z, 1);
+    } else if (((SearchSession *)self)->unk6A0 != -1) {
+        ((void (*)(void *, s32, s32, s32, s32, s32))PlayerList_FillFromTeam)(self + 0xaf8, ((SearchSession *)self)->unk6A0, x, y, z, 1);
     } else {
         ((void (*)(void *, s32, s32, s32, s32, s32))PlayerSearch_FillFromAllTeams)(self + 0xaf8, x, y, z, 1, 1);
     }
@@ -1401,9 +1508,9 @@ extern "C" void SearchSession_Run(u8 *self) {
 #pragma cplusplus on
 extern "C" void SearchSession_RunAmong(u8 *arg0, void *arg1) {
     int v;
-    ((fn_1_5A3604_cls *)(arg0 + 0xAF8))->vf0C();
+    ((fn_1_5A3604_cls *)(((SearchSession *)arg0)->objAF8))->vf0C();
     PlayerRanking_SetTieBreakByPosition(arg0 + 0xAF8, 1);
-    v = *(int *)(arg0 + 0x6B0);
+    v = ((int)((SearchSession *)arg0)->unk6B0);
     if (v == -1) {
         v = 0;
     } else if (v == 0) {
@@ -1436,31 +1543,31 @@ s32 SearchSession_ApplyCriteria(void *p_) {
     B5A3694 a = pitchTypes5A3694;
     s32 i;
     s32 j;
-    if (*(s32 *)(p + 0x5e0) != -1) fn_1_588D0C(p + 0xaf8, b.v[*(s32 *)(p + 0x5e0)]);
-    if (*(s32 *)(p + 0x5e8) != -1) PlayerSearch_SetPositionFilter(p + 0xaf8, *(s32 *)(p + 0x5e8));
-    else if (*(s32 *)(p + 0xaf4) == 5) PlayerSearch_SetPositionFilter(p + 0xaf8, 0);
-    else if (*(s32 *)(p + 0xaf4) == 6) PlayerSearch_SetPositionFilter(p + 0xaf8, 0xb);
-    if (*(s32 *)(p + 0x5f0) != -1) PlayerList_FilterByAge(p + 0xaf8, *(s32 *)(p + 0x5f0), *(s32 *)(p + 0x5f4));
-    if (*(s32 *)(p + 0x5f8) != -1) PlayerSearch_SetRookieFilter(p + 0xaf8, *(s32 *)(p + 0x5f8));
-    if (*(s32 *)(p + 0x600) != -1) PlayerSearch_SetSalaryRange(p + 0xaf8, *(s32 *)(p + 0x600), *(s32 *)(p + 0x604));
-    if (*(s32 *)(p + 0x608) != -1) PlayerSearch_SetContractYearsRange(p + 0xaf8, *(s32 *)(p + 0x608), *(s32 *)(p + 0x60c));
-    if (*(s32 *)(p + 0x610) != -1) PlayerSearch_SetYearsWithTeamRange(p + 0xaf8, *(s32 *)(p + 0x610), *(s32 *)(p + 0x614));
-    if (*(s32 *)(p + 0x650) != -1) PlayerSearch_SetBattingSideFilter(p + 0xaf8, (u8)*(s32 *)(p + 0x650));
-    if (*(s32 *)(p + 0x658) != -1) PlayerSearch_SetTrajectoryRange(p + 0xaf8, *(s32 *)(p + 0x658) - 1, *(s32 *)(p + 0x65c) - 1);
-    if (*(s32 *)(p + 0x660) != -1) PlayerSearch_SetContactRange(p + 0xaf8, SearchSession_ToAbilityGrade(p, *(s32 *)(p + 0x660)), SearchSession_ToAbilityGrade(p, *(s32 *)(p + 0x664)));
-    if (*(s32 *)(p + 0x668) != -1) PlayerSearch_SetPowerRange(p + 0xaf8, SearchSession_ToAbilityGrade(p, *(s32 *)(p + 0x668)), SearchSession_ToAbilityGrade(p, *(s32 *)(p + 0x66c)));
-    if (*(s32 *)(p + 0x670) != -1) PlayerSearch_SetRunSpeedRange(p + 0xaf8, SearchSession_ToAbilityGrade(p, *(s32 *)(p + 0x670)), SearchSession_ToAbilityGrade(p, *(s32 *)(p + 0x674)));
-    if (*(s32 *)(p + 0x678) != -1) PlayerSearch_SetArmStrengthRange(p + 0xaf8, SearchSession_ToAbilityGrade(p, *(s32 *)(p + 0x678)), SearchSession_ToAbilityGrade(p, *(s32 *)(p + 0x67c)));
-    if (*(s32 *)(p + 0x680) != -1) PlayerSearch_SetFieldingRange(p + 0xaf8, SearchSession_ToAbilityGrade(p, *(s32 *)(p + 0x680)), SearchSession_ToAbilityGrade(p, *(s32 *)(p + 0x684)));
-    if (*(s32 *)(p + 0x688) != -1) PlayerSearch_SetErrorResistanceRange(p + 0xaf8, SearchSession_ToAbilityGrade(p, *(s32 *)(p + 0x688)), SearchSession_ToAbilityGrade(p, *(s32 *)(p + 0x68c)));
-    if (*(s32 *)(p + 0x618) != -1) PlayerSearch_SetThrowingHandFilter(p + 0xaf8, (u8)*(s32 *)(p + 0x618));
-    if (*(s32 *)(p + 0x620) != -1) PlayerSearch_SetPitchSpeedRange(p + 0xaf8, *(s32 *)(p + 0x620), *(s32 *)(p + 0x624));
-    if (*(s32 *)(p + 0x628) != -1) PlayerSearch_SetControlRange(p + 0xaf8, SearchSession_ToAbilityGrade(p, *(s32 *)(p + 0x628)), SearchSession_ToAbilityGrade(p, *(s32 *)(p + 0x62c)));
-    if (*(s32 *)(p + 0x630) != -1) PlayerSearch_SetStaminaRange(p + 0xaf8, SearchSession_ToAbilityGrade(p, *(s32 *)(p + 0x630)), SearchSession_ToAbilityGrade(p, *(s32 *)(p + 0x634)));
-    if (*(s32 *)(p + 0x638) != -1) PlayerSearch_SetPitchFilter(p + 0xaf8, a.c[*(s32 *)(p + 0x638)]);
-    if (*(s32 *)(p + 0x640) != -1) PlayerSearch_SetSecondPitchFilter(p + 0xaf8, a.c[*(s32 *)(p + 0x640)]);
-    if (*(s32 *)(p + 0x648) != -1) PlayerSearch_AddPitcherTypeFilter(p + 0xaf8, *(s32 *)(p + 0x648));
-    if (*(s32 *)(p + 0x690) != -1) {
+    if (((SearchSession *)p)->unk5E0 != -1) fn_1_588D0C(((SearchSession *)p)->objAF8, b.v[((SearchSession *)p)->unk5E0]);
+    if (((SearchSession *)p)->unk5E8 != -1) PlayerSearch_SetPositionFilter(((SearchSession *)p)->objAF8, ((SearchSession *)p)->unk5E8);
+    else if (((SearchSession *)p)->unkAF4 == 5) PlayerSearch_SetPositionFilter(((SearchSession *)p)->objAF8, 0);
+    else if (((SearchSession *)p)->unkAF4 == 6) PlayerSearch_SetPositionFilter(((SearchSession *)p)->objAF8, 0xb);
+    if (((SearchSession *)p)->unk5F0 != -1) PlayerList_FilterByAge(((SearchSession *)p)->objAF8, ((SearchSession *)p)->unk5F0, ((SearchSession *)p)->unk5F4);
+    if (((SearchSession *)p)->unk5F8 != -1) PlayerSearch_SetRookieFilter(((SearchSession *)p)->objAF8, ((SearchSession *)p)->unk5F8);
+    if (((SearchSession *)p)->unk600 != -1) PlayerSearch_SetSalaryRange(((SearchSession *)p)->objAF8, ((SearchSession *)p)->unk600, ((SearchSession *)p)->unk604);
+    if (((SearchSession *)p)->unk608 != -1) PlayerSearch_SetContractYearsRange(((SearchSession *)p)->objAF8, ((SearchSession *)p)->unk608, ((SearchSession *)p)->unk60C);
+    if (((SearchSession *)p)->unk610 != -1) PlayerSearch_SetYearsWithTeamRange(((SearchSession *)p)->objAF8, ((SearchSession *)p)->unk610, ((SearchSession *)p)->unk614);
+    if (((SearchSession *)p)->unk650 != -1) PlayerSearch_SetBattingSideFilter(((SearchSession *)p)->objAF8, (u8)((SearchSession *)p)->unk650);
+    if (((SearchSession *)p)->unk658 != -1) PlayerSearch_SetTrajectoryRange(((SearchSession *)p)->objAF8, ((SearchSession *)p)->unk658 - 1, ((SearchSession *)p)->unk65C - 1);
+    if (((SearchSession *)p)->unk660 != -1) PlayerSearch_SetContactRange(((SearchSession *)p)->objAF8, SearchSession_ToAbilityGrade(p, ((SearchSession *)p)->unk660), SearchSession_ToAbilityGrade(p, ((SearchSession *)p)->unk664));
+    if (((SearchSession *)p)->unk668 != -1) PlayerSearch_SetPowerRange(((SearchSession *)p)->objAF8, SearchSession_ToAbilityGrade(p, ((SearchSession *)p)->unk668), SearchSession_ToAbilityGrade(p, ((SearchSession *)p)->unk66C));
+    if (((SearchSession *)p)->unk670 != -1) PlayerSearch_SetRunSpeedRange(((SearchSession *)p)->objAF8, SearchSession_ToAbilityGrade(p, ((SearchSession *)p)->unk670), SearchSession_ToAbilityGrade(p, ((SearchSession *)p)->unk674));
+    if (((SearchSession *)p)->unk678 != -1) PlayerSearch_SetArmStrengthRange(((SearchSession *)p)->objAF8, SearchSession_ToAbilityGrade(p, ((SearchSession *)p)->unk678), SearchSession_ToAbilityGrade(p, ((SearchSession *)p)->unk67C));
+    if (((SearchSession *)p)->unk680 != -1) PlayerSearch_SetFieldingRange(((SearchSession *)p)->objAF8, SearchSession_ToAbilityGrade(p, ((SearchSession *)p)->unk680), SearchSession_ToAbilityGrade(p, ((SearchSession *)p)->unk684));
+    if (((SearchSession *)p)->unk688 != -1) PlayerSearch_SetErrorResistanceRange(((SearchSession *)p)->objAF8, SearchSession_ToAbilityGrade(p, ((SearchSession *)p)->unk688), SearchSession_ToAbilityGrade(p, ((SearchSession *)p)->unk68C));
+    if (((SearchSession *)p)->unk618 != -1) PlayerSearch_SetThrowingHandFilter(((SearchSession *)p)->objAF8, (u8)((SearchSession *)p)->unk618);
+    if (((SearchSession *)p)->unk620 != -1) PlayerSearch_SetPitchSpeedRange(((SearchSession *)p)->objAF8, ((SearchSession *)p)->unk620, ((SearchSession *)p)->unk624);
+    if (((SearchSession *)p)->unk628 != -1) PlayerSearch_SetControlRange(((SearchSession *)p)->objAF8, SearchSession_ToAbilityGrade(p, ((SearchSession *)p)->unk628), SearchSession_ToAbilityGrade(p, ((SearchSession *)p)->unk62C));
+    if (((SearchSession *)p)->unk630 != -1) PlayerSearch_SetStaminaRange(((SearchSession *)p)->objAF8, SearchSession_ToAbilityGrade(p, ((SearchSession *)p)->unk630), SearchSession_ToAbilityGrade(p, ((SearchSession *)p)->unk634));
+    if (((SearchSession *)p)->unk638 != -1) PlayerSearch_SetPitchFilter(((SearchSession *)p)->objAF8, a.c[((SearchSession *)p)->unk638]);
+    if (((SearchSession *)p)->unk640 != -1) PlayerSearch_SetSecondPitchFilter(((SearchSession *)p)->objAF8, a.c[((SearchSession *)p)->unk640]);
+    if (((SearchSession *)p)->unk648 != -1) PlayerSearch_AddPitcherTypeFilter(((SearchSession *)p)->objAF8, ((SearchSession *)p)->unk648);
+    if (((SearchSession *)p)->unk690 != -1) {
         for (i = 0; i < 5; i++) {
             for (j = 0; j < 25; j++) {
                 E5A3694 *e = (E5A3694 *)(p + 4 + i * 0x12c) + j;
@@ -1468,12 +1575,12 @@ s32 SearchSession_ApplyCriteria(void *p_) {
             }
         }
     }
-    if (*(s32 *)(p + 0x698) != -1) {
-        PlayerSearch_SetFirstNameFilter(p + 0xaf8, p + 0x6b8);
-        PlayerSearch_SetLastNameFilter(p + 0xaf8, p + 0x6d4);
-        PlayerSearch_SetSavedNameFilter(p + 0xaf8, p + 0x6f0);
+    if (((SearchSession *)p)->unk698 != -1) {
+        PlayerSearch_SetFirstNameFilter(((SearchSession *)p)->objAF8, ((SearchSession *)p)->obj6B8);
+        PlayerSearch_SetLastNameFilter(p + 0xaf8, ((SearchSession *)p)->obj6D4);
+        PlayerSearch_SetSavedNameFilter(p + 0xaf8, ((SearchSession *)p)->obj6F0);
     }
-    ((S5A3694 *)p)->n = ((C5A3694 *)(p + 0xaf8))->m0();
+    ((S5A3694 *)p)->n = ((C5A3694 *)(((SearchSession *)p)->objAF8))->m0();
     if (((S5A3694 *)p)->n <= 99) {
         for (i = 0; i < ((S5A3694 *)p)->n; i++) {
             ((S5A3694 *)p)->x708[i] = PlayerSearch_GetResultId(p + 0xaf8, i);
@@ -1494,10 +1601,10 @@ void SearchSession_SortResults(u8 *arg0, int column, int descending) {
     u8 *p;
     int i;
     Tbl20 t = sortColumns5A3C8C;
-    PlayerList_SortByKey(arg0 + 0xAF8, t.v[column], descending);
+    PlayerList_SortByKey(((SearchSession *)arg0)->objAF8, t.v[column], descending);
     p = arg0;
-    for (i = 0; i < *(int *)(arg0 + 0x704); i++) {
-        *(s16 *)(p + 0x708) = PlayerRanking_GetPlayer(arg0 + 0xAF8, i);
+    for (i = 0; i < ((int)((SearchSession *)arg0)->unk704); i++) {
+        ((SearchSession *)p)->unk708 = PlayerRanking_GetPlayer(arg0 + 0xAF8, i);
         p += 2;
     }
 }
@@ -1505,12 +1612,12 @@ void SearchSession_SortResults(u8 *arg0, int column, int descending) {
 
 int SearchSession_GetResultsScene(u8 *arg0) {
     Tbl7 t = { { 300, 300, 300, 300, 300, 94, 93 } };
-    return t.v[*(int *)(arg0 + 0xAF4)];
+    return t.v[((int)((SearchSession *)arg0)->unkAF4)];
 }
 
 int SearchSession_GetReturnScene(u8 *arg0) {
     Tbl7 t = { { 417, 280, 236, 283, 201, 417, 417 } };
-    return t.v[*(int *)(arg0 + 0xAF4)];
+    return t.v[((int)((SearchSession *)arg0)->unkAF4)];
 }
 
 int SearchSession_ToAbilityGrade(void *arg0, int arg1) {

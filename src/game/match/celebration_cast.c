@@ -412,14 +412,25 @@ void Pennant_Build(void * self_, void * arg1) {
 }
 #pragma inline_depth(smart)
 
+typedef struct CelebrationCast {
+    /* 0000 */ u8 pad0[0xC];
+    /* 000C */ void *unkC;
+    /* 0010 */ u8 pad10[0x2C];
+    /* 003C */ s32 unk3C;
+    /* 0040 */ s32 unk40;
+    /* 0044 */ u8 unk44;
+    /* 0045 */ u8 pad45[0x3];
+    /* 0048 */ u8 *unk48;
+    /* 004C */ s32 unk4C;
+} CelebrationCast;
 #pragma cplusplus on
 /* Empties the group of actors of the celebration. */
 extern "C" void CelebrationCast_Init(O75460C *arg0) {
     s32 i;
-    *(s32 *)((u8 *)arg0 + 0x40) = -1;
+    ((CelebrationCast *)arg0)->unk40 = -1;
     arg0->flag38 = 0;
-    *(s32 *)((u8 *)arg0 + 0x3C) = 0;
-    *(s32 *)((u8 *)arg0 + 0x48) = 0;
+    ((CelebrationCast *)arg0)->unk3C = 0;
+    *(s32 *)((u8 *)&((CelebrationCast *)arg0)->unk48) = 0;
     for (i = 0; i < 14; i++) {
         arg0->objs[i] = 0;
     }
@@ -459,7 +470,7 @@ extern "C" void CelebrationCast_Free(void *arg0) {
 
 /* Tells the actors of the celebration which team they belong to. */
 void CelebrationCast_SetTeam(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x3C) = arg1;
+    ((CelebrationCast *)arg0)->unk3C = arg1;
 }
 
 #pragma cplusplus on
@@ -503,8 +514,8 @@ extern "C" s32 CelebrationCast_Update(void *a0) {
                 flag = 0;
             }
             (*(VObj7546B4 **)p)->vf5C(0);
-            if (*(u8 **)(arg0 + 0x48) != 0 && (e = *(u8 **)(*(u8 **)(arg0 + 0x48) + off)) != 0) {
-                v = (s8)e[*(s32 *)(arg0 + 0x4C)];
+            if (((CelebrationCast *)arg0)->unk48 != 0 && (e = *(u8 **)(((CelebrationCast *)arg0)->unk48 + off)) != 0) {
+                v = (s8)e[((CelebrationCast *)arg0)->unk4C];
                 if (v >= 0) {
                     if (v >= 14) {
                         v = 0;
@@ -518,7 +529,7 @@ extern "C" s32 CelebrationCast_Update(void *a0) {
         off += 4;
     }
     if (any != 0) {
-        *(s32 *)(arg0 + 0x4C) += 1;
+        ((CelebrationCast *)arg0)->unk4C += 1;
     }
     return flag;
 }
@@ -684,15 +695,15 @@ extern "C" void CelebrationCast_AssignParts(void *arg0, void *arg1, s32 count, s
 extern "C" void CelebrationCast_StartUnusedFirstShot(u8 *arg0) {
     s32 i;
     s32 off;
-    *(void **)(arg0 + 0x48) = FileData_GetAddress(FILE_victorydemo, 0x400E1B64);
+    *(void **)((u8 *)&((CelebrationCast *)arg0)->unk48) = FileData_GetAddress(FILE_victorydemo, 0x400E1B64);
     i = 0;
     off = 0;
     for (; i < 14; i++, off += 4) {
-        if (*(s32 *)(*(u8 **)(arg0 + 0x48) + off) != 0) {
-            *(s32 *)(*(u8 **)(arg0 + 0x48) + off) = (s32)FileData_GetAddress(FILE_victorydemo, *(s32 *)(*(u8 **)(arg0 + 0x48) + off));
+        if (*(s32 *)(((CelebrationCast *)arg0)->unk48 + off) != 0) {
+            *(s32 *)(((CelebrationCast *)arg0)->unk48 + off) = (s32)FileData_GetAddress(FILE_victorydemo, *(s32 *)(((CelebrationCast *)arg0)->unk48 + off));
         }
     }
-    *(s32 *)(arg0 + 0x4C) = 0;
+    ((CelebrationCast *)arg0)->unk4C = 0;
     CelebrationCast_AssignParts(arg0, lbl_1_data_1686F8, 3, 1);
 }
 
@@ -700,15 +711,15 @@ extern "C" void CelebrationCast_StartUnusedFirstShot(u8 *arg0) {
 extern "C" void CelebrationCast_StartUnusedSecondShot(u8 *arg0) {
     s32 i;
     s32 off;
-    *(void **)(arg0 + 0x48) = FileData_GetAddress(FILE_victorydemo, 0x400E1FB0);
+    *(void **)((u8 *)&((CelebrationCast *)arg0)->unk48) = FileData_GetAddress(FILE_victorydemo, 0x400E1FB0);
     i = 0;
     off = 0;
     for (; i < 14; i++, off += 4) {
-        if (*(s32 *)(*(u8 **)(arg0 + 0x48) + off) != 0) {
-            *(s32 *)(*(u8 **)(arg0 + 0x48) + off) = (s32)FileData_GetAddress(FILE_victorydemo, *(s32 *)(*(u8 **)(arg0 + 0x48) + off));
+        if (*(s32 *)(((CelebrationCast *)arg0)->unk48 + off) != 0) {
+            *(s32 *)(((CelebrationCast *)arg0)->unk48 + off) = (s32)FileData_GetAddress(FILE_victorydemo, *(s32 *)(((CelebrationCast *)arg0)->unk48 + off));
         }
     }
-    *(s32 *)(arg0 + 0x4C) = 0;
+    ((CelebrationCast *)arg0)->unk4C = 0;
     CelebrationCast_AssignParts(arg0, lbl_1_data_168710, 10, 1);
 }
 
@@ -716,17 +727,17 @@ extern "C" void CelebrationCast_StartUnusedSecondShot(u8 *arg0) {
 extern "C" void CelebrationCast_StartUnusedThirdShot(u8 *arg0) {
     s32 i;
     s32 off;
-    *(void **)(arg0 + 0x48) = FileData_GetAddress(FILE_victorydemo, 0x400E2150);
+    *(void **)((u8 *)&((CelebrationCast *)arg0)->unk48) = FileData_GetAddress(FILE_victorydemo, 0x400E2150);
     i = 0;
     off = 0;
     for (; i < 14; i++, off += 4) {
-        if (*(s32 *)(*(u8 **)(arg0 + 0x48) + off) != 0) {
-            *(s32 *)(*(u8 **)(arg0 + 0x48) + off) = (s32)FileData_GetAddress(FILE_victorydemo, *(s32 *)(*(u8 **)(arg0 + 0x48) + off));
+        if (*(s32 *)(((CelebrationCast *)arg0)->unk48 + off) != 0) {
+            *(s32 *)(((CelebrationCast *)arg0)->unk48 + off) = (s32)FileData_GetAddress(FILE_victorydemo, *(s32 *)(((CelebrationCast *)arg0)->unk48 + off));
         }
     }
-    *(s32 *)(arg0 + 0x4C) = 0;
+    ((CelebrationCast *)arg0)->unk4C = 0;
     CelebrationCast_AssignParts(arg0, lbl_1_data_168760, 4, 1);
-    CelebrationActor_HideShadow(*(void **)(arg0 + 0xC));
+    CelebrationActor_HideShadow(((CelebrationCast *)arg0)->unkC);
 }
 
 extern u8 lbl_1_data_168780[56];
@@ -734,15 +745,15 @@ extern u8 lbl_1_data_168780[56];
 extern "C" void CelebrationCast_StartFirstShot(u8 *arg0) {
     s32 i;
     s32 off;
-    *(void **)(arg0 + 0x48) = FileData_GetAddress(FILE_victorydemo, 0x400E2478);
+    *(void **)((u8 *)&((CelebrationCast *)arg0)->unk48) = FileData_GetAddress(FILE_victorydemo, 0x400E2478);
     i = 0;
     off = 0;
     for (; i < 14; i++, off += 4) {
-        if (*(s32 *)(*(u8 **)(arg0 + 0x48) + off) != 0) {
-            *(s32 *)(*(u8 **)(arg0 + 0x48) + off) = (s32)FileData_GetAddress(FILE_victorydemo, *(s32 *)(*(u8 **)(arg0 + 0x48) + off));
+        if (*(s32 *)(((CelebrationCast *)arg0)->unk48 + off) != 0) {
+            *(s32 *)(((CelebrationCast *)arg0)->unk48 + off) = (s32)FileData_GetAddress(FILE_victorydemo, *(s32 *)(((CelebrationCast *)arg0)->unk48 + off));
         }
     }
-    *(s32 *)(arg0 + 0x4C) = 0;
+    ((CelebrationCast *)arg0)->unk4C = 0;
     CelebrationCast_AssignParts(arg0, lbl_1_data_168780, 7, 0);
 }
 
@@ -750,15 +761,15 @@ extern "C" void CelebrationCast_StartFirstShot(u8 *arg0) {
 extern "C" void CelebrationCast_StartSecondShot(u8 *arg0) {
     s32 i;
     s32 off;
-    *(void **)(arg0 + 0x48) = FileData_GetAddress(FILE_victorydemo, 0x400E28D0);
+    *(void **)((u8 *)&((CelebrationCast *)arg0)->unk48) = FileData_GetAddress(FILE_victorydemo, 0x400E28D0);
     i = 0;
     off = 0;
     for (; i < 14; i++, off += 4) {
-        if (*(s32 *)(*(u8 **)(arg0 + 0x48) + off) != 0) {
-            *(s32 *)(*(u8 **)(arg0 + 0x48) + off) = (s32)FileData_GetAddress(FILE_victorydemo, *(s32 *)(*(u8 **)(arg0 + 0x48) + off));
+        if (*(s32 *)(((CelebrationCast *)arg0)->unk48 + off) != 0) {
+            *(s32 *)(((CelebrationCast *)arg0)->unk48 + off) = (s32)FileData_GetAddress(FILE_victorydemo, *(s32 *)(((CelebrationCast *)arg0)->unk48 + off));
         }
     }
-    *(s32 *)(arg0 + 0x4C) = 0;
+    ((CelebrationCast *)arg0)->unk4C = 0;
     CelebrationCast_AssignParts(arg0, lbl_1_data_1687B8, 10, 0);
 }
 
@@ -766,15 +777,15 @@ extern "C" void CelebrationCast_StartSecondShot(u8 *arg0) {
 extern "C" void CelebrationCast_StartThirdShot(u8 *arg0) {
     s32 i;
     s32 off;
-    *(void **)(arg0 + 0x48) = FileData_GetAddress(FILE_victorydemo, 0x400E2AF4);
+    *(void **)((u8 *)&((CelebrationCast *)arg0)->unk48) = FileData_GetAddress(FILE_victorydemo, 0x400E2AF4);
     i = 0;
     off = 0;
     for (; i < 14; i++, off += 4) {
-        if (*(s32 *)(*(u8 **)(arg0 + 0x48) + off) != 0) {
-            *(s32 *)(*(u8 **)(arg0 + 0x48) + off) = (s32)FileData_GetAddress(FILE_victorydemo, *(s32 *)(*(u8 **)(arg0 + 0x48) + off));
+        if (*(s32 *)(((CelebrationCast *)arg0)->unk48 + off) != 0) {
+            *(s32 *)(((CelebrationCast *)arg0)->unk48 + off) = (s32)FileData_GetAddress(FILE_victorydemo, *(s32 *)(((CelebrationCast *)arg0)->unk48 + off));
         }
     }
-    *(s32 *)(arg0 + 0x4C) = 0;
+    ((CelebrationCast *)arg0)->unk4C = 0;
     CelebrationCast_AssignParts(arg0, lbl_1_data_168808, 9, 0);
 }
 
@@ -784,15 +795,15 @@ extern "C" void CelebrationCast_StartThirdShot(u8 *arg0) {
 void CelebrationCast_StartGroupShot(u8 *arg0) {
     s32 i;
     s32 off;
-    *(void **)(arg0 + 0x48) = FileData_GetAddress(FILE_victorydemo, 0x400E36B0);
+    *(void **)((u8 *)&((CelebrationCast *)arg0)->unk48) = FileData_GetAddress(FILE_victorydemo, 0x400E36B0);
     i = 0;
     off = 0;
     for (; i < 14; i++, off += 4) {
-        if (*(s32 *)(*(u8 **)(arg0 + 0x48) + off) != 0) {
-            *(s32 *)(*(u8 **)(arg0 + 0x48) + off) = (s32)FileData_GetAddress(FILE_victorydemo, *(s32 *)(*(u8 **)(arg0 + 0x48) + off));
+        if (*(s32 *)(((CelebrationCast *)arg0)->unk48 + off) != 0) {
+            *(s32 *)(((CelebrationCast *)arg0)->unk48 + off) = (s32)FileData_GetAddress(FILE_victorydemo, *(s32 *)(((CelebrationCast *)arg0)->unk48 + off));
         }
     }
-    *(s32 *)(arg0 + 0x4C) = 0;
+    ((CelebrationCast *)arg0)->unk4C = 0;
     CelebrationCast_AssignParts(arg0, lbl_1_data_168850, 0xF, 0);
 }
 
@@ -800,16 +811,16 @@ void CelebrationCast_StartGroupShot(u8 *arg0) {
 void CelebrationCast_StartPennantShot(u8 *arg0) {
     s32 i;
     s32 off;
-    *(void **)(arg0 + 0x48) = FileData_GetAddress(FILE_victorydemo, 0x400E3734);
+    *(void **)((u8 *)&((CelebrationCast *)arg0)->unk48) = FileData_GetAddress(FILE_victorydemo, 0x400E3734);
     i = 0;
     off = 0;
     for (; i < 14; i++, off += 4) {
-        if (*(s32 *)(*(u8 **)(arg0 + 0x48) + off) != 0) {
-            *(s32 *)(*(u8 **)(arg0 + 0x48) + off) = (s32)FileData_GetAddress(FILE_victorydemo, *(s32 *)(*(u8 **)(arg0 + 0x48) + off));
+        if (*(s32 *)(((CelebrationCast *)arg0)->unk48 + off) != 0) {
+            *(s32 *)(((CelebrationCast *)arg0)->unk48 + off) = (s32)FileData_GetAddress(FILE_victorydemo, *(s32 *)(((CelebrationCast *)arg0)->unk48 + off));
         }
     }
-    *(s32 *)(arg0 + 0x4C) = 0;
-    if (*(u8 *)(arg0 + 0x44) != 0) {
+    ((CelebrationCast *)arg0)->unk4C = 0;
+    if (((CelebrationCast *)arg0)->unk44 != 0) {
         CelebrationCast_AssignParts(arg0, lbl_1_data_1688C8, 0xD, 0);
     } else {
         CelebrationCast_AssignParts(arg0, lbl_1_data_168930, 0xD, 0);

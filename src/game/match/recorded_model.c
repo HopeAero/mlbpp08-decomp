@@ -1106,6 +1106,15 @@ void Vec_AddSelf(void *, void *);
 #pragma fp_contract on
 #pragma function_align reset
 
+typedef struct RecordedModel {
+    /* 0000 */ u8 pad0[0x12];
+    /* 0012 */ u8 unk12;
+    /* 0013 */ u8 pad13[0x31];
+    /* 0044 */ s32 unk44;
+    /* 0048 */ u8 pad48[0x4];
+    /* 004C */ s32 unk4C;
+    /* 0050 */ s32 unk50;
+} RecordedModel;
 void RecordedModel_Create(f32 *arg0) {
     *(s32 *)arg0 = 0;
     arg0[6] = 0.0f; arg0[5] = 0.0f; arg0[4] = 0.0f; arg0[7] = 1.0f;
@@ -1134,9 +1143,9 @@ extern "C" void *RecordedModel_Destroy(void *arg0, s32 arg1) {
 #pragma cplusplus reset
 
 s32 RecordedModel_Start(u8 *arg0, s32 arg1) {
-    if (arg1 >= 0 && arg1 < *(s32 *)(arg0 + 0x44)) {
-        *(s32 *)(arg0 + 0x4C) = arg1;
-        *(s32 *)(arg0 + 0x50) = 0;
+    if (arg1 >= 0 && arg1 < ((RecordedModel *)arg0)->unk44) {
+        ((RecordedModel *)arg0)->unk4C = arg1;
+        ((RecordedModel *)arg0)->unk50 = 0;
         RecordedModel_SetFrame(arg0, arg1, 0);
         return 1;
     }
@@ -1144,9 +1153,9 @@ s32 RecordedModel_Start(u8 *arg0, s32 arg1) {
 }
 
 s32 RecordedModel_Advance(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x50) += 1;
-    if (RecordedModel_SetFrame(arg0, M2C_FIELD(arg0, s32 *, 0x4C), M2C_FIELD(arg0, s32 *, 0x50)) == 0) {
-        M2C_FIELD(arg0, s32 *, 0x50) -= 1;
+    ((RecordedModel *)arg0)->unk50 += 1;
+    if (RecordedModel_SetFrame(arg0, ((RecordedModel *)arg0)->unk4C, ((RecordedModel *)arg0)->unk50) == 0) {
+        ((RecordedModel *)arg0)->unk50 -= 1;
         return 0;
     }
     return 1;

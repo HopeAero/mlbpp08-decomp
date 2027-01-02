@@ -28,7 +28,8 @@
 typedef struct SeasonMatchPointsMenu {
     u8 pad0[0x2B98];
     /* 2B98 */ void *matchBonusList;
-    u8 pad2B9C[0x14];
+    /* 2B9C */ u8 pad2B9C[0x10];
+    /* 2BAC */ u8 obj2BAC[0x4];
     /* 2BB0 */ s32 unk2BB0;
     u8 pad2BB4[0xC];
 } SeasonMatchPointsMenu;
@@ -634,15 +635,15 @@ void *SeasonMatchPointsMenu_Create(void *arg0) {
     SeasonTabbedReportMenu_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_15A3B0);
     *(struct Rod12 *)((u8 *)arg0 + 0x2BA0) = *(struct Rod12 *)((u32 *)lbl_1_data_15A398);
-    PointsTotalHolder_Init((int *)((u8 *)arg0 + 0x2BAC), 0);
-    *(u32 *)((u8 *)arg0 + 0x2BB0) = 0;
+    PointsTotalHolder_Init((int *)(((SeasonMatchPointsMenu *)arg0)->obj2BAC), 0);
+    *(u32 *)((u8 *)&((SeasonMatchPointsMenu *)arg0)->unk2BB0) = 0;
     return arg0;
 }
 
 #pragma dont_inline on
 void *SeasonMatchPointsMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        PointsTotalHolder_Destroy((u8 *)arg0 + 0x2BAC, -1);
+        PointsTotalHolder_Destroy(((SeasonMatchPointsMenu *)arg0)->obj2BAC, -1);
         SeasonTabbedReportMenu_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -674,7 +675,7 @@ void SeasonMatchPointsMenu_RequestFiles(void *arg0) {
 
 void SeasonMatchPointsMenu_Build(u8 *arg0) {
     Screen_GetLayer(arg0, 0xC);
-    PointsTotalHolder_Set(arg0 + 0x2BAC, MatchBonusTotal_New());
+    PointsTotalHolder_Set(((SeasonMatchPointsMenu *)arg0)->obj2BAC, MatchBonusTotal_New());
     SeasonTabbedReportMenu_Build(arg0);
 }
 
@@ -722,7 +723,7 @@ void fn_1_65EFE8(void) {
 
 void SeasonMatchPointsMenu_BuildReportList(u8 *arg0) {
     void *p = (void *)Screen_GetLayer(arg0, 0xC);
-    *(s32 *)(arg0 + 0x2B98) = MatchBonusList_New(arg0, fn_1_CC724(arg0), (s32)p, 1);
+    *(s32 *)((u8 *)&((SeasonMatchPointsMenu *)arg0)->matchBonusList) = MatchBonusList_New(arg0, fn_1_CC724(arg0), (s32)p, 1);
 }
 
 void SeasonMatchPointsMenu_HandleHeaderButtons(SeasonMatchPointsMenu *self) {
@@ -739,7 +740,7 @@ extern void MatchBonusTotal_SetAmount(void *, s32);
 void SeasonMatchPointsMenu_FillMatchBonusRows(u8 *arg0) {
     SeasonMatchPointsMenu_AddLevelRows(arg0);
     SeasonMatchPointsMenu_AddEventRows(arg0);
-    MatchBonusTotal_SetAmount(PointsTotalHolder_Access(arg0 + 0x2BAC), *(s32 *)(arg0 + 0x2BB0));
+    MatchBonusTotal_SetAmount(PointsTotalHolder_Access(((SeasonMatchPointsMenu *)arg0)->obj2BAC), ((SeasonMatchPointsMenu *)arg0)->unk2BB0);
 }
 struct P65F0EC { u8 b0; u8 pad[3]; s32 x4; s32 x8; s32 xC; s32 x10; s32 x14; s32 x18; };
 extern void *MatchBonusRow_New(void *, int);
@@ -809,13 +810,13 @@ void SeasonMatchPointsMenu_AddEventRows(void *arg0) {
         item = SeasonTabbedReportMenu_GetNextRowLayer(arg0);
         entry = SeasonMatchBonusManager_GetEventBonusResult(team, i);
         if (*entry != 0) {
-            *(s32 *)(base + 0x2BB0) += *(s32 *)(entry + 4);
+            ((SeasonMatchPointsMenu *)base)->unk2BB0 += *(s32 *)(entry + 4);
             row = MatchBonusRow_New(item, 2);
             Pane_SetRoot(row, 0);
             SeasonMatchBonusManager_CopyEventBonusText((void *)SeasonMatchBonusManager_Get(), i, text, 100);
             MatchBonusRow_SetText(row, text);
             MatchBonusRow_SetAmount(row, *(s32 *)(entry + 4));
-            MatchBonusList_AddRow(*(void **)(base + 0x2B98), row);
+            MatchBonusList_AddRow(((SeasonMatchPointsMenu *)base)->matchBonusList, row);
         }
     }
 }

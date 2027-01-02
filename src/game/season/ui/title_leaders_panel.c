@@ -147,10 +147,14 @@ extern void *PlayerRowHolder_Get(void *);
 
 #pragma cplusplus on
 
+typedef struct MonthlyAwardPanel {
+    /* 0000 */ u8 pad0[0x1A4];
+    /* 01A4 */ u8 obj1A4[0x4];
+} MonthlyAwardPanel;
 extern "C" void *MonthlyAwardPanel_Destroy(S5E9A90 *arg0, int arg1) {
     if (arg0 != 0) {
         Obj5E85Del *o;
-        __destroy_arr((u8 *)arg0 + 0x1A4, MonthlyAwardDisplayHolder_Destroy, 4, 4);
+        __destroy_arr(((MonthlyAwardPanel *)arg0)->obj1A4, MonthlyAwardDisplayHolder_Destroy, 4, 4);
         if (&arg0->obj != 0 && (o = arg0->obj) != 0 && o != 0) {
             o->vf08(1);
         }
@@ -262,27 +266,36 @@ extern "C" void *MonthlyAwardDisplayHolder_Destroy(void *arg0, int arg1) {
 }
 #pragma cplusplus reset
 
+typedef struct TitleLeadersPanel {
+    /* 0000 */ u8 pad0[0x19C];
+    /* 019C */ u8 obj19C[0x30];
+    /* 01CC */ u8 obj1CC[0x30];
+    /* 01FC */ u8 obj1FC[0x4];
+    /* 0200 */ u8 obj200[0x10];
+    /* 0210 */ u8 obj210[0x40];
+    /* 0250 */ u8 obj250[0x4];
+} TitleLeadersPanel;
 void *TitleLeadersPanel_Create(void *arg0, int arg1, int arg2) {
     EventPanel_Create(arg0);
     *(void **)arg0 = ((unsigned char *)lbl_1_data_152D00);
-    __construct_array((u8 *)arg0 + 0x19C, PlayerRowHolder_InitNull, PlayerRowHolder_Destroy, 4, 0xC);
-    __construct_array((u8 *)arg0 + 0x1CC, NumberTextHolder_InitNull, NumberTextHolder_Destroy, 4, 0xC);
-    PanelHolder_Init((u8 *)arg0 + 0x1FC, 0);
-    __construct_array((u8 *)arg0 + 0x200, PanelHolder_InitNull, PanelHolder_Destroy, 4, 4);
-    __construct_array((u8 *)arg0 + 0x210, ComposedPictureHolder_InitNull, ComposedPictureHolder_Destroy, 4, 4);
-    __construct_array((u8 *)arg0 + 0x250, Picture_Create, Picture_Destroy, 0x100, 4);
+    __construct_array(((TitleLeadersPanel *)arg0)->obj19C, PlayerRowHolder_InitNull, PlayerRowHolder_Destroy, 4, 0xC);
+    __construct_array(((TitleLeadersPanel *)arg0)->obj1CC, NumberTextHolder_InitNull, NumberTextHolder_Destroy, 4, 0xC);
+    PanelHolder_Init(((TitleLeadersPanel *)arg0)->obj1FC, 0);
+    __construct_array(((TitleLeadersPanel *)arg0)->obj200, PanelHolder_InitNull, PanelHolder_Destroy, 4, 4);
+    __construct_array(((TitleLeadersPanel *)arg0)->obj210, ComposedPictureHolder_InitNull, ComposedPictureHolder_Destroy, 4, 4);
+    __construct_array(((TitleLeadersPanel *)arg0)->obj250, Picture_Create, Picture_Destroy, 0x100, 4);
     return arg0;
 }
 
 extern void EventPanel_Destroy();
 void *TitleLeadersPanel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        __destroy_arr((u8 *)arg0 + 0x250, Picture_Destroy, 0x100, 4);
-        __destroy_arr((u8 *)arg0 + 0x210, ComposedPictureHolder_Destroy, 4, 4);
-        __destroy_arr((u8 *)arg0 + 0x200, PanelHolder_Destroy, 4, 4);
-        PanelHolder_Destroy((u8 *)arg0 + 0x1FC, -1);
-        __destroy_arr((u8 *)arg0 + 0x1CC, NumberTextHolder_Destroy, 4, 0xC);
-        __destroy_arr((u8 *)arg0 + 0x19C, PlayerRowHolder_Destroy, 4, 0xC);
+        __destroy_arr(((TitleLeadersPanel *)arg0)->obj250, Picture_Destroy, 0x100, 4);
+        __destroy_arr(((TitleLeadersPanel *)arg0)->obj210, ComposedPictureHolder_Destroy, 4, 4);
+        __destroy_arr(((TitleLeadersPanel *)arg0)->obj200, PanelHolder_Destroy, 4, 4);
+        PanelHolder_Destroy(((TitleLeadersPanel *)arg0)->obj1FC, -1);
+        __destroy_arr(((TitleLeadersPanel *)arg0)->obj1CC, NumberTextHolder_Destroy, 4, 0xC);
+        __destroy_arr(((TitleLeadersPanel *)arg0)->obj19C, PlayerRowHolder_Destroy, 4, 0xC);
         EventPanel_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }

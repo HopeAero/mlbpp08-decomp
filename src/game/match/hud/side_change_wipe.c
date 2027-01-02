@@ -27,11 +27,58 @@
 
 /* Side Change Wipe: 0x1030 bytes. */
 typedef struct SideChangeWipe {
-    u8 pad0[0x1024];
+    /* 0000 */ u8 pad0[0x40];
+    /* 0040 */ u8 obj40[0x100];
+    /* 0140 */ u8 obj140[0x2C0];
+    /* 0400 */ u8 obj400[0x100];
+    /* 0500 */ u8 obj500[0xE0];
+    /* 05E0 */ s32 unk5E0;
+    /* 05E4 */ u8 pad5E4[0xC];
+    /* 05F0 */ u8 obj5F0[0x100];
+    /* 06F0 */ s32 unk6F0;
+    /* 06F4 */ u8 pad6F4[0xC];
+    /* 0700 */ u8 obj700[0x100];
+    /* 0800 */ s32 unk800;
+    /* 0804 */ u8 pad804[0xC];
+    /* 0810 */ u8 obj810[0x100];
+    /* 0910 */ u8 obj910[0x1E0];
+    /* 0AF0 */ s32 unkAF0;
+    /* 0AF4 */ s32 unkAF4;
+    /* 0AF8 */ s32 unkAF8;
+    /* 0AFC */ s32 unkAFC;
+    /* 0B00 */ s32 unkB00;
+    /* 0B04 */ s32 unkB04;
+    /* 0B08 */ s32 unkB08;
+    /* 0B0C */ s32 unkB0C;
+    /* 0B10 */ u8 objB10[0x100];
+    /* 0C10 */ u8 objC10[0xF0];
+    /* 0D00 */ s32 unkD00;
+    /* 0D04 */ s32 unkD04;
+    /* 0D08 */ s32 unkD08;
+    /* 0D0C */ s32 unkD0C;
+    /* 0D10 */ u8 objD10[0xF0];
+    /* 0E00 */ s32 unkE00;
+    /* 0E04 */ s32 unkE04;
+    /* 0E08 */ s32 unkE08;
+    /* 0E0C */ u8 padE0C[0x4];
+    /* 0E10 */ u8 objE10[0xF0];
+    /* 0F00 */ s32 unkF00;
+    /* 0F04 */ u8 padF04[0xC];
+    /* 0F10 */ u8 objF10[0xF0];
+    /* 1000 */ s32 unk1000;
+    /* 1004 */ s32 unk1004;
+    /* 1008 */ s32 unk1008;
+    /* 100C */ s32 unk100C;
+    /* 1010 */ s32 unk1010;
+    /* 1014 */ s32 unk1014;
+    /* 1018 */ s32 unk1018;
+    /* 101C */ s32 unk101C;
+    /* 1020 */ s32 unk1020;
     /* 1024 */ f32 unk1024;
-    u8 pad1028[0x1];
+    /* 1028 */ u8 unk1028;
     /* 1029 */ u8 unk1029;
-    u8 pad102A[0x6];
+    /* 102A */ u8 pad102A[0x2];
+    /* 102C */ void *unk102C;
 } SideChangeWipe;
 
 extern void __construct_array(void *, void *, void *, s32, s32);
@@ -63,51 +110,51 @@ void *SideChangeWipe_Create(void *arg0, void *arg1) {
     UpdateTask_Create(arg0);
     p = (u8 *)arg0;
     *(void **)p = ((char *)lbl_1_data_10920);
-    Scene_Init(p + 0x40);
-    Camera_Create(p + 0x140);
-    Quad_Create(p + 0x400);
-    Pane_Create(p + 0x500);
-    *(s32 *)(p + 0x5E0) = 0;
-    Picture_Create(p + 0x5F0);
-    *(s32 *)(p + 0x6F0) = 0;
-    Picture_Create(p + 0x700);
-    *(s32 *)(p + 0x800) = 0;
-    Picture_Create(p + 0x810);
-    __construct_array(p + 0x910, Node3D_Init, Node3D_Destroy, 0xF0, 2);
-    Node3D_Init(p + 0xB10);
-    Node3D_Init(p + 0xC10);
-    Node3D_Init(p + 0xD10);
-    Node3D_Init(p + 0xE10);
-    Node3D_Init(p + 0xF10);
-    *(f32 *)(p + 0x1024) = 0.0f;
-    *(u8 *)(p + 0x1029) = 1;
-    *(void **)(p + 0x102C) = arg1;
-    *(u8 *)(p + 0x1028) = 0;
-    *(s32 *)(p + 0xAF0) = 0;
-    *(s32 *)(p + 0xB00) = 0;
-    *(s32 *)(p + 0xAF4) = 0;
-    *(s32 *)(p + 0xB04) = 0;
-    *(s32 *)(p + 0xAF8) = 0;
-    *(s32 *)(p + 0xB08) = 0;
-    *(s32 *)(p + 0xAFC) = 0;
-    *(s32 *)(p + 0xB0C) = 0;
-    *(s32 *)(p + 0xD00) = 0;
-    *(s32 *)(p + 0xD04) = 0;
-    *(s32 *)(p + 0xD08) = 0;
-    *(s32 *)(p + 0xD0C) = 0;
-    *(s32 *)(p + 0xE00) = 0;
-    *(s32 *)(p + 0xE04) = 0;
-    *(s32 *)(p + 0xE08) = 0;
-    *(s32 *)(p + 0x1000) = 0;
-    *(s32 *)(p + 0x1004) = 0;
-    *(s32 *)(p + 0x1008) = 0;
-    *(s32 *)(p + 0x100C) = 0;
-    *(s32 *)(p + 0x1010) = 0;
-    *(s32 *)(p + 0x1014) = 0;
-    *(s32 *)(p + 0x1018) = 0;
-    *(s32 *)(p + 0x101C) = 0;
-    *(s32 *)(p + 0x1020) = 0;
-    *(s32 *)(p + 0xF00) = 0;
+    Scene_Init(((SideChangeWipe *)p)->obj40);
+    Camera_Create(((SideChangeWipe *)p)->obj140);
+    Quad_Create(((SideChangeWipe *)p)->obj400);
+    Pane_Create(((SideChangeWipe *)p)->obj500);
+    ((SideChangeWipe *)p)->unk5E0 = 0;
+    Picture_Create(((SideChangeWipe *)p)->obj5F0);
+    ((SideChangeWipe *)p)->unk6F0 = 0;
+    Picture_Create(((SideChangeWipe *)p)->obj700);
+    ((SideChangeWipe *)p)->unk800 = 0;
+    Picture_Create(((SideChangeWipe *)p)->obj810);
+    __construct_array(((SideChangeWipe *)p)->obj910, Node3D_Init, Node3D_Destroy, 0xF0, 2);
+    Node3D_Init(((SideChangeWipe *)p)->objB10);
+    Node3D_Init(((SideChangeWipe *)p)->objC10);
+    Node3D_Init(((SideChangeWipe *)p)->objD10);
+    Node3D_Init(((SideChangeWipe *)p)->objE10);
+    Node3D_Init(((SideChangeWipe *)p)->objF10);
+    ((SideChangeWipe *)p)->unk1024 = 0.0f;
+    ((SideChangeWipe *)p)->unk1029 = 1;
+    ((SideChangeWipe *)p)->unk102C = arg1;
+    ((SideChangeWipe *)p)->unk1028 = 0;
+    ((SideChangeWipe *)p)->unkAF0 = 0;
+    ((SideChangeWipe *)p)->unkB00 = 0;
+    ((SideChangeWipe *)p)->unkAF4 = 0;
+    ((SideChangeWipe *)p)->unkB04 = 0;
+    ((SideChangeWipe *)p)->unkAF8 = 0;
+    ((SideChangeWipe *)p)->unkB08 = 0;
+    ((SideChangeWipe *)p)->unkAFC = 0;
+    ((SideChangeWipe *)p)->unkB0C = 0;
+    ((SideChangeWipe *)p)->unkD00 = 0;
+    ((SideChangeWipe *)p)->unkD04 = 0;
+    ((SideChangeWipe *)p)->unkD08 = 0;
+    ((SideChangeWipe *)p)->unkD0C = 0;
+    ((SideChangeWipe *)p)->unkE00 = 0;
+    ((SideChangeWipe *)p)->unkE04 = 0;
+    ((SideChangeWipe *)p)->unkE08 = 0;
+    ((SideChangeWipe *)p)->unk1000 = 0;
+    ((SideChangeWipe *)p)->unk1004 = 0;
+    ((SideChangeWipe *)p)->unk1008 = 0;
+    ((SideChangeWipe *)p)->unk100C = 0;
+    ((SideChangeWipe *)p)->unk1010 = 0;
+    ((SideChangeWipe *)p)->unk1014 = 0;
+    ((SideChangeWipe *)p)->unk1018 = 0;
+    ((SideChangeWipe *)p)->unk101C = 0;
+    ((SideChangeWipe *)p)->unk1020 = 0;
+    ((SideChangeWipe *)p)->unkF00 = 0;
     return arg0;
 }
 
@@ -129,21 +176,21 @@ extern "C" void *SideChangeWipe_Destroy(void *arg0, s32 arg1) {
     s32 l;
     u32 loff;
     if (arg0 != 0) {
-        obj = *(DtorBAD98 **)(self + 0x5E0);
+        obj = *(DtorBAD98 **)((u8 *)&((SideChangeWipe *)self)->unk5E0);
         *(void **)self = ((char *)lbl_1_data_10920);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x5E0) = 0;
+            *(void **)((u8 *)&((SideChangeWipe *)self)->unk5E0) = 0;
         }
-        obj = *(DtorBAD98 **)(self + 0x6F0);
+        obj = *(DtorBAD98 **)((u8 *)&((SideChangeWipe *)self)->unk6F0);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x6F0) = 0;
+            *(void **)((u8 *)&((SideChangeWipe *)self)->unk6F0) = 0;
         }
-        obj = *(DtorBAD98 **)(self + 0x800);
+        obj = *(DtorBAD98 **)((u8 *)&((SideChangeWipe *)self)->unk800);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0x800) = 0;
+            *(void **)((u8 *)&((SideChangeWipe *)self)->unk800) = 0;
         }
         for (i = 0, off = 0; i < 4; i++, off += 4) {
             u8 *slot = self + off;
@@ -187,24 +234,24 @@ extern "C" void *SideChangeWipe_Destroy(void *arg0, s32 arg1) {
                 *(DtorBAD98 **)(self + loff + 0x1000) = 0;
             }
         }
-        obj = *(DtorBAD98 **)(self + 0xF00);
+        obj = *(DtorBAD98 **)((u8 *)&((SideChangeWipe *)self)->unkF00);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)(self + 0xF00) = 0;
+            *(void **)((u8 *)&((SideChangeWipe *)self)->unkF00) = 0;
         }
-        ((void (*)(void *, s32))Node3D_Destroy)(self + 0xF10, -1);
-        ((void (*)(void *, s32))Node3D_Destroy)(self + 0xE10, -1);
-        ((void (*)(void *, s32))Node3D_Destroy)(self + 0xD10, -1);
-        ((void (*)(void *, s32))Node3D_Destroy)(self + 0xC10, -1);
-        ((void (*)(void *, s32))Node3D_Destroy)(self + 0xB10, -1);
-        __destroy_arr(self + 0x910, (void *)Node3D_Destroy, 0xF0, 2);
-        Picture_Destroy(self + 0x810, -1);
-        Picture_Destroy(self + 0x700, -1);
-        Picture_Destroy(self + 0x5F0, -1);
-        Pane_Destroy(self + 0x500, -1);
-        Quad_Destroy(self + 0x400, -1);
-        Camera_Destroy(self + 0x140, -1);
-        Scene_Destroy(self + 0x40, -1);
+        ((void (*)(void *, s32))Node3D_Destroy)(((SideChangeWipe *)self)->objF10, -1);
+        ((void (*)(void *, s32))Node3D_Destroy)(((SideChangeWipe *)self)->objE10, -1);
+        ((void (*)(void *, s32))Node3D_Destroy)(((SideChangeWipe *)self)->objD10, -1);
+        ((void (*)(void *, s32))Node3D_Destroy)(((SideChangeWipe *)self)->objC10, -1);
+        ((void (*)(void *, s32))Node3D_Destroy)(((SideChangeWipe *)self)->objB10, -1);
+        __destroy_arr(((SideChangeWipe *)self)->obj910, (void *)Node3D_Destroy, 0xF0, 2);
+        Picture_Destroy(((SideChangeWipe *)self)->obj810, -1);
+        Picture_Destroy(((SideChangeWipe *)self)->obj700, -1);
+        Picture_Destroy(((SideChangeWipe *)self)->obj5F0, -1);
+        Pane_Destroy(((SideChangeWipe *)self)->obj500, -1);
+        Quad_Destroy(((SideChangeWipe *)self)->obj400, -1);
+        Camera_Destroy(((SideChangeWipe *)self)->obj140, -1);
+        Scene_Destroy(((SideChangeWipe *)self)->obj40, -1);
         UpdateTask_Destroy(self, 0);
         if (arg1 > 0) Memory_Delete(self);
     }
@@ -749,7 +796,7 @@ struct VObjBCB9CCls {
 /* Starts the curtain of the change of sides. */
 extern "C" s32 SideChangeWipe_Start(SideChangeWipe *self) {
     if (self->unk1029 != 0) {
-        ((VObjBCB9CCls *)((u8 *)self + 0x140))->vf10(1);
+        ((VObjBCB9CCls *)(((SideChangeWipe *)self)->obj140))->vf10(1);
         self->unk1029 = 0;
         self->unk1024 = 0.0f;
         return 1;

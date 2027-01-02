@@ -1337,16 +1337,26 @@ extern "C" void *SeasonEndingDivisionPanel_New(void *arg0) {
     return p;
 }
 
+typedef struct SeasonEndingDivisionPanel {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ s32 unkDC;
+    /* 00E0 */ u8 objE0[0x4];
+    /* 00E4 */ u8 objE4[0x1C];
+    /* 0100 */ u8 obj100[0x1C];
+    /* 011C */ u8 obj11C[0x1C];
+    /* 0138 */ u8 obj138[0x54];
+    /* 018C */ u8 obj18C[0x4];
+} SeasonEndingDivisionPanel;
 void *SeasonEndingDivisionPanel_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = lbl_1_data_15D848;
-    *(s32 *)((u8 *)arg0 + 0xDC) = 0;
-    WindowHolder_Init((u8 *)arg0 + 0xE0, 0);
-    __construct_array((u8 *)arg0 + 0xE4, SeasonTeamCellHolder_InitNull, SeasonTeamCellHolder_Destroy, 4, 7);
-    __construct_array((u8 *)arg0 + 0x100, TeamNameHolder_InitNull, TeamNameHolder_Destroy, 4, 7);
-    __construct_array((u8 *)arg0 + 0x11C, fn_1_67BF14, PlaceNumberHolder_Destroy, 4, 7);
-    __construct_array((u8 *)arg0 + 0x138, NumberTextHolder_InitNull, NumberTextHolder_Destroy, 4, 0x15);
-    __construct_array((u8 *)arg0 + 0x18C, WindowHolder_InitNull, WindowHolder_Destroy, 4, 7);
+    ((SeasonEndingDivisionPanel *)arg0)->unkDC = 0;
+    WindowHolder_Init(((SeasonEndingDivisionPanel *)arg0)->objE0, 0);
+    __construct_array(((SeasonEndingDivisionPanel *)arg0)->objE4, SeasonTeamCellHolder_InitNull, SeasonTeamCellHolder_Destroy, 4, 7);
+    __construct_array(((SeasonEndingDivisionPanel *)arg0)->obj100, TeamNameHolder_InitNull, TeamNameHolder_Destroy, 4, 7);
+    __construct_array(((SeasonEndingDivisionPanel *)arg0)->obj11C, fn_1_67BF14, PlaceNumberHolder_Destroy, 4, 7);
+    __construct_array(((SeasonEndingDivisionPanel *)arg0)->obj138, NumberTextHolder_InitNull, NumberTextHolder_Destroy, 4, 0x15);
+    __construct_array(((SeasonEndingDivisionPanel *)arg0)->obj18C, WindowHolder_InitNull, WindowHolder_Destroy, 4, 7);
     return arg0;
 }
 
@@ -1361,12 +1371,12 @@ void fn_1_67BF14(void *arg0) {
 #pragma dont_inline on
 void *SeasonEndingDivisionPanel_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        __destroy_arr((u8 *)arg0 + 0x18C, WindowHolder_Destroy, 4, 7);
-        __destroy_arr((u8 *)arg0 + 0x138, NumberTextHolder_Destroy, 4, 0x15);
-        __destroy_arr((u8 *)arg0 + 0x11C, PlaceNumberHolder_Destroy, 4, 7);
-        __destroy_arr((u8 *)arg0 + 0x100, TeamNameHolder_Destroy, 4, 7);
-        __destroy_arr((u8 *)arg0 + 0xE4, SeasonTeamCellHolder_Destroy, 4, 7);
-        WindowHolder_Destroy((u8 *)arg0 + 0xE0, -1);
+        __destroy_arr(((SeasonEndingDivisionPanel *)arg0)->obj18C, WindowHolder_Destroy, 4, 7);
+        __destroy_arr(((SeasonEndingDivisionPanel *)arg0)->obj138, NumberTextHolder_Destroy, 4, 0x15);
+        __destroy_arr(((SeasonEndingDivisionPanel *)arg0)->obj11C, PlaceNumberHolder_Destroy, 4, 7);
+        __destroy_arr(((SeasonEndingDivisionPanel *)arg0)->obj100, TeamNameHolder_Destroy, 4, 7);
+        __destroy_arr(((SeasonEndingDivisionPanel *)arg0)->objE4, SeasonTeamCellHolder_Destroy, 4, 7);
+        WindowHolder_Destroy(((SeasonEndingDivisionPanel *)arg0)->objE0, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }

@@ -237,29 +237,37 @@ extern "C" void SeasonHelpRow_AnimateMark(u8 *);
 
 #pragma cplusplus on
 
+typedef struct SeasonHelpRow {
+    /* 0000 */ u8 pad0[0x100];
+    /* 0100 */ void *unk100;
+    /* 0104 */ VObj6905E4 *unk104;
+    /* 0108 */ VObj6905E4 *unk108;
+    /* 010C */ f32 unk10C;
+    /* 0110 */ f32 unk110;
+} SeasonHelpRow;
 extern "C" void *SeasonHelpRow_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        VObj6905E4 *a = *(VObj6905E4 **)((u8 *)arg0 + 0x108);
+        VObj6905E4 *a = ((SeasonHelpRow *)arg0)->unk108;
         *(void **)arg0 = ((u32 *)lbl_1_data_15EF38);
         if (a != 0) {
             if (a != 0) {
                 a->vf08(1);
             }
-            *(void **)((u8 *)arg0 + 0x108) = 0;
+            *(void **)((u8 *)&((SeasonHelpRow *)arg0)->unk108) = 0;
         }
-        VObj6905E4 *b = *(VObj6905E4 **)((u8 *)arg0 + 0x104);
+        VObj6905E4 *b = ((SeasonHelpRow *)arg0)->unk104;
         if (b != 0) {
             if (b != 0) {
                 b->vf08(1);
             }
-            *(void **)((u8 *)arg0 + 0x104) = 0;
+            *(void **)((u8 *)&((SeasonHelpRow *)arg0)->unk104) = 0;
         }
-        VObj6905E4 *c = *(VObj6905E4 **)((u8 *)arg0 + 0x100);
+        VObj6905E4 *c = ((VObj6905E4 *)((SeasonHelpRow *)arg0)->unk100);
         if (c != 0) {
             if (c != 0) {
                 c->vf08(1);
             }
-            *(void **)((u8 *)arg0 + 0x100) = 0;
+            ((SeasonHelpRow *)arg0)->unk100 = 0;
         }
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -335,17 +343,17 @@ extern "C" void SeasonHelpRow_Build(Obj69032C *arg0) {
 #pragma cplusplus reset
 
 void SeasonHelpRow_AnimateMark(u8 *self) {
-    if (((*(u8 *)(*(u8 **)(self + 0x108) + 0x24) >> 6) & 1) == 0) return;
-    *(f32 *)(self + 0x10C) += *(f32 *)(self + 0x110);
-    if (*(f32 *)(self + 0x10C) < 0.8f) {
-        *(f32 *)(self + 0x10C) = 0.8f;
-        *(f32 *)(self + 0x110) *= -1.0f;
+    if (((*(u8 *)(((u8 *)((SeasonHelpRow *)self)->unk108) + 0x24) >> 6) & 1) == 0) return;
+    ((SeasonHelpRow *)self)->unk10C += ((SeasonHelpRow *)self)->unk110;
+    if (((SeasonHelpRow *)self)->unk10C < 0.8f) {
+        ((SeasonHelpRow *)self)->unk10C = 0.8f;
+        ((SeasonHelpRow *)self)->unk110 *= -1.0f;
     }
-    if (*(f32 *)(self + 0x10C) > 1.05f) {
-        *(f32 *)(self + 0x10C) = 1.05f;
-        *(f32 *)(self + 0x110) *= -1.0f;
+    if (((SeasonHelpRow *)self)->unk10C > 1.05f) {
+        ((SeasonHelpRow *)self)->unk10C = 1.05f;
+        ((SeasonHelpRow *)self)->unk110 *= -1.0f;
     }
-    Pane_SetScaleY(*(void **)(self + 0x108), *(f32 *)(self + 0x10C));
+    Pane_SetScaleY(((void *)((SeasonHelpRow *)self)->unk108), ((SeasonHelpRow *)self)->unk10C);
 }
 
 #pragma cplusplus on
@@ -356,24 +364,24 @@ extern "C" void SeasonHelpRow_ResetMark(S69051C *arg0) {
 }
 #pragma cplusplus reset
 void SeasonHelpRow_SetBackground(void *arg0, int arg1, int arg2) {
-    Picture_Load(M2C_FIELD(arg0, void **, 0x100), FILE_season_help, (s32)lbl_1_data_15EF10[arg1]);
-    Picture_SetPalettes(M2C_FIELD(arg0, void **, 0x100), (char *)arg0 + arg2 * 8 + 0xE8);
+    Picture_Load(((SeasonHelpRow *)arg0)->unk100, FILE_season_help, (s32)lbl_1_data_15EF10[arg1]);
+    Picture_SetPalettes(((SeasonHelpRow *)arg0)->unk100, (char *)arg0 + arg2 * 8 + 0xE8);
 }
 
 #pragma cplusplus on
 extern "C" void SeasonHelpRow_SetTitle(u8 *arg0) {
-    (*(VObj690564 **)(arg0 + 0x104))->vf40();
+    (((VObj690564 *)((SeasonHelpRow *)arg0)->unk104))->vf40();
 }
 #pragma cplusplus reset
 
 intptr_t Picture_GetData(void *arg0);
 s32 SeasonHelpRow_GetPicture(void *arg0) {
-    return Picture_GetData(M2C_FIELD(arg0, void **, 0x100));
+    return Picture_GetData(((SeasonHelpRow *)arg0)->unk100);
 }
 
 #pragma cplusplus on
 extern "C" void SeasonHelpRow_ShowMark(u8 *arg0, int arg1) {
-    (*(VObj6905E4 **)(arg0 + 0x108))->vf10(arg1);
+    (((SeasonHelpRow *)arg0)->unk108)->vf10(arg1);
 }
 #pragma cplusplus reset
 

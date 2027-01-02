@@ -292,9 +292,14 @@ extern "C" void LifeContactBook_Close(void) {
 }
 #pragma cplusplus reset
 
+typedef struct LifeContactBook {
+    /* 0000 */ u8 pad0[0x5];
+    /* 0005 */ u8 obj5[0x3];
+    /* 0008 */ s32 unk8;
+} LifeContactBook;
 /* Tells how many people the player knows. */
 s32 LifeContactBook_GetCount(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 8);
+    return ((LifeContactBook *)arg0)->unk8;
 }
 
 #pragma cplusplus on

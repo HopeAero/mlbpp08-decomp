@@ -34,11 +34,15 @@
 typedef struct LifeAbilityHistoryMenu {
     u8 pad0[0x2B98];
     /* 2B98 */ s32 unk2B98;
-    u8 pad2B9C[0x58];
+    /* 2B9C */ u8 obj2B9C[0x58];
     /* 2BF4 */ u32 yearIndex;
-    u8 pad2BF8[0x10];
+    /* 2BF8 */ s32 unk2BF8;
+    /* 2BFC */ s32 unk2BFC;
+    /* 2C00 */ s32 unk2C00;
+    /* 2C04 */ s32 unk2C04;
     /* 2C08 */ void *unk2C08;
-    u8 pad2C0C[0xB04];
+    /* 2C0C */ s32 unk2C0C;
+    /* 2C10 */ u8 pad2C10[0xB00];
     /* 3710 */ u8 unk3710;
     u8 pad3711[0xF];
 } LifeAbilityHistoryMenu;
@@ -117,13 +121,13 @@ void *LifeAbilityHistoryMenu_Create(void *arg0) {
     u8 *p = (u8 *)arg0;
     SeasonScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_1340D0);
-    *(s32 *)(p + 0x2C04) = 0;
-    *(s32 *)(p + 0x2C08) = 0;
-    *(s32 *)(p + 0x2C0C) = 0;
-    *(u8 *)(p + 0x3710) = 0;
-    *(s32 *)(p + 0x2BF8) = 0;
-    *(s32 *)(p + 0x2BFC) = 0;
-    *(s32 *)(p + 0x2C00) = 0;
+    ((LifeAbilityHistoryMenu *)p)->unk2C04 = 0;
+    *(s32 *)((u8 *)&((LifeAbilityHistoryMenu *)p)->unk2C08) = 0;
+    ((LifeAbilityHistoryMenu *)p)->unk2C0C = 0;
+    ((LifeAbilityHistoryMenu *)p)->unk3710 = 0;
+    ((LifeAbilityHistoryMenu *)p)->unk2BF8 = 0;
+    ((LifeAbilityHistoryMenu *)p)->unk2BFC = 0;
+    ((LifeAbilityHistoryMenu *)p)->unk2C00 = 0;
     for (i = 0; i < 22; i++) {
         s32 *a = (s32 *)(p + i * 4);
         s32 *b = (s32 *)(p + i * 0xC);
@@ -248,15 +252,15 @@ extern "C" void LifeAbilityHistoryMenu_BuildStep(LifeAbilityHistoryMenu *self) {
 
     SeasonScreen_Build((u8 *)self);
     Screen_AddTitle((u8 *)self, FILE_mylife_ability_menu, titleText_133F90);
-    if (*(bool *)((u8 *)self + 0x3710) = (Scene_GetCurrent(Scene_GetManager()) == 0x18C)) {
+    if (*(bool *)((u8 *)&((LifeAbilityHistoryMenu *)self)->unk3710) = (Scene_GetCurrent(Scene_GetManager()) == 0x18C)) {
         self->yearIndex = LifeRetirement_GetYearIndex(Life_GetRetirementData()) + 1;
     } else {
         self->yearIndex = Season_GetYearIndex() + 1;
     }
-    for (i = 0, p = ((u8 *)self); i < *(u32 *)((u8 *)self + 0x2BF4); p += 4, i++) {
+    for (i = 0, p = ((u8 *)self); i < ((LifeAbilityHistoryMenu *)self)->yearIndex; p += 4, i++) {
         *(s32 *)(p + 0x2B9C) = (s32)Life_GetYearRecord((u32)i);
     }
-    ((void **)((u8 *)self + 0x2B9C))[*(u32 *)((u8 *)self + 0x2BF4)] = Life_GetPlayerRecord();
+    ((void **)(((LifeAbilityHistoryMenu *)self)->obj2B9C))[((LifeAbilityHistoryMenu *)self)->yearIndex] = Life_GetPlayerRecord();
     LifeAbilityHistoryMenu_Build((u8 *)self);
     Screen_SetState((u8 *)self, 5);
 }

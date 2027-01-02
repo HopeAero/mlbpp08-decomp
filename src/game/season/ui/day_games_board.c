@@ -525,28 +525,36 @@ extern "C" void DayGamesBoard_Build(void *arg0, void *arg1, void *arg2) {
 #pragma dont_inline reset
 #pragma cplusplus reset
 
+typedef struct DayGamesBoard {
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ s32 unk38;
+    /* 003C */ s32 unk3C;
+    /* 0040 */ u8 *unk40;
+    /* 0044 */ u8 pad44[0x40];
+    /* 0084 */ u8 unk84;
+} DayGamesBoard;
 extern "C" void DayGamesBoard_Update(u8 *arg0) {
-    if (*(u8 *)(arg0 + 0x84) != 0) {
-        u8 *p = *(u8 **)(arg0 + 0x40);
+    if (((DayGamesBoard *)arg0)->unk84 != 0) {
+        u8 *p = ((DayGamesBoard *)arg0)->unk40;
         s32 m;
         s32 s;
         if (*(u32 *)(p + 0x60) - *(u32 *)(p + 0x68) >= *(u32 *)(p + 0x64)) {
             hide_5F5770(arg0);
-            m = *(s32 *)(*(u8 **)(arg0 + 0x40) + 0x60) - 1;
+            m = *(s32 *)(((DayGamesBoard *)arg0)->unk40 + 0x60) - 1;
             if (m > 0) {
                 fn_1_5F51A8(*(u8 **)(arg0 + m * 4 + 0x44), 0);
             }
         }
-        p = *(u8 **)(arg0 + 0x40);
+        p = ((DayGamesBoard *)arg0)->unk40;
         s = *(s32 *)(p + 0x40);
         if (s != 0 && s != 4 && ((VObj5F5770 *)p)->vf20() != 0) {
             s32 n;
             u8 *x; u8 *g; u32 c;
             hide_5F5770(arg0);
-            n = *(s32 *)(*(u8 **)(arg0 + 0x40) + 0x60) - 1;
-            *(s32 *)(arg0 + 0x38) = n;
+            n = *(s32 *)(((DayGamesBoard *)arg0)->unk40 + 0x60) - 1;
+            ((DayGamesBoard *)arg0)->unk38 = n;
             x = *(u8 **)(arg0 + n * 4 + 0x44);
-            g = (u8 *)Schedule_GetSlot((void *)(*(s32 *)(arg0 + 0x3C)), n);
+            g = (u8 *)Schedule_GetSlot((void *)(((DayGamesBoard *)arg0)->unk3C), n);
             ScoreLine_ShowResult(x, Schedule_GetScore(g, 0), Schedule_GetScore(g, 1));
             c = ((u8 (*)(void))Match_GetHalfInning)();
             GameScoreLine_SetInning(x, ((u8 (*)(void))Match_GetInning)(), c);
@@ -563,24 +571,24 @@ extern "C" void fn_1_5F594C(void) {
 }
 
 extern "C" void DayGamesBoard_ShowCurrentGame(u8 *arg0) {
-    u8 *p = *(u8 **)(arg0 + 0x40);
+    u8 *p = ((DayGamesBoard *)arg0)->unk40;
     s32 n = *(s32 *)(p + 0x60) - 1;
     u32 cnt;
-    *(s32 *)(arg0 + 0x38) = n;
+    ((DayGamesBoard *)arg0)->unk38 = n;
     cnt = *(u32 *)(p + 0x60);
     if (cnt != 0) {
         fn_1_5F51A8(*(u8 **)(arg0 + n * 4 + 0x44), 0);
         if (cnt > 1) {
-            fn_1_5F51A8(*(u8 **)(arg0 + *(s32 *)(arg0 + 0x38) * 4 + 0x40), 0);
+            fn_1_5F51A8(*(u8 **)(arg0 + ((DayGamesBoard *)arg0)->unk38 * 4 + 0x40), 0);
         }
     }
-    fn_1_5F5194(*(u8 **)(arg0 + *(s32 *)(*(u8 **)(arg0 + 0x40) + 0x60) * 4 + 0x44), 1);
+    fn_1_5F5194(*(u8 **)(arg0 + *(s32 *)(((DayGamesBoard *)arg0)->unk40 + 0x60) * 4 + 0x44), 1);
 }
 
 extern "C" void DayGamesBoard_StartSimulation(void *arg0, u32 arg1) {
-    if (*(u8 *)((u8 *)arg0 + 0x84) != 0) {
-        *(u32 *)(*(u8 **)((u8 *)arg0 + 0x40) + 0x38) |= arg1;
-        (*(VObj5F59EC **)((u8 *)arg0 + 0x40))->vf1C();
+    if (((DayGamesBoard *)arg0)->unk84 != 0) {
+        *(u32 *)(((DayGamesBoard *)arg0)->unk40 + 0x38) |= arg1;
+        (((VObj5F59EC *)((DayGamesBoard *)arg0)->unk40))->vf1C();
     }
 }
 
@@ -589,9 +597,9 @@ extern "C" s32 Schedule_GetGameTeam(void *, s32);
 extern "C" void DayGamesBoard_SetDate(u8 *arg0, s32 arg1) {
     s32 n = 0;
     s32 i;
-    *(s32 *)(arg0 + 0x3C) = arg1;
+    ((DayGamesBoard *)arg0)->unk3C = arg1;
     for (i = 0; i < 16; i++) {
-        void *game = Schedule_GetSlot((void *)(*(s32 *)(arg0 + 0x3C)), i);
+        void *game = Schedule_GetSlot((void *)(((DayGamesBoard *)arg0)->unk3C), i);
         if (Schedule_HasGame((struct Unk5FD28C *)game) == 0) {
             (*(VObj606088 **)(arg0 + n * 4 + 0x44))->vf10(0);
         } else {
@@ -613,7 +621,7 @@ extern "C" void DayGamesBoard_SetDate(u8 *arg0, s32 arg1) {
 }
 
 extern "C" int DayGamesBoard_IsSimulationIdle(void *arg0) {
-    return *(s32 *)(*(u8 **)((u8 *)arg0 + 0x40) + 0x40) == 0;
+    return *(s32 *)(((DayGamesBoard *)arg0)->unk40 + 0x40) == 0;
 }
 
 void *lbl_1_data_153F4C[7] = {

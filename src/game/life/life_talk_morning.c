@@ -24,10 +24,12 @@ typedef struct LifeAwardLineList {
     /* 004 */ s32 unk4;
     /* 008 */ s32 unk8;
     /* 00C */ s32 unkC;
-    u8 pad10[0x4];
+    /* 0010 */ u8 obj10[0x4];
     /* 014 */ void *unk14;
     /* 018 */ void *unk18;
     u8 pad1C[0xF0];
+    /* 010C */ u8 pad10C[0x10];
+    /* 011C */ u32 unk11C;
 } LifeAwardLineList;
 typedef struct UnkBits_1_3A0 {
     u32 unk0;
@@ -208,7 +210,7 @@ void LifeDayFlags_SetBabyExpected(UnkBits_1_47B72C *arg0, u32 arg1) {
 extern void *lbl_1_data_13AED0[];
 void *LifeAwardLineList_Init(void *);
 void *LifeAwardLineList_Create(void *arg0) {
-    M2C_FIELD(arg0, u32 *, 0x11C) = (u32)((u8 *)lbl_1_data_13AED0);
+    ((LifeAwardLineList *)arg0)->unk11C = (u32)((u8 *)lbl_1_data_13AED0);
     LifeAwardLineList_Init(arg0);
     return arg0;
 }
@@ -243,7 +245,7 @@ void *LifeAwardLineList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    LifeAwardLineList_InitBlock((char *)arg0 + 0x10);
+    LifeAwardLineList_InitBlock(((LifeAwardLineList *)arg0)->obj10);
     return arg0;
 }
 
@@ -253,9 +255,9 @@ void *LifeAwardLineList_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_13AEDC);
         LifeAwardLineList_Clear(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        LifeAwardLineList_DestroyBlock((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((LifeAwardLineList *)arg0)->unk18) + 4) = 0;
+        *(int *)((u8 *)&((LifeAwardLineList *)arg0)->unk18) = 0;
+        LifeAwardLineList_DestroyBlock(((LifeAwardLineList *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -295,14 +297,14 @@ int LifeAwardLineList_ReadCount(int* arg0) { return arg0[1]; }
 #pragma cplusplus on
 extern "C" int LifeAwardLineList_Clear(LifeAwardLineList *self) {
     fn_1_4071D8_cls *p;
-    *(s32 *)(*(char **)((char *)self + 0x18) + 4) = 0;
-    *(s32 *)((char *)self + 0x18) = 0;
-    p = *(fn_1_4071D8_cls **)((char *)self + 0x14);
+    *(s32 *)(((char *)((LifeAwardLineList *)self)->unk18) + 4) = 0;
+    *(s32 *)((u8 *)&((LifeAwardLineList *)self)->unk18) = 0;
+    p = ((fn_1_4071D8_cls *)((LifeAwardLineList *)self)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    self->unk18 = (char *)self + 0x10;
-    self->unk14 = (char *)self + 0x10;
+    self->unk18 = ((LifeAwardLineList *)self)->obj10;
+    self->unk14 = ((LifeAwardLineList *)self)->obj10;
     self->unk4 = 0;
     self->unk8 = 1;
     self->unkC = 0;
@@ -320,7 +322,7 @@ int LifeAwardLineList_AddBlock(void *arg0) {
         return 0;
     }
     *(void **)((char *)node + 8) = self->unk18;
-    *(void **)((char *)node + 4) = (char *)self + 0x10;
+    *(void **)((char *)node + 4) = ((LifeAwardLineList *)self)->obj10;
     *(void **)((char *)self->unk18 + 4) = node;
     self->unk18 = node;
     self->unk8 += 1;
@@ -342,10 +344,10 @@ extern "C" void *LifeAwardLineList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         fn_1_4072EC_cls *p;
         *(void **)arg0 = ((u32 *)lbl_1_data_13AEE8);
-        p = *(fn_1_4072EC_cls **)((char *)arg0 + 4);
+        p = *(fn_1_4072EC_cls **)((u8 *)&((LifeAwardLineList *)arg0)->unk4);
         if (p != 0) {
             delete p;
-            *(fn_1_4072EC_cls **)((char *)arg0 + 4) = 0;
+            *(fn_1_4072EC_cls **)((u8 *)&((LifeAwardLineList *)arg0)->unk4) = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }

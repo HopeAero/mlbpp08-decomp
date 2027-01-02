@@ -279,27 +279,39 @@ static u32 slotFrames5C0[2] = { 0x40000054, 0x40000058 };
 static u32 dotTex5C0[3] = { 0x40000080, 0x4000007C, 0x40000078 };
 static u32 effectPos5C0 = 0x4000006C;
 
+typedef struct SeasonHelpWindow {
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ s32 unk38;
+    /* 003C */ u8 obj3C[0x4];
+    /* 0040 */ u8 obj40[0x4];
+    /* 0044 */ u8 obj44[0x4];
+    /* 0048 */ u8 obj48[0x4];
+    /* 004C */ u8 obj4C[0x4];
+    /* 0050 */ u8 obj50[0x4];
+    /* 0054 */ void *unk54;
+    /* 0058 */ void *unk58;
+} SeasonHelpWindow;
 void *SeasonHelpWindow_Create(void *arg0) {
     UpdateTask_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_14FC38);
-    *(s32 *)((u8 *)arg0 + 0x38) = 0;
-    NodeHolder_Init((u8 *)arg0 + 0x3C, 0);
-    WindowHolder_Init((u8 *)arg0 + 0x40, 0);
-    ListCursorHolder_Init((int *)((u8 *)arg0 + 0x44), 0);
-    fn_1_D87DC((s32 *)((u8 *)arg0 + 0x48), 0);
-    PictureHolder_Init((u8 *)arg0 + 0x4C, 0);
-    ButtonBarHolder_Init((int *)((u8 *)arg0 + 0x50), 0);
+    ((SeasonHelpWindow *)arg0)->unk38 = 0;
+    NodeHolder_Init(((SeasonHelpWindow *)arg0)->obj3C, 0);
+    WindowHolder_Init(((SeasonHelpWindow *)arg0)->obj40, 0);
+    ListCursorHolder_Init((int *)(((SeasonHelpWindow *)arg0)->obj44), 0);
+    fn_1_D87DC((s32 *)(((SeasonHelpWindow *)arg0)->obj48), 0);
+    PictureHolder_Init(((SeasonHelpWindow *)arg0)->obj4C, 0);
+    ButtonBarHolder_Init((int *)(((SeasonHelpWindow *)arg0)->obj50), 0);
     return arg0;
 }
 
 void *SeasonHelpWindow_Destroy(void *arg0, int arg1) {
     if (arg0 != NULL) {
-        ButtonBarHolder_Destroy((u8 *)arg0 + 0x50, -1);
-        PictureHolder_Destroy((u8 *)arg0 + 0x4C, -1);
-        fn_1_D881C((u8 *)arg0 + 0x48, -1);
-        ListCursorHolder_Destroy((u8 *)arg0 + 0x44, -1);
-        WindowHolder_Destroy((u8 *)arg0 + 0x40, -1);
-        Memory_DestroyHolder((u8 *)arg0 + 0x3C, -1);
+        ButtonBarHolder_Destroy(((SeasonHelpWindow *)arg0)->obj50, -1);
+        PictureHolder_Destroy(((SeasonHelpWindow *)arg0)->obj4C, -1);
+        fn_1_D881C(((SeasonHelpWindow *)arg0)->obj48, -1);
+        ListCursorHolder_Destroy(((SeasonHelpWindow *)arg0)->obj44, -1);
+        WindowHolder_Destroy(((SeasonHelpWindow *)arg0)->obj40, -1);
+        Memory_DestroyHolder(((SeasonHelpWindow *)arg0)->obj3C, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -328,14 +340,14 @@ void SeasonHelpWindow_Build(void *arg0, void *arg1) {
     u8 *self = (u8 *)arg0;
     f32 v2[4] __attribute__((aligned(16)));
     f32 v0[4] __attribute__((aligned(16)));
-    N(NodeHolder_Set)(self + 0x3c, V(Node_AddChild)(arg1));
+    N(NodeHolder_Set)(((SeasonHelpWindow *)self)->obj3C, V(Node_AddChild)(arg1));
     SeasonLayout_GetPicturePosition(v0, FILE_season_tutorial, panelPos5C0);
-    N(Pane_SetPos)(V(NodeHolder_Access)(self + 0x3c), v0);
-    N(WindowHolder_Set)(self + 0x40, V(Window_New)(V(NodeHolder_Get)(self + 0x3c)));
-    N(Window_AddText)(V(WindowHolder_Access)(self + 0x40), FILE_season_tutorial, panelLayout5C0, 0, 0);
+    N(Pane_SetPos)(V(NodeHolder_Access)(((SeasonHelpWindow *)self)->obj3C), v0);
+    N(WindowHolder_Set)(((SeasonHelpWindow *)self)->obj40, V(Window_New)(V(NodeHolder_Get)(((SeasonHelpWindow *)self)->obj3C)));
+    N(Window_AddText)(V(WindowHolder_Access)(((SeasonHelpWindow *)self)->obj40), FILE_season_tutorial, panelLayout5C0, 0, 0);
     for (i = 0; i < 2; i++) {
-        h = V(SeasonMessage_Add)(self, V(WindowHolder_Get)(self + 0x40), slotOrder5C0[i].y, slotOrder5C0[i].x, 0);
-        ((void **)(self + 0x54))[i] = h;
+        h = V(SeasonMessage_Add)(self, V(WindowHolder_Get)(((SeasonHelpWindow *)self)->obj40), slotOrder5C0[i].y, slotOrder5C0[i].x, 0);
+        ((void **)((u8 *)&((SeasonHelpWindow *)self)->unk54))[i] = h;
         {
             f32 v1[4] __attribute__((aligned(16)));
             SeasonLayout_GetPicturePosition(v1, FILE_season_tutorial, slotPos5C0[i]);
@@ -348,24 +360,24 @@ void SeasonHelpWindow_Build(void *arg0, void *arg1) {
         N(TextWindow_SetSpeed)(h, 3);
         N(TextWindow_SetClipping)(h, 0);
     }
-    N(fn_1_D890C)(self + 0x48, V(ScrollPageCounter_New)(V(WindowHolder_Get)(self + 0x40)));
-    N(ScrollPageCounter_SetAlign)(V(fn_1_D88E0)(self + 0x48), 0, 2);
-    N(ScrollPageCounter_SetAlign)(V(fn_1_D88E0)(self + 0x48), 1, 2);
-    N(ScrollPageCounter_SetAlign)(V(fn_1_D88E0)(self + 0x48), 2, 1);
-    N(ScrollPageCounter_SetPositions)(V(fn_1_D88E0)(self + 0x48), FILE_season_tutorial, dotTex5C0);
-    N(ScrollPageCounter_SetColor)(V(fn_1_D88E0)(self + 0x48), 0);
-    N(PictureHolder_Set)(self + 0x4c, V(Picture_AddFromFile)(V(WindowHolder_Get)(self + 0x40), FILE_season_tutorial, cursorTex5C0, 0));
-    N(ButtonBarHolder_Set)(self + 0x50, V(ButtonBar_New)(V(WindowHolder_Get)(self + 0x40), 0));
-    Pane_SetRoot(V(ButtonBarHolder_Access)(self + 0x50), 0);
+    N(fn_1_D890C)(((SeasonHelpWindow *)self)->obj48, V(ScrollPageCounter_New)(V(WindowHolder_Get)(((SeasonHelpWindow *)self)->obj40)));
+    N(ScrollPageCounter_SetAlign)(V(fn_1_D88E0)(((SeasonHelpWindow *)self)->obj48), 0, 2);
+    N(ScrollPageCounter_SetAlign)(V(fn_1_D88E0)(((SeasonHelpWindow *)self)->obj48), 1, 2);
+    N(ScrollPageCounter_SetAlign)(V(fn_1_D88E0)(((SeasonHelpWindow *)self)->obj48), 2, 1);
+    N(ScrollPageCounter_SetPositions)(V(fn_1_D88E0)(((SeasonHelpWindow *)self)->obj48), FILE_season_tutorial, dotTex5C0);
+    N(ScrollPageCounter_SetColor)(V(fn_1_D88E0)(((SeasonHelpWindow *)self)->obj48), 0);
+    N(PictureHolder_Set)(((SeasonHelpWindow *)self)->obj4C, V(Picture_AddFromFile)(V(WindowHolder_Get)(((SeasonHelpWindow *)self)->obj40), FILE_season_tutorial, cursorTex5C0, 0));
+    N(ButtonBarHolder_Set)(((SeasonHelpWindow *)self)->obj50, V(ButtonBar_New)(V(WindowHolder_Get)(((SeasonHelpWindow *)self)->obj40), 0));
+    Pane_SetRoot(V(ButtonBarHolder_Access)(((SeasonHelpWindow *)self)->obj50), 0);
     SeasonLayout_GetPicturePosition(v2, FILE_season_tutorial, effectPos5C0);
-    N(ButtonBar_SetPos)(V(ButtonBarHolder_Access)(self + 0x50), v2[0], v2[1]);
+    N(ButtonBar_SetPos)(V(ButtonBarHolder_Access)(((SeasonHelpWindow *)self)->obj50), v2[0], v2[1]);
     SeasonHelpWindow_FillButtons(self);
     {
         void *q = Memory_New(0x6c);
         if (q != 0) q = V(ListCursor_Create)(q);
-        N(ListCursorHolder_Set)(self + 0x44, q);
+        N(ListCursorHolder_Set)(((SeasonHelpWindow *)self)->obj44, q);
     }
-    N(ListCursor_SetHorizontalMode)(V(ListCursorHolder_Access)(self + 0x44), 0);
+    N(ListCursor_SetHorizontalMode)(V(ListCursorHolder_Access)(((SeasonHelpWindow *)self)->obj44), 0);
 }
 #pragma dont_inline reset
 #undef V
@@ -382,7 +394,7 @@ void SeasonHelpWindow_Update(u8 *arg0) {
     s32 i;
     if (SeasonHelpWindow_IsVisible((char *)arg0) != 0) {
         if (Input_IsPreviousTabPressed(0) != 0) {
-            ListCursor_MoveLeft((void *)ListCursorHolder_Access((int *)(arg0 + 0x44)));
+            ListCursor_MoveLeft((void *)ListCursorHolder_Access((int *)(((SeasonHelpWindow *)arg0)->obj44)));
             n = ListCursor_GetIndex((void *)ListCursorHolder_Access((int *)(arg0 + 0x44)));
             m = ListCursor_GetPreviousIndex((void *)ListCursorHolder_Access((int *)(arg0 + 0x44)));
             if (m != n) {
@@ -390,7 +402,7 @@ void SeasonHelpWindow_Update(u8 *arg0) {
                 SeasonHelpWindow_ShowPage(arg0, 0);
             }
         } else if (Input_IsNextTabPressed(0) != 0) {
-            ListCursor_MoveRight((void *)ListCursorHolder_Access((int *)(arg0 + 0x44)));
+            ListCursor_MoveRight((void *)ListCursorHolder_Access((int *)(((SeasonHelpWindow *)arg0)->obj44)));
             n = ListCursor_GetIndex((void *)ListCursorHolder_Access((int *)(arg0 + 0x44)));
             m = ListCursor_GetPreviousIndex((void *)ListCursorHolder_Access((int *)(arg0 + 0x44)));
             if (m != n) {
@@ -399,7 +411,7 @@ void SeasonHelpWindow_Update(u8 *arg0) {
             }
         } else if (Input_IsAcceptPressed(0) != 0) {
             for (i = 0; i < 2; i++) {
-                TextWindow_SetSpeed(*(void **)(arg0 + 0x54), 4);
+                TextWindow_SetSpeed(((SeasonHelpWindow *)arg0)->unk54, 4);
                 arg0 += 4;
             }
         }
@@ -438,7 +450,7 @@ void fn_1_5C0B60(void) {
 #pragma dont_inline on
 #pragma cplusplus on
 extern "C" void SeasonHelpWindow_FillButtons(u8 *arg0) {
-    ButtonBar_Clear(ButtonBarHolder_Access(arg0 + 0x50));
+    ButtonBar_Clear(ButtonBarHolder_Access(((SeasonHelpWindow *)arg0)->obj50));
     ButtonBar_AddItem(ButtonBarHolder_Access(arg0 + 0x50), 1);
     if (((VCls5C0B *)arg0)->vf24() > 1) {
         ButtonBar_AddPicture(ButtonBarHolder_Access(arg0 + 0x50), 4, 0);
@@ -453,7 +465,7 @@ extern int NodeHolder_Get(int *arg0);
 extern void *NodeHolder_Access(void *arg0);
 extern void *NodeHolder_Access_5C1280(void *arg0);
 int SeasonHelpWindow_GetNode(char *arg0) {
-    return NodeHolder_Get((int *)(arg0 + 0x3c));
+    return NodeHolder_Get((int *)(((SeasonHelpWindow *)arg0)->obj3C));
 }
 
 #pragma cplusplus on
@@ -463,12 +475,12 @@ struct VCls5C0C {
 };
 extern "C" void SeasonHelpWindow_SetVisible(char *arg0, int arg1)
 {
-    ((VCls5C0C *)NodeHolder_Access(arg0 + 0x3c))->vf10(arg1);
+    ((VCls5C0C *)NodeHolder_Access(((SeasonHelpWindow *)arg0)->obj3C))->vf10(arg1);
 }
 #pragma cplusplus reset
 
 unsigned int SeasonHelpWindow_IsVisible(char *arg0) {
-    return Node_IsVisible(NodeHolder_Access_5C1280(arg0 + 0x3c));
+    return Node_IsVisible(NodeHolder_Access_5C1280(((SeasonHelpWindow *)arg0)->obj3C));
 }
 
 void fn_1_5C0C74(void) {}
@@ -478,9 +490,9 @@ void fn_1_5C0C78(void) {}
 #pragma cplusplus on
 extern "C" void SeasonHelpWindow_ShowTopic(u8 *arg0, int arg1) {
     VCls5C0B *self = (VCls5C0B *)arg0;
-    *(int *)((u8 *)self + 0x38) = arg1;
-    ListCursor_InitLine((void *)ListCursorHolder_Access((int *)((u8 *)self + 0x44)), self->vf24(), 1, 0);
-    ScrollPageCounter_SetTotal(fn_1_D88E0((u8 *)self + 0x48), self->vf24());
+    *(int *)((u8 *)&((SeasonHelpWindow *)self)->unk38) = arg1;
+    ListCursor_InitLine((void *)ListCursorHolder_Access((int *)(((SeasonHelpWindow *)self)->obj44)), self->vf24(), 1, 0);
+    ScrollPageCounter_SetTotal(fn_1_D88E0(((SeasonHelpWindow *)self)->obj48), self->vf24());
     SeasonHelpWindow_ShowPage((u8 *)self, 1);
     SeasonHelpWindow_FillButtons((u8 *)self);
 }
@@ -493,16 +505,16 @@ extern "C" void SeasonHelpWindow_ShowPage(void *arg0, s32 arg1) {
         TextWindow_SetSpeed(*(void **)((u8 *)arg0 + i * 4 + 0x54), 3);
     }
     if (arg1 != 0) {
-        TextWindow_SetText(*(void **)((u8 *)arg0 + 0x54), (u16 *)(((VCls5C0B *)arg0)->vf28()), 0x21, 1, 1);
+        TextWindow_SetText(((SeasonHelpWindow *)arg0)->unk54, (u16 *)(((VCls5C0B *)arg0)->vf28()), 0x21, 1, 1);
     }
-    TextWindow_SetText(*(void **)((u8 *)arg0 + 0x58), (u16 *)(((VCls5C0B *)arg0)->vf2C()), 0x21, 1, 1);
-    ScrollPageCounter_SetCurrent(fn_1_D88E0((u8 *)arg0 + 0x48), (u8 *)(SeasonHelpWindow_GetPage((char *)arg0) + 1));
+    TextWindow_SetText(((SeasonHelpWindow *)arg0)->unk58, (u16 *)(((VCls5C0B *)arg0)->vf2C()), 0x21, 1, 1);
+    ScrollPageCounter_SetCurrent(fn_1_D88E0(((SeasonHelpWindow *)arg0)->obj48), (u8 *)(SeasonHelpWindow_GetPage((char *)arg0) + 1));
 }
 #pragma cplusplus reset
 
 #pragma dont_inline on
 s32 SeasonHelpWindow_GetPage(char *arg0) {
-    return ListCursor_GetIndex(ListCursorHolder_Access_5C1204(arg0 + 0x44));
+    return ListCursor_GetIndex(ListCursorHolder_Access_5C1204(((SeasonHelpWindow *)arg0)->obj44));
 }
 #pragma dont_inline reset
 

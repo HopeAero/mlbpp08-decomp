@@ -36,9 +36,17 @@
 
 /* Trade Team Menu: 0x2E20 bytes. */
 typedef struct TradeTeamMenu {
-    u8 pad0[0x2BA4];
+    /* 0000 */ u8 pad0[0x2B98];
+    /* 2B98 */ u8 obj2B98[0xC];
     /* 2BA4 */ s32 unk2BA4;
-    u8 pad2BA8[0x278];
+    /* 2BA8 */ u8 obj2BA8[0x6C];
+    /* 2C14 */ u8 obj2C14[0x8];
+    /* 2C1C */ void *unk2C1C;
+    /* 2C20 */ void *unk2C20;
+    /* 2C24 */ u8 obj2C24[0xA8];
+    /* 2CCC */ u8 obj2CCC[0xA8];
+    /* 2D74 */ u8 obj2D74[0x4];
+    /* 2D78 */ u8 pad2D78[0xA8];
 } TradeTeamMenu;
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
@@ -1148,14 +1156,14 @@ void *SeasonTradeState_GetPartnerTeam(void);
 void *TradeTeamMenu_Create(u8 *arg0) {
     SeasonScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_15BFE8);
-    *(s32 *)(arg0 + 0x2BA4) = -1;
-    ListCursor_Create(arg0 + 0x2BA8);
-    *(s32 *)(arg0 + 0x2C1C) = 0;
-    *(s32 *)(arg0 + 0x2C20) = 0;
-    memset(arg0 + 0x2C14, 0, 8);
-    memset(arg0 + 0x2C24, 0, 0xA8);
-    memset(arg0 + 0x2CCC, 0, 0xA8);
-    memset(arg0 + 0x2D74, 0, 0xA8);
+    ((TradeTeamMenu *)arg0)->unk2BA4 = -1;
+    ListCursor_Create(((TradeTeamMenu *)arg0)->obj2BA8);
+    *(s32 *)((u8 *)&((TradeTeamMenu *)arg0)->unk2C1C) = 0;
+    *(s32 *)((u8 *)&((TradeTeamMenu *)arg0)->unk2C20) = 0;
+    memset(((TradeTeamMenu *)arg0)->obj2C14, 0, 8);
+    memset(((TradeTeamMenu *)arg0)->obj2C24, 0, 0xA8);
+    memset(((TradeTeamMenu *)arg0)->obj2CCC, 0, 0xA8);
+    memset(((TradeTeamMenu *)arg0)->obj2D74, 0, 0xA8);
     if (SeasonTradeState_Get() == 0) {
         SeasonTradeState_Open();
         SearchSession_SetMode((u8 *)SeasonTradeState_GetSearch(), 1);
@@ -1166,7 +1174,7 @@ void *TradeTeamMenu_Create(u8 *arg0) {
 /* Cleans up the trade partner list. */
 void *TradeTeamMenu_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        ListCursor_Destroy((u8 *)arg0 + 0x2BA8, -1);
+        ListCursor_Destroy(((TradeTeamMenu *)arg0)->obj2BA8, -1);
         SeasonScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -1200,13 +1208,13 @@ extern "C" void TradeTeamMenu_Release(u8 *arg0) {
             *(Obj657618 **)(arg0 + i * 4 + 0x2C14) = 0;
         }
     }
-    if (*(Obj657618 **)(arg0 + 0x2C20) != 0) {
-        delete *(Obj657618 **)(arg0 + 0x2C20);
-        *(Obj657618 **)(arg0 + 0x2C20) = 0;
+    if (((Obj657618 *)((TradeTeamMenu *)arg0)->unk2C20) != 0) {
+        delete ((Obj657618 *)((TradeTeamMenu *)arg0)->unk2C20);
+        *(Obj657618 **)((u8 *)&((TradeTeamMenu *)arg0)->unk2C20) = 0;
     }
-    if (*(Obj657618 **)(arg0 + 0x2C1C) != 0) {
-        delete *(Obj657618 **)(arg0 + 0x2C1C);
-        *(Obj657618 **)(arg0 + 0x2C1C) = 0;
+    if (((Obj657618 *)((TradeTeamMenu *)arg0)->unk2C1C) != 0) {
+        delete ((Obj657618 *)((TradeTeamMenu *)arg0)->unk2C1C);
+        *(Obj657618 **)((u8 *)&((TradeTeamMenu *)arg0)->unk2C1C) = 0;
     }
 }
 #pragma cplusplus reset
@@ -1215,21 +1223,21 @@ extern "C" void TradeTeamMenu_Release(u8 *arg0) {
 /* Starts the entrance to the trade partner list. */
 extern "C" void TradeTeamMenu_StartEnter(u8 *arg0) {
     fn_1_14348(arg0);
-    (*(VObj64B **)(arg0 + 0x2C20))->vf10(0);
+    (((VObj64B *)((TradeTeamMenu *)arg0)->unk2C20))->vf10(0);
 }
 
 #pragma cplusplus on
 /* Refreshes the trade partner list. */
 extern "C" void TradeTeamMenu_Refresh(u8 *arg0) {
     SeasonScreen_Refresh(arg0);
-    (*(VObj64B **)(arg0 + 0x2C20))->vf10(1);
+    (((VObj64B *)((TradeTeamMenu *)arg0)->unk2C20))->vf10(1);
 }
 
 #pragma cplusplus on
 /* Starts leaving the trade partner list. */
 extern "C" void TradeTeamMenu_StartLeave(u8 *arg0) {
     fn_1_17308(arg0);
-    (*(VObj64B **)(arg0 + 0x2C20))->vf10(0);
+    (((VObj64B *)((TradeTeamMenu *)arg0)->unk2C20))->vf10(0);
 }
 #pragma cplusplus reset
 
@@ -1253,7 +1261,7 @@ extern void TradeTeamMenu_SetStep(void *, s32);
 void TradeTeamMenu_Build(u8 *arg0) {
     SeasonScreen_Build(arg0);
     Screen_AddTitle(arg0, FILE_season_trade, 0x40000B1C);
-    ListCursor_SetOrientation(arg0 + 0x2BA8, 1);
+    ListCursor_SetOrientation(((TradeTeamMenu *)arg0)->obj2BA8, 1);
     fn_1_8216C(arg0 + 0x2BA8, 1);
     ListCursor_SetColumns(arg0 + 0x2BA8, 7);
     ListCursor_SetCount(arg0 + 0x2BA8, 0x2A);
@@ -1285,7 +1293,7 @@ void TradeTeamMenu_SetStep(void *arg0, s32 arg1) {
 
 /* Installs the active trade partner picker behavior. */
 void TradeTeamMenu_InstallStepMethod(void *__restrict arg0, Unk55CDA8 arg1) {
-    Unk55CDA8 *__restrict dst = (Unk55CDA8 *)((u8 *)arg0 + 0x2B98);
+    Unk55CDA8 *__restrict dst = (Unk55CDA8 *)(((TradeTeamMenu *)arg0)->obj2B98);
     Unk55CDA8 *__restrict src = &arg1;
     dst->unk0 = src->unk0;
     dst->unk4 = src->unk4;
@@ -1309,27 +1317,27 @@ void TradeTeamMenu_SelectTradePartner(u8 *arg0) {
     s32 t;
     void *p;
     if (Input_IsUpPressed(0) != 0) {
-        if (((s32 (*)(void *))ListCursor_MoveUp)(arg0 + 0x2BA8) != 0) {
+        if (((s32 (*)(void *))ListCursor_MoveUp)(((TradeTeamMenu *)arg0)->obj2BA8) != 0) {
             TradeTeamMenu_RefreshTeamCursor(arg0, 0);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsDownPressed(0) != 0) {
-        if (((s32 (*)(void *))ListCursor_MoveDown)(arg0 + 0x2BA8) != 0) {
+        if (((s32 (*)(void *))ListCursor_MoveDown)(((TradeTeamMenu *)arg0)->obj2BA8) != 0) {
             TradeTeamMenu_RefreshTeamCursor(arg0, 0);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsLeftPressed(0) != 0) {
-        if (ListCursor_MoveLeft(arg0 + 0x2BA8) != 0) {
+        if (ListCursor_MoveLeft(((TradeTeamMenu *)arg0)->obj2BA8) != 0) {
             TradeTeamMenu_RefreshTeamCursor(arg0, 0);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsRightPressed(0) != 0) {
-        if (ListCursor_MoveRight(arg0 + 0x2BA8) != 0) {
+        if (ListCursor_MoveRight(((TradeTeamMenu *)arg0)->obj2BA8) != 0) {
             TradeTeamMenu_RefreshTeamCursor(arg0, 0);
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsAcceptPressed(0) != 0) {
-        s32 idx = ListCursor_GetIndex(arg0 + 0x2BA8);
+        s32 idx = ListCursor_GetIndex(((TradeTeamMenu *)arg0)->obj2BA8);
         q = arg0 + idx * 4;
         t = TeamLogo_GetTeam(*(void **)(q + 0x2C24));
         if ((*(struct VObj6717CC **)(q + 0x2C24))->vf54() != 0) {
@@ -1367,9 +1375,9 @@ void TradeTeamMenu_SelectTradePartner(u8 *arg0) {
 /* Places the frame on the highlighted trade partner. */
 void TradeTeamMenu_RefreshTeamCursor(void *self, s32 unused) {
     u8 *arg0 = (u8 *)self;
-    s32 idx = ListCursor_GetIndex(arg0 + 0x2BA8);
-    CursorFrame_SetSizeKind(*(void **)(arg0 + 0x2C20), 8);
-    Pane_SetPos(*(void **)(arg0 + 0x2C20), ((void *(*)(void *))Pane_GetPos)(*(void **)(arg0 + idx * 4 + 0x2C24)));
+    s32 idx = ListCursor_GetIndex(((TradeTeamMenu *)arg0)->obj2BA8);
+    CursorFrame_SetSizeKind(((TradeTeamMenu *)arg0)->unk2C20, 8);
+    Pane_SetPos(((TradeTeamMenu *)arg0)->unk2C20, ((void *(*)(void *))Pane_GetPos)(*(void **)(arg0 + idx * 4 + 0x2C24)));
 }
 struct S671AEC { u8 pad0[0x2BA8]; u8 cursor[0x74]; void *m2C1C; void *m2C20; void *m2C24[42]; void *m2CCC[42]; void *m2D74[42]; };
 #pragma dont_inline on

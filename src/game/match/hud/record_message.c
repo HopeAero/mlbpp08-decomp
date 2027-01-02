@@ -497,18 +497,28 @@ void *RecordMessage_New(void *arg0) {
     return p;
 }
 
+typedef struct RecordMessage {
+    /* 0000 */ u8 pad0[0xE0];
+    /* 00E0 */ u8 objE0[0xE0];
+    /* 01C0 */ u8 obj1C0[0x200];
+    /* 03C0 */ u16 unk3C0;
+    /* 03C2 */ u8 pad3C2[0x2];
+    /* 03C4 */ void *unk3C4;
+    /* 03C8 */ u8 pad3C8[0x8];
+    /* 03D0 */ u8 obj3D0[0x4];
+} RecordMessage;
 #pragma cplusplus on
 /* Frees the message of a record. */
 extern "C" void *RecordMessage_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VCallObj96324 *obj = *(VCallObj96324 **)((char *)arg0 + 0x3C4);
+        VCallObj96324 *obj = ((VCallObj96324 *)((RecordMessage *)arg0)->unk3C4);
         *(void **)arg0 = ((u8 *)lbl_1_data_EBE8);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((char *)arg0 + 0x3C4) = 0;
+            ((RecordMessage *)arg0)->unk3C4 = 0;
         }
-        Picture_Destroy((char *)arg0 + 0x3D0, -1);
-        Pane_Destroy((char *)arg0 + 0xE0, -1);
+        Picture_Destroy(((RecordMessage *)arg0)->obj3D0, -1);
+        Pane_Destroy(((RecordMessage *)arg0)->objE0, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -816,7 +826,7 @@ extern "C" void RecordMessage_Write(u8 *self)
             n++;
         }
     }
-    HelpBox_SetText(*(void **)(self + 0x3C4), self + 0x1C0);
+    HelpBox_SetText(((RecordMessage *)self)->unk3C4, ((RecordMessage *)self)->obj1C0);
 }
 #pragma opt_lifetimes reset
 extern "C" const u16 lbl_1_rodata_14CEE;
@@ -864,9 +874,9 @@ extern "C" void RecordMessage_AddPlayerName(void *arg0)
 /* Adds a piece of text to the message of a record. */
 extern "C" void RecordMessage_AddText(u8 *arg0, u16 *arg1) {
     while (*arg1 != 0xFFFF) {
-        *(u16 *)(arg0 + *(u16 *)(arg0 + 0x3C0) * 2 + 0x1C0) = *arg1;
+        *(u16 *)(arg0 + ((RecordMessage *)arg0)->unk3C0 * 2 + 0x1C0) = *arg1;
         arg1++;
-        *(u16 *)(arg0 + 0x3C0) = *(u16 *)(arg0 + 0x3C0) + 1;
+        ((RecordMessage *)arg0)->unk3C0 = ((RecordMessage *)arg0)->unk3C0 + 1;
     }
 }
 extern "C" int sprintf(char *, const char *, ...);

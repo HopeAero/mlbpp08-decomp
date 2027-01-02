@@ -227,6 +227,13 @@ next:
 #pragma pool_data reset
 #pragma use_lmw_stmw reset
 
+typedef struct SuccessMateRow {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ void *unkDC;
+    /* 00E0 */ u8 padE0[0x24];
+    /* 0104 */ u8 obj104[0x104];
+    /* 0208 */ s32 unk208;
+} SuccessMateRow;
 #pragma opt_common_subs off
 #pragma cplusplus on
 /* Prepares one row of the list with a copy of the team mate. */
@@ -235,11 +242,11 @@ extern "C" void * SuccessMateRow_Create(void * arg0, s32 src_, s32 kind, s32 unu
     void * mii = (void *)mii_;
     Pane_Create(arg0);
     *(u8 **)arg0 = ((u8 *)lbl_1_data_53358);
-    SuccessMate_Create((s32)((u8 *)arg0 + 0x104));
-    *(void **)((u8 *)arg0 + 0xDC) = mii;
+    SuccessMate_Create((s32)(((SuccessMateRow *)arg0)->obj104));
+    ((SuccessMateRow *)arg0)->unkDC = mii;
     SuccessMateRow_Init(arg0);
-    *(s32 *)((u8 *)arg0 + 0x208) = kind;
-    SuccessMate_Copy((u8 *)arg0 + 0x104, (u8 *)src);
+    ((SuccessMateRow *)arg0)->unk208 = kind;
+    SuccessMate_Copy(((SuccessMateRow *)arg0)->obj104, (u8 *)src);
     ((u8 *)arg0)[0x230] = 0;
     ((u8 *)arg0)[0xFC] = *(u8 *)Text_GetLanguage();
     SuccessMateRow_Build(arg0);
@@ -725,7 +732,7 @@ void SuccessMateRow_DrawBatting(void *arg0, s32 pic) {
     s32 n;
     s32 v = 0;
     SurfBuilder_AddFromFileAt((void *)pic, FILE_ScsMateParts, 0x4000E3A0, 0x1D, 0);
-    n = Player_GetTrajectory(self + 0x104);
+    n = Player_GetTrajectory(((SuccessMateRow *)self)->obj104);
     sprintf((char *)buf, "%1d", n + 1);
     SurfBuilder_AddFromFileAt((void *)pic, FILE_ScsMateParts, lbl_1_data_53090[buf[0] - '0'], 0x9E, 0x20);
     if ((u32)n > 3) {
@@ -785,7 +792,7 @@ extern "C" void SuccessMateRow_DrawAbilities(u8 *arg0, s32 arg1) {
     for (i = 0; i < 6; i++) {
         (*(V1FC75C **)(arg0 + i * 4 + 0x218))->vf10(0);
     }
-    count = SuccessMateRow_ListAbilities(arg0, arg0 + 0x104, arr1, arr2, 6, 1);
+    count = SuccessMateRow_ListAbilities(arg0, ((SuccessMateRow *)arg0)->obj104, arr1, arr2, 6, 1);
     for (i = 0; i < count; i++) {
         AbilityPlate_Show(*(s32 *)(arg0 + i * 4 + 0x218), arr1[i], (u8)arr2[i], 0, 0);
         (*(V1FC75C **)(arg0 + i * 4 + 0x218))->vf10(1);

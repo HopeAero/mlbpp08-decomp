@@ -54,21 +54,45 @@ typedef struct SideChangeScene {
     u8 pad4C[0x4];
     /* 0050 */ s32 unk50;
     /* 0054 */ void *scene;
-    u8 pad58[0x19B0];
+    /* 0058 */ u8 pad58[0x18];
+    /* 0070 */ u8 obj70[0x1994];
+    /* 1A04 */ void *unk1A04;
     /* 1A08 */ u8 unk1A08;
     u8 pad1A09[0x3];
     /* 1A0C */ u32 unk1A0C;
     /* 1A10 */ u32 unk1A10;
     /* 1A14 */ void *sceneMan;
-    u8 pad1A18[0x48];
+    /* 1A18 */ s32 unk1A18;
+    /* 1A1C */ s32 unk1A1C;
+    /* 1A20 */ s32 unk1A20;
+    /* 1A24 */ s32 unk1A24;
+    /* 1A28 */ s32 unk1A28;
+    /* 1A2C */ s32 unk1A2C;
+    /* 1A30 */ s32 unk1A30;
+    /* 1A34 */ s32 unk1A34;
+    /* 1A38 */ s32 unk1A38;
+    /* 1A3C */ s32 unk1A3C;
+    /* 1A40 */ s32 unk1A40;
+    /* 1A44 */ s32 unk1A44;
+    /* 1A48 */ s32 unk1A48;
+    /* 1A4C */ s32 unk1A4C;
+    /* 1A50 */ s32 unk1A50;
+    /* 1A54 */ s32 unk1A54;
+    /* 1A58 */ s32 unk1A58;
+    /* 1A5C */ s32 unk1A5C;
     /* 1A60 */ s32 unk1A60;
-    u8 pad1A64[0x8C];
+    /* 1A64 */ u8 pad1A64[0xC];
+    /* 1A70 */ u8 obj1A70[0x70];
+    /* 1AE0 */ u8 obj1AE0[0x10];
     /* 1AF0 */ f32 unk1AF0;
-    u8 pad1AF4[0x14];
+    /* 1AF4 */ u8 pad1AF4[0xC];
+    /* 1B00 */ s32 unk1B00;
+    /* 1B04 */ void *unk1B04;
     /* 1B08 */ void *unk1B08;
-    u8 pad1B0C[0x4];
+    /* 1B0C */ s32 unk1B0C;
     /* 1B10 */ s32 inningBreakBoard;
-    u8 pad1B14[0xC];
+    /* 1B14 */ s32 unk1B14;
+    /* 1B18 */ u8 pad1B18[0x8];
 } SideChangeScene;
 /* Packs this screen loads (0 ends the list). */
 enum { ROW2A_LIST = 1, ROW2A_TAB, ROW2A_LEFT, ROW2A_RIGHT };
@@ -357,37 +381,37 @@ void *SideChangeScene_Create(void *arg0, void *arg1) {
     u8 *p = (u8 *)arg0;
     FieldScene_Create(arg0);
     *(void **)p = ((u8 *)lbl_1_data_6F248);
-    *(s32 *)(p + 0x1A0C) = 0x168;
-    *(s32 *)(p + 0x1A10) = 0;
-    *(s32 *)(p + 0x1A60) = 0;
-    SideChangeCamera_Create(p + 0x1A70);
-    Math_ClearVec4(p + 0x1AE0);
-    Math_ClearVec4(p + 0x1AF0);
-    *(s32 *)(p + 0x1B00) = 1;
-    *(s32 *)(p + 0x1B04) = 0;
-    *(s32 *)(p + 0x1B0C) = 0;
-    *(s32 *)(p + 0x1B10) = 0;
-    *(s32 *)(p + 0x1B14) = 0;
-    *(s32 *)(p + 0x1A14) = 0;
-    *(s32 *)(p + 0x1A18) = 0;
-    *(s32 *)(p + 0x1A1C) = 0;
-    *(s32 *)(p + 0x1A20) = 0;
-    *(s32 *)(p + 0x1A24) = 0;
-    *(s32 *)(p + 0x1A28) = 0;
-    *(s32 *)(p + 0x1A2C) = 0;
-    *(s32 *)(p + 0x1A30) = 0;
-    *(s32 *)(p + 0x1A34) = 0;
-    *(s32 *)(p + 0x1A38) = 0;
-    *(s32 *)(p + 0x1A3C) = 0;
-    *(s32 *)(p + 0x1A40) = 0;
-    *(s32 *)(p + 0x1A44) = 0;
-    *(s32 *)(p + 0x1A48) = 0;
-    *(s32 *)(p + 0x1A4C) = 0;
-    *(s32 *)(p + 0x1A50) = 0;
-    *(s32 *)(p + 0x1A54) = 0;
-    *(s32 *)(p + 0x1A58) = 0;
-    *(s32 *)(p + 0x1A5C) = 0;
-    *(s32 *)(p + 0x38) = 1;
+    *(s32 *)((u8 *)&((SideChangeScene *)p)->unk1A0C) = 0x168;
+    *(s32 *)((u8 *)&((SideChangeScene *)p)->unk1A10) = 0;
+    ((SideChangeScene *)p)->unk1A60 = 0;
+    SideChangeCamera_Create(((SideChangeScene *)p)->obj1A70);
+    Math_ClearVec4(((SideChangeScene *)p)->obj1AE0);
+    Math_ClearVec4((u8 *)&((SideChangeScene *)p)->unk1AF0);
+    ((SideChangeScene *)p)->unk1B00 = 1;
+    *(s32 *)((u8 *)&((SideChangeScene *)p)->unk1B04) = 0;
+    ((SideChangeScene *)p)->unk1B0C = 0;
+    ((SideChangeScene *)p)->inningBreakBoard = 0;
+    ((SideChangeScene *)p)->unk1B14 = 0;
+    *(s32 *)((u8 *)&((SideChangeScene *)p)->sceneMan) = 0;
+    ((SideChangeScene *)p)->unk1A18 = 0;
+    ((SideChangeScene *)p)->unk1A1C = 0;
+    ((SideChangeScene *)p)->unk1A20 = 0;
+    ((SideChangeScene *)p)->unk1A24 = 0;
+    ((SideChangeScene *)p)->unk1A28 = 0;
+    ((SideChangeScene *)p)->unk1A2C = 0;
+    ((SideChangeScene *)p)->unk1A30 = 0;
+    ((SideChangeScene *)p)->unk1A34 = 0;
+    ((SideChangeScene *)p)->unk1A38 = 0;
+    ((SideChangeScene *)p)->unk1A3C = 0;
+    ((SideChangeScene *)p)->unk1A40 = 0;
+    ((SideChangeScene *)p)->unk1A44 = 0;
+    ((SideChangeScene *)p)->unk1A48 = 0;
+    ((SideChangeScene *)p)->unk1A4C = 0;
+    ((SideChangeScene *)p)->unk1A50 = 0;
+    ((SideChangeScene *)p)->unk1A54 = 0;
+    ((SideChangeScene *)p)->unk1A58 = 0;
+    ((SideChangeScene *)p)->unk1A5C = 0;
+    ((SideChangeScene *)p)->unk38 = 1;
     return arg0;
 }
 
@@ -408,7 +432,7 @@ extern "C" void FieldScene_Release(void *);
 extern "C" void *lbl_1_bss_EAF8[];
 /* Frees the men and the bat of the scene of the change of sides. */
 extern "C" void SideChangeScene_Release(void *arg0) {
-    VDelObj *obj = M2C_FIELD(arg0, VDelObj **, 0x1B04);
+    VDelObj *obj = ((VDelObj *)((SideChangeScene *)arg0)->unk1B04);
     u8 *p;
     s32 i;
     if (obj != 0) {
@@ -419,10 +443,10 @@ extern "C" void SideChangeScene_Release(void *arg0) {
     }
     p = (u8 *)arg0;
     for (i = 0; i < 0x13; i++) {
-        void *q = *(void **)(p + 0x1A14);
+        void *q = ((SideChangeScene *)p)->sceneMan;
         if (q != 0) {
             SceneMan_Destroy(q, 1);
-            *(void **)(p + 0x1A14) = 0;
+            ((SideChangeScene *)p)->sceneMan = 0;
         }
         p += 4;
     }
@@ -434,8 +458,8 @@ extern "C" void SideChangeScene_Release(void *arg0) {
 /* Asks for the files of the scene of the change of sides. */
 void SideChangeScene_RequestFiles(void *arg0) {
     FieldScene_RequestFiles(arg0);
-    FileList_AddFile(M2C_FIELD(arg0, void **, 0x1A04), FILE_demo_change);
-    FileList_SetLoading(M2C_FIELD(arg0, void **, 0x1A04), 1);
+    FileList_AddFile(((SideChangeScene *)arg0)->unk1A04, FILE_demo_change);
+    FileList_SetLoading(((SideChangeScene *)arg0)->unk1A04, 1);
 }
 extern void FieldScene_Build(void *);
 extern s32 FieldScene_CreateNodes(void *, s32);
@@ -582,14 +606,14 @@ void SideChangeScene_CreateMen(u8 *self) {
     s32 j;
 
     r = (s32)MatchLoad_GetCrew((void *)MatchLoad_Get());
-    ((void (*)(void *, s32, s32))ModelSet_Init)(self + 0x70, ((SideChangeScene *)self)->unk48, 0);
+    ((void (*)(void *, s32, s32))ModelSet_Init)(((SideChangeScene *)self)->obj70, ((SideChangeScene *)self)->unk48, 0);
     for (i = 0; i < 0x13; i++) {
         void *p = ((void *(*)(u32))Memory_New)(0x70);
         s32 kind;
         if (p != 0) {
             p = ((void *(*)(void *))SceneMan_Create)(p);
         }
-        ((void **)(self + 0x1A14))[i] = p;
+        ((void **)((u8 *)&((SideChangeScene *)self)->sceneMan))[i] = p;
         kind = 2;
         if ((((SideChangeScene *)self)->unk1A60 == 2 && i == 0) || (((SideChangeScene *)self)->unk1A60 == 4 && i == 9)) {
             kind = 1;
@@ -602,9 +626,9 @@ void SideChangeScene_CreateMen(u8 *self) {
                 kind = 1;
             }
         }
-        ((void (*)(void *, void *, s32))SceneMan_CreateModel)(((void **)(self + 0x1A14))[i], self + 0x70, kind);
-        ((s32 (*)())SceneMan_SetVisible)(((void **)(self + 0x1A14))[i], 0);
-        ((void (*)(void *, s32))ModelDetail_AddModel)(((SideChangeScene *)self)->unk1B08, fn_1_2AA894(((void **)(self + 0x1A14))[i]));
+        ((void (*)(void *, void *, s32))SceneMan_CreateModel)(((void **)((u8 *)&((SideChangeScene *)self)->sceneMan))[i], ((SideChangeScene *)self)->obj70, kind);
+        ((s32 (*)())SceneMan_SetVisible)(((void **)((u8 *)&((SideChangeScene *)self)->sceneMan))[i], 0);
+        ((void (*)(void *, s32))ModelDetail_AddModel)(((SideChangeScene *)self)->unk1B08, fn_1_2AA894(((void **)((u8 *)&((SideChangeScene *)self)->sceneMan))[i]));
     }
     if (gMatch->unk2B == 1) {
         for (j = 0; j < 9; j++) {
@@ -647,21 +671,21 @@ void SideChangeScene_PlaceFielders(u8 *arg0) {
     s32 i;
 
     for (i = 0, off = 0; i <= 8; i++, off += 0x150, p += 4) {
-        SceneMan_SetupMember(*(void **)(p + 0x1A14), i, 0, 1);
+        SceneMan_SetupMember(((SideChangeScene *)p)->sceneMan, i, 0, 1);
         if (SideChangeScene_CanWalkToDugout(arg0, i) != 0) {
             e = ((u8 *)gField) + off;
-            SceneMan_SetPosition(*(void **)(p + 0x1A14), Math_SetVec4(a, 10.26739f * *(f32 *)(e + 0x2C8), 0.0f, 10.26739f * *(f32 *)(e + 0x2CC)), 1);
-            SceneMan_WalkTo(*(void **)(p + 0x1A14), arg0 + 0x1AF0, 1, 0);
+            SceneMan_SetPosition(((SideChangeScene *)p)->sceneMan, Math_SetVec4(a, 10.26739f * *(f32 *)(e + 0x2C8), 0.0f, 10.26739f * *(f32 *)(e + 0x2CC)), 1);
+            SceneMan_WalkTo(((SideChangeScene *)p)->sceneMan, (u8 *)&((SideChangeScene *)arg0)->unk1AF0, 1, 0);
         } else {
             e = ((u8 *)gField) + off;
-            SceneMan_SetPosition(*(void **)(p + 0x1A14), Math_SetVec4(b, 10.26739f * *(f32 *)(e + 0x2C8), 0.0f, 10.26739f * *(f32 *)(e + 0x2CC)), 1);
-            SceneMan_WalkTo(*(void **)(p + 0x1A14), Math_SetVec4(c, 0.0f, 0.0f, 0.0f), 1, 0);
+            SceneMan_SetPosition(((SideChangeScene *)p)->sceneMan, Math_SetVec4(b, 10.26739f * *(f32 *)(e + 0x2C8), 0.0f, 10.26739f * *(f32 *)(e + 0x2CC)), 1);
+            SceneMan_WalkTo(((SideChangeScene *)p)->sceneMan, Math_SetVec4(c, 0.0f, 0.0f, 0.0f), 1, 0);
         }
-        SceneMan_SkipRandomFrames(*(void **)(p + 0x1A14));
-        fn_1_2AAA20(*(int **)(p + 0x1A14));
-        SceneMan_SetVisible(*(void **)(p + 0x1A14), 1);
+        SceneMan_SkipRandomFrames(((SideChangeScene *)p)->sceneMan);
+        fn_1_2AAA20(((int *)((SideChangeScene *)p)->sceneMan));
+        SceneMan_SetVisible(((SideChangeScene *)p)->sceneMan, 1);
     }
-    SceneMan_WalkTo(((SideChangeScene *)arg0)->sceneMan, arg0 + 0x1AF0, 0, 0);
+    SceneMan_WalkTo(((SideChangeScene *)arg0)->sceneMan, (u8 *)&((SideChangeScene *)arg0)->unk1AF0, 0, 0);
 }
 
 extern void *MatchCrew_GetFirstCoach(void *);
@@ -847,9 +871,9 @@ void SideChangeScene_Update(void *arg0) {
     u8 *self = (u8 *)arg0;
     FieldScene_Update();
     SideChangeScene_CheckEnd(self);
-    Scene_GetCamera(*(void **)(self + 0x54), 0);
+    Scene_GetCamera(((SideChangeScene *)self)->scene, 0);
     Camera_SaveProjection();
-    switch (*(s32 *)(self + 0x1A60)) {
+    switch (((SideChangeScene *)self)->unk1A60) {
     default:
         SideChangeScene_UpdateMen(self);
         break;
@@ -860,12 +884,12 @@ void SideChangeScene_Update(void *arg0) {
         SideChangeScene_UpdatePitcherView((Scene_2AA25C *)self);
         break;
     }
-    if (*(void **)(self + 0x1B04) != 0 && BatModel_IsVisible(*(void **)(self + 0x1B04)) != 0) {
-        Model_GetBoneTransform(buf, fn_1_2AA894(*(void **)(self + 0x1A38)), 0x12);
-        BatModel_SetTransform(*(void **)(self + 0x1B04), buf);
+    if (((SideChangeScene *)self)->unk1B04 != 0 && BatModel_IsVisible(((SideChangeScene *)self)->unk1B04) != 0) {
+        Model_GetBoneTransform(buf, fn_1_2AA894(*(void **)((u8 *)&((SideChangeScene *)self)->unk1A38)), 0x12);
+        BatModel_SetTransform(((SideChangeScene *)self)->unk1B04, buf);
     }
     SideChangeScene_UpdateCamera(self);
-    *(s32 *)(self + 0x1A10) = *(s32 *)(self + 0x1A10) + 1;
+    *(s32 *)((u8 *)&((SideChangeScene *)self)->unk1A10) = ((s32)((SideChangeScene *)self)->unk1A10) + 1;
 }
 
 extern s32 fn_1_2AB344(void *);
@@ -876,15 +900,15 @@ extern void SceneMan_Update(void *);
 /* Moves the men of the change of sides and hides the ones who have arrived. */
 void SideChangeScene_UpdateMen(u8 *self) {
     s32 i;
-    if (*(s32 *)(self + 0x1A60) == 3) {
-        FQuat2AB260 q = SceneMan_GetPosition(*(void **)(self + 0x1A14 + fn_1_2AB344(self + 0x1A70) * 4));
+    if (((SideChangeScene *)self)->unk1A60 == 3) {
+        FQuat2AB260 q = SceneMan_GetPosition(*(void **)(self + 0x1A14 + fn_1_2AB344(((SideChangeScene *)self)->obj1A70) * 4));
         SideChangeCamera_LookAt(self + 0x1A70, (f32 *)&q);
     }
     for (i = 0; i <= 15; i++) {
-        if (*(void **)(self + 0x1A14) != 0 && fn_1_2AB34C(*(void **)(self + 0x1A14)) == 1 && fn_1_2AB354(*(int **)(self + 0x1A14)) == 0) {
-            SceneMan_SetVisible(*(void **)(self + 0x1A14), 0);
+        if (((SideChangeScene *)self)->sceneMan != 0 && fn_1_2AB34C(((SideChangeScene *)self)->sceneMan) == 1 && fn_1_2AB354(((int *)((SideChangeScene *)self)->sceneMan)) == 0) {
+            SceneMan_SetVisible(((SideChangeScene *)self)->sceneMan, 0);
         }
-        SceneMan_Update(*(void **)(self + 0x1A14));
+        SceneMan_Update(((SideChangeScene *)self)->sceneMan);
         self += 4;
     }
 }
@@ -995,7 +1019,7 @@ void SideChangeScene_UpdateFirstInning(S2AB578 *self) {
             } else {
                 ((void (*)(void *, s32))Stadium_SetCrowdLevel)(((void *(*)(void))Ballpark_GetStadium)(), 1);
             }
-            ((void (*)(void *))SideChangeCamera_StartFirstInning)((u8 *)self + 0x1A70);
+            ((void (*)(void *))SideChangeCamera_StartFirstInning)(((SideChangeScene *)self)->obj1A70);
             SideChangeScene_PlaceForPlay((Scene_2AA25C *)self);
             self->state++;
         }
@@ -1084,7 +1108,7 @@ void SideChangeScene_CheckEnd(u8 *arg0) {
         if (self->unk1A10 >= self->unk1A0C) {
             s32 v = self->unk1A60;
             if (v != 2 && v != 4 && CommentaryTask_Get() != 0 && CommentaryTask_GetFramesLeft(CommentaryTask_Get()) != 0) {
-                *(s32 *)((u8 *)self + 0x1A10) = (s32)self->unk1A0C;
+                *(s32 *)((u8 *)&((SideChangeScene *)self)->unk1A10) = (s32)self->unk1A0C;
                 return;
             }
             Fade_CoverWith(10, 0, 0, 0);
@@ -1102,7 +1126,7 @@ extern void Announcer_OpenSideChange(void *);
 /* Moves the camera of the change of sides and shows the stadium with it. */
 void SideChangeScene_UpdateCamera(u8 *arg0) {
     SideChangeScene *self = (SideChangeScene *)arg0;
-    SideChangeCamera_Apply((u8 *)self + 0x1A70, Scene_GetCamera(self->scene, 0));
+    SideChangeCamera_Apply(((SideChangeScene *)self)->obj1A70, Scene_GetCamera(self->scene, 0));
     CameraDirector_UseCamera(Stadium_Get(), Scene_GetCamera(self->scene, 0));
 }
 
@@ -1155,7 +1179,7 @@ extern "C" void SideChangeScene_WaitFadeOut(VObjG *arg0) {
 void SideChangeScene_OpenBoard(u8 *arg0) {
     SideChangeScene *self = (SideChangeScene *)arg0;
     if (self->inningBreakBoard == 0) {
-        *(void **)((u8 *)self + 0x1B10) = InningBreakBoard_New((u8 *)self, (void *)(self->unk50));
+        *(void **)((u8 *)&((SideChangeScene *)self)->inningBreakBoard) = InningBreakBoard_New((u8 *)self, (void *)(self->unk50));
     }
 }
 
@@ -1163,7 +1187,7 @@ void SideChangeScene_OpenBoard(u8 *arg0) {
 /* Removes the scene of the change of sides. */
 void *SideChangeScene_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        SideChangeCamera_Destroy((u8 *)arg0 + 0x1A70, -1);
+        SideChangeCamera_Destroy(((SideChangeScene *)arg0)->obj1A70, -1);
         FieldScene_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);

@@ -184,38 +184,50 @@ void *SeasonPictureBand_New(void *arg0) {
     return p;
 }
 
+typedef struct SeasonPictureBand {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ s32 unkDC;
+    /* 00E0 */ void *unkE0;
+    /* 00E4 */ void *unkE4;
+    /* 00E8 */ void *unkE8;
+    /* 00EC */ void *unkEC;
+    /* 00F0 */ f32 unkF0;
+    /* 00F4 */ f32 unkF4;
+    /* 00F8 */ u8 padF8[0x8];
+    /* 0100 */ f32 unk100;
+} SeasonPictureBand;
 #pragma cplusplus on
 extern "C" void SeasonPictureBand_Build(u8 *arg0) {
     Obj5ED3 *n;
     Obj5ED3 *old;
     Pane_SetRoot(arg0, 0);
     n = (Obj5ED3 *)Node_AddChild(arg0);
-    old = *(Obj5ED3 **)(arg0 + 0xE0);
+    old = ((Obj5ED3 *)((SeasonPictureBand *)arg0)->unkE0);
     if (old != 0 && old != n && old != 0) {
         old->vf08(1);
     }
-    *(Obj5ED3 **)(arg0 + 0xE0) = n;
+    *(Obj5ED3 **)((u8 *)&((SeasonPictureBand *)arg0)->unkE0) = n;
     n = (Obj5ED3 *)Window_New(n);
-    old = *(Obj5ED3 **)(arg0 + 0xE4);
+    old = ((Obj5ED3 *)((SeasonPictureBand *)arg0)->unkE4);
     if (old != 0 && old != n && old != 0) {
         old->vf08(1);
     }
-    *(Obj5ED3 **)(arg0 + 0xE4) = n;
+    *(Obj5ED3 **)((u8 *)&((SeasonPictureBand *)arg0)->unkE4) = n;
     Pane_SetRoot(n, 0);
-    ((Obj5ED3 *)*(void **)(arg0 + 0xE4))->vf10(0);
-    n = (Obj5ED3 *)Picture_AddEmpty(*(void **)(arg0 + 0xE0));
-    old = *(Obj5ED3 **)(arg0 + 0xE8);
+    ((Obj5ED3 *)((SeasonPictureBand *)arg0)->unkE4)->vf10(0);
+    n = (Obj5ED3 *)Picture_AddEmpty(((SeasonPictureBand *)arg0)->unkE0);
+    old = ((Obj5ED3 *)((SeasonPictureBand *)arg0)->unkE8);
     if (old != 0 && old != n && old != 0) {
         old->vf08(1);
     }
-    *(Obj5ED3 **)(arg0 + 0xE8) = n;
+    *(Obj5ED3 **)((u8 *)&((SeasonPictureBand *)arg0)->unkE8) = n;
     n->vf10(0);
     n = (Obj5ED3 *)TimedValue_New();
-    old = *(Obj5ED3 **)(arg0 + 0xEC);
+    old = ((Obj5ED3 *)((SeasonPictureBand *)arg0)->unkEC);
     if (old != 0 && old != n && old != 0) {
         old->vf18(1);
     }
-    *(Obj5ED3 **)(arg0 + 0xEC) = n;
+    *(Obj5ED3 **)((u8 *)&((SeasonPictureBand *)arg0)->unkEC) = n;
 }
 #pragma cplusplus reset
 
@@ -224,18 +236,18 @@ extern "C" void Window_AddPictureArray(void *, s32, void *, s32, s32, s32);
 extern "C" void SeasonPictureBand_SetPlace(void *p, s32 arg1) {
     u8 *arg0 = (u8 *)p;
     f32 v[4] __attribute__((aligned(16)));
-    *(s32 *)(arg0 + 0xDC) = arg1;
+    ((SeasonPictureBand *)arg0)->unkDC = arg1;
     if (arg1 == 2) {
-        Picture_Load(*(void **)(arg0 + 0xE8), FILE_season_picture_text, *(s32 *)(((u8 *)lbl_1_data_152DC8) + arg1 * 16));
-        ((Obj5ED3 *)*(void **)(arg0 + 0xE8))->vf10(1);
+        Picture_Load(((SeasonPictureBand *)arg0)->unkE8, FILE_season_picture_text, *(s32 *)(((u8 *)lbl_1_data_152DC8) + arg1 * 16));
+        ((Obj5ED3 *)((SeasonPictureBand *)arg0)->unkE8)->vf10(1);
     } else {
-        Window_AddPictureArray(*(void **)(arg0 + 0xE4), FILE_season_picture_text, ((u8 *)lbl_1_data_152DC8) + arg1 * 16, 3, 0, 0);
-        ((Obj5ED3 *)*(void **)(arg0 + 0xE4))->vf10(1);
+        Window_AddPictureArray(((SeasonPictureBand *)arg0)->unkE4, FILE_season_picture_text, ((u8 *)lbl_1_data_152DC8) + arg1 * 16, 3, 0, 0);
+        ((Obj5ED3 *)((SeasonPictureBand *)arg0)->unkE4)->vf10(1);
     }
     {
-        void *o = *(void **)(arg0 + 0xE0);
+        void *o = ((SeasonPictureBand *)arg0)->unkE0;
         SeasonLayout_GetPicturePosition(v, FILE_season_picture_text,
-            *(s32 *)(((u8 *)lbl_1_data_152DC8) + *(s32 *)(arg0 + 0xDC) * 16 + 0xC));
+            *(s32 *)(((u8 *)lbl_1_data_152DC8) + ((SeasonPictureBand *)arg0)->unkDC * 16 + 0xC));
         Pane_SetPos(o, v);
     }
 }
@@ -245,48 +257,48 @@ extern "C" void SeasonPictureBand_SetLeaving(u8 *self, u8 flag) {
     f32 y;
     self[0x110] = flag;
     y = (*(f32 *)lbl_1_data_152DF8) + Layout_GetWidth();
-    switch (*(s32 *)(self + 0xDC)) {
+    switch (((SeasonPictureBand *)self)->unkDC) {
     case 0:
         if (self[0x110] != 0) {
-            Vec4_Set(self + 0xF0, 0.0f, y, 0.0f, 1.0f);
+            Vec4_Set((u8 *)&((SeasonPictureBand *)self)->unkF0, 0.0f, y, 0.0f, 1.0f);
         } else {
             Vec4_Set(self + 0xF0, -y, 0.0f, 0.0f, 1.0f);
         }
-        Pane_SetX(*(void **)(self + 0xE0), *(f32 *)(self + 0xF0));
+        Pane_SetX(((SeasonPictureBand *)self)->unkE0, ((SeasonPictureBand *)self)->unkF0);
         break;
     case 1:
         if (self[0x110] != 0) {
-            Vec4_Set(self + 0xF0, 0.0f, -y, 0.0f, 1.0f);
+            Vec4_Set((u8 *)&((SeasonPictureBand *)self)->unkF0, 0.0f, -y, 0.0f, 1.0f);
         } else {
             Vec4_Set(self + 0xF0, y, 0.0f, 0.0f, 1.0f);
         }
-        Pane_SetX(*(void **)(self + 0xE0), *(f32 *)(self + 0xF0));
+        Pane_SetX(((SeasonPictureBand *)self)->unkE0, ((SeasonPictureBand *)self)->unkF0);
         break;
     case 2:
         if (self[0x110] != 0) {
-            Vec4_Set(self + 0xF0, 1.0f, 0.0f, 0.0f, 1.0f);
+            Vec4_Set((u8 *)&((SeasonPictureBand *)self)->unkF0, 1.0f, 0.0f, 0.0f, 1.0f);
         } else {
             Vec4_Set(self + 0xF0, 0.0f, 1.0f, 0.0f, 1.0f);
         }
-        Pane_SetScaleY(*(void **)(self + 0xE8), *(f32 *)(self + 0xF0));
+        Pane_SetScaleY(((SeasonPictureBand *)self)->unkE8, ((SeasonPictureBand *)self)->unkF0);
         break;
     }
     if (self[0x110] != 0) {
-        Vec4_Set(self + 0x100, 1.0f, 0.0f, 0.0f, 1.0f);
+        Vec4_Set((u8 *)&((SeasonPictureBand *)self)->unk100, 1.0f, 0.0f, 0.0f, 1.0f);
     } else {
         Vec4_Set(self + 0x100, 0.0f, 1.0f, 0.0f, 1.0f);
     }
-    Node_SetAlphaTree(*(void **)(self + 0xE0), *(f32 *)(self + 0x100));
+    Node_SetAlphaTree(((SeasonPictureBand *)self)->unkE0, ((SeasonPictureBand *)self)->unk100);
 }
 #pragma opt_optimizecontrolflow reset
 
 void SeasonPictureBand_StartMove(s32 arg0, s32 arg1) {
     u8 *p = (u8 *)arg0;
-    s32 state = *(s32 *)(p + 0xdc);
+    s32 state = ((SeasonPictureBand *)p)->unkDC;
     if (!state || state == 1) {
-        (*(V5EC404Obj **)(p + 0xec))->vf08(*(f32 *)(p + 0xf0), *(f32 *)(p + 0xf4), (f32)arg1);
+        (((V5EC404Obj *)((SeasonPictureBand *)p)->unkEC))->vf08(((SeasonPictureBand *)p)->unkF0, ((SeasonPictureBand *)p)->unkF4, (f32)arg1);
     } else if (state == 2) {
-        (*(V5EC404Obj **)(p + 0xec))->vf08(*(f32 *)(p + 0xf0), *(f32 *)(p + 0xf4), (f32)arg1);
+        (((V5EC404Obj *)((SeasonPictureBand *)p)->unkEC))->vf08(((SeasonPictureBand *)p)->unkF0, ((SeasonPictureBand *)p)->unkF4, (f32)arg1);
     }
 }
 
@@ -294,28 +306,28 @@ extern "C" s32 SeasonPictureBand_UpdateMove(s32 a0) {
     u8 *arg0 = (u8 *)a0;
     void *p;
     s32 st;
-    if (((Obj5EB660 *)*(void **)(arg0 + 0xEC))->vf14() == 0) {
+    if (((Obj5EB660 *)((SeasonPictureBand *)arg0)->unkEC)->vf14() == 0) {
         return 0;
     }
-    ((Obj5EB660 *)*(void **)(arg0 + 0xEC))->vf10();
-    st = *(s32 *)(arg0 + 0xDC);
+    ((Obj5EB660 *)((SeasonPictureBand *)arg0)->unkEC)->vf10();
+    st = ((SeasonPictureBand *)arg0)->unkDC;
     if ((u32)st <= 1) {
         if (arg0[0x110] == 0) {
-            p = *(void **)(arg0 + 0xE0);
-            ((void (*)(void *, f32))Pane_SetX)(p, ((f32 (*)(void *))TimedValue_GetCurrentValue)(*(void **)(arg0 + 0xEC)));
+            p = ((SeasonPictureBand *)arg0)->unkE0;
+            ((void (*)(void *, f32))Pane_SetX)(p, ((f32 (*)(void *))TimedValue_GetCurrentValue)(((SeasonPictureBand *)arg0)->unkEC));
         }
     } else if (st == 2) {
-        p = *(void **)(arg0 + 0xE8);
-        ((void (*)(void *, f32))Pane_SetScaleY)(p, ((f32 (*)(void *))TimedValue_GetCurrentValue)(*(void **)(arg0 + 0xEC)));
+        p = ((SeasonPictureBand *)arg0)->unkE8;
+        ((void (*)(void *, f32))Pane_SetScaleY)(p, ((f32 (*)(void *))TimedValue_GetCurrentValue)(((SeasonPictureBand *)arg0)->unkEC));
     }
     if (arg0[0x110] != 0) {
-        p = *(void **)(arg0 + 0xE0);
-        Node_SetAlphaTree(p, 1.0f - ((f32 (*)(void *))TimedValue_GetProgress)(*(void **)(arg0 + 0xEC)));
+        p = ((SeasonPictureBand *)arg0)->unkE0;
+        Node_SetAlphaTree(p, 1.0f - ((f32 (*)(void *))TimedValue_GetProgress)(((SeasonPictureBand *)arg0)->unkEC));
     } else {
-        p = *(void **)(arg0 + 0xE0);
-        Node_SetAlphaTree(p, ((f32 (*)(void *))TimedValue_GetProgress)(*(void **)(arg0 + 0xEC)));
+        p = ((SeasonPictureBand *)arg0)->unkE0;
+        Node_SetAlphaTree(p, ((f32 (*)(void *))TimedValue_GetProgress)(((SeasonPictureBand *)arg0)->unkEC));
     }
-    return ((Obj5EB660 *)*(void **)(arg0 + 0xEC))->vf14();
+    return ((Obj5EB660 *)((SeasonPictureBand *)arg0)->unkEC)->vf14();
 }
 
 #pragma cplusplus on

@@ -32,9 +32,22 @@
 
 /* Season Setup Menu: 0x2C40 bytes. */
 typedef struct SeasonSetupMenu {
-    u8 pad0[0x2C34];
+    /* 0000 */ u8 pad0[0x2B98];
+    /* 2B98 */ u8 obj2B98[0xC];
+    /* 2BA4 */ int unk2BA4;
+    /* 2BA8 */ u8 obj2BA8[0x6C];
+    /* 2C14 */ s8 unk2C14;
+    /* 2C15 */ u8 pad2C15[0x3];
+    /* 2C18 */ s32 unk2C18;
+    /* 2C1C */ void *unk2C1C;
+    /* 2C20 */ void *unk2C20;
+    /* 2C24 */ void *unk2C24;
+    /* 2C28 */ void *unk2C28;
+    /* 2C2C */ u8 pad2C2C[0x4];
+    /* 2C30 */ void *unk2C30;
     /* 2C34 */ void *unk2C34;
-    u8 pad2C38[0x8];
+    /* 2C38 */ void *unk2C38;
+    /* 2C3C */ u8 pad2C3C[0x4];
 } SeasonSetupMenu;
 
 /* SeasonSetupMenu_RefreshSetupCursor's message ids (.data+0x15B7B8); first in .data so they are reached from its base. */
@@ -966,22 +979,22 @@ extern void *lbl_1_data_15B7D0[78];
 void *SeasonSetupMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
     *(void **)arg0 = lbl_1_data_15B7D0;
-    *(int *)((u8 *)arg0 + 0x2BA4) = -1;
-    ListCursor_Create((u8 *)arg0 + 0x2BA8);
-    *((u8 *)arg0 + 0x2C14) = 0;
-    *(int *)((u8 *)arg0 + 0x2C18) = 0;
-    *(int *)((u8 *)arg0 + 0x2C1C) = 0;
-    *(int *)((u8 *)arg0 + 0x2C20) = 0;
-    *(int *)((u8 *)arg0 + 0x2C38) = 0;
-    memset((u8 *)arg0 + 0x2C28, 0, 8);
-    memset((u8 *)arg0 + 0x2C30, 0, 8);
+    ((SeasonSetupMenu *)arg0)->unk2BA4 = -1;
+    ListCursor_Create(((SeasonSetupMenu *)arg0)->obj2BA8);
+    *((u8 *)&((SeasonSetupMenu *)arg0)->unk2C14) = 0;
+    *(int *)((u8 *)&((SeasonSetupMenu *)arg0)->unk2C18) = 0;
+    *(int *)((u8 *)&((SeasonSetupMenu *)arg0)->unk2C1C) = 0;
+    *(int *)((u8 *)&((SeasonSetupMenu *)arg0)->unk2C20) = 0;
+    *(int *)((u8 *)&((SeasonSetupMenu *)arg0)->unk2C38) = 0;
+    memset((u8 *)&((SeasonSetupMenu *)arg0)->unk2C28, 0, 8);
+    memset((u8 *)&((SeasonSetupMenu *)arg0)->unk2C30, 0, 8);
     return arg0;
 }
 
 /* Cleans up the Season setup screen. */
 void *SeasonSetupMenu_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        ListCursor_Destroy((u8 *)arg0 + 0x2BA8, -1);
+        ListCursor_Destroy(((SeasonSetupMenu *)arg0)->obj2BA8, -1);
         SeasonScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -1005,17 +1018,17 @@ extern "C" void SeasonSetupMenu_Release(u8 *arg0) {
             *(Obj657618 **)(arg0 + i * 4 + 0x2C30) = 0;
         }
     }
-    if (*(Obj657618 **)(arg0 + 0x2C20) != 0) {
-        delete *(Obj657618 **)(arg0 + 0x2C20);
-        *(Obj657618 **)(arg0 + 0x2C20) = 0;
+    if (((Obj657618 *)((SeasonSetupMenu *)arg0)->unk2C20) != 0) {
+        delete ((Obj657618 *)((SeasonSetupMenu *)arg0)->unk2C20);
+        *(Obj657618 **)((u8 *)&((SeasonSetupMenu *)arg0)->unk2C20) = 0;
     }
-    if (*(Obj657618 **)(arg0 + 0x2C24) != 0) {
-        delete *(Obj657618 **)(arg0 + 0x2C24);
-        *(Obj657618 **)(arg0 + 0x2C24) = 0;
+    if (((Obj657618 *)((SeasonSetupMenu *)arg0)->unk2C24) != 0) {
+        delete ((Obj657618 *)((SeasonSetupMenu *)arg0)->unk2C24);
+        *(Obj657618 **)((u8 *)&((SeasonSetupMenu *)arg0)->unk2C24) = 0;
     }
-    if (*(Obj657618 **)(arg0 + 0x2C38) != 0) {
-        delete *(Obj657618 **)(arg0 + 0x2C38);
-        *(Obj657618 **)(arg0 + 0x2C38) = 0;
+    if (((Obj657618 *)((SeasonSetupMenu *)arg0)->unk2C38) != 0) {
+        delete ((Obj657618 *)((SeasonSetupMenu *)arg0)->unk2C38);
+        *(Obj657618 **)((u8 *)&((SeasonSetupMenu *)arg0)->unk2C38) = 0;
     }
 }
 #pragma cplusplus reset
@@ -1024,20 +1037,20 @@ extern "C" void SeasonSetupMenu_Release(u8 *arg0) {
 /* Starts the entrance to the Season setup screen. */
 extern "C" void SeasonSetupMenu_StartEnter(u8 *arg0) {
     fn_1_14348(arg0);
-    (*(VObj64B **)(arg0 + 0x2C20))->vf10(0);
+    (((VObj64B *)((SeasonSetupMenu *)arg0)->unk2C20))->vf10(0);
 }
 
 #pragma cplusplus on
 /* Refreshes the Season setup screen. */
 extern "C" void SeasonSetupMenu_Refresh(u8 *arg0) {
     SeasonScreen_Refresh(arg0);
-    (*(VObj64B **)(arg0 + 0x2C20))->vf10(1);
+    (((VObj64B *)((SeasonSetupMenu *)arg0)->unk2C20))->vf10(1);
 }
 
 /* Starts leaving the Season setup screen. */
 extern "C" void SeasonSetupMenu_StartLeave(u8 *arg0) {
     fn_1_17308(arg0);
-    (*(VObj64B **)(arg0 + 0x2C20))->vf10(0);
+    (((VObj64B *)((SeasonSetupMenu *)arg0)->unk2C20))->vf10(0);
 }
 
 #pragma cplusplus reset
@@ -1052,10 +1065,10 @@ void SeasonSetupMenu_RequestFiles(void *arg0) {
     Scene_SetFiles(Scene_GetManager(), (void *)lbl_1_rodata_40930, 1);
     Season_GetData();
     if (SeasonDataBase_IsReady() != 0) {
-        *(void **)((u8 *)arg0 + 0x2c1c) = 0;
+        ((SeasonSetupMenu *)arg0)->unk2C1C = 0;
     } else {
         SeasonDataBase_RunSetup(Season_GetData(), 4);
-        *(void **)((u8 *)arg0 + 0x2c1c) = (void *)Season_CountTeams();
+        ((SeasonSetupMenu *)arg0)->unk2C1C = (void *)Season_CountTeams();
     }
 }
 
@@ -1075,15 +1088,15 @@ void *SeasonSetupMenu_BuildNextTeamLineup(void *arg0) {
     extern void *Season_GetData(void);
     u8 *p = arg0;
     void *ret = 0;
-    if (*(s32 *)(p + 0x2C18) >= *(s32 *)(p + 0x2C1C)) {
+    if (((SeasonSetupMenu *)p)->unk2C18 >= *(s32 *)((u8 *)&((SeasonSetupMenu *)p)->unk2C1C)) {
         ret = (void *)1;
     } else {
-        Lineup_BuildForTeam(*(s32 *)(p + 0x2C18), p[0x2C14]);
+        Lineup_BuildForTeam(((SeasonSetupMenu *)p)->unk2C18, p[0x2C14]);
         if (p[0x2C14] != 0) {
-            *(s32 *)(p + 0x2C18) += 1;
+            ((SeasonSetupMenu *)p)->unk2C18 += 1;
         }
-        *(s8 *)(p + 0x2C14) = !p[0x2C14];
-        if (*(s32 *)(p + 0x2C18) >= *(s32 *)(p + 0x2C1C)) {
+        ((SeasonSetupMenu *)p)->unk2C14 = !p[0x2C14];
+        if (((SeasonSetupMenu *)p)->unk2C18 >= *(s32 *)((u8 *)&((SeasonSetupMenu *)p)->unk2C1C)) {
             SeasonDataBase_RunSetup(Season_GetData(), 8);
             ret = (void *)1;
         }
@@ -1097,7 +1110,7 @@ void SeasonSetupMenu_Build(u8 *arg0) {
     extern void SeasonSetupMenu_RefreshSetupCursor(void *, int);
     SeasonScreen_Build(arg0);
     Screen_AddTitle(arg0, FILE_season_opening_startsetting, 0x40000264);
-    ListCursor_SetVerticalMode(arg0 + 0x2BA8, 0);
+    ListCursor_SetVerticalMode(((SeasonSetupMenu *)arg0)->obj2BA8, 0);
     ListCursor_InitLine(arg0 + 0x2BA8, 2, 0, 0);
     SeasonSetupMenu_BuildSetupRows(arg0);
     SeasonSetupMenu_RefreshSetupCursor(arg0, 1);
@@ -1128,7 +1141,7 @@ __declspec(section ".rodata") Unk435214Tbl lbl_1_rodata_40938 = {
 
 /* Copies the selected input method into the season setup screen. */
 void SeasonSetupMenu_InstallInputHandler(void *__restrict arg0, Unk435214 arg1) {
-    Unk435214 *__restrict dst = (Unk435214 *)((u8 *)arg0 + 0x2B98);
+    Unk435214 *__restrict dst = (Unk435214 *)(((SeasonSetupMenu *)arg0)->obj2B98);
     Unk435214 *__restrict src = &arg1;
     dst->unk0 = src->unk0;
     dst->unk4 = src->unk4;
@@ -1138,12 +1151,12 @@ void SeasonSetupMenu_InstallInputHandler(void *__restrict arg0, Unk435214 arg1) 
 #pragma cplusplus on
 extern "C" void SeasonSetupMenu_HandleOptionsButton(u8 *arg0) {
     if (Input_IsUpPressed(0) != 0) {
-        ListCursor_SetIndex(arg0 + 0x2BA8, 1);
+        ListCursor_SetIndex(((SeasonSetupMenu *)arg0)->obj2BA8, 1);
         SeasonSetupMenu_RefreshSetupCursor(arg0, 0);
         ((void (*)(void *, int))SeasonSetupMenu_SetInputMode)(arg0, 1);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
     } else if (Input_IsDownPressed(0) != 0) {
-        ListCursor_SetIndex(arg0 + 0x2BA8, 0);
+        ListCursor_SetIndex(((SeasonSetupMenu *)arg0)->obj2BA8, 0);
         SeasonSetupMenu_RefreshSetupCursor(arg0, 0);
         ((void (*)(void *, int))SeasonSetupMenu_SetInputMode)(arg0, 1);
         Sound_PlayEffect(Engine_GetSound(), 0x1000);
@@ -1159,17 +1172,17 @@ extern "C" void SeasonSetupMenu_HandleOptionsButton(u8 *arg0) {
 /* Moves the cursor through setup rows and handles selection input. */
 extern "C" void SeasonSetupMenu_HandleSetupRows(u8 *arg0) {
     if (Input_IsUpPressed(0) != 0) {
-        if (((s32 (*)(void *))ListCursor_MoveUp)(arg0 + 0x2BA8) != 0) {
+        if (((s32 (*)(void *))ListCursor_MoveUp)(((SeasonSetupMenu *)arg0)->obj2BA8) != 0) {
             SeasonSetupMenu_RefreshSetupCursor(arg0, ListCursor_DidWrap(arg0 + 0x2BA8));
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsDownPressed(0) != 0) {
-        if (((s32 (*)(void *))ListCursor_MoveDown)(arg0 + 0x2BA8) != 0) {
+        if (((s32 (*)(void *))ListCursor_MoveDown)(((SeasonSetupMenu *)arg0)->obj2BA8) != 0) {
             SeasonSetupMenu_RefreshSetupCursor(arg0, ListCursor_DidWrap(arg0 + 0x2BA8));
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsAcceptPressed(0) != 0) {
-        if (ListCursor_GetIndex(arg0 + 0x2BA8) == 0) {
+        if (ListCursor_GetIndex(((SeasonSetupMenu *)arg0)->obj2BA8) == 0) {
             ((VObj652B *)arg0)->vfC0(0xC8, 0);
             Screen_SetState(arg0, 7);
             Sound_PlayEffect(Engine_GetSound(), 0x1001);
@@ -1202,21 +1215,21 @@ void SeasonSetupMenu_RefreshSetupCursor(void *arg0, int arg1) {
     extern s32 SeasonLayout_GetMarkerWidth(s32, s32, s32);
     u8 *self = (u8 *)arg0;
     if (arg1 != 0) {
-        CursorFrame_SetSizeKind(*(void **)(self + 0x2C20), 6);
-        Pane_SetPos(*(void **)(self + 0x2C20), ((void *(*)(void *))Pane_GetPos)(*(void **)(self + 0x2C38)));
+        CursorFrame_SetSizeKind(((SeasonSetupMenu *)self)->unk2C20, 6);
+        Pane_SetPos(((SeasonSetupMenu *)self)->unk2C20, ((void *(*)(void *))Pane_GetPos)(((SeasonSetupMenu *)self)->unk2C38));
         ((void (*)(void *, int))SeasonSetupMenu_SetInputMode)(self, 0);
-        HelpBox_SetText(*(void **)(self + 0x2C24), Text_GetSeasonText(0x10, 0));
+        HelpBox_SetText(((SeasonSetupMenu *)self)->unk2C24, Text_GetSeasonText(0x10, 0));
     } else {
         f32 buf[4] __attribute__((aligned(16)));
-        s32 idx = ListCursor_GetIndex(self + 0x2BA8);
-        CursorFrame_FitPictureFromFile(*(void **)(self + 0x2C20), FILE_season_opening_startsetting, sTitle66A9A4_15B7C8[0], 1);
+        s32 idx = ListCursor_GetIndex(((SeasonSetupMenu *)self)->obj2BA8);
+        CursorFrame_FitPictureFromFile(((SeasonSetupMenu *)self)->unk2C20, FILE_season_opening_startsetting, sTitle66A9A4_15B7C8[0], 1);
         SeasonLayout_GetPicturePosition(buf, FILE_season_opening_startsetting, sMsg66A9A4_15B7B8[idx]);
-        Pane_SetPos(*(void **)(self + 0x2C20), buf);
-        CursorFrame_SetWidth(*(void **)(self + 0x2C20), SeasonLayout_GetMarkerWidth(FILE_season_opening_startsetting,
+        Pane_SetPos(((SeasonSetupMenu *)self)->unk2C20, buf);
+        CursorFrame_SetWidth(((SeasonSetupMenu *)self)->unk2C20, SeasonLayout_GetMarkerWidth(FILE_season_opening_startsetting,
             sPos66A9A4[0], sPos66A9A4[1]));
-        CursorFrame_SetHeight(*(void **)(self + 0x2C20), SeasonLayout_GetMarkerHeight(FILE_season_opening_startsetting,
+        CursorFrame_SetHeight(((SeasonSetupMenu *)self)->unk2C20, SeasonLayout_GetMarkerHeight(FILE_season_opening_startsetting,
             sPos66A9A4[0], sPos66A9A4[1]));
-        HelpBox_SetText(*(void **)(self + 0x2C24), Text_GetSeasonText(0x10, idx + 1));
+        HelpBox_SetText(((SeasonSetupMenu *)self)->unk2C24, Text_GetSeasonText(0x10, idx + 1));
     }
 }
 
@@ -1268,16 +1281,16 @@ extern "C" void SeasonSetupMenu_BuildSetupRows(Self66AB04 *self) {
         pa = ((s32 *)&a);
         for (i = 0; i < 2; i++) {
             Screen_GetLayer(self, 9);
-            *(void **)(w + 0x2C28) = Window_New();
-            Pane_SetRoot(*(void **)(w + 0x2C28), 0);
-            Window_SetImmediateDraw(*(void **)(w + 0x2C28), 0);
-            Window_AddPicture(*(void **)(w + 0x2C28), FILE_season_opening_startsetting, sTitle66A9A4_15B7C8[0],
+            ((SeasonSetupMenu *)w)->unk2C28 = Window_New();
+            Pane_SetRoot(((SeasonSetupMenu *)w)->unk2C28, 0);
+            Window_SetImmediateDraw(((SeasonSetupMenu *)w)->unk2C28, 0);
+            Window_AddPicture(((SeasonSetupMenu *)w)->unk2C28, FILE_season_opening_startsetting, sTitle66A9A4_15B7C8[0],
                 FILE_season_opening_startsetting, *d);
-            Window_AddPicture(*(void **)(w + 0x2C28), FILE_season_opening_startsetting, *pa, FILE_season_opening_startsetting, *pb);
-            Window_FlushBatch(*(void **)(w + 0x2C28));
-            *(void **)(w + 0x2C30) = Picture_AddFromFile((void *)Screen_GetLayer(self, 9),
+            Window_AddPicture(((SeasonSetupMenu *)w)->unk2C28, FILE_season_opening_startsetting, *pa, FILE_season_opening_startsetting, *pb);
+            Window_FlushBatch(((SeasonSetupMenu *)w)->unk2C28);
+            ((SeasonSetupMenu *)w)->unk2C30 = Picture_AddFromFile((void *)Screen_GetLayer(self, 9),
                 FILE_season_opening_startsetting, 0x400003F4, *d);
-            (*(Obj66AB04 **)(w + 0x2C30))->v10(0);
+            (((Obj66AB04 *)((SeasonSetupMenu *)w)->unk2C30))->v10(0);
              w += 4; d++; pb++; pa++;
         }
     }

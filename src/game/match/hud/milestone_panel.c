@@ -55,30 +55,58 @@ void *MilestonePanel_New(void *arg0, void *arg1) {
     return p;
 }
 
+typedef struct MilestonePanel {
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ void *unk38;
+    /* 003C */ u8 unk3C;
+    /* 003D */ u8 unk3D;
+    /* 003E */ u8 pad3E[0x2];
+    /* 0040 */ s32 unk40;
+    /* 0044 */ u16 unk44;
+    /* 0046 */ u16 unk46;
+    /* 0048 */ s32 unk48;
+    /* 004C */ u16 unk4C;
+    /* 004E */ u8 pad4E[0x2];
+    /* 0050 */ s32 unk50;
+    /* 0054 */ u8 unk54;
+    /* 0055 */ u8 pad55[0x3];
+    /* 0058 */ s32 unk58;
+    /* 005C */ u8 unk5C;
+    /* 005D */ u8 pad5D[0x3];
+    /* 0060 */ u8 obj60[0xE0];
+    /* 0140 */ u8 obj140[0xE0];
+    /* 0220 */ void *unk220;
+    /* 0224 */ u8 pad224[0xC];
+    /* 0230 */ u8 obj230[0x100];
+    /* 0330 */ void *unk330;
+    /* 0334 */ void *unk334;
+    /* 0338 */ void *unk338;
+    /* 033C */ u8 obj33C[0x4];
+} MilestonePanel;
 /* Prepares the empty panel of the milestones. */
 void *MilestonePanel_Create(void *arg0, void *arg1) {
     UpdateTask_Create(arg0);
     *(void **)arg0 = lbl_1_data_DE30;
-    *(void **)((u8 *)arg0 + 0x38) = arg1;
-    *(u8 *)((u8 *)arg0 + 0x3c) = 1;
-    *(u8 *)((u8 *)arg0 + 0x3d) = 1;
-    *(s32 *)((u8 *)arg0 + 0x40) = 0x17;
-    *(u16 *)((u8 *)arg0 + 0x44) = 0;
-    *(u16 *)((u8 *)arg0 + 0x46) = 0;
-    *(s32 *)((u8 *)arg0 + 0x48) = 0x17;
-    *(u16 *)((u8 *)arg0 + 0x4c) = 0;
-    *(s32 *)((u8 *)arg0 + 0x50) = 0;
-    *(u8 *)((u8 *)arg0 + 0x54) = 0;
-    *(s32 *)((u8 *)arg0 + 0x58) = 0;
-    *(u8 *)((u8 *)arg0 + 0x5c) = 0;
-    Pane_Create((u8 *)arg0 + 0x60);
-    Pane_Create((u8 *)arg0 + 0x140);
-    *(s32 *)((u8 *)arg0 + 0x220) = 0;
-    Picture_Create((u8 *)arg0 + 0x230);
-    *(s32 *)((u8 *)arg0 + 0x330) = 0;
-    *(s32 *)((u8 *)arg0 + 0x334) = 0;
-    *(s32 *)((u8 *)arg0 + 0x338) = 0;
-    SlideGroup_Create((u8 *)arg0 + 0x33c);
+    ((MilestonePanel *)arg0)->unk38 = arg1;
+    ((MilestonePanel *)arg0)->unk3C = 1;
+    ((MilestonePanel *)arg0)->unk3D = 1;
+    ((MilestonePanel *)arg0)->unk40 = 0x17;
+    ((MilestonePanel *)arg0)->unk44 = 0;
+    ((MilestonePanel *)arg0)->unk46 = 0;
+    ((MilestonePanel *)arg0)->unk48 = 0x17;
+    ((MilestonePanel *)arg0)->unk4C = 0;
+    ((MilestonePanel *)arg0)->unk50 = 0;
+    ((MilestonePanel *)arg0)->unk54 = 0;
+    ((MilestonePanel *)arg0)->unk58 = 0;
+    ((MilestonePanel *)arg0)->unk5C = 0;
+    Pane_Create(((MilestonePanel *)arg0)->obj60);
+    Pane_Create(((MilestonePanel *)arg0)->obj140);
+    *(s32 *)((u8 *)&((MilestonePanel *)arg0)->unk220) = 0;
+    Picture_Create(((MilestonePanel *)arg0)->obj230);
+    *(s32 *)((u8 *)&((MilestonePanel *)arg0)->unk330) = 0;
+    *(s32 *)((u8 *)&((MilestonePanel *)arg0)->unk334) = 0;
+    *(s32 *)((u8 *)&((MilestonePanel *)arg0)->unk338) = 0;
+    SlideGroup_Create(((MilestonePanel *)arg0)->obj33C);
     return arg0;
 }
 
@@ -87,26 +115,26 @@ void *MilestonePanel_Create(void *arg0, void *arg1) {
 extern "C" void *MilestonePanel_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         u8 *p = (u8 *)arg0;
-        VCallObj89274 *a = *(VCallObj89274 **)(p + 0x220);
+        VCallObj89274 *a = ((VCallObj89274 *)((MilestonePanel *)p)->unk220);
         *(void **)arg0 = lbl_1_data_DE30;
         if (a != 0) {
             if (a != 0) a->vf08(1);
-            *(void **)(p + 0x220) = 0;
+            ((MilestonePanel *)p)->unk220 = 0;
         }
-        VCallObj89274 *b = *(VCallObj89274 **)(p + 0x334);
+        VCallObj89274 *b = ((VCallObj89274 *)((MilestonePanel *)p)->unk334);
         if (b != 0) {
             if (b != 0) b->vf08(1);
-            *(void **)(p + 0x334) = 0;
+            ((MilestonePanel *)p)->unk334 = 0;
         }
-        VCallObj89274 *c = *(VCallObj89274 **)(p + 0x338);
+        VCallObj89274 *c = ((VCallObj89274 *)((MilestonePanel *)p)->unk338);
         if (c != 0) {
             if (c != 0) c->vf08(1);
-            *(void **)(p + 0x338) = 0;
+            ((MilestonePanel *)p)->unk338 = 0;
         }
-        SlideGroup_Destroy(p + 0x33C, -1);
-        Picture_Destroy(p + 0x230, -1);
-        Pane_Destroy(p + 0x140, -1);
-        Pane_Destroy(p + 0x60, -1);
+        SlideGroup_Destroy(((MilestonePanel *)p)->obj33C, -1);
+        Picture_Destroy(((MilestonePanel *)p)->obj230, -1);
+        Pane_Destroy(((MilestonePanel *)p)->obj140, -1);
+        Pane_Destroy(((MilestonePanel *)p)->obj60, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -245,15 +273,15 @@ extern "C" void MilestonePanel_UpdateHidden(void *self_) {
 #pragma dont_inline reset
 void MilestonePanel_UpdateSlideIn(void *p) {
     u8 *arg0 = (u8 *)p;
-    SlideGroup_Update(arg0 + 0x33C);
+    SlideGroup_Update(((MilestonePanel *)arg0)->obj33C);
     if (SlideGroup_IsOver(arg0 + 0x33C) != 0) {
         arg0[0x3C] = 0;
-        *(s32 *)(arg0 + 0x50) = 2;
+        ((MilestonePanel *)arg0)->unk50 = 2;
     }
-    if (((MatchState *)gMatch)->unk22 == 1 && gGameState[0xE] != 2 && ((MatchState *)gMatch)->cpuSubKind == 0 && *(s32 *)(arg0 + 0x40) != 0x17) {
+    if (((MatchState *)gMatch)->unk22 == 1 && gGameState[0xE] != 2 && ((MatchState *)gMatch)->cpuSubKind == 0 && ((MilestonePanel *)arg0)->unk40 != 0x17) {
         SlideGroup_Reset(arg0 + 0x33C);
         MilestonePanel_UpdatePlace(arg0);
-        *(s32 *)(arg0 + 0x50) = 4;
+        ((MilestonePanel *)arg0)->unk50 = 4;
     }
 }
 
@@ -261,21 +289,21 @@ void MilestonePanel_UpdateSlideIn(void *p) {
 void MilestonePanel_UpdateShown(void *p) {
     u8 *arg0 = (u8 *)p;
     if (gAtBat[0x37568] > 6) {
-        if (++*(s32 *)(arg0 + 0x58) > 120) {
-            *(s32 *)(arg0 + 0x58) = 0;
-            SlideGroup_Reset(arg0 + 0x33C);
-            SlideGroup_Add(arg0 + 0x33C, arg0 + 0x60);
+        if (++((MilestonePanel *)arg0)->unk58 > 120) {
+            ((MilestonePanel *)arg0)->unk58 = 0;
+            SlideGroup_Reset(((MilestonePanel *)arg0)->obj33C);
+            SlideGroup_Add(arg0 + 0x33C, ((MilestonePanel *)arg0)->obj60);
             if (gAtBat[0x375D8] == 2 || gAtBat[0x375D8] == 1 || arg0[0x54] == 0) {
                 SlideGroup_StartAll(arg0 + 0x33C, 2, 3, 0, 5);
             } else {
                 SlideGroup_StartAll(arg0 + 0x33C, 2, 2, 0, 5);
             }
-            *(s32 *)(arg0 + 0x50) = 3;
+            ((MilestonePanel *)arg0)->unk50 = 3;
         }
-        if (((MatchState *)gMatch)->unk22 == 1 && gGameState[0xE] != 2 && ((MatchState *)gMatch)->cpuSubKind == 0 && *(s32 *)(arg0 + 0x40) != 0x17) {
-            SlideGroup_Reset(arg0 + 0x33C);
+        if (((MatchState *)gMatch)->unk22 == 1 && gGameState[0xE] != 2 && ((MatchState *)gMatch)->cpuSubKind == 0 && ((MilestonePanel *)arg0)->unk40 != 0x17) {
+            SlideGroup_Reset(((MilestonePanel *)arg0)->obj33C);
             MilestonePanel_UpdatePlace(arg0);
-            *(s32 *)(arg0 + 0x50) = 4;
+            ((MilestonePanel *)arg0)->unk50 = 4;
         }
     }
 }
@@ -283,14 +311,14 @@ void MilestonePanel_UpdateShown(void *p) {
 /* Slides the panel of the milestones out. */
 void MilestonePanel_UpdateSlideOut(void *p) {
     u8 *arg0 = (u8 *)p;
-    SlideGroup_Update(arg0 + 0x33C);
+    SlideGroup_Update(((MilestonePanel *)arg0)->obj33C);
     if (SlideGroup_IsOver(arg0 + 0x33C) != 0) {
-        *(s32 *)(arg0 + 0x50) = 0;
+        ((MilestonePanel *)arg0)->unk50 = 0;
     }
-    if (((MatchState *)gMatch)->unk22 == 1 && gGameState[0xE] != 2 && ((MatchState *)gMatch)->cpuSubKind == 0 && *(s32 *)(arg0 + 0x40) != 0x17) {
+    if (((MatchState *)gMatch)->unk22 == 1 && gGameState[0xE] != 2 && ((MatchState *)gMatch)->cpuSubKind == 0 && ((MilestonePanel *)arg0)->unk40 != 0x17) {
         SlideGroup_Reset(arg0 + 0x33C);
         MilestonePanel_UpdatePlace(arg0);
-        *(s32 *)(arg0 + 0x50) = 4;
+        ((MilestonePanel *)arg0)->unk50 = 4;
     }
 }
 
@@ -298,21 +326,21 @@ void MilestonePanel_UpdateSlideOut(void *p) {
 /* Keeps the panel of the milestones in sight during the pause. */
 extern "C" void MilestonePanel_UpdatePaused(void *p) {
     u8 *arg0 = (u8 *)p;
-    ((VCallObjB05B8 *)(arg0 + 0x140))->vf10(*(s32 *)(arg0 + 0x40) != 0x17);
+    ((VCallObjB05B8 *)(((MilestonePanel *)arg0)->obj140))->vf10(((MilestonePanel *)arg0)->unk40 != 0x17);
     if (arg0[0x5C] == 0) {
         MilestonePanel_RefreshPicture(arg0);
     }
     if (((MatchState *)gMatch)->unk22 == 0 || ((MatchState *)gMatch)->unk22 == 2) {
-        *(s32 *)(arg0 + 0x58) = 0;
-        SlideGroup_Reset(arg0 + 0x33C);
+        ((MilestonePanel *)arg0)->unk58 = 0;
+        SlideGroup_Reset(((MilestonePanel *)arg0)->obj33C);
         MilestonePanel_UpdatePlace(arg0);
-        SlideGroup_Add(arg0 + 0x33C, arg0 + 0x60);
+        SlideGroup_Add(arg0 + 0x33C, ((MilestonePanel *)arg0)->obj60);
         if (gAtBat[0x375D8] == 2 || gAtBat[0x375D8] == 1 || arg0[0x54] == 0) {
             SlideGroup_StartAll(arg0 + 0x33C, 2, 3, 0, 5);
         } else {
             SlideGroup_StartAll(arg0 + 0x33C, 2, 2, 0, 5);
         }
-        *(s32 *)(arg0 + 0x50) = 3;
+        ((MilestonePanel *)arg0)->unk50 = 3;
     } else {
         MilestonePanel_UpdatePlace(arg0);
     }
@@ -328,28 +356,28 @@ extern "C" s32 PictureGroup_Show(void *, s32, void *);
 /* Creates the pictures and the two numbers of the panel of the milestones. */
 void * MilestonePanel_Build(void * self_) {
     u8 * self = (u8 *)self_;
-    Screen_AttachNode(self + 0x60, (void *)(*(s32 *)(self + 0x38)));
+    Screen_AttachNode(((MilestonePanel *)self)->obj60, (void *)(*(s32 *)((u8 *)&((MilestonePanel *)self)->unk38)));
     ((VB1F78 *)(self + 0x60))->v10(0);
-    Screen_AttachNode(self + 0x140, (void *)((self + 0x60)));
+    Screen_AttachNode(((MilestonePanel *)self)->obj140, (void *)((self + 0x60)));
     Pane_SetRoot(self + 0x140, 0);
     ((VB1F78 *)(self + 0x140))->v10(0);
-    *(void **)(self + 0x220) = SurfBuilder_Create(0x40);
-    ((s32 (*)(s32, s32, s32))SurfBuilder_AddGroup)((s32)(*(void **)(self + 0x220)), (s32)(FILE_env_record_count_down), (s32)(0x40002144));
-    Screen_AttachNode(self + 0x230, (void *)((self + 0x140)));
+    ((MilestonePanel *)self)->unk220 = SurfBuilder_Create(0x40);
+    ((s32 (*)(s32, s32, s32))SurfBuilder_AddGroup)((s32)(((MilestonePanel *)self)->unk220), (s32)(FILE_env_record_count_down), (s32)(0x40002144));
+    Screen_AttachNode(((MilestonePanel *)self)->obj230, (void *)((self + 0x140)));
     Pane_SetRoot(self + 0x230, 0);
-    Picture_SetData(self + 0x230, SurfBuilder_Build(*(void **)(self + 0x220), 1));
-    *(void **)(self + 0x330) = PictureGroup_New(self);
-    PictureGroup_SetParent(*(void **)(self + 0x330), self + 0x140);
-    PictureGroup_SetRoot(*(void **)(self + 0x330), 0);
-    PictureGroup_Show(*(void **)(self + 0x330), 1, 0);
-    *(void **)(self + 0x334) = NumberText_Create(self + 0x140, 0, 4);
-    Pane_SetRoot(*(void **)(self + 0x334), 0);
-    NumberText_SetAlign(*(void **)(self + 0x334), 1);
-    (*(VB1F78 **)(self + 0x334))->v10(0);
-    *(void **)(self + 0x338) = NumberText_Create(self + 0x140, 0, 4);
-    Pane_SetRoot(*(void **)(self + 0x338), 0);
-    NumberText_SetAlign(*(void **)(self + 0x338), 1);
-    (*(VB1F78 **)(self + 0x338))->v10(0);
+    Picture_SetData(self + 0x230, SurfBuilder_Build(((MilestonePanel *)self)->unk220, 1));
+    ((MilestonePanel *)self)->unk330 = PictureGroup_New(self);
+    PictureGroup_SetParent(((MilestonePanel *)self)->unk330, self + 0x140);
+    PictureGroup_SetRoot(((MilestonePanel *)self)->unk330, 0);
+    PictureGroup_Show(((MilestonePanel *)self)->unk330, 1, 0);
+    ((MilestonePanel *)self)->unk334 = NumberText_Create(self + 0x140, 0, 4);
+    Pane_SetRoot(((MilestonePanel *)self)->unk334, 0);
+    NumberText_SetAlign(((MilestonePanel *)self)->unk334, 1);
+    (((VB1F78 *)((MilestonePanel *)self)->unk334))->v10(0);
+    ((MilestonePanel *)self)->unk338 = NumberText_Create(self + 0x140, 0, 4);
+    Pane_SetRoot(((MilestonePanel *)self)->unk338, 0);
+    NumberText_SetAlign(((MilestonePanel *)self)->unk338, 1);
+    (((VB1F78 *)((MilestonePanel *)self)->unk338))->v10(0);
     MilestonePanel_Refresh(self);
     MilestonePanel_UpdatePlace(self);
     MilestonePanel_RefreshPicture(self);
@@ -363,9 +391,9 @@ void MilestonePanel_Refresh(void *p) {
     if (Match_IsSeasonMode() != 0 && Season_AreMilestonesOff() != 0) {
         return;
     }
-    *(s32 *)(arg0 + 0x40) = 0x17;
-    *(u16 *)(arg0 + 0x44) = 0;
-    *(u16 *)(arg0 + 0x46) = 0;
+    ((MilestonePanel *)arg0)->unk40 = 0x17;
+    ((MilestonePanel *)arg0)->unk44 = 0;
+    ((MilestonePanel *)arg0)->unk46 = 0;
     t = gAtBat[0x37568];
     if (t != 0 && t != 0x1A && (u8)(t + 0xE0) > 4 && RecordWatch_Get() != 0) {
         MilestonePanel_FindMilestone(arg0, arg0 + 0x40, arg0 + 0x44, arg0 + 0x46);
@@ -386,7 +414,7 @@ void MilestonePanel_UpdatePlace(void *arg0) {
     } else {
         v = Layout_GetPlace(FILE_env_game, 0x4000667C);
     }
-    Pane_SetPosXY((u8 *)arg0 + 0x60, v[0], v[1]);
+    Pane_SetPosXY(((MilestonePanel *)arg0)->obj60, v[0], v[1]);
     ((u8 *)arg0)[0x54] = ((MatchState *)gMatch)->leftBatter;
 }
 
@@ -499,7 +527,7 @@ extern "C" void MilestonePanel_RefreshPicture(void *arg0) {
 extern "C" void MilestonePanel_SetVisible(void *p, u8 arg1) {
     u8 *arg0 = (u8 *)p;
     arg0[0x3D] = arg1;
-    ((VCallObj96324 *)(arg0 + 0x60))->vf10();
+    ((VCallObj96324 *)(((MilestonePanel *)arg0)->obj60))->vf10();
 }
 #pragma cplusplus reset
 extern void MilestonePanel_CheckMilestone(void *, s32, s32, s32 *, u16 *, u16 *);

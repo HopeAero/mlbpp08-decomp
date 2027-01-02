@@ -435,6 +435,13 @@ extern "C" void *ShopCardThrow_Create(void *arg0) {
 #pragma cplusplus reset
 #pragma inline_depth(0)
 
+typedef struct ShopCardThrow {
+    /* 0000 */ u8 pad0[0xE2];
+    /* 00E2 */ s16 unkE2;
+    /* 00E4 */ u8 padE4[0x1E8C];
+    /* 1F70 */ u8 obj1F70[0x100];
+    /* 2070 */ u8 obj2070[0x4];
+} ShopCardThrow;
 extern void *lbl_1_data_163288[];
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -452,8 +459,8 @@ extern "C" void *ShopCardThrow_Destroy(void *arg0, s32 arg1) {
                 *(void **)((u8 *)arg0 + off + 0xE4) = 0;
             }
         }
-        Picture_Destroy((u8 *)arg0 + 0x2070, -1);
-        Picture_Destroy((u8 *)arg0 + 0x1F70, -1);
+        Picture_Destroy(((ShopCardThrow *)arg0)->obj2070, -1);
+        Picture_Destroy(((ShopCardThrow *)arg0)->obj1F70, -1);
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -786,7 +793,7 @@ extern "C" void ShopCardThrow_Start(u8 *arg0, s32 arg1, u8 arg2) {
         arg1 = 1;
     }
     arg0[0xE1] = arg2;
-    *(s16 *)(arg0 + 0xE2) = arg1;
+    ((ShopCardThrow *)arg0)->unkE2 = arg1;
 }
 
 #pragma opt_strength_reduction off

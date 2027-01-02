@@ -598,9 +598,23 @@ extern f32 lbl_1_rodata_35918[8];
 
 #pragma cplusplus on
 
+typedef struct NoticeCard {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ s32 unk4;
+    /* 0008 */ VCls50F420 *unk8;
+    /* 000C */ VDel4FB554 *unkC;
+    /* 0010 */ s32 unk10;
+    /* 0014 */ s32 unk14;
+    /* 0018 */ s32 unk18;
+    /* 001C */ s32 unk1C;
+    /* 0020 */ s32 unk20;
+    /* 0024 */ s32 unk24;
+    /* 0028 */ s32 unk28;
+    /* 002C */ s32 unk2C;
+} NoticeCard;
 /* Shows or hides the card of the notices of the quick play. */
 extern "C" void NoticeCard_SetVisible(u8 *arg0) {
-    VCls50F420 *obj = *(VCls50F420 **)(arg0 + 8);
+    VCls50F420 *obj = ((NoticeCard *)arg0)->unk8;
     if (obj != 0) {
         obj->vf10();
     }
@@ -763,16 +777,16 @@ extern void NoticeCard_Build(void *arg0);
 void *NoticeCard_Create(void *arg0, void *arg1_) {
     s32 arg1 = (s32)arg1_;
     *(void **)arg0 = lbl_1_data_143E80;
-    *(s32 *)((char *)arg0 + 4) = arg1;
-    *(s32 *)((char *)arg0 + 8) = 0;
-    *(s32 *)((char *)arg0 + 0x10) = 0;
-    *(s32 *)((char *)arg0 + 0x14) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    *(s32 *)((char *)arg0 + 0x24) = 0;
-    *(s32 *)((char *)arg0 + 0x28) = 0;
-    *(s32 *)((char *)arg0 + 0x2C) = 0;
-    *(s32 *)((char *)arg0 + 0x1C) = 0;
-    *(s32 *)((char *)arg0 + 0x20) = 0;
+    ((NoticeCard *)arg0)->unk4 = arg1;
+    *(s32 *)((u8 *)&((NoticeCard *)arg0)->unk8) = 0;
+    ((NoticeCard *)arg0)->unk10 = 0;
+    ((NoticeCard *)arg0)->unk14 = 0;
+    ((NoticeCard *)arg0)->unk18 = 0;
+    ((NoticeCard *)arg0)->unk24 = 0;
+    ((NoticeCard *)arg0)->unk28 = 0;
+    ((NoticeCard *)arg0)->unk2C = 0;
+    ((NoticeCard *)arg0)->unk1C = 0;
+    ((NoticeCard *)arg0)->unk20 = 0;
     NoticeCard_Build(arg0);
     return arg0;
 }
@@ -786,26 +800,26 @@ extern "C" void *NoticeCard_Destroy(void *arg0, s32 arg1) {
     u32 i;
     VDel4FB554 *o;
     if (arg0 != 0) {
-        o = *(VDel4FB554 **)(self + 0x18);
+        o = *(VDel4FB554 **)((u8 *)&((NoticeCard *)self)->unk18);
         *(void **)self = lbl_1_data_143E80;
         if (o != 0) {
             if (o != 0) o->vf08(1);
-            *(void **)(self + 0x18) = 0;
+            *(void **)((u8 *)&((NoticeCard *)self)->unk18) = 0;
         }
-        o = *(VDel4FB554 **)(self + 0x24);
+        o = *(VDel4FB554 **)((u8 *)&((NoticeCard *)self)->unk24);
         if (o != 0) {
             if (o != 0) o->vf08(1);
-            *(void **)(self + 0x24) = 0;
+            *(void **)((u8 *)&((NoticeCard *)self)->unk24) = 0;
         }
-        o = *(VDel4FB554 **)(self + 0x28);
+        o = *(VDel4FB554 **)((u8 *)&((NoticeCard *)self)->unk28);
         if (o != 0) {
             if (o != 0) o->vf08(1);
-            *(void **)(self + 0x28) = 0;
+            *(void **)((u8 *)&((NoticeCard *)self)->unk28) = 0;
         }
-        o = *(VDel4FB554 **)(self + 0x2C);
+        o = *(VDel4FB554 **)((u8 *)&((NoticeCard *)self)->unk2C);
         if (o != 0) {
             if (o != 0) o->vf08(1);
-            *(void **)(self + 0x2C) = 0;
+            *(void **)((u8 *)&((NoticeCard *)self)->unk2C) = 0;
         }
         p = self;
         for (i = 0; i < 2; i++) {
@@ -816,17 +830,17 @@ extern "C" void *NoticeCard_Destroy(void *arg0, s32 arg1) {
             }
             p += 4;
         }
-        o = *(VDel4FB554 **)(self + 0x8);
+        o = ((VDel4FB554 *)((NoticeCard *)self)->unk8);
         if (o != 0) {
             if (o != 0) o->vf08(1);
-            *(void **)(self + 0x8) = 0;
+            *(void **)((u8 *)&((NoticeCard *)self)->unk8) = 0;
         }
-        o = *(VDel4FB554 **)(self + 0xC);
+        o = ((NoticeCard *)self)->unkC;
         if (o != 0) {
             if (o != 0) o->vf08(1);
-            *(void **)(self + 0xC) = 0;
+            *(void **)((u8 *)&((NoticeCard *)self)->unkC) = 0;
         }
-        *(s32 *)(self + 0x4) = 0;
+        ((NoticeCard *)self)->unk4 = 0;
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;

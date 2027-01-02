@@ -35,7 +35,47 @@
 typedef struct VersusMenu {
     u8 pad0[0x2938];
     /* 2938 */ u8 unk2938;
-    u8 pad2939[0x3D7B];
+    /* 2939 */ u8 pad2939[0x3];
+    /* 293C */ u8 obj293C[0xC];
+    /* 2948 */ s32 unk2948;
+    /* 294C */ s32 unk294C;
+    /* 2950 */ u8 pad2950[0x4];
+    /* 2954 */ u8 obj2954[0xD8];
+    /* 2A2C */ s32 unk2A2C;
+    /* 2A30 */ u8 pad2A30[0x40];
+    /* 2A70 */ u8 obj2A70[0x2A0];
+    /* 2D10 */ u8 obj2D10[0x100];
+    /* 2E10 */ u8 obj2E10[0x100];
+    /* 2F10 */ u8 obj2F10[0x100];
+    /* 3010 */ u8 obj3010[0x100];
+    /* 3110 */ u8 obj3110[0x100];
+    /* 3210 */ u8 obj3210[0x1C0];
+    /* 33D0 */ u8 obj33D0[0x100];
+    /* 34D0 */ u8 obj34D0[0x100];
+    /* 35D0 */ u8 obj35D0[0x100];
+    /* 36D0 */ u8 obj36D0[0x100];
+    /* 37D0 */ u8 obj37D0[0x100];
+    /* 38D0 */ u8 obj38D0[0x100];
+    /* 39D0 */ u8 obj39D0[0x100];
+    /* 3AD0 */ u8 obj3AD0[0x110];
+    /* 3BE0 */ u8 obj3BE0[0x100];
+    /* 3CE0 */ u8 obj3CE0[0x110];
+    /* 3DF0 */ u8 obj3DF0[0x100];
+    /* 3EF0 */ u8 obj3EF0[0x110];
+    /* 4000 */ u8 obj4000[0x200];
+    /* 4200 */ u8 obj4200[0xE0];
+    /* 42E0 */ u8 obj42E0[0xE0];
+    /* 43C0 */ u8 obj43C0[0x1D0];
+    /* 4590 */ u8 obj4590[0x200];
+    /* 4790 */ u8 obj4790[0x200];
+    /* 4990 */ u8 obj4990[0x1C0];
+    /* 4B50 */ u8 obj4B50[0x1C0];
+    /* 4D10 */ u8 obj4D10[0x110];
+    /* 4E20 */ u8 obj4E20[0x250];
+    /* 5070 */ u8 obj5070[0xA30];
+    /* 5AA0 */ u8 obj5AA0[0xA10];
+    /* 64B0 */ u8 obj64B0[0x200];
+    /* 66B0 */ void *unk66B0;
     /* 66B4 */ s32 unk66B4;
     /* 66B8 */ s32 unk66B8;
     /* 66BC */ s32 unk66BC;
@@ -65,7 +105,11 @@ typedef struct VersusMenu {
     /* 6720 */ s32 unk6720;
     /* 6724 */ s16 unk6724;
     /* 6726 */ s16 unk6726;
-    u8 pad6728[0x248];
+    /* 6728 */ u8 pad6728[0x20];
+    /* 6748 */ u8 obj6748[0x38];
+    /* 6780 */ u8 obj6780[0xE0];
+    /* 6860 */ u8 obj6860[0x4];
+    /* 6864 */ u8 pad6864[0x10C];
 } VersusMenu;
 extern s8 *Match_GetCustomOptions(s32);
 extern s8 *Match_GetCpuCustomOptions(void);
@@ -601,7 +645,7 @@ extern "C" void *VersusMenu_Destroy(S758EAC *self, s32 arg1) {
     s32 j;
     if (self != 0) {
         self->vt = ((u8 *)lbl_1_data_169270);
-        Screen_DetachNode((u8 *)self + 0x6780);
+        Screen_DetachNode(((VersusMenu *)self)->obj6780);
         if (self->p66b0 != 0) {
             delete self->p66b0;
             self->p66b0 = 0;
@@ -686,31 +730,31 @@ extern "C" void *VersusMenu_Destroy(S758EAC *self, s32 arg1) {
                 ((S758EAC *)part)->a6960[0] = none;
             }
         }
-        Quad_Destroy((u8 *)self + 0x6860, -1);
-        ((void (*)(void *, s32))Pane_Destroy)((u8 *)self + 0x6780, -1);
-        SlideGroup_Destroy((u8 *)self + 0x6748, -1);
-        __destroy_arr((u8 *)self + 0x64B0, (void *)Picture_Destroy, 0x100, 2);
-        __destroy_arr((u8 *)self + 0x5AA0, (void *)Picture_Destroy, 0x100, 10);
-        __destroy_arr((u8 *)self + 0x5070, (void *)Picture_Destroy, 0x100, 10);
-        __destroy_arr((u8 *)self + 0x4E20, (void *)Picture_Destroy, 0x100, 2);
-        __destroy_arr((u8 *)self + 0x4D10, (void *)Slide_Destroy, 0x80, 2);
-        __destroy_arr((u8 *)self + 0x4B50, (void *)Pane_Destroy, 0xE0, 2);
-        __destroy_arr((u8 *)self + 0x4990, (void *)Pane_Destroy, 0xE0, 2);
-        __destroy_arr((u8 *)self + 0x4790, (void *)Picture_Destroy, 0x100, 2);
-        __destroy_arr((u8 *)self + 0x4590, (void *)Picture_Destroy, 0x100, 2);
-        __destroy_arr((u8 *)self + 0x43C0, (void *)Pane_Destroy, 0xE0, 2);
-        __destroy_arr((u8 *)self + 0x4200, (void *)Pane_Destroy, 0xE0, 2);
-        __destroy_arr((u8 *)self + 0x4000, (void *)Picture_Destroy, 0x100, 2);
-        __destroy_arr((u8 *)self + 0x3DF0, (void *)Picture_Destroy, 0x100, 2);
-        __destroy_arr((u8 *)self + 0x3BE0, (void *)Picture_Destroy, 0x100, 2);
-        __destroy_arr((u8 *)self + 0x33D0, (void *)Picture_Destroy, 0x100, 8);
-        __destroy_arr((u8 *)self + 0x3210, (void *)Pane_Destroy, 0xE0, 2);
-        __destroy_arr((u8 *)self + 0x2F10, (void *)Picture_Destroy, 0x100, 3);
-        ((void (*)(void *, s32))Picture_Destroy)((u8 *)self + 0x2E10, -1);
-        ((void (*)(void *, s32))Picture_Destroy)((u8 *)self + 0x2D10, -1);
-        __destroy_arr((u8 *)self + 0x2A70, (void *)Pane_Destroy, 0xE0, 3);
-        __destroy_arr((u8 *)self + 0x2954, (void *)ListCursor_Destroy, 0x6C, 2);
-        StepState_Destroy((u8 *)self + 0x293C, -1);
+        Quad_Destroy(((VersusMenu *)self)->obj6860, -1);
+        ((void (*)(void *, s32))Pane_Destroy)(((VersusMenu *)self)->obj6780, -1);
+        SlideGroup_Destroy(((VersusMenu *)self)->obj6748, -1);
+        __destroy_arr(((VersusMenu *)self)->obj64B0, (void *)Picture_Destroy, 0x100, 2);
+        __destroy_arr(((VersusMenu *)self)->obj5AA0, (void *)Picture_Destroy, 0x100, 10);
+        __destroy_arr(((VersusMenu *)self)->obj5070, (void *)Picture_Destroy, 0x100, 10);
+        __destroy_arr(((VersusMenu *)self)->obj4E20, (void *)Picture_Destroy, 0x100, 2);
+        __destroy_arr(((VersusMenu *)self)->obj4D10, (void *)Slide_Destroy, 0x80, 2);
+        __destroy_arr(((VersusMenu *)self)->obj4B50, (void *)Pane_Destroy, 0xE0, 2);
+        __destroy_arr(((VersusMenu *)self)->obj4990, (void *)Pane_Destroy, 0xE0, 2);
+        __destroy_arr(((VersusMenu *)self)->obj4790, (void *)Picture_Destroy, 0x100, 2);
+        __destroy_arr(((VersusMenu *)self)->obj4590, (void *)Picture_Destroy, 0x100, 2);
+        __destroy_arr(((VersusMenu *)self)->obj43C0, (void *)Pane_Destroy, 0xE0, 2);
+        __destroy_arr(((VersusMenu *)self)->obj4200, (void *)Pane_Destroy, 0xE0, 2);
+        __destroy_arr(((VersusMenu *)self)->obj4000, (void *)Picture_Destroy, 0x100, 2);
+        __destroy_arr(((VersusMenu *)self)->obj3DF0, (void *)Picture_Destroy, 0x100, 2);
+        __destroy_arr(((VersusMenu *)self)->obj3BE0, (void *)Picture_Destroy, 0x100, 2);
+        __destroy_arr(((VersusMenu *)self)->obj33D0, (void *)Picture_Destroy, 0x100, 8);
+        __destroy_arr(((VersusMenu *)self)->obj3210, (void *)Pane_Destroy, 0xE0, 2);
+        __destroy_arr(((VersusMenu *)self)->obj2F10, (void *)Picture_Destroy, 0x100, 3);
+        ((void (*)(void *, s32))Picture_Destroy)(((VersusMenu *)self)->obj2E10, -1);
+        ((void (*)(void *, s32))Picture_Destroy)(((VersusMenu *)self)->obj2D10, -1);
+        __destroy_arr(((VersusMenu *)self)->obj2A70, (void *)Pane_Destroy, 0xE0, 3);
+        __destroy_arr(((VersusMenu *)self)->obj2954, (void *)ListCursor_Destroy, 0x6C, 2);
+        StepState_Destroy(((VersusMenu *)self)->obj293C, -1);
         MenuScreen_Destroy(self, 0);
         if (arg1 > 0) Memory_Delete(self);
     }
@@ -750,7 +794,7 @@ void VersusMenu_UpdateSideChoice(void *);
 void VersusMenu_StartModeSlide(void *);
 void VersusMenu_Update(u8 *arg0) {
     Screen_Update(arg0);
-    switch (fn_1_8B374(arg0 + 0x293C)) {
+    switch (fn_1_8B374(((VersusMenu *)arg0)->obj293C)) {
     case 0:
         VersusMenu_WaitModeSlide(arg0);
         break;
@@ -950,13 +994,13 @@ void VersusMenu_StartSlideOut(Obj758954 *self) {
 
 void VersusMenu_WaitModeSlide(void *self) {
     char *arg0 = (char *)self;
-    SlideGroup_Update(arg0 + 0x6748);
+    SlideGroup_Update(((VersusMenu *)arg0)->obj6748);
     if (SlideGroup_IsOver(arg0 + 0x6748) != 0) {
         VersusMenu_ResetSlides(arg0, 1);
         VersusMenu_PlaceCursor(arg0, 0, 1, 0);
         VersusMenu_PlaceCursor(arg0, 1, 1, 0);
-        HelpBox_SetText(*(void **)(arg0 + 0x66B0), Text_GetMatchSetupText((u32)lbl_1_data_169110[*(s32 *)(arg0 + 0x2948)]));
-        StepState_Set(arg0 + 0x293C, 1);
+        HelpBox_SetText(((VersusMenu *)arg0)->unk66B0, Text_GetMatchSetupText((u32)lbl_1_data_169110[((VersusMenu *)arg0)->unk2948]));
+        StepState_Set(((VersusMenu *)arg0)->obj293C, 1);
     }
 }
 
@@ -1053,41 +1097,41 @@ extern "C" void VersusMenu_UpdateModeChoice(void *arg0) {
 void VersusMenu_StartSideSlide(void *self) {
     char *arg0 = self;
 
-    SlideGroup_Update(arg0 + 0x6748);
+    SlideGroup_Update(((VersusMenu *)arg0)->obj6748);
     if (SlideGroup_IsOver(arg0 + 0x6748) != 0) {
         VersusMenu_ResetSlides(arg0, 0);
-        VersusMenu_SlideAtLeftEdge(arg0, 1, (void *)(arg0 + 0x33D0));
-        VersusMenu_SlideAtLeftEdge(arg0, 1, (void *)(arg0 + 0x34D0));
-        VersusMenu_SlideAtLeftEdge(arg0, 1, (void *)(arg0 + 0x35D0));
-        VersusMenu_SlideAtLeftEdge(arg0, 1, (void *)(arg0 + 0x36D0));
-        VersusMenu_SlideAtLeftEdge(arg0, 1, (void *)(arg0 + 0x3BE0));
-        VersusMenu_SlideAtLeftEdge(arg0, 1, (void *)(arg0 + 0x3DF0));
-        VersusMenu_SlideAtLeftEdge(arg0, 1, (void *)(arg0 + 0x4200));
-        if (*(s32 *)(arg0 + 0x2948) == 1) {
-            VersusMenu_SlideAtRightEdge(arg0, 1, (void *)(arg0 + 0x37D0));
-            VersusMenu_SlideAtRightEdge(arg0, 1, (void *)(arg0 + 0x38D0));
-            VersusMenu_SlideAtRightEdge(arg0, 1, (void *)(arg0 + 0x39D0));
-            VersusMenu_SlideAtRightEdge(arg0, 1, (void *)(arg0 + 0x3AD0));
-            VersusMenu_SlideAtRightEdge(arg0, 1, (void *)(arg0 + 0x3CE0));
-            VersusMenu_SlideAtRightEdge(arg0, 1, (void *)(arg0 + 0x3EF0));
-            VersusMenu_SlideAtRightEdge(arg0, 1, (void *)(arg0 + 0x42E0));
+        VersusMenu_SlideAtLeftEdge(arg0, 1, (void *)(((VersusMenu *)arg0)->obj33D0));
+        VersusMenu_SlideAtLeftEdge(arg0, 1, (void *)(((VersusMenu *)arg0)->obj34D0));
+        VersusMenu_SlideAtLeftEdge(arg0, 1, (void *)(((VersusMenu *)arg0)->obj35D0));
+        VersusMenu_SlideAtLeftEdge(arg0, 1, (void *)(((VersusMenu *)arg0)->obj36D0));
+        VersusMenu_SlideAtLeftEdge(arg0, 1, (void *)(((VersusMenu *)arg0)->obj3BE0));
+        VersusMenu_SlideAtLeftEdge(arg0, 1, (void *)(((VersusMenu *)arg0)->obj3DF0));
+        VersusMenu_SlideAtLeftEdge(arg0, 1, (void *)(((VersusMenu *)arg0)->obj4200));
+        if (((VersusMenu *)arg0)->unk2948 == 1) {
+            VersusMenu_SlideAtRightEdge(arg0, 1, (void *)(((VersusMenu *)arg0)->obj37D0));
+            VersusMenu_SlideAtRightEdge(arg0, 1, (void *)(((VersusMenu *)arg0)->obj38D0));
+            VersusMenu_SlideAtRightEdge(arg0, 1, (void *)(((VersusMenu *)arg0)->obj39D0));
+            VersusMenu_SlideAtRightEdge(arg0, 1, (void *)(((VersusMenu *)arg0)->obj3AD0));
+            VersusMenu_SlideAtRightEdge(arg0, 1, (void *)(((VersusMenu *)arg0)->obj3CE0));
+            VersusMenu_SlideAtRightEdge(arg0, 1, (void *)(((VersusMenu *)arg0)->obj3EF0));
+            VersusMenu_SlideAtRightEdge(arg0, 1, (void *)(((VersusMenu *)arg0)->obj42E0));
         }
-        StepState_Set(arg0 + 0x293C, 3);
+        StepState_Set(((VersusMenu *)arg0)->obj293C, 3);
     }
 }
 
 void VersusMenu_WaitSideSlide(void *self) {
     char *arg0 = (char *)self;
-    SlideGroup_Update(arg0 + 0x6748);
+    SlideGroup_Update(((VersusMenu *)arg0)->obj6748);
     if (SlideGroup_IsOver(arg0 + 0x6748) != 0) {
         VersusMenu_PlaceCursor(arg0, 0, 1, 1);
         VersusMenu_PlaceCursor(arg0, 1, 1, 1);
-        if (*(s32 *)(arg0 + 0x2A2C) == 0) {
-            HelpBox_SetText(*(void **)(arg0 + 0x66B0), Text_GetMatchSetupText((u32)lbl_1_data_169120[*(s32 *)(arg0 + 0x294C)]));
+        if (((VersusMenu *)arg0)->unk2A2C == 0) {
+            HelpBox_SetText(((VersusMenu *)arg0)->unk66B0, Text_GetMatchSetupText((u32)lbl_1_data_169120[((VersusMenu *)arg0)->unk294C]));
         } else {
-            HelpBox_SetText(*(void **)(arg0 + 0x66B0), Text_GetMatchSetupText((u32)lbl_1_data_169120[4]));
+            HelpBox_SetText(((VersusMenu *)arg0)->unk66B0, Text_GetMatchSetupText((u32)lbl_1_data_169120[4]));
         }
-        StepState_Set(arg0 + 0x293C, 4);
+        StepState_Set(((VersusMenu *)arg0)->obj293C, 4);
     }
 }
 
@@ -1247,16 +1291,16 @@ u16 Label_GetHeight(u8 *arg0) {
 
 void VersusMenu_StartModeSlide(void *self) {
     char *arg0 = (char *)self;
-    SlideGroup_Update(arg0 + 0x6748);
+    SlideGroup_Update(((VersusMenu *)arg0)->obj6748);
     if (SlideGroup_IsOver(arg0 + 0x6748) != 0) {
         VersusMenu_ResetSlides(arg0, 0);
-        VersusMenu_SlideAtLeftEdge(arg0, 1, (void *)(arg0 + 0x2F10));
-        VersusMenu_SlideAtLeftEdge(arg0, 1, (void *)(arg0 + 0x3010));
-        VersusMenu_SlideAtLeftEdge(arg0, 1, (void *)(arg0 + 0x3110));
-        if (*(s32 *)(arg0 + 0x2948) == 1) {
-            VersusMenu_SlideAtRightEdge(arg0, 1, (void *)(arg0 + 0x2E10));
+        VersusMenu_SlideAtLeftEdge(arg0, 1, (void *)(((VersusMenu *)arg0)->obj2F10));
+        VersusMenu_SlideAtLeftEdge(arg0, 1, (void *)(((VersusMenu *)arg0)->obj3010));
+        VersusMenu_SlideAtLeftEdge(arg0, 1, (void *)(((VersusMenu *)arg0)->obj3110));
+        if (((VersusMenu *)arg0)->unk2948 == 1) {
+            VersusMenu_SlideAtRightEdge(arg0, 1, (void *)(((VersusMenu *)arg0)->obj2E10));
         }
-        StepState_Set(arg0 + 0x293C, 0);
+        StepState_Set(((VersusMenu *)arg0)->obj293C, 0);
     }
 }
 
@@ -1565,30 +1609,30 @@ extern "C" void VersusMenu_BuildParts(Obj758954 *self) {
     pos = Layout_GetPlace(FILE_env_vs, 0x40000240);
     self->f2A50 = pos[1] - self->f2A48[0];
     if (!self->f2938) {
-        VersusMenu_SlideAtLeftEdge((char *)self, 2, (VDelObj75CB *)((u8 *)self + 0x2F10));
-        VersusMenu_SlideAtLeftEdge((char *)self, 2, (VDelObj75CB *)((u8 *)self + 0x3010));
-        VersusMenu_SlideAtLeftEdge((char *)self, 2, (VDelObj75CB *)((u8 *)self + 0x3110));
+        VersusMenu_SlideAtLeftEdge((char *)self, 2, (VDelObj75CB *)(((VersusMenu *)self)->obj2F10));
+        VersusMenu_SlideAtLeftEdge((char *)self, 2, (VDelObj75CB *)(((VersusMenu *)self)->obj3010));
+        VersusMenu_SlideAtLeftEdge((char *)self, 2, (VDelObj75CB *)(((VersusMenu *)self)->obj3110));
         if (self->f2948 == 1) {
-            VersusMenu_SlideAtRightEdge((char *)self, 2, (VDelObj75CB *)((u8 *)self + 0x2E10));
+            VersusMenu_SlideAtRightEdge((char *)self, 2, (VDelObj75CB *)(((VersusMenu *)self)->obj2E10));
         } else {
-            ((Pane75AEF4 *)((u8 *)self + 0x2E10))->vf10(s_75AEF4_overlay[self->f2948] != 0);
+            ((Pane75AEF4 *)(((VersusMenu *)self)->obj2E10))->vf10(s_75AEF4_overlay[self->f2948] != 0);
         }
     } else {
-        VersusMenu_SlideAtLeftEdge((char *)self, 2, (VDelObj75CB *)((u8 *)self + 0x33D0));
-        VersusMenu_SlideAtLeftEdge((char *)self, 2, (VDelObj75CB *)((u8 *)self + 0x34D0));
-        VersusMenu_SlideAtLeftEdge((char *)self, 2, (VDelObj75CB *)((u8 *)self + 0x35D0));
-        VersusMenu_SlideAtLeftEdge((char *)self, 2, (VDelObj75CB *)((u8 *)self + 0x36D0));
-        VersusMenu_SlideAtLeftEdge((char *)self, 2, (VDelObj75CB *)((u8 *)self + 0x3BE0));
-        VersusMenu_SlideAtLeftEdge((char *)self, 2, (VDelObj75CB *)((u8 *)self + 0x3DF0));
-        VersusMenu_SlideAtLeftEdge((char *)self, 2, (VDelObj75CB *)((u8 *)self + 0x4200));
+        VersusMenu_SlideAtLeftEdge((char *)self, 2, (VDelObj75CB *)(((VersusMenu *)self)->obj33D0));
+        VersusMenu_SlideAtLeftEdge((char *)self, 2, (VDelObj75CB *)(((VersusMenu *)self)->obj34D0));
+        VersusMenu_SlideAtLeftEdge((char *)self, 2, (VDelObj75CB *)(((VersusMenu *)self)->obj35D0));
+        VersusMenu_SlideAtLeftEdge((char *)self, 2, (VDelObj75CB *)(((VersusMenu *)self)->obj36D0));
+        VersusMenu_SlideAtLeftEdge((char *)self, 2, (VDelObj75CB *)(((VersusMenu *)self)->obj3BE0));
+        VersusMenu_SlideAtLeftEdge((char *)self, 2, (VDelObj75CB *)(((VersusMenu *)self)->obj3DF0));
+        VersusMenu_SlideAtLeftEdge((char *)self, 2, (VDelObj75CB *)(((VersusMenu *)self)->obj4200));
         if (self->f2948 == 1) {
-            VersusMenu_SlideAtRightEdge((char *)self, 2, (VDelObj75CB *)((u8 *)self + 0x37D0));
-            VersusMenu_SlideAtRightEdge((char *)self, 2, (VDelObj75CB *)((u8 *)self + 0x38D0));
-            VersusMenu_SlideAtRightEdge((char *)self, 2, (VDelObj75CB *)((u8 *)self + 0x39D0));
-            VersusMenu_SlideAtRightEdge((char *)self, 2, (VDelObj75CB *)((u8 *)self + 0x3AD0));
-            VersusMenu_SlideAtRightEdge((char *)self, 2, (VDelObj75CB *)((u8 *)self + 0x3CE0));
-            VersusMenu_SlideAtRightEdge((char *)self, 2, (VDelObj75CB *)((u8 *)self + 0x3EF0));
-            VersusMenu_SlideAtRightEdge((char *)self, 2, (VDelObj75CB *)((u8 *)self + 0x42E0));
+            VersusMenu_SlideAtRightEdge((char *)self, 2, (VDelObj75CB *)(((VersusMenu *)self)->obj37D0));
+            VersusMenu_SlideAtRightEdge((char *)self, 2, (VDelObj75CB *)(((VersusMenu *)self)->obj38D0));
+            VersusMenu_SlideAtRightEdge((char *)self, 2, (VDelObj75CB *)(((VersusMenu *)self)->obj39D0));
+            VersusMenu_SlideAtRightEdge((char *)self, 2, (VDelObj75CB *)(((VersusMenu *)self)->obj3AD0));
+            VersusMenu_SlideAtRightEdge((char *)self, 2, (VDelObj75CB *)(((VersusMenu *)self)->obj3CE0));
+            VersusMenu_SlideAtRightEdge((char *)self, 2, (VDelObj75CB *)(((VersusMenu *)self)->obj3EF0));
+            VersusMenu_SlideAtRightEdge((char *)self, 2, (VDelObj75CB *)(((VersusMenu *)self)->obj42E0));
         }
     }
     Screen_AttachNode(&self->f6780, Engine_GetRootNode());
@@ -1658,14 +1702,14 @@ extern "C" void VersusMenu_PlaceCursor(void *arg0, s32 side, s32 show, u8 active
 #pragma cplusplus on
 extern "C" void VersusMenu_SlideAtLeftEdge(char *arg0, s32 arg1, VDelObj75CB *arg2) {
     arg2->vf10(1);
-    SlideGroup_AddFullScreen(arg0 + 0x6748, arg2);
+    SlideGroup_AddFullScreen(((VersusMenu *)arg0)->obj6748, arg2);
     SlideGroup_Start(arg0 + 0x6748, arg2, arg1, 2, 0, 5);
 }
 
 #pragma cplusplus on
 extern "C" void VersusMenu_SlideAtRightEdge(char *arg0, s32 arg1, VDelObj75CB *arg2) {
     arg2->vf10(1);
-    SlideGroup_AddFullScreen(arg0 + 0x6748, arg2);
+    SlideGroup_AddFullScreen(((VersusMenu *)arg0)->obj6748, arg2);
     SlideGroup_Start(arg0 + 0x6748, arg2, arg1, 3, 0, 5);
 }
 #pragma cplusplus reset
@@ -1673,7 +1717,7 @@ extern "C" void VersusMenu_SlideAtRightEdge(char *arg0, s32 arg1, VDelObj75CB *a
 #pragma cplusplus reset
 
 void VersusMenu_ResetSlides(char *arg0, s32 arg1) {
-    SlideGroup_ShowAll(arg0 + 0x6748);
+    SlideGroup_ShowAll(((VersusMenu *)arg0)->obj6748);
     SlideGroup_Reset(arg0 + 0x6748);
 }
 

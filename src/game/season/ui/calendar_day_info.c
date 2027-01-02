@@ -37,7 +37,7 @@ typedef struct CalendarDayInfo {
     /* 0F4 */ s32 unkF4;
     /* 0F8 */ s32 unkF8;
     /* 0FC */ s32 unkFC;
-    u8 pad100[0x4];
+    /* 0100 */ void *unk100;
     /* 104 */ s32 unk104;
     /* 108 */ s32 unk108;
     /* 10C */ s32 unk10C;
@@ -1300,21 +1300,21 @@ extern "C" void *CalendarDayInfo_Destroy(u8 *arg0, s32 arg1) {
                 *(VObjDel44E4D4 **)(arg0 + off4 + 0xDC) = none4;
             }
         }
-        if (*(VObjDel44E4D4 **)(arg0 + 0x118)) {
-            delete *(VObjDel44E4D4 **)(arg0 + 0x118);
-            *(VObjDel44E4D4 **)(arg0 + 0x118) = 0;
+        if (((VObjDel44E4D4 *)((CalendarDayInfo *)arg0)->unk118)) {
+            delete ((VObjDel44E4D4 *)((CalendarDayInfo *)arg0)->unk118);
+            *(VObjDel44E4D4 **)((u8 *)&((CalendarDayInfo *)arg0)->unk118) = 0;
         }
-        if (*(VObjDel44E4D4 **)(arg0 + 0x104)) {
-            delete *(VObjDel44E4D4 **)(arg0 + 0x104);
-            *(VObjDel44E4D4 **)(arg0 + 0x104) = 0;
+        if (*(VObjDel44E4D4 **)((u8 *)&((CalendarDayInfo *)arg0)->unk104)) {
+            delete *(VObjDel44E4D4 **)((u8 *)&((CalendarDayInfo *)arg0)->unk104);
+            *(VObjDel44E4D4 **)((u8 *)&((CalendarDayInfo *)arg0)->unk104) = 0;
         }
-        if (*(VObjDel44E4D4 **)(arg0 + 0xE4)) {
-            delete *(VObjDel44E4D4 **)(arg0 + 0xE4);
-            *(VObjDel44E4D4 **)(arg0 + 0xE4) = 0;
+        if (((VObjDel44E4D4 *)((CalendarDayInfo *)arg0)->window)) {
+            delete ((VObjDel44E4D4 *)((CalendarDayInfo *)arg0)->window);
+            *(VObjDel44E4D4 **)((u8 *)&((CalendarDayInfo *)arg0)->window) = 0;
         }
-        if (*(VObjDel44E4D4 **)(arg0 + 0x100)) {
-            delete *(VObjDel44E4D4 **)(arg0 + 0x100);
-            *(VObjDel44E4D4 **)(arg0 + 0x100) = 0;
+        if (((VObjDel44E4D4 *)((CalendarDayInfo *)arg0)->unk100)) {
+            delete ((VObjDel44E4D4 *)((CalendarDayInfo *)arg0)->unk100);
+            *(VObjDel44E4D4 **)((u8 *)&((CalendarDayInfo *)arg0)->unk100) = 0;
         }
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -1378,14 +1378,14 @@ extern "C" void CalendarDayInfo_Build(u8 *arg0) {
         if (p != 0) {
             p = ((void *(*)(void *))Pane_Create)(p);
         }
-        *(void **)(q + 0xDC) = p;
+        ((CalendarDayInfo *)q)->unkDC = p;
         Screen_AttachNode(p, arg0);
         Pane_SetRoot(p, 0);
         q += 4;
     }
     CalendarDayInfo_BuildGame((S624EDC *)arg0, ((CalendarDayInfo *)arg0)->unkDC);
     CalendarDayInfo_BuildEvent(arg0, ((CalendarDayInfo *)arg0)->unkE0);
-    (*(VObj625740 **)(arg0 + 0xE0))->vf10(0);
+    (((VObj625740 *)((CalendarDayInfo *)arg0)->unkE0))->vf10(0);
 }
 #pragma cplusplus on
 #pragma push
@@ -1455,7 +1455,7 @@ extern "C" void CalendarDayInfo_BuildEvent(u8 *arg0, void *arg1) {
         if (p != 0) {
             p = Picture_Create(p);
         }
-        *(void **)(q + 0x11C) = p;
+        *(void **)((u8 *)&((CalendarDayInfo *)q)->unk11C) = p;
         Screen_AttachNode(p, arg1);
         Pane_SetRoot(p, 0);
         Picture_Load(p, FILE_season_schedule, *tbl);
@@ -1522,13 +1522,13 @@ extern "C" void CalendarDayInfo_ClearSide(u8 *arg0, s32 arg1) {
     u8 *p;
     u32 i;
     CalendarDayInfo_SelectPane(arg0, 0);
-    (*(VObj625740 **)(arg0 + 0x118))->vf10(0);
+    (((VObj625740 *)((CalendarDayInfo *)arg0)->unk118))->vf10(0);
     ofs = arg1 * 4;
     (*(VObj625740 **)(arg0 + ofs + 0xE8))->vf10(0);
     (*(VObj625740 **)(arg0 + ofs + 0xF8))->vf10(0);
     SeasonLayout_GetPicturePosition(buf, FILE_season_schedule, *(s32 *)((u8 *)facePlaces_155928 + ofs));
-    Pane_SetPos(*(void **)(arg0 + 0x100), buf);
-    (*(VObj625740 **)(arg0 + 0x100))->vf10(1);
+    Pane_SetPos(((CalendarDayInfo *)arg0)->unk100, buf);
+    (((VObj625740 *)((CalendarDayInfo *)arg0)->unk100))->vf10(1);
     p = arg0 + arg1 * 8;
     for (i = 0; i < 2; i++) {
         NumberText_SetValue(*(void **)(p + 0x108), 0x6F, 1, 1);
@@ -1554,15 +1554,15 @@ extern "C" void CalendarDayInfo_ShowEvent(u8 *arg0, s32 arg1, s32 arg2) {
     q = arg0;
     for (i = 0; i < 5; i++) {
         if (i == arg1) {
-            (*(VObj625740 **)(q + 0x11C))->vf10(1);
+            (*(VObj625740 **)((u8 *)&((CalendarDayInfo *)q)->unk11C))->vf10(1);
         } else {
-            (*(VObj625740 **)(q + 0x11C))->vf10(0);
+            (*(VObj625740 **)((u8 *)&((CalendarDayInfo *)q)->unk11C))->vf10(0);
         }
         q += 4;
     }
     if (arg2 > 0) {
         Picture_Load(((CalendarDayInfo *)arg0)->unk118, FILE_season_schedule, countPictures[arg2]);
-        (*(VObj625740 **)(arg0 + 0x118))->vf10(1);
+        (((VObj625740 *)((CalendarDayInfo *)arg0)->unk118))->vf10(1);
         if ((u32)(arg1 - 2) <= 2) {
             SeasonLayout_GetPicturePosition(buf, FILE_season_schedule, countPlaces[arg1 - 2]);
             Pane_SetPos(((CalendarDayInfo *)arg0)->unk118, buf);
@@ -1572,8 +1572,8 @@ extern "C" void CalendarDayInfo_ShowEvent(u8 *arg0, s32 arg1, s32 arg2) {
 #pragma use_lmw_stmw reset
 
 extern "C" void CalendarDayInfo_SelectPane(u8 *arg0, int arg1) {
-    (*(VObj625740 **)(arg0 + 0xDC))->vf10(arg1 == 0);
-    (*(VObj625740 **)(arg0 + 0xE0))->vf10(arg1);
+    (((VObj625740 *)((CalendarDayInfo *)arg0)->unkDC))->vf10(arg1 == 0);
+    (((VObj625740 *)((CalendarDayInfo *)arg0)->unkE0))->vf10(arg1);
 }
 
 #pragma cplusplus reset

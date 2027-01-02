@@ -20,7 +20,8 @@
 
 /* Cut In: 0x174C4 bytes. */
 typedef struct CutIn {
-    u8 pad0[0x44];
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ u8 obj38[0xC];
     /* 00044 */ s32 unk44;
     /* 00048 */ u8 unk48;
     u8 pad49[0x3];
@@ -456,7 +457,7 @@ void CutIn_Release(u8 *arg0) {
     if (self->unk48 != 0) {
         FileLoader_ReleaseList(Engine_GetFiles(), self->unk174A8);
         self->unk48 = 0;
-        *(s32 *)((u8 *)self + 0x174A8) = 0;
+        ((CutIn *)self)->unk174A8 = 0;
     }
 }
 #pragma dont_inline off
@@ -762,21 +763,21 @@ extern "C" void CutIn_FreeScene(void *arg0) {
         p++;
     }
     {
-        VCallObj96324 *o = *(VCallObj96324 **)((u8 *)arg0 + 0x54);
+        VCallObj96324 *o = ((VCallObj96324 *)((CutIn *)arg0)->unk54);
         if (o != 0) {
             if (o != 0) o->vf08(1);
             ((CutIn *)arg0)->unk54 = 0;
         }
     }
     {
-        VCallObj96324 *o = *(VCallObj96324 **)((u8 *)arg0 + 0x50);
+        VCallObj96324 *o = ((VCallObj96324 *)((CutIn *)arg0)->unk50);
         if (o != 0) {
             if (o != 0) o->vf08(1);
             ((CutIn *)arg0)->unk50 = 0;
         }
     }
     {
-        VCallObj96324 *o = *(VCallObj96324 **)((u8 *)arg0 + 0x4C);
+        VCallObj96324 *o = ((VCallObj96324 *)((CutIn *)arg0)->unk4C);
         if (o != 0) {
             if (o != 0) o->vf08(1);
             ((CutIn *)arg0)->unk4C = 0;
@@ -856,9 +857,9 @@ void CutIn_UpdateLoading(u8 *arg0) {
             ok = 1;
         } else {
             if (((CutIn *)arg0)->unk174B4 == 0) {
-                *(const s32 **)(arg0 + 0x174A8) = filesA_A1BA4;
+                *(const s32 **)((u8 *)&((CutIn *)arg0)->unk174A8) = filesA_A1BA4;
             } else {
-                *(const s32 **)(arg0 + 0x174A8) = filesB_A1BA4;
+                *(const s32 **)((u8 *)&((CutIn *)arg0)->unk174A8) = filesB_A1BA4;
             }
             if (FileLoader_RequestList(Engine_GetFiles(), *(const s32 **)(arg0 + 0x174A8)) != 0) {
                 ((CutIn *)arg0)->unk48 = 1;
@@ -873,7 +874,7 @@ void CutIn_UpdateLoading(u8 *arg0) {
         break;
     case 1:
         if (((CutIn *)arg0)->unk48 != 0) {
-            ok = FileLoader_AreLoaded(Engine_GetFiles(), *(const s32 **)(arg0 + 0x174A8));
+            ok = FileLoader_AreLoaded(Engine_GetFiles(), *(const s32 **)((u8 *)&((CutIn *)arg0)->unk174A8));
         } else {
             ok = 0;
         }
@@ -882,7 +883,7 @@ void CutIn_UpdateLoading(u8 *arg0) {
         }
         break;
     case 2:
-        *(Vec3i *)(arg0 + 0x38) = stateBuild_A1BA4;
+        *(Vec3i *)(((CutIn *)arg0)->obj38) = stateBuild_A1BA4;
         ((CutIn *)arg0)->unk44 = 0;
         break;
     }
@@ -934,7 +935,7 @@ void* CutIn_Destroy(void* arg0, int arg1) {
 Vec3i stateIdle_A1BA4 = { 0, -1, (s32)CutIn_WaitForKind };
 /* Tells whether the 3D title has finished loading. */
 int CutIn_IsLoaded(u8 *arg0) {
-    return !__ptmf_cmpr(arg0 + 0x38, &stateIdle_A1BA4);
+    return !__ptmf_cmpr(((CutIn *)arg0)->obj38, &stateIdle_A1BA4);
 }
 
 Vec3i statePlay_A1BA4 = { 0, -1, (s32)CutIn_Play };
@@ -944,7 +945,7 @@ void CutIn_WaitForKind(CutIn *self) {
         if (CutIn_Build((struct CutIn_A1BA4 *)((u8 *)self)) == 0) {
             CutIn_FreeScene((u8 *)self);
         } else {
-            *(Vec3i *)((u8 *)self + 0x38) = statePlay_A1BA4;
+            *(Vec3i *)(((CutIn *)self)->obj38) = statePlay_A1BA4;
             self->unk44 = 0;
         }
     }

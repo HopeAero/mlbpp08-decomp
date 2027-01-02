@@ -145,26 +145,49 @@ struct Obj3399E4 {
 #pragma opt_unroll_loops off
 #pragma opt_strength_reduction off
 
+typedef struct InjuryScene {
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ s32 unk38;
+    /* 003C */ u8 pad3C[0x34];
+    /* 0070 */ u8 obj70[0x1994];
+    /* 1A04 */ void *unk1A04;
+    /* 1A08 */ u8 pad1A08[0x8];
+    /* 1A10 */ u8 obj1A10[0x80];
+    /* 1A90 */ void *unk1A90;
+    /* 1A94 */ u8 pad1A94[0x3C];
+    /* 1AD0 */ s32 unk1AD0;
+    /* 1AD4 */ u8 pad1AD4[0x1C];
+    /* 1AF0 */ f32 unk1AF0;
+    /* 1AF4 */ u8 pad1AF4[0x6C];
+    /* 1B60 */ void *unk1B60;
+    /* 1B64 */ u8 pad1B64[0x1C];
+    /* 1B80 */ f32 unk1B80;
+    /* 1B84 */ f32 unk1B84;
+    /* 1B88 */ f32 unk1B88;
+    /* 1B8C */ f32 unk1B8C;
+    /* 1B90 */ u8 pad1B90[0x4];
+    /* 1B94 */ u8 obj1B94[0x4];
+} InjuryScene;
 extern "C" void *InjuryScene_Create(void *arg0, void *arg1) {
     u8 *self = (u8 *)arg0;
     u8 *p;
     s32 i;
     FieldScene_Create(self, (s32)arg1);
     *(void **)self = ((u8 *)lbl_1_data_126384);
-    RecordedCamera_Create(self + 0x1A10);
-    p = self + 0x1AD0;
+    RecordedCamera_Create(((InjuryScene *)self)->obj1A10);
+    p = (u8 *)&((InjuryScene *)self)->unk1AD0;
     do {
         ((Elem3399E4 *)p)->init();
         p += sizeof(Elem3399E4);
-    } while (p < self + 0x1B60);
+    } while (p < (u8 *)&((InjuryScene *)self)->unk1B60);
     *(s32 *)(self + 0x1B60) = 0;
-    *(f32 *)(self + 0x1B80) = *(f32 *)(self + 0x1B84) = *(f32 *)(self + 0x1B88) = 0.0f;
-    *(f32 *)(self + 0x1B8C) = 1.0f;
-    BenchPlayers_Create(self + 0x1B94);
+    ((InjuryScene *)self)->unk1B80 = ((InjuryScene *)self)->unk1B84 = ((InjuryScene *)self)->unk1B88 = 0.0f;
+    ((InjuryScene *)self)->unk1B8C = 1.0f;
+    BenchPlayers_Create(((InjuryScene *)self)->obj1B94);
     for (i = 0; i < 15; i++) {
         ((Obj3399E4 *)self)->flags[i] = 0;
     }
-    *(s32 *)(self + 0x38) = 1;
+    ((InjuryScene *)self)->unk38 = 1;
     return self;
 }
 #pragma opt_strength_reduction reset
@@ -183,20 +206,20 @@ extern "C" void InjuryScene_Release(u8 *arg0) {
     FieldScene_Release(arg0);
     p = arg0;
     for (i = 0; i < 15; i++) {
-        void *o = *(void **)(p + 0x1A90);
+        void *o = ((InjuryScene *)p)->unk1A90;
         if (o != 0) {
             SceneMan_Destroy(o, 1);
-            *(void **)(p + 0x1A90) = 0;
+            ((InjuryScene *)p)->unk1A90 = 0;
         }
         p += 4;
     }
     {
-        Dtor339AE0 *o = *(Dtor339AE0 **)(arg0 + 0x1B60);
+        Dtor339AE0 *o = ((Dtor339AE0 *)((InjuryScene *)arg0)->unk1B60);
         if (o != 0) {
             if (o != 0) {
                 o->vf08(1);
             }
-            *(void **)(arg0 + 0x1B60) = 0;
+            ((InjuryScene *)arg0)->unk1B60 = 0;
         }
     }
     gInjuryScene[0] = 0;
@@ -205,8 +228,8 @@ extern "C" void InjuryScene_Release(u8 *arg0) {
 
 void InjuryScene_RequestFiles(u8 *arg0) {
     FieldScene_RequestFiles(arg0);
-    FileList_AddFile(*(void **)(arg0 + 0x1A04), FILE_gameinjurydemo);
-    FileList_SetLoading(*(void **)(arg0 + 0x1A04), 1);
+    FileList_AddFile(((InjuryScene *)arg0)->unk1A04, FILE_gameinjurydemo);
+    FileList_SetLoading(((InjuryScene *)arg0)->unk1A04, 1);
 }
 
 extern void InjuryScene_ShowWholeField(void *);
@@ -398,14 +421,14 @@ void InjuryScene_Build(void *arg0) {
 }
 
 void InjuryScene_ShowInjury(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    *(f32 *)(arg0 + 0x1AF0) = 0.0f;
-    *(s32 *)(arg0 + 0x1AD0) = 0x13;
+    ((InjuryScene *)arg0)->unk1AF0 = 0.0f;
+    ((InjuryScene *)arg0)->unk1AD0 = 0x13;
     if (noFlags339F08() != 0) {
         InjuryScene_ShowWholeField(arg0);
     } else {
         InjuryScene_ShowInjuredMan((Scene_339BD4 *)arg0, (u8 *)arg1, arg2, (Team_339BD4 *)arg3);
     }
-    InjuryBanner_ShowTreatment(*(void **)(arg0 + 0x1B60), arg1, arg2, arg3);
+    InjuryBanner_ShowTreatment(((InjuryScene *)arg0)->unk1B60, arg1, arg2, arg3);
     if (0.0f != Fade_GetOpacity()) {
         Fade_UncoverFrom(0xF, 0, 0, 0);
     }
@@ -936,7 +959,7 @@ void InjuryScene_PlaceGroup(Scene_339BD4 *self, Vec4_339BD4 *target) {
 void InjuryScene_StartLeaving(u8 *arg0) {
     extern void Fade_CoverWith(s32, s32, s32, s32);
     Fade_CoverWith(10, 0, 0, 0);
-    *(s32 *)(arg0 + 0x38) = 6;
+    ((InjuryScene *)arg0)->unk38 = 6;
 }
 extern void RecordedCamera_Apply(void *, void *);
 extern void SceneMan_WalkTo(void *, void *, s32, s32);
@@ -1004,10 +1027,10 @@ extern "C" void InjuryScene_Update(Scene_339BD4 *self) {
 
 u8 *InjuryScene_Destroy(u8 *arg0, s32 arg1) {
     if (arg0 != 0) {
-        BenchPlayers_Destroy(arg0 + 0x1B94, -1);
-        RecordedCamera_Destroy(arg0 + 0x1A10, -1);
+        BenchPlayers_Destroy(((InjuryScene *)arg0)->obj1B94, -1);
+        RecordedCamera_Destroy(((InjuryScene *)arg0)->obj1A10, -1);
         if (arg0 != 0) {
-            ModelSet_Destroy(arg0 + 0x70, -1);
+            ModelSet_Destroy(((InjuryScene *)arg0)->obj70, -1);
             UpdateTask_Destroy(arg0, 0);
         }
         if (arg1 > 0) {

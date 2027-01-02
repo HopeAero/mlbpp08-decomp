@@ -677,13 +677,20 @@ extern void *ScrollList_New(void *, void *, s32);
 extern void Task_SetParent(void *, void *, s32);
 extern s32 Task_GetParent(void *);
 
+typedef struct GridScrollList {
+    /* 0000 */ u8 pad0[0x954];
+    /* 0954 */ void *unk954;
+    /* 0958 */ void *unk958;
+    /* 095C */ u8 unk95C;
+    /* 095D */ u8 unk95D;
+} GridScrollList;
 void *GridScrollList_Create(void *arg0) {
     TabbedScrollList_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_149ED0);
-    *(s32 *)((u8 *)arg0 + 0x954) = 0;
-    *(s32 *)((u8 *)arg0 + 0x958) = 0;
-    *(u8 *)((u8 *)arg0 + 0x95C) = 1;
-    *(u8 *)((u8 *)arg0 + 0x95D) = 0;
+    *(s32 *)((u8 *)&((GridScrollList *)arg0)->unk954) = 0;
+    *(s32 *)((u8 *)&((GridScrollList *)arg0)->unk958) = 0;
+    ((GridScrollList *)arg0)->unk95C = 1;
+    ((GridScrollList *)arg0)->unk95D = 0;
     return arg0;
 }
 
@@ -728,33 +735,33 @@ s32 GridScrollList_Destroy(s32 arg0, int arg1) {
 }
 
 void GridScrollList_Build(void *arg0, void *arg1) {
-    *(void **)((u8 *)arg0 + 0x958) = Node_AddChild(arg1);
-    TabbedScrollList_Build(arg0, *(void **)((u8 *)arg0 + 0x958));
-    *(void **)((u8 *)arg0 + 0x954) = ScrollList_New(arg0, *(void **)((u8 *)arg0 + 0x958), 1);
-    Task_SetParent(*(void **)((u8 *)arg0 + 0x954), (void *)Task_GetParent(arg0), -1);
-    Task_SetParent(arg0, *(void **)((u8 *)arg0 + 0x954), -1);
+    ((GridScrollList *)arg0)->unk958 = Node_AddChild(arg1);
+    TabbedScrollList_Build(arg0, ((GridScrollList *)arg0)->unk958);
+    ((GridScrollList *)arg0)->unk954 = ScrollList_New(arg0, ((GridScrollList *)arg0)->unk958, 1);
+    Task_SetParent(((GridScrollList *)arg0)->unk954, (void *)Task_GetParent(arg0), -1);
+    Task_SetParent(arg0, ((GridScrollList *)arg0)->unk954, -1);
 }
 
 #pragma cplusplus on
 extern "C" void GridScrollList_Update(V5708A8 *arg0) {
-    M2C_FIELD(arg0, u8 *, 0x95D) = 0;
-    if (ScrollList_IsBusy(M2C_FIELD(arg0, void **, 0x954)) != 0) {
+    ((GridScrollList *)arg0)->unk95D = 0;
+    if (ScrollList_IsBusy(((GridScrollList *)arg0)->unk954) != 0) {
         ScrollList_SetInputEnabled(arg0, 0);
     } else {
         ScrollList_SetInputEnabled(arg0, 1);
     }
     TabbedScrollList_Update(arg0);
-    if (M2C_FIELD(arg0, u8 *, 0x95C) != 0) {
+    if (((GridScrollList *)arg0)->unk95C != 0) {
         if (arg0->v64() != 0) {
-            ScrollList_SetInputEnabled(M2C_FIELD(arg0, void **, 0x954), 0);
+            ScrollList_SetInputEnabled(((GridScrollList *)arg0)->unk954, 0);
         } else {
-            ScrollList_SetInputEnabled(M2C_FIELD(arg0, void **, 0x954), 1);
+            ScrollList_SetInputEnabled(((GridScrollList *)arg0)->unk954, 1);
         }
-        if (arg0->v3C() == 0 && M2C_FIELD(arg0, u8 *, 0x95D) == 0) {
+        if (arg0->v3C() == 0 && ((GridScrollList *)arg0)->unk95D == 0) {
             if (TabbedScrollList_IsInList(arg0) == 0) {
-                M2C_FIELD(arg0, V5708A8Child **, 0x954)->v50(0, 1);
+                ((V5708A8Child *)((GridScrollList *)arg0)->unk954)->v50(0, 1);
             } else {
-                M2C_FIELD(arg0, V5708A8Child **, 0x954)->v50(TabbedScrollList_IsHeaderActive(arg0) == 0, 1);
+                ((V5708A8Child *)((GridScrollList *)arg0)->unk954)->v50(TabbedScrollList_IsHeaderActive(arg0) == 0, 1);
             }
         }
     }
@@ -763,10 +770,10 @@ extern "C" void GridScrollList_Update(V5708A8 *arg0) {
 
 #pragma cplusplus on
 extern "C" void GridScrollList_Release(void *arg0) {
-    Vt5709D0 *o = *(Vt5709D0 **)((u8 *)arg0 + 0x958);
+    Vt5709D0 *o = ((Vt5709D0 *)((GridScrollList *)arg0)->unk958);
     if (o != 0) {
         delete o;
-        *(s32 *)((u8 *)arg0 + 0x958) = 0;
+        *(s32 *)((u8 *)&((GridScrollList *)arg0)->unk958) = 0;
     }
     fn_1_547984(arg0);
 }
@@ -779,7 +786,7 @@ extern "C" void GridScrollList_IsSliding(void *arg0) {
 
 #pragma cplusplus on
 extern "C" void GridScrollList_ShowHeaderCursor(void *arg0) {
-    if ((*(Vt570A34 **)((u8 *)arg0 + 0x954))->vf3C() == 0) {
+    if ((((Vt570A34 *)((GridScrollList *)arg0)->unk954))->vf3C() == 0) {
         TabbedScrollList_ShowHeaderCursor((u8 *)arg0);
     }
 }
@@ -790,44 +797,44 @@ extern "C" void GridScrollList_ShowHeaderCursor(void *arg0) {
 #pragma cplusplus on
 extern "C" void GridScrollList_EnterHeader(void *arg0) {
     TabbedScrollList_EnterHeader(arg0);
-    ScrollList_ResetToTop(*(void **)((u8 *)arg0 + 0x954), 1);
-    (*(Vt570A80 **)((u8 *)arg0 + 0x954))->vf50(0, 1);
-    *(u8 *)((u8 *)arg0 + 0x95D) = 1;
+    ScrollList_ResetToTop(((GridScrollList *)arg0)->unk954, 1);
+    (((Vt570A80 *)((GridScrollList *)arg0)->unk954))->vf50(0, 1);
+    ((GridScrollList *)arg0)->unk95D = 1;
 }
 
 #pragma cplusplus on
 extern "C" void GridScrollList_WaitEnterHeader(void *arg0) {
     TabbedScrollList_WaitEnterHeader(arg0);
-    (*(Vt570A80 **)((u8 *)arg0 + 0x954))->vf50(0, 1);
-    *(u8 *)((u8 *)arg0 + 0x95D) = 1;
+    (((Vt570A80 *)((GridScrollList *)arg0)->unk954))->vf50(0, 1);
+    ((GridScrollList *)arg0)->unk95D = 1;
 }
 #pragma cplusplus reset
 
 #pragma cplusplus reset
 
 void *GridScrollList_GetColumnList(void *arg0) {
-    return *(void **)((u8 *)arg0 + 0x954);
+    return ((GridScrollList *)arg0)->unk954;
 }
 
 void GridScrollList_SetPosition(void *arg0, void *arg1) {
-    Pane_SetPos(*(void **)((u8 *)arg0 + 0x958), arg1);
+    Pane_SetPos(((GridScrollList *)arg0)->unk958, arg1);
 }
 
 #pragma cplusplus on
 extern "C" void GridScrollList_SetVisible(void *arg0) {
-    (*(Unk56AF50 **)((u8 *)arg0 + 0x958))->vf10();
+    (((Unk56AF50 *)((GridScrollList *)arg0)->unk958))->vf10();
 }
 #pragma cplusplus reset
 
 void *GridScrollList_GetNode(void *arg0) {
-    return *(void **)((u8 *)arg0 + 0x958);
+    return ((GridScrollList *)arg0)->unk958;
 }
 
 #pragma cplusplus on
 extern "C" void GridScrollList_SetCursorStill(void *arg0, void *arg1) {
     ScrollList_SetCursorStill(arg0, (s32)arg1);
-    ScrollList_SetCursorStill(*(void **)((u8 *)arg0 + 0x954), (s32)arg1);
-    *(bool *)((u8 *)arg0 + 0x95C) = arg1 == 0;
+    ScrollList_SetCursorStill(((GridScrollList *)arg0)->unk954, (s32)arg1);
+    *(bool *)((u8 *)&((GridScrollList *)arg0)->unk95C) = arg1 == 0;
 }
 #pragma cplusplus reset
 void Screen_InsertNode_570C0C(void *, void *, s32);

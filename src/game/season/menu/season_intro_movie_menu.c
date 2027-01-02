@@ -170,26 +170,36 @@ void SeasonIntroMovieMenu_New(void *arg0) {
     }
 }
 
+typedef struct SeasonIntroMovieMenu {
+    /* 0000 */ u8 pad0[0x2B98];
+    /* 2B98 */ u8 obj2B98[0xC];
+    /* 2BA4 */ s32 unk2BA4;
+    /* 2BA8 */ u8 pad2BA8[0x8];
+    /* 2BB0 */ u8 obj2BB0[0x50];
+    /* 2C00 */ u8 obj2C00[0x100];
+    /* 2D00 */ u8 obj2D00[0x2C0];
+    /* 2FC0 */ u8 obj2FC0[0x4];
+} SeasonIntroMovieMenu;
 /* Prepares the Season introduction. */
 #pragma dont_inline reset
 void *SeasonIntroMovieMenu_Create(void *arg0) {
     SeasonScreen_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_159290);
-    *(s32 *)((u8 *)arg0 + 0x2ba4) = -1;
-    MovieView_Create((u8 *)arg0 + 0x2bb0);
-    Scene_Init((u8 *)arg0 + 0x2c00);
-    Camera_Create((u8 *)arg0 + 0x2d00);
-    Movie_Create((u8 *)arg0 + 0x2fc0);
+    ((SeasonIntroMovieMenu *)arg0)->unk2BA4 = -1;
+    MovieView_Create(((SeasonIntroMovieMenu *)arg0)->obj2BB0);
+    Scene_Init(((SeasonIntroMovieMenu *)arg0)->obj2C00);
+    Camera_Create(((SeasonIntroMovieMenu *)arg0)->obj2D00);
+    Movie_Create(((SeasonIntroMovieMenu *)arg0)->obj2FC0);
     return arg0;
 }
 
 /* Cleans up the Season introduction. */
 void *SeasonIntroMovieMenu_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Movie_Destroy((u8 *)arg0 + 0x2FC0, -1);
-        Camera_Destroy((u8 *)arg0 + 0x2D00, -1);
-        Scene_Destroy((u8 *)arg0 + 0x2C00, -1);
-        MovieView_Destroy((u8 *)arg0 + 0x2BB0, -1);
+        Movie_Destroy(((SeasonIntroMovieMenu *)arg0)->obj2FC0, -1);
+        Camera_Destroy(((SeasonIntroMovieMenu *)arg0)->obj2D00, -1);
+        Scene_Destroy(((SeasonIntroMovieMenu *)arg0)->obj2C00, -1);
+        MovieView_Destroy(((SeasonIntroMovieMenu *)arg0)->obj2BB0, -1);
         SeasonScreen_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -216,7 +226,7 @@ extern void MovieView_SetMovie(void *, void *);
 /* Clears the controls from the Season introduction. */
 void SeasonIntroMovieMenu_Release(u8 *arg0) {
     fn_1_E4D1C();
-    Movie_Release(arg0 + 0x2FC0);
+    Movie_Release(((SeasonIntroMovieMenu *)arg0)->obj2FC0);
 }
 
 /* Loads the resources for the Season introduction. */
@@ -225,11 +235,11 @@ void SeasonIntroMovieMenu_RequestFiles(void *arg0) { fn_1_230268(arg0); }
 /* Builds the Season introduction. */
 void SeasonIntroMovieMenu_Build(u8 *arg0) {
     MenuScreen_Build(arg0);
-    Movie_InitPlayer(arg0 + 0x2FC0);
-    Screen_AttachNode(arg0 + 0x2C00, (void *)Screen_GetLayer(arg0, 0xD));
-    Screen_AttachNode(arg0 + 0x2D00, arg0 + 0x2C00);
+    Movie_InitPlayer(((SeasonIntroMovieMenu *)arg0)->obj2FC0);
+    Screen_AttachNode(((SeasonIntroMovieMenu *)arg0)->obj2C00, (void *)Screen_GetLayer(arg0, 0xD));
+    Screen_AttachNode(((SeasonIntroMovieMenu *)arg0)->obj2D00, arg0 + 0x2C00);
     Camera_SetMode(arg0 + 0x2D00, 3);
-    Screen_AttachNode(arg0 + 0x2BB0, arg0 + 0x2C00);
+    Screen_AttachNode(((SeasonIntroMovieMenu *)arg0)->obj2BB0, arg0 + 0x2C00);
     MovieView_SetMovie(arg0 + 0x2BB0, arg0 + 0x2FC0);
     SeasonIntroMovieMenu_SetStep(arg0, 0);
 }
@@ -248,13 +258,13 @@ void SeasonIntroMovieMenu_InstallStepMethod(void *arg0, Unk435214 arg1);
 #pragma dont_inline on
 void SeasonIntroMovieMenu_SetStep(void *arg0, s32 arg1) {
     Unk435214Tbl tbl;
-    M2C_FIELD(arg0, s32 *, 0x2BA4) = arg1;
+    ((SeasonIntroMovieMenu *)arg0)->unk2BA4 = arg1;
     tbl = *(Unk435214Tbl *)((u8 *)lbl_1_rodata_40290);
     SeasonIntroMovieMenu_InstallStepMethod(arg0, tbl.e[arg1]);
 }
 
 void SeasonIntroMovieMenu_InstallStepMethod(void *__restrict arg0, Unk435214 arg1) {
-    Unk435214 *__restrict dst = (Unk435214 *)((u8 *)arg0 + 0x2B98);
+    Unk435214 *__restrict dst = (Unk435214 *)(((SeasonIntroMovieMenu *)arg0)->obj2B98);
     Unk435214 *__restrict src = &arg1;
     dst->unk0 = src->unk0;
     dst->unk4 = src->unk4;

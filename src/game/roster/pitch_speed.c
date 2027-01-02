@@ -110,19 +110,30 @@ extern "C" void *PitchSpeed_New(s32 arg0) {
 }
 #pragma cplusplus reset
 
+typedef struct PitchSpeed {
+    /* 0000 */ u8 pad0[0x10];
+    /* 0010 */ void *unk10;
+    /* 0014 */ u8 pad14[0xC];
+    /* 0020 */ u8 obj20[0x40];
+    /* 0060 */ f32 unk60;
+    /* 0064 */ f32 unk64;
+    /* 0068 */ u8 pad68[0xB8];
+    /* 0120 */ f32 unk120;
+    /* 0124 */ f32 unk124;
+} PitchSpeed;
 #pragma cplusplus on
 /* Frees the panel with the speed of the pitch. */
 extern "C" void *PitchSpeed_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        VCallObj89274 *obj = *(VCallObj89274 **)((u8 *)arg0 + 0x10);
+        VCallObj89274 *obj = ((VCallObj89274 *)((PitchSpeed *)arg0)->unk10);
         *(void **)arg0 = ((u8 *)lbl_1_data_9464);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(void **)((u8 *)arg0 + 0x10) = 0;
+            ((PitchSpeed *)arg0)->unk10 = 0;
         }
-        Picture_Destroy((u8 *)arg0 + 0x20, -1);
+        Picture_Destroy(((PitchSpeed *)arg0)->obj20, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -164,17 +175,17 @@ void Hud_DrawPitchSpeed(SpeedLabel_8A0E4 *self) {
 
 /* Puts the speed of the pitch at a place of the screen. */
 void PitchSpeed_SetPos(u8 *arg0, f32 arg1, f32 arg2) {
-    *(f32 *)(arg0 + 0x120) = arg1;
-    *(f32 *)(arg0 + 0x124) = arg2;
-    *(f32 *)(arg0 + 0x60) = *(f32 *)(arg0 + 0x120) - 33.0f;
-    *(f32 *)(arg0 + 0x64) = *(f32 *)(arg0 + 0x124);
+    ((PitchSpeed *)arg0)->unk120 = arg1;
+    ((PitchSpeed *)arg0)->unk124 = arg2;
+    ((PitchSpeed *)arg0)->unk60 = ((PitchSpeed *)arg0)->unk120 - 33.0f;
+    ((PitchSpeed *)arg0)->unk64 = ((PitchSpeed *)arg0)->unk124;
 }
 
 #pragma cplusplus on
 #pragma dont_inline on
 /* Shows or hides the speed of the pitch. */
 extern "C" void PitchSpeed_SetVisible(void *arg0, int arg1) {
-    ((VCallObj96324 *)((char *)arg0 + 0x20))->vf10();
+    ((VCallObj96324 *)(((PitchSpeed *)arg0)->obj20))->vf10();
 }
 
 u8 s_digits_8A0E4[10][2] = {

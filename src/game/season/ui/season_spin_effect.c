@@ -343,6 +343,10 @@ static inline u8 Low592924(Self59269C *self, s32 i) {
 
 extern void *SeasonSpinEffect_Create(void *);
 
+typedef struct SeasonSpinEffect {
+    /* 0000 */ u8 pad0[0x108];
+    /* 0108 */ void *unk108;
+} SeasonSpinEffect;
 void *SeasonSpinEffect_Create(void *arg0) {
     typedef struct { s32 a, b, c; } Words3;
     extern void *lbl_1_data_14CD24[23];
@@ -350,7 +354,7 @@ void *SeasonSpinEffect_Create(void *arg0) {
     SeasonAnimatedPicture_Init(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_14CD24);
     *(Words3 *)((u8 *)arg0 + 0xFC) = (*(Words3 *)lbl_1_data_14CCE8);
-    *(s32 *)((u8 *)arg0 + 0x108) = 0;
+    *(s32 *)((u8 *)&((SeasonSpinEffect *)arg0)->unk108) = 0;
     return arg0;
 }
 #pragma cplusplus on
@@ -368,13 +372,13 @@ struct Ptmf593B1C {
 };
 extern "C" void *SeasonSpinEffect_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        Vt593Dtor *obj = *(Vt593Dtor **)((u8 *)arg0 + 0x108);
+        Vt593Dtor *obj = ((Vt593Dtor *)((SeasonSpinEffect *)arg0)->unk108);
         *(void **)arg0 = ((u8 *)lbl_1_data_14CD24);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(void **)((u8 *)arg0 + 0x108) = 0;
+            ((SeasonSpinEffect *)arg0)->unk108 = 0;
         }
         SeasonAnimatedPicture_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -401,7 +405,7 @@ extern "C" void *SeasonSpinEffect_New(void *arg0) {
 
 extern "C" void SeasonSpinEffect_Build(void *arg0) {
     Vt593Obj *p = (Vt593Obj *)Picture_AddEmpty(arg0);
-    *(Vt593Obj **)((u8 *)arg0 + 0x108) = p;
+    *(Vt593Obj **)((u8 *)&((SeasonSpinEffect *)arg0)->unk108) = p;
     p->vf10(0);
     SeasonAnimatedPicture_Build(arg0, FILE_season_parts_character_effect, 0, 0);
 }
@@ -431,7 +435,7 @@ extern "C" void SeasonSpinEffect_StepGrow(void *arg0) {
     f = TimedValue_GetCurrentValue(SeasonAnimatedPicture_GetTimer(arg0));
     Pane_SetRotX(SeasonAnimatedPicture_GetPicture(arg0), (-6.2831855f) * f);
     Pane_SetScaleXY(SeasonAnimatedPicture_GetPicture(arg0), f, f);
-    Pane_SetScaleXY(*(void **)((u8 *)arg0 + 0x108), f, f);
+    Pane_SetScaleXY(((SeasonSpinEffect *)arg0)->unk108, f, f);
     if (((V593B5C *)SeasonAnimatedPicture_GetTimer(arg0))->vf14() == 0) {
         ((V593B5C *)SeasonAnimatedPicture_GetTimer(arg0))->vf0C(20.0f);
         *(Words3_593C50 *)((u8 *)arg0 + 0xFC) = (*(Words3_593C50 *)lbl_1_data_14CCF4);
@@ -460,7 +464,7 @@ extern "C" void SeasonSpinEffect_StepFadeOut(void *arg0) {
     ((V593CEC *)SeasonAnimatedPicture_GetFader(arg0))->vf1C();
     if (((V593CEC *)SeasonAnimatedPicture_GetFader(arg0))->vf28() == 0) {
         ((V593CEC *)SeasonAnimatedPicture_GetPicture(arg0))->vf10(0);
-        ((V593CEC *)*(void **)((u8 *)arg0 + 0x108))->vf10(0);
+        ((V593CEC *)((SeasonSpinEffect *)arg0)->unk108)->vf10(0);
         SeasonAnimatedPicture_Finish(arg0);
         *(Words3_593C50 *)((u8 *)arg0 + 0xFC) = (*(Words3_593C50 *)lbl_1_data_14CD0C);
     } else {
@@ -491,12 +495,12 @@ extern "C" void SeasonSpinEffect_StartAnimation(void *arg0) {
     SeasonAnimatedPicture_StartAnimation(arg0);
     p = SeasonAnimatedPicture_GetPicture(arg0);
     ((V593DFC *)SeasonAnimatedPicture_GetFader(arg0))->vf18(p);
-    ((V593DFC *)SeasonAnimatedPicture_GetFader(arg0))->vf18(*(void **)((u8 *)arg0 + 0x108));
+    ((V593DFC *)SeasonAnimatedPicture_GetFader(arg0))->vf18(((SeasonSpinEffect *)arg0)->unk108);
     ((V593DFC *)SeasonAnimatedPicture_GetFader(arg0))->vf14(c[4]);
     Pane_SetScaleXY(SeasonAnimatedPicture_GetPicture(arg0), c[3], c[3]);
-    Pane_SetScaleXY(*(void **)((u8 *)arg0 + 0x108), c[3], c[3]);
+    Pane_SetScaleXY(((SeasonSpinEffect *)arg0)->unk108, c[3], c[3]);
     ((V593DFC *)SeasonAnimatedPicture_GetPicture(arg0))->vf10(1);
-    ((V593DFC *)*(void **)((u8 *)arg0 + 0x108))->vf10(1);
+    ((V593DFC *)((SeasonSpinEffect *)arg0)->unk108)->vf10(1);
     ((V593DFC *)SeasonAnimatedPicture_GetTimer(arg0))->vf08(c[3], c[4], c[5]);
     *(Words3_593C50 *)((u8 *)arg0 + 0xFC) = (*(Words3_593C50 *)lbl_1_data_14CD18);
 }
@@ -506,10 +510,10 @@ extern "C" void SeasonSpinEffect_PlaceSelectedArtwork(u8 *arg0) {
     SeasonAnimatedPicture_PlacePicture(arg0, FILE_season_parts_character_effect,
         lbl_1_data_14CCD0[SeasonAnimatedPicture_GetPlaceIndex(arg0)],
         lbl_1_data_14CCE0[SeasonAnimatedPicture_GetPlaceIndex(arg0)]);
-    Picture_Load(*(void **)(arg0 + 0x108), FILE_season_parts_character_effect,
+    Picture_Load(((SeasonSpinEffect *)arg0)->unk108, FILE_season_parts_character_effect,
         lbl_1_data_14CCC8[SeasonAnimatedPicture_GetPlaceIndex(arg0)]);
     SeasonLayout_GetPicturePosition(v, SeasonAnimatedPicture_GetLayoutId(arg0), lbl_1_data_14CCD8[SeasonAnimatedPicture_GetPlaceIndex(arg0)]);
-    Pane_SetPos(*(void **)(arg0 + 0x108), v);
+    Pane_SetPos(((SeasonSpinEffect *)arg0)->unk108, v);
 }
 
 #pragma cplusplus reset

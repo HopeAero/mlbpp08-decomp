@@ -18,9 +18,12 @@
 
 /* Text Picture: 0x40 bytes. */
 typedef struct TextPicture {
-    u8 pad0[0x1C];
+    /* 0000 */ u8 pad0[0x14];
+    /* 0014 */ u32 unk14;
+    /* 0018 */ u32 unk18;
     /* 1C */ s32 unk1C;
-    u8 pad20[0x20];
+    /* 0020 */ u32 unk20;
+    /* 0024 */ u8 pad24[0x1C];
 } TextPicture;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
@@ -292,14 +295,24 @@ s32 RogersCentre_Open(s32 arg0, s32 arg1, s32 arg2) {
     return result;
 }
 
+typedef struct RogersCentre {
+    /* 0000 */ u8 pad0[0x5C4];
+    /* 05C4 */ s32 unk5C4;
+    /* 05C8 */ u8 pad5C8[0xEC];
+    /* 06B4 */ u8 *unk6B4;
+    /* 06B8 */ u8 pad6B8[0x180];
+    /* 0838 */ s32 *unk838;
+    /* 083C */ s32 unk83C;
+    /* 0840 */ s32 unk840;
+} RogersCentre;
 /* Prepares Rogers Centre (Toronto) once its files are loaded and finds the two panels of its roof. */
 void RogersCentre_Build(void *arg0) {
     s32 off;
     s32 i;
     Stadium_Build(arg0);
-    if (*(s32 *)((u8 *)arg0 + 0x5C4) != 7) {
-        for (i = 0, off = 0; i < **(s32 **)((u8 *)arg0 + 0x838); off += 0x54, i++) {
-            s32 t = (*(u8 **)((u8 *)arg0 + 0x6B4) + off)[0x53];
+    if (((RogersCentre *)arg0)->unk5C4 != 7) {
+        for (i = 0, off = 0; i < *((RogersCentre *)arg0)->unk838; off += 0x54, i++) {
+            s32 t = (((RogersCentre *)arg0)->unk6B4 + off)[0x53];
             if (t > 0 && (u32)(t - 1) <= 1) {
                 *(s32 *)((u8 *)arg0 + t * 4 + 0x840) = i;
             }
@@ -586,14 +599,14 @@ extern "C" void RogersCentre_SetRoofFrame(u8 *arg0, s32 frame) {
 
 /* Tells how far the roof of Rogers Centre (Toronto) has closed. */
 s32 RogersCentre_GetRoofFrame(void *arg0) {
-    s32 state = *(s32 *)((u8 *)arg0 + 0x83C);
+    s32 state = ((RogersCentre *)arg0)->unk83C;
     if (state == 2) {
         return -1;
     }
     if (state == 3) {
         return -2;
     }
-    return *(s32 *)((u8 *)arg0 + 0x840);
+    return ((RogersCentre *)arg0)->unk840;
 }
 
 /* Removes Rogers Centre (Toronto) from memory. */
@@ -934,25 +947,25 @@ void TextPicture_SetFormat(u32 *arg0, s32 arg1) {
 void TextPicture_SetStyle(void *arg0, s32 arg1) {
     switch (arg1) {
     case 1:
-        *(u32 *)((u8 *)arg0 + 0x20) &= ~2;
+        ((TextPicture *)arg0)->unk20 &= ~2;
         break;
     case 2:
-        *(u32 *)((u8 *)arg0 + 0x20) &= ~1;
+        ((TextPicture *)arg0)->unk20 &= ~1;
         break;
     case 4:
-        *(u32 *)((u8 *)arg0 + 0x20) &= ~8;
+        ((TextPicture *)arg0)->unk20 &= ~8;
         break;
     case 8:
-        *(u32 *)((u8 *)arg0 + 0x20) &= ~4;
+        ((TextPicture *)arg0)->unk20 &= ~4;
         break;
     case 0x10:
-        *(u32 *)((u8 *)arg0 + 0x20) &= ~0x20;
+        ((TextPicture *)arg0)->unk20 &= ~0x20;
         break;
     case 0x20:
-        *(u32 *)((u8 *)arg0 + 0x20) &= ~0x10;
+        ((TextPicture *)arg0)->unk20 &= ~0x10;
         break;
     }
-    *(u32 *)((u8 *)arg0 + 0x20) |= arg1;
+    ((TextPicture *)arg0)->unk20 |= arg1;
 }
 
 #pragma dont_inline reset
@@ -964,11 +977,11 @@ void fn_1_7113E0(void *arg0, s32 arg1) {
 /* Gives a text picture its size and its memory. */
 s32 TextPicture_SetSize(void *arg0, u32 arg1, u32 arg2) {
     s32 TextPicture_AllocBuffers(void *, u32);
-    s32 format = *(s32 *)((u8 *)arg0 + 0x1C);
+    s32 format = ((TextPicture *)arg0)->unk1C;
     u32 size;
 
-    *(u32 *)((u8 *)arg0 + 0x14) = arg1;
-    *(u32 *)((u8 *)arg0 + 0x18) = arg2;
+    ((TextPicture *)arg0)->unk14 = arg1;
+    ((TextPicture *)arg0)->unk18 = arg2;
     switch (format) {
     case 0:
         size = arg1 * arg2 * 4;

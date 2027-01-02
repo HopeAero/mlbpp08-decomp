@@ -37,31 +37,61 @@ typedef struct LifeContactGroup {
     /* 004 */ s32 unk4;
     /* 008 */ s32 unk8;
     /* 00C */ s32 unkC;
-    u8 pad10[0x4];
+    /* 0010 */ u8 obj10[0x4];
     /* 014 */ void *unk14;
     /* 018 */ void *unk18;
     u8 pad1C[0xF0];
+    /* 010C */ u8 pad10C[0x10];
+    /* 011C */ u32 unk11C;
 } LifeContactGroup;
 
 /* Life Contact Panel: 0x2C10 bytes. */
 typedef struct LifeContactPanel {
-    u8 pad0[0x2180];
+    /* 0000 */ u8 pad0[0x40];
+    /* 0040 */ u8 obj40[0xE0];
+    /* 0120 */ u8 obj120[0x1CE0];
+    /* 1E00 */ u8 obj1E00[0x6C];
+    /* 1E6C */ u8 obj1E6C[0x2F4];
+    /* 2160 */ s32 unk2160;
+    /* 2164 */ s32 unk2164;
+    /* 2168 */ s32 unk2168;
+    /* 216C */ s32 unk216C;
+    /* 2170 */ s32 unk2170;
+    /* 2174 */ s32 unk2174;
+    /* 2178 */ s32 unk2178;
+    /* 217C */ void *unk217C;
     /* 2180 */ void *unk2180;
-    u8 pad2184[0x10C];
+    /* 2184 */ u8 pad2184[0xC];
+    /* 2190 */ u8 obj2190[0x100];
     /* 2290 */ void *unk2290;
-    u8 pad2294[0x910];
+    /* 2294 */ s32 unk2294;
+    /* 2298 */ s32 unk2298;
+    /* 229C */ s32 unk229C;
+    /* 22A0 */ s32 unk22A0;
+    /* 22A4 */ u8 obj22A4[0x120];
+    /* 23C4 */ u8 obj23C4[0x120];
+    /* 24E4 */ u8 obj24E4[0x120];
+    /* 2604 */ u8 obj2604[0x120];
+    /* 2724 */ u8 obj2724[0x120];
+    /* 2844 */ u8 obj2844[0x120];
+    /* 2964 */ u8 obj2964[0x120];
+    /* 2A84 */ u8 obj2A84[0x120];
     /* 2BA4 */ void *unk2BA4;
     /* 2BA8 */ u8 unk2BA8;
     u8 pad2BA9[0x7];
     /* 2BB0 */ f32 unk2BB0;
     /* 2BB4 */ f32 unk2BB4;
-    u8 pad2BB8[0xC];
+    /* 2BB8 */ u8 pad2BB8[0x8];
+    /* 2BC0 */ u8 obj2BC0[0x4];
     /* 2BC4 */ f32 unk2BC4;
     u8 pad2BC8[0x8];
     /* 2BD0 */ void *characterViews;
-    u8 pad2BD4[0x2];
+    /* 2BD4 */ u8 unk2BD4;
+    /* 2BD5 */ u8 unk2BD5;
     /* 2BD6 */ u8 unk2BD6;
-    u8 pad2BD7[0x39];
+    /* 2BD7 */ u8 pad2BD7[0x1];
+    /* 2BD8 */ u8 obj2BD8[0x4];
+    /* 2BDC */ u8 pad2BDC[0x34];
 } LifeContactPanel;
 
 /* Life Contact Tab List: 0x10C bytes. */
@@ -70,10 +100,12 @@ typedef struct LifeContactTabList {
     /* 004 */ s32 unk4;
     /* 008 */ s32 unk8;
     /* 00C */ s32 unkC;
-    u8 pad10[0x4];
+    /* 0010 */ u8 obj10[0x4];
     /* 014 */ void *unk14;
     /* 018 */ void *unk18;
     u8 pad1C[0xF0];
+    /* 010C */ u8 pad10C[0x10];
+    /* 011C */ u32 unk11C;
 } LifeContactTabList;
 /* not from their header: this file has another function of it with other types */
 #ifdef __cplusplus
@@ -217,46 +249,55 @@ void *LifeContactPanel_Create(void *arg0) {
     extern void *lbl_1_data_13B860[];
     UpdateTask_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_13B860);
-    Pane_Create((u8 *)arg0 + 0x40);
-    __construct_array((u8 *)arg0 + 0x120, (void *)LifeContactTab_Create, (void *)LifeContactTab_Destroy, 0x420, 7);
-    ListCursor_Create((u8 *)arg0 + 0x1E00);
-    __construct_array((u8 *)arg0 + 0x1E6C, (void *)ListCursor_Create, (void *)ListCursor_Destroy, 0x6C, 7);
-    *(s32 *)((u8 *)arg0 + 0x217C) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2180) = 0;
-    Picture_Create((u8 *)arg0 + 0x2190);
-    *(s32 *)((u8 *)arg0 + 0x2290) = 0;
-    __construct_array((u8 *)arg0 + 0x22A4, (void *)LifeContactGroup_Create, (void *)LifeContactGroup_Destroy, 0x120, 7);
-    LifeContactTabList_Create((u8 *)arg0 + 0x2A84);
-    *(s32 *)((u8 *)arg0 + 0x2BA4) = 0;
-    *(u8 *)((u8 *)arg0 + 0x2BA8) = 0;
-    Math_ClearVec4((u8 *)arg0 + 0x2BB0);
-    Math_ClearVec4((u8 *)arg0 + 0x2BC0);
-    *(u8 *)((u8 *)arg0 + 0x2BD4) = 1;
-    *(u8 *)((u8 *)arg0 + 0x2BD5) = 0;
-    *(u8 *)((u8 *)arg0 + 0x2BD6) = 0;
-    LifeContactSteps_Init((s32 *)((u8 *)arg0 + 0x2BD8));
-    *(s32 *)((u8 *)arg0 + 0x2294) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2298) = 0;
-    *(s32 *)((u8 *)arg0 + 0x229C) = 0;
-    *(s32 *)((u8 *)arg0 + 0x22A0) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2160) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2164) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2168) = 0;
-    *(s32 *)((u8 *)arg0 + 0x216C) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2170) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2174) = 0;
-    *(s32 *)((u8 *)arg0 + 0x2178) = 0;
+    Pane_Create(((LifeContactPanel *)arg0)->obj40);
+    __construct_array(((LifeContactPanel *)arg0)->obj120, (void *)LifeContactTab_Create, (void *)LifeContactTab_Destroy, 0x420, 7);
+    ListCursor_Create(((LifeContactPanel *)arg0)->obj1E00);
+    __construct_array(((LifeContactPanel *)arg0)->obj1E6C, (void *)ListCursor_Create, (void *)ListCursor_Destroy, 0x6C, 7);
+    *(s32 *)((u8 *)&((LifeContactPanel *)arg0)->unk217C) = 0;
+    *(s32 *)((u8 *)&((LifeContactPanel *)arg0)->unk2180) = 0;
+    Picture_Create(((LifeContactPanel *)arg0)->obj2190);
+    *(s32 *)((u8 *)&((LifeContactPanel *)arg0)->unk2290) = 0;
+    __construct_array(((LifeContactPanel *)arg0)->obj22A4, (void *)LifeContactGroup_Create, (void *)LifeContactGroup_Destroy, 0x120, 7);
+    LifeContactTabList_Create(((LifeContactPanel *)arg0)->obj2A84);
+    *(s32 *)((u8 *)&((LifeContactPanel *)arg0)->unk2BA4) = 0;
+    ((LifeContactPanel *)arg0)->unk2BA8 = 0;
+    Math_ClearVec4((u8 *)&((LifeContactPanel *)arg0)->unk2BB0);
+    Math_ClearVec4(((LifeContactPanel *)arg0)->obj2BC0);
+    ((LifeContactPanel *)arg0)->unk2BD4 = 1;
+    ((LifeContactPanel *)arg0)->unk2BD5 = 0;
+    ((LifeContactPanel *)arg0)->unk2BD6 = 0;
+    LifeContactSteps_Init((s32 *)(((LifeContactPanel *)arg0)->obj2BD8));
+    ((LifeContactPanel *)arg0)->unk2294 = 0;
+    ((LifeContactPanel *)arg0)->unk2298 = 0;
+    ((LifeContactPanel *)arg0)->unk229C = 0;
+    ((LifeContactPanel *)arg0)->unk22A0 = 0;
+    ((LifeContactPanel *)arg0)->unk2160 = 0;
+    ((LifeContactPanel *)arg0)->unk2164 = 0;
+    ((LifeContactPanel *)arg0)->unk2168 = 0;
+    ((LifeContactPanel *)arg0)->unk216C = 0;
+    ((LifeContactPanel *)arg0)->unk2170 = 0;
+    ((LifeContactPanel *)arg0)->unk2174 = 0;
+    ((LifeContactPanel *)arg0)->unk2178 = 0;
     return arg0;
 }
 
 #pragma cplusplus reset
 
+typedef struct LifeContactTab {
+    /* 0000 */ u8 pad0[0x100];
+    /* 0100 */ u8 obj100[0x100];
+    /* 0200 */ u8 obj200[0x100];
+    /* 0300 */ u8 obj300[0x100];
+    /* 0400 */ void *unk400;
+    /* 0404 */ void *unk404;
+    /* 0408 */ void *unk408;
+} LifeContactTab;
 /* Deletes the pictures of one tab of contacts. */
 void *LifeContactTab_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Picture_Destroy((u8 *)arg0 + 0x300, -1);
-        Picture_Destroy((u8 *)arg0 + 0x200, -1);
-        Picture_Destroy((u8 *)arg0 + 0x100, -1);
+        Picture_Destroy(((LifeContactTab *)arg0)->obj300, -1);
+        Picture_Destroy(((LifeContactTab *)arg0)->obj200, -1);
+        Picture_Destroy(((LifeContactTab *)arg0)->obj100, -1);
         Picture_Destroy(arg0, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -267,7 +308,7 @@ void *LifeContactGroup_Init(void *);
 extern void *lbl_1_data_13B89C[];
 /* Prepares a group of contacts, still empty. */
 void *LifeContactGroup_Create(void *arg0) {
-    M2C_FIELD(arg0, u32 *, 0x11C) = (u32)((u8 *)lbl_1_data_13B89C);
+    ((LifeContactGroup *)arg0)->unk11C = (u32)((u8 *)lbl_1_data_13B89C);
     LifeContactGroup_Init(arg0);
     return arg0;
 }
@@ -288,7 +329,7 @@ void *LifeContactTabList_Init(void *);
 extern void *lbl_1_data_13B890[];
 /* Prepares the list of tabs of contacts, still empty. */
 void *LifeContactTabList_Create(void *arg0) {
-    M2C_FIELD(arg0, u32 *, 0x11C) = (u32)((u8 *)lbl_1_data_13B890);
+    ((LifeContactTabList *)arg0)->unk11C = (u32)((u8 *)lbl_1_data_13B890);
     LifeContactTabList_Init(arg0);
         return arg0;
 }
@@ -314,14 +355,14 @@ void *LifeContactPanel_Destroy(void *arg0, s32 arg1)
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_13B860);
         UpdateTask_End_4B1C(arg0);
-        LifeContactSteps_Destroy((int)((u8 *)arg0 + 0x2BD8), -1);
-        LifeContactTabList_Destroy((u8 *)arg0 + 0x2A84, -1);
-        __destroy_arr((u8 *)arg0 + 0x22A4, LifeContactGroup_Destroy, 0x120, 7);
-        Picture_Destroy((u8 *)arg0 + 0x2190, -1);
-        __destroy_arr((u8 *)arg0 + 0x1E6C, ListCursor_Destroy, 0x6C, 7);
-        ListCursor_Destroy((u8 *)arg0 + 0x1E00, -1);
-        __destroy_arr((u8 *)arg0 + 0x120, LifeContactTab_Destroy, 0x420, 7);
-        Pane_Destroy((u8 *)arg0 + 0x40, -1);
+        LifeContactSteps_Destroy((int)(((LifeContactPanel *)arg0)->obj2BD8), -1);
+        LifeContactTabList_Destroy(((LifeContactPanel *)arg0)->obj2A84, -1);
+        __destroy_arr(((LifeContactPanel *)arg0)->obj22A4, LifeContactGroup_Destroy, 0x120, 7);
+        Picture_Destroy(((LifeContactPanel *)arg0)->obj2190, -1);
+        __destroy_arr(((LifeContactPanel *)arg0)->obj1E6C, ListCursor_Destroy, 0x6C, 7);
+        ListCursor_Destroy(((LifeContactPanel *)arg0)->obj1E00, -1);
+        __destroy_arr(((LifeContactPanel *)arg0)->obj120, LifeContactTab_Destroy, 0x420, 7);
+        Pane_Destroy(((LifeContactPanel *)arg0)->obj40, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -341,9 +382,9 @@ extern "C" void LifeContactPanel_Release(u8 *arg0) {
     for (u8 i = 0; i < 7; i++) {
         LifeContactTab_Release(arg0 + 0x120 + i * 0x420);
     }
-    if (*(VObj488 **)(arg0 + 0x217C) != 0) {
-        delete *(VObj488 **)(arg0 + 0x217C);
-        *(VObj488 **)(arg0 + 0x217C) = 0;
+    if (((VObj488 *)((LifeContactPanel *)arg0)->unk217C) != 0) {
+        delete ((VObj488 *)((LifeContactPanel *)arg0)->unk217C);
+        *(VObj488 **)((u8 *)&((LifeContactPanel *)arg0)->unk217C) = 0;
     }
     for (u8 j = 0; j < 4; j++) {
         if (p[0x8A5 + j] != 0) {
@@ -351,13 +392,13 @@ extern "C" void LifeContactPanel_Release(u8 *arg0) {
             p[0x8A5 + j] = 0;
         }
     }
-    if (*(VObj488 **)(arg0 + 0x2290) != 0) {
-        delete *(VObj488 **)(arg0 + 0x2290);
-        *(VObj488 **)(arg0 + 0x2290) = 0;
+    if (((VObj488 *)((LifeContactPanel *)arg0)->unk2290) != 0) {
+        delete ((VObj488 *)((LifeContactPanel *)arg0)->unk2290);
+        *(VObj488 **)((u8 *)&((LifeContactPanel *)arg0)->unk2290) = 0;
     }
-    if (*(VObj488 **)(arg0 + 0x2BA4) != 0) {
-        delete *(VObj488 **)(arg0 + 0x2BA4);
-        *(VObj488 **)(arg0 + 0x2BA4) = 0;
+    if (((VObj488 *)((LifeContactPanel *)arg0)->unk2BA4) != 0) {
+        delete ((VObj488 *)((LifeContactPanel *)arg0)->unk2BA4);
+        *(VObj488 **)((u8 *)&((LifeContactPanel *)arg0)->unk2BA4) = 0;
     }
     UpdateTask_End_4B1C(arg0);
 }
@@ -437,7 +478,7 @@ extern "C" void LifeContactPanel_Update(Self484430 *self)
 #pragma cplusplus on
 /* Shows or hides the panel of contacts. */
 extern "C" void LifeContactPanel_SetVisible(void *arg0, s32 arg1) {
-    ((Obj48AEAC *)((u8 *)arg0 + 0x40))->vf10(arg1);
+    ((Obj48AEAC *)(((LifeContactPanel *)arg0)->obj40))->vf10(arg1);
 }
 #pragma cplusplus reset
 
@@ -451,18 +492,18 @@ static s32 tabColours[7] = { 0x4008CC80, 0x4008C620, 0x4008C840, 0x4008CA60, 0x4
 extern s32 Pane_SetRoot(void *, s32);
 /* Sets over or under what the panel of contacts is drawn. */
 s32 LifeContactPanel_SetLevel(void *self, s32 on) {
-    return Pane_SetRoot((u8 *)self + 0x40, on);
+    return Pane_SetRoot(((LifeContactPanel *)self)->obj40, on);
 }
 
 /* Moves the panel of contacts to a place. */
 s32 LifeContactPanel_SetPos(void *self, f32 x, f32 y) {
-    return Pane_SetPosXY((u8 *)self + 0x40, x, y);
+    return Pane_SetPosXY(((LifeContactPanel *)self)->obj40, x, y);
 }
 
 extern s32 Pane_SetPos(void*);
 /* Moves the panel of contacts to a point already prepared. */
 s32 LifeContactPanel_SetPoint(void* arg0) {
-    return Pane_SetPos((u8*)arg0 + 0x40);
+    return Pane_SetPos(((LifeContactPanel *)arg0)->obj40);
 }
 #pragma cplusplus on
 struct Picture484690 {
@@ -614,7 +655,7 @@ void LifeContactPanel_BuildTabs(void *self_) {
             ((void (*)(void *, void *))Pane_SetPos)(e->win2, &v);
         }
     }
-    ((s32 (*)())ListCursor_InitLine)(self + 0x1e00, LifeContactTabList_GetCount((int *)(self + 0x2a84)), 1, 0);
+    ((s32 (*)())ListCursor_InitLine)(((LifeContactPanel *)self)->obj1E00, LifeContactTabList_GetCount((int *)(((LifeContactPanel *)self)->obj2A84)), 1, 0);
 }
 
 #pragma dont_inline on
@@ -645,13 +686,13 @@ void LifeContactPanel_ShowTab(u8 *arg0) {
     int i;
     int n;
     int v;
-    cur = ListCursor_GetIndex(arg0 + 0x1E00);
-    p = arg0 + 0x120;
+    cur = ListCursor_GetIndex(((LifeContactPanel *)arg0)->obj1E00);
+    p = ((LifeContactPanel *)arg0)->obj120;
     for (i = 0; i < 7; i++) {
         LifeContactTab_SetChosen((void *)p, i == cur);
         p += 0x420;
     }
-    p = arg0 + (u8)*LifeContactTabList_GetAt(arg0 + 0x2A84, cur) * 0x120;
+    p = arg0 + (u8)*LifeContactTabList_GetAt(((LifeContactPanel *)arg0)->obj2A84, cur) * 0x120;
     q = p + 0x22A4;
     v = LifeContactGroup_GetCount((int *)q);
     n = v - 3;
@@ -884,12 +925,12 @@ void LifeContactPanel_SetFaceVisible(void *arg0, u8 arg1, s32 arg2) {
 
 /* Tells the panel of contacts to refill its rows when the cursor moves, or not. */
 void LifeContactPanel_SetFollowsCursor(void *arg0, u8 arg1) {
-    *((u8 *)arg0 + 0x2BD4) = arg1;
+    *((u8 *)&((LifeContactPanel *)arg0)->unk2BD4) = arg1;
 }
 
 /* Chooses if the cursor goes over each of the four rows or the list moves whole. */
 void LifeContactPanel_SetFullRows(void *arg0, void *arg1) {
-    *((u8 *)arg0 + 0x2BA8) = (u8)(u32)arg1;
+    *((u8 *)&((LifeContactPanel *)arg0)->unk2BA8) = (u8)(u32)arg1;
 }
 
 typedef struct E6C { u8 pad[0x6C]; } E6C;
@@ -932,7 +973,7 @@ public:
 };
 /* Shows or hides the frame over the chosen contact. */
 extern "C" void LifeContactPanel_ShowCursor(u8 *arg0, s32 arg1) {
-    (*(Obj485354 **)(arg0 + 0x2BA4))->vf10();
+    (((Obj485354 *)((LifeContactPanel *)arg0)->unk2BA4))->vf10();
 }
 
 #pragma cplusplus reset
@@ -946,9 +987,9 @@ s32 LifeContactPanel_GetChosen(u8 *arg0) {
     u8 *p;
     u8 a;
     u8 b;
-    a = ListCursor_GetIndex(arg0 + 0x1E00);
-    b = *(u32 *)LifeContactTabList_GetAt(arg0 + 0x2A84, ListCursor_GetIndex(arg0 + 0x1E00));
-    p = (u8 *)&((E6C *)(arg0 + 0x1E6C))[a];
+    a = ListCursor_GetIndex(((LifeContactPanel *)arg0)->obj1E00);
+    b = *(u32 *)LifeContactTabList_GetAt(((LifeContactPanel *)arg0)->obj2A84, ListCursor_GetIndex(arg0 + 0x1E00));
+    p = (u8 *)&((E6C *)(((LifeContactPanel *)arg0)->obj1E6C))[a];
     if (LifeContactRow_CannotCall(*(void **)(arg0 + fn_1_83590(p) * 4 + 0x2294)) != 0) {
         return 0;
     }
@@ -958,9 +999,9 @@ s32 LifeContactPanel_GetChosen(u8 *arg0) {
 
 /* Puts the frame over the chosen contact. */
 extern "C" void LifeContactPanel_PlaceCursor(u8 *arg0) {
-    f32 t = ((LifeContactPanel *)arg0)->unk2BC4 * (f32)ListCursor_GetVisibleRow(arg0 + 0x1E6C + (u8)ListCursor_GetIndex(arg0 + 0x1E00) * 0x6C);
+    f32 t = ((LifeContactPanel *)arg0)->unk2BC4 * (f32)ListCursor_GetVisibleRow(arg0 + 0x1E6C + (u8)ListCursor_GetIndex(((LifeContactPanel *)arg0)->obj1E00) * 0x6C);
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(((LifeContactPanel *)arg0)->unk2BA4, ((LifeContactPanel *)arg0)->unk2BB0, ((LifeContactPanel *)arg0)->unk2BB4 + t);
-    (*(Obj485424 **)(arg0 + 0x2BA4))->vf10(((LifeContactPanel *)arg0)->unk2BA8);
+    (((Obj485424 *)((LifeContactPanel *)arg0)->unk2BA4))->vf10(((LifeContactPanel *)arg0)->unk2BA8);
 }
 
 extern "C" s32 LifeContact_GetKind(void *);
@@ -1006,32 +1047,32 @@ extern "C" bool LifeContactPanel_CannotCall(void *self, void *obj) {
 /* Prepares the pictures of one tab of contacts. */
 extern "C" void *LifeContactTab_Create(void *arg0) {
     Picture_Create(arg0);
-    Picture_Create((char *)arg0 + 0x100);
-    Picture_Create((char *)arg0 + 0x200);
-    Picture_Create((char *)arg0 + 0x300);
-    *(int *)((char *)arg0 + 0x408) = 0;
-    *(int *)((char *)arg0 + 0x400) = 0;
-    *(int *)((char *)arg0 + 0x404) = 0;
+    Picture_Create(((LifeContactTab *)arg0)->obj100);
+    Picture_Create(((LifeContactTab *)arg0)->obj200);
+    Picture_Create(((LifeContactTab *)arg0)->obj300);
+    *(int *)((u8 *)&((LifeContactTab *)arg0)->unk408) = 0;
+    *(int *)((u8 *)&((LifeContactTab *)arg0)->unk400) = 0;
+    *(int *)((u8 *)&((LifeContactTab *)arg0)->unk404) = 0;
     return arg0;
 }
 
 /* Frees what one tab of contacts made. */
 extern "C" void LifeContactTab_Release(void *arg0) {
     VObj488 *p;
-    p = *(VObj488 **)((char *)arg0 + 0x408);
+    p = ((VObj488 *)((LifeContactTab *)arg0)->unk408);
     if (p != 0) {
         delete p;
-        *(VObj488 **)((char *)arg0 + 0x408) = 0;
+        *(VObj488 **)((u8 *)&((LifeContactTab *)arg0)->unk408) = 0;
     }
-    p = *(VObj488 **)((char *)arg0 + 0x400);
+    p = ((VObj488 *)((LifeContactTab *)arg0)->unk400);
     if (p != 0) {
         delete p;
-        *(VObj488 **)((char *)arg0 + 0x400) = 0;
+        *(VObj488 **)((u8 *)&((LifeContactTab *)arg0)->unk400) = 0;
     }
-    p = *(VObj488 **)((char *)arg0 + 0x404);
+    p = ((VObj488 *)((LifeContactTab *)arg0)->unk404);
     if (p != 0) {
         delete p;
-        *(VObj488 **)((char *)arg0 + 0x404) = 0;
+        *(VObj488 **)((u8 *)&((LifeContactTab *)arg0)->unk404) = 0;
     }
 }
 
@@ -1073,7 +1114,7 @@ void LifeContactPanel_RunSteps(u8 *self) {
         { step485C58, lbl_1_data_13B7E8 },
         { step485C5C, lbl_1_data_13B7EC },
     };
-    LifeContactSteps_Run(self + 0x2BD8, steps, 5);
+    LifeContactSteps_Run(((LifeContactPanel *)self)->obj2BD8, steps, 5);
 }
 #pragma use_lmw_stmw reset
 #pragma c99 reset
@@ -1082,7 +1123,7 @@ void LifeContactPanel_RunSteps(u8 *self) {
 /* Makes room for four 3D characters. */
 extern "C" void LifeContactPanel_StepCreateFaces(u8 *arg0) {
     ((LifeContactPanel *)arg0)->characterViews = CharacterViews_Create(arg0, 4);
-    LifeContactSteps_Next(arg0 + 0x2bd8);
+    LifeContactSteps_Next(((LifeContactPanel *)arg0)->obj2BD8);
 }
 
 #pragma cplusplus on
@@ -1109,7 +1150,7 @@ extern "C" void LifeContactPanel_StepLoadFaces(u8 *self) {
     steps[0].run = step48594C;
     steps[1].run = step485984;
     steps[2].run = step4859C4;
-    LifeContactSteps_Run(self + 0x2BD8, steps, 3);
+    LifeContactSteps_Run(((LifeContactPanel *)self)->obj2BD8, steps, 3);
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
@@ -1117,7 +1158,7 @@ extern "C" void LifeContactPanel_StepLoadFaces(u8 *self) {
 /* Asks for the files of the 3D characters of the contacts. */
 extern "C" void LifeContactPanel_StepAskFiles(u8 *arg0) {
     CharacterViews_LoadFiles(((LifeContactPanel *)arg0)->characterViews);
-    LifeContactSteps_Next(arg0 + 0x2bd8);
+    LifeContactSteps_Next(((LifeContactPanel *)arg0)->obj2BD8);
 }
 
 #pragma cplusplus reset
@@ -1125,13 +1166,13 @@ extern "C" void LifeContactPanel_StepAskFiles(u8 *arg0) {
 /* Waits for the files of the 3D characters of the contacts. */
 void LifeContactPanel_StepWaitFiles(void *arg0) {
     if (CharacterViews_WaitFiles(((LifeContactPanel *)arg0)->characterViews)) {
-        LifeContactSteps_Next((char *)arg0 + 0x2bd8);
+        LifeContactSteps_Next(((LifeContactPanel *)arg0)->obj2BD8);
     }
 }
 
 /* Leaves the loading of the 3D characters and goes on. */
 void LifeContactPanel_StepFilesDone(void *arg0) {
-    LifeContactSteps_NextOuter((char *)arg0 + 0x2bd8);
+    LifeContactSteps_NextOuter(((LifeContactPanel *)arg0)->obj2BD8);
 }
 #pragma cplusplus on
 #pragma dont_inline on
@@ -1294,7 +1335,7 @@ void *LifeContactTabList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    LifeContactTabList_InitBlock((char *)arg0 + 0x10);
+    LifeContactTabList_InitBlock(((LifeContactTabList *)arg0)->obj10);
     return arg0;
 }
 
@@ -1303,9 +1344,9 @@ void *LifeContactTabList_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_13B8A8);
         LifeContactTabList_Clear(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        LifeContactTabList_DestroyBlock((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((LifeContactTabList *)arg0)->unk18) + 4) = 0;
+        *(int *)((u8 *)&((LifeContactTabList *)arg0)->unk18) = 0;
+        LifeContactTabList_DestroyBlock(((LifeContactTabList *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -1348,14 +1389,14 @@ int LifeContactTabList_ReadCount(int* arg0) {
 /* Empties the list of tabs of contacts. */
 extern "C" int LifeContactTabList_Clear(void *arg0) {
     VObj482040 *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(VObj482040 **)((char *)arg0 + 0x14);
+    *(s32 *)(((char *)((LifeContactTabList *)arg0)->unk18) + 4) = 0;
+    *(s32 *)((u8 *)&((LifeContactTabList *)arg0)->unk18) = 0;
+    p = ((VObj482040 *)((LifeContactTabList *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    ((LifeContactTabList *)arg0)->unk18 = (char *)arg0 + 0x10;
-    ((LifeContactTabList *)arg0)->unk14 = (char *)arg0 + 0x10;
+    ((LifeContactTabList *)arg0)->unk18 = ((LifeContactTabList *)arg0)->obj10;
+    ((LifeContactTabList *)arg0)->unk14 = ((LifeContactTabList *)arg0)->obj10;
     ((LifeContactTabList *)arg0)->unk4 = 0;
     ((LifeContactTabList *)arg0)->unk8 = 1;
     ((LifeContactTabList *)arg0)->unkC = 0;
@@ -1373,7 +1414,7 @@ int LifeContactTabList_AddBlock(void *arg0) {
         return 0;
     }
     *(void **)((char *)node + 8) = ((LifeContactTabList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
+    *(void **)((char *)node + 4) = ((LifeContactTabList *)arg0)->obj10;
     *(void **)((char *)((LifeContactTabList *)arg0)->unk18 + 4) = node;
     ((LifeContactTabList *)arg0)->unk18 = node;
     ((LifeContactTabList *)arg0)->unk8 += 1;
@@ -1389,7 +1430,7 @@ void *LifeContactGroup_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    LifeContactGroup_InitBlock((char *)arg0 + 0x10);
+    LifeContactGroup_InitBlock(((LifeContactGroup *)arg0)->obj10);
     return arg0;
 }
 
@@ -1400,9 +1441,9 @@ void *LifeContactGroup_DestroyBase(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_13B8C0);
         LifeContactGroup_Clear(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        LifeContactGroup_DestroyBlock((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((LifeContactGroup *)arg0)->unk18) + 4) = 0;
+        *(int *)((u8 *)&((LifeContactGroup *)arg0)->unk18) = 0;
+        LifeContactGroup_DestroyBlock(((LifeContactGroup *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -1445,14 +1486,14 @@ int LifeContactGroup_ReadCount(int* arg0) {
 /* Empties a group of contacts. */
 extern "C" int LifeContactGroup_Clear(void *arg0) {
     VObj482040 *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(VObj482040 **)((char *)arg0 + 0x14);
+    *(s32 *)(((char *)((LifeContactGroup *)arg0)->unk18) + 4) = 0;
+    *(s32 *)((u8 *)&((LifeContactGroup *)arg0)->unk18) = 0;
+    p = ((VObj482040 *)((LifeContactGroup *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    ((LifeContactGroup *)arg0)->unk18 = (char *)arg0 + 0x10;
-    ((LifeContactGroup *)arg0)->unk14 = (char *)arg0 + 0x10;
+    ((LifeContactGroup *)arg0)->unk18 = ((LifeContactGroup *)arg0)->obj10;
+    ((LifeContactGroup *)arg0)->unk14 = ((LifeContactGroup *)arg0)->obj10;
     ((LifeContactGroup *)arg0)->unk4 = 0;
     ((LifeContactGroup *)arg0)->unk8 = 1;
     ((LifeContactGroup *)arg0)->unkC = 0;
@@ -1471,7 +1512,7 @@ int LifeContactGroup_AddBlock(void *arg0) {
         return 0;
     }
     *(void **)((char *)node + 8) = ((LifeContactGroup *)arg0)->unk18;
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
+    *(void **)((char *)node + 4) = ((LifeContactGroup *)arg0)->obj10;
     *(void **)((char *)((LifeContactGroup *)arg0)->unk18 + 4) = node;
     ((LifeContactGroup *)arg0)->unk18 = node;
     ((LifeContactGroup *)arg0)->unk8 += 1;
@@ -1494,10 +1535,10 @@ extern "C" void *LifeContactGroup_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VObj4824A8 *p;
         *(void **)arg0 = ((u32 *)lbl_1_data_13B8CC);
-        p = *(VObj4824A8 **)((char *)arg0 + 4);
+        p = *(VObj4824A8 **)((u8 *)&((LifeContactGroup *)arg0)->unk4);
         if (p != 0) {
             delete p;
-            *(VObj4824A8 **)((char *)arg0 + 4) = 0;
+            *(VObj4824A8 **)((u8 *)&((LifeContactGroup *)arg0)->unk4) = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1520,10 +1561,10 @@ extern "C" void *LifeContactTabList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
         VObj4824A8 *p;
         *(void **)arg0 = ((u32 *)lbl_1_data_13B8B4);
-        p = *(VObj4824A8 **)((char *)arg0 + 4);
+        p = *(VObj4824A8 **)((u8 *)&((LifeContactTabList *)arg0)->unk4);
         if (p != 0) {
             delete p;
-            *(VObj4824A8 **)((char *)arg0 + 4) = 0;
+            *(VObj4824A8 **)((u8 *)&((LifeContactTabList *)arg0)->unk4) = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }

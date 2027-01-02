@@ -533,11 +533,22 @@ void PlayerGenerator_Free(void) {
     lbl_1_bss_20750[0] = 0;
 }
 
+typedef struct PlayerGenerator {
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ s32 unk38;
+    /* 003C */ u8 obj3C[0x4];
+    /* 0040 */ s32 unk40;
+    /* 0044 */ s32 unk44;
+    /* 0048 */ s32 unk48;
+    /* 004C */ u8 pad4C[0x4];
+    /* 0050 */ void *unk50;
+    /* 0054 */ u8 *unk54;
+} PlayerGenerator;
 /* Puts away the maker of invented players and its lists of names. */
 void *PlayerGenerator_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         lbl_1_bss_20750[0] = 0;
-        __destroy_arr((u8 *)arg0 + 0x3C, fn_1_46A9A8, 0x120, 4);
+        __destroy_arr(((PlayerGenerator *)arg0)->obj3C, fn_1_46A9A8, 0x120, 4);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -550,8 +561,8 @@ void* PlayerGenerator_Get(void) { return lbl_1_bss_20750[0]; }
 
 /* Asks for the pool of names of the maker of invented players. */
 void PlayerGenerator_LoadNames(u8 *arg0) {
-    if (*(s32 *)(arg0 + 0x38) == 0 && arg0[0x35] != 0) {
-        *(void **)(arg0 + 0x38) = NamePool_New(arg0);
+    if (((PlayerGenerator *)arg0)->unk38 == 0 && arg0[0x35] != 0) {
+        *(void **)((u8 *)&((PlayerGenerator *)arg0)->unk38) = NamePool_New(arg0);
     }
 }
 
@@ -561,7 +572,7 @@ void PlayerGenerator_WaitNames(u8 *arg0) {
         arg0[0x36] = 1;
     }
     if (arg0[0x36] == 0) {
-        if (*(s32 *)(*(u8 **)(arg0 + 0x38) + 0x38) == 2) {
+        if (*(s32 *)(*(u8 **)((u8 *)&((PlayerGenerator *)arg0)->unk38) + 0x38) == 2) {
             arg0[0x36] = 1;
         }
     }
@@ -594,26 +605,26 @@ extern "C" void PlayerGenerator_MakePlayers(void *arg0, u8 *arg1, u8 *arg2, s32 
     } else if (((u8 *)arg0)[0x36] != 0) {
         u8 *list2;
         b = (u8 *)arg0;
-        list = (u8 *)arg0 + 0x3c;
+        list = ((PlayerGenerator *)arg0)->obj3C;
         for (i = 0; i < 4; i++) {
             V5F875C *p;
-            *(s32 *)(*(u8 **)(b + 0x54) + 4) = 0;
-            *(s32 *)(b + 0x54) = 0;
-            p = *(V5F875C **)(b + 0x50);
+            *(s32 *)(((PlayerGenerator *)b)->unk54 + 4) = 0;
+            *(s32 *)((u8 *)&((PlayerGenerator *)b)->unk54) = 0;
+            p = ((V5F875C *)((PlayerGenerator *)b)->unk50);
             if (p != 0) {
                 p->vf08(1);
             }
-            *(void **)(b + 0x54) = list + 0x10;
-            *(void **)(b + 0x50) = list + 0x10;
-            *(s32 *)(b + 0x40) = 0;
-            *(s32 *)(b + 0x44) = 1;
-            *(s32 *)(b + 0x48) = 0;
-            n = NamePool_CountNames(*(s32 *)((u8 *)arg0 + 0x38), i);
+            *(void **)((u8 *)&((PlayerGenerator *)b)->unk54) = list + 0x10;
+            ((PlayerGenerator *)b)->unk50 = list + 0x10;
+            ((PlayerGenerator *)b)->unk40 = 0;
+            ((PlayerGenerator *)b)->unk44 = 1;
+            ((PlayerGenerator *)b)->unk48 = 0;
+            n = NamePool_CountNames(((PlayerGenerator *)arg0)->unk38, i);
             for (j = 0; j < n; j++) {
-                *(s32 *)(*(u8 **)(b + 0x54) + *(s32 *)(b + 0x48) * 4 + 0xc) = j;
-                *(s32 *)(b + 0x40) += 1;
-                *(s32 *)(b + 0x48) += 1;
-                if (*(s32 *)(b + 0x48) >= 0x40) {
+                *(s32 *)(((PlayerGenerator *)b)->unk54 + ((PlayerGenerator *)b)->unk48 * 4 + 0xc) = j;
+                ((PlayerGenerator *)b)->unk40 += 1;
+                ((PlayerGenerator *)b)->unk48 += 1;
+                if (((PlayerGenerator *)b)->unk48 >= 0x40) {
                     u32 *node = (u32 *)Memory_NewInHeap(0x10c, 1);
                     if (node != 0) {
                         node[0] = (u32)lbl_1_data_13AE50;
@@ -621,12 +632,12 @@ extern "C" void PlayerGenerator_MakePlayers(void *arg0, u8 *arg1, u8 *arg2, s32 
                         node[1] = (u32)node;
                     }
                     if (node != 0) {
-                        node[2] = *(u32 *)(b + 0x54);
+                        node[2] = *(u32 *)((u8 *)&((PlayerGenerator *)b)->unk54);
                         node[1] = (u32)(list + 0x10);
-                        *(u32 *)(*(u8 **)(b + 0x54) + 4) = (u32)node;
-                        *(u32 *)(b + 0x54) = (u32)node;
-                        *(s32 *)(b + 0x44) += 1;
-                        *(s32 *)(b + 0x48) = 0;
+                        *(u32 *)(((PlayerGenerator *)b)->unk54 + 4) = (u32)node;
+                        *(u32 *)((u8 *)&((PlayerGenerator *)b)->unk54) = (u32)node;
+                        ((PlayerGenerator *)b)->unk44 += 1;
+                        ((PlayerGenerator *)b)->unk48 = 0;
                     }
                 }
             }
@@ -636,20 +647,20 @@ extern "C" void PlayerGenerator_MakePlayers(void *arg0, u8 *arg1, u8 *arg2, s32 
         for (i2 = 0; i2 < count; i2++) {
             PlayerGenerator_FillNewPlayer(arg0, (S5FFB48 *)(arg1 + i2 * 0x10), arg2 + i2 * 0xB0);
         }
-        b2 = (u8 *)arg0; list2 = b2 + 0x3c;
+        b2 = (u8 *)arg0; list2 = ((PlayerGenerator *)b2)->obj3C;
         for (i3 = 0; i3 < 4; i3++) {
             V5F875C *p2;
-            *(s32 *)(*(u8 **)(b2 + 0x54) + 4) = 0;
-            *(s32 *)(b2 + 0x54) = 0;
-            p2 = *(V5F875C **)(b2 + 0x50);
+            *(s32 *)(((PlayerGenerator *)b2)->unk54 + 4) = 0;
+            *(s32 *)((u8 *)&((PlayerGenerator *)b2)->unk54) = 0;
+            p2 = ((V5F875C *)((PlayerGenerator *)b2)->unk50);
             if (p2 != 0) {
                 p2->vf08(1);
             }
-            *(void **)(b2 + 0x54) = list2 + 0x10;
-            *(void **)(b2 + 0x50) = list2 + 0x10;
-            *(s32 *)(b2 + 0x40) = 0;
-            *(s32 *)(b2 + 0x44) = 1;
-            *(s32 *)(b2 + 0x48) = 0;
+            *(void **)((u8 *)&((PlayerGenerator *)b2)->unk54) = list2 + 0x10;
+            ((PlayerGenerator *)b2)->unk50 = list2 + 0x10;
+            ((PlayerGenerator *)b2)->unk40 = 0;
+            ((PlayerGenerator *)b2)->unk44 = 1;
+            ((PlayerGenerator *)b2)->unk48 = 0;
             b2 += 0x120;
             list2 += 0x120;
         }
@@ -1565,29 +1576,29 @@ extern s32 NamePool_CountNames(s32, s32);
 #pragma cplusplus on
 extern "C" void PlayerGenerator_RefillNames(void *arg0) {
     u8 *b = (u8 *)arg0;
-    u8 *list = (u8 *)arg0 + 0x3c;
+    u8 *list = ((PlayerGenerator *)arg0)->obj3C;
     u32 i;
     u32 j;
     u32 n;
     for (i = 0; i < 4; i++) {
         V5F875C *p;
-        *(s32 *)(*(u8 **)(b + 0x54) + 4) = 0;
-        *(s32 *)(b + 0x54) = 0;
-        p = *(V5F875C **)(b + 0x50);
+        *(s32 *)(((PlayerGenerator *)b)->unk54 + 4) = 0;
+        *(s32 *)((u8 *)&((PlayerGenerator *)b)->unk54) = 0;
+        p = ((V5F875C *)((PlayerGenerator *)b)->unk50);
         if (p != 0) {
             p->vf08(1);
         }
-        *(void **)(b + 0x54) = list + 0x10;
-        *(void **)(b + 0x50) = list + 0x10;
-        *(s32 *)(b + 0x40) = 0;
-        *(s32 *)(b + 0x44) = 1;
-        *(s32 *)(b + 0x48) = 0;
-        n = NamePool_CountNames(*(s32 *)((u8 *)arg0 + 0x38), i);
+        *(void **)((u8 *)&((PlayerGenerator *)b)->unk54) = list + 0x10;
+        ((PlayerGenerator *)b)->unk50 = list + 0x10;
+        ((PlayerGenerator *)b)->unk40 = 0;
+        ((PlayerGenerator *)b)->unk44 = 1;
+        ((PlayerGenerator *)b)->unk48 = 0;
+        n = NamePool_CountNames(((PlayerGenerator *)arg0)->unk38, i);
         for (j = 0; j < n; j++) {
-            *(s32 *)(*(u8 **)(b + 0x54) + *(s32 *)(b + 0x48) * 4 + 0xc) = j;
-            *(s32 *)(b + 0x40) += 1;
-            *(s32 *)(b + 0x48) += 1;
-            if (*(s32 *)(b + 0x48) >= 0x40) {
+            *(s32 *)(((PlayerGenerator *)b)->unk54 + ((PlayerGenerator *)b)->unk48 * 4 + 0xc) = j;
+            ((PlayerGenerator *)b)->unk40 += 1;
+            ((PlayerGenerator *)b)->unk48 += 1;
+            if (((PlayerGenerator *)b)->unk48 >= 0x40) {
                 u32 *node = (u32 *)Memory_NewInHeap(0x10c, 1);
                 if (node != 0) {
                     node[0] = (u32)lbl_1_data_13AE50;
@@ -1595,12 +1606,12 @@ extern "C" void PlayerGenerator_RefillNames(void *arg0) {
                     node[1] = (u32)node;
                 }
                 if (node != 0) {
-                    node[2] = *(u32 *)(b + 0x54);
+                    node[2] = *(u32 *)((u8 *)&((PlayerGenerator *)b)->unk54);
                     node[1] = (u32)(list + 0x10);
-                    *(u32 *)(*(u8 **)(b + 0x54) + 4) = (u32)node;
-                    *(u32 *)(b + 0x54) = (u32)node;
-                    *(s32 *)(b + 0x44) += 1;
-                    *(s32 *)(b + 0x48) = 0;
+                    *(u32 *)(((PlayerGenerator *)b)->unk54 + 4) = (u32)node;
+                    *(u32 *)((u8 *)&((PlayerGenerator *)b)->unk54) = (u32)node;
+                    ((PlayerGenerator *)b)->unk44 += 1;
+                    ((PlayerGenerator *)b)->unk48 = 0;
                 }
             }
         }
@@ -1615,21 +1626,21 @@ extern "C" void PlayerGenerator_RefillNames(void *arg0) {
 /* Empties the lists of names still to be given. */
 extern "C" void PlayerGenerator_ResetNames(u8 *arg0) {
     u8 *q = arg0;
-    u8 *p = arg0 + 0x3C;
+    u8 *p = ((PlayerGenerator *)arg0)->obj3C;
     u32 i;
     for (i = 0; i < 4; i++) {
         V5F875C *obj;
-        *(s32 *)(*(u8 **)(q + 0x54) + 4) = 0;
-        *(s32 *)(q + 0x54) = 0;
-        obj = *(V5F875C **)(q + 0x50);
+        *(s32 *)(((PlayerGenerator *)q)->unk54 + 4) = 0;
+        *(s32 *)((u8 *)&((PlayerGenerator *)q)->unk54) = 0;
+        obj = ((V5F875C *)((PlayerGenerator *)q)->unk50);
         if (obj != 0) {
             obj->vf08(1);
         }
-        *(u8 **)(q + 0x54) = p + 0x10;
-        *(u8 **)(q + 0x50) = p + 0x10;
-        *(s32 *)(q + 0x40) = 0;
-        *(s32 *)(q + 0x44) = 1;
-        *(s32 *)(q + 0x48) = 0;
+        ((PlayerGenerator *)q)->unk54 = p + 0x10;
+        *(u8 **)((u8 *)&((PlayerGenerator *)q)->unk50) = p + 0x10;
+        ((PlayerGenerator *)q)->unk40 = 0;
+        ((PlayerGenerator *)q)->unk44 = 1;
+        ((PlayerGenerator *)q)->unk48 = 0;
         p += 0x120;
         q += 0x120;
     }

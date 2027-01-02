@@ -27,9 +27,23 @@
 
 /* Standings Row: 0x120 bytes. */
 typedef struct StandingsRow {
-    u8 pad0[0xE8];
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ void *unkDC;
+    /* 00E0 */ void *unkE0;
+    /* 00E4 */ void *unkE4;
     /* 0E8 */ void *unkE8;
-    u8 padEC[0x34];
+    /* 00EC */ void *unkEC;
+    /* 00F0 */ void *unkF0;
+    /* 00F4 */ void *unkF4;
+    /* 00F8 */ s32 unkF8;
+    /* 00FC */ s32 unkFC;
+    /* 0100 */ s32 unk100;
+    /* 0104 */ void *unk104;
+    /* 0108 */ void *unk108;
+    /* 010C */ void *unk10C;
+    /* 0110 */ void *unk110;
+    /* 0114 */ s32 unk114;
+    /* 0118 */ u8 pad118[0x8];
 } StandingsRow;
 /* The match being set up (*gGameState), as Season mode's 0x80B6F00C fills it. */
 /* Player record, word 0x5C: main fielding position (1 = pitcher). */
@@ -696,13 +710,13 @@ void *StandingsRow_Create(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xF0) = 0;
     M2C_FIELD(arg0, s32 *, 0xF4) = 0;
     M2C_FIELD(arg0, s32 *, 0x108) = 0;
-    M2C_FIELD(arg0, s32 *, 0xF8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xFC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x100) = 0;
+    ((StandingsRow *)arg0)->unkF8 = 0;
+    ((StandingsRow *)arg0)->unkFC = 0;
+    ((StandingsRow *)arg0)->unk100 = 0;
     M2C_FIELD(arg0, s32 *, 0x104) = 0;
     M2C_FIELD(arg0, s32 *, 0x10C) = 0;
     M2C_FIELD(arg0, s32 *, 0x110) = 0;
-    M2C_FIELD(arg0, s32 *, 0x114) = 0;
+    ((StandingsRow *)arg0)->unk114 = 0;
     return arg0;
 }
 #pragma use_lmw_stmw on
@@ -730,37 +744,37 @@ extern "C" void *StandingsRow_Destroy(void *arg0, s32 arg1) {
                 *(VObjDel44E4D4 **)(self + joff + 0xF8) = 0;
             }
         }
-        if (*(VObjDel44E4D4 **)(self + 0x108)) {
-            delete *(VObjDel44E4D4 **)(self + 0x108);
-            *(VObjDel44E4D4 **)(self + 0x108) = 0;
+        if (((VObjDel44E4D4 *)((StandingsRow *)self)->unk108)) {
+            delete ((VObjDel44E4D4 *)((StandingsRow *)self)->unk108);
+            *(VObjDel44E4D4 **)((u8 *)&((StandingsRow *)self)->unk108) = 0;
         }
-        if (*(VObjDel44E4D4 **)(self + 0xF4)) {
-            delete *(VObjDel44E4D4 **)(self + 0xF4);
-            *(VObjDel44E4D4 **)(self + 0xF4) = 0;
+        if (((VObjDel44E4D4 *)((StandingsRow *)self)->unkF4)) {
+            delete ((VObjDel44E4D4 *)((StandingsRow *)self)->unkF4);
+            *(VObjDel44E4D4 **)((u8 *)&((StandingsRow *)self)->unkF4) = 0;
         }
-        if (*(VObjDel44E4D4 **)(self + 0xF0)) {
-            delete *(VObjDel44E4D4 **)(self + 0xF0);
-            *(VObjDel44E4D4 **)(self + 0xF0) = 0;
+        if (((VObjDel44E4D4 *)((StandingsRow *)self)->unkF0)) {
+            delete ((VObjDel44E4D4 *)((StandingsRow *)self)->unkF0);
+            *(VObjDel44E4D4 **)((u8 *)&((StandingsRow *)self)->unkF0) = 0;
         }
-        if (*(VObjDel44E4D4 **)(self + 0xEC)) {
-            delete *(VObjDel44E4D4 **)(self + 0xEC);
-            *(VObjDel44E4D4 **)(self + 0xEC) = 0;
+        if (((VObjDel44E4D4 *)((StandingsRow *)self)->unkEC)) {
+            delete ((VObjDel44E4D4 *)((StandingsRow *)self)->unkEC);
+            *(VObjDel44E4D4 **)((u8 *)&((StandingsRow *)self)->unkEC) = 0;
         }
-        if (*(VObjDel44E4D4 **)(self + 0xE8)) {
-            delete *(VObjDel44E4D4 **)(self + 0xE8);
-            *(VObjDel44E4D4 **)(self + 0xE8) = 0;
+        if (((VObjDel44E4D4 *)((StandingsRow *)self)->unkE8)) {
+            delete ((VObjDel44E4D4 *)((StandingsRow *)self)->unkE8);
+            *(VObjDel44E4D4 **)((u8 *)&((StandingsRow *)self)->unkE8) = 0;
         }
-        if (*(VObjDel44E4D4 **)(self + 0xE4)) {
-            delete *(VObjDel44E4D4 **)(self + 0xE4);
-            *(VObjDel44E4D4 **)(self + 0xE4) = 0;
+        if (((VObjDel44E4D4 *)((StandingsRow *)self)->unkE4)) {
+            delete ((VObjDel44E4D4 *)((StandingsRow *)self)->unkE4);
+            *(VObjDel44E4D4 **)((u8 *)&((StandingsRow *)self)->unkE4) = 0;
         }
-        if (*(VObjDel44E4D4 **)(self + 0xE0)) {
-            delete *(VObjDel44E4D4 **)(self + 0xE0);
-            *(VObjDel44E4D4 **)(self + 0xE0) = 0;
+        if (((VObjDel44E4D4 *)((StandingsRow *)self)->unkE0)) {
+            delete ((VObjDel44E4D4 *)((StandingsRow *)self)->unkE0);
+            *(VObjDel44E4D4 **)((u8 *)&((StandingsRow *)self)->unkE0) = 0;
         }
-        if (*(VObjDel44E4D4 **)(self + 0xDC)) {
-            delete *(VObjDel44E4D4 **)(self + 0xDC);
-            *(VObjDel44E4D4 **)(self + 0xDC) = 0;
+        if (((VObjDel44E4D4 *)((StandingsRow *)self)->unkDC)) {
+            delete ((VObjDel44E4D4 *)((StandingsRow *)self)->unkDC);
+            *(VObjDel44E4D4 **)((u8 *)&((StandingsRow *)self)->unkDC) = 0;
         }
         Pane_Destroy(self, 0);
         if (arg1 > 0) Memory_Delete(self);
@@ -976,19 +990,19 @@ extern "C" void StandingsRow_SetHighlighted(u8 *, int);
 extern "C" void StandingsRow_SetPlaceColor(u8 *, u32 *);
 extern "C" void StandingsRow_ShowBadge(u8 *, u8 *);
 extern "C" void StandingsRow_SetTeam(u8 *arg0, u8 *arg1) {
-    SeasonTeamCell_SetTeam(*(void **)(arg0 + 0xEC), *(s32 *)(arg1 + 4), 2, 0);
-    TeamName_ShowTeam(*(void **)(arg0 + 0xF0), *(s32 *)(arg1 + 4));
-    Picture_Load(*(void **)(arg0 + 0xF4), FILE_season_team_stats_order, gradePictures[*(s32 *)(arg1 + 0xC)]);
-    NumberText_SetValue(*(void **)(arg0 + 0xF8), *(s32 *)(arg1 + 0x10), 1, 0);
-    NumberText_SetValue(*(void **)(arg0 + 0xFC), *(s32 *)(arg1 + 0x14), 1, 0);
-    NumberText_SetPercentage(*(void **)(arg0 + 0x100), *(s32 *)(arg1 + 0x18), 0);
-    (*(V5EF1D4 **)(arg0 + 0x104))->vf10(1);
+    SeasonTeamCell_SetTeam(((StandingsRow *)arg0)->unkEC, *(s32 *)(arg1 + 4), 2, 0);
+    TeamName_ShowTeam(((StandingsRow *)arg0)->unkF0, *(s32 *)(arg1 + 4));
+    Picture_Load(((StandingsRow *)arg0)->unkF4, FILE_season_team_stats_order, gradePictures[*(s32 *)(arg1 + 0xC)]);
+    NumberText_SetValue(*(void **)((u8 *)&((StandingsRow *)arg0)->unkF8), *(s32 *)(arg1 + 0x10), 1, 0);
+    NumberText_SetValue(*(void **)((u8 *)&((StandingsRow *)arg0)->unkFC), *(s32 *)(arg1 + 0x14), 1, 0);
+    NumberText_SetPercentage(*(void **)((u8 *)&((StandingsRow *)arg0)->unk100), *(s32 *)(arg1 + 0x18), 0);
+    (((V5EF1D4 *)((StandingsRow *)arg0)->unk104))->vf10(1);
     if (0.0f == *(f32 *)(arg1 + 0x1C) && *(s32 *)(arg1 + 0x28) > 0) {
-        NumberText_SetFloat(*(void **)(arg0 + 0x104), 1, *(f32 *)(arg1 + 0x1C), 1, 0);
+        NumberText_SetFloat(((StandingsRow *)arg0)->unk104, 1, *(f32 *)(arg1 + 0x1C), 1, 0);
     } else {
-        NumberText_SetDecimalOrBlank(*(void **)(arg0 + 0x104), 1, *(f32 *)(arg1 + 0x1C));
+        NumberText_SetDecimalOrBlank(((StandingsRow *)arg0)->unk104, 1, *(f32 *)(arg1 + 0x1C));
     }
-    NumberText_SetValue(*(void **)(arg0 + 0x108), *(s32 *)arg1, 1, 0);
+    NumberText_SetValue(((StandingsRow *)arg0)->unk108, *(s32 *)arg1, 1, 0);
     StandingsRow_SetHighlighted(arg0, arg1[0x24]);
     StandingsRow_SetPlaceColor(arg0, (u32 *)arg1);
     StandingsRow_ShowBadge(arg0, arg1);
@@ -999,20 +1013,20 @@ extern "C" void StandingsRow_SetTeam(u8 *arg0, u8 *arg1) {
 
 extern "C" void StandingsRow_SetHighlighted(u8 *arg0, int arg1) {
     if (arg1 != 0) {
-        (*(V5EF1D4 **)(arg0 + 0xE0))->vf10(0);
-        (*(V5EF1D4 **)(arg0 + 0xE4))->vf10(1);
+        (((V5EF1D4 *)((StandingsRow *)arg0)->unkE0))->vf10(0);
+        (((V5EF1D4 *)((StandingsRow *)arg0)->unkE4))->vf10(1);
     } else {
-        (*(V5EF1D4 **)(arg0 + 0xE0))->vf10(1);
-        (*(V5EF1D4 **)(arg0 + 0xE4))->vf10(0);
+        (((V5EF1D4 *)((StandingsRow *)arg0)->unkE0))->vf10(1);
+        (((V5EF1D4 *)((StandingsRow *)arg0)->unkE4))->vf10(0);
     }
 }
 #pragma cplusplus reset
 
 void StandingsRow_SetPlaceColor(u8 *arg0, u32 *arg1) {
     if (*arg1 == 1) {
-        NumberText_SetColor(*(void **)(arg0 + 0x108), 1);
+        NumberText_SetColor(((StandingsRow *)arg0)->unk108, 1);
     } else {
-        NumberText_SetColor(*(void **)(arg0 + 0x108), 0);
+        NumberText_SetColor(((StandingsRow *)arg0)->unk108, 0);
     }
 }
 
@@ -1023,18 +1037,18 @@ extern "C" void StandingsRow_ShowBadges(void *, void *);
 extern "C" void StandingsRow_ShowBadge(u8 *arg0, u8 *arg1) {
     StandingsRow_ShowBadges(arg0, 0);
     if (arg1[0x27] != 0) {
-        (*(V5EF1D4 **)(arg0 + 0x10C))->vf10(1);
-        NumberText_SetValue(*(void **)(arg0 + 0x104), *(s32 *)(arg1 + 0x20), 1, 0);
+        (((V5EF1D4 *)((StandingsRow *)arg0)->unk10C))->vf10(1);
+        NumberText_SetValue(((StandingsRow *)arg0)->unk104, *(s32 *)(arg1 + 0x20), 1, 0);
     }
     if (arg1[0x26] != 0) {
-        (*(V5EF1D4 **)(arg0 + 0x10C))->vf10(0);
-        (*(V5EF1D4 **)(arg0 + 0x110))->vf10(1);
-        (*(V5EF1D4 **)(arg0 + 0x104))->vf10(0);
+        (((V5EF1D4 *)((StandingsRow *)arg0)->unk10C))->vf10(0);
+        (((V5EF1D4 *)((StandingsRow *)arg0)->unk110))->vf10(1);
+        (((V5EF1D4 *)((StandingsRow *)arg0)->unk104))->vf10(0);
     }
     if (arg1[0x25] != 0) {
-        (*(V5EF1D4 **)(arg0 + 0x110))->vf10(0);
-        (*(V5EF1D4 **)(arg0 + 0x114))->vf10(1);
-        (*(V5EF1D4 **)(arg0 + 0x104))->vf10(0);
+        (((V5EF1D4 *)((StandingsRow *)arg0)->unk110))->vf10(0);
+        (*(V5EF1D4 **)((u8 *)&((StandingsRow *)arg0)->unk114))->vf10(1);
+        (((V5EF1D4 *)((StandingsRow *)arg0)->unk104))->vf10(0);
     }
 }
 #pragma cplusplus reset

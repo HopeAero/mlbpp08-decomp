@@ -299,12 +299,21 @@ extern "C" O6A3144 *BonusMarkList_Destroy(O6A3144 *arg0, s32 arg1) {
 }
 #pragma cplusplus reset
 
+typedef struct BonusMarkEffect {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ u8 obj4[0x2C];
+    /* 0030 */ u8 obj30[0x440];
+    /* 0470 */ u8 obj470[0x4];
+    /* 0474 */ s32 unk474;
+    /* 0478 */ u8 pad478[0x21C];
+    /* 0694 */ s32 unk694;
+} BonusMarkEffect;
 #pragma cplusplus on
 extern "C" O6A3144 *BonusMarkList_Destroy(O6A3144 *, s32);
 extern "C" void *BonusMarkEffect_Destroy(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        __destroy_arr((u8 *)arg0 + 0x470, (void *)BonusMarkList_Destroy, 0x220, 2);
-        __destroy_arr((u8 *)arg0 + 0x30, (void *)BonusMarkList_Destroy, 0x220, 2);
+        __destroy_arr(((BonusMarkEffect *)arg0)->obj470, (void *)BonusMarkList_Destroy, 0x220, 2);
+        __destroy_arr(((BonusMarkEffect *)arg0)->obj30, (void *)BonusMarkList_Destroy, 0x220, 2);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -399,8 +408,8 @@ extern "C" void BonusMarkEffect_AddMark(void *self, void *obj, s32 n) {
 
 #pragma cplusplus on
 extern "C" void BonusMarkEffect_Start(void *arg0) {
-    if (*(s32 *)((u8 *)arg0 + 0x474) != 0 || *(s32 *)((u8 *)arg0 + 0x694) != 0) {
-        *((u8 *)arg0 + 4) = 1;
+    if (((BonusMarkEffect *)arg0)->unk474 != 0 || ((BonusMarkEffect *)arg0)->unk694 != 0) {
+        *(((BonusMarkEffect *)arg0)->obj4) = 1;
     }
 }
 #pragma cplusplus reset

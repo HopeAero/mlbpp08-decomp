@@ -56,11 +56,18 @@ extern "C" void *LifePlacePicture_New(void *arg0, void *arg1) {
     return p;
 }
 
+typedef struct LifePlacePicture {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ s32 unkDC;
+    /* 00E0 */ void *unkE0;
+    /* 00E4 */ u8 padE4[0xC];
+    /* 00F0 */ u8 objF0[0x4];
+} LifePlacePicture;
 /* Deletes the picture of the place of a talk and what it holds. */
 extern "C" void *LifePlacePicture_Destroy(S499050 *arg0, int arg1) {
     if (arg0 != 0) {
         V499050 *o;
-        Picture_Destroy((u8 *)arg0 + 0xF0, -1);
+        Picture_Destroy(((LifePlacePicture *)arg0)->objF0, -1);
         if (&arg0->obj != 0 && (o = arg0->obj) != 0 && o != 0) {
             o->vf08(1);
         }
@@ -106,14 +113,14 @@ extern "C" void LifePlacePicture_Build(u8 *self, s32 arg1) {
     Obj4990E4 *n;
     Obj4990E4 *old;
     ((void (*)(void *, s32))Pane_SetRoot)(self, 0);
-    Screen_AttachNode(self + 0xF0, self);
+    Screen_AttachNode(((LifePlacePicture *)self)->objF0, self);
     ((void (*)(void *, s32))Pane_SetRoot)(self + 0xF0, 0);
     n = (Obj4990E4 *)SurfBuilder_Create(0x40);
-    old = *(Obj4990E4 **)(self + 0xE0);
+    old = ((Obj4990E4 *)((LifePlacePicture *)self)->unkE0);
     if (old && old != n) {
         delete old;
     }
-    *(Obj4990E4 **)(self + 0xE0) = n;
+    *(Obj4990E4 **)((u8 *)&((LifePlacePicture *)self)->unkE0) = n;
     LifePlacePicture_SetPlace(self, arg1);
 }
 
@@ -123,7 +130,7 @@ extern "C" void LifePlacePicture_SetPlace(u8 *arg0, s32 arg1) {
     s32 mode;
     s32 kind;
 
-    M2C_FIELD(arg0, s32 *, 0xDC) = arg1;
+    ((LifePlacePicture *)arg0)->unkDC = arg1;
     if (arg1 == -1) {
         return;
     }
@@ -154,9 +161,9 @@ extern "C" void LifePlacePicture_SetPlace(u8 *arg0, s32 arg1) {
     } else {
         anim = s13C8F8_anims[arg1];
     }
-    SurfBuilder_Clear(M2C_FIELD(arg0, void **, 0xE0));
-    SurfBuilder_AddGroup(M2C_FIELD(arg0, void **, 0xE0), lbl_1_data_13C8F8[M2C_FIELD(arg0, s32 *, 0xDC)], anim);
-    Picture_SetData(arg0 + 0xF0, SurfBuilder_Build(M2C_FIELD(arg0, void **, 0xE0), 1));
+    SurfBuilder_Clear(((LifePlacePicture *)arg0)->unkE0);
+    SurfBuilder_AddGroup(((LifePlacePicture *)arg0)->unkE0, lbl_1_data_13C8F8[((LifePlacePicture *)arg0)->unkDC], anim);
+    Picture_SetData(((LifePlacePicture *)arg0)->objF0, SurfBuilder_Build(((LifePlacePicture *)arg0)->unkE0, 1));
 }
 
 #pragma cplusplus reset

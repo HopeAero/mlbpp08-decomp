@@ -119,27 +119,33 @@ extern "C" void ShopWallet_Save(void *arg0) {
 }
 #pragma cplusplus reset
 
+typedef struct ShopWallet {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+} ShopWallet;
 #pragma push
 #pragma optimization_level 1
 void ShopWallet_AddCost(u8 *arg0, s32 arg1) {
-    if (*(s32 *)(arg0 + 4) < *(s32 *)(arg0 + 8) + arg1) {
+    if (((ShopWallet *)arg0)->unk4 < ((ShopWallet *)arg0)->unk8 + arg1) {
         return;
     }
-    *(s32 *)(arg0 + 8) += arg1;
+    ((ShopWallet *)arg0)->unk8 += arg1;
 }
 #pragma pop
 s32 ShopWallet_CanAfford(u8 *arg0, s32 arg1) {
-    return *(s32 *)(arg0 + 4) >= *(s32 *)(arg0 + 8) + arg1;
+    return ((ShopWallet *)arg0)->unk4 >= ((ShopWallet *)arg0)->unk8 + arg1;
 }
 
 void ShopWallet_Pay(u8 *arg0) {
-    s32 d = *(s32 *)(arg0 + 4) - *(s32 *)(arg0 + 8);
+    s32 d = ((ShopWallet *)arg0)->unk4 - ((ShopWallet *)arg0)->unk8;
     s32 v = 999900;
     if (d <= v) {
         v = d;
     }
-    *(s32 *)(arg0 + 4) = v;
-    *(s32 *)(arg0 + 8) = 0;
+    ((ShopWallet *)arg0)->unk4 = v;
+    ((ShopWallet *)arg0)->unk8 = 0;
 }
 
 void ShopWallet_SetDoubles(u8 *arg0, s32 arg1) {
@@ -147,16 +153,16 @@ void ShopWallet_SetDoubles(u8 *arg0, s32 arg1) {
     if (arg1 <= 9999) {
         v = arg1;
     }
-    *(s32 *)(arg0 + 0xC) = v;
+    ((ShopWallet *)arg0)->unkC = v;
 }
 
 void ShopWallet_AddDoubles(u8 *arg0, s32 arg1) {
-    *(s32 *)(arg0 + 0xC) += arg1;
-    if (*(s32 *)(arg0 + 0xC) > 9999) {
-        *(s32 *)(arg0 + 0xC) = 9999;
+    ((ShopWallet *)arg0)->unkC += arg1;
+    if (((ShopWallet *)arg0)->unkC > 9999) {
+        ((ShopWallet *)arg0)->unkC = 9999;
     }
-    if (*(s32 *)(arg0 + 0xC) < 0) {
-        *(s32 *)(arg0 + 0xC) = 0;
+    if (((ShopWallet *)arg0)->unkC < 0) {
+        ((ShopWallet *)arg0)->unkC = 0;
     }
 }
 

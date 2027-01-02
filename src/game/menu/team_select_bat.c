@@ -47,31 +47,49 @@ extern void *lbl_1_data_600C0[];
 
 #pragma cplusplus on
 
+typedef struct TeamSelectBat {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ s32 unk4;
+    /* 0008 */ void *unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ s32 unk10;
+    /* 0014 */ s32 unk14;
+    /* 0018 */ s32 unk18;
+    /* 001C */ u8 pad1C[0x4];
+    /* 0020 */ u8 obj20[0x660];
+    /* 0680 */ u8 obj680[0x110];
+    /* 0790 */ u8 obj790[0x114];
+    /* 08A4 */ f32 unk8A4;
+    /* 08A8 */ f32 unk8A8;
+    /* 08AC */ s32 unk8AC;
+    /* 08B0 */ s32 unk8B0;
+    /* 08B4 */ s32 unk8B4;
+} TeamSelectBat;
 extern "C" void *TeamSelectBat_Create(u8 *arg0) {
     typedef void (Ptmf22B770::*Pmf)();
     *(void **)arg0 = lbl_1_data_600C0;
-    *(s32 *)(arg0 + 4) = 0;
-    *(s32 *)(arg0 + 8) = 0;
-    *(s32 *)(arg0 + 0xC) = 0;
-    *(s32 *)(arg0 + 0x10) = 0;
-    *(s32 *)(arg0 + 0x14) = 0;
-    BatModel_Create(arg0 + 0x20);
-    ModelNode_Init(arg0 + 0x680);
-    ModelNode_Init(arg0 + 0x790);
+    ((TeamSelectBat *)arg0)->unk4 = 0;
+    *(s32 *)((u8 *)&((TeamSelectBat *)arg0)->unk8) = 0;
+    ((TeamSelectBat *)arg0)->unkC = 0;
+    ((TeamSelectBat *)arg0)->unk10 = 0;
+    ((TeamSelectBat *)arg0)->unk14 = 0;
+    BatModel_Create(((TeamSelectBat *)arg0)->obj20);
+    ModelNode_Init(((TeamSelectBat *)arg0)->obj680);
+    ModelNode_Init(((TeamSelectBat *)arg0)->obj790);
     arg0[0x8A0] = 0;
     arg0[0x8A1] = 0;
-    *(f32 *)(arg0 + 0x8A4) = 0.0f;
-    *(f32 *)(arg0 + 0x8A8) = 0.0f;
-    *(s32 *)(arg0 + 4) = 0;
-    *(Pmf *)(arg0 + 0x8AC) = ((Pmf *)((Data60090 *)lbl_1_data_60090))[*(s32 *)(arg0 + 4)];
+    ((TeamSelectBat *)arg0)->unk8A4 = 0.0f;
+    ((TeamSelectBat *)arg0)->unk8A8 = 0.0f;
+    ((TeamSelectBat *)arg0)->unk4 = 0;
+    *(Pmf *)((u8 *)&((TeamSelectBat *)arg0)->unk8AC) = ((Pmf *)((Data60090 *)lbl_1_data_60090))[((TeamSelectBat *)arg0)->unk4];
     return arg0;
 }
 
 extern "C" void *TeamSelectBat_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        ModelNode_Destroy((u8 *)arg0 + 0x790, -1);
-        ModelNode_Destroy((u8 *)arg0 + 0x680, -1);
-        BatModel_Destroy((u8 *)arg0 + 0x20, -1);
+        ModelNode_Destroy(((TeamSelectBat *)arg0)->obj790, -1);
+        ModelNode_Destroy(((TeamSelectBat *)arg0)->obj680, -1);
+        BatModel_Destroy(((TeamSelectBat *)arg0)->obj20, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -84,11 +102,11 @@ extern "C" void ModelNode_SetRenderState(void *, void *);
 /* Readies the bat and two other objects held by the player shown while choosing teams. */
 extern "C" void TeamSelectBat_Build(u8 *arg0, void *arg1, void *arg2, s32 arg3) {
     VObj22FCAC *anim;
-    *(void **)(arg0 + 8) = arg2;
-    BatModel_Attach(arg0 + 0x20, (s32)ModelSet_GetBatLayer(arg1), arg3, 1);
+    ((TeamSelectBat *)arg0)->unk8 = arg2;
+    BatModel_Attach(((TeamSelectBat *)arg0)->obj20, (s32)ModelSet_GetBatLayer(arg1), arg3, 1);
     BatModel_SetShadow(arg0 + 0x20, 0);
 
-    Screen_AttachNode(arg0 + 0x680, ModelSet_GetBatLayer(arg1));
+    Screen_AttachNode(((TeamSelectBat *)arg0)->obj680, ModelSet_GetBatLayer(arg1));
     ModelNode_SetModel(arg0 + 0x680, FileData_LoadModel(FILE_PWM_team_select, 0x40004E90));
     anim = (VObj22FCAC *)RenderState_Create();
     RenderState_SetLighting(anim, 1);
@@ -101,7 +119,7 @@ extern "C" void TeamSelectBat_Build(u8 *arg0, void *arg1, void *arg2, s32 arg3) 
     Node3D_SetChanged(arg0 + 0x680, 0);
     ((VObj22FCAC *)(arg0 + 0x680))->vf10(0);
 
-    Screen_AttachNode(arg0 + 0x790, ModelSet_GetBatLayer(arg1));
+    Screen_AttachNode(((TeamSelectBat *)arg0)->obj790, ModelSet_GetBatLayer(arg1));
     ModelNode_SetModel(arg0 + 0x790, FileData_LoadModel(FILE_PWM_team_select, 0x4000384C));
     anim = (VObj22FCAC *)RenderState_Create();
     RenderState_SetLighting(anim, 1);
@@ -114,14 +132,14 @@ extern "C" void TeamSelectBat_Build(u8 *arg0, void *arg1, void *arg2, s32 arg3) 
     Node3D_SetChanged(arg0 + 0x790, 0);
     ((VObj22FCAC *)(arg0 + 0x790))->vf10(0);
 
-    if (TeamSelectFigure_IsBatter(*(u8 **)(arg0 + 8)) == 0) {
+    if (TeamSelectFigure_IsBatter(((u8 *)((TeamSelectBat *)arg0)->unk8)) == 0) {
         ((VObj22FCAC *)(arg0 + 0x20))->vf10(0);
     }
 }
 
 extern "C" void TeamSelectBat_Reset(u8 *arg0) {
-    *(s32 *)(arg0 + 0x18) = 0;
-    BatModel_SetType(arg0 + 0x20, 0);
+    ((TeamSelectBat *)arg0)->unk18 = 0;
+    BatModel_SetType(((TeamSelectBat *)arg0)->obj20, 0);
     BatModel_SetSide(arg0 + 0x20, 1);
     ((VObj22FCAC *)(arg0 + 0x20))->vf10(0);
 }
@@ -130,12 +148,12 @@ extern "C" void TeamSelectBat_FollowHand(u8 *arg0) {
     u8 a[0x30];
     u8 b[0x30];
     u8 c[0x30];
-    Model_GetBoneTransform(a, *(void **)(arg0 + 8), 0x12);
-    BatModel_SetTransform(arg0 + 0x20, a);
-    Model_GetBoneTransform(b, *(void **)(arg0 + 8), 0x12);
-    Node3D_SetLocalMatrix(arg0 + 0x680, b);
-    Model_GetBoneTransform(c, *(void **)(arg0 + 8), 0x12);
-    Node3D_SetLocalMatrix(arg0 + 0x790, c);
+    Model_GetBoneTransform(a, ((TeamSelectBat *)arg0)->unk8, 0x12);
+    BatModel_SetTransform(((TeamSelectBat *)arg0)->obj20, a);
+    Model_GetBoneTransform(b, ((TeamSelectBat *)arg0)->unk8, 0x12);
+    Node3D_SetLocalMatrix(((TeamSelectBat *)arg0)->obj680, b);
+    Model_GetBoneTransform(c, ((TeamSelectBat *)arg0)->unk8, 0x12);
+    Node3D_SetLocalMatrix(((TeamSelectBat *)arg0)->obj790, c);
 }
 
 #pragma cplusplus reset
@@ -156,12 +174,12 @@ void TeamSelectBat_Start(u8 *arg0) {
     s32 i = 1;
     Data60090 *p;
     s32 a;
-    *(s32 *)(arg0 + 4) = i;
+    ((TeamSelectBat *)arg0)->unk4 = i;
     p = &((Data60090 *)lbl_1_data_60090)[i];
     a = *(s32 *)((u8 *)((Data60090 *)lbl_1_data_60090) + i * 0xc);
-    *(s32 *)(arg0 + 0x8b0) = p->b;
-    *(s32 *)(arg0 + 0x8ac) = a;
-    *(s32 *)(arg0 + 0x8b4) = p->c;
+    ((TeamSelectBat *)arg0)->unk8B0 = p->b;
+    ((TeamSelectBat *)arg0)->unk8AC = a;
+    ((TeamSelectBat *)arg0)->unk8B4 = p->c;
 }
 
 #pragma cplusplus on
@@ -169,92 +187,92 @@ extern "C" s32 lbl_1_data_60058[];
 extern "C" void TeamSelectBat_ShowTeam(u8 *arg0, s32 arg1, s32 arg2, u32 arg3) {
     u8 *base;
     u8 *entry;
-    *(s32 *)(arg0 + 0x14) = arg3 == 1 ? 0x44 : arg1;
-    *(s32 *)(arg0 + 0x10) = arg2;
+    ((TeamSelectBat *)arg0)->unk14 = arg3 == 1 ? 0x44 : arg1;
+    ((TeamSelectBat *)arg0)->unk10 = arg2;
     if (arg2 == 0 || arg2 == 2) {
-        Node_SetAlpha(arg0 + 0x680, 0.0f);
+        Node_SetAlpha(((TeamSelectBat *)arg0)->obj680, 0.0f);
         ((VObj22FCAC *)(arg0 + 0x680))->vf10(0);
     } else {
-        BatModel_SetOpacity(arg0 + 0x20, 0.0f);
+        BatModel_SetOpacity(((TeamSelectBat *)arg0)->obj20, 0.0f);
         ((VObj22FCAC *)(arg0 + 0x20))->vf10(0);
     }
     base = (u8 *)FileData_GetAddress(FILE_PWM_team_select, 0x40000020);
     entry = 0;
-    switch (*(s32 *)(arg0 + 0x10)) {
+    switch (((TeamSelectBat *)arg0)->unk10) {
     case 0:
-        entry = (base + 0x4) + *(s32 *)(arg0 + 0x14) * 0x34;
+        entry = (base + 0x4) + ((TeamSelectBat *)arg0)->unk14 * 0x34;
         break;
     case 1:
-        entry = (base + 0x1C0C) + *(s32 *)(arg0 + 0x14) * 0x34;
+        entry = (base + 0x1C0C) + ((TeamSelectBat *)arg0)->unk14 * 0x34;
         break;
     case 2:
-        entry = (base + 0xE08) + *(s32 *)(arg0 + 0x14) * 0x34;
+        entry = (base + 0xE08) + ((TeamSelectBat *)arg0)->unk14 * 0x34;
         break;
     case 3:
-        entry = (base + 0x2A10) + *(s32 *)(arg0 + 0x14) * 0x34;
+        entry = (base + 0x2A10) + ((TeamSelectBat *)arg0)->unk14 * 0x34;
         break;
     }
-    *(s32 *)(arg0 + 0x18) = lbl_1_data_60058[*(s32 *)(entry + 0x1C)];
+    ((TeamSelectBat *)arg0)->unk18 = lbl_1_data_60058[*(s32 *)(entry + 0x1C)];
     arg0[0x8A0] = entry[0x2C];
-    TeamSelectFigure_SetLook(*(void **)(arg0 + 8), entry, 0);
-    TeamSelectFigure_SetMotion(*(void **)(arg0 + 8), entry);
+    TeamSelectFigure_SetLook(((TeamSelectBat *)arg0)->unk8, entry, 0);
+    TeamSelectFigure_SetMotion(((TeamSelectBat *)arg0)->unk8, entry);
     arg0[0x8A0] = entry[0x2C];
     if (arg0[0x8A0] == 0) {
-        *(f32 *)(arg0 + 0x8A4) = 0.0f;
+        ((TeamSelectBat *)arg0)->unk8A4 = 0.0f;
     } else {
-        *(f32 *)(arg0 + 0x8A4) = 1.0f;
+        ((TeamSelectBat *)arg0)->unk8A4 = 1.0f;
     }
-    if (*(s32 *)(arg0 + 0x14) == 0x44) {
+    if (((TeamSelectBat *)arg0)->unk14 == 0x44) {
         arg0[0x8A1] = 1;
     } else {
         arg0[0x8A1] = 0;
     }
     if (arg0[0x8A1] == 0) {
-        *(f32 *)(arg0 + 0x8A8) = 0.0f;
+        ((TeamSelectBat *)arg0)->unk8A8 = 0.0f;
     } else {
-        *(f32 *)(arg0 + 0x8A8) = 1.0f;
+        ((TeamSelectBat *)arg0)->unk8A8 = 1.0f;
     }
-    *(s32 *)(arg0 + 0xC) = 0;
+    ((TeamSelectBat *)arg0)->unkC = 0;
 }
 
 #pragma cplusplus on
 extern "C" void TeamSelectBat_FadeToTeam(u8 *arg0, s32 arg1, s32 arg2, u32 arg3) {
     u8 *base;
     u8 *entry;
-    s32 prev = *(s32 *)(arg0 + 0x14);
-    *(s32 *)(arg0 + 0x14) = arg3 == 1 ? 0x44 : arg1;
-    *(s32 *)(arg0 + 0x10) = arg2;
+    s32 prev = ((TeamSelectBat *)arg0)->unk14;
+    ((TeamSelectBat *)arg0)->unk14 = arg3 == 1 ? 0x44 : arg1;
+    ((TeamSelectBat *)arg0)->unk10 = arg2;
     if (arg2 == 0 || arg2 == 2) {
-        Node_SetAlpha(arg0 + 0x680, 0.0f);
+        Node_SetAlpha(((TeamSelectBat *)arg0)->obj680, 0.0f);
         ((VObj22FCAC *)(arg0 + 0x680))->vf10(0);
     } else {
-        BatModel_SetOpacity(arg0 + 0x20, 0.0f);
+        BatModel_SetOpacity(((TeamSelectBat *)arg0)->obj20, 0.0f);
         ((VObj22FCAC *)(arg0 + 0x20))->vf10(0);
     }
     base = (u8 *)FileData_GetAddress(FILE_PWM_team_select, 0x40000020);
     entry = 0;
-    switch (*(s32 *)(arg0 + 0x10)) {
+    switch (((TeamSelectBat *)arg0)->unk10) {
     case 0:
-        entry = (base + 0x4) + *(s32 *)(arg0 + 0x14) * 0x34;
+        entry = (base + 0x4) + ((TeamSelectBat *)arg0)->unk14 * 0x34;
         break;
     case 1:
-        entry = (base + 0x1C0C) + *(s32 *)(arg0 + 0x14) * 0x34;
+        entry = (base + 0x1C0C) + ((TeamSelectBat *)arg0)->unk14 * 0x34;
         break;
     case 2:
-        entry = (base + 0xE08) + *(s32 *)(arg0 + 0x14) * 0x34;
+        entry = (base + 0xE08) + ((TeamSelectBat *)arg0)->unk14 * 0x34;
         break;
     case 3:
-        entry = (base + 0x2A10) + *(s32 *)(arg0 + 0x14) * 0x34;
+        entry = (base + 0x2A10) + ((TeamSelectBat *)arg0)->unk14 * 0x34;
         break;
     }
-    *(s32 *)(arg0 + 0x18) = lbl_1_data_60058[*(s32 *)(entry + 0x1C)];
+    ((TeamSelectBat *)arg0)->unk18 = lbl_1_data_60058[*(s32 *)(entry + 0x1C)];
     arg0[0x8A0] = entry[0x2C];
-    TeamSelectFigure_SetLook(*(void **)(arg0 + 8), entry, 0);
-    if (prev != *(s32 *)(arg0 + 0x14)) {
-        TeamSelectFigure_FadeToMotion(*(void **)(arg0 + 8), entry, 15.0f);
-        *(s32 *)(arg0 + 0xC) = 0xF;
+    TeamSelectFigure_SetLook(((TeamSelectBat *)arg0)->unk8, entry, 0);
+    if (prev != ((TeamSelectBat *)arg0)->unk14) {
+        TeamSelectFigure_FadeToMotion(((TeamSelectBat *)arg0)->unk8, entry, 15.0f);
+        ((TeamSelectBat *)arg0)->unkC = 0xF;
     }
-    if (*(s32 *)(arg0 + 0x14) == 0x44) {
+    if (((TeamSelectBat *)arg0)->unk14 == 0x44) {
         arg0[0x8A1] = 1;
     } else {
         arg0[0x8A1] = 0;
@@ -265,92 +283,92 @@ extern "C" void TeamSelectBat_FadeToTeam(u8 *arg0, s32 arg1, s32 arg2, u32 arg3)
 extern "C" void TeamSelectBat_ShowMiiTeam(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8 *base;
     u8 *entry;
-    *(s32 *)(arg0 + 0x14) = arg1;
-    *(s32 *)(arg0 + 0x10) = arg2;
+    ((TeamSelectBat *)arg0)->unk14 = arg1;
+    ((TeamSelectBat *)arg0)->unk10 = arg2;
     if (arg2 == 0 || arg2 == 2) {
-        Node_SetAlpha(arg0 + 0x680, 0.0f);
+        Node_SetAlpha(((TeamSelectBat *)arg0)->obj680, 0.0f);
         ((VObj22FCAC *)(arg0 + 0x680))->vf10(0);
     } else {
-        BatModel_SetOpacity(arg0 + 0x20, 0.0f);
+        BatModel_SetOpacity(((TeamSelectBat *)arg0)->obj20, 0.0f);
         ((VObj22FCAC *)(arg0 + 0x20))->vf10(0);
     }
     base = (u8 *)FileData_GetAddress(FILE_PWM_team_select, 0x40000020);
     entry = 0;
-    switch (*(s32 *)(arg0 + 0x10)) {
+    switch (((TeamSelectBat *)arg0)->unk10) {
     case 0:
-        entry = (base + 0x4) + *(s32 *)(arg0 + 0x14) * 0x34;
+        entry = (base + 0x4) + ((TeamSelectBat *)arg0)->unk14 * 0x34;
         break;
     case 1:
-        entry = (base + 0x1C0C) + *(s32 *)(arg0 + 0x14) * 0x34;
+        entry = (base + 0x1C0C) + ((TeamSelectBat *)arg0)->unk14 * 0x34;
         break;
     case 2:
-        entry = (base + 0xE08) + *(s32 *)(arg0 + 0x14) * 0x34;
+        entry = (base + 0xE08) + ((TeamSelectBat *)arg0)->unk14 * 0x34;
         break;
     case 3:
-        entry = (base + 0x2A10) + *(s32 *)(arg0 + 0x14) * 0x34;
+        entry = (base + 0x2A10) + ((TeamSelectBat *)arg0)->unk14 * 0x34;
         break;
     }
-    *(s32 *)(arg0 + 0x18) = lbl_1_data_60058[*(s32 *)(entry + 0x1C)];
+    ((TeamSelectBat *)arg0)->unk18 = lbl_1_data_60058[*(s32 *)(entry + 0x1C)];
     arg0[0x8A0] = entry[0x2C];
-    TeamSelectFigure_SetMiiLook(*(void **)(arg0 + 8), entry, arg3);
-    TeamSelectFigure_SetMotion(*(void **)(arg0 + 8), entry);
+    TeamSelectFigure_SetMiiLook(((TeamSelectBat *)arg0)->unk8, entry, arg3);
+    TeamSelectFigure_SetMotion(((TeamSelectBat *)arg0)->unk8, entry);
     arg0[0x8A0] = entry[0x2C];
     if (arg0[0x8A0] == 0) {
-        *(f32 *)(arg0 + 0x8A4) = 0.0f;
+        ((TeamSelectBat *)arg0)->unk8A4 = 0.0f;
     } else {
-        *(f32 *)(arg0 + 0x8A4) = 1.0f;
+        ((TeamSelectBat *)arg0)->unk8A4 = 1.0f;
     }
-    if (*(s32 *)(arg0 + 0x14) == 0x44) {
+    if (((TeamSelectBat *)arg0)->unk14 == 0x44) {
         arg0[0x8A1] = 1;
     } else {
         arg0[0x8A1] = 0;
     }
     if (arg0[0x8A1] == 0) {
-        *(f32 *)(arg0 + 0x8A8) = 0.0f;
+        ((TeamSelectBat *)arg0)->unk8A8 = 0.0f;
     } else {
-        *(f32 *)(arg0 + 0x8A8) = 1.0f;
+        ((TeamSelectBat *)arg0)->unk8A8 = 1.0f;
     }
-    *(s32 *)(arg0 + 0xC) = 0;
+    ((TeamSelectBat *)arg0)->unkC = 0;
 }
 
 #pragma cplusplus on
 extern "C" void TeamSelectBat_FadeToMiiTeam(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8 *base;
     u8 *entry;
-    s32 prev = *(s32 *)(arg0 + 0x14);
-    *(s32 *)(arg0 + 0x10) = arg2;
-    *(s32 *)(arg0 + 0x14) = arg1;
+    s32 prev = ((TeamSelectBat *)arg0)->unk14;
+    ((TeamSelectBat *)arg0)->unk10 = arg2;
+    ((TeamSelectBat *)arg0)->unk14 = arg1;
     if (arg2 == 0 || arg2 == 2) {
-        Node_SetAlpha(arg0 + 0x680, 0.0f);
+        Node_SetAlpha(((TeamSelectBat *)arg0)->obj680, 0.0f);
         ((VObj22FCAC *)(arg0 + 0x680))->vf10(0);
     } else {
-        BatModel_SetOpacity(arg0 + 0x20, 0.0f);
+        BatModel_SetOpacity(((TeamSelectBat *)arg0)->obj20, 0.0f);
         ((VObj22FCAC *)(arg0 + 0x20))->vf10(0);
     }
     base = (u8 *)FileData_GetAddress(FILE_PWM_team_select, 0x40000020);
     entry = 0;
-    switch (*(s32 *)(arg0 + 0x10)) {
+    switch (((TeamSelectBat *)arg0)->unk10) {
     case 0:
-        entry = (base + 0x4) + *(s32 *)(arg0 + 0x14) * 0x34;
+        entry = (base + 0x4) + ((TeamSelectBat *)arg0)->unk14 * 0x34;
         break;
     case 1:
-        entry = (base + 0x1C0C) + *(s32 *)(arg0 + 0x14) * 0x34;
+        entry = (base + 0x1C0C) + ((TeamSelectBat *)arg0)->unk14 * 0x34;
         break;
     case 2:
-        entry = (base + 0xE08) + *(s32 *)(arg0 + 0x14) * 0x34;
+        entry = (base + 0xE08) + ((TeamSelectBat *)arg0)->unk14 * 0x34;
         break;
     case 3:
-        entry = (base + 0x2A10) + *(s32 *)(arg0 + 0x14) * 0x34;
+        entry = (base + 0x2A10) + ((TeamSelectBat *)arg0)->unk14 * 0x34;
         break;
     }
-    *(s32 *)(arg0 + 0x18) = lbl_1_data_60058[*(s32 *)(entry + 0x1C)];
+    ((TeamSelectBat *)arg0)->unk18 = lbl_1_data_60058[*(s32 *)(entry + 0x1C)];
     arg0[0x8A0] = entry[0x2C];
-    TeamSelectFigure_SetMiiLook(*(void **)(arg0 + 8), entry, arg3);
-    if (prev != *(s32 *)(arg0 + 0x14)) {
-        TeamSelectFigure_FadeToMotion(*(void **)(arg0 + 8), entry, 15.0f);
-        *(s32 *)(arg0 + 0xC) = 0xF;
+    TeamSelectFigure_SetMiiLook(((TeamSelectBat *)arg0)->unk8, entry, arg3);
+    if (prev != ((TeamSelectBat *)arg0)->unk14) {
+        TeamSelectFigure_FadeToMotion(((TeamSelectBat *)arg0)->unk8, entry, 15.0f);
+        ((TeamSelectBat *)arg0)->unkC = 0xF;
     }
-    if (*(s32 *)(arg0 + 0x14) == 0x44) {
+    if (((TeamSelectBat *)arg0)->unk14 == 0x44) {
         arg0[0x8A1] = 1;
     } else {
         arg0[0x8A1] = 0;
@@ -369,23 +387,23 @@ void TeamSelectBat_ApplyLook(u8 *arg0, s32 arg1, s32 arg2, u32 arg3) {
     extern s32 lbl_1_data_60058[];
     u8 *base = (u8 *)FileData_GetAddress(FILE_PWM_team_select, 0x40000020);
     u8 *entry = NULL;
-    switch (*(s32 *)(arg0 + 0x10)) {
+    switch (((TeamSelectBat *)arg0)->unk10) {
     case 0:
-        entry = (base + 0x4) + *(s32 *)(arg0 + 0x14) * 0x34;
+        entry = (base + 0x4) + ((TeamSelectBat *)arg0)->unk14 * 0x34;
         break;
     case 1:
-        entry = (base + 0x1C0C) + *(s32 *)(arg0 + 0x14) * 0x34;
+        entry = (base + 0x1C0C) + ((TeamSelectBat *)arg0)->unk14 * 0x34;
         break;
     case 2:
-        entry = (base + 0xE08) + *(s32 *)(arg0 + 0x14) * 0x34;
+        entry = (base + 0xE08) + ((TeamSelectBat *)arg0)->unk14 * 0x34;
         break;
     case 3:
-        entry = (base + 0x2A10) + *(s32 *)(arg0 + 0x14) * 0x34;
+        entry = (base + 0x2A10) + ((TeamSelectBat *)arg0)->unk14 * 0x34;
         break;
     }
-    *(s32 *)(arg0 + 0x18) = lbl_1_data_60058[*(s32 *)(entry + 0x1C)];
+    ((TeamSelectBat *)arg0)->unk18 = lbl_1_data_60058[*(s32 *)(entry + 0x1C)];
     arg0[0x8A0] = entry[0x2C];
-    TeamSelectFigure_SetLook(*(void **)(arg0 + 8), entry, 0);
+    TeamSelectFigure_SetLook(((TeamSelectBat *)arg0)->unk8, entry, 0);
 }
 
 void TeamSelectBat_WaitStart(void) {
@@ -395,64 +413,64 @@ void TeamSelectBat_PoseFigure(u8 *arg0) {
     extern s32 lbl_1_data_60058[];
     u8 *base = (u8 *)FileData_GetAddress(FILE_PWM_team_select, 0x40000020);
     u8 *entry = NULL;
-    switch (*(s32 *)(arg0 + 0x10)) {
+    switch (((TeamSelectBat *)arg0)->unk10) {
     case 0:
-        entry = (base + 0x4) + *(s32 *)(arg0 + 0x14) * 0x34;
+        entry = (base + 0x4) + ((TeamSelectBat *)arg0)->unk14 * 0x34;
         break;
     case 1:
-        entry = (base + 0x1C0C) + *(s32 *)(arg0 + 0x14) * 0x34;
+        entry = (base + 0x1C0C) + ((TeamSelectBat *)arg0)->unk14 * 0x34;
         break;
     case 2:
-        entry = (base + 0xE08) + *(s32 *)(arg0 + 0x14) * 0x34;
+        entry = (base + 0xE08) + ((TeamSelectBat *)arg0)->unk14 * 0x34;
         break;
     case 3:
-        entry = (base + 0x2A10) + *(s32 *)(arg0 + 0x14) * 0x34;
+        entry = (base + 0x2A10) + ((TeamSelectBat *)arg0)->unk14 * 0x34;
         break;
     }
-    *(s32 *)(arg0 + 0x18) = lbl_1_data_60058[*(s32 *)(entry + 0x1C)];
+    ((TeamSelectBat *)arg0)->unk18 = lbl_1_data_60058[*(s32 *)(entry + 0x1C)];
     arg0[0x8A0] = entry[0x2C];
-    TeamSelectFigure_SetLook(*(void **)(arg0 + 8), entry, 0);
-    TeamSelectFigure_SetMotion(*(void **)(arg0 + 8), entry);
-    *(s32 *)(arg0 + 4) = 2;
-    *(Data60090 *)(arg0 + 0x8AC) = ((Data60090 *)lbl_1_data_60090)[*(s32 *)(arg0 + 4)];
+    TeamSelectFigure_SetLook(((TeamSelectBat *)arg0)->unk8, entry, 0);
+    TeamSelectFigure_SetMotion(((TeamSelectBat *)arg0)->unk8, entry);
+    ((TeamSelectBat *)arg0)->unk4 = 2;
+    *(Data60090 *)((u8 *)&((TeamSelectBat *)arg0)->unk8AC) = ((Data60090 *)lbl_1_data_60090)[((TeamSelectBat *)arg0)->unk4];
 }
 
 #pragma cplusplus on
 extern "C" void TeamSelectBat_UpdateOpacity(u8 *arg0, s32 arg1);
 extern "C" void TeamSelectBat_UpdateFade(u8 *arg0) {
     s32 show = 1;
-    if (*(s32 *)(arg0 + 0xC) > 0) {
-        *(s32 *)(arg0 + 0xC) -= 1;
-        if ((f32)*(s32 *)(arg0 + 0xC) >= 3.0f) {
+    if (((TeamSelectBat *)arg0)->unkC > 0) {
+        ((TeamSelectBat *)arg0)->unkC -= 1;
+        if ((f32)((TeamSelectBat *)arg0)->unkC >= 3.0f) {
             show = 0;
         }
     }
     TeamSelectBat_UpdateOpacity(arg0, show);
     if (arg0[0x8A1] != 0) {
         if (show != 0) {
-            *(f32 *)(arg0 + 0x8A8) += 0.33333334f;
-            if (*(f32 *)(arg0 + 0x8A8) > 1.0f) {
-                *(f32 *)(arg0 + 0x8A8) = 1.0f;
+            ((TeamSelectBat *)arg0)->unk8A8 += 0.33333334f;
+            if (((TeamSelectBat *)arg0)->unk8A8 > 1.0f) {
+                ((TeamSelectBat *)arg0)->unk8A8 = 1.0f;
             }
         } else {
-            *(f32 *)(arg0 + 0x8A8) -= 0.33333334f;
-            if (*(f32 *)(arg0 + 0x8A8) < 0.0f) {
-                *(f32 *)(arg0 + 0x8A8) = 0.0f;
+            ((TeamSelectBat *)arg0)->unk8A8 -= 0.33333334f;
+            if (((TeamSelectBat *)arg0)->unk8A8 < 0.0f) {
+                ((TeamSelectBat *)arg0)->unk8A8 = 0.0f;
             }
         }
     } else {
-        *(f32 *)(arg0 + 0x8A8) -= 0.33333334f;
-        if (*(f32 *)(arg0 + 0x8A8) < 0.0f) {
-            *(f32 *)(arg0 + 0x8A8) = 0.0f;
+        ((TeamSelectBat *)arg0)->unk8A8 -= 0.33333334f;
+        if (((TeamSelectBat *)arg0)->unk8A8 < 0.0f) {
+            ((TeamSelectBat *)arg0)->unk8A8 = 0.0f;
         }
     }
-    Node_SetAlpha(arg0 + 0x790, *(f32 *)(arg0 + 0x8A8));
+    Node_SetAlpha(((TeamSelectBat *)arg0)->obj790, *(f32 *)(arg0 + 0x8A8));
     if (*(f32 *)(arg0 + 0x8A8) > 0.0f) {
         ((VObj22FCAC *)(arg0 + 0x790))->vf10(1);
     } else {
         ((VObj22FCAC *)(arg0 + 0x790))->vf10(0);
     }
-    TeamSelectFigure_UpdateMotion(*(u8 **)(arg0 + 8));
+    TeamSelectFigure_UpdateMotion(((u8 *)((TeamSelectBat *)arg0)->unk8));
 }
 #pragma cplusplus reset
 
@@ -464,34 +482,34 @@ void fn_1_22CD74(void) {
 extern "C" void TeamSelectBat_UpdateOpacity(u8 *arg0, s32 arg1) {
     if (arg0[0x8A0] != 0) {
         if (arg1 != 0) {
-            *(f32 *)(arg0 + 0x8A4) += 0.33333334f;
-            if (*(f32 *)(arg0 + 0x8A4) > 1.0f) {
-                *(f32 *)(arg0 + 0x8A4) = 1.0f;
+            ((TeamSelectBat *)arg0)->unk8A4 += 0.33333334f;
+            if (((TeamSelectBat *)arg0)->unk8A4 > 1.0f) {
+                ((TeamSelectBat *)arg0)->unk8A4 = 1.0f;
             }
         } else {
-            *(f32 *)(arg0 + 0x8A4) -= 0.33333334f;
-            if (*(f32 *)(arg0 + 0x8A4) < 0.0f) {
-                *(f32 *)(arg0 + 0x8A4) = 0.0f;
+            ((TeamSelectBat *)arg0)->unk8A4 -= 0.33333334f;
+            if (((TeamSelectBat *)arg0)->unk8A4 < 0.0f) {
+                ((TeamSelectBat *)arg0)->unk8A4 = 0.0f;
             }
         }
     } else {
-        *(f32 *)(arg0 + 0x8A4) -= 0.33333334f;
-        if (*(f32 *)(arg0 + 0x8A4) < 0.0f) {
-            *(f32 *)(arg0 + 0x8A4) = 0.0f;
+        ((TeamSelectBat *)arg0)->unk8A4 -= 0.33333334f;
+        if (((TeamSelectBat *)arg0)->unk8A4 < 0.0f) {
+            ((TeamSelectBat *)arg0)->unk8A4 = 0.0f;
         }
     }
-    if (TeamSelectFigure_HoldsBat(*(u8 **)(arg0 + 8)) != 0) {
+    if (TeamSelectFigure_HoldsBat(((u8 *)((TeamSelectBat *)arg0)->unk8)) != 0) {
         if (arg0[0x8A0] != 0 && arg1 != 0) {
-            BatModel_SetType(arg0 + 0x20, *(s32 *)(arg0 + 0x18));
+            BatModel_SetType(((TeamSelectBat *)arg0)->obj20, ((TeamSelectBat *)arg0)->unk18);
         }
-        BatModel_SetOpacity(arg0 + 0x20, *(f32 *)(arg0 + 0x8A4));
+        BatModel_SetOpacity(((TeamSelectBat *)arg0)->obj20, *(f32 *)(arg0 + 0x8A4));
         if (*(f32 *)(arg0 + 0x8A4) > 0.0f) {
             ((VObj22FCAC *)(arg0 + 0x20))->vf10(1);
         } else {
             ((VObj22FCAC *)(arg0 + 0x20))->vf10(0);
         }
     } else {
-        Node_SetAlpha(arg0 + 0x680, *(f32 *)(arg0 + 0x8A4));
+        Node_SetAlpha(((TeamSelectBat *)arg0)->obj680, *(f32 *)(arg0 + 0x8A4));
         if (*(f32 *)(arg0 + 0x8A4) > 0.0f) {
             ((VObj22FCAC *)(arg0 + 0x680))->vf10(1);
         } else {

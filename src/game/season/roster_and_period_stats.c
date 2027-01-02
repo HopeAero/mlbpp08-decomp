@@ -703,8 +703,19 @@ extern "C" s32 Roster_PickFreeNumber(s32 x) {
     return r;
 }
 
+typedef struct FreeNumberList {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ u8 obj10[0x4];
+    /* 0014 */ void *unk14;
+    /* 0018 */ void *unk18;
+    /* 001C */ u8 pad1C[0x7D0];
+    /* 07EC */ void *unk7EC;
+} FreeNumberList;
 extern "C" void *FreeNumberList_Create(void *arg0) {
-    *(void **)((u8 *)arg0 + 0x7EC) = ((u8 *)lbl_1_data_154EE0);
+    ((FreeNumberList *)arg0)->unk7EC = ((u8 *)lbl_1_data_154EE0);
     FreeNumberList_Init(arg0);
     return arg0;
 }
@@ -934,7 +945,7 @@ void *FreeNumberList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    FreeNumberChunk_Create((char *)arg0 + 0x10);
+    FreeNumberChunk_Create(((FreeNumberList *)arg0)->obj10);
     return arg0;
 }
 
@@ -944,9 +955,9 @@ void *FreeNumberList_Release(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_154EEC);
         FreeNumberList_FreeAll(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        FreeNumberChunk_Destroy((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((FreeNumberList *)arg0)->unk18) + 4) = 0;
+        *(int *)((u8 *)&((FreeNumberList *)arg0)->unk18) = 0;
+        FreeNumberChunk_Destroy(((FreeNumberList *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -983,17 +994,17 @@ struct VObj08 {
 };
 extern "C" int FreeNumberList_FreeAll(void *arg0) {
     VObj08 *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(VObj08 **)((char *)arg0 + 0x14);
+    *(s32 *)(((char *)((FreeNumberList *)arg0)->unk18) + 4) = 0;
+    *(s32 *)((u8 *)&((FreeNumberList *)arg0)->unk18) = 0;
+    p = ((VObj08 *)((FreeNumberList *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((FreeNumberList *)arg0)->unk18 = ((FreeNumberList *)arg0)->obj10;
+    ((FreeNumberList *)arg0)->unk14 = ((FreeNumberList *)arg0)->obj10;
+    ((FreeNumberList *)arg0)->unk4 = 0;
+    ((FreeNumberList *)arg0)->unk8 = 1;
+    ((FreeNumberList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -1007,12 +1018,12 @@ int FreeNumberList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)node + 8) = ((FreeNumberList *)arg0)->unk18;
+    *(void **)((char *)node + 4) = ((FreeNumberList *)arg0)->obj10;
+    *(void **)((char *)((FreeNumberList *)arg0)->unk18 + 4) = node;
+    ((FreeNumberList *)arg0)->unk18 = node;
+    ((FreeNumberList *)arg0)->unk8 += 1;
+    ((FreeNumberList *)arg0)->unkC = 0;
     return 1;
 }
 
@@ -2455,8 +2466,19 @@ int TitleRankIter_Equal(void *arg0, void *arg1) {
     return result;
 }
 
+typedef struct TitleRankList {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s32 unk8;
+    /* 000C */ s32 unkC;
+    /* 0010 */ u8 obj10[0x4];
+    /* 0014 */ void *unk14;
+    /* 0018 */ void *unk18;
+    /* 001C */ u8 pad1C[0x300];
+    /* 031C */ u32 unk31C;
+} TitleRankList;
 void *TitleRankList_Create(void *arg0) {
-    M2C_FIELD(arg0, u32 *, 0x31C) = (u32)((u8 *)lbl_1_data_154F14);
+    ((TitleRankList *)arg0)->unk31C = (u32)((u8 *)lbl_1_data_154F14);
     TitleRankList_Init(arg0);
     return arg0;
 }
@@ -2516,7 +2538,7 @@ void *TitleRankList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    TitleRankChunk_Create((char *)arg0 + 0x10);
+    TitleRankChunk_Create(((TitleRankList *)arg0)->obj10);
     return arg0;
 }
 
@@ -2526,9 +2548,9 @@ void *TitleRankList_Release(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_154F20);
         TitleRankList_FreeAll(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        TitleRankChunk_Destroy((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((TitleRankList *)arg0)->unk18) + 4) = 0;
+        *(int *)((u8 *)&((TitleRankList *)arg0)->unk18) = 0;
+        TitleRankChunk_Destroy(((TitleRankList *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -2537,10 +2559,10 @@ void *TitleRankList_Release(void *arg0, int arg1) {
 void RankEntry_Copy(void *, const void *);
 int TitleRankList_AddBlock(void *);
 int TitleRankList_Append(void *arg0, int arg1) {
-    RankEntry_Copy((char *)*(void **)((char *)arg0 + 0x18) + *(s32 *)((char *)arg0 + 0xc) * 12 + 12, (const void *)arg1);
-    *(s32 *)((char *)arg0 + 4) += 1;
-    *(s32 *)((char *)arg0 + 0xc) += 1;
-    if (*(s32 *)((char *)arg0 + 0xc) >= 0x40) {
+    RankEntry_Copy((char *)((TitleRankList *)arg0)->unk18 + ((TitleRankList *)arg0)->unkC * 12 + 12, (const void *)arg1);
+    ((TitleRankList *)arg0)->unk4 += 1;
+    ((TitleRankList *)arg0)->unkC += 1;
+    if (((TitleRankList *)arg0)->unkC >= 0x40) {
         TitleRankList_AddBlock(arg0);
     }
     return 1;
@@ -2549,7 +2571,7 @@ int TitleRankList_Append(void *arg0, int arg1) {
 void *TitleRankList_GetSlot(void *arg0, void *arg1) {
     u32 count = (u32)arg1 >> 6;
     u32 index = (u32)arg1 & 0x3F;
-    void *node = (char *)arg0 + 0x10;
+    void *node = ((TitleRankList *)arg0)->obj10;
     u32 i;
     for (i = 0; i < count; i++) {
         node = *(void **)((char *)node + 4);
@@ -2564,17 +2586,17 @@ int TitleRankList_GetCount(int* arg0) {
 #pragma cplusplus on
 extern "C" int TitleRankList_FreeAll(void *arg0) {
     L62E_VObj *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(L62E_VObj **)((char *)arg0 + 0x14);
+    *(s32 *)(((char *)((TitleRankList *)arg0)->unk18) + 4) = 0;
+    *(s32 *)((u8 *)&((TitleRankList *)arg0)->unk18) = 0;
+    p = ((L62E_VObj *)((TitleRankList *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    *(void **)((char *)arg0 + 0x18) = (char *)arg0 + 0x10;
-    *(void **)((char *)arg0 + 0x14) = (char *)arg0 + 0x10;
-    *(s32 *)((char *)arg0 + 4) = 0;
-    *(s32 *)((char *)arg0 + 8) = 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    ((TitleRankList *)arg0)->unk18 = ((TitleRankList *)arg0)->obj10;
+    ((TitleRankList *)arg0)->unk14 = ((TitleRankList *)arg0)->obj10;
+    ((TitleRankList *)arg0)->unk4 = 0;
+    ((TitleRankList *)arg0)->unk8 = 1;
+    ((TitleRankList *)arg0)->unkC = 0;
     return 1;
 }
 #pragma cplusplus reset
@@ -2587,12 +2609,12 @@ int TitleRankList_AddBlock(void *arg0) {
     if (node == 0) {
         return 0;
     }
-    *(void **)((char *)node + 8) = *(void **)((char *)arg0 + 0x18);
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
-    *(void **)((char *)*(void **)((char *)arg0 + 0x18) + 4) = node;
-    *(void **)((char *)arg0 + 0x18) = node;
-    *(s32 *)((char *)arg0 + 8) += 1;
-    *(s32 *)((char *)arg0 + 0xc) = 0;
+    *(void **)((char *)node + 8) = ((TitleRankList *)arg0)->unk18;
+    *(void **)((char *)node + 4) = ((TitleRankList *)arg0)->obj10;
+    *(void **)((char *)((TitleRankList *)arg0)->unk18 + 4) = node;
+    ((TitleRankList *)arg0)->unk18 = node;
+    ((TitleRankList *)arg0)->unk8 += 1;
+    ((TitleRankList *)arg0)->unkC = 0;
     return 1;
 }
 
@@ -2823,16 +2845,28 @@ extern "C" void SeasonMode_GetRosterSlot(Unk610F98Cls *self, void *arg1) {
 }
 #pragma cplusplus reset
 
+typedef struct PlayerTables {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ u8 *unk4;
+    /* 0008 */ u64 *unk8;
+    /* 000C */ void *unkC;
+    /* 0010 */ s32 unk10;
+    /* 0014 */ s32 unk14;
+    /* 0018 */ u8 pad18[0x4];
+    /* 001C */ u16 unk1C;
+    /* 001E */ u8 pad1E[0x2];
+    /* 0020 */ u8 obj20[0x4];
+} PlayerTables;
 /* Prepares the part that copies the players of the game into a new season. */
 void *PlayerTables_Create(void *arg0) {
     *(void **)arg0 = ((u8 *)lbl_1_data_154F94);
-    NumberMap_Create((char *)arg0 + 0x20);
+    NumberMap_Create(((PlayerTables *)arg0)->obj20);
     return arg0;
 }
 
 void *PlayerTables_Destroy(void *arg0, s32 arg1) {
     if (arg0 != NULL) {
-        NumberMap_Destroy((char *)arg0 + 0x20, -1);
+        NumberMap_Destroy(((PlayerTables *)arg0)->obj20, -1);
         if (arg1 > 0) {
             Memory_Delete(arg0);
         }
@@ -2867,7 +2901,7 @@ void PlayerTables_CopyRoster(void *arg0, void *arg1, void *arg2, s32 arg3) {
     for (i = 0; i < arg3; i++) {
         int id = ((int (*)(void *))Roster_GetSlotPlayerId)(arg1);
         if ((u16)id != 0) {
-            id += *(u16 *)((u8 *)arg0 + 0x1C);
+            id += ((PlayerTables *)arg0)->unk1C;
             Roster_SetSlotPlayerId((u16 *)arg1, id - 1);
         }
         arg1 = (u8 *)arg1 + 8;
@@ -2887,21 +2921,21 @@ void PlayerTables_CopyAllRosters(void *arg0) {
     s32 i;
     s32 j;
     s32 n;
-    for (i = 0, off = 0; i < *(s32 *)((u8 *)arg0 + 0x14); i++) {
-        PackedPlayer_ClearSeasonFigures(*(u8 **)((u8 *)arg0 + 4) + off);
+    for (i = 0, off = 0; i < ((PlayerTables *)arg0)->unk14; i++) {
+        PackedPlayer_ClearSeasonFigures(((PlayerTables *)arg0)->unk4 + off);
         off += 0xB0;
     }
     off = 0;
     for (j = 0; j < 0x1E; j++) {
-        n = j * *(s32 *)((u8 *)arg0 + 0x10);
-        base = *(u64 **)((u8 *)arg0 + 8);
+        n = j * ((PlayerTables *)arg0)->unk10;
+        base = ((PlayerTables *)arg0)->unk8;
         PlayerTables_CopyRoster(arg0, base + n, lbl_1_bss_13434 + off, 0x28);
-        memset(base + (n + 0x28), 0, (*(s32 *)((u8 *)arg0 + 0x10) - 0x28) * 8);
+        memset(base + (n + 0x28), 0, (((PlayerTables *)arg0)->unk10 - 0x28) * 8);
         off += 0x28;
     }
     Roster_SetFreeAgentTable((void *)((u32)lbl_1_bss_1343C), 0xC8);
-    PlayerTables_CopyRoster(arg0, *(void **)((u8 *)arg0 + 0xC), lbl_1_bss_1343C, Roster_CountPlayers(0x20));
-    Roster_SetFreeAgentTable((void *)(*(u32 *)((u8 *)arg0 + 0xC)), 0x1F4);
+    PlayerTables_CopyRoster(arg0, ((PlayerTables *)arg0)->unkC, lbl_1_bss_1343C, Roster_CountPlayers(0x20));
+    Roster_SetFreeAgentTable((void *)(*(u32 *)((u8 *)&((PlayerTables *)arg0)->unkC)), 0x1F4);
 }
 #pragma inline_depth(smart)
 #pragma use_lmw_stmw reset
@@ -2916,8 +2950,8 @@ extern "C" void PlayerTables_CopyPlayers(VObj624D54 *self) {
         u16 id = i + 1;
         PlayerTable_GetById(id);
         if (PackedPlayer_IsUsed()) {
-            memcpy(*(u8 **)((u8 *)self + 4) + off, PlayerTable_GetById(id), 0xB0);
-            PackedPlayer_SetId((u16 *)(*(u8 **)((u8 *)self + 4) + off), i + *(u16 *)((u8 *)self + 0x1C));
+            memcpy(((PlayerTables *)self)->unk4 + off, PlayerTable_GetById(id), 0xB0);
+            PackedPlayer_SetId((u16 *)(((PlayerTables *)self)->unk4 + off), i + ((PlayerTables *)self)->unk1C);
         }
         off += 0xB0;
     }
@@ -2927,7 +2961,7 @@ extern "C" void PlayerTables_CopyPlayers(VObj624D54 *self) {
 extern void Condition_BuildTable(s32);
 /* Looks for the free numbers of player of the season and prepares the conditions. */
 void PlayerTables_FindFreeIds(void *arg0) {
-    Roster_FindFreeIds(Roster_GetManager(), *(u8 **)((u8 *)arg0 + 4), *(u32 *)((u8 *)arg0 + 0x14));
+    Roster_FindFreeIds(Roster_GetManager(), ((PlayerTables *)arg0)->unk4, ((u32)((PlayerTables *)arg0)->unk14));
     Condition_BuildTable(0x580);
 }
 
@@ -2938,17 +2972,21 @@ void PlayerTables_NoteExisting(char *owner) {
     s32 index;
     u16 entryId;
     u8 iterator[4];
-    if (NumberMap_IsEmpty(owner + 0x20) == 0) {
-        NumberMap_Clear(owner + 0x20);
+    if (NumberMap_IsEmpty(((PlayerTables *)owner)->obj20) == 0) {
+        NumberMap_Clear(((PlayerTables *)owner)->obj20);
     }
     for (index = 0; index < gSeasonPlayerCount; index++) {
         entryId = index + gSeasonFirstPlayerId;
         PlayerTable_GetById(entryId);
         if (PackedPlayer_IsUsed() != 0) {
-            NumberMap_Insert(iterator, owner + 0x20, &entryId, &entryId);
+            NumberMap_Insert(iterator, ((PlayerTables *)owner)->obj20, &entryId, &entryId);
         }
     }
 }
+typedef struct Roster {
+    /* 0000 */ u8 pad0[0x20];
+    /* 0020 */ u8 obj20[0x4];
+} Roster;
 extern void *TeamIdList_Destroy(void *, int);
 extern void TeamIdListIter_Next(void *);
 extern s32 TeamIdListIter_AreDifferent(void *, void *);
@@ -2984,13 +3022,13 @@ void Roster_DeleteLostPlayers(char *arg0) {
         n = Roster_CountPlayers(a);
         for (j = 0; j < n; j++) {
             id = fn_1_107A00(a, j, 0x2C);
-            NumberMap_Erase(arg0 + 0x20, &id);
+            NumberMap_Erase(((Roster *)arg0)->obj20, &id);
         }
     }
-    for (NumberMap_Begin((s32 *)found, arg0 + 0x20); NumberMap_End(last, arg0 + 0x20), NumberMap_AreDifferent(found, last); NumberMapIter_Next((s32 *)found)) {
+    for (NumberMap_Begin((s32 *)found, ((Roster *)arg0)->obj20); NumberMap_End(last, ((Roster *)arg0)->obj20), NumberMap_AreDifferent(found, last); NumberMapIter_Next((s32 *)found)) {
         Roster_DeletePlayer(Roster_GetManager(), *NumberMapIter_GetNode(found));
     }
-    NumberMap_Clear(arg0 + 0x20);
+    NumberMap_Clear(((Roster *)arg0)->obj20);
     TeamIdList_Destroy(buf, -1);
 }
 #pragma opt_loop_invariants reset
@@ -3008,7 +3046,7 @@ void PlayerTables_CopyClubRosters(void *arg0) {
         if (!Season_IsArrangePlace(i)) {
             n = i * 0x2C;
             off = (Season_GetClubId(i) - 1) * 0x28;
-            base = *(u64 **)((u8 *)arg0 + 8);
+            base = ((PlayerTables *)arg0)->unk8;
             PlayerTables_CopyRoster(arg0, base + n, lbl_1_bss_13434 + off, 0x28);
             memset(base + (n + 0x28), 0, 0x20);
         }
@@ -3024,9 +3062,9 @@ int NumberMap_IsEmpty(void) {
 void *TodayParkPicture_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_1550E0);
-    *(s32 *)((u8 *)arg0 + 0xDC) = 0;
-    *(s32 *)((u8 *)arg0 + 0xE0) = 0x1E;
-    *(s32 *)((u8 *)arg0 + 0xE4) = 2;
+    *(s32 *)((u8 *)&((TodayParkPicture *)arg0)->empty) = 0;
+    ((TodayParkPicture *)arg0)->unkE0 = 0x1E;
+    ((TodayParkPicture *)arg0)->unkE4 = 2;
     return arg0;
 }
 
@@ -3034,13 +3072,13 @@ void *TodayParkPicture_Create(void *arg0) {
 /* Puts away the picture of a stadium. */
 extern "C" void *TodayParkPicture_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
-        VObj611718 *obj = *(VObj611718 **)((u8 *)arg0 + 0xDC);
+        VObj611718 *obj = ((VObj611718 *)((TodayParkPicture *)arg0)->empty);
         *(void **)arg0 = ((u8 *)lbl_1_data_1550E0);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(void **)((u8 *)arg0 + 0xDC) = 0;
+            ((TodayParkPicture *)arg0)->empty = 0;
         }
         Pane_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
@@ -3328,17 +3366,29 @@ public:
     char pad0[0x58];
     Pmf614804 pmf;
 };
+typedef struct BracketLines {
+    /* 0000 */ void *unk0;
+    /* 0004 */ u8 pad4[0x34];
+    /* 0038 */ void *unk38;
+    /* 003C */ s32 unk3C;
+    /* 0040 */ s32 unk40;
+    /* 0044 */ s32 unk44;
+    /* 0048 */ s32 unk48;
+    /* 004C */ s32 unk4C;
+    /* 0050 */ s32 unk50;
+    /* 0054 */ s32 unk54;
+} BracketLines;
 extern "C" void *BracketLines_Create(void *arg0) {
     UpdateTask_Create(arg0);
-    M2C_FIELD(arg0, void **, 0) = ((u8 *)lbl_1_data_155120);
+    ((BracketLines *)arg0)->unk0 = ((u8 *)lbl_1_data_155120);
     M2C_FIELD(arg0, s32 *, 0x38) = 0;
-    M2C_FIELD(arg0, s32 *, 0x3C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x40) = 0;
-    M2C_FIELD(arg0, s32 *, 0x44) = 0;
-    M2C_FIELD(arg0, s32 *, 0x48) = 0;
-    M2C_FIELD(arg0, s32 *, 0x4C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x50) = 0;
-    M2C_FIELD(arg0, s32 *, 0x54) = 0;
+    ((BracketLines *)arg0)->unk3C = 0;
+    ((BracketLines *)arg0)->unk40 = 0;
+    ((BracketLines *)arg0)->unk44 = 0;
+    ((BracketLines *)arg0)->unk48 = 0;
+    ((BracketLines *)arg0)->unk4C = 0;
+    ((BracketLines *)arg0)->unk50 = 0;
+    ((BracketLines *)arg0)->unk54 = 0;
     return arg0;
 }
 #pragma cplusplus reset
@@ -3378,7 +3428,7 @@ void BracketLines_Build(u8 *arg0, void *arg1) {
     u32 i;
     for (i = 0; i < 8; i++) {
         void *o = BracketLine_New(arg1);
-        *(void **)(p + 0x38) = o;
+        ((BracketLines *)p)->unk38 = o;
         Pane_SetRoot(o, 0);
         BracketLine_SetSide(o, i >> 1, i & 1);
         p += 4;
@@ -3438,7 +3488,7 @@ s32 BracketLines_FindTeam(u8 *arg0, void *arg1) {
     u8 *p = arg0;
     s32 i;
     for (i = 0; i < 8; i++) {
-        if (BracketLine_IsTeam(*(void **)(p + 0x38), (s32)arg1) != 0) {
+        if (BracketLine_IsTeam(((BracketLines *)p)->unk38, (s32)arg1) != 0) {
             return i;
         }
         p += 4;
@@ -3589,6 +3639,16 @@ extern "C" void *BracketLine_New(void *arg0) {
 #pragma cplusplus reset
 #pragma scheduling on
 
+typedef struct BracketLine {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ void *unkDC;
+    /* 00E0 */ void *unkE0;
+    /* 00E4 */ void *unkE4;
+    /* 00E8 */ s32 unkE8;
+    /* 00EC */ s32 unkEC;
+    /* 00F0 */ s32 unkF0;
+    /* 00F4 */ s32 unkF4;
+} BracketLine;
 #pragma cplusplus on
 #pragma scheduling reset
 extern "C" void BracketLine_Build(u8 *arg0) {
@@ -3596,7 +3656,7 @@ extern "C" void BracketLine_Build(u8 *arg0) {
     s32 i;
     for (i = 0; i < 3; i++) {
         VObj625740 *o = (VObj625740 *)BracketSegment_New(arg0);
-        *(VObj625740 **)(p + 0xDC) = o;
+        *(VObj625740 **)((u8 *)&((BracketLine *)p)->unkDC) = o;
         Pane_SetRoot(o, 0);
         o->vf10(0);
         p += 4;
@@ -3624,19 +3684,19 @@ extern "C" void BracketLine_SetVisible(void *arg0, s32 arg1) {
 /* Gives a path of the bracket its series and side, and the team it belongs to. */
 void BracketLine_SetSide(void *arg0, s32 arg1, s32 arg2) {
     s32 v;
-    BracketSegment_PlaceFirst(*(void **)((u8 *)arg0 + 0xDC));
-    BracketSegment_Place(*(void **)((u8 *)arg0 + 0xE0), arg1, arg2);
+    BracketSegment_PlaceFirst(((BracketLine *)arg0)->unkDC);
+    BracketSegment_Place(((BracketLine *)arg0)->unkE0, arg1, arg2);
     if (arg1 == 0 || arg1 == 2) {
         v = 1;
     } else {
         v = 0;
     }
     if ((u32)arg1 <= 1) {
-        BracketSegment_Place(*(void **)((u8 *)arg0 + 0xE4), 4, v);
+        BracketSegment_Place(((BracketLine *)arg0)->unkE4, 4, v);
     } else {
-        BracketSegment_Place(*(void **)((u8 *)arg0 + 0xE4), 5, v);
+        BracketSegment_Place(((BracketLine *)arg0)->unkE4, 5, v);
     }
-    *(s32 *)((u8 *)arg0 + 0xF4) = Postseason_GetSeriesTeam((void *)arg1, arg2);
+    ((BracketLine *)arg0)->unkF4 = Postseason_GetSeriesTeam((void *)arg1, arg2);
 }
 #pragma cplusplus reset
 #pragma scheduling on
@@ -3648,7 +3708,7 @@ extern "C" void BracketLine_SetLit(void *arg0, s32 arg1) {
     u8 *p = (u8 *)arg0;
     s32 i;
     for (i = 0; i < 3; i++, p += 4) {
-        fn_1_5CA524(*(void **)(p + 0xDC), (void *)arg1);
+        fn_1_5CA524(((BracketLine *)p)->unkDC, (void *)arg1);
     }
 }
 #pragma dont_inline reset
@@ -3659,8 +3719,8 @@ extern "C" void BracketLine_SetLit(void *arg0, s32 arg1) {
 #pragma dont_inline on
 #pragma scheduling reset
 extern "C" void BracketLine_SetStretches(void *arg0, s32 arg1, s32 arg2) {
-    *(s32 *)((u8 *)arg0 + 0xEC) = arg1;
-    *(s32 *)((u8 *)arg0 + 0xF0) = arg2;
+    ((BracketLine *)arg0)->unkEC = arg1;
+    ((BracketLine *)arg0)->unkF0 = arg2;
 }
 #pragma dont_inline reset
 #pragma cplusplus reset
@@ -3669,12 +3729,12 @@ extern "C" void BracketLine_SetStretches(void *arg0, s32 arg1, s32 arg2) {
 #pragma scheduling reset
 
 void BracketLine_SetLastStretch(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0xF0) = arg1;
+    ((BracketLine *)arg0)->unkF0 = arg1;
 }
 
 /* Tells whether a path of the bracket belongs to a team. */
 s32 BracketLine_IsTeam(void *arg0, s32 arg1) {
-    return *(s32 *)((u8 *)arg0 + 0xF4) == arg1;
+    return ((BracketLine *)arg0)->unkF4 == arg1;
 }
 
 #pragma scheduling reset
@@ -3682,19 +3742,19 @@ s32 BracketLine_IsTeam(void *arg0, s32 arg1) {
 /* Shows the stretches of a path at once, or begins to draw them one after another. */
 void BracketLine_Start(void *arg0, s32 arg1) {
     u8 *self = (u8 *)arg0;
-    s32 i = *(s32 *)(self + 0xEC);
-    *(s32 *)(self + 0xE8) = i;
+    s32 i = ((BracketLine *)self)->unkEC;
+    ((BracketLine *)self)->unkE8 = i;
     if (arg1 != 0) {
-        for (; i <= *(s32 *)(self + 0xF0); i++) {
+        for (; i <= ((BracketLine *)self)->unkF0; i++) {
             ((struct VObj625740 *)*(void **)(self + i * 4 + 0xDC))->vf10(1);
             BracketSegment_StartDraw(*(void **)(self + i * 4 + 0xDC), 1);
         }
     } else {
-        for (; i <= *(s32 *)(self + 0xF0); i++) {
+        for (; i <= ((BracketLine *)self)->unkF0; i++) {
             ((struct VObj625740 *)*(void **)(self + i * 4 + 0xDC))->vf10(0);
         }
-        BracketSegment_StartDraw(*(void **)(self + *(s32 *)(self + 0xE8) * 4 + 0xDC), 0);
-        ((struct VObj625740 *)*(void **)(self + *(s32 *)(self + 0xE8) * 4 + 0xDC))->vf10(1);
+        BracketSegment_StartDraw(*(void **)(self + ((BracketLine *)self)->unkE8 * 4 + 0xDC), 0);
+        ((struct VObj625740 *)*(void **)(self + ((BracketLine *)self)->unkE8 * 4 + 0xDC))->vf10(1);
     }
 }
 
@@ -3704,17 +3764,17 @@ void BracketLine_Start(void *arg0, s32 arg1) {
 #pragma cplusplus on
 /* One frame of the drawing of a path; tells whether it goes on. */
 extern "C" s32 BracketLine_Update(u8 *arg0) {
-    s32 *idx = (s32 *)(arg0 + 0xE8);
-    if (*(s32 *)(arg0 + 0xE8) >= *(s32 *)(arg0 + 0xF0) + 1) {
+    s32 *idx = (s32 *)((u8 *)&((BracketLine *)arg0)->unkE8);
+    if (((BracketLine *)arg0)->unkE8 >= ((BracketLine *)arg0)->unkF0 + 1) {
         return 0;
     }
-    if (BracketSegment_Update(*(void **)(arg0 + 0xDC + *(s32 *)(arg0 + 0xE8) * 4)) == 0) {
+    if (BracketSegment_Update(*(void **)(arg0 + 0xDC + ((BracketLine *)arg0)->unkE8 * 4)) == 0) {
         *idx = *idx + 1;
-        if (*(s32 *)(arg0 + 0xE8) >= *(s32 *)(arg0 + 0xF0) + 1) {
+        if (((BracketLine *)arg0)->unkE8 >= ((BracketLine *)arg0)->unkF0 + 1) {
             return 0;
         }
-        BracketSegment_StartDraw(*(void **)(arg0 + 0xDC + *(s32 *)(arg0 + 0xE8) * 4), 0);
-        (*(VObj625740 **)(arg0 + 0xDC + *(s32 *)(arg0 + 0xE8) * 4))->vf10(1);
+        BracketSegment_StartDraw(*(void **)(arg0 + 0xDC + ((BracketLine *)arg0)->unkE8 * 4), 0);
+        (*(VObj625740 **)(arg0 + 0xDC + ((BracketLine *)arg0)->unkE8 * 4))->vf10(1);
     }
     return 1;
 }

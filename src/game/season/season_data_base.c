@@ -50,10 +50,12 @@ typedef struct ImportPlaceList {
     /* 04 */ s32 unk4;
     /* 08 */ s32 unk8;
     /* 0C */ s32 unkC;
-    u8 pad10[0x4];
+    /* 0010 */ u8 obj10[0x4];
     /* 14 */ void *unk14;
     /* 18 */ void *unk18;
     u8 pad1C[0x70];
+    /* 008C */ u8 pad8C[0x10];
+    /* 009C */ u32 unk9C;
 } ImportPlaceList;
 
 /* Import Rotation Tree: 0x18 bytes. */
@@ -621,15 +623,21 @@ struct It2_638704 {
 typedef struct { s32 a, b, c; } Words3_63AB;
 extern s32 lbl_1_data_156468[3];
 
+typedef struct SeasonDataBase {
+    /* 0000 */ u8 pad0[0x44];
+    /* 0044 */ void *unk44;
+    /* 0048 */ void *unk48;
+    /* 004C */ s32 unk4C;
+} SeasonDataBase;
 #pragma dont_inline on
 #pragma pool_data off
 void *SeasonDataBase_Create(u8 *arg0) {
     UpdateTask_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_1565F8);
     *(Words3_63AB *)(arg0 + 0x38) = (*(Words3_63AB *)lbl_1_data_156468);
-    *(s32 *)(arg0 + 0x44) = 0;
-    *(s32 *)(arg0 + 0x48) = 0;
-    *(s32 *)(arg0 + 0x4C) = 0;
+    *(s32 *)((u8 *)&((SeasonDataBase *)arg0)->unk44) = 0;
+    *(s32 *)((u8 *)&((SeasonDataBase *)arg0)->unk48) = 0;
+    ((SeasonDataBase *)arg0)->unk4C = 0;
     return arg0;
 }
 #pragma pool_data reset
@@ -661,12 +669,12 @@ extern "C" void SeasonDataBase_Release(u8 *arg0) {
     Roster_GetManager();
     Roster_ResetFreeIds();
     Condition_ClearAll();
-    obj = *(L63AC_VObj **)(arg0 + 0x44);
+    obj = ((L63AC_VObj *)((SeasonDataBase *)arg0)->unk44);
     if (obj != 0) {
         if (obj != 0) {
             obj->vf18(1);
         }
-        *(L63AC_VObj **)(arg0 + 0x44) = 0;
+        *(L63AC_VObj **)((u8 *)&((SeasonDataBase *)arg0)->unk44) = 0;
     }
     UpdateTask_End_4B1C(arg0);
 }
@@ -678,13 +686,13 @@ extern void *SeasonFileLoader_New(void);
 extern void SeasonFileLoader_Load(void);
 extern s32 SeasonFileLoader_IsLoading(void *);
 void SeasonDataBase_StepLoadFiles(u8 *arg0) {
-    *(void **)(arg0 + 0x48) = SeasonFileLoader_New();
+    ((SeasonDataBase *)arg0)->unk48 = SeasonFileLoader_New();
     SeasonFileLoader_Load();
     *(Unk3DD330 *)(arg0 + 0x38) = *(Unk3DD330 *)lbl_1_data_156474;
 }
 
 void SeasonDataBase_StepWaitFiles(u8 *arg0) {
-    if (SeasonFileLoader_IsLoading(*(void **)(arg0 + 0x48)) == 0) {
+    if (SeasonFileLoader_IsLoading(((SeasonDataBase *)arg0)->unk48) == 0) {
         *(Unk3DD330 *)(arg0 + 0x38) = *(Unk3DD330 *)lbl_1_data_156480;
     }
 }
@@ -978,12 +986,12 @@ extern "C" void SeasonDataBase_AfterLoad(L63AD_Obj *arg0) {
 #pragma cplusplus on
 extern "C" void SeasonDataBase_FreeFileLoader(void *p) {
     u8 *arg0 = (u8 *)p;
-    if (*(void **)(arg0 + 0x48) != 0) {
-        SeasonFileLoader_Unload(*(void **)(arg0 + 0x48));
+    if (((SeasonDataBase *)arg0)->unk48 != 0) {
+        SeasonFileLoader_Unload(((SeasonDataBase *)arg0)->unk48);
     }
-    if (*(void **)(arg0 + 0x48) != 0) {
-        Task_Kill(*(void **)(arg0 + 0x48));
-        *(void **)(arg0 + 0x48) = 0;
+    if (((SeasonDataBase *)arg0)->unk48 != 0) {
+        Task_Kill(((SeasonDataBase *)arg0)->unk48);
+        ((SeasonDataBase *)arg0)->unk48 = 0;
     }
 }
 #pragma cplusplus reset
@@ -1016,11 +1024,11 @@ void fn_1_63B6A4(void *arg0) {
 }
 
 u32 SeasonDataBase_IsLoaded(u8 *arg0) {
-    return (*(u32 *)(arg0 + 0x4C) >> 1) & 1;
+    return (((u32)((SeasonDataBase *)arg0)->unk4C) >> 1) & 1;
 }
 
 s32 SeasonDataBase_IsReady(void *p) {
-    return *(s32 *)((u8 *)p + 0x4c) == 0xe;
+    return ((SeasonDataBase *)p)->unk4C == 0xe;
 }
 
 /* the total of a list of sizes. FAKEMATCH: the original pool has a 0.0f here that no instruction reads (the printing of
@@ -1145,19 +1153,27 @@ void *fn_1_63BAEC(char *arg0) {
 
 void *ClubSet_Create(void *);
 void *ImportPlaceList_Destroy(register void *arg0, register int arg1);
+typedef struct ArrangeImport {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ u8 obj4[0x10];
+    /* 0014 */ u8 obj14[0xA0];
+    /* 00B4 */ u8 objB4[0xA0];
+    /* 0154 */ u8 obj154[0xA0];
+    /* 01F4 */ u8 *unk1F4;
+} ArrangeImport;
 extern void* gArrangeImport[];
 void *ArrangeImport_Create(void *arg0) {
     *(u32 *)arg0 = (u32)((u8 *)lbl_1_data_156920);
-    ClubSet_Create((char *)arg0 + 4);
-    ImportPlaceList_Create((char *)arg0 + 0x14);
-    ImportPlaceList_Create((char *)arg0 + 0xB4);
-    IdList_Create((char *)arg0 + 0x154);
-    *(u32 *)((char *)arg0 + 0x1F4) = 0;
+    ClubSet_Create(((ArrangeImport *)arg0)->obj4);
+    ImportPlaceList_Create(((ArrangeImport *)arg0)->obj14);
+    ImportPlaceList_Create(((ArrangeImport *)arg0)->objB4);
+    IdList_Create(((ArrangeImport *)arg0)->obj154);
+    *(u32 *)((u8 *)&((ArrangeImport *)arg0)->unk1F4) = 0;
     return arg0;
 }
 
 void *ImportPlaceList_Create(void *arg0) {
-    *(u32 *)((char *)arg0 + 0x9C) = (u32)((u8 *)lbl_1_data_156930);
+    ((ImportPlaceList *)arg0)->unk9C = (u32)((u8 *)lbl_1_data_156930);
     ImportPlaceList_Init(arg0);
     return arg0;
 }
@@ -1175,10 +1191,10 @@ void *ImportPlaceList_Destroy(register void *arg0, register int arg1) {
 
 void *ArrangeImport_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        IdList_Destroy((char *)arg0 + 0x154, -1);
-        ImportPlaceList_Destroy((char *)arg0 + 0xB4, -1);
-        ImportPlaceList_Destroy((char *)arg0 + 0x14, -1);
-        ClubSet_Destroy((char *)arg0 + 4, -1);
+        IdList_Destroy(((ArrangeImport *)arg0)->obj154, -1);
+        ImportPlaceList_Destroy(((ArrangeImport *)arg0)->objB4, -1);
+        ImportPlaceList_Destroy(((ArrangeImport *)arg0)->obj14, -1);
+        ClubSet_Destroy(((ArrangeImport *)arg0)->obj4, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -1201,7 +1217,7 @@ void ArrangeImport_Init(s32 arg0) {
     s32 i;
     s32 v;
     s32 out;
-    ClubSet_Clear((void *)(arg0 + 4));
+    ClubSet_Clear((void *)((s32)((ArrangeImport *)arg0)->obj4));
     for (i = 1; i <= 30; i++) {
         v = i;
         ClubSet_InsertEntry(&out, (void *)(arg0 + 4), &v, &v);
@@ -1254,7 +1270,7 @@ void ArrangeImport_RemoveClub(void *, void *);
 /* Takes a club off the list of those that leave the league to make room for an Arrange team. */
 void ArrangeImport_KeepClub(void *arg0, void *arg1) {
     void *local = arg1;
-    ArrangeImport_RemoveClub((char *)arg0 + 4, &local);
+    ArrangeImport_RemoveClub(((ArrangeImport *)arg0)->obj4, &local);
 }
 
 /* Writes down that a place of the new season is for a team made in Arrange. */
@@ -1270,7 +1286,7 @@ void ImportPlaceList_Append(void *arg0, void *arg1) {
 /* Notes that an Arrange team takes one of the two expansion places. */
 void ArrangeImport_AddExpansionPlace(void *arg0, void *arg1) {
     void *local = arg1;
-    ImportPlaceList_Append((char *)arg0 + 0xB4, &local);
+    ImportPlaceList_Append(((ArrangeImport *)arg0)->objB4, &local);
 }
 
 /* Season start, after every team has its place (Season_AddArrangeTeam / ArrangeImport_KeepClub): each Arrange team in a place 0-29 takes
@@ -1547,10 +1563,10 @@ void ArrangeImport_CopyLineup(char *arg0, void *arg1, int arg2) {
     int i;
     for (i = 0; i < 9; i++) {
         if (arg2 != 0) {
-            ArrangeImport_ConvertLineupRow(arg0, &buf, *(u8 **)(arg0 + 0x1F4) + i * 3 + 3, arg2);
+            ArrangeImport_ConvertLineupRow(arg0, &buf, ((ArrangeImport *)arg0)->unk1F4 + i * 3 + 3, arg2);
             Lineup_SetSavedRowWithoutDh(arg1, i, &buf);
         } else {
-            ArrangeImport_ConvertLineupRow(arg0, &buf, *(u8 **)(arg0 + 0x1F4) + i * 3 + 0x1E, arg2);
+            ArrangeImport_ConvertLineupRow(arg0, &buf, ((ArrangeImport *)arg0)->unk1F4 + i * 3 + 0x1E, arg2);
             Lineup_SetSavedRowWithDh(arg1, i, &buf);
         }
     }
@@ -1561,7 +1577,7 @@ void ArrangeImport_ConvertLineupRow(char *arg0, L63C6_Dst *arg1, u8 *__restrict 
     if (arg3 == 0 && arg2[1] == 1) {
         id = 0;
     } else {
-        id = *(u16 *)fn_1_87FE8(arg0 + 0x154, (s32)arg2[0]);
+        id = *(u16 *)fn_1_87FE8(((ArrangeImport *)arg0)->obj154, (s32)arg2[0]);
     }
     arg1->a = arg2[1]; arg1->b = arg2[2]; arg1->id = id;
 }
@@ -1640,7 +1656,7 @@ void *ImportPlaceList_Init(void *arg0) {
     fields[1] = 0;
     fields[2] = 1;
     fields[3] = 0;
-    ImportPlaceList_InitBlock((char *)arg0 + 0x10);
+    ImportPlaceList_InitBlock(((ImportPlaceList *)arg0)->obj10);
     return arg0;
 }
 
@@ -1650,9 +1666,9 @@ void *ImportPlaceList_Free(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_15693C);
         ImportPlaceList_Clear(arg0);
-        *(int *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-        *(int *)((char *)arg0 + 0x18) = 0;
-        ImportPlaceList_DestroyBlock((char *)arg0 + 0x10, -1);
+        *(int *)(((char *)((ImportPlaceList *)arg0)->unk18) + 4) = 0;
+        *(int *)((u8 *)&((ImportPlaceList *)arg0)->unk18) = 0;
+        ImportPlaceList_DestroyBlock(((ImportPlaceList *)arg0)->obj10, -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -1694,14 +1710,14 @@ int ImportPlaceList_GetCount(int* arg0) {
 #pragma cplusplus on
 extern "C" int ImportPlaceList_Clear(void *arg0) {
     VObj08 *p;
-    *(s32 *)(*(char **)((char *)arg0 + 0x18) + 4) = 0;
-    *(s32 *)((char *)arg0 + 0x18) = 0;
-    p = *(VObj08 **)((char *)arg0 + 0x14);
+    *(s32 *)(((char *)((ImportPlaceList *)arg0)->unk18) + 4) = 0;
+    *(s32 *)((u8 *)&((ImportPlaceList *)arg0)->unk18) = 0;
+    p = ((VObj08 *)((ImportPlaceList *)arg0)->unk14);
     if (p != 0) {
         p->vf08(1);
     }
-    ((ImportPlaceList *)arg0)->unk18 = (char *)arg0 + 0x10;
-    ((ImportPlaceList *)arg0)->unk14 = (char *)arg0 + 0x10;
+    ((ImportPlaceList *)arg0)->unk18 = ((ImportPlaceList *)arg0)->obj10;
+    ((ImportPlaceList *)arg0)->unk14 = ((ImportPlaceList *)arg0)->obj10;
     ((ImportPlaceList *)arg0)->unk4 = 0;
     ((ImportPlaceList *)arg0)->unk8 = 1;
     ((ImportPlaceList *)arg0)->unkC = 0;
@@ -1718,7 +1734,7 @@ int ImportPlaceList_AddBlock(void *arg0) {
         return 0;
     }
     *(void **)((char *)node + 8) = ((ImportPlaceList *)arg0)->unk18;
-    *(void **)((char *)node + 4) = (char *)arg0 + 0x10;
+    *(void **)((char *)node + 4) = ((ImportPlaceList *)arg0)->obj10;
     *(void **)((char *)((ImportPlaceList *)arg0)->unk18 + 4) = node;
     ((ImportPlaceList *)arg0)->unk18 = node;
     ((ImportPlaceList *)arg0)->unk8 += 1;
@@ -1737,13 +1753,13 @@ void *ImportPlaceList_InitBlock(void *arg0) {
 #pragma cplusplus on
 extern "C" void *ImportPlaceList_DestroyBlock(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        VObj610A34 *obj = *(VObj610A34 **)((char *)arg0 + 4);
+        VObj610A34 *obj = *(VObj610A34 **)((u8 *)&((ImportPlaceList *)arg0)->unk4);
         *(void **)arg0 = ((u32 *)lbl_1_data_156948);
         if (obj != 0) {
             if (obj != 0) {
                 obj->vf08(1);
             }
-            *(VObj610A34 **)((char *)arg0 + 4) = 0;
+            *(VObj610A34 **)((u8 *)&((ImportPlaceList *)arg0)->unk4) = 0;
         }
         if (arg1 > 0) Memory_Delete(arg0);
     }

@@ -25,9 +25,11 @@
 typedef struct LifeHobbyPanel {
     u8 pad0[0x134];
     /* 134 */ void *unk134;
-    u8 pad138[0xA08];
+    /* 0138 */ u8 pad138[0x8];
+    /* 0140 */ u8 obj140[0x100];
+    /* 0240 */ u8 obj240[0x900];
     /* B40 */ void *unkB40;
-    u8 padB44[0x6C];
+    /* 0B44 */ u8 objB44[0x6C];
     /* BB0 */ f32 unkBB0;
     /* BB4 */ f32 unkBB4;
     u8 padBB8[0x8];
@@ -342,15 +344,20 @@ void *LifeHelpText_GetBody(void *arg0_, s32 arg1) {
 
 #pragma cplusplus on
 class Obj48C97C { public: virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C(); virtual void vf20(void *, s32); };
+typedef struct LifeHistoryLine {
+    /* 0000 */ u8 pad0[0x100];
+    /* 0100 */ u8 obj100[0xE4];
+    /* 01E4 */ Obj491 *unk1E4;
+} LifeHistoryLine;
 extern "C" void *LifeHistoryLine_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        Obj491 *obj = *(Obj491 **)((u8 *)arg0 + 0x1E4);
+        Obj491 *obj = ((LifeHistoryLine *)arg0)->unk1E4;
         *(void **)arg0 = lbl_1_data_13BFE4;
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((u8 *)arg0 + 0x1E4) = 0;
+            *(void **)((u8 *)&((LifeHistoryLine *)arg0)->unk1E4) = 0;
         }
-        Pane_Destroy((u8 *)arg0 + 0x100, -1);
+        Pane_Destroy(((LifeHistoryLine *)arg0)->obj100, -1);
         Picture_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -540,15 +547,15 @@ extern "C" void LifeHistoryLine_WriteText(void *arg0, void *parent, s32 arg2, s3
 #pragma function_align reset
 
 void LifeHistoryLine_Attach(u8 *arg0, void *arg1) {
-    Screen_AttachNode(arg0 + 0x100);
+    Screen_AttachNode(((LifeHistoryLine *)arg0)->obj100);
 }
 
 void LifeHistoryLine_SetPos(u8 *arg0, void *arg1) {
-    Pane_SetPos(arg0 + 0x100);
+    Pane_SetPos(((LifeHistoryLine *)arg0)->obj100);
 }
 
 void LifeHistoryLine_SetPosXY(u8 *arg0) {
-    Pane_SetPosXY(arg0 + 0x100);
+    Pane_SetPosXY(((LifeHistoryLine *)arg0)->obj100);
 }
 
 /* Writes something that happened today in the history of the MLB Life career. */
@@ -756,23 +763,23 @@ struct Obj47F914 *LifeHobbyPanel_New(void *arg0, void *arg1) {
 void *LifeHobbyPanel_Create(void *arg0) {
     LifeInputPanel_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_13C048);
-    *(u32 *)((u8 *)arg0 + 0x134) = 0;
-    Picture_Create((u8 *)arg0 + 0x140);
-    __construct_array((u8 *)arg0 + 0x240, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 9);
-    *(u32 *)((u8 *)arg0 + 0xB40) = 0;
-    ListCursor_Create((u8 *)arg0 + 0xB44);
-    Math_ClearVec4((u8 *)arg0 + 0xBB0);
-    *(u32 *)((u8 *)arg0 + 0xBC0) = 0;
-    *(u32 *)((u8 *)arg0 + 0xBC4) = 0;
+    *(u32 *)((u8 *)&((LifeHobbyPanel *)arg0)->unk134) = 0;
+    Picture_Create(((LifeHobbyPanel *)arg0)->obj140);
+    __construct_array(((LifeHobbyPanel *)arg0)->obj240, (void *)Picture_Create, (void *)Picture_Destroy, 0x100, 9);
+    *(u32 *)((u8 *)&((LifeHobbyPanel *)arg0)->unkB40) = 0;
+    ListCursor_Create(((LifeHobbyPanel *)arg0)->objB44);
+    Math_ClearVec4((u8 *)&((LifeHobbyPanel *)arg0)->unkBB0);
+    ((LifeHobbyPanel *)arg0)->unkBC0 = 0;
+    ((LifeHobbyPanel *)arg0)->unkBC4 = 0;
     return arg0;
 }
 
 void *LifeHobbyPanel_Destroy(void *arg0, s32 arg1)
 {
     if (arg0 != 0) {
-        ListCursor_Destroy((u8 *)arg0 + 0xB44, -1);
-        __destroy_arr((u8 *)arg0 + 0x240, Picture_Destroy, 0x100, 9);
-        Picture_Destroy((u8 *)arg0 + 0x140, -1);
+        ListCursor_Destroy(((LifeHobbyPanel *)arg0)->objB44, -1);
+        __destroy_arr(((LifeHobbyPanel *)arg0)->obj240, Picture_Destroy, 0x100, 9);
+        Picture_Destroy(((LifeHobbyPanel *)arg0)->obj140, -1);
         LifeInputPanel_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -784,12 +791,12 @@ void *LifeHobbyPanel_Destroy(void *arg0, s32 arg1)
 #pragma cplusplus on
 extern "C" void LifeInputPanel_Release(void *);
 extern "C" void LifeHobbyPanel_Release(void *arg0) {
-    Obj482E8C *p = *(Obj482E8C **)((u8 *)arg0 + 0x134);
+    Obj482E8C *p = ((Obj482E8C *)((LifeHobbyPanel *)arg0)->unk134);
     if (p != 0) {
         delete p;
         ((LifeHobbyPanel *)arg0)->unk134 = 0;
     }
-    p = *(Obj482E8C **)((u8 *)arg0 + 0xB40);
+    p = ((Obj482E8C *)((LifeHobbyPanel *)arg0)->unkB40);
     if (p != 0) {
         delete p;
         ((LifeHobbyPanel *)arg0)->unkB40 = 0;
@@ -867,7 +874,7 @@ void LifeHobbyPanel_Build(Self48DE8C *self)
 
 #pragma cplusplus on
 extern "C" void LifeHobbyPanel_ShowCursor(char *arg0) {
-    (*(Obj48E **)(arg0 + 0xB40))->vf10();
+    (((Obj48E *)((LifeHobbyPanel *)arg0)->unkB40))->vf10();
 }
 #pragma cplusplus reset
 
@@ -876,9 +883,9 @@ void LifeHobbyPanel_Open(char *arg0) {
     LifeInputPanel_Open(arg0);
     v = Life_GetHobby();
     if (v != 0) {
-        ListCursor_SetIndex(arg0 + 0xB44, v - 1);
+        ListCursor_SetIndex(((LifeHobbyPanel *)arg0)->objB44, v - 1);
     } else {
-        ListCursor_SetIndex(arg0 + 0xB44, 0);
+        ListCursor_SetIndex(((LifeHobbyPanel *)arg0)->objB44, 0);
     }
     LifeInputPanel_SetState(arg0, 2);
 }
@@ -920,22 +927,22 @@ extern "C" void LifeHobbyPanel_Update(char *p) {
         return;
     }
     if (Input_IsUpPressed(0)) {
-        if (ListCursor_MoveUp(p + 0xB44)) {
+        if (ListCursor_MoveUp(((LifeHobbyPanel *)p)->objB44)) {
             self->vf64();
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsDownPressed(0)) {
-        if (ListCursor_MoveDown(p + 0xB44)) {
+        if (ListCursor_MoveDown(((LifeHobbyPanel *)p)->objB44)) {
             self->vf64();
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsLeftPressed(0)) {
-        if (ListCursor_MoveLeft(p + 0xB44)) {
+        if (ListCursor_MoveLeft(((LifeHobbyPanel *)p)->objB44)) {
             self->vf64();
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
     } else if (Input_IsRightPressed(0)) {
-        if (ListCursor_MoveRight(p + 0xB44)) {
+        if (ListCursor_MoveRight(((LifeHobbyPanel *)p)->objB44)) {
             self->vf64();
             Sound_PlayEffect(Engine_GetSound(), 0x1000);
         }
@@ -960,12 +967,12 @@ void LifeHobbyPanel_Close(void) {
 
 void LifeHobbyPanel_KeepChoice(char *arg0) {
     LifeInputPanel_KeepChoice(arg0);
-    Life_SetHobby(ListCursor_GetIndex(arg0 + 0xB44) + 1);
+    Life_SetHobby(ListCursor_GetIndex(((LifeHobbyPanel *)arg0)->objB44) + 1);
 }
 
 /* Moves the frame over the chosen hobby. */
 void LifeHobbyPanel_PlaceCursor(u8 *arg0) {
-    f32 x = ((LifeHobbyPanel *)arg0)->unkBB4 + (f32)(((LifeHobbyPanel *)arg0)->unkBC4 * ListCursor_GetRow(arg0 + 0xB44));
+    f32 x = ((LifeHobbyPanel *)arg0)->unkBB4 + (f32)(((LifeHobbyPanel *)arg0)->unkBC4 * ListCursor_GetRow(((LifeHobbyPanel *)arg0)->objB44));
     f32 y = ((LifeHobbyPanel *)arg0)->unkBB0 + (f32)(((LifeHobbyPanel *)arg0)->unkBC0 * ListCursor_GetColumn(arg0 + 0xB44));
     ((void (*)(void *, f32, f32))Pane_SetPosXY)(((LifeHobbyPanel *)arg0)->unkB40, y, x);
 }

@@ -1208,19 +1208,32 @@ extern "C" void *DraftBoard_New(void *arg0, void *arg1, void *arg2, void *arg3) 
 }
 #pragma cplusplus reset
 
+typedef struct DraftBoard {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ void *unkDC;
+    /* 00E0 */ void *unkE0;
+    /* 00E4 */ void *unkE4;
+    /* 00E8 */ void *unkE8;
+    /* 00EC */ u8 objEC[0x80];
+    /* 016C */ u8 obj16C[0x80];
+    /* 01EC */ u8 obj1EC[0x80];
+    /* 026C */ u8 obj26C[0x80];
+    /* 02EC */ u8 obj2EC[0x80];
+    /* 036C */ u8 obj36C[0x4];
+} DraftBoard;
 /* Prepares an empty draft board and its team slots. */
 void *DraftBoard_Create(void *arg0) {
     u8 *p = (u8 *)arg0;
     Pane_Create(arg0);
     *(void **)p = ((u32 *)lbl_1_data_15D448);
-    *(s32 *)(p + 0xDC) = 0;
-    *(s32 *)(p + 0xE0) = 0;
-    memset(p + 0xE4, 0, 8);
-    memset(p + 0xEC, 0, 0x80);
-    memset(p + 0x16C, 0, 0x80);
-    memset(p + 0x1EC, 0, 0x80);
-    memset(p + 0x26C, 0, 0x80);
-    memset(p + 0x2EC, 0, 0x80);
+    *(s32 *)((u8 *)&((DraftBoard *)p)->unkDC) = 0;
+    *(s32 *)((u8 *)&((DraftBoard *)p)->unkE0) = 0;
+    memset((u8 *)&((DraftBoard *)p)->unkE4, 0, 8);
+    memset(((DraftBoard *)p)->objEC, 0, 0x80);
+    memset(((DraftBoard *)p)->obj16C, 0, 0x80);
+    memset(((DraftBoard *)p)->obj1EC, 0, 0x80);
+    memset(((DraftBoard *)p)->obj26C, 0, 0x80);
+    memset(((DraftBoard *)p)->obj2EC, 0, 0x80);
     return arg0;
 }
 
@@ -1294,13 +1307,13 @@ extern "C" void *DraftBoard_Destroy(u8 *self, s32 flag) {
                 *(Icon6798F0 **)(self + off + 0xE4) = 0;
             }
         }
-        if (*(Icon6798F0 **)(self + 0xE0) != 0) {
-            delete *(Icon6798F0 **)(self + 0xE0);
-            *(Icon6798F0 **)(self + 0xE0) = 0;
+        if (((Icon6798F0 *)((DraftBoard *)self)->unkE0) != 0) {
+            delete ((Icon6798F0 *)((DraftBoard *)self)->unkE0);
+            *(Icon6798F0 **)((u8 *)&((DraftBoard *)self)->unkE0) = 0;
         }
-        if (*(Icon6798F0 **)(self + 0xDC) != 0) {
-            delete *(Icon6798F0 **)(self + 0xDC);
-            *(Icon6798F0 **)(self + 0xDC) = 0;
+        if (((Icon6798F0 *)((DraftBoard *)self)->unkDC) != 0) {
+            delete ((Icon6798F0 *)((DraftBoard *)self)->unkDC);
+            *(Icon6798F0 **)((u8 *)&((DraftBoard *)self)->unkDC) = 0;
         }
         Pane_Destroy(self, 0);
         if (flag > 0) {
@@ -1356,7 +1369,7 @@ extern "C" void DraftBoard_ShowPick(u8 *arg0, s32 idx, void *arg2_) {
         Pane_SetPos(*(void **)(p + 0x16C), buf);
         (*(VObj679AF0 **)(p + 0xEC))->vf10(0);
     }
-    Picture_LoadPalettes(At679AF0(arg0, off), FILE_season_draft, arg0 + 0x36C);
+    Picture_LoadPalettes(At679AF0(arg0, off), FILE_season_draft, ((DraftBoard *)arg0)->obj36C);
 
 }
 #pragma pool_data reset
@@ -1368,8 +1381,8 @@ extern "C" void DraftBoard_ShowPick(u8 *arg0, s32 idx, void *arg2_) {
 
 /* Changes the two draft board prompts to their pressed appearance. */
 void DraftBoard_SetPromptPressed(void *arg0, s32 arg1) {
-    ButtonIcon_SetPressed(*(void **)((u8 *)arg0 + 0xE4), arg1);
-    ButtonIcon_SetPressed(*(void **)((u8 *)arg0 + 0xE8), arg1);
+    ButtonIcon_SetPressed(((DraftBoard *)arg0)->unkE4, arg1);
+    ButtonIcon_SetPressed(((DraftBoard *)arg0)->unkE8, arg1);
 }
 #pragma cplusplus on
 extern "C" void NumberText_SetAlign(void *, u32 arg1);
@@ -1465,6 +1478,10 @@ void* DraftHelpBox_Destroy(void* arg0, int arg1) {
  if (arg0 != 0) { HelpBox_Destroy(arg0, 0); if (arg1 > 0) Memory_Delete(arg0); } return arg0;
 }
 
+typedef struct DraftHelpBox {
+    /* 0000 */ u8 pad0[0x158];
+    /* 0158 */ void *unk158;
+} DraftHelpBox;
 #pragma cplusplus on
 /* Creates the help text display used during the draft. */
 extern "C" s32 DraftHelpBox_Build(Obj67A120 *arg0) {
@@ -1473,17 +1490,17 @@ extern "C" s32 DraftHelpBox_Build(Obj67A120 *arg0) {
         return 0;
     }
     arg0->v34(t[0], t[1]);
-    *(void **)((u8 *)arg0 + 0x158) = Label_Add(arg0, 0x200, 0x1c);
-    Pane_SetRoot(*(void **)((u8 *)arg0 + 0x158), 0);
-    Pane_SetPosXY(*(void **)((u8 *)arg0 + 0x158), t[2], t[3] - t[8]);
-    Text_SetLineSpacing(*(void **)((u8 *)arg0 + 0x158), -8);
+    ((DraftHelpBox *)arg0)->unk158 = Label_Add(arg0, 0x200, 0x1c);
+    Pane_SetRoot(((DraftHelpBox *)arg0)->unk158, 0);
+    Pane_SetPosXY(((DraftHelpBox *)arg0)->unk158, t[2], t[3] - t[8]);
+    Text_SetLineSpacing(((DraftHelpBox *)arg0)->unk158, -8);
     return 1;
 }
 #pragma cplusplus reset
 #pragma cplusplus on
 /* Shows or hides the draft help text. */
 extern "C" void DraftHelpBox_SetHelpTextVisible(u8 *arg0, s32 arg1) {
-    (*(Obj67A1CC **)(arg0 + 0x158))->vf10();
+    (((Obj67A1CC *)((DraftHelpBox *)arg0)->unk158))->vf10();
 }
 
 extern "C" void Panel_SetOuterWidth(void *, f32);

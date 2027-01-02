@@ -76,9 +76,15 @@ void ModelDetail_SetOn(char *arg0, s32 arg1) {
     }
 }
 
+typedef struct ModelDetail {
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ s32 unk38;
+    /* 003C */ u8 pad3C[0x10];
+    /* 004C */ u8 *unk4C;
+} ModelDetail;
 /* Tells which camera the distances are measured from. */
 void ModelDetail_SetCamera(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x38) = arg1;
+    ((ModelDetail *)arg0)->unk38 = arg1;
 }
 
 #pragma optimize_for_size on
@@ -170,7 +176,7 @@ void ModelDetail_UpdateAll(u8 *arg0) {
     s32 lvl;
     void *item;
     u8 *node;
-    for (node = *(u8 **)(arg0 + 0x4C); node != 0; node = *(u8 **)(node + 0xC)) {
+    for (node = ((ModelDetail *)arg0)->unk4C; node != 0; node = *(u8 **)(node + 0xC)) {
         f32 buf[4] __attribute__((aligned(16)));
         f32 v[4] __attribute__((aligned(16)));
         f32 *src;
@@ -178,13 +184,13 @@ void ModelDetail_UpdateAll(u8 *arg0) {
         f32 scale;
         item = *(void **)(node + 4);
         lvl = 1;
-        src = Camera_GetEye(*(void **)(arg0 + 0x38));
+        src = Camera_GetEye(*(void **)((u8 *)&((ModelDetail *)arg0)->unk38));
         v[0] = src[0];
         v[1] = src[1];
         v[2] = src[2];
         v[3] = src[3];
         Model_GetBonePosition(buf, item, 6);
-        scale = *(f32 *)(*(u8 **)(arg0 + 0x38) + 0x1D8);
+        scale = *(f32 *)(*(u8 **)((u8 *)&((ModelDetail *)arg0)->unk38) + 0x1D8);
         d = Vec_GetDistance(v, buf);
         d *= scale;
         if (d >= lbl_1_bss_8398) {

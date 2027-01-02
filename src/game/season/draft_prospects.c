@@ -21,7 +21,9 @@
 /* Level Task: 0xF8 bytes. */
 typedef struct LevelTask {
     /* 00 */ void *vtable;
-    u8 pad4[0xE8];
+    /* 0004 */ u8 pad4[0x40];
+    /* 0044 */ u8 obj44[0xA0];
+    /* 00E4 */ u8 objE4[0x8];
     /* EC */ s32 unkEC;
     /* F0 */ s32 unkF0;
     /* F4 */ u8 isBusy;
@@ -1160,8 +1162,8 @@ void *LevelTask_Init(LevelTask *self) {
     UpdateTask_Create(self);
     self->vtable = ((u8 *)lbl_1_data_151F20);
     *(fn_1_1B812C_vec *)((u8 *)self + 0x38) = *(fn_1_1B812C_vec *)((u8 *)lbl_1_data_151EF8);
-    IdList_Create((u8 *)self + 0x44);
-    IdListIter_InitNull((u8 *)self + 0xE4);
+    IdList_Create(((LevelTask *)self)->obj44);
+    IdListIter_InitNull(((LevelTask *)self)->objE4);
     self->unkEC = 0;
     self->unkF0 = 0;
     self->isBusy = 0;
@@ -1175,7 +1177,7 @@ void IdListIter_InitNull(void *arg0) {
 
 void *LevelTask_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        IdList_Destroy((u8 *)arg0 + 0x44, -1);
+        IdList_Destroy(((LevelTask *)arg0)->obj44, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1294,30 +1296,38 @@ s32 LevelTask_IsBusy(LevelTask *self) {
 
 #pragma scheduling on
 u32 LevelTask_CalcAverage(u8 *arg0) {
-    if (IdList_IsEmpty(arg0 + 0x44)) {
+    if (IdList_IsEmpty(((LevelTask *)arg0)->obj44)) {
         return 0;
     }
     return (u32)((LevelTask *)arg0)->unkEC / fn_1_873A4(arg0 + 0x44);
 }
 #pragma scheduling reset
 
+typedef struct InsertPanel {
+    /* 0000 */ u8 pad0[0x44];
+    /* 0044 */ u8 obj44[0x120];
+    /* 0164 */ s32 unk164;
+    /* 0168 */ s32 unk168;
+    /* 016C */ u8 unk16C;
+    /* 016D */ u8 unk16D;
+} InsertPanel;
 #pragma scheduling on
 void *InsertPanel_Create(void *arg0, s32 arg1) {
     UpdateTask_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_151F98);
     *(fn_1_1B812C_vec *)((u8 *)arg0 + 0x38) = *(fn_1_1B812C_vec *)((u8 *)lbl_1_data_151F40);
-    IntList_Create((u8 *)arg0 + 0x44);
-    M2C_FIELD(arg0, s32 *, 0x164) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x168) = 1;
-    M2C_FIELD(arg0, u8 *, 0x16C) = 0;
-    M2C_FIELD(arg0, u8 *, 0x16D) = 1;
+    IntList_Create(((InsertPanel *)arg0)->obj44);
+    ((InsertPanel *)arg0)->unk164 = arg1;
+    ((InsertPanel *)arg0)->unk168 = 1;
+    ((InsertPanel *)arg0)->unk16C = 0;
+    ((InsertPanel *)arg0)->unk16D = 1;
     return arg0;
 }
 #pragma scheduling reset
 #pragma scheduling on
 void *InsertPanel_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        IntList_Destroy((u8 *)arg0 + 0x44, -1);
+        IntList_Destroy(((InsertPanel *)arg0)->obj44, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) Memory_Delete(arg0);
     }
@@ -1329,7 +1339,7 @@ void *InsertPanel_Destroy(void *arg0, s32 arg1) {
 extern "C" void InsertPanel_Update(void *arg0) {
     Obj6928D8 *self = (Obj6928D8 *)arg0;
 
-    if (M2C_FIELD(arg0, u8 *, 0x16C) != 0) {
+    if (((InsertPanel *)arg0)->unk16C != 0) {
         *(Unk3DD330 *)&self->m38 = *(const Unk3DD330 *)((u8 *)lbl_1_data_151F4C);
     }
     (self->*self->m38)();
@@ -1390,7 +1400,7 @@ void InsertPanel_LoadFiles(u8 *arg0, void **arg1) {
 void InsertPanel_FreeFiles(u8 *arg0) {
     void *it[2];
     void *end[2];
-    for (IntList_Begin(it, (u32)(arg0 + 0x44)); IntList_End(end, arg0 + 0x44), IntListIter_NotEqual(it, end); IntListIter_Next((s32 *)it)) {
+    for (IntList_Begin(it, (u32)(((InsertPanel *)arg0)->obj44)); IntList_End(end, arg0 + 0x44), IntListIter_NotEqual(it, end); IntListIter_Next((s32 *)it)) {
         s32 *p = IntListIter_Get(it);
         fn_1_DA87C(Scene_GetManager(), *p);
     }
@@ -1434,11 +1444,11 @@ void InsertPanel_TurnPage(u8 *arg0) {
 }
 
 s32 InsertPanel_GetParent(char *arg0) {
-    return *(s32 *)(arg0 + 0x164);
+    return ((InsertPanel *)arg0)->unk164;
 }
 
 u8 InsertPanel_IsStepDone(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x16C);
+    return ((InsertPanel *)arg0)->unk16C;
 }
 
 void fn_1_5E2AC4(void) {
@@ -1447,25 +1457,25 @@ void fn_1_5E2AC4(void) {
 s32 fn_1_5E2AC8(void) { return 0; }
 
 void InsertPanel_SetStepDone(u8 *arg0, s32 arg1) {
-    *(u8 *)(arg0 + 0x16C) = arg1;
+    ((InsertPanel *)arg0)->unk16C = arg1;
 }
 
 void InsertPanel_SetPlace(u8 *arg0, s32 arg1) {
-    *(s32 *)(arg0 + 0x168) = arg1;
+    ((InsertPanel *)arg0)->unk168 = arg1;
 }
 
 s32 InsertPanel_GetPlace(char *arg0) {
-    return *(s32 *)(arg0 + 0x168);
+    return ((InsertPanel *)arg0)->unk168;
 }
 
 void InsertPanel_SetNeedsAccept(u8 *arg0, s32 arg1) {
-    *(u8 *)(arg0 + 0x16D) = arg1;
+    ((InsertPanel *)arg0)->unk16D = arg1;
 }
 
 s32 fn_1_5E2AF0(void) { return 0; }
 
 u8 InsertPanel_NeedsAccept(u8 *arg0) {
-    return *(u8 *)(arg0 + 0x16D);
+    return ((InsertPanel *)arg0)->unk16D;
 }
 
 void InsertEntry_Init(void *arg0) {
@@ -1473,31 +1483,52 @@ void InsertEntry_Init(void *arg0) {
     *(s32 *)((char *)arg0 + 4) = 0x24;
 }
 
+typedef struct InsertHost {
+    /* 0000 */ u8 pad0[0x38];
+    /* 0038 */ s32 unk38;
+    /* 003C */ s32 unk3C;
+    /* 0040 */ u8 obj40[0x1C];
+    /* 005C */ int unk5C;
+} InsertHost;
 void *InsertHost_Create(u8 *arg0, s32 arg1, s32 arg2) {
     UpdateTask_Create(arg0);
-    *(s32 *)(arg0 + 0x38) = arg2;
+    ((InsertHost *)arg0)->unk38 = arg2;
     *(void ***)arg0 = lbl_1_data_152034;
-    *(s32 *)(arg0 + 0x3c) = arg1;
-    InsertList_Create(arg0 + 0x40);
-    *(s32 *)(arg0 + 0x5c) = 0;
+    ((InsertHost *)arg0)->unk3C = arg1;
+    InsertList_Create(((InsertHost *)arg0)->obj40);
+    *(s32 *)((u8 *)&((InsertHost *)arg0)->unk5C) = 0;
     return arg0;
 }
 
 void *InsertList_Create(void *);
 void *InsertListNode_Create(void *);
+typedef struct InsertList {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ u8 obj4[0x4];
+    /* 0008 */ void *unk8;
+    /* 000C */ int unkC;
+    /* 0010 */ u8 pad10[0x8];
+    /* 0018 */ int unk18;
+} InsertList;
 void *InsertList_Create(void *arg0) {
     *(void **)arg0 = ((unsigned int *)lbl_1_data_152058);
-    InsertListNode_Create((char *)arg0 + 4);
-    *(int *)((char *)arg0 + 0x18) = 0;
+    InsertListNode_Create(((InsertList *)arg0)->obj4);
+    ((InsertList *)arg0)->unk18 = 0;
     return arg0;
 }
 
+typedef struct InsertListNode {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ void *unk4;
+    /* 0008 */ void *unk8;
+    /* 000C */ u8 objC[0x4];
+} InsertListNode;
 void *InsertListNode_Create(void *arg0) {
     InsertListNodeBase_Init(arg0);
     *(void **)arg0 = ((unsigned int *)lbl_1_data_152068);
-    InsertEntry_Init((char *)arg0 + 0xc);
-    *(void **)((char *)arg0 + 8) = arg0;
-    *(void **)((char *)arg0 + 4) = arg0;
+    InsertEntry_Init(((InsertListNode *)arg0)->objC);
+    ((InsertListNode *)arg0)->unk8 = arg0;
+    ((InsertListNode *)arg0)->unk4 = arg0;
     return arg0;
 }
 
@@ -1521,9 +1552,9 @@ void *InsertList_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((unsigned int *)lbl_1_data_152058);
         InsertList_Clear(arg0);
-        *(int *)((char *)arg0 + 8) = 0;
-        *(int *)((char *)arg0 + 0xc) = 0;
-        InsertListNode_Destroy((s32)((char *)arg0 + 4), -1);
+        *(int *)((u8 *)&((InsertList *)arg0)->unk8) = 0;
+        ((InsertList *)arg0)->unkC = 0;
+        InsertListNode_Destroy((s32)(((InsertList *)arg0)->obj4), -1);
         if (arg1 > 0) Memory_Delete(arg0);
     }
     return arg0;
@@ -1543,7 +1574,7 @@ void InsertList_Clear(void *arg0) {
 #pragma cplusplus on
 extern "C" void InsertList_PopBack(void *arg0) {
     s32 *list = (s32 *)arg0;
-    u8 *sentinel = (u8 *)list + 4;
+    u8 *sentinel = ((InsertList *)list)->obj4;
     u8 *node = (u8 *)list[2];
     *(u8 **)(*(u8 **)(node + 4) + 8) = sentinel;
     list[2] = *(s32 *)(list[2] + 4);
@@ -1570,7 +1601,7 @@ int InsertListIter_NotEqual(void *arg0, void *arg1) { return *(int *)arg0 != *(i
 void *InsertList_Destroy(void *, int);
 void *InsertHost_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        InsertList_Destroy((u8 *)arg0 + 0x40, -1);
+        InsertList_Destroy(((InsertHost *)arg0)->obj40, -1);
         UpdateTask_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -1631,7 +1662,7 @@ public:
 extern "C" void InsertHost_StepWaitShown(void *arg0) {
     Obj5E2EBC *p = (Obj5E2EBC *)InsertHost_GetTop(arg0);
     if (p->vf20()) {
-        *(int *)((char *)arg0 + 0x5c) = 4;
+        ((InsertHost *)arg0)->unk5C = 4;
     }
 }
 
@@ -1687,7 +1718,7 @@ struct V5E3028 {
 
 #pragma dont_inline on
 void InsertHost_StepFinish(void *arg0) {
-    *(int *)((char *)arg0 + 0x5c) = 0;
+    ((InsertHost *)arg0)->unk5C = 0;
 }
 
 void InsertList_PopBack(void *arg0);
@@ -1771,17 +1802,17 @@ void InsertList_PushBack(void *__restrict arg0, void *__restrict arg1) {
         Unk5E30Entry tmp = *(Unk5E30Entry *)arg1;
         node = ((void *(*)(void *, void *))InsertListNode_Init)(node, &tmp);
     }
-    *(void **)((char *)node + 4) = *(void **)((char *)arg0 + 8);
-    *(void **)((char *)node + 8) = (char *)arg0 + 4;
-    *(void **)((char *)*(void **)((char *)arg0 + 8) + 8) = node;
-    *(void **)((char *)arg0 + 8) = node;
-    *(unsigned int *)((char *)arg0 + 0x18) += 1;
+    *(void **)((char *)node + 4) = ((InsertList *)arg0)->unk8;
+    *(void **)((char *)node + 8) = ((InsertList *)arg0)->obj4;
+    *(void **)((char *)((InsertList *)arg0)->unk8 + 8) = node;
+    ((InsertList *)arg0)->unk8 = node;
+    *(unsigned int *)((u8 *)&((InsertList *)arg0)->unk18) += 1;
 }
 #pragma cplusplus reset
 
 void *InsertListNode_Init(void *, Unk5E30Entry);
 void InsertEntry_Copy(void *, void *);
-void *InsertListNode_Init(void *arg0, Unk5E30Entry arg1) { InsertListNodeBase_Init(arg0); *(void **)arg0 = (void *)((unsigned int *)lbl_1_data_152068); InsertEntry_Copy((char *)arg0 + 0xc, &arg1); *(void **)((char *)arg0 + 8) = arg0; *(void **)((char *)arg0 + 4) = arg0; return arg0; }
+void *InsertListNode_Init(void *arg0, Unk5E30Entry arg1) { InsertListNodeBase_Init(arg0); *(void **)arg0 = (void *)((unsigned int *)lbl_1_data_152068); InsertEntry_Copy(((InsertListNode *)arg0)->objC, &arg1); ((InsertListNode *)arg0)->unk8 = arg0; ((InsertListNode *)arg0)->unk4 = arg0; return arg0; }
 
 #pragma scheduling off
 void InsertEntry_Copy(void *arg0, void *arg1) {
@@ -1800,25 +1831,25 @@ extern "C" void InsertHost_StepLoad(s32 arg0) {
         ((Obj5E32B0 *)InsertHost_GetTop((void *)arg0))->vf1C();
         ((Obj5E32B0 *)InsertHost_GetTop((void *)arg0))->vf3C();
         ((Obj5E32B0 *)InsertHost_GetTop((void *)arg0))->vf28();
-        *(int *)(arg0 + 0x5c) = 2;
+        ((InsertHost *)arg0)->unk5C = 2;
     }
 }
 
 extern "C" void InsertHost_Close(s32 arg0) {
     if (InsertHost_GetTop((void *)arg0) != 0) {
         ((Obj5E32B0 *)InsertHost_GetTop((void *)arg0))->vf2C();
-        *(int *)(arg0 + 0x5c) = 3;
+        ((InsertHost *)arg0)->unk5C = 3;
     }
 }
 #pragma cplusplus reset
 
 int InsertHost_IsIdle(s32 arg0) {
-    return *(int *)(arg0 + 0x5c) == 0;
+    return ((InsertHost *)arg0)->unk5C == 0;
 }
 
 void InsertHost_RemoveTopNow(s32 arg0) {
     if (InsertHost_GetTop((void *)arg0) != 0) {
-        if (*(unsigned int *)(arg0 + 0x5c) > 1) {
+        if (*(unsigned int *)((s32)&((InsertHost *)arg0)->unk5C) > 1) {
             InsertHost_RemoveTop((struct Unk5E2F60 *)arg0);
         }
     }
@@ -1829,7 +1860,7 @@ extern "C" void InsertHost_TurnPage(s32 arg0) {
     if (InsertHost_GetTop((void *)arg0) != 0) {
         Obj5E32B0 *p = (Obj5E32B0 *)InsertHost_GetTop((void *)arg0);
         p->vf30();
-        *(int *)(arg0 + 0x5c) = 2;
+        ((InsertHost *)arg0)->unk5C = 2;
     }
 }
 
@@ -1929,7 +1960,7 @@ s32 InsertListNode_GetNext(void *arg0) {
 }
 
 void *InsertListNode_GetData(void *arg0) {
-    return (char *)arg0 + 0xC;
+    return ((InsertListNode *)arg0)->objC;
 }
 
 void *InsertListNodeBase_Destroy(void *arg0, int arg1) {

@@ -46,14 +46,26 @@ typedef struct LifeTalkScreen {
     u8 pad0[0x2B98];
     /* 2B98 */ s32 unk2B98;
     /* 2B9C */ s32 unk2B9C;
-    u8 pad2BA0[0x220];
+    /* 2BA0 */ u8 pad2BA0[0x18];
+    /* 2BB8 */ u8 obj2BB8[0x4];
+    /* 2BBC */ u8 obj2BBC[0x4];
+    /* 2BC0 */ u8 obj2BC0[0x4];
+    /* 2BC4 */ u8 obj2BC4[0x4];
+    /* 2BC8 */ u8 obj2BC8[0x4];
+    /* 2BCC */ u8 obj2BCC[0x4];
+    /* 2BD0 */ u8 obj2BD0[0x4];
+    /* 2BD4 */ u8 obj2BD4[0x4];
+    /* 2BD8 */ u8 obj2BD8[0x8];
+    /* 2BE0 */ u8 obj2BE0[0x100];
+    /* 2CE0 */ u8 obj2CE0[0xE0];
     /* 2DC0 */ s32 unk2DC0;
     /* 2DC4 */ s32 unk2DC4;
     /* 2DC8 */ void *characterViews;
-    u8 pad2DCC[0x38];
+    /* 2DCC */ u8 obj2DCC[0x38];
     /* 2E04 */ u8 unk2E04;
     /* 2E05 */ u8 unk2E05;
-    u8 pad2E06[0x2];
+    /* 2E06 */ u8 unk2E06;
+    /* 2E07 */ u8 pad2E07[0x1];
     /* 2E08 */ s32 unk2E08;
     /* 2E0C */ s32 unk2E0C;
     /* 2E10 */ u16 unk2E10;
@@ -163,27 +175,27 @@ void *LifeTalkScreen_Create(void *arg0) {
     u8 *p = (u8 *)arg0;
     TalkScreen_Create(arg0);
     *(void **)p = ((u8 *)lbl_1_data_134C80);
-    PanelHolder_Init(p + 0x2bb8, 0);
-    BigTextHolder_Init((int *)(p + 0x2bbc), 0);
-    HelpBoxHolder_Init(p + 0x2bc0, 0);
-    LifePortraitFrameHolder_Init((int *)(p + 0x2bc4), 0);
-    LifePlayerBoxHolder_Init((s32 *)(p + 0x2bc8), 0);
-    LifeNamePlateHolder_Init((int *)(p + 0x2bcc), 0);
-    LifeTalkFaceHolder_Init((int *)(p + 0x2bd0), 0);
-    LifeBackdropHolder_Init((int *)(p + 0x2bd4), 0);
-    LifeStoryPictureHolder_Init((int *)(p + 0x2bd8), 0);
-    Picture_Create(p + 0x2be0);
-    Pane_Create(p + 0x2ce0);
-    LifeStepStack_Create((s32 *)(p + 0x2dcc));
+    PanelHolder_Init(((LifeTalkScreen *)p)->obj2BB8, 0);
+    BigTextHolder_Init((int *)(((LifeTalkScreen *)p)->obj2BBC), 0);
+    HelpBoxHolder_Init(((LifeTalkScreen *)p)->obj2BC0, 0);
+    LifePortraitFrameHolder_Init((int *)(((LifeTalkScreen *)p)->obj2BC4), 0);
+    LifePlayerBoxHolder_Init((s32 *)(((LifeTalkScreen *)p)->obj2BC8), 0);
+    LifeNamePlateHolder_Init((int *)(((LifeTalkScreen *)p)->obj2BCC), 0);
+    LifeTalkFaceHolder_Init((int *)(((LifeTalkScreen *)p)->obj2BD0), 0);
+    LifeBackdropHolder_Init((int *)(((LifeTalkScreen *)p)->obj2BD4), 0);
+    LifeStoryPictureHolder_Init((int *)(((LifeTalkScreen *)p)->obj2BD8), 0);
+    Picture_Create(((LifeTalkScreen *)p)->obj2BE0);
+    Pane_Create(((LifeTalkScreen *)p)->obj2CE0);
+    LifeStepStack_Create((s32 *)(((LifeTalkScreen *)p)->obj2DCC));
     p[0x2e04] = 0;
     p[0x2e05] = 0;
     p[0x2e06] = 0;
-    *(s32 *)(p + 0x2dc8) = 0;
-    *(s32 *)(p + 0x2e0c) = 0x21;
-    *(s32 *)(p + 0x2e08) = 0x21;
-    *(s16 *)(p + 0x2e10) = 0;
-    *(s16 *)(p + 0x2e12) = 0;
-    *(s32 *)(p + 0x2dc0) = 0;
+    *(s32 *)((u8 *)&((LifeTalkScreen *)p)->characterViews) = 0;
+    ((LifeTalkScreen *)p)->unk2E0C = 0x21;
+    ((LifeTalkScreen *)p)->unk2E08 = 0x21;
+    *(s16 *)((u8 *)&((LifeTalkScreen *)p)->unk2E10) = 0;
+    *(s16 *)((u8 *)&((LifeTalkScreen *)p)->unk2E12) = 0;
+    ((LifeTalkScreen *)p)->unk2DC0 = 0;
     LifeStepStack_SetOwner((int *)(p + 0x2dcc), (int)p);
     return arg0;
 }
@@ -204,18 +216,18 @@ void *LifeTalkScreen_Destroy(void *arg0, int arg1) {
     if (arg0 != 0) {
         *(void **)arg0 = ((u8 *)lbl_1_data_134C80);
         LifeStatus_ReleaseTeam();
-        LifeStepStack_Destroy((int)((u8 *)arg0 + 0x2DCC), -1);
-        Pane_Destroy((u8 *)arg0 + 0x2CE0, -1);
-        Picture_Destroy((u8 *)arg0 + 0x2BE0, -1);
-        LifeStoryPictureHolder_Destroy((u8 *)arg0 + 0x2BD8, -1);
-        LifeBackdropHolder_Destroy((u8 *)arg0 + 0x2BD4, -1);
-        LifeTalkFaceHolder_Destroy((u8 *)arg0 + 0x2BD0, -1);
-        LifeNamePlateHolder_Destroy((u8 *)arg0 + 0x2BCC, -1);
-        LifePlayerBoxHolder_Destroy((u8 *)arg0 + 0x2BC8, -1);
-        LifePortraitFrameHolder_Destroy((u8 *)arg0 + 0x2BC4, -1);
-        HelpBoxHolder_Destroy((u8 *)arg0 + 0x2BC0, -1);
-        BigTextHolder_Destroy((u8 *)arg0 + 0x2BBC, -1);
-        PanelHolder_Destroy((u8 *)arg0 + 0x2BB8, -1);
+        LifeStepStack_Destroy((int)(((LifeTalkScreen *)arg0)->obj2DCC), -1);
+        Pane_Destroy(((LifeTalkScreen *)arg0)->obj2CE0, -1);
+        Picture_Destroy(((LifeTalkScreen *)arg0)->obj2BE0, -1);
+        LifeStoryPictureHolder_Destroy(((LifeTalkScreen *)arg0)->obj2BD8, -1);
+        LifeBackdropHolder_Destroy(((LifeTalkScreen *)arg0)->obj2BD4, -1);
+        LifeTalkFaceHolder_Destroy(((LifeTalkScreen *)arg0)->obj2BD0, -1);
+        LifeNamePlateHolder_Destroy(((LifeTalkScreen *)arg0)->obj2BCC, -1);
+        LifePlayerBoxHolder_Destroy(((LifeTalkScreen *)arg0)->obj2BC8, -1);
+        LifePortraitFrameHolder_Destroy(((LifeTalkScreen *)arg0)->obj2BC4, -1);
+        HelpBoxHolder_Destroy(((LifeTalkScreen *)arg0)->obj2BC0, -1);
+        BigTextHolder_Destroy(((LifeTalkScreen *)arg0)->obj2BBC, -1);
+        PanelHolder_Destroy(((LifeTalkScreen *)arg0)->obj2BB8, -1);
         TalkScreen_Destroy(arg0, 0);
         if (arg1 > 0) {
             Memory_Delete(arg0);
@@ -269,7 +281,7 @@ extern "C" void LifeTalkScreen_RequestFiles(Cls41AD74 *self) {
 #pragma cplusplus reset
 /* Notes that the files are in and starts building the screen of the talks. */
 void LifeTalkScreen_StartBuild(void *arg0) {
-    M2C_FIELD(arg0, u8 *, 0x2E06) = 1;
+    ((LifeTalkScreen *)arg0)->unk2E06 = 1;
     Screen_StartBuild(arg0);
 }
 
@@ -351,14 +363,14 @@ extern "C" void LifeTalkScreen_BuildStep(void *selfv) {
     u8 *self = (u8 *)selfv;
     s16 *pos;
     TalkScreen_Build(self);
-    LifeBackdropHolder_Set(self + 0x2BD4, (void *)LifeBackdrop_New((void *)(*(s32 *)(self + 0x2B98)), (void *)(-1)));
-    Pane_SetPosXY(LifeBackdropHolder_Get(self + 0x2BD4), 0.0f, 91.0f);
-    ((V41AF70 *)LifeBackdropHolder_Get(self + 0x2BD4))->v10(0);
-    LifeStoryPictureHolder_Set(self + 0x2BD8, (void *)LifeStoryPicture_New((void *)(*(s32 *)(self + 0x2B98)), (void *)(-1)));
-    Pane_SetPosXY(LifeStoryPictureHolder_Get(self + 0x2BD8), 156.0f, 91.0f);
-    ((V41AF70 *)LifeStoryPictureHolder_Get(self + 0x2BD8))->v10(0);
-    LifePlayerBoxHolder_Set(self + 0x2BC8, (void *)((s32)LifePlayerBox_New((void *)(*(s32 *)(self + 0x2B98)), self)));
-    ((V41AF70 *)LifePlayerBoxHolder_Get(self + 0x2BC8))->v10(1);
+    LifeBackdropHolder_Set(((LifeTalkScreen *)self)->obj2BD4, (void *)LifeBackdrop_New((void *)(((LifeTalkScreen *)self)->unk2B98), (void *)(-1)));
+    Pane_SetPosXY(LifeBackdropHolder_Get(((LifeTalkScreen *)self)->obj2BD4), 0.0f, 91.0f);
+    ((V41AF70 *)LifeBackdropHolder_Get(((LifeTalkScreen *)self)->obj2BD4))->v10(0);
+    LifeStoryPictureHolder_Set(((LifeTalkScreen *)self)->obj2BD8, (void *)LifeStoryPicture_New((void *)(((LifeTalkScreen *)self)->unk2B98), (void *)(-1)));
+    Pane_SetPosXY(LifeStoryPictureHolder_Get(((LifeTalkScreen *)self)->obj2BD8), 156.0f, 91.0f);
+    ((V41AF70 *)LifeStoryPictureHolder_Get(((LifeTalkScreen *)self)->obj2BD8))->v10(0);
+    LifePlayerBoxHolder_Set(((LifeTalkScreen *)self)->obj2BC8, (void *)((s32)LifePlayerBox_New((void *)(((LifeTalkScreen *)self)->unk2B98), self)));
+    ((V41AF70 *)LifePlayerBoxHolder_Get(((LifeTalkScreen *)self)->obj2BC8))->v10(1);
     I41AF70 r = { 0 };
     r.a = (u32)PlayerTable_GetById(Life_GetPlayerId());
     r.b = ((W41AF70 *)Season_GetMode())->v28();
@@ -373,40 +385,40 @@ extern "C" void LifeTalkScreen_BuildStep(void *selfv) {
     r.k = Season_GetMonth(Season_GetCalendar());
     r.l = Season_GetDayOfMonth(Season_GetCalendar());
     r.m = Season_GetWeekday(Season_GetCalendar());
-    LifePlayerBox_SetValues(LifePlayerBoxHolder_Get(self + 0x2BC8), &r);
-    Screen_AttachNode(self + 0x2CE0, (void *)(*(s32 *)(self + 0x2B98)));
-    Screen_AttachNode(self + 0x2BE0, (void *)((self + 0x2CE0)));
-    Pane_SetRoot(self + 0x2BE0, 0);
-    Picture_Load(self + 0x2BE0, FILE_mylife_disp_event, 0x4000011C);
-    LifePortraitFrameHolder_Set(self + 0x2BC4, LifePortraitFrame_New(self + 0x2CE0, 0, 1));
+    LifePlayerBox_SetValues(LifePlayerBoxHolder_Get(((LifeTalkScreen *)self)->obj2BC8), &r);
+    Screen_AttachNode(((LifeTalkScreen *)self)->obj2CE0, (void *)(((LifeTalkScreen *)self)->unk2B98));
+    Screen_AttachNode(((LifeTalkScreen *)self)->obj2BE0, (void *)((((LifeTalkScreen *)self)->obj2CE0)));
+    Pane_SetRoot(((LifeTalkScreen *)self)->obj2BE0, 0);
+    Picture_Load(((LifeTalkScreen *)self)->obj2BE0, FILE_mylife_disp_event, 0x4000011C);
+    LifePortraitFrameHolder_Set(((LifeTalkScreen *)self)->obj2BC4, LifePortraitFrame_New(((LifeTalkScreen *)self)->obj2CE0, 0, 1));
     pos = Layout_GetPlace(FILE_mylife_disp_event, 0x40000080);
-    Pane_SetPosXY(LifePortraitFrameHolder_Get(self + 0x2BC4), pos[0], pos[1]);
-    PanelHolder_Set(self + 0x2BB8, Screen_CreatePanel(self + 0x2CE0, 6));
-    Pane_SetRoot(PanelHolder_Access(self + 0x2BB8), 0);
+    Pane_SetPosXY(LifePortraitFrameHolder_Get(((LifeTalkScreen *)self)->obj2BC4), pos[0], pos[1]);
+    PanelHolder_Set(((LifeTalkScreen *)self)->obj2BB8, Screen_CreatePanel(((LifeTalkScreen *)self)->obj2CE0, 6));
+    Pane_SetRoot(PanelHolder_Access(((LifeTalkScreen *)self)->obj2BB8), 0);
     s16 *p88 = Layout_GetPlace(FILE_mylife_disp_event, 0x40000088);
     s32 x = p88[0];
     s32 y = p88[1];
     pos = Layout_GetPlace(FILE_mylife_disp_event, 0x40000084);
     x -= pos[0];
     y -= pos[1];
-    ((V41AF70 *)PanelHolder_Access(self + 0x2BB8))->v3C(x, y);
-    Pane_SetPosXY(PanelHolder_Access(self + 0x2BB8), pos[0], pos[1]);
+    ((V41AF70 *)PanelHolder_Access(((LifeTalkScreen *)self)->obj2BB8))->v3C(x, y);
+    Pane_SetPosXY(PanelHolder_Access(((LifeTalkScreen *)self)->obj2BB8), pos[0], pos[1]);
     pos = Layout_GetPlace(FILE_mylife_disp_event, 0x40000034);
-    Pane_SetPosXY(self + 0x2CE0, pos[0], pos[1]);
-    BigTextHolder_Set(self + 0x2BBC, BigText_Add((s32)(self + 0x2CE0), 0x80, (u16)lbl_1_rodata_14CE8, 0, 0));
-    Pane_SetRoot(BigTextHolder_Get(self + 0x2BBC), 0);
-    Pane_AddY(BigTextHolder_Get(self + 0x2BBC), -50.0f);
-    LifeNamePlateHolder_Set(self + 0x2BCC, LifeContactPlate_New(*(s32 *)(self + 0x2B98), 1));
-    Pane_SetRoot(LifeNamePlateHolder_Get(self + 0x2BCC), 0);
+    Pane_SetPosXY(((LifeTalkScreen *)self)->obj2CE0, pos[0], pos[1]);
+    BigTextHolder_Set(((LifeTalkScreen *)self)->obj2BBC, BigText_Add((s32)(((LifeTalkScreen *)self)->obj2CE0), 0x80, (u16)lbl_1_rodata_14CE8, 0, 0));
+    Pane_SetRoot(BigTextHolder_Get(((LifeTalkScreen *)self)->obj2BBC), 0);
+    Pane_AddY(BigTextHolder_Get(((LifeTalkScreen *)self)->obj2BBC), -50.0f);
+    LifeNamePlateHolder_Set(((LifeTalkScreen *)self)->obj2BCC, LifeContactPlate_New(((LifeTalkScreen *)self)->unk2B98, 1));
+    Pane_SetRoot(LifeNamePlateHolder_Get(((LifeTalkScreen *)self)->obj2BCC), 0);
 
-    Q41AF70 p __attribute__((aligned(4))) = Q41AF70(LifePortraitFrame_GetNamePlace(LifePortraitFrameHolder_Get(self + 0x2BC4)));
-    Pane_SetPosXY(LifeNamePlateHolder_Get(self + 0x2BCC), p.x, p.y);
-    ((V41AF70 *)LifeNamePlateHolder_Get(self + 0x2BCC))->v10(0);
-    LifeTalkFaceHolder_Set(self + 0x2BD0, LifeTalkFace_New((void *)(*(s32 *)(self + 0x2B98))));
+    Q41AF70 p __attribute__((aligned(4))) = Q41AF70(LifePortraitFrame_GetNamePlace(LifePortraitFrameHolder_Get(((LifeTalkScreen *)self)->obj2BC4)));
+    Pane_SetPosXY(LifeNamePlateHolder_Get(((LifeTalkScreen *)self)->obj2BCC), p.x, p.y);
+    ((V41AF70 *)LifeNamePlateHolder_Get(((LifeTalkScreen *)self)->obj2BCC))->v10(0);
+    LifeTalkFaceHolder_Set(((LifeTalkScreen *)self)->obj2BD0, LifeTalkFace_New((void *)(((LifeTalkScreen *)self)->unk2B98)));
 
-    Q41AF70 q __attribute__((aligned(4))) = Q41AF70(LifePortraitFrame_GetFacePlace(LifePortraitFrameHolder_Get(self + 0x2BC4)));
-    Pane_SetPosXY(LifeTalkFaceHolder_Get(self + 0x2BD0), q.x, q.y);
-    ((V41AF70 *)LifeTalkFaceHolder_Get(self + 0x2BD0))->v10(0);
+    Q41AF70 q __attribute__((aligned(4))) = Q41AF70(LifePortraitFrame_GetFacePlace(LifePortraitFrameHolder_Get(((LifeTalkScreen *)self)->obj2BC4)));
+    Pane_SetPosXY(LifeTalkFaceHolder_Get(((LifeTalkScreen *)self)->obj2BD0), q.x, q.y);
+    ((V41AF70 *)LifeTalkFaceHolder_Get(((LifeTalkScreen *)self)->obj2BD0))->v10(0);
 }
 #pragma cplusplus reset
 
@@ -757,9 +769,19 @@ extern "C" void LifeTalkScreen_ShowSpeaker(u8 *self, s32 item, s32 sub) {
 
 void PackedDate_Clear(u32 *arg0);
 void LifeContactInfo_Clear(u8 *self);
+typedef struct LifeContactInfo {
+    /* 0000 */ u8 pad0[0x4];
+    /* 0004 */ s32 unk4;
+    /* 0008 */ s16 unk8;
+    /* 000A */ u8 padA[0x2];
+    /* 000C */ u8 objC[0x4];
+    /* 0010 */ s16 unk10;
+    /* 0012 */ u8 unk12;
+    /* 0013 */ u8 unk13;
+} LifeContactInfo;
 /* Starts empty the data of a person or player known. */
 void *LifeContactInfo_Create(u8 *arg0) {
-    PackedDate_Clear((u32 *)(arg0 + 0xC));
+    PackedDate_Clear((u32 *)(((LifeContactInfo *)arg0)->objC));
     LifeContactInfo_Clear(arg0);
     return arg0;
 }
@@ -772,11 +794,11 @@ void PackedDate_Clear(u32 *arg0) {
 /* Empties the data of a person or player known. */
 void LifeContactInfo_Clear(u8 *self) {
     *(s32 *)self = 0;
-    *(s32 *)(self + 4) = 0;
-    *(s16 *)(self + 8) = 0;
-    *(s16 *)(self + 0x10) = 0;
-    *(u8 *)(self + 0x12) = 0;
-    *(u8 *)(self + 0x13) = 0;
+    ((LifeContactInfo *)self)->unk4 = 0;
+    ((LifeContactInfo *)self)->unk8 = 0;
+    ((LifeContactInfo *)self)->unk10 = 0;
+    ((LifeContactInfo *)self)->unk12 = 0;
+    ((LifeContactInfo *)self)->unk13 = 0;
 }
 
 void fn_1_41C318(void) {
@@ -810,16 +832,16 @@ extern "C" void LifeTalkScreen_SetPlace(u8 *arg0, s32 arg1) {
     if (arg1 == 0) {
         s32 x = LifeSeason_GetDayPart();
         s32 ret = LifeBackdrop_FindHouse((void *)Life_GetHouse(), x);
-        LifeBackdrop_SetPicture(LifeBackdropHolder_Get(arg0 + 0x2BD4), ret);
+        LifeBackdrop_SetPicture(LifeBackdropHolder_Get(((LifeTalkScreen *)arg0)->obj2BD4), ret);
         ((Cls41C35C *)LifeBackdropHolder_Get(arg0 + 0x2BD4))->vf10(1);
-        ((Cls41C35C *)LifeStoryPictureHolder_Get(arg0 + 0x2BD8))->vf10(0);
+        ((Cls41C35C *)LifeStoryPictureHolder_Get(((LifeTalkScreen *)arg0)->obj2BD8))->vf10(0);
     } else if (arg1 == 1) {
         s32 no = Life_GetAgent(arg0);
-        void *obj = LifeStoryPictureHolder_Get(arg0 + 0x2BD8);
+        void *obj = LifeStoryPictureHolder_Get(((LifeTalkScreen *)arg0)->obj2BD8);
         s32 idx = no - 1;
         LifeStoryPicture_SetPicture(obj, optionSounds41AD[idx]);
         ((Cls41C35C *)LifeStoryPictureHolder_Get(arg0 + 0x2BD8))->vf10(1);
-        LifeBackdrop_SetPicture(LifeBackdropHolder_Get(arg0 + 0x2BD4), 1);
+        LifeBackdrop_SetPicture(LifeBackdropHolder_Get(((LifeTalkScreen *)arg0)->obj2BD4), 1);
         ((Cls41C35C *)LifeBackdropHolder_Get(arg0 + 0x2BD4))->vf10(1);
     }
 }
@@ -872,7 +894,7 @@ void LifeTalkScreen_LoadFigure(u8 *arg0) {
         { sMethod41CCE4, stepName41CCE4 },
         { sMethod41CCE8, stepName41CCE8 },
     };
-    LifeStepStack_Run(arg0 + 0x2DCC, steps, 5);
+    LifeStepStack_Run(((LifeTalkScreen *)arg0)->obj2DCC, steps, 5);
 }
 #pragma use_lmw_stmw reset
 #pragma c99 reset
@@ -881,7 +903,7 @@ void LifeTalkScreen_LoadFigure(u8 *arg0) {
 /* Creates the place for the figure of who talks. */
 void LifeTalkScreen_CreateFigure(LifeTalkScreen *self) {
     self->characterViews = CharacterViews_Create((u8 *)self, 2);
-    LifeStepStack_GoNext((u8 *)self + 0x2DCC);
+    LifeStepStack_GoNext(((LifeTalkScreen *)self)->obj2DCC);
 }
 
 void LifeTalkScreen_RequestFigureFiles(LifeTalkScreen *);
@@ -909,7 +931,7 @@ extern "C" void LifeTalkScreen_LoadFigureFiles(u8 *arg0) {
         { *(Method41C600 *)&sMethod41C6E8, stepName41C6E8 },
         { *(Method41C600 *)&sMethod41C728, stepName41C728 },
     };
-    LifeStepStack_Run(arg0 + 0x2DCC, steps, 3);
+    LifeStepStack_Run(((LifeTalkScreen *)arg0)->obj2DCC, steps, 3);
 }
 #pragma use_lmw_stmw reset
 #pragma cplusplus reset
@@ -917,20 +939,20 @@ extern "C" void LifeTalkScreen_LoadFigureFiles(u8 *arg0) {
 /* Asks for the files of the figure. */
 void LifeTalkScreen_RequestFigureFiles(LifeTalkScreen *self) {
     CharacterViews_LoadFiles(self->characterViews);
-    LifeStepStack_GoNext((u8 *)self + 0x2DCC);
+    LifeStepStack_GoNext(((LifeTalkScreen *)self)->obj2DCC);
 }
 
 /* Waits for the files of the figure. */
 void LifeTalkScreen_WaitFigureFiles(LifeTalkScreen *self) {
     if (CharacterViews_WaitFiles(self->characterViews)) {
-        LifeStepStack_GoNext((u8 *)self + 0x2DCC);
+        LifeStepStack_GoNext(((LifeTalkScreen *)self)->obj2DCC);
     }
 }
 
 /* Waits until the files of the screen are in too. */
 void LifeTalkScreen_WaitScreenFiles(void *self) {
-    if (*(u8 *)((u8 *)self + 0x2E06)) {
-        LifeStepStack_GoNextOuter((u8 *)self + 0x2DCC);
+    if (((LifeTalkScreen *)self)->unk2E06) {
+        LifeStepStack_GoNextOuter(((LifeTalkScreen *)self)->obj2DCC);
     }
 }
 
@@ -954,7 +976,7 @@ void LifeTalkScreen_BuildFigure(LifeTalkScreen *self) {
     CharacterViews_CreateAll(self->characterViews, self->unk2B9C);
     obj = CharacterViews_GetView(self->characterViews, 0);
     CharacterView_SetFrameKind(obj, 0);
-    r = LifePortraitFrame_GetFacePlace(LifePortraitFrameHolder_Get((u8 *)self + 0x2BC4));
+    r = LifePortraitFrame_GetFacePlace(LifePortraitFrameHolder_Get(((LifeTalkScreen *)self)->obj2BC4));
     label.pos[0] = r >> 16;
     label.pos[1] = r;
     CharacterView_SetPlace(obj, ((PackedPos *)label.pos)->x, ((PackedPos *)label.pos)->y);
@@ -968,7 +990,7 @@ void LifeTalkScreen_BuildFigure(LifeTalkScreen *self) {
     Player_SetRecordTeam(label.text, (u8)v);
     CharacterView_SetPose(obj, 0x24, label.text);
     Player_Destroy(label.text, -1);
-    LifeStepStack_GoNext((u8 *)self + 0x2DCC);
+    LifeStepStack_GoNext(((LifeTalkScreen *)self)->obj2DCC);
     self->unk2E04 = 1;
 }
 

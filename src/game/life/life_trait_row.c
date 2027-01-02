@@ -257,13 +257,20 @@ void *LifeTraitRow_New(void *arg0, void *arg1) {
     return p;
 }
 
+typedef struct LifeTraitRow {
+    /* 0000 */ u8 pad0[0xDC];
+    /* 00DC */ s32 unkDC;
+    /* 00E0 */ u8 objE0[0x100];
+    /* 01E0 */ u8 obj1E0[0x100];
+    /* 02E0 */ u8 obj2E0[0x4];
+} LifeTraitRow;
 void *LifeTraitRow_Create(void *arg0) {
     Pane_Create(arg0);
     *(void **)arg0 = ((u8 *)lbl_1_data_13D2A0);
-    *(s32 *)((u8 *)arg0 + 0xDC) = 0;
-    Picture_Create((u8 *)arg0 + 0xE0);
-    Picture_Create((u8 *)arg0 + 0x1E0);
-    Picture_Create((u8 *)arg0 + 0x2E0);
+    ((LifeTraitRow *)arg0)->unkDC = 0;
+    Picture_Create(((LifeTraitRow *)arg0)->objE0);
+    Picture_Create(((LifeTraitRow *)arg0)->obj1E0);
+    Picture_Create(((LifeTraitRow *)arg0)->obj2E0);
     return arg0;
 }
 
@@ -271,11 +278,11 @@ void *LifeTraitRow_Create(void *arg0) {
 #pragma opt_common_subs off
 extern "C" void *LifeTraitRow_Destroy(void *arg0, s32 arg1) {
     if (arg0 != 0) {
-        fn_1_49E8A0_child *obj = *(fn_1_49E8A0_child **)((char *)arg0 + 0xDC);
+        fn_1_49E8A0_child *obj = *(fn_1_49E8A0_child **)((u8 *)&((LifeTraitRow *)arg0)->unkDC);
         *(void **)arg0 = ((u8 *)lbl_1_data_13D2A0);
         if (obj != 0) {
             if (obj != 0) obj->vf08(1);
-            *(void **)((char *)arg0 + 0xDC) = 0;
+            *(void **)((u8 *)&((LifeTraitRow *)arg0)->unkDC) = 0;
         }
         Screen_DetachNode((void *)((u32)arg0 + 0xE0));
         Screen_DetachNode((void *)((u32)arg0 + 0x1E0));
